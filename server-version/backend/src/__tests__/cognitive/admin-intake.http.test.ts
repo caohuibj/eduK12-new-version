@@ -10,6 +10,16 @@ const fixture = vi.hoisted(() => {
     user: { findUnique: vi.fn(async () => actor) },
     cognitiveTestConfig: {
       findUnique: vi.fn(async ({ where }: any) => records.get(JSON.stringify(where.testType_configVersion)) ?? null),
+      findMany: vi.fn(async ({ where }: any) => [...records.values()].filter(row => {
+        const release = where.measurementRelease.is
+        return row.status === where.status && where.OR.some((identity: any) =>
+          Object.entries(identity).every(([key, value]) => row[key] === value))
+          && row.measurementRelease?.status === release.status
+          && row.measurementRelease?.family === release.family
+          && row.measurementRelease?.layer === release.layer
+          && row.measurementRelease?.scope.kind === release.scope.equals
+      }).map(({ id, testType, configVersion, engineVersion, scoringVersion, config, name }) =>
+        ({ id, testType, configVersion, engineVersion, scoringVersion, config, name }))),
       create: vi.fn(async ({ data }: any) => {
         const row = { id: 'synthetic-config-' + records.size, ...data }
         records.set(JSON.stringify({ testType: data.testType, configVersion: data.configVersion }), row)
@@ -82,6 +92,20 @@ describe('registered draft Cognitive intake HTTP with synthetic principal and st
     expect(result.status).toBe(200)
     expect(result.value.data.registered.find((row: any) => row.testType === current.testType && row.configVersion === current.configVersion)).toMatchObject({ reportVersion: '3.0.0' })
     expect(result.value.data.registered.find((row: any) => row.testType === 'timecopy' && row.configVersion === '1.0.1')).toMatchObject({ reportVersion: '1.0.1' })
+    expect(fixture.db.cognitiveTestConfig.create).not.toHaveBeenCalled()
+  })
+
+  it('lists a recommended legacy release for approval only when its linked measurement is published', async () => {
+    const seed = cognitiveSeeds.find(row => row.testType === 'reaction' && row.configVersion === '1.1.0')!
+    const pick = { testType: seed.testType, configVersion: seed.configVersion, engineVersion: seed.engineVersion, scoringVersion: seed.scoringVersion }
+    const id = 'synthetic-published-reaction'
+    const measurementRelease = { status: 'DRAFT', family: 'COGNITIVE', layer: 'MEASUREMENT', scope: { kind: 'PLATFORM' } }
+    fixture.records.set(id, { ...seed, id, measurementRelease })
+    const read = async () => (await call('')).value.data.registered.find((row: any) => row.testType === pick.testType && row.configVersion === pick.configVersion)
+    expect(await read()).toBeUndefined()
+    measurementRelease.status = 'PUBLISHED'
+    expect(await read()).toMatchObject({ ...pick, plan: { status: 'PUBLISHED', action: 'ALREADY_PRESENT', configId: id } })
+    expect((await call('/install', { schemaVersion: 1, items: [pick] })).status).toBe(400)
     expect(fixture.db.cognitiveTestConfig.create).not.toHaveBeenCalled()
   })
 

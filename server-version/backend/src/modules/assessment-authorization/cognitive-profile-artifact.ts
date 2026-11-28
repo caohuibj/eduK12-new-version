@@ -84,7 +84,7 @@ export function buildCognitiveProfileArtifact<TConfig,TTrial>(input:{
  assertTaskContractValid(definition)
  const freeze=freezeAssignmentProfile({entry,baseConfig:config.config,profile:input.profile})
  const resolvedReport=readFrozenReport(freeze.resolvedReportSnapshotEncrypted)
- if(!resolvedReport)fail('REPORT_MISSING')
+ if(!resolvedReport?.v2ReportDefinition)fail('REPORT_MISSING')
  const identity=identitySchema.parse({kind:'COGNITIVE_PROFILE',testType:config.testType,configId:config.id,configVersion:config.configVersion,
   engineVersion:config.engineVersion,scoringVersion:config.scoringVersion,measurement:input.measurement,profile:freeze.profile,
   profileDefinitionVersion:freeze.profileDefinitionVersion,resolvedConfigHash:freeze.resolvedConfigHash,
@@ -93,7 +93,8 @@ export function buildCognitiveProfileArtifact<TConfig,TTrial>(input:{
   reportHash:canonicalHash(resolvedReport),presentationVersion:resolvedReport.presentationVersion??null})
  return readCognitiveProfileArtifact(JSON.parse(JSON.stringify({schemaVersion:2,identity,
   resolvedConfig:freeze.resolvedConfig,protocol:definition.protocol,resolvedReport,
-  execution:{compiledRuntime:compileCognitiveRuntime({definition,instrumentVersion:config.engineVersion}),
+  execution:{compiledRuntime:compileCognitiveRuntime({
+   definition:{...definition,report:resolvedReport.v2ReportDefinition},instrumentVersion:config.engineVersion}),
    presentation:definition.presentation??null,referenceDefinitions:definition.references}})))
 }
 

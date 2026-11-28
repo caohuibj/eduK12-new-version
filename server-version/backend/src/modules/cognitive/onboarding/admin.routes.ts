@@ -9,7 +9,10 @@ import { reportMetaSchema } from '../schemas/report-meta'
 import { getCognitiveRegistryEntry } from '../cognitive.registry'
 import { isCognitiveNewAdmissionEnabled } from '../product-eligibility'
 import { cognitiveInstallSelectionSchema, planCognitiveConfigInstall, installCognitiveConfigs, type CognitiveInstallRow } from './install'
-import { listCognitiveDraftInstallCandidates, pendingCognitiveInstallCandidates, sameCognitiveInstallIdentity } from './admin-catalog'
+import {
+  listCognitiveDraftInstallCandidates, pendingCognitiveInstallCandidates, sameCognitiveInstallIdentity,
+  type CognitiveInstallIdentity,
+} from './admin-catalog'
 
 /** Mounted under the existing authenticated SYSTEM_ADMIN permissions router.
  * Inputs select registered code-owned seeds; they never name files or commands. */
@@ -36,27 +39,55 @@ const handle = (work: (req: Request) => Promise<unknown>) => async (req: Request
   }
 }
 
+function intakeRow(candidate: CognitiveInstallIdentity, plan: CognitiveInstallRow, report: unknown, existingName?: string) {
+  const entry = getCognitiveRegistryEntry(candidate.testType, candidate.engineVersion, candidate.scoringVersion)
+  const selectedReport = reportMetaSchema.safeParse(report)
+  return {
+    ...candidate,
+    name: entry?.name ?? existingName ?? candidate.testType,
+    reportVersion: selectedReport.success ? selectedReport.data.reportVersion : entry?.reportDefinitionVersion ?? null,
+    profiles: Object.values(entry?.profiles ?? {}).map(profile => ({ key: profile.profile, estimatedMinutes: profile.estimatedMinutes })),
+    reportMetrics: Object.values(entry?.metricDefinitions ?? {}).filter(metric => metric.role !== 'research_only').map(metric => metric.label),
+    plan,
+  }
+}
+
 cognitiveIntakeAdminRouter.get('/', handle(async req => {
   const items = listCognitiveDraftInstallCandidates()
+  const enabled = isCognitiveNewAdmissionEnabled()
   // A paused module remains readable; do not invent a database lifecycle state.
-  const rows: CognitiveInstallRow[] = !items.length ? [] : isCognitiveNewAdmissionEnabled()
+  const rows: CognitiveInstallRow[] = !items.length ? [] : enabled
     ? (await planCognitiveConfigInstall(prisma, { schemaVersion: 1, items }, req.user!.userId)).rows
     : items.map(item => ({ ...item, action: 'BLOCKED', reasons: ['认知模块当前暂停新入库；本次未读取已有配置状态'] }))
+  const registered = items.map((candidate, index) => {
+    const seed = cognitiveSeeds.find(item => sameCognitiveInstallIdentity(item, candidate))
+    return intakeRow(candidate, rows[index], seed?.config.report, seed?.name)
+  })
+
+  // Published seeds have no intake operation, but their installed versions need
+  // the same Profile approval UI as configs published from draft seeds.
+  const publishedSelectors = cognitiveSeeds.filter(seed => seed.status === 'PUBLISHED' && seed.testType !== 'fake'
+    && getCognitiveRegistryEntry(seed.testType, seed.engineVersion, seed.scoringVersion)?.recommendedForCreate === true)
+    .map(({ testType, configVersion, engineVersion, scoringVersion }) => ({ testType, configVersion, engineVersion, scoringVersion }))
+  if (enabled && publishedSelectors.length) {
+    const published = await prisma.cognitiveTestConfig.findMany({
+      where: {
+        status: 'PUBLISHED',
+        OR: publishedSelectors,
+        measurementRelease: { is: { status: 'PUBLISHED', family: 'COGNITIVE', layer: 'MEASUREMENT',
+          scope: { path: ['kind'], equals: 'PLATFORM' } } },
+      },
+      select: { id: true, testType: true, configVersion: true, engineVersion: true, scoringVersion: true, config: true, name: true },
+      orderBy: [{ testType: 'asc' }, { configVersion: 'asc' }],
+    })
+    for (const { id, config, name, ...candidate } of published) {
+      const report = typeof config === 'object' && config && !Array.isArray(config) ? config.report : undefined
+      registered.push(intakeRow(candidate, { ...candidate, configId: id, status: 'PUBLISHED', action: 'ALREADY_PRESENT', reasons: [] }, report, name))
+    }
+  }
   return {
     schemaVersion: 1,
-    registered: items.map((candidate, index) => {
-      const seed = cognitiveSeeds.find(item => sameCognitiveInstallIdentity(item, candidate))
-      const entry = getCognitiveRegistryEntry(candidate.testType, candidate.engineVersion, candidate.scoringVersion)
-      const selectedReport = reportMetaSchema.safeParse(seed?.config.report)
-      return {
-        ...candidate,
-        name: entry?.name ?? seed?.name ?? candidate.testType,
-        reportVersion: selectedReport.success ? selectedReport.data.reportVersion : entry?.reportDefinitionVersion ?? null,
-        profiles: Object.values(entry?.profiles ?? {}).map(profile => ({ key: profile.profile, estimatedMinutes: profile.estimatedMinutes })),
-        reportMetrics: Object.values(entry?.metricDefinitions ?? {}).filter(metric => metric.role !== 'research_only').map(metric => metric.label),
-        plan: rows[index],
-      }
-    }),
+    registered,
     pending: pendingCognitiveInstallCandidates.filter(candidate => !cognitiveSeeds.some(seed => seed.testType === candidate.testType)),
   }
 }))

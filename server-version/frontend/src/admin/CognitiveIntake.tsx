@@ -199,7 +199,7 @@ function CognitiveIntakeWorkspace(){
   }
 
   return <div className="system-page system-cognitive-intake" aria-busy={busy}>
-    <header className="sys-heading"><div><p className="system-eyebrow">认知测验 · 内容入库与发布</p><h1>认知入库</h1><p>查看代码登记的推荐草稿，核对精确版本后入库；可直接在页面完成发布与 Profile 入口准入，无需手工脚本。</p></div>
+    <header className="sys-heading"><div><p className="system-eyebrow">认知测验 · 内容入库与发布</p><h1>认知入库</h1><p>入库并发布代码登记的推荐草稿，也可为已发布的配置审批 Profile 入口准入。</p></div>
       <button type="button" disabled={busy} onClick={()=>void refresh()}><RefreshCw size={16} aria-hidden="true"/>刷新回读</button></header>
     {error&&<p className="sys-message sys-error" role="alert">{error}</p>}
     {notice&&<p className="sys-message" role="status">{notice}</p>}
@@ -233,7 +233,7 @@ function CognitiveIntakeWorkspace(){
     </div><aside className="sys-rail" aria-label="认知安装操作">
       <section ref={selectionPanel} tabIndex={-1} aria-label="本次认知配置选择" className="sys-panel"><h2>本次选择</h2>{selected?<><p>{selected.name} · 配置 {selected.configVersion}</p><p>{planLabel(selected.plan)}</p>
         {preview&&<div role="status"><p>预览结果：{planLabel(preview)}</p>{preview.reasons.length>0&&<ul>{preview.reasons.map((reason,index)=><li key={index}>{reason}</li>)}</ul>}</div>}
-        <button type="button" disabled={busy||needsRefresh} onClick={()=>void inspect()}>预览所选配置</button>
+        {selected.plan.status!=='PUBLISHED'&&<button type="button" disabled={busy||needsRefresh} onClick={()=>void inspect()}>预览所选配置</button>}
         {preview?.action==='CREATE_DRAFT'&&!needsRefresh&&<button type="button" className="sys-primary" disabled={busy} onClick={()=>void install()}>安装为草稿</button>}
         {selected.plan.configId&&selected.plan.status==='DRAFT'&&!needsRefresh&&<button type="button" className="sys-primary" disabled={busy} onClick={()=>void publishConfig()}>发布此配置</button>}
         {selected.plan.configId&&selected.plan.status==='PUBLISHED'&&!needsRefresh&&<>
