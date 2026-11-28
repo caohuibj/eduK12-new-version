@@ -10,6 +10,7 @@ import AdminToolLicenses from './AdminToolLicenses'
 import {StandardDelegationReviewPanel} from './StandardDelegationReviewPanel'
 import {readToolLicenseFocus} from './toolLicenseFocus'
 import {useAuth} from '../contexts/AuthContext'
+import {entryAdminEnrollmentUrl} from '../products/origins'
 const accountLabels={ACTIVE:'可登录',FROZEN:'已冻结',EXPIRED:'已过期',INACTIVE:'未启用或待审核',PASSWORD_CHANGE_REQUIRED:'待激活或待改密'}
 const mfaLabels={TOTP:'已绑定 Authenticator',SECURITY_KEY_ONLY:'仅绑定安全密钥',UNBOUND:'待绑定 Authenticator'}
 type Enrollment={username:string;enrollmentToken:string;initialActivation:boolean;expiresAt:string}
@@ -25,7 +26,7 @@ function PermissionsWorkspace({urlSearch}:{urlSearch:string}){
   const toolFocus=startInTools?readToolLicenseFocus(params):undefined
   const [accounts,setAccounts]=useState<Account[]>([]),[page,setPage]=useState(1),[keyword,setKeyword]=useState(''),[search,setSearch]=useState('')
   const [newUsername,setNewUsername]=useState(''),[newEntry,setNewEntry]=useState<AdminEntry>('TRAINING')
-  const [enrollment,setEnrollment]=useState<Enrollment|null>(null),[operableOnPage,setOperableOnPage]=useState(0)
+  const [enrollment,setEnrollment]=useState<(Enrollment & {entries:AdminEntry[]})|null>(null),[operableOnPage,setOperableOnPage]=useState(0)
   const [offboarding,setOffboarding]=useState<{account:Account;grant:Account['entries'][number]}|null>(null)
   const [reason,setReason]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('')
   const [audit,setAudit]=useState<Audit[]>([]),[auditLoading,setAuditLoading]=useState(false),[auditError,setAuditError]=useState('')
@@ -52,7 +53,8 @@ function PermissionsWorkspace({urlSearch}:{urlSearch:string}){
     try{
       const result=await api.post<Enrollment>(account?'/admin/permissions/accounts/'+account.id+'/enrollment':'/admin/permissions/accounts',
         account?{reason:reason.trim()}:{username:newUsername.trim(),entry:newEntry,reason:reason.trim()})
-      setEnrollment(result.data!)
+      const entries=account?account.entries.filter(grant=>grant.active).map(grant=>grant.entry):[newEntry]
+      setEnrollment({...result.data!,entries})
       if(!account)setNewUsername('')
       await load()
     }catch(e){setError(e instanceof Error?e.message:'签发未完成，请核对账号状态后再试')}
@@ -91,7 +93,9 @@ function PermissionsWorkspace({urlSearch}:{urlSearch:string}){
           <p>账号 {enrollment.username} 的绑定码在 {new Date(enrollment.expiresAt).toLocaleTimeString('zh-CN')} 前可用。请通过已核实的私密渠道交给本人。</p>
           <label className="system-field">一次性绑定码<input readOnly value={enrollment.enrollmentToken} autoComplete="off" /></label>
           <p>{enrollment.initialActivation?'本人在绑定页自行设置密码。':'本人在绑定页使用当前密码。'}绑定完成后再登录。</p>
-          <a href={'/admin/security/enroll'+(enrollment.initialActivation?'?activate=1':'')} target="_blank" rel="noreferrer">打开绑定页</a>
+          {enrollment.entries.map(entry=><a key={entry} href={entryAdminEnrollmentUrl(entry,enrollment.initialActivation)} target="_blank" rel="noreferrer">
+            {enrollment.entries.length===1?'打开绑定页':`打开 ${entryLabels[entry]}绑定页`}
+          </a>)}
           <button onClick={()=>setEnrollment(null)}>关闭绑定信息</button>
         </div>
       </section>}

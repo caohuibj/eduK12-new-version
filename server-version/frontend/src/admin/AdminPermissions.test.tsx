@@ -1,8 +1,9 @@
 import {beforeEach,expect,it,vi} from 'vitest'
-import {fireEvent,render,screen,waitFor} from '@testing-library/react'
+import {fireEvent,render,screen,waitFor,within} from '@testing-library/react'
 import {MemoryRouter} from 'react-router-dom'
 import AdminPermissions from './AdminPermissions'
-const client=vi.hoisted(()=>({get:vi.fn(),put:vi.fn()}))
+import {entryAdminEnrollmentUrl} from '../products/origins'
+const client=vi.hoisted(()=>({get:vi.fn(),put:vi.fn(),post:vi.fn()}))
 vi.mock('../api/client',()=>({default:client}))
 vi.mock('../contexts/AuthContext',()=>({useAuth:()=>({user:{id:'system',username:'system_admin',platformRole:'SYSTEM_ADMIN'}})}))
 vi.mock('./AdminStepUp',()=>({default:()=> <p>独立身份验证</p>}))
@@ -12,6 +13,39 @@ beforeEach(()=>{
  vi.clearAllMocks();sessionStorage.clear();vi.spyOn(window,'confirm').mockReturnValue(false)
  client.get.mockResolvedValue(accounts)
  client.put.mockResolvedValue({})
+ client.post.mockReset()
+})
+it('opens the selected product setup link after creating a new administrator',async()=>{
+ const username='new_teacher_manager'
+ client.post.mockResolvedValue({data:{username,initialActivation:true,enrollmentToken:'synthetic-ticket',expiresAt:'2026-11-29T00:00:00Z'}})
+ renderPermissions()
+ await screen.findByText('survey_manager',{selector:'strong'})
+ fireEvent.click(screen.getByText('新建入口管理员',{selector:'summary'}))
+ fireEvent.click(screen.getByText('变更依据',{selector:'summary'}))
+ fireEvent.change(screen.getByLabelText('本次变更原因'),{target:{value:'为新入口签发'}})
+ fireEvent.change(screen.getByLabelText('新管理账号'),{target:{value:username}})
+ fireEvent.change(screen.getByLabelText('授权入口'),{target:{value:'HUITEACHER'}})
+ fireEvent.click(screen.getByRole('button',{name:'新建并签发绑定码'}))
+ const link=await screen.findByRole('link',{name:'打开绑定页'})
+ expect(client.post).toHaveBeenCalledWith('/admin/permissions/accounts',{username,entry:'HUITEACHER',reason:'为新入口签发'})
+ expect(link).toHaveAttribute('href',entryAdminEnrollmentUrl('HUITEACHER',true))
+ expect(link.getAttribute('href')).not.toContain('synthetic-ticket')
+})
+it('offers the active product scopes after reissuing an existing administrator ticket',async()=>{
+ const username='shared_manager'
+ client.get.mockResolvedValue({data:{accounts:[{id:'shared',username,platformRole:'STANDARD',accountStatus:'ACTIVE',mfaStatus:'UNBOUND',entries:[
+  {entry:'SURVEY',active:true,version:1},{entry:'HUISCHOOL',active:true,version:1},{entry:'TRAINING',active:false,version:0},
+ ]}]}})
+ client.post.mockResolvedValue({data:{username,initialActivation:false,enrollmentToken:'synthetic-ticket',expiresAt:'2026-11-29T00:00:00Z'}})
+ renderPermissions()
+ fireEvent.click((await screen.findByText(username,{selector:'strong'})).closest('summary')!)
+ fireEvent.click(screen.getByText('变更依据',{selector:'summary'}))
+ fireEvent.change(screen.getByLabelText('本次变更原因'),{target:{value:'补发绑定码'}})
+ fireEvent.click(screen.getByRole('button',{name:'签发绑定码'}))
+ const issued=within(await screen.findByRole('region',{name:'私密绑定信息'}))
+ expect(client.post).toHaveBeenCalledWith('/admin/permissions/accounts/shared/enrollment',{reason:'补发绑定码'})
+ expect(issued.getAllByRole('link').map(link=>link.getAttribute('href')))
+  .toEqual([entryAdminEnrollmentUrl('SURVEY',false),entryAdminEnrollmentUrl('HUISCHOOL',false)])
 })
 it('opens the governed tool’s exact catalog and license records without selecting or issuing a tool',async()=>{
  const key='FORM:survey-draft:synthetic&view=content#fragment/题本'

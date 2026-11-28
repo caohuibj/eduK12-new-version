@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { loadProductApp } from './product-entry'
+import { entryAdminEnrollmentRedirect } from './products/origins'
 import './index.css'
 
 const trainingEntry = document.documentElement.dataset.trainingEntry === 'true'
@@ -18,12 +19,17 @@ class EntryErrorBoundary extends React.Component<{ children: React.ReactNode }, 
   }
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <EntryErrorBoundary>
-      <React.Suspense fallback={<p className={trainingEntry?"training-entry-loading":undefined} role="status">正在加载页面…</p>}>
-        <ProductApp />
-      </React.Suspense>
-    </EntryErrorBoundary>
-  </React.StrictMode>,
-)
+const enrollmentRedirect = entryAdminEnrollmentRedirect(window.location.pathname, window.location.search)
+if (enrollmentRedirect) {
+  window.location.replace(enrollmentRedirect)
+} else {
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      <EntryErrorBoundary>
+        <React.Suspense fallback={<p className={trainingEntry?"training-entry-loading":undefined} role="status">正在加载页面…</p>}>
+          <ProductApp />
+        </React.Suspense>
+      </EntryErrorBoundary>
+    </React.StrictMode>,
+  )
+}

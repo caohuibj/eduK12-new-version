@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { adminWorkspaceRedirect, productOrigins, surveyAdminLoginUrl, surveyInvitationUrl, surveyRecruitmentUrl } from './origins'
+import { adminWorkspaceRedirect, entryAdminEnrollmentRedirect, entryAdminEnrollmentUrl, productOrigins, surveyAdminLoginUrl, surveyInvitationUrl, surveyRecruitmentUrl } from './origins'
 import { surveyGovernanceNavigation } from '../components/app-shell/navigation'
 
 describe('trusted product origin links', () => {
   it.each(['https://admin.eduk12.top','https://survey.eduk12.top','https://school.eduk12.top','https://teacher.eduk12.top','https://training.eduk12.top','http://TRAINING.EDUK12.TOP.:8080'])(
     'uses canonical HTTPS production origins for %s', origin => {
-      expect(productOrigins(origin, false)).toEqual({admin:'https://admin.eduk12.top',training:'https://training.eduk12.top',survey:'https://survey.eduk12.top',school:'https://school.eduk12.top'})
+      expect(productOrigins(origin, false)).toEqual({admin:'https://admin.eduk12.top',training:'https://training.eduk12.top',survey:'https://survey.eduk12.top',school:'https://school.eduk12.top',teacher:'https://teacher.eduk12.top'})
       expect(surveyAdminLoginUrl(origin, false)).toBe('https://admin.eduk12.top/admin/login?returnTo=%2Fadmin%2Fsurvey-researchers')
     })
   it('moves legacy administrator deep links to the fixed host and leaves participant links on Training', () => {
@@ -17,12 +17,38 @@ describe('trusted product origin links', () => {
     expect(adminWorkspaceRedirect(target,suffix,'https://admin.eduk12.top')).toBeNull()
     expect(adminWorkspaceRedirect(target,suffix,'https://example.test')).toBeNull()
   })
+  it.each([
+    ['TRAINING','training','/admin/training'],
+    ['SURVEY','survey','/admin/survey-researchers'],
+    ['HUISCHOOL','school','/admin/huischool'],
+    ['HUITEACHER','teacher','/admin/huiteacher'],
+  ] as const)('uses the product entry and fixed, branded binding destination for %s', (entry,host,returnTo) => {
+    for (const activate of [true,false]) {
+      const landing = new URL(entryAdminEnrollmentUrl(entry,activate,'https://admin.eduk12.top',false))
+      expect(landing.href).toBe(`https://${host}.eduk12.top/admin/security/setup${activate?'?activate=1':''}`)
+      landing.searchParams.set('returnTo','https://unknown.test/admin')
+      landing.searchParams.set('enrollmentToken','synthetic-ticket')
+      const target = new URL(entryAdminEnrollmentRedirect(landing.pathname,landing.search,landing.origin,false)!)
+      expect(target.origin).toBe('https://admin.eduk12.top')
+      expect(target.pathname).toBe('/admin/security/enroll')
+      expect(Object.fromEntries(target.searchParams))
+        .toEqual(activate?{returnTo,activate:'1'}:{returnTo})
+    }
+  })
+  it('keeps the product landing route restricted to recognised product origins', () => {
+    const path = '/admin/security/setup'
+    expect(entryAdminEnrollmentRedirect(path,'?activate=1','https://admin.eduk12.top',false)).toBeNull()
+    expect(entryAdminEnrollmentRedirect(path,'?activate=1','https://training.eduk12.top.unknown.test',false)).toBeNull()
+    expect(entryAdminEnrollmentRedirect('/admin/security/enroll','?activate=1','https://training.eduk12.top',false)).toBeNull()
+    expect(entryAdminEnrollmentRedirect(path,'?activate=1','http://teacher.localhost:5173',true))
+      .toBe('http://localhost:5173/admin/security/enroll?returnTo=%2Fadmin%2Fhuiteacher&activate=1')
+  })
   it.each(['localhost','127.0.0.1','survey.localhost','training.localhost'])(
     'preserves local protocol and port with an allowed admin cookie host: %s', host => {
       for (const scheme of ['http','https']) {
         const origin=`${scheme}://${host}:5173`
         const admin=`${scheme}://${host==='127.0.0.1'?host:'localhost'}:5173`
-        expect(productOrigins(origin,true)).toEqual({admin,training:`${scheme}://training.localhost:5173`,survey:`${scheme}://survey.localhost:5173`,school:`${scheme}://school.localhost:5173`})
+        expect(productOrigins(origin,true)).toEqual({admin,training:`${scheme}://training.localhost:5173`,survey:`${scheme}://survey.localhost:5173`,school:`${scheme}://school.localhost:5173`,teacher:`${scheme}://teacher.localhost:5173`})
         expect(surveyAdminLoginUrl(origin,true)).toBe(admin+'/admin/login?returnTo=%2Fadmin%2Fsurvey-researchers')
         expect(productOrigins(origin,false)).toBeNull()
       }
