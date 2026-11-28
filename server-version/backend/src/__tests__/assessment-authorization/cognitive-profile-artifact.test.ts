@@ -1,5 +1,7 @@
 import {beforeAll,describe,expect,it} from 'vitest'
 import {requireCognitiveRegistryEntry} from '../../modules/cognitive/cognitive.registry'
+import {cognitiveSeeds} from '../../modules/cognitive/generated/seeds'
+import {reportMetaSchema} from '../../modules/cognitive/schemas/report-meta'
 import {canonicalHash} from '../../modules/assessment-runtime/canonical'
 import {computeProtocolSignature} from '../../modules/cognitive/v2/canonical'
 import {createPublicTemplateStore,type PublicTemplateRow} from '../../modules/assessment-runtime/public-templates'
@@ -36,6 +38,20 @@ describe('exact cognitive profile content before recipient authorization',()=>{
   }
   expect(short.protocol.randomizationAlgorithmVersion).toBe('reaction-foreperiod-v1.0.0')
  })
+ it.each(cognitiveSeeds.filter(seed=>seed.configVersion.endsWith('-report3')))(
+  'compiles the frozen report3 definition for $testType',seed=>{
+   const exactEntry=requireCognitiveRegistryEntry(seed.testType,seed.engineVersion,seed.scoringVersion)
+   const reportVersion=reportMetaSchema.parse(seed.config.report).reportVersion
+   for(const profile of ['experience','standard','research'] as const){
+    const value=buildCognitiveProfileArtifact({
+     config:{id:id(1),testType:seed.testType,configVersion:seed.configVersion,engineVersion:seed.engineVersion,
+      scoringVersion:seed.scoringVersion,config:seed.config},
+     measurement:{releaseId:id(2),contentHash:'a'.repeat(64)},entry:exactEntry,profile,
+    })
+    expect(value.execution?.compiledRuntime.reportDefinition).toEqual(value.resolvedReport.v2ReportDefinition)
+    expect(value.identity.reportDefinitionVersion).toBe(reportVersion)
+   }
+  })
  it('rejects config/report/protocol mutation and unknown envelope fields rather than accepting supplied identity hashes',()=>{
   const original=artifact()
   const config=structuredClone(original);config.resolvedConfig.totalTrials=999
