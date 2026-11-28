@@ -1,0 +1,208 @@
+{
+  "toolKey": "dmee_class_t_questioning_teacher_self_en",
+  "contentVersion": "1.1.0",
+  "version": "1.1.0-item-frequency-illustrated",
+  "parameterVersion": "default",
+  "title": "Let the reasoning have a turn",
+  "report": {
+    "reportVersion": "1.1.0-item-frequency-illustrated",
+    "primaryScoreKeys": [
+      "dmee_frequency_18",
+      "dmee_frequency_19",
+      "dmee_frequency_20",
+      "dmee_frequency_21",
+      "dmee_frequency_22",
+      "dmee_frequency_23",
+      "dmee_frequency_24"
+    ],
+    "scoreOrder": [
+      "dmee_frequency_18",
+      "dmee_frequency_19",
+      "dmee_frequency_20",
+      "dmee_frequency_21",
+      "dmee_frequency_22",
+      "dmee_frequency_23",
+      "dmee_frequency_24"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "dmee_frequency_18",
+        "headline": "Item 18 · I ask group oral questions (addressed to the whole class).",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_19",
+        "headline": "Item 19 · I ask individual oral questions (addressed specifically to certain students).",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_20",
+        "headline": "Item 20 · I ask written questions.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_21",
+        "headline": "Item 21 · I ask open questions that require a developed/elaborated response.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_22",
+        "headline": "Item 22 · The questions I ask are understood by the students.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_23",
+        "headline": "Item 23 · Students respond correctly to the questions I ask them individually.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_24",
+        "headline": "Item 24 · Students want to answer when I ask the class a collective question.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      }
+    ],
+    "limitations": [
+      "The original seven categories are: 1 never, 2 rarely, 3 sometimes, 4 regularly, 5 frequently, 6 very frequently, 7 systematically. Unanswered items stay blank.",
+      "Original research used the French questionnaire. This edition presents the author’s English wording and source frequency codes. The study’s ESEM factor scores and cross-language equivalence are outside this package."
+    ],
+    "disclaimer": "For teacher reflection. Practice frequency describes your report of a practice rather than teaching quality or student outcomes.",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "en"
+    },
+    "artworkKey": "dmee_class_t_questioning_teacher_self_en/1.1.0/1.1.0-item-frequency-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-item-frequency-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "Let the reasoning have a turn",
+    "artworkKey": "dmee_class_t_questioning_teacher_self_en/1.1.0/1.1.0-item-frequency-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "A response can be correct and still hide the thinking that produced it. Your frequency record can help you decide where to make room for the reasoning."
+      },
+      {
+        "type": "TEXT",
+        "text": "The original seven categories are: 1 never, 2 rarely, 3 sometimes, 4 regularly, 5 frequently, 6 very frequently, 7 systematically. Unanswered items stay blank."
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_18",
+        "label": "Item 18 · I ask group oral questions (addressed to the whole class).",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_19",
+        "label": "Item 19 · I ask individual oral questions (addressed specifically to certain students).",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_20",
+        "label": "Item 20 · I ask written questions.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_21",
+        "label": "Item 21 · I ask open questions that require a developed/elaborated response.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_22",
+        "label": "Item 22 · The questions I ask are understood by the students.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_23",
+        "label": "Item 23 · Students respond correctly to the questions I ask them individually.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_24",
+        "label": "Item 24 · Students want to answer when I ask the class a collective question.",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "Choose a question with several possible explanations. Give a brief thinking pause, then ask two learners to explain their reasoning before you comment on the answer."
+      }
+    ],
+    "limitations": [
+      "Original research used the French questionnaire. This edition presents the author’s English wording and source frequency codes. The study’s ESEM factor scores and cross-language equivalence are outside this package."
+    ],
+    "disclaimer": "For teacher reflection. Practice frequency describes your report of a practice rather than teaching quality or student outcomes."
+  }
+}

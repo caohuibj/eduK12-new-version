@@ -1,0 +1,191 @@
+{
+  "toolKey": "dmee_class_t_differentiation_teacher_self_en",
+  "contentVersion": "1.1.0",
+  "version": "1.1.0-item-frequency-illustrated",
+  "parameterVersion": "default",
+  "title": "Begin together and vary the support",
+  "report": {
+    "reportVersion": "1.1.0-item-frequency-illustrated",
+    "primaryScoreKeys": [
+      "dmee_frequency_08",
+      "dmee_frequency_16",
+      "dmee_frequency_17",
+      "dmee_frequency_38",
+      "dmee_frequency_43",
+      "dmee_frequency_44"
+    ],
+    "scoreOrder": [
+      "dmee_frequency_08",
+      "dmee_frequency_16",
+      "dmee_frequency_17",
+      "dmee_frequency_38",
+      "dmee_frequency_43",
+      "dmee_frequency_44"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "dmee_frequency_08",
+        "headline": "Item 8 · I modify goals and expectations for students with difficulties.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_16",
+        "headline": "Item 16 · I adjust the amount of work required in accordance with students' capabilities.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_17",
+        "headline": "Item 17 · I plan different assignments to match students’ abilities.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_38",
+        "headline": "Item 38 · I vary the complexity of assignments to match students’ abilities (e.g. make judgments about a text or summarize, recognize the main theme).",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_43",
+        "headline": "Item 43 · I use alternative materials to match students’ abilities (e.g. books adapted to the needs of lower and higher skill levels).",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_44",
+        "headline": "Item 44 · I provide weaker students with additional aids and tools (e.g. visual aids containing essential information).",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      }
+    ],
+    "limitations": [
+      "The original seven categories are: 1 never, 2 rarely, 3 sometimes, 4 regularly, 5 frequently, 6 very frequently, 7 systematically. Unanswered items stay blank.",
+      "Original research used the French questionnaire. This edition presents the author’s English wording and source frequency codes. The study’s ESEM factor scores and cross-language equivalence are outside this package."
+    ],
+    "disclaimer": "For teacher reflection. Practice frequency describes your report of a practice rather than teaching quality or student outcomes.",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "en"
+    },
+    "artworkKey": "dmee_class_t_differentiation_teacher_self_en/1.1.0/1.1.0-item-frequency-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-item-frequency-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "Begin together and vary the support",
+    "artworkKey": "dmee_class_t_differentiation_teacher_self_en/1.1.0/1.1.0-item-frequency-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "Learners can work towards the same goal while needing different prompts or practice. The record can help you notice which supports appear when there is evidence they would help."
+      },
+      {
+        "type": "TEXT",
+        "text": "The original seven categories are: 1 never, 2 rarely, 3 sometimes, 4 regularly, 5 frequently, 6 very frequently, 7 systematically. Unanswered items stay blank."
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_08",
+        "label": "Item 8 · I modify goals and expectations for students with difficulties.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_16",
+        "label": "Item 16 · I adjust the amount of work required in accordance with students' capabilities.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_17",
+        "label": "Item 17 · I plan different assignments to match students’ abilities.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_38",
+        "label": "Item 38 · I vary the complexity of assignments to match students’ abilities (e.g. make judgments about a text or summarize, recognize the main theme).",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_43",
+        "label": "Item 43 · I use alternative materials to match students’ abilities (e.g. books adapted to the needs of lower and higher skill levels).",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_44",
+        "label": "Item 44 · I provide weaker students with additional aids and tools (e.g. visual aids containing essential information).",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "Pick one common goal. Offer a removable prompt for learners who are still getting started and an extension for those who can explain their reasoning. Check how each helps with the same goal."
+      }
+    ],
+    "limitations": [
+      "Original research used the French questionnaire. This edition presents the author’s English wording and source frequency codes. The study’s ESEM factor scores and cross-language equivalence are outside this package."
+    ],
+    "disclaimer": "For teacher reflection. Practice frequency describes your report of a practice rather than teaching quality or student outcomes."
+  }
+}

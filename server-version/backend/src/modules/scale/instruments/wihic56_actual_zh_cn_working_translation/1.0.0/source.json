@@ -1,0 +1,2409 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "wihic56_actual_zh_cn_working_translation",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "课堂体验 WIHIC｜实际课堂 56 题简体中文试用版",
+      "abbreviation": "WIHIC-56",
+      "instrumentFamily": "WIHIC《这门课上发生了什么？》（Fraser 2023 附录 A 56 项实际课堂版，项目直译）"
+    },
+    "construct": {
+      "primaryDomain": "SCHOOL_CLIMATE",
+      "secondaryDomains": [],
+      "constructDefinition": "Student-reported frequency of experiences across seven aspects of the actual classroom. Each area is described independently.",
+      "constructLevel": "FACET",
+      "constructOverlapTags": [
+        "family:wihic",
+        "学生评教",
+        "评价对象:课堂",
+        "评价对象:课堂互动",
+        "population:lower_secondary_student",
+        "age:12_15_project_scope",
+        "response:student_self_perception",
+        "locale:zh_cn",
+        "form:actual",
+        "source:fraser2023_appendix_a",
+        "license:cc_by_4_0",
+        "maturity:pilot",
+        "standalone_validation:not_established",
+        "scoring:project_complete_raw_mean",
+        "scope:complete_questionnaire",
+        "report:descriptive_item_or_area",
+        "edition:project_working_translation"
+      ]
+    },
+    "population": {
+      "minAge": 12,
+      "maxAge": 15,
+      "gradeRange": {
+        "minGrade": 7,
+        "maxGrade": 9
+      },
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN",
+      "populationNotes": "本工作译本沿用 Fraser 2023 附录 A 的 56 题题序和原版五档。数字施测说明及齐答均分为项目描述性设计。独立的理想课堂版和中国样本 52 题验证版另存。简体工作译本处于试用阶段。"
+    },
+    "administration": {
+      "itemCount": 56,
+      "estimatedMinutes": 12,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "正在评价的这门课。附录 A 无固定回顾时段。",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "原五档频次按 1–5 记录，七个分项各有 8 题，分别使用答全后的等权原分均值。报告只呈现分项课堂体验，不设总分、常模或教师等级。",
+        "本工作译本沿用 Fraser 2023 附录 A 的 56 题题序和原版五档。数字施测说明及齐答均分为项目描述性设计。独立的理想课堂版和中国样本 52 题验证版另存。简体工作译本处于试用阶段。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "用于积累中文译稿试用资料，八题单独施测和本地效度尚待验证。"
+        },
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "用于学生个人反思本门课的课堂经历。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "Fraser, B. J. (2023). The Evolution of the Field of Learning Environments Research. Education Sciences, 13(3), 257. https://doi.org/10.3390/educsci13030257. Appendix A, Table A1, pp. 7–8.",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "本工作译本沿用 Fraser 2023 附录 A 的 56 题题序和原版五档。数字施测说明及齐答均分为项目描述性设计。独立的理想课堂版和中国样本 52 题验证版另存。简体工作译本处于试用阶段。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "wihic56_actual_zh_cn_working_translation-1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 144,
+        "maxExclusive": 192
+      },
+      "grades": [
+        "7",
+        "8",
+        "9"
+      ]
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "wihic56_actual_zh_cn_working_translation-1.0.0",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": true,
+        "educationalContent": false
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": true,
+        "educationalContent": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "scoreDerivedLabels": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "scoreDerivedLabels": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "educationalContent": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "wihic56_actual_zh_cn_working_translation-1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "© Barry J. Fraser 2023, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Appendix A, Table A1 (pp. 7–8), https://doi.org/10.3390/educsci13030257. This project bundles the 56 original actual-class item positions in one digital edition, retains Appendix A anchors and existing project descriptive means, supplies original educational feedback and offers an independent Simplified Chinese working translation. No publisher layout, photographs, logos or participant data are reproduced."
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "课堂体验 WIHIC｜实际课堂 56 题简体中文试用版",
+        "citation": "Fraser, B. J. (2023). The Evolution of the Field of Learning Environments Research. Education Sciences, 13(3), 257. https://doi.org/10.3390/educsci13030257. Appendix A, Table A1, pp. 7–8.",
+        "url": "https://www.mdpi.com/2227-7102/13/3/257",
+        "publicationYear": 2023
+      },
+      "license": {
+        "status": "verified",
+        "redistribution": "allowed",
+        "note": "© Barry J. Fraser 2023, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Appendix A, Table A1 (pp. 7–8), https://doi.org/10.3390/educsci13030257. This project bundles the 56 original actual-class item positions in one digital edition, retains Appendix A anchors and existing project descriptive means, supplies original educational feedback and offers an independent Simplified Chinese working translation. No publisher layout, photographs, logos or participant data are reproduced."
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "appendix_a_frequency",
+          "options": [
+            {
+              "value": "1",
+              "label": "几乎从不",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "很少",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "有时",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "经常",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "几乎总是",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "WIHIC01",
+          "content": "我在这个班和同学交朋友。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC02",
+          "content": "我认识这个班的其他同学。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC03",
+          "content": "我对这个班的同学很友好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC04",
+          "content": "这个班的同学是我的朋友。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC05",
+          "content": "我能和这个班的其他同学合作得很好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC06",
+          "content": "这个班有同学在学习任务上遇到困难时，我会帮助他们。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC07",
+          "content": "这个班的同学喜欢我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC08",
+          "content": "在这个班，我会得到其他同学的帮助。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC09",
+          "content": "老师会关心我这个人。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC10",
+          "content": "老师会特意花心思帮助我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC11",
+          "content": "老师会顾及我的感受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC12",
+          "content": "我在学习任务上遇到困难时，老师会帮助我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC13",
+          "content": "老师会和我交谈。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC14",
+          "content": "老师想了解我遇到的问题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC15",
+          "content": "老师会在教室里走动，和我交谈。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC16",
+          "content": "老师提出的问题能帮助我理解学习内容。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC17",
+          "content": "我在课堂上讨论想法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC18",
+          "content": "我在课堂讨论时发表看法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC19",
+          "content": "老师会向我提问。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC20",
+          "content": "课堂讨论会采用我的想法和建议。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC21",
+          "content": "我会向老师提问。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC22",
+          "content": "我向其他同学解释自己的想法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC23",
+          "content": "同学们会和我讨论怎样着手解决问题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC24",
+          "content": "有人会请我解释自己是怎样解决问题的。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC25",
+          "content": "我通过探究来检验自己的想法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC26",
+          "content": "有人会请我想一想，有哪些证据支持某种说法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC27",
+          "content": "我通过探究回答讨论中出现的问题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 26,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC28",
+          "content": "我解释不同说法、示意图和图表的含义。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 27,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC29",
+          "content": "我通过探究回答自己感到困惑的问题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 28,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC30",
+          "content": "我通过探究回答老师提出的问题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 29,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC31",
+          "content": "我通过开展探究找出问题的答案。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 30,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC32",
+          "content": "我用自己在探究中获得的信息解决问题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 31,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC33",
+          "content": "完成一定量的学习任务对我很重要。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 32,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC34",
+          "content": "我完成的任务量和自己原先打算的一样多。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 33,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC35",
+          "content": "我知道这门课的目标是什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 34,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC36",
+          "content": "我准备好准时开始上这门课。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 35,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC37",
+          "content": "我知道自己想在这门课上完成什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 36,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC38",
+          "content": "上这门课时，我会集中注意力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 37,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC39",
+          "content": "我努力弄懂这门课的学习任务。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 38,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC40",
+          "content": "我知道自己需要完成多少学习任务。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 39,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC41",
+          "content": "做作业时，我和其他同学合作。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 40,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC42",
+          "content": "做作业时，我把自己的书和资料与其他同学共享。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 41,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC43",
+          "content": "在这门课上做小组任务时，组员之间会配合。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 42,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC44",
+          "content": "在这门课上，我和其他同学一起做项目。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 43,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC45",
+          "content": "在这门课上，我向其他同学学习。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 44,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC46",
+          "content": "在这门课上，我和其他同学一起完成学习任务。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 45,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC47",
+          "content": "我和其他同学合作开展课堂活动。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 46,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC48",
+          "content": "同学们会和我一起努力，实现课堂学习目标。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 47,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC49",
+          "content": "老师对我的问题和其他同学的问题同样关注。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 48,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC50",
+          "content": "我从老师那里得到的帮助和其他同学一样多。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 49,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC51",
+          "content": "我在这门课上和其他同学有同样的发言权。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 50,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC52",
+          "content": "在这门课上，我受到的对待和其他同学一样。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 51,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC53",
+          "content": "我得到老师的鼓励和其他同学一样多。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 52,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC54",
+          "content": "我和其他同学有同样的机会参与课堂讨论并发表意见。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 53,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC55",
+          "content": "我的作业获得的表扬和其他同学的作业一样多。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 54,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC56",
+          "content": "我和其他同学有同样的机会回答问题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 55,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "WIHIC01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC26",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC28",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC30",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC31",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC32",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC33",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC34",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC35",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC36",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC37",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC38",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC39",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC40",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC41",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC42",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC43",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC44",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC45",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC46",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC47",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC48",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC49",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC50",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC51",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC52",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC53",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC54",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC55",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC56",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "student_cohesiveness",
+            "type": "dimension",
+            "label": "同学凝聚（八题平均）",
+            "description": "八题等权计分，范围 1 到 5。分数表示所述课堂体验的频率，需答全八题才计算。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC08",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "teacher_support",
+            "type": "dimension",
+            "label": "教师支持（八题平均）",
+            "description": "八题等权计分，范围 1 到 5。分数表示所述课堂体验的频率，需答全八题才计算。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC16",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "involvement",
+            "type": "dimension",
+            "label": "课堂参与（八题平均）",
+            "description": "八题等权计分，范围 1 到 5。分数表示所述课堂体验的频率，需答全八题才计算。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC24",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "investigation",
+            "type": "dimension",
+            "label": "探究活动（八题平均）",
+            "description": "八题等权计分，范围 1 到 5。分数表示所述课堂体验的频率，需答全八题才计算。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC31",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC32",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "task_orientation",
+            "type": "dimension",
+            "label": "任务导向（八题平均）",
+            "description": "八题等权计分，范围 1 到 5。分数表示所述课堂体验的频率，需答全八题才计算。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC33",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC34",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC35",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC36",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC37",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC38",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC39",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC40",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "cooperation",
+            "type": "dimension",
+            "label": "同伴合作（八题平均）",
+            "description": "八题等权计分，范围 1 到 5。分数表示所述课堂体验的频率，需答全八题才计算。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC41",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC42",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC43",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC44",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC45",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC46",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC47",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC48",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "equity",
+            "type": "dimension",
+            "label": "课堂公平（八题平均）",
+            "description": "八题等权计分，范围 1 到 5。分数表示所述课堂体验的频率，需答全八题才计算。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC49",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC50",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC51",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC52",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC53",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC54",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC55",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC56",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0",
+        "primaryScoreKeys": [
+          "student_cohesiveness",
+          "teacher_support",
+          "involvement",
+          "investigation",
+          "task_orientation",
+          "cooperation",
+          "equity"
+        ],
+        "scoreOrder": [
+          "student_cohesiveness",
+          "teacher_support",
+          "involvement",
+          "investigation",
+          "task_orientation",
+          "cooperation",
+          "equity"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "student_cohesiveness",
+            "headline": "熟悉感从一次小互助开始",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "一次小组活动里，有人第一次主动把笔记借给你。下次遇到难题，你也问了一句“要不要一起看看？”班里的熟悉感、友好和互助，常常就是这样一点点长出来的。\n\n这组回答记录了你在这门课里与同学熟悉、友好相处、一起做事及相互帮忙的经历。有些人和少数同学慢慢熟悉，有些人在更多活动中容易找到伙伴。参与机会也会随着座位、活动和分组安排改变。\n\n借一张笔记、一起检查一个答案，都能给还不熟的同学一个自然的接触机会。座位、活动类型和分组都可能改变这种感觉。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "挑一个低压力的小合作，例如课前交换一个问题，或课后邀请同桌一起对一题答案。留意哪种互动最容易继续。"
+              },
+              {
+                "category": "support",
+                "text": "若你经常找不到可以合作或求助的同学，可以把遇到的具体情况告诉一位可信任的老师，请他帮你找到更容易加入的活动。"
+              }
+            ],
+            "scoreLabel": "同学凝聚（1–5 平均）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "teacher_support",
+            "headline": "说清卡在哪里，才容易得到帮助",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "有时老师走到桌边问一句“你做到哪一步了？”，学生才把自己卡住的地方讲清楚。一次能继续做下去的对话，可能比一句笼统的“再想想”更有帮助。\n\n这组回答关注你是否经常从这门课的老师那里感受到关心、交流与帮助。有人容易在全班讨论时获得支持，也有人更适合用课后交流、纸条或作业反馈说清需要。\n\n同一句“不会做”，背后可能是看不懂要求，也可能是不知道手里哪条线索能用。一个具体问题通常更容易得到具体帮助。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "向老师求助时，试着说出已做的一步、卡住的一处和想核对的一件事。你也可以用便条或课后对话表达。"
+              },
+              {
+                "category": "support",
+                "text": "如果有一段时间难以开口或得不到需要的帮助，可以找一位可信任的成年人，一起商量可行的求助途径。"
+              }
+            ],
+            "scoreLabel": "教师支持（1–5 平均）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "involvement",
+            "headline": "找到自己愿意进入讨论的方式",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "课堂讨论里，有人马上举手，有人先写两笔，等同桌问起来才把理由讲清楚。当课堂能接住这些不同的表达方式，更多想法才有机会进入讨论。\n\n这组回答描述自己在这门课里提问、表达、被问到和交流解题思路的机会。发言和讨论的多少，也受活动方式、准备时间及老师同学是否给予回应影响。\n\n有的人先讲，有的人需要动笔，还有的人等同桌问一句才说清理由。有机会选方式，可以让不同想法都留在课堂里。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "下次讨论前先记下一句话。如果不想当场举手，可以在同伴交流时讲出来，或把它放进离场反馈。"
+              },
+              {
+                "category": "support",
+                "text": "如果口头发言让你紧张，可以问老师是否能先在同伴讨论或书面反馈里表达。"
+              }
+            ],
+            "scoreLabel": "课堂参与（1–5 平均）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "investigation",
+            "headline": "有了依据，观点才能一起讨论",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "两个人对图里的趋势有不同看法。把横轴纵轴说清楚，再找一个实际点来对照，争论就有了可以一起检查的依据。探究往往从这样的一小步开始。\n\n这组回答关注这门课是否常给你机会提出问题、检查证据、解释图表和动手验证。课堂主题和任务安排会影响这些机会的多少。\n\n看到图里两个人的结论不一样，可以回到同一条数据或同一次观察。能指出一条证据，会让想法更容易被别人理解。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "这周遇到一个要验证的说法，先写“什么能让我改变看法”，再和同伴决定可以查哪一个数据或做哪一次观察。"
+              },
+              {
+                "category": "support",
+                "text": "如果需要材料或不知道可以怎么查，先和同伴或老师讨论一条在现有条件下可行的验证办法。"
+              }
+            ],
+            "scoreLabel": "探究活动（1–5 平均）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "task_orientation",
+            "headline": "从认得出的第一步开始",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "翻开作业页面时，全部要求混在一起，容易不知道从哪开始。给自己写下“先读一遍材料，再圈出题目要求”这样的第一步，任务就变得更容易着手。\n\n这组回答关注你在这门课里是否常知道目标和任务量，能否做好准备、集中注意并按计划完成。遇到陌生内容或要求不清时，感受也会变化。\n\n清楚自己该做到哪里，开始就会容易一点。有时困难来自题目的要求太多，也可能来自活动时间不够。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "把近期一个任务分成“先做、再做、交前检查”三步，如果仍不确定，给老师看你写下的第一步并请对方确认。"
+              },
+              {
+                "category": "support",
+                "text": "如果经常不清楚要求，带一个具体例子向老师确认第一步和提交前要检查的地方。"
+              }
+            ],
+            "scoreLabel": "任务导向（1–5 平均）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "cooperation",
+            "headline": "分工以后，记得把想法拼起来",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "小组里一个人查资料、一个人画图、另一个人想到了反例。等每个人都说清楚自己的发现，作品就有机会融合不同的思路。\n\n这组回答描述你在作业、课堂活动和项目里与同学一起做事、分享资源、互相学习的经历。分到一组只是开始，大家能否一起解决问题，还受任务设计和角色安排影响。\n\n小组中有人的草图、有人的观察和别人的反例。互相说一遍各自为什么这样做，作品才更容易把几个人的发现连起来。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "下次小组活动留一分钟，请每个人说一句自己的发现和一句仍想问的问题，然后再决定怎样合到一起。"
+              },
+              {
+                "category": "support",
+                "text": "如果分工容易落在一两个人身上，可以请老师帮助换一种分配角色或交流的方式。"
+              }
+            ],
+            "scoreLabel": "同伴合作（1–5 平均）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "equity",
+            "headline": "看看身边有哪些发言机会",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "有人很快喊出答案时，其他人还在想。后来老师留了一小段时间给大家写下想法，再邀请不同位置的同学说一说。一个安排的改变，能让更多人有机会被听见。\n\n这组回答描述你感觉自己在这门课上获得的提问、答题、帮助和鼓励的机会，与其他同学是否相当。反复遇到类似情形值得和可信任的成年人谈一谈。\n\n当课堂留出一点等候时间，原来还在想的同学也可能愿意说一说。你能从老师怎样邀请、回应和支持人来观察课堂里的公平机会。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "挑一个让你感觉被听见或没来得及表达的场景，记下谁做了什么。需要帮助时，带着这一个例子找可信任的老师。"
+              },
+              {
+                "category": "support",
+                "text": "如果你反复觉得没有机会被听见，可以选择一位在校可信任的成年人，私下说一个例子或写下来。不需要独自想办法解决。"
+              }
+            ],
+            "scoreLabel": "课堂公平（1–5 平均）",
+            "provisional": true
+          }
+        ],
+        "limitations": [
+          "原五档频次按 1–5 记录，七个分项各有 8 题，分别使用答全后的等权原分均值。报告只呈现分项课堂体验，不设总分、常模或教师等级。",
+          "本工作译本沿用 Fraser 2023 附录 A 的 56 题题序和原版五档。数字施测说明及齐答均分为项目描述性设计。独立的理想课堂版和中国样本 52 题验证版另存。简体工作译本处于试用阶段。",
+          "挑一堂还记得细节的课，写下一个让你愿意参与的时刻，再写下一件想改变的事。如果一个人不容易处理，可以带着具体例子和信任的大人商量。"
+        ],
+        "disclaimer": "同一节课，有的同学很快开口，有的同学要等找到自己的位置才愿意参与。想起最近一堂课，看看什么时候你愿意提问、和同伴一起做事，或者能放心求助。七个方面的反馈可以帮你找到值得保留的课堂安排，也帮你想清楚下次希望发生什么。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      },
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "wihic56_actual_zh_cn_working_translation",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "all-low",
+        "answers": [
+          {
+            "itemCode": "WIHIC01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC12",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC13",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC14",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC15",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC16",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC17",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC18",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC19",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC20",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC21",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC22",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC23",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC24",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC25",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC26",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC27",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC28",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC29",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC30",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC31",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC32",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC33",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC34",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC35",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC36",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC37",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC38",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC39",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC40",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC41",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC42",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC43",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC44",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC45",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC46",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC47",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC48",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC49",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC50",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC51",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC52",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC53",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC54",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC55",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC56",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "student_cohesiveness": 1.0,
+            "teacher_support": 1.0,
+            "involvement": 1.0,
+            "investigation": 1.0,
+            "task_orientation": 1.0,
+            "cooperation": 1.0,
+            "equity": 1.0
+          },
+          "totalScoreKeys": [
+            "student_cohesiveness",
+            "teacher_support",
+            "involvement",
+            "investigation",
+            "task_orientation",
+            "cooperation",
+            "equity"
+          ]
+        }
+      },
+      {
+        "name": "all-high",
+        "answers": [
+          {
+            "itemCode": "WIHIC01",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC03",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC04",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC06",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC07",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC08",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC09",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC10",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC11",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC12",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC13",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC14",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC15",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC16",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC17",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC18",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC19",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC20",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC21",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC22",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC23",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC24",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC25",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC26",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC27",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC28",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC29",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC30",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC31",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC32",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC33",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC34",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC35",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC36",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC37",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC38",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC39",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC40",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC41",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC42",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC43",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC44",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC45",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC46",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC47",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC48",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC49",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC50",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC51",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC52",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC53",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC54",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC55",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC56",
+            "responseValue": "5"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "student_cohesiveness": 5.0,
+            "teacher_support": 5.0,
+            "involvement": 5.0,
+            "investigation": 5.0,
+            "task_orientation": 5.0,
+            "cooperation": 5.0,
+            "equity": 5.0
+          },
+          "totalScoreKeys": [
+            "student_cohesiveness",
+            "teacher_support",
+            "involvement",
+            "investigation",
+            "task_orientation",
+            "cooperation",
+            "equity"
+          ]
+        }
+      },
+      {
+        "name": "mixed-by-position",
+        "answers": [
+          {
+            "itemCode": "WIHIC01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC02",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC07",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC08",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC09",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC10",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC12",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC13",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC14",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC15",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC16",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC17",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC18",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC19",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC20",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC21",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC22",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC23",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC24",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC25",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC26",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC27",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC28",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC29",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC30",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC31",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC32",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC33",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC34",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC35",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC36",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC37",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC38",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC39",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC40",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC41",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC42",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC43",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC44",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC45",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC46",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC47",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC48",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC49",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC50",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC51",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC52",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC53",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC54",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC55",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC56",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "student_cohesiveness": 2.625,
+            "teacher_support": 3.125,
+            "involvement": 3.0,
+            "investigation": 2.875,
+            "task_orientation": 3.375,
+            "cooperation": 2.625,
+            "equity": 3.125
+          },
+          "totalScoreKeys": [
+            "student_cohesiveness",
+            "teacher_support",
+            "involvement",
+            "investigation",
+            "task_orientation",
+            "cooperation",
+            "equity"
+          ]
+        }
+      }
+    ]
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请想一想你现在评价的这门课里实际发生过什么。每题请选择最符合自己经历的一个频率，从「几乎从不」到「几乎总是」。答案没有对错，请根据自己的经历作答。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "https://doi.org/10.3390/educsci13030257"
+  },
+  "educationApplicability": {
+    "schemaVersion": 1,
+    "administrations": [
+      {
+        "population": "STUDENT",
+        "responseMode": "SELF"
+      }
+    ]
+  }
+}

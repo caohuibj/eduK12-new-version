@@ -1,0 +1,157 @@
+{
+  "toolKey": "dmee_class_t_learning_environment_teacher_self_en",
+  "contentVersion": "1.1.0",
+  "version": "1.1.0-item-frequency-illustrated",
+  "parameterVersion": "default",
+  "title": "Make it easier to say “I’m stuck”",
+  "report": {
+    "reportVersion": "1.1.0-item-frequency-illustrated",
+    "primaryScoreKeys": [
+      "dmee_frequency_39",
+      "dmee_frequency_40",
+      "dmee_frequency_41",
+      "dmee_frequency_42"
+    ],
+    "scoreOrder": [
+      "dmee_frequency_39",
+      "dmee_frequency_40",
+      "dmee_frequency_41",
+      "dmee_frequency_42"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "dmee_frequency_39",
+        "headline": "Item 39 · I make sure that every pupil participates in the lesson/activity.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_40",
+        "headline": "Item 40 · I give positive feedback to the students.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_41",
+        "headline": "Item 41 · The classroom atmosphere is calm and serene.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_42",
+        "headline": "Item 42 · I encourage students to tell me when they don't understand something.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      }
+    ],
+    "limitations": [
+      "The original seven categories are: 1 never, 2 rarely, 3 sometimes, 4 regularly, 5 frequently, 6 very frequently, 7 systematically. Unanswered items stay blank.",
+      "Original research used the French questionnaire. This edition presents the author’s English wording and source frequency codes. The study’s ESEM factor scores and cross-language equivalence are outside this package."
+    ],
+    "disclaimer": "For teacher reflection. Practice frequency describes your report of a practice rather than teaching quality or student outcomes.",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "en"
+    },
+    "artworkKey": "dmee_class_t_learning_environment_teacher_self_en/1.1.0/1.1.0-item-frequency-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-item-frequency-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "Make it easier to say “I’m stuck”",
+    "artworkKey": "dmee_class_t_learning_environment_teacher_self_en/1.1.0/1.1.0-item-frequency-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "A useful classroom routine can make it easier to reveal confusion early. Look for one moment when learners can ask for support without drawing unwanted attention."
+      },
+      {
+        "type": "TEXT",
+        "text": "The original seven categories are: 1 never, 2 rarely, 3 sometimes, 4 regularly, 5 frequently, 6 very frequently, 7 systematically. Unanswered items stay blank."
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_39",
+        "label": "Item 39 · I make sure that every pupil participates in the lesson/activity.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_40",
+        "label": "Item 40 · I give positive feedback to the students.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_41",
+        "label": "Item 41 · The classroom atmosphere is calm and serene.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_42",
+        "label": "Item 42 · I encourage students to tell me when they don't understand something.",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "Try a quiet way for everyone to share one point of confusion, such as a folded note or an end-of-lesson prompt. Use what you learn to choose one next step."
+      }
+    ],
+    "limitations": [
+      "Original research used the French questionnaire. This edition presents the author’s English wording and source frequency codes. The study’s ESEM factor scores and cross-language equivalence are outside this package."
+    ],
+    "disclaimer": "For teacher reflection. Practice frequency describes your report of a practice rather than teaching quality or student outcomes."
+  }
+}

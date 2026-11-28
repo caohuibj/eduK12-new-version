@@ -1,0 +1,208 @@
+{
+  "toolKey": "dmee_class_t_structuring_teacher_self_zh_cn_frequency",
+  "contentVersion": "1.0.0",
+  "version": "1.1.0-item-frequency-illustrated",
+  "parameterVersion": "default",
+  "title": "让活动之间的线索接得上",
+  "report": {
+    "reportVersion": "1.1.0-item-frequency-illustrated",
+    "primaryScoreKeys": [
+      "dmee_frequency_09",
+      "dmee_frequency_10",
+      "dmee_frequency_11",
+      "dmee_frequency_12",
+      "dmee_frequency_13",
+      "dmee_frequency_14",
+      "dmee_frequency_15"
+    ],
+    "scoreOrder": [
+      "dmee_frequency_09",
+      "dmee_frequency_10",
+      "dmee_frequency_11",
+      "dmee_frequency_12",
+      "dmee_frequency_13",
+      "dmee_frequency_14",
+      "dmee_frequency_15"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "dmee_frequency_09",
+        "headline": "原题 9 · 在一节课或一项活动开始时，我会简要回顾上一节课或上一次活动的内容。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_10",
+        "headline": "原题 10 · 我会说明给学生安排的不同活动之间有什么联系。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_11",
+        "headline": "原题 11 · 我会引导学生关注这节课或这项活动的重点。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_12",
+        "headline": "原题 12 · 在一节课或一项活动结束时，我会总结已经学过或练习过的内容。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_13",
+        "headline": "原题 13 · 学生会把当前的课程或活动与先前的课程或活动联系起来。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_14",
+        "headline": "原题 14 · 学生能够重新讲清上一节课或上一次活动进行了什么。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_15",
+        "headline": "原题 15 · 在一节课或一项活动结束时，学生会总结他们已经学过或练习过的内容。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      }
+    ],
+    "limitations": [
+      "原版七档的数字按原顺序显示：1 从不、2 很少、3 有时、4 定期、5 经常、6 非常经常、7 一贯如此。留空的题保留为缺失。",
+      "题文与作者原档对应，报告只展示已选原始类别；原研究法文施测，ESEM 分数、独立题组和中文字词的等值尚待检验。"
+    ],
+    "disclaimer": "供教师反思。频次记录与教学质量、能力或学生成效各有含义。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "dmee_class_t_structuring_teacher_self_zh_cn_frequency/1.0.0/1.1.0-item-frequency-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-item-frequency-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "让活动之间的线索接得上",
+    "artworkKey": "dmee_class_t_structuring_teacher_self_zh_cn_frequency/1.0.0/1.1.0-item-frequency-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "一节课可能有很多好活动，学生仍需要看见它们前后如何连接。这个分组记录你怎样提醒已有知识、梳理新内容，并把活动收束成能带走的线索。"
+      },
+      {
+        "type": "TEXT",
+        "text": "原版七档的数字按原顺序显示：1 从不、2 很少、3 有时、4 定期、5 经常、6 非常经常、7 一贯如此。留空的题保留为缺失。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_09",
+        "label": "原题 9 · 在一节课或一项活动开始时，我会简要回顾上一节课或上一次活动的内容。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_10",
+        "label": "原题 10 · 我会说明给学生安排的不同活动之间有什么联系。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_11",
+        "label": "原题 11 · 我会引导学生关注这节课或这项活动的重点。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_12",
+        "label": "原题 12 · 在一节课或一项活动结束时，我会总结已经学过或练习过的内容。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_13",
+        "label": "原题 13 · 学生会把当前的课程或活动与先前的课程或活动联系起来。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_14",
+        "label": "原题 14 · 学生能够重新讲清上一节课或上一次活动进行了什么。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_15",
+        "label": "原题 15 · 在一节课或一项活动结束时，学生会总结他们已经学过或练习过的内容。",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "把上一节课的一条结论贴在本次任务旁，开始时请学生指出用到哪一部分。结尾只留一句提示，让他们补全两者之间的关系，再决定下一次需要回顾什么。"
+      }
+    ],
+    "limitations": [
+      "题文与作者原档对应，报告只展示已选原始类别；原研究法文施测，ESEM 分数、独立题组和中文字词的等值尚待检验。"
+    ],
+    "disclaimer": "供教师反思。频次记录与教学质量、能力或学生成效各有含义。"
+  }
+}

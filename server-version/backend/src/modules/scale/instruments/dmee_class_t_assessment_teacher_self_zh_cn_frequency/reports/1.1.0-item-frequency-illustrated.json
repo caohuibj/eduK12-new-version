@@ -1,0 +1,276 @@
+{
+  "toolKey": "dmee_class_t_assessment_teacher_self_zh_cn_frequency",
+  "contentVersion": "1.0.0",
+  "version": "1.1.0-item-frequency-illustrated",
+  "parameterVersion": "default",
+  "title": "从学习证据决定下一步",
+  "report": {
+    "reportVersion": "1.1.0-item-frequency-illustrated",
+    "primaryScoreKeys": [
+      "dmee_frequency_45",
+      "dmee_frequency_46",
+      "dmee_frequency_47",
+      "dmee_frequency_48",
+      "dmee_frequency_49",
+      "dmee_frequency_50",
+      "dmee_frequency_51",
+      "dmee_frequency_52",
+      "dmee_frequency_53",
+      "dmee_frequency_54",
+      "dmee_frequency_55"
+    ],
+    "scoreOrder": [
+      "dmee_frequency_45",
+      "dmee_frequency_46",
+      "dmee_frequency_47",
+      "dmee_frequency_48",
+      "dmee_frequency_49",
+      "dmee_frequency_50",
+      "dmee_frequency_51",
+      "dmee_frequency_52",
+      "dmee_frequency_53",
+      "dmee_frequency_54",
+      "dmee_frequency_55"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "dmee_frequency_45",
+        "headline": "原题 45 · 我的评估确实能帮助学生改进接下来的学习。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_46",
+        "headline": "原题 46 · 我会分析学生在评估中最常犯的错误，准确判断全班或部分学生首先需要练习什么。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_47",
+        "headline": "原题 47 · 学生在课堂上完成一项具体任务时，我会观察他们，并直接就他们的表现给出反馈。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_48",
+        "headline": "原题 48 · 每次评估后，我会向学生反馈哪些内容已经掌握得好，哪些方面还需要继续努力。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_49",
+        "headline": "原题 49 · 每次评估后，我会为遇到困难的学生补充讲解。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_50",
+        "headline": "原题 50 · 每次评估后，我会为遇到困难的学生设计改进活动，安排具体的纠正步骤。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_51",
+        "headline": "原题 51 · 我会按照每位学生的学习水平调整评估，例如提出不同的问题或调整我对作答的要求。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_52",
+        "headline": "原题 52 · 我会评估基础相对薄弱的学生取得了哪些进步。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_53",
+        "headline": "原题 53 · 我会分析有关学生学业进步的数据。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_54",
+        "headline": "原题 54 · 我会评估自己的教学做法是否有效，例如持续查看学生的学习成果和取得的进步。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_55",
+        "headline": "原题 55 · 我会根据收集到的学生能力数据，决定教学中需要作哪些调整。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      }
+    ],
+    "limitations": [
+      "原版七档的数字按原顺序显示：1 从不、2 很少、3 有时、4 定期、5 经常、6 非常经常、7 一贯如此。留空的题保留为缺失。",
+      "题文与作者原档对应，报告只展示已选原始类别；原研究法文施测，ESEM 分数、独立题组和中文字词的等值尚待检验。"
+    ],
+    "disclaimer": "供教师反思。频次记录与教学质量、能力或学生成效各有含义。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "dmee_class_t_assessment_teacher_self_zh_cn_frequency/1.0.0/1.1.0-item-frequency-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-item-frequency-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "从学习证据决定下一步",
+    "artworkKey": "dmee_class_t_assessment_teacher_self_zh_cn_frequency/1.0.0/1.1.0-item-frequency-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "评价可以成为下一次讲解、练习或支持的依据。这个分组记录你怎样收集线索、判断学生理解到哪里，并用反馈帮助他们继续向前。"
+      },
+      {
+        "type": "TEXT",
+        "text": "原版七档的数字按原顺序显示：1 从不、2 很少、3 有时、4 定期、5 经常、6 非常经常、7 一贯如此。留空的题保留为缺失。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_45",
+        "label": "原题 45 · 我的评估确实能帮助学生改进接下来的学习。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_46",
+        "label": "原题 46 · 我会分析学生在评估中最常犯的错误，准确判断全班或部分学生首先需要练习什么。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_47",
+        "label": "原题 47 · 学生在课堂上完成一项具体任务时，我会观察他们，并直接就他们的表现给出反馈。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_48",
+        "label": "原题 48 · 每次评估后，我会向学生反馈哪些内容已经掌握得好，哪些方面还需要继续努力。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_49",
+        "label": "原题 49 · 每次评估后，我会为遇到困难的学生补充讲解。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_50",
+        "label": "原题 50 · 每次评估后，我会为遇到困难的学生设计改进活动，安排具体的纠正步骤。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_51",
+        "label": "原题 51 · 我会按照每位学生的学习水平调整评估，例如提出不同的问题或调整我对作答的要求。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_52",
+        "label": "原题 52 · 我会评估基础相对薄弱的学生取得了哪些进步。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_53",
+        "label": "原题 53 · 我会分析有关学生学业进步的数据。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_54",
+        "label": "原题 54 · 我会评估自己的教学做法是否有效，例如持续查看学生的学习成果和取得的进步。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_55",
+        "label": "原题 55 · 我会根据收集到的学生能力数据，决定教学中需要作哪些调整。",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "选一份匿名学生作品，只关注与本课目标有关的一条证据。写下一项具体的下一步提示，下次练习后再看需要继续支持还是可以放手。避免用作业印象或单次表现代替整体了解。"
+      }
+    ],
+    "limitations": [
+      "题文与作者原档对应，报告只展示已选原始类别；原研究法文施测，ESEM 分数、独立题组和中文字词的等值尚待检验。"
+    ],
+    "disclaimer": "供教师反思。频次记录与教学质量、能力或学生成效各有含义。"
+  }
+}

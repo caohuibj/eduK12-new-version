@@ -1,0 +1,276 @@
+{
+  "toolKey": "dmee_class_t_assessment_teacher_self_en",
+  "contentVersion": "1.1.0",
+  "version": "1.1.0-item-frequency-illustrated",
+  "parameterVersion": "default",
+  "title": "Use evidence to choose one next move",
+  "report": {
+    "reportVersion": "1.1.0-item-frequency-illustrated",
+    "primaryScoreKeys": [
+      "dmee_frequency_45",
+      "dmee_frequency_46",
+      "dmee_frequency_47",
+      "dmee_frequency_48",
+      "dmee_frequency_49",
+      "dmee_frequency_50",
+      "dmee_frequency_51",
+      "dmee_frequency_52",
+      "dmee_frequency_53",
+      "dmee_frequency_54",
+      "dmee_frequency_55"
+    ],
+    "scoreOrder": [
+      "dmee_frequency_45",
+      "dmee_frequency_46",
+      "dmee_frequency_47",
+      "dmee_frequency_48",
+      "dmee_frequency_49",
+      "dmee_frequency_50",
+      "dmee_frequency_51",
+      "dmee_frequency_52",
+      "dmee_frequency_53",
+      "dmee_frequency_54",
+      "dmee_frequency_55"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "dmee_frequency_45",
+        "headline": "Item 45 · My assessments are truly formative for the students.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_46",
+        "headline": "Item 46 · I analyze the most common mistakes made during assessments in order to identify precisely what needs to be worked on as a priority with all or some of the students.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_47",
+        "headline": "Item 47 · I observe the students while they are doing a particular task in class and give them direct feedback on their work.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_48",
+        "headline": "Item 48 · After each assessment, I provide feedback to the students on which aspects they have mastered well and on which aspects they need to make further efforts.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_49",
+        "headline": "Item 49 · After each assessment, I give additional explanations to students who are struggling.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_50",
+        "headline": "Item 50 · After each assessment, I design remedial activities (set up a corrective procedure) for students in difficulty.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_51",
+        "headline": "Item 51 · I adapt evaluations to match students’ abilities (by proposing different questions or by modulating my level of requirement).",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_52",
+        "headline": "Item 52 · I assess the progress of weak students.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_53",
+        "headline": "Item 53 · I analyze data about students' academic progress.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_54",
+        "headline": "Item 54 · I evaluate the effectiveness of teaching adjustments (e.g. monitor subsequent achievement and progress).",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_55",
+        "headline": "Item 55 · I use students’ data to make decisions about teaching adjustments.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      }
+    ],
+    "limitations": [
+      "The original seven categories are: 1 never, 2 rarely, 3 sometimes, 4 regularly, 5 frequently, 6 very frequently, 7 systematically. Unanswered items stay blank.",
+      "Original research used the French questionnaire. This edition presents the author’s English wording and source frequency codes. The study’s ESEM factor scores and cross-language equivalence are outside this package."
+    ],
+    "disclaimer": "For teacher reflection. Practice frequency describes your report of a practice rather than teaching quality or student outcomes.",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "en"
+    },
+    "artworkKey": "dmee_class_t_assessment_teacher_self_en/1.1.0/1.1.0-item-frequency-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-item-frequency-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "Use evidence to choose one next move",
+    "artworkKey": "dmee_class_t_assessment_teacher_self_en/1.1.0/1.1.0-item-frequency-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "A student work sample has value when it helps you decide what to do next. Use this record to notice how often you ask for evidence of understanding and how you respond to it."
+      },
+      {
+        "type": "TEXT",
+        "text": "The original seven categories are: 1 never, 2 rarely, 3 sometimes, 4 regularly, 5 frequently, 6 very frequently, 7 systematically. Unanswered items stay blank."
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_45",
+        "label": "Item 45 · My assessments are truly formative for the students.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_46",
+        "label": "Item 46 · I analyze the most common mistakes made during assessments in order to identify precisely what needs to be worked on as a priority with all or some of the students.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_47",
+        "label": "Item 47 · I observe the students while they are doing a particular task in class and give them direct feedback on their work.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_48",
+        "label": "Item 48 · After each assessment, I provide feedback to the students on which aspects they have mastered well and on which aspects they need to make further efforts.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_49",
+        "label": "Item 49 · After each assessment, I give additional explanations to students who are struggling.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_50",
+        "label": "Item 50 · After each assessment, I design remedial activities (set up a corrective procedure) for students in difficulty.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_51",
+        "label": "Item 51 · I adapt evaluations to match students’ abilities (by proposing different questions or by modulating my level of requirement).",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_52",
+        "label": "Item 52 · I assess the progress of weak students.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_53",
+        "label": "Item 53 · I analyze data about students' academic progress.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_54",
+        "label": "Item 54 · I evaluate the effectiveness of teaching adjustments (e.g. monitor subsequent achievement and progress).",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_55",
+        "label": "Item 55 · I use students’ data to make decisions about teaching adjustments.",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "Collect a short explanation or example from everyone on the same goal. Read a few answers to see what changed and choose whether to revisit, extend, or practise the idea."
+      }
+    ],
+    "limitations": [
+      "Original research used the French questionnaire. This edition presents the author’s English wording and source frequency codes. The study’s ESEM factor scores and cross-language equivalence are outside this package."
+    ],
+    "disclaimer": "For teacher reflection. Practice frequency describes your report of a practice rather than teaching quality or student outcomes."
+  }
+}

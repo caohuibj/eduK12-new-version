@@ -1,0 +1,99 @@
+{
+  "toolKey": "cdrisc2_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-descriptive-illustrated",
+  "title": "变化来了，先找一件今天能做的事",
+  "report": {
+    "reportVersion": "1.1.0-descriptive-illustrated",
+    "artworkKey": "cdrisc2_zh_cn/1.0.0/1.1.0-descriptive-illustrated",
+    "primaryScoreKeys": [
+      "resilience"
+    ],
+    "scoreOrder": [
+      "resilience"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "resilience",
+        "headline": "给自己一个可以重新开始的小动作",
+        "summary": "遇到变化，生活的节奏可能一下子被打乱。有人会重列今天的安排，有人先和熟悉的人说说发生了什么。对照过去一个月，想一次你找到办法接回日常的经历，也想一想当时谁或什么帮了你。",
+        "source": {
+          "type": "score_only"
+        },
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "挑一件今天可以做的小事，比如把明天最急的一项记下来，或向一位信任的人提一个具体请求。恢复的节奏会随事情和支持条件变化。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这里描述的是过去一个月你感受到的适应与恢复体验。两道题能帮助开启一次回顾。也可以一起看看最近发生了什么、你获得了什么支持。",
+      "时间、睡眠、环境和身边的帮助，都可能影响当下的体验。报告保留 0–8 原分。"
+    ],
+    "disclaimer": "供研究和个人回顾。两题结果不足以用于诊断、风险筛查或人员选择。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-descriptive-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "变化来了，先找一件今天能做的事",
+    "artworkKey": "cdrisc2_zh_cn/1.0.0/1.1.0-descriptive-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "给自己一个可以重新开始的小动作\n\n遇到变化，生活的节奏可能一下子被打乱。有人会重列今天的安排，有人先和熟悉的人说说发生了什么。对照过去一个月，想一次你找到办法接回日常的经历，也想一想当时谁或什么帮了你。\n\n挑一件今天可以做的小事，比如把明天最急的一项记下来，或向一位信任的人提一个具体请求。恢复的节奏会随事情和支持条件变化。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "resilience",
+        "label": "适应与恢复自评原分",
+        "display": "RAW"
+      }
+    ],
+    "limitations": [
+      "这里描述的是过去一个月你感受到的适应与恢复体验。两道题能帮助开启一次回顾。也可以一起看看最近发生了什么、你获得了什么支持。",
+      "时间、睡眠、环境和身边的帮助，都可能影响当下的体验。报告保留 0–8 原分。"
+    ],
+    "disclaimer": "供研究和个人回顾。两题结果不足以用于诊断、风险筛查或人员选择。"
+  }
+}

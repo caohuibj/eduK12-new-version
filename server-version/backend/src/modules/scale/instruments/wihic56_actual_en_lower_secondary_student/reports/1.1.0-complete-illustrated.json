@@ -1,0 +1,194 @@
+{
+  "toolKey": "wihic56_actual_en_lower_secondary_student",
+  "contentVersion": "1.1.0",
+  "version": "1.1.0-complete-illustrated",
+  "parameterVersion": "default",
+  "title": "WIHIC | What happens in this class?",
+  "report": {
+    "reportVersion": "1.1.0-complete-illustrated",
+    "primaryScoreKeys": [
+      "student_cohesiveness",
+      "teacher_support",
+      "involvement",
+      "investigation",
+      "task_orientation",
+      "cooperation",
+      "equity"
+    ],
+    "scoreOrder": [
+      "student_cohesiveness",
+      "teacher_support",
+      "involvement",
+      "investigation",
+      "task_orientation",
+      "cooperation",
+      "equity"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "student_cohesiveness",
+        "headline": "Make the first move easier",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "In some classes a spare pencil is passed across the table before anyone asks. In others, it can take a while to know whom to turn to. These answers describe how often you experienced friendliness, trust and help from classmates.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "Think of one time a classmate made it easier for you to join in. If you feel comfortable, ask that person to work with you on a small task next time."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "teacher_support",
+        "headline": "A useful answer often starts with a small question",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "A teacher might notice you are stuck, give you another example, or leave enough time for you to explain your thinking. These answers describe how often you experienced that kind of support in this class.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "Write down the part where you got stuck and what you have tried. You can bring that one sentence to the teacher or another adult you trust."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "involvement",
+        "headline": "There is more than one way to join in",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "Joining a class discussion might mean asking a question, building on someone’s point, or sharing an idea in a small group. These answers describe how often you took part in ways like these.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "Write one sentence you want to add to a discussion. You can read it aloud, share it with a partner, or hand it in if the teacher makes that possible."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "investigation",
+        "headline": "Follow the question one step further",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "An observation becomes useful when you can say what you saw, how you checked it, and what is still uncertain. These answers describe how often the class gives you chances to investigate and use evidence.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "Choose a question from your latest lesson. Write one thing you observed and one way you could check it again."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "task_orientation",
+        "headline": "Find the next thing you can do",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "Knowing what a task is for and how to get started can make a lesson easier to follow. These answers describe how often you experienced clear goals and stayed with the work.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "Before starting, write one line about what a finished task will show. Break the first part into an action you can do in a few minutes."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "cooperation",
+        "headline": "Bring everyone’s findings back to the table",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "One person found a diagram, another spotted a mistake, and a third thought of an example. Cooperation becomes useful when the group puts those pieces together. These answers describe how often you experienced learning and sharing with classmates.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "Ask each person in your group for one finding and one question before deciding what to put into the shared work."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "equity",
+        "headline": "Notice who gets a chance to be heard",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "Classroom fairness can show up in small things, including who gets called on, who gets feedback, and who has a chance to try again. These answers describe how often you noticed similar opportunities for different students.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "If something feels unfair, you can keep a specific example and talk it through with an adult you trust. It is okay to ask someone to help."
+          }
+        ],
+        "provisional": true
+      }
+    ],
+    "limitations": [
+      "The five frequency anchors retain values 1–5. Each of the seven eight-item areas reports its own complete-response mean. This edition applies no overall score, norm, classification or teacher rating.",
+      "This complete-form project edition is based on Fraser's 2023 Appendix A. It preserves the order and the actual-class wording. Its digital administration and complete-response means are project decisions. It is not the separately studied ideal-class or 52-item Chinese form.",
+      "Choose one recent lesson. Write down one moment that helped you get involved and one change that might help next time. Talk it through with a trusted adult if you need support."
+    ],
+    "disclaimer": "The same lesson can feel different to different students. Think of a recent moment when it was easy to ask, join in, or get help. The seven areas help you look back at what made that possible and what could make the next lesson easier to take part in.",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "en"
+    },
+    "artworkKey": "wihic56_actual_en_lower_secondary_student/1.1.0/1.1.0-complete-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-complete-illustrated",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

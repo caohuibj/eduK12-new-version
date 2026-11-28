@@ -1,0 +1,208 @@
+{
+  "toolKey": "dmee_class_t_application_teacher_self_en",
+  "contentVersion": "1.1.0",
+  "version": "1.1.0-item-frequency-illustrated",
+  "parameterVersion": "default",
+  "title": "Turn an explanation into a chance to try",
+  "report": {
+    "reportVersion": "1.1.0-item-frequency-illustrated",
+    "primaryScoreKeys": [
+      "dmee_frequency_31",
+      "dmee_frequency_32",
+      "dmee_frequency_33",
+      "dmee_frequency_34",
+      "dmee_frequency_35",
+      "dmee_frequency_36",
+      "dmee_frequency_37"
+    ],
+    "scoreOrder": [
+      "dmee_frequency_31",
+      "dmee_frequency_32",
+      "dmee_frequency_33",
+      "dmee_frequency_34",
+      "dmee_frequency_35",
+      "dmee_frequency_36",
+      "dmee_frequency_37"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "dmee_frequency_31",
+        "headline": "Item 31 · I give written application exercises to be done individually.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_32",
+        "headline": "Item 32 · I give you written exercises to do in pairs.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_33",
+        "headline": "Item 33 · I give written exercises to be done in groups.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_34",
+        "headline": "Item 34 · I give oral exercises to apply what has just been taught.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_35",
+        "headline": "Item 35 · The exercises I give are specific (they target a particular skill or type of task).",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_36",
+        "headline": "Item 36 · The exercises I give involve the integration of several skills.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_37",
+        "headline": "Item 37 · The exercises I give are corrected collectively in class or by myself during or after school.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      }
+    ],
+    "limitations": [
+      "The original seven categories are: 1 never, 2 rarely, 3 sometimes, 4 regularly, 5 frequently, 6 very frequently, 7 systematically. Unanswered items stay blank.",
+      "Original research used the French questionnaire. This edition presents the author’s English wording and source frequency codes. The study’s ESEM factor scores and cross-language equivalence are outside this package."
+    ],
+    "disclaimer": "For teacher reflection. Practice frequency describes your report of a practice rather than teaching quality or student outcomes.",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "en"
+    },
+    "artworkKey": "dmee_class_t_application_teacher_self_en/1.1.0/1.1.0-item-frequency-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-item-frequency-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "Turn an explanation into a chance to try",
+    "artworkKey": "dmee_class_t_application_teacher_self_en/1.1.0/1.1.0-item-frequency-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "Something that makes sense while the teacher is explaining can look quite different in a new task. Try giving learners a short opportunity to use the idea and show how they understood it."
+      },
+      {
+        "type": "TEXT",
+        "text": "The original seven categories are: 1 never, 2 rarely, 3 sometimes, 4 regularly, 5 frequently, 6 very frequently, 7 systematically. Unanswered items stay blank."
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_31",
+        "label": "Item 31 · I give written application exercises to be done individually.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_32",
+        "label": "Item 32 · I give you written exercises to do in pairs.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_33",
+        "label": "Item 33 · I give written exercises to be done in groups.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_34",
+        "label": "Item 34 · I give oral exercises to apply what has just been taught.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_35",
+        "label": "Item 35 · The exercises I give are specific (they target a particular skill or type of task).",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_36",
+        "label": "Item 36 · The exercises I give involve the integration of several skills.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_37",
+        "label": "Item 37 · The exercises I give are corrected collectively in class or by myself during or after school.",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "Pick one principle you just taught. Change a detail in the next example and ask learners to explain what still works and what they need to adjust."
+      }
+    ],
+    "limitations": [
+      "Original research used the French questionnaire. This edition presents the author’s English wording and source frequency codes. The study’s ESEM factor scores and cross-language equivalence are outside this package."
+    ],
+    "disclaimer": "For teacher reflection. Practice frequency describes your report of a practice rather than teaching quality or student outcomes."
+  }
+}

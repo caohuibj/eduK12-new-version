@@ -1,0 +1,3947 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "selfie4t_2022tk_32_zh_cn_working_translation",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "SELFIEforTEACHERS｜2022 Toolkit 32 项简体中文试用版",
+      "abbreviation": "SELFIE4T-32",
+      "instrumentFamily": "SELFIEforTEACHERS 32 项教师数字能力自我反思工具（2022 年固定工具包）"
+    },
+    "construct": {
+      "primaryDomain": "SELF_EFFICACY",
+      "secondaryDomains": [],
+      "constructDefinition": "专业参与领域的教师数字能力自我反思。各题描述教师当前实践，对应 A1 至 C2 和单独的未了解选项。每项分别计分。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "family:selfie4t",
+        "role:teacher_self",
+        "stage:primary_sec",
+        "locale:zh_cn",
+        "version:2022tk1",
+        "use:reflection",
+        "license:CCBY4",
+        "pilot",
+        "scoring:0_6_items",
+        "source:JRC129699",
+        "scope:complete_questionnaire",
+        "report:descriptive_item_or_area",
+        "edition:project_working_translation"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN",
+      "populationNotes": "32 题及逐题描述来自 2022 Toolkit 固定版。第七个不知晓选项和计分参照 JRC 2023 设计报告。简体工作译本供中小学教师试用，适用目的为个人教学反思，当前在线工具另有版本。"
+    },
+    "administration": {
+      "itemCount": 32,
+      "estimatedMinutes": 12,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "当前的数字化专业实践与经验。无固定的回顾时段。",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "结果按原有六个领域的题序逐项呈现。每题保留六条具体描述，A1 至 C2 对应 1–6。「我不了解这项能力」是有效的 0 分，留空继续按缺答处理。此反馈不计算领域合计、总分或总体能力等级。",
+        "32 题及逐题描述来自 2022 Toolkit 固定版。第七个不知晓选项和计分参照 JRC 2023 设计报告。简体工作译本供中小学教师试用，适用目的为个人教学反思，当前在线工具另有版本。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "教师借助 2022 年固定原版的中文试用译稿开展专业反思。"
+        },
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "可用于积累中文译稿试用和测量证据。解释时应考虑语言与拆分领域尚未验证。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "Economou, A. (2022). SELFIEforTEACHERS Toolkit – Using SELFIEforTEACHERS. Publications Office of the European Union, Luxembourg. doi:10.2760/626409, JRC129699, Annex I, pp. 48–64 (PDF pages 49–64 for the item text). All six-level statements from this fixed Toolkit; seventh awareness option and scoring from official2023 report.",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "32 题及逐题描述来自 2022 Toolkit 固定版。第七个不知晓选项和计分参照 JRC 2023 设计报告。简体工作译本供中小学教师试用，适用目的为个人教学反思，当前在线工具另有版本。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "selfie4t_2022tk_32_zh_cn_working_translation-1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "selfie4t_2022tk_32_zh_cn_working_translation-1.0.0",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": true,
+        "educationalContent": false
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": true,
+        "educationalContent": false
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": true,
+        "educationalContent": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "scoreDerivedLabels": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "educationalContent": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "selfie4t_2022tk_32_zh_cn_working_translation-1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "© European Union 2022 (JRC129699, https://doi.org/10.2760/626409) and 2023 (JRC131282, https://doi.org/10.2760/561258), by Anastasia Economou and the source authors. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. This project assembles the complete fixed Toolkit edition, includes the published awareness code and supplies independent digital report prose and a working Simplified Chinese translation. No EU identifiers, third-party images, publisher design or participant data are reproduced."
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "teacher_self_report",
+      "source": {
+        "title": "SELFIEforTEACHERS｜2022 Toolkit 32 项简体中文试用版",
+        "citation": "Economou, A. (2022). SELFIEforTEACHERS Toolkit – Using SELFIEforTEACHERS. Publications Office of the European Union, Luxembourg. doi:10.2760/626409, JRC129699, Annex I, pp. 48–64 (PDF pages 49–64 for the item text). Scoring/awareness option: Economou, A. (2023). SELFIEforTEACHERS. Designing and developing a self-reflection tool for teachers’ digital competence. doi:10.2760/561258, JRC131282, p.11 and Annex 1 p.92 (PDF page96).",
+        "url": "https://education.ec.europa.eu/sites/default/files/2022-12/selfie-for-teachers-toolkit-dec-22_en.pdf",
+        "publicationYear": 2022
+      },
+      "license": {
+        "status": "verified",
+        "redistribution": "allowed",
+        "note": "© European Union 2022 (JRC129699, https://doi.org/10.2760/626409) and 2023 (JRC131282, https://doi.org/10.2760/561258), by Anastasia Economou and the source authors. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. This project assembles the complete fixed Toolkit edition, includes the published awareness code and supplies independent digital report prose and a working Simplified Chinese translation. No EU identifiers, third-party images, publisher design or participant data are reproduced."
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "maturity_1_1",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道数字技术可以用于组织沟通（如电子邮件、即时通信、社交网络、在线学习平台）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过用数字技术与同事、学生和／或家长沟通（如电子邮件、即时通信、社交网络、在线学习平台）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会根据组织沟通的需要（如沟通目的、对象和情境），使用不同的数字技术。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会分析不同数字技术的特点，选择适合我组织沟通需要的技术（例如使沟通更有效、更高效或更有针对性）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会帮助同事，向他们介绍如何用数字技术开展组织沟通（例如在全校范围内做到有效、高效、安全、负责任且包容的沟通）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我参与制定使用数字技术进行组织沟通的工作做法（例如如何做到有效、高效、安全、负责任且包容的沟通）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_1_2",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道管理在线学习环境时应考虑伦理问题，并使用恰当的数据管理方法（如开放或限制访问、遵守《通用数据保护条例》〔GDPR〕）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过用不同的设置，使在线学习环境符合伦理要求和数据管理策略（如保护用户数据、访问政策、使用条款、数据管理、隐私问题）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会按照伦理要求和数据管理策略管理在线学习环境（如使用管理功能、管理内容和学生数据）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会分析在线学习环境的各项功能，在工作情境中选用最符合伦理要求和数据管理策略的功能（如安全设置、用户和数据管理、访问政策、数据托管）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会帮助同事，向他们介绍使用在线学习环境时有哪些伦理问题和数据管理做法需要留意（如使用密码、加密、安全操作流程、提高数据管理透明度）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动在全校范围内为在线学习环境制定数据政策和行为伦理守则（如个人数据管理、人人可及、安全和隐私）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_1_3",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道数字技术可以帮助我与同事和／或其他教育相关人员协作及交流（如通过邮件附件交换资料）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过使用数字技术与同事和／或其他教育相关人员协作及交流（如通过在线服务交换资料、参与在线专业网络）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会根据协作需要，使用不同的数字技术与同事和／或其他相关人员协作及交流（如分享资料、工作做法和／或想法）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会分析不同数字技术的特点，以及它们能如何支持我需要与同事和／或其他教育相关人员共同开展的工作，再作选择（如在线合作活动）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我带领同事和／或其他教育相关人员使用数字技术开展协作任务（如共同设计学习活动、合作开展项目）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动学校利用数字技术与校外社区开展协作（如建立联系网络和社群、促进多方协同、与本地及更广泛的社区建立合作关系）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_1_4",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道学校有哪些数字技术可以支持我的专业实践（如设备、应用和基础设施）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过使用本校的数字技术来支持专业实践（如交互式白板、平板电脑、校内网络）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会根据专业实践的需要，使用本校提供的各种数字技术（如学习管理系统、云服务）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会根据本校可用技术的特点，以及它们能否改善我的专业实践，分析并选择数字技术（如在线学习环境、沉浸式技术）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会帮助同事，向他们介绍如何利用本校的数字技术开展专业实践（如做介绍、组织工作坊、开发学习资源）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我会提议学校引入新的数字技术来支持专业实践（如新兴技术、应用和基础设施）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_1_5",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道，反思自己如何使用数字技术，有助于改善专业实践（如写在线日记、与同伴交流反思）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过用一些方法反思自己如何使用数字技术，以进一步发展数字能力（如在线自我反思工具、反思日志、数字故事创作）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会用不同的反思方法改进和更新自己的数字化专业实践（如合作授课、录制课堂视频、与同伴进行课后回顾）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会分析反思结果，改善自己在专业实践中使用数字技术的方式（如分析同伴反馈，使用思维导图工具和支持批注、语音评论或在线日记的其他工具）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会帮助同事，向他们介绍如何通过批判性反思，改进专业实践中的数字技术使用（如借助讨论论坛、博客、社交网络、在线专业社群）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并参与建设有利于反思与学习的文化，推动本校及更广范围改进数字技术的使用（如课例研修、协作设计学习活动、教练指导、导师指导）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_1_6",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道自己的线上活动可能影响我和学校的声誉（如分享私密信息、使用不当措辞）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我能识别自己的线上活动可能给我和学校的声誉带来的风险和威胁（如涉及隐私、个人数据、欺凌或错误信息）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会采取措施降低风险，维护积极的网络形象（如了解使用条款、查看自己的数字足迹、管理隐私设置）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会分析和评估自己的数字足迹，据此调整行为，并帮助维护我和学校的网络声誉（如追踪自己的数字足迹、管理隐私设置、屏蔽可疑内容和人员、遵守学校的线上活动指引）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会帮助同事，向他们介绍如何建立和维护符合伦理、体现责任的网络形象（如做介绍、组织工作坊、提供支持材料或活动）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动学校制定策略，鼓励教职工和学生在数字世界中作出积极、负责任且符合伦理的贡献（如提供透明的数据与内容管理流程、制定行为伦理守则）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_1_7",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道数字技术能支持和促进我的专业学习（如数字工具与资源、在线学习环境和课程）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过使用数字技术开展专业学习（如在网上搜索信息、参加在线课程、使用在线学习应用、访问在线图书馆和资源库）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会在专业学习中使用不同的数字技术（如参加论坛讨论、上传材料、给出和接收反馈、做分享）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会分析不同的在线学习资源和活动，选择最符合我学习需要的内容（如网络研讨会、在线互动课程、在线学习社群）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会帮助同事，向他们介绍如何使用数字技术开展专业学习（如使用在线学习社群、在线资源库、电子学习档案）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动一项计划，支持同事借助数字技术开展专业学习（如提供网络研讨会、在线培训、在线社群、资源库、数字徽章）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_1_8",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道参加关于数字技术使用的专业学习活动可以发展我的数字能力（如关于如何在教学中使用数字技术的网络研讨会或工作坊）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我参加过关于数字技术使用的专业学习活动，以发展自己的数字能力（如微格教学、关于如何在教学中使用数字技术的工作坊）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会参加关于数字技术使用的各类正式和非正式专业学习活动，以发展数字能力（如数字技术教学应用实操培训、在线学习方法、数字化评价）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会根据自身需要分析并选择关于数字技术使用的专业学习活动（如用数字能力自我反思工具了解现状、设定目标、规划自己的学习、反思学习过程）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会开展关于数字技术使用的学习活动，帮助同事发展他们的数字能力（如组织工作坊、与同事非正式交流、开展数字技术应用微格教学）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我参与设计以发展教师数字能力为目标的专业学习项目（如借助数字技术开展项目式学习、设计数字技术支持的学习活动、交流有效做法）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_1_9",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我了解计算思维的概念和过程，以及它们与数字能力的联系（如分析问题来寻找解决办法、识别生活中体现计算思维的做法）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过按计算思维的过程探求解决办法（如分解问题、明确解题步骤、分析用于解决问题的一组指令）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会使用各种数字工具，依照计算思维的过程探求解决办法（如可视化编程工具、内容创作工具和编辑器）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会分析并选择算法产生的结果（如搜索结果的排序、广告、机器人可能作出的反应）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会在本校组织开展计算思维活动，以支持同事和学生发展数字能力（如编程课、竞赛、黑客马拉松）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我参与设计和开发教育数字应用（如游戏、移动应用、评价工具、为特定需求定制虚拟环境）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_2_1",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道可以在网上查找资源（如使用搜索引擎、打开链接、访问资源库）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过在网上查找数字资源（如打开链接、在搜索引擎里输入关键词、在在线资源库里筛选）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会使用不同的在线工具和门户，查找范围广、种类多、符合教育需要的数字资源（如带注释的资源精选、搜索引擎、资源库、数字图书馆、社交网络、学习社群）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会根据切合特定教学与学习目标的标准分析并选择数字资源（如教学价值、相关性、可靠性、有效性、质量、使用许可）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会反思自己的搜索结果，并据此调整筛选标准（例如考虑搜索结果可能受地理位置、既往搜索和个人偏好的影响）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我提出策略和工具，帮助同事从多种来源查找并选择符合课程要求和学习目标的数字资源（如关键词库、筛选清单、数字资源评价量规、资源门户指引）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_2_2",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道可以用数字形式制作资源（如电子文本、图像、照片、音频、视频）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过用数字工具制作资源（如文字编辑器、音视频编辑工具、多媒体创作工具）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会根据数字工具的功能，使用不同工具制作符合学生需要的数字资源（如互动文本、多媒体演示、测验、游戏、在线活动和课程）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会运用设计原则和流程，制作有助于实现教学与学习目标的数字资源（如确定需求、设计、开发、使用、评价、调整和分享）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会分享自己制作的数字资源，根据收到的反馈反思并调整（例如利用数字技术提供的功能，融入以学生为中心的教学方法）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并参与与校外人员及机构合作制作数字教育资源（如与研究人员、教育内容出版机构、教育科技公司合作）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_2_3",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道改编现有数字资源时需要遵守版权和使用许可规则（如在文字中添加图片、添加新内容、编辑或删除部分内容、添加超链接）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过在遵守版权和许可规定的同时改编现有数字资源（如编辑演示文稿、修改图片、更改视频格式、编辑测验、调整通用设置）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会根据数字工具的特点，使用不同的工具修改数字资源、将它们用于新的目的，以满足教育需要（如定制在线课程内容、利用虚拟环境的功能、使用电子书编辑器）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会考虑版权和分发许可，选择可以改编的现有数字资源，使之符合教学与学习目标（如开放教育资源、采用知识共享许可的内容、不受版权限制的内容、可编辑资源）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会反思并重新设计现有数字资源，将它们融入以学生为中心的互动活动（如将改编后的资源和数字技术支持的任务用于在线课程、在线评价、在线协作项目、维基、博客或虚拟学习空间）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并参与制定校级指引，帮助教师和学生按照课程要求以及教学与学习目标改编现有数字资源（如修订、改进和重新利用学校数字资源的策略、选用的版权许可、与外部相关方和出版机构的协议）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_2_4",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道数字技术可以帮助我存储、整理数字内容，并提供安全的访问方式（如本地和在线存储空间、密码保护、内容分类）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过在本地和／或在线空间中存储、管理和访问数字内容（如硬盘、外接存储设备、云服务、在线服务）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会使用不同的数字工具存储、整理数字内容，使内容容易查找和访问（如采用树状目录、使用元数据或标签）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会为数字内容的存储、管理和访问制定并采取防护与安全措施（如为敏感内容设置强密码、设置受限访问权限、采用加密协议、定期备份，并根据数据政策、使用条款和安全保障选择存储及在线服务）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会设计并制定策略，让学生和同事能够便捷、公平、安全地管理和访问数字内容（如对内容分类、为不同用户设置受限访问权限、采用加密协议、定期备份）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动学校建设共享的数字空间，方便不同用户安全地存储、管理和访问数字内容（如学生、家长、教师、学校其他工作人员）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_2_5",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道在教育活动中使用数字资源也要遵守版权规则（如图片、文本、音频、视频）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过用不同方式注明所用资源的创作者（如标注作者姓名、附上原始来源的链接）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会在共享数字资源时注明原作者，并区分私下分享、限范围使用和公开使用，选择最合适的渠道（如用邮件附件作私下或限范围共享，或通过链接、在线资源库、社交网络共享，同时管理标签和元数据）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会在共享自己制作的数字资源时选用并应用版权许可，支持开放教育资源（如知识共享许可）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会设计让同事和我共享、精选整理和重复使用数字资源的方法，确保大家都能方便、平等地获取（如建立管理资源用的概念分类体系，明确内容如何精选整理，以及为整理好的内容补充使用情境）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动建设一个面向学校社区的数字教育资源共享空间（如使用关键词、标签和元数据，允许其他人评论、评分、修改或合作创作）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_3_1",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道数字技术可以支持并促进教学与学习（如软件程序和套件、移动应用与工具、在线和云端资源）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过使用数字技术来支持和／或改善自己的教学（如软件程序和套件、移动应用与工具、在线和云端资源、交互式白板）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会使用不同的数字技术支持创新教学方法，提高学生在学习中的主动参与程度（如探究式学习、项目式学习、基于游戏的学习、同伴评价与自我评价、电子学习档案、学生担任学习教练）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会在学习活动设计中选择和使用数字技术，以实现教学与学习目标（如模拟、数字游戏、在线交互工具、协作环境）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会和学生一起反思并设计或重新设计数字技术的使用方式，以改进教学实践、促进创新学习方法（如由学生担任学习教练、使用新兴技术、开展示范并提供建议、开展课例研修）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动本校及更广泛的社区设计、分享借助数字技术开展的创新教学与学习实践（如网络工作坊、使用数字技术设计学习活动、微格教学和合作授课、围绕技术使用成效开展反思讨论）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_3_2",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道，可以用数字技术提供和接收反馈，并创造机会反思教与学的做法（如电子邮件、在线聊天、视频回复）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过用数字技术为学生提供反馈和支持（如在线辅导、在线聊天、自动或即时反馈、在线问答链接）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会用不同的数字技术，以即时和／或异步方式给学生提供反馈和反思学习的机会（如在线聊天、讨论论坛、视频回复、课堂投票）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会选择并运用数字技术，让学生有机会参与自我评价和同伴评价，并参与设计自己的学习（如共享在线文档、记录学习活动、为反思提供分步引导）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会与学生一起，依据数字技术收集到的证据，反思并设计或重新设计教与学（如电子投票或调查结果、学习活动记录、学习分析数据）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动本校及校外使用数字技术，支持教师和学生获得反馈、开展反思（如讨论论坛、在线聊天、共享文档、常见问题解答）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_3_3",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道数字技术可以促进并加强学生之间的协作，支持个人和集体学习（如在线协作、共享学习资源）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过使用数字技术来支持和加强学生的协作活动（如共享文档、参与论坛和维基）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会在面对面和／或在线环境中使用不同的数字技术，支持并加强学生的协作学习（如共享文档、论坛、维基、博客、在线协同写作）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会根据数字技术的特点，在学习活动设计中选用能支持和加强学生协作学习的技术，这些活动可在面对面和／或在线环境中进行（如共同设计、共同创作、同伴评价和小组反思、创建项目、分享成果）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会与学生一起反思并设计或重新设计他们如何利用数字技术进行个人和／或协作学习（如编辑和开发内容、共同创作作品、参与协作项目、在线交流、用数字工具管理任务和时间、沟通和分享）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动本校和更广泛的社区使用数字技术，为校内外协作提供机会，从而支持个人和集体学习（如使用同步和异步在线环境和工具、教师交流短会、联合项目、合办在线学习活动、协作设计和制作学习材料）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_3_4",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道数字技术可以促进主动学习和自主学习（如制定计划、设定目标、记录进度）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过用数字技术帮助学生规划自己的学习（如用电子日历做计划和安排时间、用电子日志设定目标、记录进度）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会使用不同的数字技术帮助学生规划和调节自己的学习（如在线学习环境、在线资源库、协作工具和空间、学习日志、电子学习档案）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会根据数字技术的特点，在学习活动中选用有助于培养学生自我调节能力和学习自主性的技术（如鼓励学生主动开展学习、在新的学习情境中灵活应对和创造，通过自我反思规划和推进学习）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会与学生一起反思数字技术的使用，并支持他们借助数字技术来设计或重新设计自己的学习，促进自我调节和自主学习（如明确需求、设定学习目标、描述实现目标的策略、执行学习任务、收集并反思学习证据、分享学习成果）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动本校及更广泛的社区探索用数字技术支持自我调节学习的策略和做法（如创客空间、用数字技术支持动手活动的学习空间、学生担任学习教练）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_3_5",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道教育活动中已经在使用一些新兴技术（如模拟、机器人技术、虚拟现实、人工智能）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过使用新兴技术，以了解它们对我的教学和学生是否有帮助（如虚拟现实和增强现实、机器人、人工智能）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会用不同的新兴技术为学生提供新的学习体验和学习方式，促进他们发展可以迁移到不同领域的能力（如含模拟或建模、游戏、计算思维、创造与创新思维、数据驱动决策的学习活动）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会在学习活动设计中选择和使用新兴技术，给学生提供新的学习机会，同时考虑伦理影响（如沉浸式学习、计算思维、关注学生与人工智能互动时的自主决定权）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会与学生一起反思并设计或重新设计教与学，让他们参与使用新兴技术的应用设计和创作，并处理相关伦理问题（如设计增强现实场景和三维探险、为人形机器人编程、思考数据化和人工智能在决策中可自主发挥的作用）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动本校及更广泛的社区采用策略与做法，支持同事和学生使用新兴技术探索新的教学与学习体验和内容，同时考虑伦理影响（如为学习活动定制虚拟世界，在数据驱动决策中保留人的自主决定权，与科技公司合作）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_4_1",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道数字技术可以支持形成性评价和总结性评价（如电子测验、在线投票）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过用数字技术支持形成性评价和总结性评价（如在线测验、游戏、表单、移动应用）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会用不同的数字技术支持形成性评价和总结性评价（如制作电子测试，使用能及时给学生反馈的评价平台）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会选择数字技术，分别支持学习成果评价、促进学习的评价以及作为学习过程的评价中的具体环节，尽可能准确地反映所评估的学习成果特点（如自我反思量规、能及时给学生反馈的任务、支持同伴审阅和反馈的共享文档）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会反思如何用数字技术支持评价，并让学生参与评价设计，选择最能支持评价目的和内容的技术（如确定评价标准和方式、共同制作量规、设计自评和互评的形式、使用为形成性或总结性评价提供分步支持的工具）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我在本校及更广泛的社区提出并推广有关策略和数字技术，支持学习成果评价、促进学习的评价以及作为学习过程的评价（如自评和同伴评价、促进跨领域能力、基于实际工作任务的评价、电子学习档案）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_4_2",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道数字技术可以记录学生的学习过程与成果（如电子测验、在线投票、表单、评价平台）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过用数字技术收集学生个人和／或小组学习活动的证据（如电子测验、在线投票、问卷调查）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会使用不同的数字技术，收集和分析学生个人和／或小组学习成果与学习过程的证据（如在线投票、表单、问卷调查、学习分析工具、电子表格）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会选择便于呈现和分析学习数据的数字技术，帮助我反思自己的教学实践和学生的学习（如记录和可视化数据、自动生成图表、思维导图工具、数字仪表板）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会反思并让学生参与记录和分析自己的学习数据，为他们规划接下来的学习提供依据（如反思性学习日志、个人目标设定软件）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推广策略和做法，帮助本校及更广泛的社区使用数字技术记录学习证据，并借助评价数据决定如何开展有针对性的干预（如辅助作出教学决策，利用学生出勤等管理数据以及成绩等学习数据）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_4_3",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道数字技术可以向学生提供反馈，包括自动反馈（如博客、在线投票、在线表单、使用人工智能的应用）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过用数字技术把反馈融入学生学习及反思的过程（如博客、维基、视频反馈、在作业上作电子批注）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会用不同的数字技术向学生提供及时反馈，包括自动反馈（如提供自动反馈的软件应用、自动评分的在线测验、自动将结果可视化的在线投票）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会选择有助于提供、接收和分析反馈的数字技术，为教学提供依据并持续改进学习活动设计（如在线投票与问卷调查、用来管理成绩和反馈的仪表板、电子学习档案、针对具体情境的反馈）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会反思并让学生参与使用数字技术收集和分析反馈，为接下来的行动制定计划（如共享文档、博客、思维导图工具、反思性学习日志、学习日记、电子学习档案）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动本校及更广泛的社区制定一项策略，借助数字技术让人们更方便地提供、接收和分析反馈，并为下一步行动做准备（如电子学习档案、针对具体情境的反馈、数字故事创作）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_5_1",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道学生使用数字技术时可能遇到障碍（如缺少数字设备和／或网络连接，或有学习困难）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过使用可以根据学生处境和需要进行调整的数字技术（如考虑学生可用的设备、基础设施的可及性、家庭情况和特殊需要）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会使用不同的数字技术，让所有学生获得更公平、包容的教育（如屏幕阅读器、替代键盘、内置无障碍功能等适应性技术和辅助技术）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会在设计学习活动时，选用数字技术，按学生的需要和能力设计包容性的活动和可访问的资源（如整合不同工具，使用易于访问和理解的版式、结构与语言）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会反思并重做数字技术支持的教学与学习设计，确保所用方法对所有学生都可及、包容，符合他们的需要和能力，包括有特殊学习需要的学生（如以多种形式呈现信息，调整字号和版式等无障碍设置，培养学生的数字技能）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动本校及更广泛的社区制定策略，通过数字技术让大家公平地获得教育机会、促进教育包容（如下午向学生和家长开放的数字技术实验室、与行业合作获取可用的基础设施）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_5_2",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道数字技术可以支持差异化与个性化学习（如调整教学以满足不同学生群体的需要，为学生提供个别支持）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过使用支持差异化和个性化学习的数字技术（如提供个性化反馈的在线测验、设置不同难度的教育游戏、提供自适应材料的在线学习环境）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会在教与学的过程中使用不同的数字技术，满足个别学生的学习需要（如为自主学习活动建立资源播放列表，安排不同层次的练习，提供自动生成的个别反馈）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会根据数字技术的功能，在学习活动设计中选用合适的技术，建设个性化学习环境（如组织同伴教学、持续跟踪和管理全体学生的学习需求）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会反思并设计或重新设计教学，让学生使用最符合他们学习需要的数字技术参与设计自己的学习路径（如使用在线工具设定学习目标、跟踪进度，以及反思学习过程和体现掌握水平的总结性评价）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动本校及更广泛的社区使用数字技术，支持学生获得差异化和个性化的学习体验（如组织教师兴趣小组分享有效做法、搭建提供学习资源和直播课程的在线平台）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_5_3",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道可以用数字技术让学生主动参与学习（如游戏、互动活动、虚拟世界、模拟）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过用数字技术让学生主动参与学习（如使用博客和维基、电子学习档案、虚拟现实和增强现实）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会用不同的数字技术让学生主动参与学习（如让学生探索虚拟物体，开展同伴评阅、拼图式小组讨论或在线辩论）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会在设计学习活动时选用数字技术，促进学生主动参与个人和协作学习（如协作写作、游戏和模拟、虚拟现实与增强现实、有组织的团队式学习）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会根据学生反馈设计或重新设计学习活动，和学生一起创造新的互动方式，让他们主动使用数字技术（如开展动手活动、体验式学习、在线讨论、同伴指导和教学，建构自己的学习、创作作品、制作电子学习档案）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我发起并推动本校及更广泛的社区建设数字技术支持的学习空间，让学生主动参与学习活动（如创客空间、机器人、编程、人工智能应用）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_5_4",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道数字技术可以结合现场和远程学习、同步和异步学习（如数字资源、在线会议、社交网络群组）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过使用数字技术，为学生在课堂内外学习提供便利（如在线会议工具、在线学习环境、讨论论坛、在线聊天、虚拟世界）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会用不同的数字工具和平台支持远程及混合式学习，改善学生的学习过程与成果（如视频课程、社交媒体应用、学习资源）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会分析数字技术的特点，在学习活动设计中选用合适的技术，支持远程和混合式学习（如在线协作工具、在线聊天、论坛、博客、社交网络）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会针对远程和混合式学习的情境，反思和重新设计教学与学习，确保学生在课堂内外都能主动参与学习过程（如在线学习、线上线下同时进行的学习、虚拟实验室、在线协作工具、同步与异步活动、个人与团队任务）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我参与制定本校的远程和混合式学习策略，并支持落实，以促进校内外采用创新、包容的学习方式（如确保能使用基础设施和设备，为家长、学生提供支持，定期交流信息，制定网络行为守则和规范，管理个人数据并保障安全，明确沟通做法）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_6_1",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道哪些学习活动和资源能提高学生的信息与数据素养（如检索数字信息、评价找到的信息、阅读图表、阅读和理解数据）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过开展活动，鼓励学生在数字环境中检索、评价和管理信息与数据（如设定检索标准、比较不同来源、解读数据）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会根据学生的学习需要开展多种活动，让他们有判断地检索、评价和管理来自不同数字环境的信息与数据（如设定筛选标准、识别错误、缺失或偏差，交叉比对来源以判断可信度，应对错误信息、种族主义和仇外言论）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会设计学习活动，帮助学生有判断地检索、评价和管理信息与数据（如分析信息媒介的选择、来源和目的，以及决定返回何种信息与数据的算法是否透明）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我组织项目式活动，让学生同时扮演内容使用者和创作者，体验有判断地检索、评价和管理信息与数据的过程（如编辑学校通讯、通过分类体系和类别组织信息与数据的获取）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我和学生一起参与制定策略，在本校及更广泛的社区推广借助数字技术提高信息与数据素养的做法（如工作坊、辩论、体验式活动）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_6_2",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道哪些学习活动可以加强学生的数字沟通和协作（如通过电子邮件、即时通信、社交网络等与教师及同伴沟通）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过开展活动，鼓励学生利用数字技术与教师和同伴沟通和协作（如使用在线会议或讨论论坛）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会开展多种活动，让学生依照自己的学习需要在数字环境中沟通和协作（如选用合适的沟通媒介和最能支持协作的数字工具、管理在线共享空间、编辑在线共享文档）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会设计学习活动，帮助学生在使用数字技术沟通和协作时遵守行为及沟通规范（如在为团队工作作贡献时尊重不同观点和差异，在跨文化网络中交流信息，建立积极联系和交往网络）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会反思自己的教学做法是否有助于发展学生的数字沟通和协作能力，并据此作出调整（如与同事交流有效做法、与学生讨论沟通和协作的需求、探索新的数字工具）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我和学生一起发起并推动与国内外其他学校及教育相关人员建立数字沟通和协作网络，交流学习体验和活动、推进合作项目（如参与和／或共同策划教育活动、竞赛）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_6_3",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道哪些学习活动能鼓励学生用数字方式表达自己（如使用文字、照片、图像、演示文稿）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过开展活动，鼓励学生创作和修改数字内容（如文本、演示文稿、音频、视频）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会开展多种活动，让学生选择合适的数字工具，有创意地表达和传达想法（如制作可视化图表、模拟、数字故事）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会设计学习活动，让学生参与创意设计过程，制作或重做高质量的数字内容，同时遵守版权和许可规则（如为学生提供内容开发设计流程的分步支持、协助选择适当的数字工具、引导学生理解版权、标注使用许可并注明来源）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会反思并设计或重新设计学习活动，促进学生用数字方式表达、制作或改编内容，同时鼓励他们进行分享（如制作数字故事、电子学习档案）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我和学生一起发起并推动本校及更广泛的社区开展活动，让学生参与设计、开发及发布数字原创或改编作品，并用新的方式分享（如合作制作移动应用、维持创客空间运转、推广音视频节目）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_6_4",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道哪些学习活动可以鼓励学生安全使用数字技术（如学习如何保护数据隐私、阅读使用条款、避免被排斥，以及防范数字环境中的暴力）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过开展活动，让学生思考使用数字技术可能对安全和身心福祉造成的影响（如识别不当行为、讨论过度使用或成瘾问题）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会开展多种活动，促使学生在创造和使用数字信息时采取负责任、符合伦理的做法（如调整社交媒体设置、保护个人数据和隐私、设置强密码、屏蔽并举报让自己感到不安的人）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会设计学习活动，帮助学生学习如何负责任、符合伦理地使用技术，维护个人声誉、促进社会交往方面的福祉（如平衡线上线下活动，识别并应对网络欺凌、以电子方式发送露骨信息和种族主义等问题）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会追踪网络风险与威胁的变化，反思并设计或重新设计学习活动，让学生采用有益于自己和同伴身体、心理和社会交往的积极做法（如了解公司如何收集和使用个人数据、社交媒体如何影响情感与社会关系）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我和学生一起参与建设本校及更广泛社区的文化，让大家能够公开讨论数字技术的积极和消极用法，以及如何防范风险和威胁（如开展网络安全体验工作坊，为同伴、教师及家长提供数字生活与身心福祉方面的指导）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_6_5",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道哪些学习活动可以帮助学生理解使用数字技术涉及的法律和伦理问题（如分享自己和他人的敏感信息、管理在线应用的隐私设置）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过开展活动，帮助学生理解使用数字技术涉及的法律和伦理问题（如分享有版权的数字内容、在安装应用时同意权限请求）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会开展多种数字学习活动，要求学生作为数字信息与内容的使用者和创作者，都采取负责任、符合伦理的做法（如有判断地评估在线信息、应对错误信息、在网上积极互动、遵守数据保护与版权规则、尊重差异和多种观点）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会设计学习活动，让学生有机会管理自己的数字身份和网络声誉（如追踪自己的数字足迹、管理数字身份、了解不同媒体和应用的使用条款、管理应用设置）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会反思并设计或重新设计学习活动，让学生在真实情境中考虑线上行为的伦理意义和潜在影响（如思考网上发布的内容可能怎么伤害他人、在评论中以尊重的方式表达不同意见、通过网络参与社会倡议）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我和学生一起发起并推动本校及更广泛的社区采用有关策略，让教职工、学生和家长负责任、符合伦理地使用数字技术（如开展工作坊、为同伴、教师和家长提供指导）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "maturity_6_6",
+          "options": [
+            {
+              "value": "A1",
+              "label": "A1：我知道哪些学习活动可以鼓励学生使用数字技术理解和解决问题（如使用搜索引擎、求助功能，或用应用程序记录和整理信息以便分析）。",
+              "score": 1
+            },
+            {
+              "value": "A2",
+              "label": "A2：我尝试过开展活动，鼓励学生使用数字技术理解和解决问题（如使用头脑风暴、绘图梳理、可视化工具等方法分析问题并提出一个可能的解决方案）。",
+              "score": 2
+            },
+            {
+              "value": "B1",
+              "label": "B1：我会开展多种学习活动，让学生借助数字技术运用解决问题的过程（如查找和组织信息、分析、推断、预测结果、进行类比、形成想法）。",
+              "score": 3
+            },
+            {
+              "value": "B2",
+              "label": "B2：我会设计学习活动，让学生寻找不同的创新性、创造性解决方案，并将它们应用到新的情境和场合（如提出或测试新想法和新方案、使用模拟和建模）。",
+              "score": 4
+            },
+            {
+              "value": "C1",
+              "label": "C1：我会反思教学，并设计或重新设计教学与学习活动，与学生共同构建解决问题的过程，寻找用到数字技术的解决方案（如表示抽象模型、调试、把问题分解成小部分）。",
+              "score": 5
+            },
+            {
+              "value": "C2",
+              "label": "C2：我和学生一起参与探索并开发创新的、有创意的解决方案，应对校内外现实世界中的挑战（如社会、环境、技术方面的挑战）。",
+              "score": 6
+            },
+            {
+              "value": "UNAWARE",
+              "label": "我不了解这项能力。",
+              "score": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "S4T_1_1",
+          "content": "1.1．专业参与｜组织沟通。使用数字技术，加强与同事、学生和／或家长的沟通。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "maturity_1_1",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_1_2",
+          "content": "1.2．专业参与｜在线学习环境。管理在线学习环境时，兼顾数据管理与伦理要求。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "maturity_1_2",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_1_3",
+          "content": "1.3．专业参与｜专业协作。使用数字技术，与同事和／或其他教育相关人员开展协作和交流。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "maturity_1_3",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_1_4",
+          "content": "1.4．专业参与｜数字技术与学校基础设施。使用本校可用的数字技术（设备、平台和软件）及基础设施（互联网接入、局域网），改善教育教学。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "maturity_1_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_1_5",
+          "content": "1.5．专业参与｜反思实践。反思自己和团队使用数字技术开展专业实践的情况。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "maturity_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_1_6",
+          "content": "1.6．专业参与｜数字生活。在数字世界中作出积极且符合伦理的贡献，关注安全、负责任的数字实践。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "maturity_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_1_7",
+          "content": "1.7．专业参与｜借助数字技术开展专业学习。使用数字技术开展自己的专业学习。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "maturity_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_1_8",
+          "content": "1.8．专业参与｜学习如何使用数字技术。参加专业学习活动，发展教师的数字能力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "maturity_1_8",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_1_9",
+          "content": "1.9．专业参与｜计算思维。学习和应用计算思维的概念与过程，将其作为教师数字能力的一部分。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "maturity_1_9",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_2_1",
+          "content": "2.1．数字资源｜查找和选择资源。依据查找和筛选标准，找出可用于教学与学习的数字资源。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "maturity_2_1",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_2_2",
+          "content": "2.2．数字资源｜制作资源。制作数字资源，以支持教学与学习、促进目标达成。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "maturity_2_2",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_2_3",
+          "content": "2.3．数字资源｜改编资源。在遵守版权和使用许可规则的前提下改编现有数字资源，以支持教学与学习、促进目标达成。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "maturity_2_3",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_2_4",
+          "content": "2.4．数字资源｜管理和保护资源。组织数字内容，让学生、家长和教师都能便捷、安全地访问，同时保护敏感数据和个人数据。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "maturity_2_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_2_5",
+          "content": "2.5．数字资源｜共享资源。在遵守知识产权和版权规则的前提下共享数字内容。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "maturity_2_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_3_1",
+          "content": "3.1．教学与学习｜教学。在设计、开发和实施学习活动时使用数字技术，改善学习成效。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "maturity_3_1",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_3_2",
+          "content": "3.2．教学与学习｜指导。使用数字技术提供反馈及反思机会，帮助教师和学生调整教与学的做法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "maturity_3_2",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_3_3",
+          "content": "3.3．教学与学习｜协作学习。使用数字技术促进和加强学生之间的协作，支持个人和集体学习。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "maturity_3_3",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_3_4",
+          "content": "3.4．教学与学习｜自我调节学习。使用数字技术改善学生自我调节学习的过程，鼓励学生主动、自主地学习，为自己的学习承担更多责任，让重心从教师怎么教转向学生怎么学。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "maturity_3_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_3_5",
+          "content": "3.5．教学与学习｜新兴技术。以符合伦理的方式使用新兴技术，探索新的学习体验与学习内容。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "maturity_3_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_4_1",
+          "content": "4.1．学习评价｜评价策略。使用数字技术支持学习的形成性评价与总结性评价。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "maturity_4_1",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_4_2",
+          "content": "4.2．学习评价｜分析学习证据。使用数字技术收集和分析有关学生学习过程与成果的证据。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "maturity_4_2",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_4_3",
+          "content": "4.3．学习评价｜反馈和后续计划。用数字技术向学生提供反馈，帮助制定接下来的行动计划。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "maturity_4_3",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_5_1",
+          "content": "5.1．支持学生自主学习与参与｜无障碍与包容。让所有学生都能使用数字资源和参加学习活动，并考虑不同处境、身体条件或认知特点可能造成的限制。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "maturity_5_1",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_5_2",
+          "content": "5.2．支持学生自主学习与参与｜差异化与个性化学习。使用数字技术满足不同的学习需要，适应不同的学习能力，让学生按不同水平和速度进展，遵循各自的学习路径与目标。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "maturity_5_2",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_5_3",
+          "content": "5.3．支持学生自主学习与参与｜促进学生主动参与。使用数字技术，促进学生主动、有创造性地参与自己的学习。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "maturity_5_3",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_5_4",
+          "content": "5.4．支持学生自主学习与参与｜混合式学习。用数字资源和工具、在线学习环境及平台，支持学生在课堂内外持续学习。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "maturity_5_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_6_1",
+          "content": "6.1．促进学生数字能力发展｜信息与数据素养。在教学中安排活动，让学生使用数字技术在数字环境中检索、评价和管理信息与数据。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 26,
+          "responseSetKey": "maturity_6_1",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_6_2",
+          "content": "6.2．促进学生数字能力发展｜数字沟通与协作。开展需要学生使用数字技术进行沟通和协作的学习活动。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 27,
+          "responseSetKey": "maturity_6_2",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_6_3",
+          "content": "6.3．促进学生数字能力发展｜数字内容创作。在教学中安排活动，让学生制作数字作品，表达自己的想法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 28,
+          "responseSetKey": "maturity_6_3",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_6_4",
+          "content": "6.4．促进学生数字能力发展｜安全与身心福祉。帮助学生安全使用数字技术，降低风险，维护身体、心理和社会交往方面的福祉。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 29,
+          "responseSetKey": "maturity_6_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_6_5",
+          "content": "6.5．促进学生数字能力发展｜负责任地使用数字技术。帮助学生负责任、符合伦理地使用数字技术，管理自己的数字身份、数字足迹和网络声誉。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 30,
+          "responseSetKey": "maturity_6_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "S4T_6_6",
+          "content": "6.6．促进学生数字能力发展｜解决问题。在教学中安排活动，让学生使用数字技术理解和解决问题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 31,
+          "responseSetKey": "maturity_6_6",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "S4T_1_1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_1_2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_1_3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_1_4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_1_5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_1_6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_1_7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_1_8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_1_9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_2_1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_2_2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_2_3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_2_4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_2_5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_3_1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_3_2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_3_3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_3_4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_3_5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_4_1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_4_2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_4_3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_5_1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_5_2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_5_3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_5_4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_6_1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_6_2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_6_3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_6_4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_6_5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "S4T_6_6",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "competence_1_1",
+            "type": "dimension",
+            "label": "1.1 组织沟通",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_1_1",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_1_2",
+            "type": "dimension",
+            "label": "1.2 在线学习环境",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_1_2",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_1_3",
+            "type": "dimension",
+            "label": "1.3 专业协作",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_1_3",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_1_4",
+            "type": "dimension",
+            "label": "1.4 数字技术与学校基础设施",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_1_4",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_1_5",
+            "type": "dimension",
+            "label": "1.5 反思实践",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_1_5",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_1_6",
+            "type": "dimension",
+            "label": "1.6 数字生活",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_1_6",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_1_7",
+            "type": "dimension",
+            "label": "1.7 借助数字技术开展专业学习",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_1_7",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_1_8",
+            "type": "dimension",
+            "label": "1.8 学习如何使用数字技术",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_1_8",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_1_9",
+            "type": "dimension",
+            "label": "1.9 计算思维",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_1_9",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_2_1",
+            "type": "dimension",
+            "label": "2.1 查找和选择资源",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_2_1",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_2_2",
+            "type": "dimension",
+            "label": "2.2 制作资源",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_2_2",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_2_3",
+            "type": "dimension",
+            "label": "2.3 改编资源",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_2_3",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_2_4",
+            "type": "dimension",
+            "label": "2.4 管理和保护资源",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_2_4",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_2_5",
+            "type": "dimension",
+            "label": "2.5 共享资源",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_2_5",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_3_1",
+            "type": "dimension",
+            "label": "3.1 教学",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_3_1",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_3_2",
+            "type": "dimension",
+            "label": "3.2 指导",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_3_2",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_3_3",
+            "type": "dimension",
+            "label": "3.3 协作学习",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_3_3",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_3_4",
+            "type": "dimension",
+            "label": "3.4 自我调节学习",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_3_4",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_3_5",
+            "type": "dimension",
+            "label": "3.5 新兴技术",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_3_5",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_4_1",
+            "type": "dimension",
+            "label": "4.1 评价策略",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_4_1",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_4_2",
+            "type": "dimension",
+            "label": "4.2 分析学习证据",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_4_2",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_4_3",
+            "type": "dimension",
+            "label": "4.3 反馈和后续计划",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_4_3",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_5_1",
+            "type": "dimension",
+            "label": "5.1 无障碍与包容",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_5_1",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_5_2",
+            "type": "dimension",
+            "label": "5.2 差异化与个性化学习",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_5_2",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_5_3",
+            "type": "dimension",
+            "label": "5.3 促进学生主动参与",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_5_3",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_5_4",
+            "type": "dimension",
+            "label": "5.4 混合式学习",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_5_4",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_6_1",
+            "type": "dimension",
+            "label": "6.1 信息与数据素养",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_6_1",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_6_2",
+            "type": "dimension",
+            "label": "6.2 数字沟通与协作",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_6_2",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_6_3",
+            "type": "dimension",
+            "label": "6.3 数字内容创作",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_6_3",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_6_4",
+            "type": "dimension",
+            "label": "6.4 安全与身心福祉",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_6_4",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_6_5",
+            "type": "dimension",
+            "label": "6.5 负责任地使用数字技术",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_6_5",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "competence_6_6",
+            "type": "dimension",
+            "label": "6.6 解决问题",
+            "description": "单题原版自评定位。0＝未了解这项能力。1＝A1，2＝A2，3＝B1，4＝B2，5＝C1，6＝C2。 分数对应当题描述，暂不合成领域总分。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "S4T_6_6",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0",
+        "primaryScoreKeys": [
+          "competence_1_1",
+          "competence_1_2",
+          "competence_1_3",
+          "competence_1_4",
+          "competence_1_5",
+          "competence_1_6",
+          "competence_1_7",
+          "competence_1_8",
+          "competence_1_9",
+          "competence_2_1",
+          "competence_2_2",
+          "competence_2_3",
+          "competence_2_4",
+          "competence_2_5",
+          "competence_3_1",
+          "competence_3_2",
+          "competence_3_3",
+          "competence_3_4",
+          "competence_3_5",
+          "competence_4_1",
+          "competence_4_2",
+          "competence_4_3",
+          "competence_5_1",
+          "competence_5_2",
+          "competence_5_3",
+          "competence_5_4",
+          "competence_6_1",
+          "competence_6_2",
+          "competence_6_3",
+          "competence_6_4",
+          "competence_6_5",
+          "competence_6_6"
+        ],
+        "scoreOrder": [
+          "competence_1_1",
+          "competence_1_2",
+          "competence_1_3",
+          "competence_1_4",
+          "competence_1_5",
+          "competence_1_6",
+          "competence_1_7",
+          "competence_1_8",
+          "competence_1_9",
+          "competence_2_1",
+          "competence_2_2",
+          "competence_2_3",
+          "competence_2_4",
+          "competence_2_5",
+          "competence_3_1",
+          "competence_3_2",
+          "competence_3_3",
+          "competence_3_4",
+          "competence_3_5",
+          "competence_4_1",
+          "competence_4_2",
+          "competence_4_3",
+          "competence_5_1",
+          "competence_5_2",
+          "competence_5_3",
+          "competence_5_4",
+          "competence_6_1",
+          "competence_6_2",
+          "competence_6_3",
+          "competence_6_4",
+          "competence_6_5",
+          "competence_6_6"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "competence_1_1",
+            "headline": "让数字沟通给彼此少添一步",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "同一个通知发到五个群，未必比一条能让人找到重点的消息好用。数字沟通的价值，常在于让接收者清楚下一步怎么做。\n\n工具只有进入日常协作才有价值。少一次翻找旧消息，或让新加入的同事直接找到资料，都是能观察到的改变。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "把下一次教研邀请改成一条短消息，写清面向谁、要带什么、什么时候完成，然后请同事复述下一步。"
+              }
+            ],
+            "scoreLabel": "组织沟通（试用版，自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_1_2",
+            "headline": "平台的默认设置值得看一眼",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "同一份课堂资料，有的只需要学生本人看，有的适合全班共享。平台权限、存储位置和保留期限，决定了信息实际去了哪里。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "选一个在用课程空间，以学生视角核对一次查看与上传权限，留意谁能看到哪些学生数据。"
+              }
+            ],
+            "scoreLabel": "在线学习环境（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_1_3",
+            "headline": "共享文档可以承载共同思考",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "把资料堆进一个文件夹只能算第一步。协作真正省力的地方，是同事能看见谁正在改什么、哪个决定还没定下来。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "把一个小任务交给两三位同事一起完成，约定编辑人、反馈时间和定稿位置。"
+              }
+            ],
+            "scoreLabel": "专业协作（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_1_4",
+            "headline": "先让现有设备解决一个常见问题",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "教室里的平板、网络或学习平台用得是否顺手，往往取决于它们能不能解决一件每周都要做的事。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "挑一项经常遇到的小麻烦，用现有设备试行一周，并记下省掉哪一步、添了哪一步。"
+              }
+            ],
+            "scoreLabel": "数字技术与学校基础设施（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_1_5",
+            "headline": "留一个片段，下次备课有据可循",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "下课后的印象容易被最后几分钟左右。几条课堂记录、学生作品或同伴观察，能帮助你从另一个角度回看自己的技术选择。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "给最近的一次数字教学保留一份合规的材料，记下当时的判断，下次试着只改一处。"
+              }
+            ],
+            "scoreLabel": "反思实践（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_1_6",
+            "headline": "发布前，想想内容离开原场景会怎样",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "一个内部群里的截图被转发之后，别人可能看不到原来的上下文。网络形象来自一连串可以回看和传播的行为。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "检查近期一项公开分享，核对受众、必要的个人信息和引用来源，想想转发后别人会怎么理解。"
+              }
+            ],
+            "scoreLabel": "数字生活（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_1_7",
+            "headline": "把网上学到的东西用到一节课里",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "在线资源很多，能持续影响教学习惯的，通常是一种你愿意亲手试一次的做法。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "从一个正在解决的教学问题出发，找一个在线资源或同行案例，下周选一个环节试用。"
+              }
+            ],
+            "scoreLabel": "借助数字技术开展专业学习（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_1_8",
+            "headline": "选一项学完马上能练的技术",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "培训内容还有多少记得，常取决于返校后能不能找到练习机会。自己设计一个小任务再跟同事交换反馈，更容易把技能带进课堂。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "带着一份现有教学材料参加学习活动，约定结束后一周内完成一次小改版。"
+              }
+            ],
+            "scoreLabel": "学习如何使用数字技术（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_1_9",
+            "headline": "先把难题说清，再选数字工具",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "一个程序或课堂流程反复出错时，把问题拆成几个可以分别检查的小步骤，通常更容易找到可以调整的地方。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "挑一个任务，和同事或学生一起画出步骤，改变其中一条规则，看看会影响后面的哪一步。"
+              }
+            ],
+            "scoreLabel": "计算思维（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_2_1",
+            "headline": "资源适不适合，试过一遍就知道",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "好用的资源经常藏在第二轮搜索里。第一轮帮你看见有什么，第二轮才根据学生和课堂目标缩小范围。\n\n把资源拿到实际任务里，才看得出它能不能帮学生理解，能不能在他们常用的设备上打开。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "挑一份课件，用学生的设备和权限走一遍。写下你保留的来源、想改的一处和选择它的具体理由。"
+              }
+            ],
+            "scoreLabel": "查找和选择资源（试用版，自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_2_2",
+            "headline": "学生用过一次，才知道设计是否顺手",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "一个交互漂亮的材料，也可能让学生花太多时间找按键。制作数字资源时，先做够一小段，上手试用就能得到改版线索。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "完成一个短活动，请同事或几位学生试一遍，观察他们在哪一步停留最久。"
+              }
+            ],
+            "scoreLabel": "制作资源（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_2_3",
+            "headline": "改编时问两件事：能不能改，改来做什么",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "给资源换个版式很快。真正值得改的是那些会改变学生理解和参与方式的部分，并且要清楚来源和许可。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "选一份明确允许改编的资源，只改一处与课堂目标有关的内容，保留作者、来源与许可标注。"
+              }
+            ],
+            "scoreLabel": "改编资源（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_2_4",
+            "headline": "资料找得到，也要只让该看的人看到",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "整理规则、访问权限和备份方式是同一件事的三个部分。目录安排得再好，权限开错了，资料也无法放心使用。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "请一位合适的同事按权限测试一次你的资料目录，核对命名、查看权限和恢复备份的方式。"
+              }
+            ],
+            "scoreLabel": "管理和保护资源（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_2_5",
+            "headline": "让收到资源的人知道怎么接着用",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "一份共享材料加上作者、适用场景和许可，比孤零零一个附件更方便接力。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "分享下一份材料时附上作者和来源、准许的使用方式，以及你在哪种课堂里用过。"
+              }
+            ],
+            "scoreLabel": "共享资源（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_3_1",
+            "headline": "承接学生的思路，再挑数字工具",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "给学生一个真实的学习任务，工具才有用武之地。一个数字活动能不能改善教学，可从学生的作品、讨论或选择中观察。\n\n一次电子投票能收集答案，小组共编则更容易留下从第一个想法到最后一稿的变化。任务目的不同，工具各有用处。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "下节课只观察一件事，比如学生能否解释自己改了哪一步；把能帮助你听到这个理由的工具留下。"
+              }
+            ],
+            "scoreLabel": "教学（试用版，自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_3_2",
+            "headline": "反馈最好带着可以立刻试的一步",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "指出全部问题可能让学生无从下手。一条能当场应用的提示，能让学生看到自己如何把想法做得更清楚。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "在一次活动里安排第一次尝试、收到提示和第二次尝试，请学生说说哪条提示真的帮上了忙。"
+              }
+            ],
+            "scoreLabel": "指导（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_3_3",
+            "headline": "让每位学生都能给小组贡献点东西",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "多人打开同一份文档时，可能只剩一个人在写。协作任务更有价值的时候，是每个人的分工能让其他人用得上。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "约定每位成员写出一个不同证据，并给至少一条同伴证据加上解释或疑问。"
+              }
+            ],
+            "scoreLabel": "协作学习（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_3_4",
+            "headline": "给学生一个能自己判断进度的依据",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "任务清单能提醒学生下一步做什么。学习日志的另一项价值，是学生可以用自己的证据决定是否需要改变计划。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "让学生自定一个本周可观察的目标，安排一次检查，写下下一步的决定及理由。"
+              }
+            ],
+            "scoreLabel": "自我调节学习（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_3_5",
+            "headline": "试用新工具之前，先写下怎样算有帮助",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "新技术让课堂耳目一新，教学价值还需要看学生具体做出了什么，也要关心工具替学生作了哪些决定。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "从一个小活动试起，记录学生多获得了哪种体验，以及设备、隐私和退出的安排。"
+              }
+            ],
+            "scoreLabel": "新兴技术（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_4_1",
+            "headline": "反馈要接上下一次尝试",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "同一道在线选择题，只有选项可以统计对错，补上一句“你用了哪条线索”就多了一份能指导备课的证据。\n\n再漂亮的在线图表，也需要能解释学生做对了哪一步、还缺哪一条理由。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "试着给同一题保留选项、理由、修订三个动作。用第二次理由判断学生有没有吸收第一次反馈。"
+              }
+            ],
+            "scoreLabel": "评价策略（试用版，自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_4_2",
+            "headline": "图表指出哪里值得看，作品帮助解释原因",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "提交偏少可能和网络有关，错误答案有时能显示学生正卡在哪个想法上。具体作业能帮助你判断图表里的模式从何而来。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "选一个数字结果里的模式，看看有不同表现的几份学生作品，再决定下一步教学。"
+              }
+            ],
+            "scoreLabel": "分析学习证据（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_4_3",
+            "headline": "给学生一次用上反馈的机会",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "写得清楚的反馈也可能沉入通知列表。学生能看到它针对哪一处、可以怎么动手、何时有机会重试，才有可能产生改变。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "指出作品里的一个具体问题，约出第二次尝试的时间，回看反馈在哪一处发挥了作用。"
+              }
+            ],
+            "scoreLabel": "反馈和后续计划（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_5_1",
+            "headline": "从学生会走的那条路试起",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "教师电脑上读起来顺畅的材料，在小屏幕或只用键盘时可能很难操作。学生能否进入活动，应从实际使用方式看。\n\n安排行动方式时，留意设备、语言、视听条件和学生需要的节奏。机会更公平，学生才更容易贡献自己的想法。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "邀请一位学生试读关键材料，让他指出最难进入的一步；优先调整字体、字幕或操作顺序中最碍事的一处。"
+              }
+            ],
+            "scoreLabel": "无障碍与包容（试用版，自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_5_2",
+            "headline": "让不同的学生用不同路径到达清楚的目标",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "同样要掌握一个概念，有人需要先看例子，有人已经可以比较不同方法。个性化有价值的地方，在于路径可以配合学生接下来要学的东西。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "给同一目标准备两条可选路径，一周后用共同的任务检查学生的进展。"
+              }
+            ],
+            "scoreLabel": "差异化与个性化学习（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_5_3",
+            "headline": "让学生决定一点东西，再看看他们做了什么",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "点按次数多，只是操作频繁。学生能自己选择方法、解释理由或制作一个可分享的作品，参与的过程才看得见。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "选一个互动环节，让学生决定如何呈现结果，并让同伴提出一个问题。"
+              }
+            ],
+            "scoreLabel": "促进学生主动参与（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_5_4",
+            "headline": "让课前、课堂和课后彼此接得上",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "线上材料如果只是一堆链接，学生很难知道什么时候要用。把它与面对面活动接起来，学生就知道准备的内容会在哪里派上用场。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "为同一活动写清楚课前准备、课堂使用和课后反馈各一步，并为无法同步参与的学生保留途径。"
+              }
+            ],
+            "scoreLabel": "混合式学习（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_6_1",
+            "headline": "给一个网上说法找证据",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "搜索结果的第一条往往只是最先看见的。学生能说清来源、比较证据，才有依据决定该相信到什么程度。\n\n内容做得好看，很容易被记住。说清来源、核对日期和判断证据适用范围，能帮学生决定是否继续传播。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "让学生为同一说法寻找相互独立的来源，在并排展示旁边写出“现在能确定什么”和“还差什么”。"
+              }
+            ],
+            "scoreLabel": "信息与数据素养（试用版，自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_6_2",
+            "headline": "让线上互动有一套大家知道的做法",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "在线留言少了语气和表情，团队里的小误会可能很快放大。简单、共同认可的沟通约定，可以让讨论继续。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "让学生一起定四条合作规则，包括怎样提出异议、怎样回应同伴和怎样在文档里留下自己的贡献。"
+              }
+            ],
+            "scoreLabel": "数字沟通与协作（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_6_3",
+            "headline": "做出作品，也说清哪些材料来自别人",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "数字创作很适合试错和共创。公开展示时，学生也能练习说明自己的创意和来源，尊重已有作品。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "让每份作品附一项“制作说明”，请学生写出自己做的部分、引用材料和署名许可。"
+              }
+            ],
+            "scoreLabel": "数字内容创作（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_6_4",
+            "headline": "先练习怎么求助，人遇到风险时才用得上",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "学生知道一个风险的名字，遇上它时仍可能手足无措。预先练习停止互动、保存必要信息和向可信的人求助，更便于行动。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "用一个适龄的虚构情境，让学生练习保护隐私、退出互动和选择合适的求助途径。"
+              }
+            ],
+            "scoreLabel": "安全与身心福祉（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_6_5",
+            "headline": "为公开发布多留一道思考",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "一条内容会留下足迹，也可能被放到你没想到的场合。思考观众是谁、别人的信息能否发布，是管理数字身份的一部分。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "让学生用虚构账号练习检查一条帖子，明确受众、隐私、署名和分享后可能产生的影响。"
+              }
+            ],
+            "scoreLabel": "负责任地使用数字技术（自评描述，0–6）",
+            "provisional": true
+          },
+          {
+            "scoreKey": "competence_6_6",
+            "headline": "让学生看见两种解法可以怎么比",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "选工具有时比用工具更难。学生先说清问题、列出试法和比较规则，数字工具才能帮助他们看出结果有什么差别。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "给一个贴近学校生活的小问题，让小组选两种方案实验，并按共同的标准说明取舍。"
+              }
+            ],
+            "scoreLabel": "解决问题（自评描述，0–6）",
+            "provisional": true
+          }
+        ],
+        "limitations": [
+          "结果按原有六个领域的题序逐项呈现。每题保留六条具体描述，A1 至 C2 对应 1–6。「我不了解这项能力」是有效的 0 分，留空继续按缺答处理。此反馈不计算领域合计、总分或总体能力等级。",
+          "32 题及逐题描述来自 2022 Toolkit 固定版。第七个不知晓选项和计分参照 JRC 2023 设计报告。简体工作译本供中小学教师试用，适用目的为个人教学反思，当前在线工具另有版本。",
+          "选一项能在下一节课试的实践。写下一件你预计能观察到的变化，课后再和一位同事对照教师和学生各自看到的情况。保留有帮助的部分，把不顺手的地方再调整一次。"
+        ],
+        "disclaimer": "数字教学的改变可以很小。一份资料在学生手机上能否顺利打开，一条反馈能不能赶在学生下一次尝试之前送到，都能提供线索。看看六个领域里的具体实践，挑一个本周能动手的调整。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      },
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "selfie4t_2022tk_32_zh_cn_working_translation",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "all-low",
+        "answers": [
+          {
+            "itemCode": "S4T_1_1",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_1_2",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_1_3",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_1_4",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_1_5",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_1_6",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_1_7",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_1_8",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_1_9",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_2_1",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_2_2",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_2_3",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_2_4",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_2_5",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_3_1",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_3_2",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_3_3",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_3_4",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_3_5",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_4_1",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_4_2",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_4_3",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_5_1",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_5_2",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_5_3",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_5_4",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_6_1",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_6_2",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_6_3",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_6_4",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_6_5",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_6_6",
+            "responseValue": "UNAWARE"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "competence_1_1": 0,
+            "competence_1_2": 0,
+            "competence_1_3": 0,
+            "competence_1_4": 0,
+            "competence_1_5": 0,
+            "competence_1_6": 0,
+            "competence_1_7": 0,
+            "competence_1_8": 0,
+            "competence_1_9": 0,
+            "competence_2_1": 0,
+            "competence_2_2": 0,
+            "competence_2_3": 0,
+            "competence_2_4": 0,
+            "competence_2_5": 0,
+            "competence_3_1": 0,
+            "competence_3_2": 0,
+            "competence_3_3": 0,
+            "competence_3_4": 0,
+            "competence_3_5": 0,
+            "competence_4_1": 0,
+            "competence_4_2": 0,
+            "competence_4_3": 0,
+            "competence_5_1": 0,
+            "competence_5_2": 0,
+            "competence_5_3": 0,
+            "competence_5_4": 0,
+            "competence_6_1": 0,
+            "competence_6_2": 0,
+            "competence_6_3": 0,
+            "competence_6_4": 0,
+            "competence_6_5": 0,
+            "competence_6_6": 0
+          },
+          "totalScoreKeys": [
+            "competence_1_1",
+            "competence_1_2",
+            "competence_1_3",
+            "competence_1_4",
+            "competence_1_5",
+            "competence_1_6",
+            "competence_1_7",
+            "competence_1_8",
+            "competence_1_9",
+            "competence_2_1",
+            "competence_2_2",
+            "competence_2_3",
+            "competence_2_4",
+            "competence_2_5",
+            "competence_3_1",
+            "competence_3_2",
+            "competence_3_3",
+            "competence_3_4",
+            "competence_3_5",
+            "competence_4_1",
+            "competence_4_2",
+            "competence_4_3",
+            "competence_5_1",
+            "competence_5_2",
+            "competence_5_3",
+            "competence_5_4",
+            "competence_6_1",
+            "competence_6_2",
+            "competence_6_3",
+            "competence_6_4",
+            "competence_6_5",
+            "competence_6_6"
+          ]
+        }
+      },
+      {
+        "name": "all-high",
+        "answers": [
+          {
+            "itemCode": "S4T_1_1",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_1_2",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_1_3",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_1_4",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_1_5",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_1_6",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_1_7",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_1_8",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_1_9",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_2_1",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_2_2",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_2_3",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_2_4",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_2_5",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_3_1",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_3_2",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_3_3",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_3_4",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_3_5",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_4_1",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_4_2",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_4_3",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_5_1",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_5_2",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_5_3",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_5_4",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_6_1",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_6_2",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_6_3",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_6_4",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_6_5",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_6_6",
+            "responseValue": "C2"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "competence_1_1": 6,
+            "competence_1_2": 6,
+            "competence_1_3": 6,
+            "competence_1_4": 6,
+            "competence_1_5": 6,
+            "competence_1_6": 6,
+            "competence_1_7": 6,
+            "competence_1_8": 6,
+            "competence_1_9": 6,
+            "competence_2_1": 6,
+            "competence_2_2": 6,
+            "competence_2_3": 6,
+            "competence_2_4": 6,
+            "competence_2_5": 6,
+            "competence_3_1": 6,
+            "competence_3_2": 6,
+            "competence_3_3": 6,
+            "competence_3_4": 6,
+            "competence_3_5": 6,
+            "competence_4_1": 6,
+            "competence_4_2": 6,
+            "competence_4_3": 6,
+            "competence_5_1": 6,
+            "competence_5_2": 6,
+            "competence_5_3": 6,
+            "competence_5_4": 6,
+            "competence_6_1": 6,
+            "competence_6_2": 6,
+            "competence_6_3": 6,
+            "competence_6_4": 6,
+            "competence_6_5": 6,
+            "competence_6_6": 6
+          },
+          "totalScoreKeys": [
+            "competence_1_1",
+            "competence_1_2",
+            "competence_1_3",
+            "competence_1_4",
+            "competence_1_5",
+            "competence_1_6",
+            "competence_1_7",
+            "competence_1_8",
+            "competence_1_9",
+            "competence_2_1",
+            "competence_2_2",
+            "competence_2_3",
+            "competence_2_4",
+            "competence_2_5",
+            "competence_3_1",
+            "competence_3_2",
+            "competence_3_3",
+            "competence_3_4",
+            "competence_3_5",
+            "competence_4_1",
+            "competence_4_2",
+            "competence_4_3",
+            "competence_5_1",
+            "competence_5_2",
+            "competence_5_3",
+            "competence_5_4",
+            "competence_6_1",
+            "competence_6_2",
+            "competence_6_3",
+            "competence_6_4",
+            "competence_6_5",
+            "competence_6_6"
+          ]
+        }
+      },
+      {
+        "name": "mixed-by-position",
+        "answers": [
+          {
+            "itemCode": "S4T_1_1",
+            "responseValue": "A1"
+          },
+          {
+            "itemCode": "S4T_1_2",
+            "responseValue": "A2"
+          },
+          {
+            "itemCode": "S4T_1_3",
+            "responseValue": "B1"
+          },
+          {
+            "itemCode": "S4T_1_4",
+            "responseValue": "B2"
+          },
+          {
+            "itemCode": "S4T_1_5",
+            "responseValue": "C1"
+          },
+          {
+            "itemCode": "S4T_1_6",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_1_7",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_1_8",
+            "responseValue": "A1"
+          },
+          {
+            "itemCode": "S4T_1_9",
+            "responseValue": "A2"
+          },
+          {
+            "itemCode": "S4T_2_1",
+            "responseValue": "B1"
+          },
+          {
+            "itemCode": "S4T_2_2",
+            "responseValue": "B2"
+          },
+          {
+            "itemCode": "S4T_2_3",
+            "responseValue": "C1"
+          },
+          {
+            "itemCode": "S4T_2_4",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_2_5",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_3_1",
+            "responseValue": "A1"
+          },
+          {
+            "itemCode": "S4T_3_2",
+            "responseValue": "A2"
+          },
+          {
+            "itemCode": "S4T_3_3",
+            "responseValue": "B1"
+          },
+          {
+            "itemCode": "S4T_3_4",
+            "responseValue": "B2"
+          },
+          {
+            "itemCode": "S4T_3_5",
+            "responseValue": "C1"
+          },
+          {
+            "itemCode": "S4T_4_1",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_4_2",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_4_3",
+            "responseValue": "A1"
+          },
+          {
+            "itemCode": "S4T_5_1",
+            "responseValue": "A2"
+          },
+          {
+            "itemCode": "S4T_5_2",
+            "responseValue": "B1"
+          },
+          {
+            "itemCode": "S4T_5_3",
+            "responseValue": "B2"
+          },
+          {
+            "itemCode": "S4T_5_4",
+            "responseValue": "C1"
+          },
+          {
+            "itemCode": "S4T_6_1",
+            "responseValue": "C2"
+          },
+          {
+            "itemCode": "S4T_6_2",
+            "responseValue": "UNAWARE"
+          },
+          {
+            "itemCode": "S4T_6_3",
+            "responseValue": "A1"
+          },
+          {
+            "itemCode": "S4T_6_4",
+            "responseValue": "A2"
+          },
+          {
+            "itemCode": "S4T_6_5",
+            "responseValue": "B1"
+          },
+          {
+            "itemCode": "S4T_6_6",
+            "responseValue": "B2"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "competence_1_1": 1,
+            "competence_1_2": 2,
+            "competence_1_3": 3,
+            "competence_1_4": 4,
+            "competence_1_5": 5,
+            "competence_1_6": 6,
+            "competence_1_7": 0,
+            "competence_1_8": 1,
+            "competence_1_9": 2,
+            "competence_2_1": 3,
+            "competence_2_2": 4,
+            "competence_2_3": 5,
+            "competence_2_4": 6,
+            "competence_2_5": 0,
+            "competence_3_1": 1,
+            "competence_3_2": 2,
+            "competence_3_3": 3,
+            "competence_3_4": 4,
+            "competence_3_5": 5,
+            "competence_4_1": 6,
+            "competence_4_2": 0,
+            "competence_4_3": 1,
+            "competence_5_1": 2,
+            "competence_5_2": 3,
+            "competence_5_3": 4,
+            "competence_5_4": 5,
+            "competence_6_1": 6,
+            "competence_6_2": 0,
+            "competence_6_3": 1,
+            "competence_6_4": 2,
+            "competence_6_5": 3,
+            "competence_6_6": 4
+          },
+          "totalScoreKeys": [
+            "competence_1_1",
+            "competence_1_2",
+            "competence_1_3",
+            "competence_1_4",
+            "competence_1_5",
+            "competence_1_6",
+            "competence_1_7",
+            "competence_1_8",
+            "competence_1_9",
+            "competence_2_1",
+            "competence_2_2",
+            "competence_2_3",
+            "competence_2_4",
+            "competence_2_5",
+            "competence_3_1",
+            "competence_3_2",
+            "competence_3_3",
+            "competence_3_4",
+            "competence_3_5",
+            "competence_4_1",
+            "competence_4_2",
+            "competence_4_3",
+            "competence_5_1",
+            "competence_5_2",
+            "competence_5_3",
+            "competence_5_4",
+            "competence_6_1",
+            "competence_6_2",
+            "competence_6_3",
+            "competence_6_4",
+            "competence_6_5",
+            "competence_6_6"
+          ]
+        }
+      }
+    ]
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请回想你当前在教学中使用数字技术的做法。每题选择一条最符合现状的描述。A1 至 C2 是这项实践的不同阶段，每道题都有具体说法。如果此前不了解这项能力，请选择最后一项「我不了解这项能力」。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "https://publications.jrc.ec.europa.eu/repository/handle/JRC129699"
+  },
+  "educationApplicability": {
+    "schemaVersion": 1,
+    "administrations": [
+      {
+        "population": "TEACHER",
+        "responseMode": "SELF"
+      }
+    ]
+  }
+}

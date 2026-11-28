@@ -1,0 +1,208 @@
+{
+  "toolKey": "dmee_class_t_structuring_teacher_self_en",
+  "contentVersion": "1.1.0",
+  "version": "1.1.0-item-frequency-illustrated",
+  "parameterVersion": "default",
+  "title": "Connect this step to the next one",
+  "report": {
+    "reportVersion": "1.1.0-item-frequency-illustrated",
+    "primaryScoreKeys": [
+      "dmee_frequency_09",
+      "dmee_frequency_10",
+      "dmee_frequency_11",
+      "dmee_frequency_12",
+      "dmee_frequency_13",
+      "dmee_frequency_14",
+      "dmee_frequency_15"
+    ],
+    "scoreOrder": [
+      "dmee_frequency_09",
+      "dmee_frequency_10",
+      "dmee_frequency_11",
+      "dmee_frequency_12",
+      "dmee_frequency_13",
+      "dmee_frequency_14",
+      "dmee_frequency_15"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "dmee_frequency_09",
+        "headline": "Item 9 · At the start of each lesson/activity, I give a brief summary/review of the previous lesson/activity.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_10",
+        "headline": "Item 10 · I make links between the different activities I propose to the students.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_11",
+        "headline": "Item 11 · I draw the students' attention to the main points of the lesson/activity.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_12",
+        "headline": "Item 12 · At the end of the lesson/activity, I summarise what has been seen/worked on.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_13",
+        "headline": "Item 13 · The students make links between the lesson/activity in progress and other previous lessons/activities.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_14",
+        "headline": "Item 14 · Students are able to explain what happened in the previous lesson/activity.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_15",
+        "headline": "Item 15 · At the end of the lesson/activity, the students summarise what they have seen/worked on.",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This entry records the frequency category you selected. You can use it to reflect on a specific lesson or task.",
+        "bands": []
+      }
+    ],
+    "limitations": [
+      "The original seven categories are: 1 never, 2 rarely, 3 sometimes, 4 regularly, 5 frequently, 6 very frequently, 7 systematically. Unanswered items stay blank.",
+      "Original research used the French questionnaire. This edition presents the author’s English wording and source frequency codes. The study’s ESEM factor scores and cross-language equivalence are outside this package."
+    ],
+    "disclaimer": "For teacher reflection. Practice frequency describes your report of a practice rather than teaching quality or student outcomes.",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "en"
+    },
+    "artworkKey": "dmee_class_t_structuring_teacher_self_en/1.1.0/1.1.0-item-frequency-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-item-frequency-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "Connect this step to the next one",
+    "artworkKey": "dmee_class_t_structuring_teacher_self_en/1.1.0/1.1.0-item-frequency-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "A sequence feels clear when people can say what they are doing now and why it follows from the last step. Look for those connections in the activities you record."
+      },
+      {
+        "type": "TEXT",
+        "text": "The original seven categories are: 1 never, 2 rarely, 3 sometimes, 4 regularly, 5 frequently, 6 very frequently, 7 systematically. Unanswered items stay blank."
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_09",
+        "label": "Item 9 · At the start of each lesson/activity, I give a brief summary/review of the previous lesson/activity.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_10",
+        "label": "Item 10 · I make links between the different activities I propose to the students.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_11",
+        "label": "Item 11 · I draw the students' attention to the main points of the lesson/activity.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_12",
+        "label": "Item 12 · At the end of the lesson/activity, I summarise what has been seen/worked on.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_13",
+        "label": "Item 13 · The students make links between the lesson/activity in progress and other previous lessons/activities.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_14",
+        "label": "Item 14 · Students are able to explain what happened in the previous lesson/activity.",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_15",
+        "label": "Item 15 · At the end of the lesson/activity, the students summarise what they have seen/worked on.",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "Try putting the lesson’s three stages in view. At one transition, pause and ask a learner to explain why the next stage comes now. Use their explanation to choose what to clarify."
+      }
+    ],
+    "limitations": [
+      "Original research used the French questionnaire. This edition presents the author’s English wording and source frequency codes. The study’s ESEM factor scores and cross-language equivalence are outside this package."
+    ],
+    "disclaimer": "For teacher reflection. Practice frequency describes your report of a practice rather than teaching quality or student outcomes."
+  }
+}

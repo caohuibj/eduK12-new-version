@@ -1,0 +1,121 @@
+{
+  "toolKey": "sas_sv10_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.2.0-student-illustrated",
+  "title": "手机用来做什么，时间想留给谁",
+  "report": {
+    "artworkKey": "sas_sv10_zh_cn_research/1.0.0/1.2.0-student-illustrated",
+    "reportVersion": "1.2.0-student-illustrated",
+    "primaryScoreKeys": [
+      "phone_use_difficulties"
+    ],
+    "scoreOrder": [
+      "phone_use_difficulties"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "phone_use_difficulties",
+        "headline": "先看一件真正被手机挤掉的事",
+        "source": {
+          "type": "score_only"
+        },
+        "bands": [],
+        "summary": "一部手机可以用来查资料、和朋友联系，也可能在不知不觉中挤走原本给作业、休息或相处留的时间。这份问卷邀请你回想手机使用给生活带来的困扰，选一件真正在意的事，试一个小改变。",
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "打开手机查个词，十分钟后才发现自己还在刷消息。这样的插曲有时很普通，值得留意的是它有没有挤掉你本来想做的事。查资料、联系家人、和朋友聊天都可能很有用。"
+          },
+          {
+            "category": "strategy",
+            "text": "挑一段你想留给作业、睡觉或休息的时间。下次拿起手机前，给自己定一个容易做到的小目标，比如查完资料就合上页面，或把不紧急的消息留到作业后。试过再看看，哪个办法让你更自在？"
+          },
+          {
+            "category": "support",
+            "text": "如果自己试了几次，手机使用仍反复打乱睡眠、学习或相处，可以和信任的人聊聊具体发生了什么、需要什么帮助。你可以只讲感受和情境，私聊内容由你自行决定是否分享。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "六档同意度，每题 1–6 分，十题加总为 10–60。分数越高，表示你越认同题目描述的困扰。漏答时没有完整总分。",
+      "这份简体工作译本供八年级研究和个人回顾，未完成该译本的本地常模验证。题目没有指定回顾日期，分数不代表手机使用时长。"
+    ],
+    "disclaimer": "用来了解日常使用体验。纪律处分、成瘾诊断和学生比较需要其他依据。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-student-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "手机用来做什么，时间想留给谁",
+    "artworkKey": "sas_sv10_zh_cn_research/1.0.0/1.2.0-student-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "打开手机查个词，十分钟后才发现自己还在刷消息。这样的插曲有时很普通，值得留意的是它有没有挤掉你本来想做的事。查资料、联系家人、和朋友聊天都可能很有用。"
+      },
+      {
+        "type": "TEXT",
+        "text": "挑一段你想留给作业、睡觉或休息的时间。下次拿起手机前，给自己定一个容易做到的小目标，比如查完资料就合上页面，或把不紧急的消息留到作业后。试过再看看，哪个办法让你更自在？"
+      },
+      {
+        "type": "TEXT",
+        "text": "如果自己试了几次，手机使用仍反复打乱睡眠、学习或相处，可以和信任的人聊聊具体发生了什么、需要什么帮助。你可以只讲感受和情境，私聊内容由你自行决定是否分享。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "phone_use_difficulties",
+        "label": "手机使用相关困扰原分（10–60）",
+        "display": "RAW"
+      }
+    ],
+    "limitations": [
+      "六档同意度，每题 1–6 分，十题加总为 10–60。分数越高，表示你越认同题目描述的困扰。漏答时没有完整总分。",
+      "这份简体工作译本供八年级研究和个人回顾，未完成该译本的本地常模验证。题目没有指定回顾日期，分数不代表手机使用时长。"
+    ],
+    "disclaimer": "用来了解日常使用体验。纪律处分、成瘾诊断和学生比较需要其他依据。"
+  }
+}

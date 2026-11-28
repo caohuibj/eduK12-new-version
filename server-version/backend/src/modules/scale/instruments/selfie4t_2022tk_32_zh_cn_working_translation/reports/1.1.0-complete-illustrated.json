@@ -1,0 +1,676 @@
+{
+  "toolKey": "selfie4t_2022tk_32_zh_cn_working_translation",
+  "contentVersion": "1.0.0",
+  "version": "1.1.0-complete-illustrated",
+  "parameterVersion": "default",
+  "title": "SELFIEforTEACHERS｜选一件能在下一节课试的事",
+  "report": {
+    "reportVersion": "1.1.0-complete-illustrated",
+    "primaryScoreKeys": [
+      "competence_1_1",
+      "competence_1_2",
+      "competence_1_3",
+      "competence_1_4",
+      "competence_1_5",
+      "competence_1_6",
+      "competence_1_7",
+      "competence_1_8",
+      "competence_1_9",
+      "competence_2_1",
+      "competence_2_2",
+      "competence_2_3",
+      "competence_2_4",
+      "competence_2_5",
+      "competence_3_1",
+      "competence_3_2",
+      "competence_3_3",
+      "competence_3_4",
+      "competence_3_5",
+      "competence_4_1",
+      "competence_4_2",
+      "competence_4_3",
+      "competence_5_1",
+      "competence_5_2",
+      "competence_5_3",
+      "competence_5_4",
+      "competence_6_1",
+      "competence_6_2",
+      "competence_6_3",
+      "competence_6_4",
+      "competence_6_5",
+      "competence_6_6"
+    ],
+    "scoreOrder": [
+      "competence_1_1",
+      "competence_1_2",
+      "competence_1_3",
+      "competence_1_4",
+      "competence_1_5",
+      "competence_1_6",
+      "competence_1_7",
+      "competence_1_8",
+      "competence_1_9",
+      "competence_2_1",
+      "competence_2_2",
+      "competence_2_3",
+      "competence_2_4",
+      "competence_2_5",
+      "competence_3_1",
+      "competence_3_2",
+      "competence_3_3",
+      "competence_3_4",
+      "competence_3_5",
+      "competence_4_1",
+      "competence_4_2",
+      "competence_4_3",
+      "competence_5_1",
+      "competence_5_2",
+      "competence_5_3",
+      "competence_5_4",
+      "competence_6_1",
+      "competence_6_2",
+      "competence_6_3",
+      "competence_6_4",
+      "competence_6_5",
+      "competence_6_6"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "competence_1_1",
+        "headline": "让数字沟通给彼此少添一步",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "同一个通知发到五个群，未必比一条能让人找到重点的消息好用。数字沟通的价值，常在于让接收者清楚下一步怎么做。\n\n工具只有进入日常协作才有价值。少一次翻找旧消息，或让新加入的同事直接找到资料，都是能观察到的改变。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "把下一次教研邀请改成一条短消息，写清面向谁、要带什么、什么时候完成，然后请同事复述下一步。"
+          }
+        ],
+        "scoreLabel": "组织沟通（试用版，自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_2",
+        "headline": "平台的默认设置值得看一眼",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "同一份课堂资料，有的只需要学生本人看，有的适合全班共享。平台权限、存储位置和保留期限，决定了信息实际去了哪里。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一个在用课程空间，以学生视角核对一次查看与上传权限，留意谁能看到哪些学生数据。"
+          }
+        ],
+        "scoreLabel": "在线学习环境（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_3",
+        "headline": "共享文档可以承载共同思考",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "把资料堆进一个文件夹只能算第一步。协作真正省力的地方，是同事能看见谁正在改什么、哪个决定还没定下来。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "把一个小任务交给两三位同事一起完成，约定编辑人、反馈时间和定稿位置。"
+          }
+        ],
+        "scoreLabel": "专业协作（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_4",
+        "headline": "先让现有设备解决一个常见问题",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "教室里的平板、网络或学习平台用得是否顺手，往往取决于它们能不能解决一件每周都要做的事。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "挑一项经常遇到的小麻烦，用现有设备试行一周，并记下省掉哪一步、添了哪一步。"
+          }
+        ],
+        "scoreLabel": "数字技术与学校基础设施（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_5",
+        "headline": "留一个片段，下次备课有据可循",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "下课后的印象容易被最后几分钟左右。几条课堂记录、学生作品或同伴观察，能帮助你从另一个角度回看自己的技术选择。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "给最近的一次数字教学保留一份合规的材料，记下当时的判断，下次试着只改一处。"
+          }
+        ],
+        "scoreLabel": "反思实践（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_6",
+        "headline": "发布前，想想内容离开原场景会怎样",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "一个内部群里的截图被转发之后，别人可能看不到原来的上下文。网络形象来自一连串可以回看和传播的行为。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "检查近期一项公开分享，核对受众、必要的个人信息和引用来源，想想转发后别人会怎么理解。"
+          }
+        ],
+        "scoreLabel": "数字生活（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_7",
+        "headline": "把网上学到的东西用到一节课里",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "在线资源很多，能持续影响教学习惯的，通常是一种你愿意亲手试一次的做法。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "从一个正在解决的教学问题出发，找一个在线资源或同行案例，下周选一个环节试用。"
+          }
+        ],
+        "scoreLabel": "借助数字技术开展专业学习（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_8",
+        "headline": "选一项学完马上能练的技术",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "培训内容还有多少记得，常取决于返校后能不能找到练习机会。自己设计一个小任务再跟同事交换反馈，更容易把技能带进课堂。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "带着一份现有教学材料参加学习活动，约定结束后一周内完成一次小改版。"
+          }
+        ],
+        "scoreLabel": "学习如何使用数字技术（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_9",
+        "headline": "先把难题说清，再选数字工具",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "一个程序或课堂流程反复出错时，把问题拆成几个可以分别检查的小步骤，通常更容易找到可以调整的地方。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "挑一个任务，和同事或学生一起画出步骤，改变其中一条规则，看看会影响后面的哪一步。"
+          }
+        ],
+        "scoreLabel": "计算思维（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_2_1",
+        "headline": "资源适不适合，试过一遍就知道",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "好用的资源经常藏在第二轮搜索里。第一轮帮你看见有什么，第二轮才根据学生和课堂目标缩小范围。\n\n把资源拿到实际任务里，才看得出它能不能帮学生理解，能不能在他们常用的设备上打开。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "挑一份课件，用学生的设备和权限走一遍。写下你保留的来源、想改的一处和选择它的具体理由。"
+          }
+        ],
+        "scoreLabel": "查找和选择资源（试用版，自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_2_2",
+        "headline": "学生用过一次，才知道设计是否顺手",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "一个交互漂亮的材料，也可能让学生花太多时间找按键。制作数字资源时，先做够一小段，上手试用就能得到改版线索。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "完成一个短活动，请同事或几位学生试一遍，观察他们在哪一步停留最久。"
+          }
+        ],
+        "scoreLabel": "制作资源（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_2_3",
+        "headline": "改编时问两件事：能不能改，改来做什么",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "给资源换个版式很快。真正值得改的是那些会改变学生理解和参与方式的部分，并且要清楚来源和许可。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一份明确允许改编的资源，只改一处与课堂目标有关的内容，保留作者、来源与许可标注。"
+          }
+        ],
+        "scoreLabel": "改编资源（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_2_4",
+        "headline": "资料找得到，也要只让该看的人看到",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "整理规则、访问权限和备份方式是同一件事的三个部分。目录安排得再好，权限开错了，资料也无法放心使用。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "请一位合适的同事按权限测试一次你的资料目录，核对命名、查看权限和恢复备份的方式。"
+          }
+        ],
+        "scoreLabel": "管理和保护资源（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_2_5",
+        "headline": "让收到资源的人知道怎么接着用",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "一份共享材料加上作者、适用场景和许可，比孤零零一个附件更方便接力。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "分享下一份材料时附上作者和来源、准许的使用方式，以及你在哪种课堂里用过。"
+          }
+        ],
+        "scoreLabel": "共享资源（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_3_1",
+        "headline": "承接学生的思路，再挑数字工具",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "给学生一个真实的学习任务，工具才有用武之地。一个数字活动能不能改善教学，可从学生的作品、讨论或选择中观察。\n\n一次电子投票能收集答案，小组共编则更容易留下从第一个想法到最后一稿的变化。任务目的不同，工具各有用处。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "下节课只观察一件事，比如学生能否解释自己改了哪一步；把能帮助你听到这个理由的工具留下。"
+          }
+        ],
+        "scoreLabel": "教学（试用版，自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_3_2",
+        "headline": "反馈最好带着可以立刻试的一步",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "指出全部问题可能让学生无从下手。一条能当场应用的提示，能让学生看到自己如何把想法做得更清楚。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "在一次活动里安排第一次尝试、收到提示和第二次尝试，请学生说说哪条提示真的帮上了忙。"
+          }
+        ],
+        "scoreLabel": "指导（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_3_3",
+        "headline": "让每位学生都能给小组贡献点东西",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "多人打开同一份文档时，可能只剩一个人在写。协作任务更有价值的时候，是每个人的分工能让其他人用得上。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "约定每位成员写出一个不同证据，并给至少一条同伴证据加上解释或疑问。"
+          }
+        ],
+        "scoreLabel": "协作学习（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_3_4",
+        "headline": "给学生一个能自己判断进度的依据",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "任务清单能提醒学生下一步做什么。学习日志的另一项价值，是学生可以用自己的证据决定是否需要改变计划。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "让学生自定一个本周可观察的目标，安排一次检查，写下下一步的决定及理由。"
+          }
+        ],
+        "scoreLabel": "自我调节学习（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_3_5",
+        "headline": "试用新工具之前，先写下怎样算有帮助",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "新技术让课堂耳目一新，教学价值还需要看学生具体做出了什么，也要关心工具替学生作了哪些决定。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "从一个小活动试起，记录学生多获得了哪种体验，以及设备、隐私和退出的安排。"
+          }
+        ],
+        "scoreLabel": "新兴技术（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_4_1",
+        "headline": "反馈要接上下一次尝试",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "同一道在线选择题，只有选项可以统计对错，补上一句“你用了哪条线索”就多了一份能指导备课的证据。\n\n再漂亮的在线图表，也需要能解释学生做对了哪一步、还缺哪一条理由。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "试着给同一题保留选项、理由、修订三个动作。用第二次理由判断学生有没有吸收第一次反馈。"
+          }
+        ],
+        "scoreLabel": "评价策略（试用版，自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_4_2",
+        "headline": "图表指出哪里值得看，作品帮助解释原因",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "提交偏少可能和网络有关，错误答案有时能显示学生正卡在哪个想法上。具体作业能帮助你判断图表里的模式从何而来。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一个数字结果里的模式，看看有不同表现的几份学生作品，再决定下一步教学。"
+          }
+        ],
+        "scoreLabel": "分析学习证据（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_4_3",
+        "headline": "给学生一次用上反馈的机会",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "写得清楚的反馈也可能沉入通知列表。学生能看到它针对哪一处、可以怎么动手、何时有机会重试，才有可能产生改变。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "指出作品里的一个具体问题，约出第二次尝试的时间，回看反馈在哪一处发挥了作用。"
+          }
+        ],
+        "scoreLabel": "反馈和后续计划（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_5_1",
+        "headline": "从学生会走的那条路试起",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "教师电脑上读起来顺畅的材料，在小屏幕或只用键盘时可能很难操作。学生能否进入活动，应从实际使用方式看。\n\n安排行动方式时，留意设备、语言、视听条件和学生需要的节奏。机会更公平，学生才更容易贡献自己的想法。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "邀请一位学生试读关键材料，让他指出最难进入的一步；优先调整字体、字幕或操作顺序中最碍事的一处。"
+          }
+        ],
+        "scoreLabel": "无障碍与包容（试用版，自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_5_2",
+        "headline": "让不同的学生用不同路径到达清楚的目标",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "同样要掌握一个概念，有人需要先看例子，有人已经可以比较不同方法。个性化有价值的地方，在于路径可以配合学生接下来要学的东西。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "给同一目标准备两条可选路径，一周后用共同的任务检查学生的进展。"
+          }
+        ],
+        "scoreLabel": "差异化与个性化学习（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_5_3",
+        "headline": "让学生决定一点东西，再看看他们做了什么",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "点按次数多，只是操作频繁。学生能自己选择方法、解释理由或制作一个可分享的作品，参与的过程才看得见。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一个互动环节，让学生决定如何呈现结果，并让同伴提出一个问题。"
+          }
+        ],
+        "scoreLabel": "促进学生主动参与（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_5_4",
+        "headline": "让课前、课堂和课后彼此接得上",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "线上材料如果只是一堆链接，学生很难知道什么时候要用。把它与面对面活动接起来，学生就知道准备的内容会在哪里派上用场。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "为同一活动写清楚课前准备、课堂使用和课后反馈各一步，并为无法同步参与的学生保留途径。"
+          }
+        ],
+        "scoreLabel": "混合式学习（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_6_1",
+        "headline": "给一个网上说法找证据",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "搜索结果的第一条往往只是最先看见的。学生能说清来源、比较证据，才有依据决定该相信到什么程度。\n\n内容做得好看，很容易被记住。说清来源、核对日期和判断证据适用范围，能帮学生决定是否继续传播。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "让学生为同一说法寻找相互独立的来源，在并排展示旁边写出“现在能确定什么”和“还差什么”。"
+          }
+        ],
+        "scoreLabel": "信息与数据素养（试用版，自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_6_2",
+        "headline": "让线上互动有一套大家知道的做法",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "在线留言少了语气和表情，团队里的小误会可能很快放大。简单、共同认可的沟通约定，可以让讨论继续。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "让学生一起定四条合作规则，包括怎样提出异议、怎样回应同伴和怎样在文档里留下自己的贡献。"
+          }
+        ],
+        "scoreLabel": "数字沟通与协作（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_6_3",
+        "headline": "做出作品，也说清哪些材料来自别人",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "数字创作很适合试错和共创。公开展示时，学生也能练习说明自己的创意和来源，尊重已有作品。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "让每份作品附一项“制作说明”，请学生写出自己做的部分、引用材料和署名许可。"
+          }
+        ],
+        "scoreLabel": "数字内容创作（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_6_4",
+        "headline": "先练习怎么求助，人遇到风险时才用得上",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "学生知道一个风险的名字，遇上它时仍可能手足无措。预先练习停止互动、保存必要信息和向可信的人求助，更便于行动。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "用一个适龄的虚构情境，让学生练习保护隐私、退出互动和选择合适的求助途径。"
+          }
+        ],
+        "scoreLabel": "安全与身心福祉（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_6_5",
+        "headline": "为公开发布多留一道思考",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "一条内容会留下足迹，也可能被放到你没想到的场合。思考观众是谁、别人的信息能否发布，是管理数字身份的一部分。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "让学生用虚构账号练习检查一条帖子，明确受众、隐私、署名和分享后可能产生的影响。"
+          }
+        ],
+        "scoreLabel": "负责任地使用数字技术（自评描述，0–6）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_6_6",
+        "headline": "让学生看见两种解法可以怎么比",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "选工具有时比用工具更难。学生先说清问题、列出试法和比较规则，数字工具才能帮助他们看出结果有什么差别。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "给一个贴近学校生活的小问题，让小组选两种方案实验，并按共同的标准说明取舍。"
+          }
+        ],
+        "scoreLabel": "解决问题（自评描述，0–6）",
+        "provisional": true
+      }
+    ],
+    "limitations": [
+      "结果按原有六个领域的题序逐项呈现。每题保留六条具体描述，A1 至 C2 对应 1–6。「我不了解这项能力」是有效的 0 分，留空继续按缺答处理。此反馈不计算领域合计、总分或总体能力等级。",
+      "32 题及逐题描述来自 2022 Toolkit 固定版。第七个不知晓选项和计分参照 JRC 2023 设计报告。简体工作译本供中小学教师试用，适用目的为个人教学反思，当前在线工具另有版本。",
+      "选一项能在下一节课试的实践。写下一件你预计能观察到的变化，课后再和一位同事对照教师和学生各自看到的情况。保留有帮助的部分，把不顺手的地方再调整一次。"
+    ],
+    "disclaimer": "数字教学的改变可以很小。一份资料在学生手机上能否顺利打开，一条反馈能不能赶在学生下一次尝试之前送到，都能提供线索。看看六个领域里的具体实践，挑一个本周能动手的调整。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "selfie4t_2022tk_32_zh_cn_working_translation/1.0.0/1.1.0-complete-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-complete-illustrated",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

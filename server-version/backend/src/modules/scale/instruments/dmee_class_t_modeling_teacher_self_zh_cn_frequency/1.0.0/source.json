@@ -1,0 +1,991 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "dmee_class_t_modeling_teacher_self_zh_cn_frequency",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 2,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "DMEE-Class-T｜策略示范｜教师自评逐题频次（简体工作译本）",
+      "abbreviation": "DMEE-Class-T",
+      "instrumentFamily": "DMEE-Class-T 2023 teacher self-report"
+    },
+    "construct": {
+      "primaryDomain": "TEACHER_OBSERVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "教师独立记录本组每项实践的自报频次。原类别只用于教研反思。",
+      "constructLevel": "FACET",
+      "constructOverlapTags": [
+        "family:dmee-class-t",
+        "role:teacher_self",
+        "stage:basic_school",
+        "version:2023",
+        "use:reflection",
+        "status:pilot",
+        "license:cc-by-4.0",
+        "carrier:scale",
+        "scoring:per_item_frequency",
+        "lang:zh-CN"
+      ]
+    },
+    "population": {
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL",
+      "populationNotes": "面向能够读懂此文本的成年基础学校教师。原研究为卢森堡公立基础学校教师，法文施测，分析样本 1418 人。英语／简体试用的测量等值和分组独立分析尚待验证。",
+      "minAge": 18
+    },
+    "administration": {
+      "itemCount": 6,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "题表未给固定回顾时窗；不擅自增加过去一周/月；项目指导语另行标为新增。",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "原题由补充材料 S1 与 S5 定位。题码、各组选题和相对顺序与已有 Form 保持一致。",
+        "七档频率原始编码 1–7，每题独立呈现。留空独立保留，不形成维度均分或总分。",
+        "本项目选择非商业教育和研究反思用途。ESEM 指数仍待原作者完整评分参数。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "非商业教师实践反思及获授权的逐题描述性研究。原研究法文效度与 ESEM 分数需按原模型另行取得。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://doi.org/10.3389/feduc.2023.1281431.s001",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "题文与作者原档对应，报告只展示已选原始类别；原研究法文施测，ESEM 分数、独立题组和中文字词的等值尚待检验。"
+  },
+  "educationApplicability": {
+    "schemaVersion": 1,
+    "administrations": [
+      {
+        "population": "TEACHER",
+        "responseMode": "SELF"
+      }
+    ]
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-adult-teacher",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-minimal-item-report",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-attributed-research",
+    "requiredRightsActions": [
+      "translation",
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "© Christophe Dierendonck (2023). Measuring the classroom level of the Dynamic Model of Educational Effectiveness through teacher self-report: development and validation of a new instrument. Frontiers in Education 8:1281431. Source item wording and frequency anchors in S1, retained group membership in S5. https://doi.org/10.3389/feduc.2023.1281431 https://doi.org/10.3389/feduc.2023.1281431.s001 Licensed CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ Adaptations: selected final source items in affirmed order, optional digital administration, item-level frequency reporting and original project illustrations. Independent Simplified Chinese working translation of the author's English item wording and labels, without Chinese validation."
+    ]
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请回想自己的实际课堂做法，为每道题选择最贴近的频次。无法判断或不适用时可以留空。频次记录用于自我反思。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "https://doi.org/10.3389/feduc.2023.1281431.s001 (project administration wording)"
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "participant_self_report",
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "dmee_class_t_modeling_teacher_self_en",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "source": {
+        "title": "DMEE-Class-T｜策略示范｜教师自评逐题频次（简体工作译本）",
+        "citation": "© Christophe Dierendonck (2023). Measuring the classroom level of the Dynamic Model of Educational Effectiveness through teacher self-report: development and validation of a new instrument. Frontiers in Education 8:1281431. Source item wording and frequency anchors in S1, retained group membership in S5. https://doi.org/10.3389/feduc.2023.1281431 https://doi.org/10.3389/feduc.2023.1281431.s001 Licensed CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ Adaptations: selected final source items in affirmed order, optional digital administration, item-level frequency reporting and original project illustrations. Independent Simplified Chinese working translation of the author's English item wording and labels, without Chinese validation.",
+        "url": "https://doi.org/10.3389/feduc.2023.1281431.s001",
+        "publicationYear": 2023
+      },
+      "license": {
+        "status": "verified",
+        "redistribution": "allowed",
+        "note": "© Christophe Dierendonck (2023). Measuring the classroom level of the Dynamic Model of Educational Effectiveness through teacher self-report: development and validation of a new instrument. Frontiers in Education 8:1281431. Source item wording and frequency anchors in S1, retained group membership in S5. https://doi.org/10.3389/feduc.2023.1281431 https://doi.org/10.3389/feduc.2023.1281431.s001 Licensed CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ Adaptations: selected final source items in affirmed order, optional digital administration, item-level frequency reporting and original project illustrations. Independent Simplified Chinese working translation of the author's English item wording and labels, without Chinese validation."
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "dmee_frequency_1_7",
+          "options": [
+            {
+              "value": "frequency_1",
+              "score": 1,
+              "label": "从不"
+            },
+            {
+              "value": "frequency_2",
+              "score": 2,
+              "label": "很少"
+            },
+            {
+              "value": "frequency_3",
+              "score": 3,
+              "label": "有时"
+            },
+            {
+              "value": "frequency_4",
+              "score": 4,
+              "label": "定期"
+            },
+            {
+              "value": "frequency_5",
+              "score": 5,
+              "label": "经常"
+            },
+            {
+              "value": "frequency_6",
+              "score": 6,
+              "label": "非常经常"
+            },
+            {
+              "value": "frequency_7",
+              "score": 7,
+              "label": "一贯如此"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "dmee_en_item_25",
+          "content": "我会向学生讲解策略和步骤，再要求他们实际运用。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 0,
+          "responseSetKey": "dmee_frequency_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "dmee_en_item_26",
+          "content": "当学生做练习遇到特定困难时，我会向他们示范应该使用的正确策略或步骤。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 1,
+          "responseSetKey": "dmee_frequency_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "dmee_en_item_27",
+          "content": "为完成练习或解决情境中的问题，我会要求学生使用我示范过的策略和步骤。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 2,
+          "responseSetKey": "dmee_frequency_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "dmee_en_item_28",
+          "content": "面对练习或问题情境，学生会提出自己的解题策略或步骤。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 3,
+          "responseSetKey": "dmee_frequency_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "dmee_en_item_29",
+          "content": "面对练习或问题情境，学生会正确运用我示范过的策略和步骤。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 4,
+          "responseSetKey": "dmee_frequency_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "dmee_en_item_30",
+          "content": "学生能够比较轻松地理解我讲解的策略和步骤。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "dmee_frequency_1_7",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0-per-item-frequency",
+        "itemRules": [
+          {
+            "itemCode": "dmee_en_item_25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "dmee_en_item_26",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "dmee_en_item_27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "dmee_en_item_28",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "dmee_en_item_29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "dmee_en_item_30",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "dmee_frequency_25",
+            "type": "dimension",
+            "label": "原题 25",
+            "direction": "descriptive",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "dmee_en_item_25",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "dmee_frequency_26",
+            "type": "dimension",
+            "label": "原题 26",
+            "direction": "descriptive",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "dmee_en_item_26",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "dmee_frequency_27",
+            "type": "dimension",
+            "label": "原题 27",
+            "direction": "descriptive",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "dmee_en_item_27",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "dmee_frequency_28",
+            "type": "dimension",
+            "label": "原题 28",
+            "direction": "descriptive",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "dmee_en_item_28",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "dmee_frequency_29",
+            "type": "dimension",
+            "label": "原题 29",
+            "direction": "descriptive",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "dmee_en_item_29",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "dmee_frequency_30",
+            "type": "dimension",
+            "label": "原题 30",
+            "direction": "descriptive",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "dmee_en_item_30",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-item-frequency",
+        "primaryScoreKeys": [
+          "dmee_frequency_25",
+          "dmee_frequency_26",
+          "dmee_frequency_27",
+          "dmee_frequency_28",
+          "dmee_frequency_29",
+          "dmee_frequency_30"
+        ],
+        "scoreOrder": [
+          "dmee_frequency_25",
+          "dmee_frequency_26",
+          "dmee_frequency_27",
+          "dmee_frequency_28",
+          "dmee_frequency_29",
+          "dmee_frequency_30"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "dmee_frequency_25",
+            "headline": "课堂做法 25",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+            "bands": []
+          },
+          {
+            "scoreKey": "dmee_frequency_26",
+            "headline": "课堂做法 26",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+            "bands": []
+          },
+          {
+            "scoreKey": "dmee_frequency_27",
+            "headline": "课堂做法 27",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+            "bands": []
+          },
+          {
+            "scoreKey": "dmee_frequency_28",
+            "headline": "课堂做法 28",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+            "bands": []
+          },
+          {
+            "scoreKey": "dmee_frequency_29",
+            "headline": "课堂做法 29",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+            "bands": []
+          },
+          {
+            "scoreKey": "dmee_frequency_30",
+            "headline": "课堂做法 30",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+            "bands": []
+          }
+        ],
+        "limitations": [
+          "原版七档的数字按原顺序显示：1 从不、2 很少、3 有时、4 定期、5 经常、6 非常经常、7 一贯如此。留空的题保留为缺失。",
+          "题文与作者原档对应，报告只展示已选原始类别；原研究法文施测，ESEM 分数、独立题组和中文字词的等值尚待检验。"
+        ],
+        "disclaimer": "供教师反思。频次记录与教学质量、能力或学生成效各有含义。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "all_original_1",
+        "answers": [
+          {
+            "itemCode": "dmee_en_item_25",
+            "responseValue": "frequency_1"
+          },
+          {
+            "itemCode": "dmee_en_item_26",
+            "responseValue": "frequency_1"
+          },
+          {
+            "itemCode": "dmee_en_item_27",
+            "responseValue": "frequency_1"
+          },
+          {
+            "itemCode": "dmee_en_item_28",
+            "responseValue": "frequency_1"
+          },
+          {
+            "itemCode": "dmee_en_item_29",
+            "responseValue": "frequency_1"
+          },
+          {
+            "itemCode": "dmee_en_item_30",
+            "responseValue": "frequency_1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "dmee_frequency_25": 1,
+            "dmee_frequency_26": 1,
+            "dmee_frequency_27": 1,
+            "dmee_frequency_28": 1,
+            "dmee_frequency_29": 1,
+            "dmee_frequency_30": 1
+          },
+          "totalScoreKeys": [
+            "dmee_frequency_25",
+            "dmee_frequency_26",
+            "dmee_frequency_27",
+            "dmee_frequency_28",
+            "dmee_frequency_29",
+            "dmee_frequency_30"
+          ]
+        }
+      },
+      {
+        "name": "all_original_2",
+        "answers": [
+          {
+            "itemCode": "dmee_en_item_25",
+            "responseValue": "frequency_2"
+          },
+          {
+            "itemCode": "dmee_en_item_26",
+            "responseValue": "frequency_2"
+          },
+          {
+            "itemCode": "dmee_en_item_27",
+            "responseValue": "frequency_2"
+          },
+          {
+            "itemCode": "dmee_en_item_28",
+            "responseValue": "frequency_2"
+          },
+          {
+            "itemCode": "dmee_en_item_29",
+            "responseValue": "frequency_2"
+          },
+          {
+            "itemCode": "dmee_en_item_30",
+            "responseValue": "frequency_2"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "dmee_frequency_25": 2,
+            "dmee_frequency_26": 2,
+            "dmee_frequency_27": 2,
+            "dmee_frequency_28": 2,
+            "dmee_frequency_29": 2,
+            "dmee_frequency_30": 2
+          },
+          "totalScoreKeys": [
+            "dmee_frequency_25",
+            "dmee_frequency_26",
+            "dmee_frequency_27",
+            "dmee_frequency_28",
+            "dmee_frequency_29",
+            "dmee_frequency_30"
+          ]
+        }
+      },
+      {
+        "name": "all_original_3",
+        "answers": [
+          {
+            "itemCode": "dmee_en_item_25",
+            "responseValue": "frequency_3"
+          },
+          {
+            "itemCode": "dmee_en_item_26",
+            "responseValue": "frequency_3"
+          },
+          {
+            "itemCode": "dmee_en_item_27",
+            "responseValue": "frequency_3"
+          },
+          {
+            "itemCode": "dmee_en_item_28",
+            "responseValue": "frequency_3"
+          },
+          {
+            "itemCode": "dmee_en_item_29",
+            "responseValue": "frequency_3"
+          },
+          {
+            "itemCode": "dmee_en_item_30",
+            "responseValue": "frequency_3"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "dmee_frequency_25": 3,
+            "dmee_frequency_26": 3,
+            "dmee_frequency_27": 3,
+            "dmee_frequency_28": 3,
+            "dmee_frequency_29": 3,
+            "dmee_frequency_30": 3
+          },
+          "totalScoreKeys": [
+            "dmee_frequency_25",
+            "dmee_frequency_26",
+            "dmee_frequency_27",
+            "dmee_frequency_28",
+            "dmee_frequency_29",
+            "dmee_frequency_30"
+          ]
+        }
+      },
+      {
+        "name": "all_original_4",
+        "answers": [
+          {
+            "itemCode": "dmee_en_item_25",
+            "responseValue": "frequency_4"
+          },
+          {
+            "itemCode": "dmee_en_item_26",
+            "responseValue": "frequency_4"
+          },
+          {
+            "itemCode": "dmee_en_item_27",
+            "responseValue": "frequency_4"
+          },
+          {
+            "itemCode": "dmee_en_item_28",
+            "responseValue": "frequency_4"
+          },
+          {
+            "itemCode": "dmee_en_item_29",
+            "responseValue": "frequency_4"
+          },
+          {
+            "itemCode": "dmee_en_item_30",
+            "responseValue": "frequency_4"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "dmee_frequency_25": 4,
+            "dmee_frequency_26": 4,
+            "dmee_frequency_27": 4,
+            "dmee_frequency_28": 4,
+            "dmee_frequency_29": 4,
+            "dmee_frequency_30": 4
+          },
+          "totalScoreKeys": [
+            "dmee_frequency_25",
+            "dmee_frequency_26",
+            "dmee_frequency_27",
+            "dmee_frequency_28",
+            "dmee_frequency_29",
+            "dmee_frequency_30"
+          ]
+        }
+      },
+      {
+        "name": "all_original_5",
+        "answers": [
+          {
+            "itemCode": "dmee_en_item_25",
+            "responseValue": "frequency_5"
+          },
+          {
+            "itemCode": "dmee_en_item_26",
+            "responseValue": "frequency_5"
+          },
+          {
+            "itemCode": "dmee_en_item_27",
+            "responseValue": "frequency_5"
+          },
+          {
+            "itemCode": "dmee_en_item_28",
+            "responseValue": "frequency_5"
+          },
+          {
+            "itemCode": "dmee_en_item_29",
+            "responseValue": "frequency_5"
+          },
+          {
+            "itemCode": "dmee_en_item_30",
+            "responseValue": "frequency_5"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "dmee_frequency_25": 5,
+            "dmee_frequency_26": 5,
+            "dmee_frequency_27": 5,
+            "dmee_frequency_28": 5,
+            "dmee_frequency_29": 5,
+            "dmee_frequency_30": 5
+          },
+          "totalScoreKeys": [
+            "dmee_frequency_25",
+            "dmee_frequency_26",
+            "dmee_frequency_27",
+            "dmee_frequency_28",
+            "dmee_frequency_29",
+            "dmee_frequency_30"
+          ]
+        }
+      },
+      {
+        "name": "all_original_6",
+        "answers": [
+          {
+            "itemCode": "dmee_en_item_25",
+            "responseValue": "frequency_6"
+          },
+          {
+            "itemCode": "dmee_en_item_26",
+            "responseValue": "frequency_6"
+          },
+          {
+            "itemCode": "dmee_en_item_27",
+            "responseValue": "frequency_6"
+          },
+          {
+            "itemCode": "dmee_en_item_28",
+            "responseValue": "frequency_6"
+          },
+          {
+            "itemCode": "dmee_en_item_29",
+            "responseValue": "frequency_6"
+          },
+          {
+            "itemCode": "dmee_en_item_30",
+            "responseValue": "frequency_6"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "dmee_frequency_25": 6,
+            "dmee_frequency_26": 6,
+            "dmee_frequency_27": 6,
+            "dmee_frequency_28": 6,
+            "dmee_frequency_29": 6,
+            "dmee_frequency_30": 6
+          },
+          "totalScoreKeys": [
+            "dmee_frequency_25",
+            "dmee_frequency_26",
+            "dmee_frequency_27",
+            "dmee_frequency_28",
+            "dmee_frequency_29",
+            "dmee_frequency_30"
+          ]
+        }
+      },
+      {
+        "name": "all_original_7",
+        "answers": [
+          {
+            "itemCode": "dmee_en_item_25",
+            "responseValue": "frequency_7"
+          },
+          {
+            "itemCode": "dmee_en_item_26",
+            "responseValue": "frequency_7"
+          },
+          {
+            "itemCode": "dmee_en_item_27",
+            "responseValue": "frequency_7"
+          },
+          {
+            "itemCode": "dmee_en_item_28",
+            "responseValue": "frequency_7"
+          },
+          {
+            "itemCode": "dmee_en_item_29",
+            "responseValue": "frequency_7"
+          },
+          {
+            "itemCode": "dmee_en_item_30",
+            "responseValue": "frequency_7"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "dmee_frequency_25": 7,
+            "dmee_frequency_26": 7,
+            "dmee_frequency_27": 7,
+            "dmee_frequency_28": 7,
+            "dmee_frequency_29": 7,
+            "dmee_frequency_30": 7
+          },
+          "totalScoreKeys": [
+            "dmee_frequency_25",
+            "dmee_frequency_26",
+            "dmee_frequency_27",
+            "dmee_frequency_28",
+            "dmee_frequency_29",
+            "dmee_frequency_30"
+          ]
+        }
+      },
+      {
+        "name": "mixed_independent_values",
+        "answers": [
+          {
+            "itemCode": "dmee_en_item_25",
+            "responseValue": "frequency_1"
+          },
+          {
+            "itemCode": "dmee_en_item_26",
+            "responseValue": "frequency_3"
+          },
+          {
+            "itemCode": "dmee_en_item_27",
+            "responseValue": "frequency_5"
+          },
+          {
+            "itemCode": "dmee_en_item_28",
+            "responseValue": "frequency_7"
+          },
+          {
+            "itemCode": "dmee_en_item_29",
+            "responseValue": "frequency_2"
+          },
+          {
+            "itemCode": "dmee_en_item_30",
+            "responseValue": "frequency_4"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "dmee_frequency_25": 1,
+            "dmee_frequency_26": 3,
+            "dmee_frequency_27": 5,
+            "dmee_frequency_28": 7,
+            "dmee_frequency_29": 2,
+            "dmee_frequency_30": 4
+          },
+          "totalScoreKeys": [
+            "dmee_frequency_25",
+            "dmee_frequency_26",
+            "dmee_frequency_27",
+            "dmee_frequency_28",
+            "dmee_frequency_29",
+            "dmee_frequency_30"
+          ]
+        }
+      },
+      {
+        "name": "one_blank_retains_other_values",
+        "answers": [
+          {
+            "itemCode": "dmee_en_item_26",
+            "responseValue": "frequency_3"
+          },
+          {
+            "itemCode": "dmee_en_item_27",
+            "responseValue": "frequency_5"
+          },
+          {
+            "itemCode": "dmee_en_item_28",
+            "responseValue": "frequency_7"
+          },
+          {
+            "itemCode": "dmee_en_item_29",
+            "responseValue": "frequency_2"
+          },
+          {
+            "itemCode": "dmee_en_item_30",
+            "responseValue": "frequency_4"
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "dmee_frequency_25": null,
+            "dmee_frequency_26": 3,
+            "dmee_frequency_27": 5,
+            "dmee_frequency_28": 7,
+            "dmee_frequency_29": 2,
+            "dmee_frequency_30": 4
+          },
+          "totalScoreKeys": [
+            "dmee_frequency_25",
+            "dmee_frequency_26",
+            "dmee_frequency_27",
+            "dmee_frequency_28",
+            "dmee_frequency_29",
+            "dmee_frequency_30"
+          ]
+        }
+      },
+      {
+        "name": "all_blank",
+        "answers": [],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "dmee_frequency_25": null,
+            "dmee_frequency_26": null,
+            "dmee_frequency_27": null,
+            "dmee_frequency_28": null,
+            "dmee_frequency_29": null,
+            "dmee_frequency_30": null
+          },
+          "totalScoreKeys": [
+            "dmee_frequency_25",
+            "dmee_frequency_26",
+            "dmee_frequency_27",
+            "dmee_frequency_28",
+            "dmee_frequency_29",
+            "dmee_frequency_30"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "toolKey": "dmee_class_t_application_teacher_self_zh_cn_frequency",
+  "contentVersion": "1.0.0",
+  "version": "1.1.0-item-frequency-illustrated",
+  "parameterVersion": "default",
+  "title": "把会听懂变成试着用",
+  "report": {
+    "reportVersion": "1.1.0-item-frequency-illustrated",
+    "primaryScoreKeys": [
+      "dmee_frequency_31",
+      "dmee_frequency_32",
+      "dmee_frequency_33",
+      "dmee_frequency_34",
+      "dmee_frequency_35",
+      "dmee_frequency_36",
+      "dmee_frequency_37"
+    ],
+    "scoreOrder": [
+      "dmee_frequency_31",
+      "dmee_frequency_32",
+      "dmee_frequency_33",
+      "dmee_frequency_34",
+      "dmee_frequency_35",
+      "dmee_frequency_36",
+      "dmee_frequency_37"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "dmee_frequency_31",
+        "headline": "原题 31 · 我会布置书面的应用练习，请学生独立完成。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_32",
+        "headline": "原题 32 · 我会布置书面的应用练习，请学生两人一组完成。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_33",
+        "headline": "原题 33 · 我会布置书面的应用练习，请学生分组完成。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_34",
+        "headline": "原题 34 · 我会口头布置应用练习，让学生运用刚刚学到的内容。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_35",
+        "headline": "原题 35 · 我布置的应用练习有明确的针对性，聚焦某项技能或某一类任务。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_36",
+        "headline": "原题 36 · 我布置的应用练习需要综合运用多项技能。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_37",
+        "headline": "原题 37 · 我布置的练习会在课堂上集体订正，或由我在校内时段或放学后批改。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      }
+    ],
+    "limitations": [
+      "原版七档的数字按原顺序显示：1 从不、2 很少、3 有时、4 定期、5 经常、6 非常经常、7 一贯如此。留空的题保留为缺失。",
+      "题文与作者原档对应，报告只展示已选原始类别；原研究法文施测，ESEM 分数、独立题组和中文字词的等值尚待检验。"
+    ],
+    "disclaimer": "供教师反思。频次记录与教学质量、能力或学生成效各有含义。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "dmee_class_t_application_teacher_self_zh_cn_frequency/1.0.0/1.1.0-item-frequency-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-item-frequency-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "把会听懂变成试着用",
+    "artworkKey": "dmee_class_t_application_teacher_self_zh_cn_frequency/1.0.0/1.1.0-item-frequency-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "讲解结束并不代表每个人都有过独立尝试的机会。这个分组关注学生怎样练习、复用所学，以及你如何了解他们在应用时遇到的问题。"
+      },
+      {
+        "type": "TEXT",
+        "text": "原版七档的数字按原顺序显示：1 从不、2 很少、3 有时、4 定期、5 经常、6 非常经常、7 一贯如此。留空的题保留为缺失。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_31",
+        "label": "原题 31 · 我会布置书面的应用练习，请学生独立完成。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_32",
+        "label": "原题 32 · 我会布置书面的应用练习，请学生两人一组完成。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_33",
+        "label": "原题 33 · 我会布置书面的应用练习，请学生分组完成。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_34",
+        "label": "原题 34 · 我会口头布置应用练习，让学生运用刚刚学到的内容。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_35",
+        "label": "原题 35 · 我布置的应用练习有明确的针对性，聚焦某项技能或某一类任务。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_36",
+        "label": "原题 36 · 我布置的应用练习需要综合运用多项技能。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_37",
+        "label": "原题 37 · 我布置的练习会在课堂上集体订正，或由我在校内时段或放学后批改。",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "选一项贴近目标的短练习，再给一个条件略有变化的小例子。对照两份作品，看看哪些做法能迁移、哪些地方仍需要提示，避免单用完成速度判断理解。"
+      }
+    ],
+    "limitations": [
+      "题文与作者原档对应，报告只展示已选原始类别；原研究法文施测，ESEM 分数、独立题组和中文字词的等值尚待检验。"
+    ],
+    "disclaimer": "供教师反思。频次记录与教学质量、能力或学生成效各有含义。"
+  }
+}

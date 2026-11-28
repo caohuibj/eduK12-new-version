@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "cdrisc2_zh_cn/1.0.0/1.1.0-descriptive-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "alt": "一名成年人坐在家中窗边，整理桌上的文件，手边放着一杯水。",
+    "width": 960,
+    "height": 640
+  },
+  "bands": []
+}

@@ -1,0 +1,191 @@
+{
+  "toolKey": "dmee_class_t_modeling_teacher_self_zh_cn_frequency",
+  "contentVersion": "1.0.0",
+  "version": "1.1.0-item-frequency-illustrated",
+  "parameterVersion": "default",
+  "title": "让看不见的判断变得可讨论",
+  "report": {
+    "reportVersion": "1.1.0-item-frequency-illustrated",
+    "primaryScoreKeys": [
+      "dmee_frequency_25",
+      "dmee_frequency_26",
+      "dmee_frequency_27",
+      "dmee_frequency_28",
+      "dmee_frequency_29",
+      "dmee_frequency_30"
+    ],
+    "scoreOrder": [
+      "dmee_frequency_25",
+      "dmee_frequency_26",
+      "dmee_frequency_27",
+      "dmee_frequency_28",
+      "dmee_frequency_29",
+      "dmee_frequency_30"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "dmee_frequency_25",
+        "headline": "原题 25 · 我会向学生讲解策略和步骤，再要求他们实际运用。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_26",
+        "headline": "原题 26 · 当学生做练习遇到特定困难时，我会向他们示范应该使用的正确策略或步骤。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_27",
+        "headline": "原题 27 · 为完成练习或解决情境中的问题，我会要求学生使用我示范过的策略和步骤。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_28",
+        "headline": "原题 28 · 面对练习或问题情境，学生会提出自己的解题策略或步骤。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_29",
+        "headline": "原题 29 · 面对练习或问题情境，学生会正确运用我示范过的策略和步骤。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_30",
+        "headline": "原题 30 · 学生能够比较轻松地理解我讲解的策略和步骤。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      }
+    ],
+    "limitations": [
+      "原版七档的数字按原顺序显示：1 从不、2 很少、3 有时、4 定期、5 经常、6 非常经常、7 一贯如此。留空的题保留为缺失。",
+      "题文与作者原档对应，报告只展示已选原始类别；原研究法文施测，ESEM 分数、独立题组和中文字词的等值尚待检验。"
+    ],
+    "disclaimer": "供教师反思。频次记录与教学质量、能力或学生成效各有含义。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "dmee_class_t_modeling_teacher_self_zh_cn_frequency/1.0.0/1.1.0-item-frequency-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-item-frequency-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "让看不见的判断变得可讨论",
+    "artworkKey": "dmee_class_t_modeling_teacher_self_zh_cn_frequency/1.0.0/1.1.0-item-frequency-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "示范一个答案容易看到步骤，示范一段判断则能让学生知道为什么选这一步、卡住时如何换法。这个分组记录你怎样使解题或完成任务的过程可观察。"
+      },
+      {
+        "type": "TEXT",
+        "text": "原版七档的数字按原顺序显示：1 从不、2 很少、3 有时、4 定期、5 经常、6 非常经常、7 一贯如此。留空的题保留为缺失。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_25",
+        "label": "原题 25 · 我会向学生讲解策略和步骤，再要求他们实际运用。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_26",
+        "label": "原题 26 · 当学生做练习遇到特定困难时，我会向他们示范应该使用的正确策略或步骤。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_27",
+        "label": "原题 27 · 为完成练习或解决情境中的问题，我会要求学生使用我示范过的策略和步骤。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_28",
+        "label": "原题 28 · 面对练习或问题情境，学生会提出自己的解题策略或步骤。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_29",
+        "label": "原题 29 · 面对练习或问题情境，学生会正确运用我示范过的策略和步骤。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_30",
+        "label": "原题 30 · 学生能够比较轻松地理解我讲解的策略和步骤。",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "挑一个常卡住的步骤，示范时说出自己如何在两种做法间选择。随后换一个相近例子请学生说明会保留哪一步、改哪一步，观察他们能否在例子变化后使用策略。"
+      }
+    ],
+    "limitations": [
+      "题文与作者原档对应，报告只展示已选原始类别；原研究法文施测，ESEM 分数、独立题组和中文字词的等值尚待检验。"
+    ],
+    "disclaimer": "供教师反思。频次记录与教学质量、能力或学生成效各有含义。"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "toolKey": "dmee_class_t_differentiation_teacher_self_zh_cn_frequency",
+  "contentVersion": "1.0.0",
+  "version": "1.1.0-item-frequency-illustrated",
+  "parameterVersion": "default",
+  "title": "共同目标，可以有不同入口",
+  "report": {
+    "reportVersion": "1.1.0-item-frequency-illustrated",
+    "primaryScoreKeys": [
+      "dmee_frequency_08",
+      "dmee_frequency_16",
+      "dmee_frequency_17",
+      "dmee_frequency_38",
+      "dmee_frequency_43",
+      "dmee_frequency_44"
+    ],
+    "scoreOrder": [
+      "dmee_frequency_08",
+      "dmee_frequency_16",
+      "dmee_frequency_17",
+      "dmee_frequency_38",
+      "dmee_frequency_43",
+      "dmee_frequency_44"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "dmee_frequency_08",
+        "headline": "原题 8 · 我会为学习遇到困难的学生调整目标和要求。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_16",
+        "headline": "原题 16 · 我会根据学生的能力调整任务量。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_17",
+        "headline": "原题 17 · 我会根据学生的能力安排不同的任务。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_38",
+        "headline": "原题 38 · 我会根据学生的能力调整任务的复杂程度，例如评价一篇文章、概括内容或识别主要主题。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_43",
+        "headline": "原题 43 · 我会选择不同材料来匹配学生的能力水平，例如给熟练程度较低或较高的学生选用符合其需要的书籍。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      },
+      {
+        "scoreKey": "dmee_frequency_44",
+        "headline": "原题 44 · 我会给基础相对薄弱的学生提供额外帮助和工具，例如含有关键信息的视觉提示材料。",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这里保留你为这道题选择的频次类别。可以结合具体任务和课堂观察回想这项做法。",
+        "bands": []
+      }
+    ],
+    "limitations": [
+      "原版七档的数字按原顺序显示：1 从不、2 很少、3 有时、4 定期、5 经常、6 非常经常、7 一贯如此。留空的题保留为缺失。",
+      "题文与作者原档对应，报告只展示已选原始类别；原研究法文施测，ESEM 分数、独立题组和中文字词的等值尚待检验。"
+    ],
+    "disclaimer": "供教师反思。频次记录与教学质量、能力或学生成效各有含义。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "dmee_class_t_differentiation_teacher_self_zh_cn_frequency/1.0.0/1.1.0-item-frequency-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-item-frequency-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "共同目标，可以有不同入口",
+    "artworkKey": "dmee_class_t_differentiation_teacher_self_zh_cn_frequency/1.0.0/1.1.0-item-frequency-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "同一个目标对不同学生的困难点可能不同。这个分组关注你如何根据当下需要调整例子、材料、任务或协助方式，同时给不同学生保留参与和进步的机会。"
+      },
+      {
+        "type": "TEXT",
+        "text": "原版七档的数字按原顺序显示：1 从不、2 很少、3 有时、4 定期、5 经常、6 非常经常、7 一贯如此。留空的题保留为缺失。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_08",
+        "label": "原题 8 · 我会为学习遇到困难的学生调整目标和要求。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_16",
+        "label": "原题 16 · 我会根据学生的能力调整任务量。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_17",
+        "label": "原题 17 · 我会根据学生的能力安排不同的任务。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_38",
+        "label": "原题 38 · 我会根据学生的能力调整任务的复杂程度，例如评价一篇文章、概括内容或识别主要主题。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_43",
+        "label": "原题 43 · 我会选择不同材料来匹配学生的能力水平，例如给熟练程度较低或较高的学生选用符合其需要的书籍。",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "dmee_frequency_44",
+        "label": "原题 44 · 我会给基础相对薄弱的学生提供额外帮助和工具，例如含有关键信息的视觉提示材料。",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "从近期一次活动找出一个参与障碍，只调整一处支持，例如加一个图示、分步提示或替代表达方式。观察谁更容易开始以及是否仍有人需要其他入口。不要用一次表现固定分组。"
+      }
+    ],
+    "limitations": [
+      "题文与作者原档对应，报告只展示已选原始类别；原研究法文施测，ESEM 分数、独立题组和中文字词的等值尚待检验。"
+    ],
+    "disclaimer": "供教师反思。频次记录与教学质量、能力或学生成效各有含义。"
+  }
+}

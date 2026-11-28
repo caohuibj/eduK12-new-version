@@ -1,0 +1,2375 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "wihic56_actual_en_lower_secondary_student",
+    "instrumentVersion": "1.1.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "WIHIC Actual Classroom Survey | Complete 56-item English edition",
+      "abbreviation": "WIHIC-56",
+      "instrumentFamily": "What Is Happening In this Class? (WIHIC), Fraser 2023 Appendix A, English actual-class project digital split"
+    },
+    "construct": {
+      "primaryDomain": "SCHOOL_CLIMATE",
+      "secondaryDomains": [],
+      "constructDefinition": "Student-reported frequency of experiences across seven aspects of the actual classroom. Each area is described independently.",
+      "constructLevel": "FACET",
+      "constructOverlapTags": [
+        "family:wihic",
+        "学生评教",
+        "评价对象:课堂",
+        "评价对象:课堂互动",
+        "population:lower_secondary_student",
+        "age:12_15_project_scope",
+        "response:student_self_perception",
+        "locale:en",
+        "form:actual",
+        "source:fraser2023_appendix_a",
+        "license:cc_by_4_0",
+        "maturity:pilot",
+        "standalone_validation:not_established",
+        "scoring:project_complete_raw_mean",
+        "scope:complete_questionnaire",
+        "report:descriptive_item_or_area",
+        "edition:original_language"
+      ]
+    },
+    "population": {
+      "minAge": 12,
+      "maxAge": 15,
+      "gradeRange": {
+        "minGrade": 7,
+        "maxGrade": 9
+      },
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN",
+      "populationNotes": "This complete-form project edition is based on Fraser's 2023 Appendix A. It preserves the order and the actual-class wording. Its digital administration and complete-response means are project decisions. It is not the separately studied ideal-class or 52-item Chinese form."
+    },
+    "administration": {
+      "itemCount": 56,
+      "estimatedMinutes": 12,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "The current class; no fixed day/week recall period was specified in Appendix A.",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "The five frequency anchors retain values 1–5. Each of the seven eight-item areas reports its own complete-response mean. This edition applies no overall score, norm, classification or teacher rating.",
+        "This complete-form project edition is based on Fraser's 2023 Appendix A. It preserves the order and the actual-class wording. Its digital administration and complete-response means are project decisions. It is not the separately studied ideal-class or 52-item Chinese form."
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "Project digital split; standalone validity and target-population validation are not established."
+        },
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "Developmental reflection on perceived classroom experiences only."
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "en",
+    "localizationVersion": "1.1.0",
+    "translationSource": "Fraser, B. J. (2023). The Evolution of the Field of Learning Environments Research. Education Sciences, 13(3), 257. https://doi.org/10.3390/educsci13030257. Appendix A, Table A1, pp. 7–8.",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "This complete-form project edition is based on Fraser's 2023 Appendix A. It preserves the order and the actual-class wording. Its digital administration and complete-response means are project decisions. It is not the separately studied ideal-class or 52-item Chinese form."
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "wihic56_actual_en_lower_secondary_student-1.1.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 144,
+        "maxExclusive": 192
+      },
+      "grades": [
+        "7",
+        "8",
+        "9"
+      ]
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "wihic56_actual_en_lower_secondary_student-1.1.0",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": true,
+        "educationalContent": false
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": true,
+        "educationalContent": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "scoreDerivedLabels": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "scoreDerivedLabels": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "educationalContent": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "wihic56_actual_en_lower_secondary_student-1.1.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL",
+      "COMMERCIAL"
+    ],
+    "notes": [
+      "© Barry J. Fraser 2023, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Appendix A, Table A1 (pp. 7–8), https://doi.org/10.3390/educsci13030257. This project bundles the 56 original actual-class item positions in one digital edition, retains Appendix A anchors and existing project descriptive means, supplies original educational feedback and offers an independent Simplified Chinese working translation. No publisher layout, photographs, logos or participant data are reproduced."
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "en",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "WIHIC Actual Classroom Survey | Complete 56-item English edition",
+        "citation": "Fraser, B. J. (2023). The Evolution of the Field of Learning Environments Research. Education Sciences, 13(3), 257. https://doi.org/10.3390/educsci13030257. Appendix A, Table A1, pp. 7–8.",
+        "url": "https://www.mdpi.com/2227-7102/13/3/257",
+        "publicationYear": 2023
+      },
+      "license": {
+        "status": "verified",
+        "redistribution": "allowed",
+        "note": "© Barry J. Fraser 2023, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Appendix A, Table A1 (pp. 7–8), https://doi.org/10.3390/educsci13030257. This project bundles the 56 original actual-class item positions in one digital edition, retains Appendix A anchors and existing project descriptive means, supplies original educational feedback and offers an independent Simplified Chinese working translation. No publisher layout, photographs, logos or participant data are reproduced."
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "appendix_a_frequency",
+          "options": [
+            {
+              "value": "1",
+              "label": "Almost Never",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "Seldom",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "Sometimes",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "Often",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "Almost Always",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "WIHIC01",
+          "content": "I make friendships among students in this class.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC02",
+          "content": "I know other students in this class.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC03",
+          "content": "I am friendly to members of this class.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC04",
+          "content": "Members of the class are my friends.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC05",
+          "content": "I work well with other class members.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC06",
+          "content": "I help other class members who are having trouble with their work.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC07",
+          "content": "Students in this class like me.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC08",
+          "content": "In this class, I get help from other students.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC09",
+          "content": "The teacher takes a personal interest in me.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC10",
+          "content": "The teacher goes out of his/her way to help me.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC11",
+          "content": "The teacher considers my feelings.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC12",
+          "content": "The teacher helps me when I have trouble with the work.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC13",
+          "content": "The teacher talks with me.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC14",
+          "content": "The teacher is interested in my problems.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC15",
+          "content": "The teacher moves about the class to talk with me.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC16",
+          "content": "The teacher’s questions help me to understand.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC17",
+          "content": "I discuss ideas in class.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC18",
+          "content": "I give my opinions during class discussions.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC19",
+          "content": "The teacher asks me questions.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC20",
+          "content": "My ideas and suggestions are used during classroom discussions.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC21",
+          "content": "I ask the teacher questions.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC22",
+          "content": "I explain my ideas to other students.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC23",
+          "content": "Students discuss with me how to go about solving problems.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC24",
+          "content": "I am asked to explain how I solve problems.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC25",
+          "content": "I carry out investigations to test my ideas.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC26",
+          "content": "I am asked to think about the evidence for statements.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC27",
+          "content": "I carry out investigations to answer questions coming from discussions.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 26,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC28",
+          "content": "I explain the meaning of statements, diagrams, and graphs.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 27,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC29",
+          "content": "I carry out investigations to answer questions that puzzle me.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 28,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC30",
+          "content": "I carry out investigations to answer the teacher’s questions.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 29,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC31",
+          "content": "I find out answers to questions by doing investigations.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 30,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC32",
+          "content": "I solve problems by using information obtained from my own investigations.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 31,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC33",
+          "content": "Getting a certain amount of work done is important to me.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 32,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC34",
+          "content": "I do as much as I set out to do.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 33,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC35",
+          "content": "I know the goals for this class.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 34,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC36",
+          "content": "I am ready to start this class on time.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 35,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC37",
+          "content": "I know what I am trying to accomplish in this class.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 36,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC38",
+          "content": "I pay attention during this class.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 37,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC39",
+          "content": "I try to understand the work in this class.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 38,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC40",
+          "content": "I know how much work I have to do.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 39,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC41",
+          "content": "I cooperate with other students when doing assignment work.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 40,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC42",
+          "content": "I share my books and resources with other students when doing assignments.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 41,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC43",
+          "content": "When I work in groups in this class, there is teamwork.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 42,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC44",
+          "content": "I work with other students on projects in this class.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 43,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC45",
+          "content": "I learn from other students in this class.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 44,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC46",
+          "content": "I work with other students in this class.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 45,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC47",
+          "content": "I cooperate with other students on class activities.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 46,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC48",
+          "content": "Students work with me to achieve class goals.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 47,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC49",
+          "content": "The teacher gives as much attention to my questions as to other students’ questions.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 48,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC50",
+          "content": "I get the same amount of help from the teacher as do other students.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 49,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC51",
+          "content": "I have the same amount of say in this class as other students.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 50,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC52",
+          "content": "I am treated the same as other students in this class.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 51,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC53",
+          "content": "I receive the same encouragement from the teacher as other students do.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 52,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC54",
+          "content": "I get the same opportunities to contribute to class discussions as other students.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 53,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC55",
+          "content": "My work receives as much praise as other students’ work.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 54,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "WIHIC56",
+          "content": "I get the same opportunities to answer questions as other students.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 55,
+          "responseSetKey": "appendix_a_frequency",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.1.0",
+        "itemRules": [
+          {
+            "itemCode": "WIHIC01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC26",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC28",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC30",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC31",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC32",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC33",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC34",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC35",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC36",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC37",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC38",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC39",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC40",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC41",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC42",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC43",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC44",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC45",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC46",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC47",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC48",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC49",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC50",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC51",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC52",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC53",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC54",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC55",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "WIHIC56",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "student_cohesiveness",
+            "type": "dimension",
+            "label": "Student Cohesiveness (descriptive item mean)",
+            "description": "Eight equally weighted responses 1–5; higher means more frequent perceived experiences. Project complete-response mean, not a norm or validated standalone score.",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC08",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "teacher_support",
+            "type": "dimension",
+            "label": "Teacher Support (descriptive item mean)",
+            "description": "Eight equally weighted responses 1–5; higher means more frequent perceived experiences. Project complete-response mean, not a norm or validated standalone score.",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC16",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "involvement",
+            "type": "dimension",
+            "label": "Involvement (descriptive item mean)",
+            "description": "Eight equally weighted responses 1–5; higher means more frequent perceived experiences. Project complete-response mean, not a norm or validated standalone score.",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC24",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "investigation",
+            "type": "dimension",
+            "label": "Investigation (descriptive item mean)",
+            "description": "Eight equally weighted responses 1–5; higher means more frequent perceived experiences. Project complete-response mean, not a norm or validated standalone score.",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC31",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC32",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "task_orientation",
+            "type": "dimension",
+            "label": "Task Orientation (descriptive item mean)",
+            "description": "Eight equally weighted responses 1–5; higher means more frequent perceived experiences. Project complete-response mean, not a norm or validated standalone score.",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC33",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC34",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC35",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC36",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC37",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC38",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC39",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC40",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "cooperation",
+            "type": "dimension",
+            "label": "Cooperation (descriptive item mean)",
+            "description": "Eight equally weighted responses 1–5; higher means more frequent perceived experiences. Project complete-response mean, not a norm or validated standalone score.",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC41",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC42",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC43",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC44",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC45",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC46",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC47",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC48",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "equity",
+            "type": "dimension",
+            "label": "Equity (descriptive item mean)",
+            "description": "Eight equally weighted responses 1–5; higher means more frequent perceived experiences. Project complete-response mean, not a norm or validated standalone score.",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "WIHIC49",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC50",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC51",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC52",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC53",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC54",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC55",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "WIHIC56",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.1.0",
+        "primaryScoreKeys": [
+          "student_cohesiveness",
+          "teacher_support",
+          "involvement",
+          "investigation",
+          "task_orientation",
+          "cooperation",
+          "equity"
+        ],
+        "scoreOrder": [
+          "student_cohesiveness",
+          "teacher_support",
+          "involvement",
+          "investigation",
+          "task_orientation",
+          "cooperation",
+          "equity"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "student_cohesiveness",
+            "headline": "Make the first move easier",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "In some classes a spare pencil is passed across the table before anyone asks. In others, it can take a while to know whom to turn to. These answers describe how often you experienced friendliness, trust and help from classmates.",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "Think of one time a classmate made it easier for you to join in. If you feel comfortable, ask that person to work with you on a small task next time."
+              }
+            ],
+            "provisional": true
+          },
+          {
+            "scoreKey": "teacher_support",
+            "headline": "A useful answer often starts with a small question",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "A teacher might notice you are stuck, give you another example, or leave enough time for you to explain your thinking. These answers describe how often you experienced that kind of support in this class.",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "Write down the part where you got stuck and what you have tried. You can bring that one sentence to the teacher or another adult you trust."
+              }
+            ],
+            "provisional": true
+          },
+          {
+            "scoreKey": "involvement",
+            "headline": "There is more than one way to join in",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "Joining a class discussion might mean asking a question, building on someone’s point, or sharing an idea in a small group. These answers describe how often you took part in ways like these.",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "Write one sentence you want to add to a discussion. You can read it aloud, share it with a partner, or hand it in if the teacher makes that possible."
+              }
+            ],
+            "provisional": true
+          },
+          {
+            "scoreKey": "investigation",
+            "headline": "Follow the question one step further",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "An observation becomes useful when you can say what you saw, how you checked it, and what is still uncertain. These answers describe how often the class gives you chances to investigate and use evidence.",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "Choose a question from your latest lesson. Write one thing you observed and one way you could check it again."
+              }
+            ],
+            "provisional": true
+          },
+          {
+            "scoreKey": "task_orientation",
+            "headline": "Find the next thing you can do",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "Knowing what a task is for and how to get started can make a lesson easier to follow. These answers describe how often you experienced clear goals and stayed with the work.",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "Before starting, write one line about what a finished task will show. Break the first part into an action you can do in a few minutes."
+              }
+            ],
+            "provisional": true
+          },
+          {
+            "scoreKey": "cooperation",
+            "headline": "Bring everyone’s findings back to the table",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "One person found a diagram, another spotted a mistake, and a third thought of an example. Cooperation becomes useful when the group puts those pieces together. These answers describe how often you experienced learning and sharing with classmates.",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "Ask each person in your group for one finding and one question before deciding what to put into the shared work."
+              }
+            ],
+            "provisional": true
+          },
+          {
+            "scoreKey": "equity",
+            "headline": "Notice who gets a chance to be heard",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "Classroom fairness can show up in small things, including who gets called on, who gets feedback, and who has a chance to try again. These answers describe how often you noticed similar opportunities for different students.",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "If something feels unfair, you can keep a specific example and talk it through with an adult you trust. It is okay to ask someone to help."
+              }
+            ],
+            "provisional": true
+          }
+        ],
+        "limitations": [
+          "The five frequency anchors retain values 1–5. Each of the seven eight-item areas reports its own complete-response mean. This edition applies no overall score, norm, classification or teacher rating.",
+          "This complete-form project edition is based on Fraser's 2023 Appendix A. It preserves the order and the actual-class wording. Its digital administration and complete-response means are project decisions. It is not the separately studied ideal-class or 52-item Chinese form.",
+          "Choose one recent lesson. Write down one moment that helped you get involved and one change that might help next time. Talk it through with a trusted adult if you need support."
+        ],
+        "disclaimer": "The same lesson can feel different to different students. Think of a recent moment when it was easy to ask, join in, or get help. The seven areas help you look back at what made that possible and what could make the next lesson easier to take part in.",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "en"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      },
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "wihic56_actual_en_lower_secondary_student",
+        "locale": "en",
+        "localizationVersion": "1.1.0"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "all-low",
+        "answers": [
+          {
+            "itemCode": "WIHIC01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC12",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC13",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC14",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC15",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC16",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC17",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC18",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC19",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC20",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC21",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC22",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC23",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC24",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC25",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC26",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC27",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC28",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC29",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC30",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC31",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC32",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC33",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC34",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC35",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC36",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC37",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC38",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC39",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC40",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC41",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC42",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC43",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC44",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC45",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC46",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC47",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC48",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC49",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC50",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC51",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC52",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC53",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC54",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC55",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC56",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "student_cohesiveness": 1.0,
+            "teacher_support": 1.0,
+            "involvement": 1.0,
+            "investigation": 1.0,
+            "task_orientation": 1.0,
+            "cooperation": 1.0,
+            "equity": 1.0
+          },
+          "totalScoreKeys": [
+            "student_cohesiveness",
+            "teacher_support",
+            "involvement",
+            "investigation",
+            "task_orientation",
+            "cooperation",
+            "equity"
+          ]
+        }
+      },
+      {
+        "name": "all-high",
+        "answers": [
+          {
+            "itemCode": "WIHIC01",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC03",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC04",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC06",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC07",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC08",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC09",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC10",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC11",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC12",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC13",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC14",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC15",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC16",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC17",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC18",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC19",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC20",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC21",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC22",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC23",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC24",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC25",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC26",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC27",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC28",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC29",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC30",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC31",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC32",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC33",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC34",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC35",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC36",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC37",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC38",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC39",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC40",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC41",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC42",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC43",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC44",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC45",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC46",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC47",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC48",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC49",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC50",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC51",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC52",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC53",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC54",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC55",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC56",
+            "responseValue": "5"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "student_cohesiveness": 5.0,
+            "teacher_support": 5.0,
+            "involvement": 5.0,
+            "investigation": 5.0,
+            "task_orientation": 5.0,
+            "cooperation": 5.0,
+            "equity": 5.0
+          },
+          "totalScoreKeys": [
+            "student_cohesiveness",
+            "teacher_support",
+            "involvement",
+            "investigation",
+            "task_orientation",
+            "cooperation",
+            "equity"
+          ]
+        }
+      },
+      {
+        "name": "mixed-by-position",
+        "answers": [
+          {
+            "itemCode": "WIHIC01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC02",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC07",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC08",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC09",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC10",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC12",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC13",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC14",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC15",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC16",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC17",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC18",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC19",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC20",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC21",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC22",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC23",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC24",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC25",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC26",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC27",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC28",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC29",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC30",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC31",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC32",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC33",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC34",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC35",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC36",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC37",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC38",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC39",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC40",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC41",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC42",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC43",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC44",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC45",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC46",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC47",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC48",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC49",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC50",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC51",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "WIHIC52",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "WIHIC53",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "WIHIC54",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "WIHIC55",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "WIHIC56",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "student_cohesiveness": 2.625,
+            "teacher_support": 3.125,
+            "involvement": 3.0,
+            "investigation": 2.875,
+            "task_orientation": 3.375,
+            "cooperation": 2.625,
+            "equity": 3.125
+          },
+          "totalScoreKeys": [
+            "student_cohesiveness",
+            "teacher_support",
+            "involvement",
+            "investigation",
+            "task_orientation",
+            "cooperation",
+            "equity"
+          ]
+        }
+      }
+    ]
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "Think about what actually happens in the class you are answering about. Choose one frequency for every statement: Almost Never (1), Seldom (2), Sometimes (3), Often (4), or Almost Always (5). There are no right or wrong answers. Answer from your own experience.",
+    "language": "en",
+    "version": "1.1.0",
+    "source": "https://doi.org/10.3390/educsci13030257"
+  },
+  "educationApplicability": {
+    "schemaVersion": 1,
+    "administrations": [
+      {
+        "population": "STUDENT",
+        "responseMode": "SELF"
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "toolKey": "grit_s_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-descriptive-illustrated",
+  "title": "目标要坚持，路可以换",
+  "report": {
+    "reportVersion": "1.1.0-descriptive-illustrated",
+    "artworkKey": "grit_s_zh_cn/1.0.0/1.1.0-descriptive-illustrated",
+    "primaryScoreKeys": [
+      "grit_total",
+      "consistency_of_interest",
+      "perseverance_of_effort"
+    ],
+    "scoreOrder": [
+      "grit_total",
+      "consistency_of_interest",
+      "perseverance_of_effort"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "grit_total",
+        "headline": "先挑一件你还愿意花时间的事",
+        "summary": "准备长期目标时，热情有起有落。比如想学一首曲子，复习忙的那一周可能只能练一小段。回到目标的办法可以是缩小一步、调整安排，或者找个人陪自己练习。",
+        "source": {
+          "type": "score_only"
+        },
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一件你还愿意继续的事，把下一步写成这周能完成的小行动。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "consistency_of_interest",
+        "headline": "给方向留一点时间",
+        "summary": "还想试试不同方向，很常见。有时试过几个选择，才知道自己为什么愿意继续。决定暂时保留一个方向时，可以给自己一段短时间了解它适不适合。",
+        "source": {
+          "type": "score_only"
+        },
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "挑一个方向试一周，结束时问自己两件事：哪部分我还有兴趣？哪部分需要换一种做法？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "perseverance_of_effort",
+        "headline": "卡住时，先换一个走法",
+        "summary": "遇到困难继续投入，需要体力、时间，也需要合适的支持。碰到同一个难点几次，可以先缩小任务，找示范，或请别人帮忙看哪一步最费力。",
+        "source": {
+          "type": "score_only"
+        },
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选最近一次卡住的经历，写下一个具体求助对象或可改的办法。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这是一次自评，当前版本只给出 1–5 的描述性均分。探索新的方向、改变方法和及时休息，都可能是合适的选择。",
+      "比较自己不同阶段的变化时，先考虑目标、任务难度、支持和时间是否相近。"
+    ],
+    "disclaimer": "供研究和个人回顾。请结合自己的经历理解分数，不用于升学、人事或奖惩。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-descriptive-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      }
+    }
+  },
+  "template": {
+    "title": "目标要坚持，路可以换",
+    "artworkKey": "grit_s_zh_cn/1.0.0/1.1.0-descriptive-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "先挑一件你还愿意花时间的事\n\n准备长期目标时，热情有起有落。比如想学一首曲子，复习忙的那一周可能只能练一小段。回到目标的办法可以是缩小一步、调整安排，或者找个人陪自己练习。\n\n想一件你还愿意继续的事，把下一步写成这周能完成的小行动。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "grit_total",
+        "label": "长期目标坚持均分",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "给方向留一点时间\n\n还想试试不同方向，很常见。有时试过几个选择，才知道自己为什么愿意继续。决定暂时保留一个方向时，可以给自己一段短时间了解它适不适合。\n\n挑一个方向试一周，结束时问自己两件事：哪部分我还有兴趣？哪部分需要换一种做法？"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "consistency_of_interest",
+        "label": "兴趣持续均分",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "卡住时，先换一个走法\n\n遇到困难继续投入，需要体力、时间，也需要合适的支持。碰到同一个难点几次，可以先缩小任务，找示范，或请别人帮忙看哪一步最费力。\n\n选最近一次卡住的经历，写下一个具体求助对象或可改的办法。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "perseverance_of_effort",
+        "label": "努力坚持均分",
+        "display": "RAW"
+      }
+    ],
+    "limitations": [
+      "这是一次自评，当前版本只给出 1–5 的描述性均分。探索新的方向、改变方法和及时休息，都可能是合适的选择。",
+      "比较自己不同阶段的变化时，先考虑目标、任务难度、支持和时间是否相近。"
+    ],
+    "disclaimer": "供研究和个人回顾。请结合自己的经历理解分数，不用于升学、人事或奖惩。"
+  }
+}

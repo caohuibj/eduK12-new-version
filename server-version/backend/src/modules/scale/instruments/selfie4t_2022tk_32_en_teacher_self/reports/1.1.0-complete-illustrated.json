@@ -1,0 +1,644 @@
+{
+  "toolKey": "selfie4t_2022tk_32_en_teacher_self",
+  "contentVersion": "1.1.0",
+  "version": "1.1.0-complete-illustrated",
+  "parameterVersion": "default",
+  "title": "SELFIEforTEACHERS | One practical change at a time",
+  "report": {
+    "reportVersion": "1.1.0-complete-illustrated",
+    "primaryScoreKeys": [
+      "competence_1_1",
+      "competence_1_2",
+      "competence_1_3",
+      "competence_1_4",
+      "competence_1_5",
+      "competence_1_6",
+      "competence_1_7",
+      "competence_1_8",
+      "competence_1_9",
+      "competence_2_1",
+      "competence_2_2",
+      "competence_2_3",
+      "competence_2_4",
+      "competence_2_5",
+      "competence_3_1",
+      "competence_3_2",
+      "competence_3_3",
+      "competence_3_4",
+      "competence_3_5",
+      "competence_4_1",
+      "competence_4_2",
+      "competence_4_3",
+      "competence_5_1",
+      "competence_5_2",
+      "competence_5_3",
+      "competence_5_4",
+      "competence_6_1",
+      "competence_6_2",
+      "competence_6_3",
+      "competence_6_4",
+      "competence_6_5",
+      "competence_6_6"
+    ],
+    "scoreOrder": [
+      "competence_1_1",
+      "competence_1_2",
+      "competence_1_3",
+      "competence_1_4",
+      "competence_1_5",
+      "competence_1_6",
+      "competence_1_7",
+      "competence_1_8",
+      "competence_1_9",
+      "competence_2_1",
+      "competence_2_2",
+      "competence_2_3",
+      "competence_2_4",
+      "competence_2_5",
+      "competence_3_1",
+      "competence_3_2",
+      "competence_3_3",
+      "competence_3_4",
+      "competence_3_5",
+      "competence_4_1",
+      "competence_4_2",
+      "competence_4_3",
+      "competence_5_1",
+      "competence_5_2",
+      "competence_5_3",
+      "competence_5_4",
+      "competence_6_1",
+      "competence_6_2",
+      "competence_6_3",
+      "competence_6_4",
+      "competence_6_5",
+      "competence_6_6"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "competence_1_1",
+        "headline": "Let one message do its job",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Choose a school message you send regularly. Check whether everyone who needs it can find it and whether a clearer channel or subject would save a follow-up."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_2",
+        "headline": "Look at the defaults before opening the classroom",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Review who can enter your online space, see work, and change settings. Test the view as a learner before sharing access."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_3",
+        "headline": "Give shared work a place to live",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Start one editable resource with a colleague. Agree where questions and revisions go and compare which decisions became easier to make."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_4",
+        "headline": "Start with one problem the school already has",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Ask colleagues what interrupts an ordinary lesson. Test whether shared equipment, a clearer sign-out routine, or a repair solves that problem."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_5",
+        "headline": "Keep one example for the next lesson",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Save a de-identified teaching example. Note what happened, what the digital tool contributed, and what you would change next time."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_6",
+        "headline": "Think about where a post may travel",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Before posting, ask who may see or forward it. Check consent and how the post will read out of context."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_7",
+        "headline": "Take one idea from an online community into class",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Choose a practice you came across online, try a small version in a lesson, and share what learners found useful."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_8",
+        "headline": "Learn a feature you can practise this week",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Pick a digital skill tied to a real task. Find a short lesson, practise with familiar material, and check where you need help."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_1_9",
+        "headline": "Break the problem down before choosing a tool",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Lay out the steps in a recurring task. Ask which ones repeat or can be tested separately before choosing a tool."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_2_1",
+        "headline": "See whether the resource fits the lesson",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Try one resource as a learner. Check the reading level, accessibility, source and date before using it."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_2_2",
+        "headline": "Watch someone use what you made",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Ask a learner or colleague to try a small resource you made. Fix the first place where they needed extra directions."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_2_3",
+        "headline": "Check what you can change and why",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Check the licence before adapting a resource and name the learning problem the change will solve. Record your edits and the original source."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_2_4",
+        "headline": "Make resources easy for the right people to find",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Check who can read or edit a shared folder. Name files clearly and remove any unnecessary pupil information."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_2_5",
+        "headline": "Help the next person reuse a resource",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "When sharing, include what it is for, how to credit it, and how it may be reused. Choose a format recipients can actually use."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_3_1",
+        "headline": "Start from what learners need to do",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Sketch the learning task before choosing technology. Try one tool that lets students show their thinking, then look at their actual work."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_3_2",
+        "headline": "Give guidance learners can act on straight away",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Use a short check-in and offer one clear next step. Look at the student’s next attempt to see what helped."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_3_3",
+        "headline": "Make each group member’s contribution visible",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Give everyone a role and a place to record a contribution. Ask the group how they used each other’s work."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_3_4",
+        "headline": "Give learners a way to check their progress",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Share an example and a short list of success criteria. Ask students to check their work against these before submitting."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_3_5",
+        "headline": "Decide how to recognise a useful trial",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Name one expected benefit and one possible downside of a new tool. Start small and compare with a familiar approach."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_4_1",
+        "headline": "Choose a check that shows what matters",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Try one brief digital check that reveals a misconception you want to understand. Offer another way to respond if access gets in the way."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_4_2",
+        "headline": "Use a chart to find a question worth asking",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Pick a pattern in assessment data, then look at examples of student work before deciding what it means."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_4_3",
+        "headline": "Leave time for students to use feedback",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Give one piece of clear feedback and plan a chance to revise. Compare the next piece of work with the first."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_5_1",
+        "headline": "Try the route your learners will take",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Open a resource on a device learners use. Check keyboard navigation, captions, and whether key instructions are available in more than one form."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_5_2",
+        "headline": "Keep the goal clear while offering different routes",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Give two ways to practise or show the same learning goal. Ask what helped and what made either route harder."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_5_3",
+        "headline": "Give learners one real choice",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Let students choose a question, example, or presentation format, then look at their reasons and the work they produce."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_5_4",
+        "headline": "Let work in one setting lead to the next",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Use a short before-class task whose responses become the first discussion. Make that step clear to students who missed the task."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_6_1",
+        "headline": "Find the evidence behind a claim",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Compare two sources for an online claim. Ask learners to explain what each source shows and what still needs checking."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_6_2",
+        "headline": "Agree how to work together online",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Agree on a channel, a turn-taking rule, and a way to ask for clarification. Practise them in a small online group task."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_6_3",
+        "headline": "Make something new and credit what you used",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Ask students to make a small digital artefact and list the images or ideas they borrowed. Discuss which may be reused."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_6_4",
+        "headline": "Practise asking for help before it is needed",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Use a fictional online wellbeing scenario. Practise pausing, reporting the issue, and contacting a trusted person."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_6_5",
+        "headline": "Pause before making work public",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Check consent, audience, and personal details before sharing work. Give pupils a case where sharing less is the right choice."
+          }
+        ],
+        "provisional": true
+      },
+      {
+        "scoreKey": "competence_6_6",
+        "headline": "Compare two ways to solve the same problem",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This result records the statement that best matched your current practice. Pick one small action to try and use what you notice to decide what comes next.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "Test two digital approaches on a short task. Ask learners which works better for their purpose and circumstances."
+          }
+        ],
+        "provisional": true
+      }
+    ],
+    "limitations": [
+      "The report retains 32 individual results in the original six-area order. The six item-specific statements are coded A1 through C2 as 1–6. Not-aware is a valid 0. Omitted answers stay missing. This report does not aggregate the areas or award an overall level.",
+      "The 32 positions and their six item-specific statements come from the fixed 2022 Toolkit. The separate awareness option follows the 2023 JRC design report. This version supports teacher self-reflection and is distinct from the current login-only tool.",
+      "Select a practice you can try in your next lesson. Write down one change you expect to see, then compare what you and your learners observed. Keep the part that helped and revise what was difficult to use."
+    ],
+    "disclaimer": "Digital teaching can change in small ways. A file might become easier to open, or feedback might reach a learner before the next attempt. Look at the six areas of practice and choose one change worth trying this week.",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "en"
+    },
+    "artworkKey": "selfie4t_2022tk_32_en_teacher_self/1.1.0/1.1.0-complete-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-complete-illustrated",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}
