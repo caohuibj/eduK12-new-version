@@ -1,0 +1,844 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "errorawareness",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent balanced schedule. Eight errors, four signalled and four unsure. Four of 24 correct answers marked wrong.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 32,
+          "stimulusSetVersion": "errorawareness-central-arrows-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "errorawareness-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 100,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 740,
+                "stopMs": 960,
+                "choice": "error",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 980,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 1620,
+                "stopMs": 1840,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 1860,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 2500,
+                "stopMs": 2720,
+                "choice": "error",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 2740,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 3460,
+                "stopMs": 3680,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 3700,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 4340,
+                "stopMs": 4560,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 4580,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 5220,
+                "stopMs": 5440,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 5460,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 6100,
+                "stopMs": 6320,
+                "choice": "unsure",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 6340,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 7060,
+                "stopMs": 7280,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 7300,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 7940,
+                "stopMs": 8160,
+                "choice": "error",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 8180,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 8820,
+                "stopMs": 9040,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 10,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 9060,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 9700,
+                "stopMs": 9920,
+                "choice": "error",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 11,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 9940,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 10660,
+                "stopMs": 10880,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 12,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 10900,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 11540,
+                "stopMs": 11760,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 13,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 11780,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 12420,
+                "stopMs": 12640,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 14,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 12660,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 13300,
+                "stopMs": 13520,
+                "choice": "unsure",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 15,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 13540,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 14260,
+                "stopMs": 14480,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 16,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 14500,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 15140,
+                "stopMs": 15360,
+                "choice": "error",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 17,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 15380,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 16020,
+                "stopMs": 16240,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 18,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 16260,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 16900,
+                "stopMs": 17120,
+                "choice": "error",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 19,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 17140,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 17860,
+                "stopMs": 18080,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 20,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 18100,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 18740,
+                "stopMs": 18960,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 21,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 18980,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 19620,
+                "stopMs": 19840,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 22,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 19860,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 20500,
+                "stopMs": 20720,
+                "choice": "unsure",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 23,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 20740,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 21460,
+                "stopMs": 21680,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 24,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 21700,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 22340,
+                "stopMs": 22560,
+                "choice": "error",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 25,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 22580,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 23220,
+                "stopMs": 23440,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 26,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 23460,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 24100,
+                "stopMs": 24320,
+                "choice": "error",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 27,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 24340,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 25060,
+                "stopMs": 25280,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 28,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 25300,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 25940,
+                "stopMs": 26160,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 29,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 26180,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 26820,
+                "stopMs": 27040,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 30,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 27060,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 27700,
+                "stopMs": 27920,
+                "choice": "unsure",
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 31,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 27940,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 28660,
+                "stopMs": 28880,
+                "choice": "correct",
+                "interrupted": false
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "answeredCount": 32,
+          "errorCount": 8,
+          "correctCount": 24,
+          "excludedCount": 0,
+          "omittedCount": 0,
+          "missingJudgments": 0,
+          "unsureCount": 4,
+          "ratedErrors": 8,
+          "ratedCorrect": 24,
+          "detectedErrors": 4,
+          "falseAlarms": 4,
+          "detectionRate": 0.5,
+          "falseAlarmRate": 0.16666666666666666
+        },
+        "qualityFlags": {
+          "noUsableResponses": false,
+          "insufficientErrors": false,
+          "insufficientCorrect": false,
+          "hasLoss": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 32,
+          "stimulusSetVersion": "errorawareness-central-arrows-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "errorawareness-golden",
+        "trials": []
+      },
+      "expectedError": "正式记录数、种子或材料版本与冻结配置不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 32,
+          "stimulusSetVersion": "errorawareness-central-arrows-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "errorawareness-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 100,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false,
+              "rating": {
+                "startMs": 740,
+                "stopMs": 960,
+                "choice": "error",
+                "interrupted": false
+              }
+            }
+          }
+        ]
+      },
+      "expectedError": "正式记录数、种子或材料版本与冻结配置不符"
+    }
+  ]
+}

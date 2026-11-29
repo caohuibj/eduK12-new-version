@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "posterroradjustment",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent shuffle and hand-scored matched transitions. Every fourth arrow is wrong. Next correct choices take 380 ms, other correct choices take 300 ms.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 32,
+          "stimulusSetVersion": "posterroradjustment-central-arrows-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "posterroradjustment-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 100,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 740,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 1380,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 2020,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 2740,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 3380,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 4020,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 4660,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 5380,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 6020,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 10,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 6660,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 11,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 7300,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 12,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 8020,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 13,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 8660,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 14,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 9300,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 15,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 9940,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 16,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 10660,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 17,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 11300,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 18,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 11940,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 19,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 12580,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 20,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 13300,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 21,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 13940,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 22,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 14580,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 23,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 15220,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 24,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 15940,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 25,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 16580,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 26,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 17220,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 27,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 17860,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 28,
+            "payload": {
+              "center": 1,
+              "congruent": false,
+              "startMs": 18580,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 29,
+            "payload": {
+              "center": 0,
+              "congruent": false,
+              "startMs": 19220,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 30,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 19860,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 31,
+            "payload": {
+              "center": 1,
+              "congruent": true,
+              "startMs": 20500,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 710,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 380,
+              "premature": false,
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "answeredCount": 32,
+          "errorCount": 8,
+          "omittedCount": 0,
+          "excludedCount": 0,
+          "eligiblePostErrors": 8,
+          "accuracyPairs": 8,
+          "speedPairs": 6,
+          "afterCorrectCount": 8,
+          "controlCorrectCount": 3,
+          "accuracyDifference": 0.625,
+          "rtDifferenceMs": 80
+        },
+        "qualityFlags": {
+          "noUsableResponses": false,
+          "insufficientAccuracy": false,
+          "insufficientSpeed": false,
+          "hasLoss": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 32,
+          "stimulusSetVersion": "posterroradjustment-central-arrows-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "posterroradjustment-golden",
+        "trials": []
+      },
+      "expectedError": "正式记录数、种子或材料版本与冻结配置不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 32,
+          "stimulusSetVersion": "posterroradjustment-central-arrows-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "posterroradjustment-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "center": 0,
+              "congruent": true,
+              "startMs": 100,
+              "cueOnMs": 200,
+              "cueOffMs": 320,
+              "targetOnMs": 320,
+              "targetOffMs": 630,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 300,
+              "premature": false,
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expectedError": "正式记录数、种子或材料版本与冻结配置不符"
+    }
+  ]
+}

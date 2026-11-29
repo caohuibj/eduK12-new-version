@@ -41,7 +41,7 @@ async function runCognitiveBrowser(tasks) {
     await page.waitForURL(/\/result(?:\?|$)/)
     const completed = await readSession()
     assert.equal(completed.status, 'COMPLETED')
-    check(completed.result.metrics)
+    check(completed.result.metrics, final.trials)
     const report = completed.result.report
     assert.ok(report?.title && report.reading?.popular)
     assert.equal(report.reading.reportVersion, '3.0.0')

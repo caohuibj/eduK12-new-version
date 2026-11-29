@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "picturesource",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent display-based synthetic participant, fixed staged trace and hand-specified expected outcomes, separate from the production scorer.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "picturesource-albums-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "picturesource-audit-1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "study0",
+                  "stimulus": "[\"收录在海册\",\"记住图片，也记住册名。\",\"lamp\",[],2100]",
+                  "value": "",
+                  "shown": 100,
+                  "responded": null,
+                  "ended": 2200,
+                  "interrupted": false
+                },
+                {
+                  "id": "study1",
+                  "stimulus": "[\"收录在山册\",\"记住图片，也记住册名。\",\"shorts\",[],2100]",
+                  "value": "",
+                  "shown": 2220,
+                  "responded": null,
+                  "ended": 4320,
+                  "interrupted": false
+                },
+                {
+                  "id": "study2",
+                  "stimulus": "[\"收录在海册\",\"记住图片，也记住册名。\",\"basket\",[],2100]",
+                  "value": "",
+                  "shown": 4340,
+                  "responded": null,
+                  "ended": 6440,
+                  "interrupted": false
+                },
+                {
+                  "id": "study3",
+                  "stimulus": "[\"收录在山册\",\"记住图片，也记住册名。\",\"brush\",[],2100]",
+                  "value": "",
+                  "shown": 6460,
+                  "responded": null,
+                  "ended": 8560,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe0",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"shorts\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 8580,
+                  "responded": 8930,
+                  "ended": 8930,
+                  "interrupted": false
+                },
+                {
+                  "id": "source0",
+                  "stimulus": "[\"它当时在哪本图册？\",\"\",\"shorts\",[[\"mountain\",\"山册\"],[\"sea\",\"海册\"],[\"?\",\"记不清\"]],0]",
+                  "value": "mountain",
+                  "shown": 8950,
+                  "responded": 9300,
+                  "ended": 9300,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe1",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"brush\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 9320,
+                  "responded": 9670,
+                  "ended": 9670,
+                  "interrupted": false
+                },
+                {
+                  "id": "source1",
+                  "stimulus": "[\"它当时在哪本图册？\",\"\",\"brush\",[[\"mountain\",\"山册\"],[\"sea\",\"海册\"],[\"?\",\"记不清\"]],0]",
+                  "value": "mountain",
+                  "shown": 9690,
+                  "responded": 10040,
+                  "ended": 10040,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe2",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"lamp\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 10060,
+                  "responded": 10410,
+                  "ended": 10410,
+                  "interrupted": false
+                },
+                {
+                  "id": "source2",
+                  "stimulus": "[\"它当时在哪本图册？\",\"\",\"lamp\",[[\"mountain\",\"山册\"],[\"sea\",\"海册\"],[\"?\",\"记不清\"]],0]",
+                  "value": "sea",
+                  "shown": 10430,
+                  "responded": 10780,
+                  "ended": 10780,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe3",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"clock\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 10800,
+                  "responded": 11150,
+                  "ended": 11150,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe4",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"fan\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 11170,
+                  "responded": 11520,
+                  "ended": 11520,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe5",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"basket\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 11540,
+                  "responded": 11890,
+                  "ended": 11890,
+                  "interrupted": false
+                },
+                {
+                  "id": "source5",
+                  "stimulus": "[\"它当时在哪本图册？\",\"\",\"basket\",[[\"mountain\",\"山册\"],[\"sea\",\"海册\"],[\"?\",\"记不清\"]],0]",
+                  "value": "sea",
+                  "shown": 11910,
+                  "responded": 12260,
+                  "ended": 12260,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe6",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"train\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 12280,
+                  "responded": 12630,
+                  "ended": 12630,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe7",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"umbrella\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 12650,
+                  "responded": 13000,
+                  "ended": 13000,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "oldItems": 4,
+          "newItems": 4,
+          "hits": 4,
+          "falseAlarms": 0,
+          "hitRate": 1,
+          "falseAlarmRate": 0,
+          "sourceHits": 4,
+          "sourceOpportunities": 4,
+          "sourceAccuracy": 1,
+          "validBlocks": 1,
+          "excludedBlocks": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "sparse": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "picturesource-albums-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "picturesource-audit-1",
+        "trials": []
+      },
+      "expectedError": "区组数、版本或种子不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "picturesource-albums-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "picturesource-audit-1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "study0",
+                  "stimulus": "[\"收录在海册\",\"记住图片，也记住册名。\",\"lamp\",[],2100]",
+                  "value": "",
+                  "shown": 100,
+                  "responded": null,
+                  "ended": 2200,
+                  "interrupted": false
+                },
+                {
+                  "id": "study1",
+                  "stimulus": "[\"收录在山册\",\"记住图片，也记住册名。\",\"shorts\",[],2100]",
+                  "value": "",
+                  "shown": 2220,
+                  "responded": null,
+                  "ended": 4320,
+                  "interrupted": false
+                },
+                {
+                  "id": "study2",
+                  "stimulus": "[\"收录在海册\",\"记住图片，也记住册名。\",\"basket\",[],2100]",
+                  "value": "",
+                  "shown": 4340,
+                  "responded": null,
+                  "ended": 6440,
+                  "interrupted": false
+                },
+                {
+                  "id": "study3",
+                  "stimulus": "[\"收录在山册\",\"记住图片，也记住册名。\",\"brush\",[],2100]",
+                  "value": "",
+                  "shown": 6460,
+                  "responded": null,
+                  "ended": 8560,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe0",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"shorts\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 8580,
+                  "responded": 8930,
+                  "ended": 8930,
+                  "interrupted": false
+                },
+                {
+                  "id": "source0",
+                  "stimulus": "[\"它当时在哪本图册？\",\"\",\"shorts\",[[\"mountain\",\"山册\"],[\"sea\",\"海册\"],[\"?\",\"记不清\"]],0]",
+                  "value": "mountain",
+                  "shown": 8950,
+                  "responded": 9300,
+                  "ended": 9300,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe1",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"brush\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 9320,
+                  "responded": 9670,
+                  "ended": 9670,
+                  "interrupted": false
+                },
+                {
+                  "id": "source1",
+                  "stimulus": "[\"它当时在哪本图册？\",\"\",\"brush\",[[\"mountain\",\"山册\"],[\"sea\",\"海册\"],[\"?\",\"记不清\"]],0]",
+                  "value": "mountain",
+                  "shown": 9690,
+                  "responded": 10040,
+                  "ended": 10040,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe2",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"lamp\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 10060,
+                  "responded": 10410,
+                  "ended": 10410,
+                  "interrupted": false
+                },
+                {
+                  "id": "source2",
+                  "stimulus": "[\"它当时在哪本图册？\",\"\",\"lamp\",[[\"mountain\",\"山册\"],[\"sea\",\"海册\"],[\"?\",\"记不清\"]],0]",
+                  "value": "sea",
+                  "shown": 10430,
+                  "responded": 10780,
+                  "ended": 10780,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe3",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"clock\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 10800,
+                  "responded": 11150,
+                  "ended": 11150,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe4",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"fan\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 11170,
+                  "responded": 11520,
+                  "ended": 11520,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe5",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"basket\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 11540,
+                  "responded": 11890,
+                  "ended": 11890,
+                  "interrupted": false
+                },
+                {
+                  "id": "source5",
+                  "stimulus": "[\"它当时在哪本图册？\",\"\",\"basket\",[[\"mountain\",\"山册\"],[\"sea\",\"海册\"],[\"?\",\"记不清\"]],0]",
+                  "value": "sea",
+                  "shown": 11910,
+                  "responded": 12260,
+                  "ended": 12260,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe6",
+                  "stimulus": "[\"本组见过这张图吗？\",\"\",\"train\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 12280,
+                  "responded": 12630,
+                  "ended": 12630,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "区组尚未完成"
+    }
+  ]
+}
