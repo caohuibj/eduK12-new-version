@@ -12,6 +12,7 @@ import { buildSurveyCognitiveReportSnapshot,assertSurveyCognitiveTrialBudget } f
 import { administrationProvenanceV1Schema,type AdministrationProvenanceV1 } from '../cognitive/administration-provenance'
 import { validateAndNormalizeTrials } from '../cognitive/v2/trial-normalizer'
 import { prepareAuthoritativeScorerContext,runPreparedAuthoritativeScorer } from '../cognitive/v2/authoritative-scorer'
+import type { PatterncompareConfig } from '../cognitive/schemas/patterncompare.config'
 import { createUnifiedCognitiveRawSubmissionPayload } from '../cognitive/unified-raw-submission'
 import { getAssessmentOperationalHold } from '../assessment-governance/operational-hold'
 import { verifiedSurveyAttempt } from './admission.service'
@@ -196,6 +197,12 @@ export async function submitSurveyCognitiveFinal(proof:SurveyCognitiveProof,slot
     }
     if(attempt.status!=='STARTED'||!['IN_PROGRESS','INTERRUPTED'].includes(current.status))
       cognitiveFail(409,'父级研究或认知任务已经结束')
+    if(frozen.schemaVersion===2&&snapshot.testType==='patterncompare'){
+      const {durationSec,isiMs,validRtFloorMs}=snapshot.config as PatterncompareConfig
+      // The native runner stops opening trials when there is too little time for the next stimulus.
+      const earliestFinishMs=durationSec*1000-isiMs-validRtFloorMs
+      if(Date.now()-current.startedAt.getTime()<earliestFinishMs)cognitiveFail(400,'图形比较计时尚未结束')
+    }
     let scored
     try{scored=runPreparedAuthoritativeScorer(prepareAuthoritativeScorerContext({definition,session:snapshot,
       config:definition.configSchema.parse(snapshot.config),trials,

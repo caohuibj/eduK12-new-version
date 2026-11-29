@@ -1,9 +1,8 @@
 import {Prisma} from '@prisma/client'
 import type {CognitiveProfileArtifact} from '../assessment-authorization/cognitive-profile-artifact'
+import {cognitiveCatalog} from '../cognitive/generated/catalog'
 
-const nativeTestTypes: readonly string[] = [
-  'reaction', 'gonogo', 'digitbackward', 'corsi', 'stroop', 'flanker', 'cpt', 'taskswitch',
-]
+const nativeTestTypes = Object.keys(cognitiveCatalog)
 const requirements={hasPresentation:false,referenceCount:0}
 
 /** Grant compilation and first OPEN use the same execution facts from the exact artifact. */
