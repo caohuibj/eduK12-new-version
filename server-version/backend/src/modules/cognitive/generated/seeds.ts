@@ -69,42 +69,51 @@ import { seeds as task66 } from '../tasks/delayedjudgment/seeds'
 import { seeds as task67 } from '../tasks/dotratiocomparison/seeds'
 import { seeds as task68 } from '../tasks/dynamicworld/seeds'
 import { seeds as task69 } from '../tasks/effortdiscount/seeds'
-import { seeds as task70 } from '../tasks/enumeration/seeds'
-import { seeds as task71 } from '../tasks/errorawareness/seeds'
-import { seeds as task72 } from '../tasks/eventprospective/seeds'
-import { seeds as task73 } from '../tasks/faceidentity/seeds'
-import { seeds as task74 } from '../tasks/factrecall/seeds'
-import { seeds as task75 } from '../tasks/fractionrelations/seeds'
-import { seeds as task76 } from '../tasks/fragmentedobjects/seeds'
-import { seeds as task77 } from '../tasks/gradcpt/seeds'
-import { seeds as task78 } from '../tasks/hanziwordreading/seeds'
-import { seeds as task79 } from '../tasks/hierarchicalshift/seeds'
-import { seeds as task80 } from '../tasks/mandarinphonology/seeds'
-import { seeds as task81 } from '../tasks/mandarinstory/seeds'
-import { seeds as task82 } from '../tasks/mot/seeds'
-import { seeds as task83 } from '../tasks/motorretention/seeds'
-import { seeds as task84 } from '../tasks/orthographicposition/seeds'
-import { seeds as task85 } from '../tasks/perceptual-confidence/seeds'
-import { seeds as task86 } from '../tasks/picturenarration/seeds'
-import { seeds as task87 } from '../tasks/picturesource/seeds'
-import { seeds as task88 } from '../tasks/picturewriting/seeds'
-import { seeds as task89 } from '../tasks/pitchdiscrimination/seeds'
-import { seeds as task90 } from '../tasks/posterroradjustment/seeds'
-import { seeds as task91 } from '../tasks/rapidnaming/seeds'
-import { seeds as task92 } from '../tasks/recognitionconfidence/seeds'
-import { seeds as task93 } from '../tasks/referentialcommunication/seeds'
-import { seeds as task94 } from '../tasks/repetitionpriming/seeds'
-import { seeds as task95 } from '../tasks/revealedpreference/seeds'
-import { seeds as task96 } from '../tasks/rhythmtapping/seeds'
-import { seeds as task97 } from '../tasks/rotationadapt/seeds'
-import { seeds as task98 } from '../tasks/sceneperspective/seeds'
-import { seeds as task99 } from '../tasks/selectiverestudy/seeds'
-import { seeds as task100 } from '../tasks/sentencereadingfluency/seeds'
-import { seeds as task101 } from '../tasks/soundflash/seeds'
-import { seeds as task102 } from '../tasks/symbolquantity/seeds'
-import { seeds as task103 } from '../tasks/timedarithmetic/seeds'
-import { seeds as task104 } from '../tasks/tonedelaymatch/seeds'
-import { seeds as task105 } from '../tasks/voiceemotion/seeds'
+import { seeds as task70 } from '../tasks/endstategrip/seeds'
+import { seeds as task71 } from '../tasks/enumeration/seeds'
+import { seeds as task72 } from '../tasks/errorawareness/seeds'
+import { seeds as task73 } from '../tasks/eventprospective/seeds'
+import { seeds as task74 } from '../tasks/faceidentity/seeds'
+import { seeds as task75 } from '../tasks/factrecall/seeds'
+import { seeds as task76 } from '../tasks/fractionrelations/seeds'
+import { seeds as task77 } from '../tasks/fragmentedobjects/seeds'
+import { seeds as task78 } from '../tasks/gestureimitation/seeds'
+import { seeds as task79 } from '../tasks/gradcpt/seeds'
+import { seeds as task80 } from '../tasks/gratingorientation/seeds'
+import { seeds as task81 } from '../tasks/hanziwordreading/seeds'
+import { seeds as task82 } from '../tasks/hierarchicalshift/seeds'
+import { seeds as task83 } from '../tasks/mandarinphonology/seeds'
+import { seeds as task84 } from '../tasks/mandarinstory/seeds'
+import { seeds as task85 } from '../tasks/modelconstruction/seeds'
+import { seeds as task86 } from '../tasks/mot/seeds'
+import { seeds as task87 } from '../tasks/motorretention/seeds'
+import { seeds as task88 } from '../tasks/nineholepeg/seeds'
+import { seeds as task89 } from '../tasks/orthographicposition/seeds'
+import { seeds as task90 } from '../tasks/perceptual-confidence/seeds'
+import { seeds as task91 } from '../tasks/personorientation/seeds'
+import { seeds as task92 } from '../tasks/picturenarration/seeds'
+import { seeds as task93 } from '../tasks/picturesource/seeds'
+import { seeds as task94 } from '../tasks/picturewriting/seeds'
+import { seeds as task95 } from '../tasks/pitchdiscrimination/seeds'
+import { seeds as task96 } from '../tasks/placeorientation/seeds'
+import { seeds as task97 } from '../tasks/posterroradjustment/seeds'
+import { seeds as task98 } from '../tasks/rapidnaming/seeds'
+import { seeds as task99 } from '../tasks/recognitionconfidence/seeds'
+import { seeds as task100 } from '../tasks/referentialcommunication/seeds'
+import { seeds as task101 } from '../tasks/repetitionpriming/seeds'
+import { seeds as task102 } from '../tasks/revealedpreference/seeds'
+import { seeds as task103 } from '../tasks/rhythmtapping/seeds'
+import { seeds as task104 } from '../tasks/rotationadapt/seeds'
+import { seeds as task105 } from '../tasks/sceneperspective/seeds'
+import { seeds as task106 } from '../tasks/selectiverestudy/seeds'
+import { seeds as task107 } from '../tasks/sentencereadingfluency/seeds'
+import { seeds as task108 } from '../tasks/smelltasteid/seeds'
+import { seeds as task109 } from '../tasks/soundflash/seeds'
+import { seeds as task110 } from '../tasks/symbolquantity/seeds'
+import { seeds as task111 } from '../tasks/timedarithmetic/seeds'
+import { seeds as task112 } from '../tasks/timeorientation/seeds'
+import { seeds as task113 } from '../tasks/tonedelaymatch/seeds'
+import { seeds as task114 } from '../tasks/voiceemotion/seeds'
 export const cognitiveSeeds = [
   task0[0],
   task1[0],
@@ -276,20 +285,20 @@ export const cognitiveSeeds = [
   task72[0],
   task73[0],
   task74[0],
-  task74[1],
-  task74[2],
   task75[0],
+  task75[1],
+  task75[2],
   task76[0],
   task77[0],
   task78[0],
-  task78[1],
-  task78[2],
-  task78[3],
-  task78[4],
-  task78[5],
   task79[0],
   task80[0],
   task81[0],
+  task81[1],
+  task81[2],
+  task81[3],
+  task81[4],
+  task81[5],
   task82[0],
   task83[0],
   task84[0],
@@ -309,13 +318,22 @@ export const cognitiveSeeds = [
   task98[0],
   task99[0],
   task100[0],
-  task100[1],
-  task100[2],
   task101[0],
   task102[0],
   task103[0],
-  task103[1],
-  task103[2],
   task104[0],
   task105[0],
+  task106[0],
+  task107[0],
+  task107[1],
+  task107[2],
+  task108[0],
+  task109[0],
+  task110[0],
+  task111[0],
+  task111[1],
+  task111[2],
+  task112[0],
+  task113[0],
+  task114[0],
 ]

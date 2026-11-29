@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "endstategrip",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic onsite records for deterministic software acceptance. No real kit, examiner, student, normative or reliability evidence.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "endstategrip-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 3,
+              "setup": {
+                "kit": "QA-KIT-01",
+                "tasteLot": null,
+                "forceMilliNewton": null,
+                "hand": "右",
+                "purpose": "现场表现测量",
+                "verified": true,
+                "observedAt": "2026-04-05T16:15:00.000Z",
+                "zone": "Asia/Shanghai",
+                "primary": "QA-A",
+                "secondary": null
+              },
+              "status": "observed",
+              "entries": [
+                {
+                  "id": "r5",
+                  "status": "observed",
+                  "values": [
+                    "红",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r7",
+                  "status": "observed",
+                  "values": [
+                    "红",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r4",
+                  "status": "observed",
+                  "values": [
+                    "蓝",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r0",
+                  "status": "observed",
+                  "values": [
+                    "蓝",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r3",
+                  "status": "observed",
+                  "values": [
+                    "红",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r2",
+                  "status": "observed",
+                  "values": [
+                    "蓝",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r6",
+                  "status": "observed",
+                  "values": [
+                    "蓝",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r1",
+                  "status": "observed",
+                  "values": [
+                    "蓝",
+                    "是",
+                    "未成功"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "redPlanRate": 1,
+          "bluePlanRate": 0.75,
+          "regrips": 1,
+          "redN": 4,
+          "blueN": 4,
+          "insertions": 7,
+          "validItems": 8,
+          "unavailable": 0,
+          "interrupted": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "endstategrip-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": []
+      },
+      "expectedError": "冻结版本、种子或记录数不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "endstategrip-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 3,
+              "setup": {
+                "kit": "QA-KIT-01",
+                "tasteLot": null,
+                "forceMilliNewton": null,
+                "hand": "右",
+                "purpose": "现场表现测量",
+                "verified": true,
+                "observedAt": "2026-04-05T16:15:00.000Z",
+                "zone": "Asia/Shanghai",
+                "primary": "QA-A",
+                "secondary": null
+              },
+              "status": "observed",
+              "entries": [
+                {
+                  "id": "r5",
+                  "status": "observed",
+                  "values": [
+                    "红",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r7",
+                  "status": "observed",
+                  "values": [
+                    "红",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r4",
+                  "status": "observed",
+                  "values": [
+                    "蓝",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r0",
+                  "status": "observed",
+                  "values": [
+                    "蓝",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r3",
+                  "status": "observed",
+                  "values": [
+                    "红",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r2",
+                  "status": "observed",
+                  "values": [
+                    "蓝",
+                    "否",
+                    "成功"
+                  ]
+                },
+                {
+                  "id": "r6",
+                  "status": "observed",
+                  "values": [
+                    "蓝",
+                    "否",
+                    "成功"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "缺少或多出逐项观察"
+    },
+    {
+      "name": "unobservable",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "endstategrip-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 3,
+              "setup": {
+                "kit": "QA-KIT-01",
+                "tasteLot": null,
+                "forceMilliNewton": null,
+                "hand": "右",
+                "purpose": "现场表现测量",
+                "verified": true,
+                "observedAt": "2026-04-05T16:15:00.000Z",
+                "zone": "Asia/Shanghai",
+                "primary": "QA-A",
+                "secondary": null
+              },
+              "status": "observed",
+              "entries": [
+                {
+                  "id": "r5",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "r7",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "r4",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "r0",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "r3",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "r2",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "r6",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "r1",
+                  "status": "unavailable",
+                  "values": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "redPlanRate": null,
+          "bluePlanRate": null,
+          "redN": 0,
+          "blueN": 0,
+          "regrips": 0,
+          "insertions": 0,
+          "validItems": 0,
+          "unavailable": 8,
+          "interrupted": 0
+        },
+        "qualityFlags": {
+          "noValid": true,
+          "excluded": true
+        }
+      }
+    }
+  ]
+}
