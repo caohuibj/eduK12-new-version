@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "meimr6_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "多族群族群认同量表修订版（MEIM-R，6题）",
+      "abbreviation": "MEIM-R",
+      "instrumentFamily": "Multigroup Ethnic Identity Measure–Revised"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "描述个人对自我认同族群的探索以及感情和归属。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "meimr6"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "成人及大学生自评，18岁及以上。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 6,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "本次自评",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "以英文六道计分题为基础重译，保留原版自我确定参照族群的步骤；本电子版不保存未计分的人口学信息。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "meimr6_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Phinney & Ong (2007), J Couns Psychol 54, 271–281. Brown et al. (2014), measurement invariance and six-item scoring.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4110058/",
+        "locale": "en",
+        "territory": "US",
+        "population": "成人及大学生自评，18岁及以上。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "以英文六道计分题为基础重译，保留原版自我确定参照族群的步骤；本电子版不保存未计分的人口学信息。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4110058/",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "以英文六道计分题为基础重译，保留原版自我确定参照族群的步骤；本电子版不保存未计分的人口学信息。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请先用自己的话在心里确定这次想谈的族群。如果你认同多个族群，选一个作为这六题的共同参照。无需在系统中填写族群名称；若这些问题不适合你，可以退出。请按自己的感受逐题选择。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "exploration": 1.0,
+            "commitment": 1.0,
+            "identity": 1.0
+          },
+          "totalScoreKeys": [
+            "exploration",
+            "commitment",
+            "identity"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "exploration": 5.0,
+            "commitment": 5.0,
+            "identity": 5.0
+          },
+          "totalScoreKeys": [
+            "exploration",
+            "commitment",
+            "identity"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "exploration": 2.6666666666666665,
+            "commitment": 3.3333333333333335,
+            "identity": 3.0
+          },
+          "totalScoreKeys": [
+            "exploration",
+            "commitment",
+            "identity"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "exploration": null,
+            "commitment": 3.3333333333333335,
+            "identity": null
+          },
+          "totalScoreKeys": [
+            "exploration",
+            "commitment",
+            "identity"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "meimr6_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Multigroup Ethnic Identity Measure–Revised",
+        "citation": "Phinney & Ong (2007), J Couns Psychol 54, 271–281. Brown et al. (2014), measurement invariance and six-item scoring.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4110058/",
+        "publicationYear": 2007
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 1,
+              "label": "非常不同意",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "不同意",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "既不同意也不反对",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "同意",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "非常同意",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "我花过时间了解自己所属的族群，比如它的历史、传统和习俗。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "我对自己所属的族群有很强的归属感。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "我很清楚，属于这个族群对我意味着什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "我经常做一些能帮助我更好了解自己族群背景的事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "为了更了解自己所属的族群，我经常和别人谈起相关的事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "我对自己所属的族群有很深的感情。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "exploration",
+            "type": "dimension",
+            "label": "探索",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "commitment",
+            "type": "dimension",
+            "label": "认同与归属",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "identity",
+            "type": "total",
+            "label": "整体族群认同",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "meimr6_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "identity"
+        ],
+        "scoreOrder": [
+          "exploration",
+          "commitment",
+          "identity"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "exploration",
+            "scoreLabel": "探索",
+            "headline": "探索",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "三题均分1–5，描述你主动了解族群背景并与他人交流的程度。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "这份身份对你本人有什么意义。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "commitment",
+            "scoreLabel": "认同与归属",
+            "headline": "认同与归属",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "三题均分1–5，描述自述的归属感、情感联系和对身份意义的理解。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "这份身份对你本人有什么意义。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "identity",
+            "scoreLabel": "整体族群认同",
+            "headline": "整体族群认同",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "六题均分1–5，把这次探索和归属的回答合在一起描述。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "这份身份对你本人有什么意义。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "分数只描述本人选择的参照族群。请尊重自我认同和选择退出的意愿。",
+          "本项目没有大陆常模。群体比较需先检验测量等值。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

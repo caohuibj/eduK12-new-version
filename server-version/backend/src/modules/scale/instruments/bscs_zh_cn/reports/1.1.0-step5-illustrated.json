@@ -1,0 +1,81 @@
+{
+  "toolKey": "bscs_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "日常的自我控制",
+  "report": {
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "self_control"
+    ],
+    "scoreOrder": [
+      "self_control"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "self_control",
+        "headline": "总体自我控制倾向",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "该分数描述你在日常情境中抵制诱惑、避免冲动反应、维持注意并朝长期目标行动的总体自陈倾向。分数较高表示这些自我调节行为在自我描述中更典型；分数较低并不等同于能力不足，应结合当前压力、环境结构、任务要求和支持条件理解。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "BSCS 是自我报告的特质性自我控制指标，不等同于执行功能任务、注意力测试或客观行为表现。",
+      "本 package 只解释标准 13 题总体分，不把项目历史中的三类探索性分组作为正式分量表。",
+      "本 PILOT package 不提供中国人群常模、百分位、cut-off 或“自控力高/低”标签。",
+      "自我控制分数可能受到情境压力、睡眠、环境诱因、社会期望和自我认识影响。"
+    ],
+    "disclaimer": "本报告用于研究和描述性自我了解，不用于心理诊断、注意力障碍判断、能力鉴定、纪律评价或高风险选拔。",
+    "artworkKey": "bscs_zh_cn/1.1.0/1.1.0-step5-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

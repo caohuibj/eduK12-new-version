@@ -1,0 +1,91 @@
+{
+  "toolKey": "sop2_zh_cn_research",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "你通常怎样看待未来",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "optimism_composite"
+    ],
+    "scoreOrder": [
+      "optimism_composite"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "optimism_composite",
+        "headline": "关于未来，把期待和担忧放回具体事情里",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这两题分别问你通常怎样描述自己的乐观与悲观。悲观题先反向换算，再与乐观题取平均，合成分范围1–7；数值越大，表示本次回答整体更偏向积极的未来期待，不是“悲观越多”。这里给的是一个合成分，而不是两项独立的心理能力。\n\n例如，想到一项工作变化，你可能既期待接触新内容，又担心适应不了。期待与担心可以同时出现，不能只因为有担心就说自己不乐观，也不能因为抱有希望就忽略需要准备的部分。这个例子供你回顾具体经历，不是问卷已判断你处在哪一种状态。\n\n同一个合成分可能来自不同的两题回答，因此仅凭这个数字，不能说你一定期待很多、担忧很多，或两者都少。比起给性格定型，更值得问：眼前期待的是什么，担心的是什么，哪些信息和准备能帮助我作下一步选择？",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选同一件未来的事，各写一句期待和担忧。允许它们并排存在，不急着让其中一个否定另一个。"
+          },
+          {
+            "category": "strategy",
+            "text": "把预测与事实分开：列出已经知道的条件，再选一条还需要核实的信息。例如先了解一个真实要求，而不是把“可能失败”当成已经发生。"
+          },
+          {
+            "category": "strategy",
+            "text": "为能影响的一小部分安排动作：既写一个朝目标推进的步骤，也想好遇到阻碍时可以怎样调整。准备后备办法不等于放弃期待，保持期待也不等于保证成功。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "只有两题，中文研究译稿尚待译审和适用人群验证，没有可用的中文分档或排名。两题需完整作答，漏答不代填；合成分不能还原两题各自的回答。"
+    ],
+    "disclaimer": "仅供成人研究与描述性自我了解，不用于心理诊断。Adapted from Nießen, D., Groskurth, K., Kemper, C. J., Rammstedt, B., & Lechner, C. M. (2022). The Optimism–Pessimism Short Scale–2 (SOP2): a comprehensive validation of the English-language adaptation. Measurement Instruments for the Social Sciences,4,1. https://doi.org/10.1186/s42409-021-00027-6. CC BY4.0. Changes: Chinese working translation and original explanatory feedback; no author endorsement implied. License: https://creativecommons.org/licenses/by/4.0/",
+    "artworkKey": "sop2_zh_cn_research/1.1.0/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

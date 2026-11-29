@@ -667,6 +667,29 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/adexi_v1/2.0.0/instrument.ts"
     },
     {
+      "aliases": [
+        "AMS-R",
+        "Achievement Motives Scale–Revised"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "amsr10_zh_cn_research",
+      "version": "1.0.0",
+      "title": "成就动机量表修订版（AMS-R，10题）",
+      "leafId": "self.goals",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/amsr10_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://doi.org/10.1027/1015-5759.22.3.216"
+    },
+    {
       "key": "apq42_parent_global_zh_cn_research",
       "version": "1.0.1",
       "title": "阿拉巴马教养问卷APQ父母Global 42题（简体中文研究工作稿）",
@@ -1147,6 +1170,27 @@
       "registerRange": "A125:R125",
       "taxonomyReviewRange": "A125:L125",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/bscs_zh_cn/1.0.0/instrument.ts"
+    },
+    {
+      "key": "bscs_zh_cn",
+      "version": "1.1.0",
+      "title": "Brief Self-Control Scale — Chinese Standard 13-item",
+      "leafId": "self.control",
+      "aliases": [
+        "BSCS",
+        "Brief Self-Control Scale",
+        "自我控制",
+        "Self-control"
+      ],
+      "population": [
+        "待核人群"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/bscs_zh_cn/1.1.0/source.json"
     },
     {
       "key": "c_ets14_zh_hant",
@@ -5484,6 +5528,29 @@
       "sourceUrl": "https://github.com/caohuibj/eduK12-new-version/blob/9df24d2e9fe7f66ad8245e026e3b41bb555a89c0/server-version/backend/src/modules/scale/instruments/general_fixed_mindset_zh_cn/1.0.0/instrument.ts"
     },
     {
+      "aliases": [
+        "GMS-18",
+        "Global Motivation Scale, 18-item form"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "gms18_zh_cn_research",
+      "version": "1.0.0",
+      "title": "一般动机量表（GMS，18题六维版）",
+      "leafId": "self.mot",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/gms18_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.lrcs.uqam.ca/wp-content/uploads/2023/02/GMS-anglais-18-items.pdf"
+    },
+    {
       "key": "grit_s_zh_cn",
       "version": "1.0.0",
       "title": "Short Grit Scale (Grit-S) — Chinese Standard 5-point",
@@ -7527,6 +7594,29 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/mass_dese_student_standard_g6_12_en/1.0.0/source.json"
     },
     {
+      "aliases": [
+        "MEIM-R",
+        "Multigroup Ethnic Identity Measure–Revised"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "meimr6_zh_cn_research",
+      "version": "1.0.0",
+      "title": "多族群族群认同量表修订版（MEIM-R，6题）",
+      "leafId": "social.ident",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/meimr6_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4110058/"
+    },
+    {
       "key": "mpfi24_zh_cn",
       "version": "1.0.0",
       "title": "Multidimensional Psychological Flexibility Inventory — 24-item Chinese Short Form",
@@ -8011,6 +8101,72 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/psyflex6_zh_cn_research/1.0.1/source.json"
     },
     {
+      "key": "psyflex6_zh_cn_research",
+      "version": "1.0.2",
+      "title": "心理灵活性问卷（Psy-Flex，6题）— 中文工作译稿",
+      "leafId": "emotion.flex",
+      "aliases": [
+        "PSYFLEX-6-ZH-WORKING",
+        "Psy-Flex (Gloster et al. 2021)",
+        "心理灵活性",
+        "Psychological flexibility"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/psyflex6_zh_cn_research/1.0.2/source.json"
+    },
+    {
+      "aliases": [
+        "PVQ-RR",
+        "Portrait Values Questionnaire–Revised (PVQ-RR), Simplified Chinese female"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "pvq_rr57_female_zh_cn",
+      "version": "1.0.0",
+      "title": "人物画像价值观问卷修订版（PVQ-RR，简体“她”版）",
+      "leafId": "self.values",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/pvq_rr57_female_zh_cn/1.0.0/source.json",
+      "sourceUrl": "https://scholarworks.gvsu.edu/orpc/vol2/iss2/9/"
+    },
+    {
+      "aliases": [
+        "PVQ-RR",
+        "Portrait Values Questionnaire–Revised (PVQ-RR), Simplified Chinese male"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "pvq_rr57_male_zh_cn",
+      "version": "1.0.0",
+      "title": "人物画像价值观问卷修订版（PVQ-RR，简体“他”版）",
+      "leafId": "self.values",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/pvq_rr57_male_zh_cn/1.0.0/source.json",
+      "sourceUrl": "https://scholarworks.gvsu.edu/orpc/vol2/iss2/9/"
+    },
+    {
       "key": "rcads25_youth_ucla2024_zh_cn",
       "version": "1.0.0",
       "title": "儿童焦虑和忧郁量表（RCADS‑25，UCLA 2024简体儿童自评）",
@@ -8058,6 +8214,32 @@
       "registerRange": "A87:R87",
       "taxonomyReviewRange": "A87:L87",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/res9_zh_cn/1.0.0/source.json"
+    },
+    {
+      "aliases": [
+        "RIBS-23",
+        "Runco Ideational Behavior Scale"
+      ],
+      "population": [
+        "高中",
+        "大学",
+        "未成年人",
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "ribs23_zh_cn_research",
+      "version": "1.0.0",
+      "title": "创意构想行为量表（RIBS，23题）",
+      "leafId": "cog.cre",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/ribs23_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.lib.eduhk.hk/pure-data/pub/202001961.pdf"
     },
     {
       "key": "rpq2024_confidence8_teacher_self_en",
@@ -9515,6 +9697,27 @@
       "registerRange": "A6:R6",
       "taxonomyReviewRange": "A6:L6",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/sop2_zh_cn_research/1.0.0/source.json"
+    },
+    {
+      "key": "sop2_zh_cn_research",
+      "version": "1.1.0",
+      "title": "乐观—悲观短量表（2题，中文工作译稿）",
+      "leafId": "person.opt",
+      "aliases": [
+        "SOP2",
+        "Optimism–Pessimism Short Scale–2",
+        "乐观",
+        "Dispositional optimism"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/sop2_zh_cn_research/1.1.0/source.json"
     },
     {
       "key": "spane12_en",

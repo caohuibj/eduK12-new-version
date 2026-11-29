@@ -1,0 +1,175 @@
+{
+  "toolKey": "gms18_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "做同一件事可以有几种理由",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "gms18_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "intrinsic",
+      "integrated",
+      "identified",
+      "introjected",
+      "external",
+      "amotivation"
+    ],
+    "scoreOrder": [
+      "intrinsic",
+      "integrated",
+      "identified",
+      "introjected",
+      "external",
+      "amotivation"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "intrinsic",
+        "scoreLabel": "内在动机",
+        "headline": "内在动机",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–7。分数越高，表示你越认同这种行动理由：活动过程本身让你感到有趣或愉快。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "别人的看法或内心压力占多大分量。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "integrated",
+        "scoreLabel": "整合调节",
+        "headline": "整合调节",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–7。分数越高，表示你越认同这种行动理由：行动符合自己最看重的原则或价值。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "别人的看法或内心压力占多大分量。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "identified",
+        "scoreLabel": "认同调节",
+        "headline": "认同调节",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–7。分数越高，表示你越认同这种行动理由：你主动认同它能帮助实现个人目标。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "别人的看法或内心压力占多大分量。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "introjected",
+        "scoreLabel": "内摄调节",
+        "headline": "内摄调节",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–7。分数越高，表示你越认同这种行动理由：不行动会带来自责、内疚或难受。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "别人的看法或内心压力占多大分量。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "external",
+        "scoreLabel": "外在调节",
+        "headline": "外在调节",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–7。分数越高，表示你越认同这种行动理由：行动受到他人评价或声望的影响。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "别人的看法或内心压力占多大分量。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "amotivation",
+        "scoreLabel": "无动机",
+        "headline": "无动机",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–7。分数越高，表示你越认同这种行动理由：一时想不到行动的意义或理由。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "别人的看法或内心压力占多大分量。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "每种理由单独求均分。一次行动可能同时有几种理由。",
+      "本中文版是研究译稿，未建立个人阈值。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

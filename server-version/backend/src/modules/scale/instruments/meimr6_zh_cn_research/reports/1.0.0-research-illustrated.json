@@ -1,0 +1,119 @@
+{
+  "toolKey": "meimr6_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "怎样探索和理解自己的归属",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "meimr6_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "identity"
+    ],
+    "scoreOrder": [
+      "exploration",
+      "commitment",
+      "identity"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "exploration",
+        "scoreLabel": "探索",
+        "headline": "探索",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–5，描述你主动了解族群背景并与他人交流的程度。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "这份身份对你本人有什么意义。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "commitment",
+        "scoreLabel": "认同与归属",
+        "headline": "认同与归属",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–5，描述自述的归属感、情感联系和对身份意义的理解。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "这份身份对你本人有什么意义。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "identity",
+        "scoreLabel": "整体族群认同",
+        "headline": "整体族群认同",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "六题均分1–5，把这次探索和归属的回答合在一起描述。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "这份身份对你本人有什么意义。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "分数只描述本人选择的参照族群。请尊重自我认同和选择退出的意愿。",
+      "本项目没有大陆常模。群体比较需先检验测量等值。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

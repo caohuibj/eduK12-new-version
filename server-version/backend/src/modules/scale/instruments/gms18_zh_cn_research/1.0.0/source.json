@@ -1,0 +1,1180 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "gms18_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "一般动机量表（GMS，18题六维版）",
+      "abbreviation": "GMS-18",
+      "instrumentFamily": "Global Motivation Scale, 18-item form"
+    },
+    "construct": {
+      "primaryDomain": "MOTIVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "描述一般生活中的六种行动理由。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "gms18"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "18岁及以上成人研究。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 18,
+      "estimatedMinutes": 4,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "本次自评",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据作者实验室18题英文题本逐题翻译并核对六组题号。与28题版本分别登记。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "gms18_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Laboratoire de recherche sur le comportement social, UQAM. Global Motivation Scale, English 18-item form and scoring key.",
+        "url": "https://www.lrcs.uqam.ca/wp-content/uploads/2023/02/GMS-anglais-18-items.pdf",
+        "locale": "en",
+        "territory": "CA",
+        "population": "18岁及以上成人研究。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据作者实验室18题英文题本逐题翻译并核对六组题号。与28题版本分别登记。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.lrcs.uqam.ca/wp-content/uploads/2023/02/GMS-anglais-18-items.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据作者实验室18题英文题本逐题翻译并核对六组题号。与28题版本分别登记。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "平时我做各种事情，是因为……。请逐项判断，下面的说法在多大程度上符合你通常做事的原因。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "intrinsic": 1.0,
+            "integrated": 1.0,
+            "identified": 1.0,
+            "introjected": 1.0,
+            "external": 1.0,
+            "amotivation": 1.0
+          },
+          "totalScoreKeys": [
+            "intrinsic",
+            "integrated",
+            "identified",
+            "introjected",
+            "external",
+            "amotivation"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 7
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "intrinsic": 7.0,
+            "integrated": 7.0,
+            "identified": 7.0,
+            "introjected": 7.0,
+            "external": 7.0,
+            "amotivation": 7.0
+          },
+          "totalScoreKeys": [
+            "intrinsic",
+            "integrated",
+            "identified",
+            "introjected",
+            "external",
+            "amotivation"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "intrinsic": 4.0,
+            "integrated": 3.6666666666666665,
+            "identified": 4.0,
+            "introjected": 4.333333333333333,
+            "external": 3.3333333333333335,
+            "amotivation": 2.6666666666666665
+          },
+          "totalScoreKeys": [
+            "intrinsic",
+            "integrated",
+            "identified",
+            "introjected",
+            "external",
+            "amotivation"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "intrinsic": 4.0,
+            "integrated": 3.6666666666666665,
+            "identified": null,
+            "introjected": 4.333333333333333,
+            "external": 3.3333333333333335,
+            "amotivation": 2.6666666666666665
+          },
+          "totalScoreKeys": [
+            "intrinsic",
+            "integrated",
+            "identified",
+            "introjected",
+            "external",
+            "amotivation"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "gms18_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Global Motivation Scale, 18-item form",
+        "citation": "Laboratoire de recherche sur le comportement social, UQAM. Global Motivation Scale, English 18-item form and scoring key.",
+        "url": "https://www.lrcs.uqam.ca/wp-content/uploads/2023/02/GMS-anglais-18-items.pdf",
+        "publicationYear": 2023
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全不同意",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "极少同意",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "稍微同意",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "中等程度同意",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "大体同意",
+              "score": 5
+            },
+            {
+              "value": 6,
+              "label": "非常同意",
+              "score": 6
+            },
+            {
+              "value": 7,
+              "label": "完全同意",
+              "score": 7
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "因为这些事能帮我成为自己想成为的人。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "因为我喜欢有趣的新发现。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "因为我希望某些人能更看好我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "因为我选择用这些事来实现目标。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "因为学到新知识让我感到快乐。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "因为要是不做，我会感到内疚。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "因为这样做符合我内心最看重的原则。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "虽然在我看来，做不做都没什么区别。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "因为做这些事的过程让我感到愉快。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "因为我想让别人看到我能做到什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "因为这是我为实现自己的愿望作出的选择。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "因为如果我没做，就会责备自己。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "虽然我说不出做这些事有什么充分的理由。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "因为我想赢得声望。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "虽然我觉得这些事不值得费心去做。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "因为如果不做，我心里会不好受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "因为这样做能充分表达我内心最看重的价值。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "因为这些事体现了我在生活中最珍视的东西。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "intrinsic",
+            "type": "dimension",
+            "label": "内在动机",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "integrated",
+            "type": "dimension",
+            "label": "整合调节",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "identified",
+            "type": "dimension",
+            "label": "认同调节",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "introjected",
+            "type": "dimension",
+            "label": "内摄调节",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "external",
+            "type": "dimension",
+            "label": "外在调节",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "amotivation",
+            "type": "dimension",
+            "label": "无动机",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "gms18_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "intrinsic",
+          "integrated",
+          "identified",
+          "introjected",
+          "external",
+          "amotivation"
+        ],
+        "scoreOrder": [
+          "intrinsic",
+          "integrated",
+          "identified",
+          "introjected",
+          "external",
+          "amotivation"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "intrinsic",
+            "scoreLabel": "内在动机",
+            "headline": "内在动机",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "三题均分1–7。分数越高，表示你越认同这种行动理由：活动过程本身让你感到有趣或愉快。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "别人的看法或内心压力占多大分量。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "integrated",
+            "scoreLabel": "整合调节",
+            "headline": "整合调节",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "三题均分1–7。分数越高，表示你越认同这种行动理由：行动符合自己最看重的原则或价值。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "别人的看法或内心压力占多大分量。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "identified",
+            "scoreLabel": "认同调节",
+            "headline": "认同调节",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "三题均分1–7。分数越高，表示你越认同这种行动理由：你主动认同它能帮助实现个人目标。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "别人的看法或内心压力占多大分量。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "introjected",
+            "scoreLabel": "内摄调节",
+            "headline": "内摄调节",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "三题均分1–7。分数越高，表示你越认同这种行动理由：不行动会带来自责、内疚或难受。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "别人的看法或内心压力占多大分量。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "external",
+            "scoreLabel": "外在调节",
+            "headline": "外在调节",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "三题均分1–7。分数越高，表示你越认同这种行动理由：行动受到他人评价或声望的影响。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "别人的看法或内心压力占多大分量。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "amotivation",
+            "scoreLabel": "无动机",
+            "headline": "无动机",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "三题均分1–7。分数越高，表示你越认同这种行动理由：一时想不到行动的意义或理由。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "别人的看法或内心压力占多大分量。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "每种理由单独求均分。一次行动可能同时有几种理由。",
+          "本中文版是研究译稿，未建立个人阈值。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

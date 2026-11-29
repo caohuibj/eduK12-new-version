@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "sop2_zh_cn_research/1.1.0/1.1.0-step5-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "你通常怎样看待未来。分别回想乐观和悲观时的想法；想想它们在哪些情境下出现；把两题放在一起理解这次得分。"
+  },
+  "bands": []
+}

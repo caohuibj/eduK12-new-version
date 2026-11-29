@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "ipip_nfc10_zh_cn_research/1.0.0/1.1.0-step5-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "自己想弄明白的事。选一个需要花心思的问题；回想思考过程给你的感受；什么让你想继续思考。"
+  },
+  "bands": []
+}

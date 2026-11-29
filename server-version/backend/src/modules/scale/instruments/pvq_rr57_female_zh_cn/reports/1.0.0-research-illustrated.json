@@ -1,0 +1,554 @@
+{
+  "toolKey": "pvq_rr57_female_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "哪些价值对你相对更重要",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "pvq_rr57_female_zh_cn/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "thought_centered",
+      "action_centered",
+      "stimulation_centered",
+      "hedonism_centered",
+      "achievement_centered",
+      "dominance_centered",
+      "resources_centered",
+      "face_centered",
+      "personal_security_centered",
+      "societal_security_centered",
+      "tradition_centered",
+      "rules_centered",
+      "interpersonal_centered",
+      "humility_centered",
+      "nature_centered",
+      "concern_centered",
+      "tolerance_centered",
+      "caring_centered",
+      "dependability_centered"
+    ],
+    "scoreOrder": [
+      "thought_centered",
+      "action_centered",
+      "stimulation_centered",
+      "hedonism_centered",
+      "achievement_centered",
+      "dominance_centered",
+      "resources_centered",
+      "face_centered",
+      "personal_security_centered",
+      "societal_security_centered",
+      "tradition_centered",
+      "rules_centered",
+      "interpersonal_centered",
+      "humility_centered",
+      "nature_centered",
+      "concern_centered",
+      "tolerance_centered",
+      "caring_centered",
+      "dependability_centered",
+      "thought",
+      "action",
+      "stimulation",
+      "hedonism",
+      "achievement",
+      "dominance",
+      "resources",
+      "face",
+      "personal_security",
+      "societal_security",
+      "tradition",
+      "rules",
+      "interpersonal",
+      "humility",
+      "nature",
+      "concern",
+      "tolerance",
+      "caring",
+      "dependability",
+      "mrat"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "thought",
+        "scoreLabel": "独立思考（原始均分）",
+        "headline": "独立思考（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“形成自己的看法”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "action",
+        "scoreLabel": "自主行动（原始均分）",
+        "headline": "自主行动（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“自己选择做事方式”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "stimulation",
+        "scoreLabel": "追求新鲜体验（原始均分）",
+        "headline": "追求新鲜体验（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“接触变化和新鲜事物”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "hedonism",
+        "scoreLabel": "享受生活（原始均分）",
+        "headline": "享受生活（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“获得愉悦和享受”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "achievement",
+        "scoreLabel": "追求成就（原始均分）",
+        "headline": "追求成就（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“取得受认可的成果”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "dominance",
+        "scoreLabel": "支配影响力（原始均分）",
+        "headline": "支配影响力（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“影响别人怎样做”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "resources",
+        "scoreLabel": "资源掌控（原始均分）",
+        "headline": "资源掌控（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“拥有物质资源带来的影响力”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "face",
+        "scoreLabel": "维护颜面（原始均分）",
+        "headline": "维护颜面（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“维护形象并避免受辱”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "personal_security",
+        "scoreLabel": "个人安全（原始均分）",
+        "headline": "个人安全（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“保障日常生活和身体安全”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "societal_security",
+        "scoreLabel": "社会安全（原始均分）",
+        "headline": "社会安全（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“保持国家和社会安全稳定”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "tradition",
+        "scoreLabel": "延续传统（原始均分）",
+        "headline": "延续传统（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“珍视和遵循传统习俗”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "rules",
+        "scoreLabel": "遵守规则（原始均分）",
+        "headline": "遵守规则（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“按照规则和义务行事”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "interpersonal",
+        "scoreLabel": "人际克制（原始均分）",
+        "headline": "人际克制（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“避免给别人带来不快”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "humility",
+        "scoreLabel": "谦逊（原始均分）",
+        "headline": "谦逊（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“看待自身位置并对所得知足”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "nature",
+        "scoreLabel": "关爱自然（原始均分）",
+        "headline": "关爱自然（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“保护自然和环境”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "concern",
+        "scoreLabel": "关怀众人（原始均分）",
+        "headline": "关怀众人（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“维护公正和平等，关怀弱势者”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "tolerance",
+        "scoreLabel": "接纳差异（原始均分）",
+        "headline": "接纳差异（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“接纳和理解不同意见与生活方式”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "caring",
+        "scoreLabel": "关心亲近的人（原始均分）",
+        "headline": "关心亲近的人（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“用心照顾身边人的需要”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "dependability",
+        "scoreLabel": "值得信赖（原始均分）",
+        "headline": "值得信赖（原始均分）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，描述你觉得自己与重视“成为亲友可以依靠的人”的人有多相似。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "mrat",
+        "scoreLabel": "个人57题均分",
+        "headline": "个人57题均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于校正个人使用六档量尺的习惯。理解相对优先程度时，以这个个人平均水平为参照。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "thought_centered",
+        "scoreLabel": "独立思考（相对优先程度）",
+        "headline": "独立思考（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“形成自己的看法”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "action_centered",
+        "scoreLabel": "自主行动（相对优先程度）",
+        "headline": "自主行动（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“自己选择做事方式”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "stimulation_centered",
+        "scoreLabel": "追求新鲜体验（相对优先程度）",
+        "headline": "追求新鲜体验（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“接触变化和新鲜事物”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "hedonism_centered",
+        "scoreLabel": "享受生活（相对优先程度）",
+        "headline": "享受生活（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“获得愉悦和享受”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "achievement_centered",
+        "scoreLabel": "追求成就（相对优先程度）",
+        "headline": "追求成就（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“取得受认可的成果”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "dominance_centered",
+        "scoreLabel": "支配影响力（相对优先程度）",
+        "headline": "支配影响力（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“影响别人怎样做”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "resources_centered",
+        "scoreLabel": "资源掌控（相对优先程度）",
+        "headline": "资源掌控（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“拥有物质资源带来的影响力”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "face_centered",
+        "scoreLabel": "维护颜面（相对优先程度）",
+        "headline": "维护颜面（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“维护形象并避免受辱”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "personal_security_centered",
+        "scoreLabel": "个人安全（相对优先程度）",
+        "headline": "个人安全（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“保障日常生活和身体安全”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "societal_security_centered",
+        "scoreLabel": "社会安全（相对优先程度）",
+        "headline": "社会安全（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“保持国家和社会安全稳定”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "tradition_centered",
+        "scoreLabel": "延续传统（相对优先程度）",
+        "headline": "延续传统（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“珍视和遵循传统习俗”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "rules_centered",
+        "scoreLabel": "遵守规则（相对优先程度）",
+        "headline": "遵守规则（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“按照规则和义务行事”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "interpersonal_centered",
+        "scoreLabel": "人际克制（相对优先程度）",
+        "headline": "人际克制（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“避免给别人带来不快”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "humility_centered",
+        "scoreLabel": "谦逊（相对优先程度）",
+        "headline": "谦逊（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“看待自身位置并对所得知足”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "nature_centered",
+        "scoreLabel": "关爱自然（相对优先程度）",
+        "headline": "关爱自然（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“保护自然和环境”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "concern_centered",
+        "scoreLabel": "关怀众人（相对优先程度）",
+        "headline": "关怀众人（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“维护公正和平等，关怀弱势者”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "tolerance_centered",
+        "scoreLabel": "接纳差异（相对优先程度）",
+        "headline": "接纳差异（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“接纳和理解不同意见与生活方式”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "caring_centered",
+        "scoreLabel": "关心亲近的人（相对优先程度）",
+        "headline": "关心亲近的人（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“用心照顾身边人的需要”。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "dependability_centered",
+        "scoreLabel": "值得信赖（相对优先程度）",
+        "headline": "值得信赖（相对优先程度）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分减去个人57题均分。正数表示比你自己的通常评分更高，负数表示更低。对应的价值是“成为亲友可以依靠的人”。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "相对分数反映个人内部的优先顺序。负数也可以对应你珍重的价值。",
+      "跨研究使用前须对齐题本和计分。进行信度分析时用原始分，组均值比较使用中心化分。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

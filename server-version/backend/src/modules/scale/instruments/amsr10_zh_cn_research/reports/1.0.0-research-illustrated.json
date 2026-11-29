@@ -1,0 +1,103 @@
+{
+  "toolKey": "amsr10_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "面对挑战时的两种感受",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "amsr10_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "success",
+      "failure"
+    ],
+    "scoreOrder": [
+      "success",
+      "failure"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "success",
+        "scoreLabel": "追求成功",
+        "headline": "追求成功",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "五题均分1–4。分数越高，表示越容易被能发挥或检验自身能力的任务吸引。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一次让你主动想试一试的任务，找出吸引你的地方。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "failure",
+        "scoreLabel": "害怕失败",
+        "headline": "害怕失败",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "五题均分1–4。分数越高，表示面对不确定的结果或有难度的任务时，更容易担心失败。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回顾一次有压力的任务，当时你最担心哪一种结果？"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "两列分别解释。它们可以同时较高，也可以随任务改变。",
+      "本译本没有个人临界值或大陆成人常模。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

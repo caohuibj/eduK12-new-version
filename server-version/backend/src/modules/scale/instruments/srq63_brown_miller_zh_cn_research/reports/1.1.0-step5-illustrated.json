@@ -1,0 +1,91 @@
+{
+  "toolKey": "srq63_brown_miller_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "从目标到行动",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "self_regulation_total"
+    ],
+    "scoreOrder": [
+      "self_regulation_total"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "self_regulation_total",
+        "headline": "行动与调整：让计划得到支持，不审判意志力",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份报告带走一句话：找一个能获得支持的下一步，不用总分给自己贴自律标签。\n\n63题按本版统一方向后求和，范围63–315。越大表示整体更认同有助于组织、推进和调整行动的自述，不是完成任务的实际比例，也不是意志力、道德或客观能力测验。问的是一般倾向，没有固定最近一周或一个月。\n\n例如，一件工作想做却常被打断，和已经开始但发现方法不合适，是不同的可能处境；相近总分也可能来自不同组合。这里只是回顾场景，报告不能从总分识别你具体卡在哪一步。七个理论环节不是本版独立分数，也不能按名称各排强弱。\n\n如果已有能帮助行动、愿意根据结果调整的安排，可以保留；如果暂时推进不了，也值得一起看精力、环境、任务要求与支持，而不全归结为不够坚持。改变目标、减少负担或请人协助都可能是现实选择，不需要硬撑一个不再合适的计划。请结合专业人员组织的研究交流与自己的实际处境理解，不凭这份总分作临床或重大决定。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "只选一件自己愿意推进的普通小事，分开“想做到什么”“现在卡在哪里”“哪些条件不由自己控制”。不把问题扩成对整个人的评价，也不把这些提问当成系统已算出的七个分维。"
+          },
+          {
+            "category": "strategy",
+            "text": "把下一步写成一个具体、可调整的小动作，并确认所需时间、信息或协助。负担不现实就先调整目标或资源，不要求今天必须完成来证明自律。"
+          },
+          {
+            "category": "support",
+            "text": "在合适时机看方法有没有贴近需要：有帮助就保留，没有帮助就改一步或请人共同讨论。未完成也提供了条件信息，不是失败证据；本报告不替代专业判断或用于自我诊断。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "仅限专业人员组织成人研究交流，本独立中文稿未验证；仅总分、不出七维等级，不作诊断、临床或品德判断。"
+    ],
+    "disclaimer": "由专业人员组织成人研究及结果交流；中文工作译稿未经验证，不用于心理诊断、临床决策、学生筛选或个人品德评价。",
+    "artworkKey": "srq63_brown_miller_zh_cn_research/1.0.1/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

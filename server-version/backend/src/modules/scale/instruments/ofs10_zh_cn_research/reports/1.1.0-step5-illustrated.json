@@ -1,0 +1,91 @@
+{
+  "toolKey": "ofs10_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "当你想到未来",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "openness_to_future"
+    ],
+    "scoreOrder": [
+      "openness_to_future"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "openness_to_future",
+        "headline": "为未来保留一个可能，也容纳尚未确定",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "可以带走的一点：不必先消除所有不确定，才允许自己有一点期待。\n\n这十题把对未来的期待、计划与应对信心，以及能否接受好事坏事都可能发生的态度汇在一起。总分10–50，数值越大，表示这次整体更认可积极面向未来的描述。它只有一个总分，不是五项能力，也不能预言未来一定顺利。\n\n例如，你想重新参加一次喜欢的活动，却不确定时间和精力是否允许。可以保留这个愿望，同时了解条件、给计划留调整余地；若眼前更需要休息或处理压力，也不必用有没有大计划衡量自己。\n\n如果某个期待愿意继续保留，可以看看它与现实有哪些连接；若暂时没有方向，也值得先照顾最迫切的需要。下面的例子和选项是通用反思提示，不是系统已从分数判断你的未来或困难原因。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "挑一个仍愿意保留的可能：可以是一段关系、一个兴趣或一种生活安排。问自己期待的究竟是什么，不要求立刻写出完整人生计划。"
+          },
+          {
+            "category": "strategy",
+            "text": "把愿望与不确定一起放进计划：哪些条件可以了解，哪些只能暂时等待？允许设一个备选安排，不把调整计划看成希望落空的证明。"
+          },
+          {
+            "category": "support",
+            "text": "先照顾挡在眼前的实际压力：若负担让你难以想未来，可以先休息、处理迫切需要或找人商量。获得支持不需要先表现得很乐观。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "中文工作版本仍在研究完善，没有可用的中文等级或排名；本次回答不能预言未来。十题需答完整才计算，漏答不是0分。"
+    ],
+    "disclaimer": "供成年人研究和日常反思使用，不用于诊断、选拔或排名。中文为独立研究工作稿。",
+    "artworkKey": "ofs10_zh_cn_research/1.0.0/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

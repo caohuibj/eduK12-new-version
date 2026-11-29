@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "amsr10_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "面对挑战时的两种感受。想尝试：这件事能让我发挥什么；担心失败：结果最让我在意什么；一次挑战可以同时带来两种感受。"
+  },
+  "bands": []
+}

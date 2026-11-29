@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "ebq16_zh_cn_research/1.0.2/1.1.0-step5-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "你怎样看待情绪。区分愉快和不愉快的情绪；分别看能否调整、有没有用；回想一件符合你经验的事。"
+  },
+  "bands": []
+}

@@ -1,0 +1,108 @@
+{
+  "toolKey": "ie4_zh_cn_research",
+  "contentVersion": "1.2.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "事情的结果由什么决定",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "internal",
+      "external"
+    ],
+    "scoreOrder": [
+      "internal",
+      "external"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "internal",
+        "headline": "看到自己可以作主的部分，也不包揽全部责任",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一组两题关注你是否觉得自己能作主，以及努力与成功之间的联系。均分范围1–5，数值越大，表示这次整体更认可自己的行动能够影响结果。它描述一种信念，不是实际控制力或能力的测验。\n\n例如，和家人安排一个周末，你可以说出偏好、提出方案，也可能受到轮班和照护安排的限制。能表达自己的选择，与能决定最终结果，是两回事。如果已有能商量、能选择的空间，可以继续使用；若没有得到预期结果，也不必把所有责任揽回自己身上。另一组对外部力量的看法需分开看，不是越少越好。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回看一次自己作主的经历：你具体决定了什么？哪些人、规则或资源让这个选择成为可能？把自己的作用与帮助它发生的条件都记在内。"
+          },
+          {
+            "category": "strategy",
+            "text": "在愿意且安全的场合表达一个偏好：例如说清自己希望怎样安排，再听听哪些部分可以协商。把结果看成互动后的信息，不用“成功了才算我有用”给自己下结论。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "external",
+        "headline": "把外部限制说清楚，不把它们都算作自己的失败",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一组两题关注别人对安排的影响，以及计划受命运或机遇阻碍的感受。均分范围1–5，数值越大，表示这次整体更认可外部力量的影响；不是越大就越消极，也不等于在推卸责任。\n\n例如，一个人的时间表可能被排班、照护责任或别人能否配合所改变。这些限制可能真实存在，不能只靠“再努力一点”解决。如果有可沟通的部分，可以寻找支持；暂时无法改变的部分，也不必全归咎于自己。两组回答可以同时认可行动与限制，报告不会把它们相减或合成一个“好坏”总分。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "把限制从笼统说法变具体：是哪一项安排、谁的决定、什么条件在影响你？同时区分“已经确认的限制”和“尚待问清的情况”。"
+          },
+          {
+            "category": "support",
+            "text": "辨认适合的支持位置：若可协商，可以说明实际需要；若涉及制度、资源或安全问题，考虑谁有相应职责或能提供协助，不要求自己独自改变整个环境。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "每组只有两题，这份中文版本仍在研究完善，不提供人群分档或排名。四题答完整才提供整份解释，漏答不是0分。"
+    ],
+    "disclaimer": "仅供成人研究与自我反思，不作诊断、选拔、责任判断或能力预测。© Nießen et al. (2022)，CC BY 4.0；中文与报告为独立改编。",
+    "artworkKey": "ie4_zh_cn_research/1.2.0/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

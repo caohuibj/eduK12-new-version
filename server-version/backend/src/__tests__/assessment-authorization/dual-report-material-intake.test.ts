@@ -68,7 +68,7 @@ describe('Existing dual-report materials enter the independent report selector',
  it.each(reviewed)('%s preserves default, previous and fun R with the original C/P', (key,version,previousVersion,funVersion)=>{
   const source=getScaleInstrumentSource(key,version)!,original=canonicalHash(source)
   const parts=sourceParts(key,version),axes=Object.fromEntries(parts.map(p=>[p.axis,p])) as Record<'CONTENT'|'PARAMETERS'|'REPORT',Part>
-  const reports=registeredParts(key).filter(p=>p.axis==='REPORT'&&p.payload!==null)
+  const reports=registeredParts(key).filter(p=>p.axis==='REPORT'&&p.sourceVersion===version&&p.payload!==null)
   expect(reports.map(r=>r.version)).toEqual([source.executable!.definition.report.reportVersion,previousVersion,funVersion])
   expect(reports[0]).toEqual(axes.REPORT)
   expect(new Set(reports.map(r=>r.hash)).size).toBe(3)

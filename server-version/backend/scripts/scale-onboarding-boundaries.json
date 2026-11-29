@@ -43,6 +43,14 @@
       "sha256": "b4e1cf362cf5068717d84730a2726ed606a5c137b79bd3c45aa08d3901622fc5",
       "exportName": "nasaTlxWeightedScorer",
       "instrumentSource": "src/modules/scale/instruments/nasa_tlx_weighted_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "pvq.rr.centered.v1",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/pvq-rr-centered-scorer.ts",
+      "sha256": "dbbb40c251c517efea2996c933d5f5f0c6d87ee37a11b61ad2cb20e1b13af414",
+      "exportName": "pvqRrCenteredScorer",
+      "instrumentSource": "src/modules/scale/instruments/pvq_rr57_male_zh_cn/1.0.0/instrument.ts"
     }
   ]
 }
