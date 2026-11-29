@@ -3,12 +3,13 @@
 (() => {
   const hostname = window.location.hostname.toLowerCase().replace(/\.$/, '')
   const development = document.currentScript?.dataset.development === 'true'
-  const productOrigin = ['training.eduk12.top', 'survey.eduk12.top'].includes(hostname)
+  const surveyHost = ['research.eduk12.top', 'survey.eduk12.top'].includes(hostname)
+  const productOrigin = hostname === 'training.eduk12.top' || surveyHost
     || (development && ['localhost', '127.0.0.1', 'training.localhost', 'survey.localhost'].includes(hostname))
   const surveyAdminEntry = productOrigin
     && ['/admin/login', '/admin/security/enroll'].includes(window.location.pathname)
     && new URLSearchParams(window.location.search).get('returnTo') === '/admin/survey-researchers'
-  const survey = hostname === 'survey.eduk12.top' || (development && hostname === 'survey.localhost') || surveyAdminEntry
+  const survey = surveyHost || (development && hostname === 'survey.localhost') || surveyAdminEntry
   const trainingHost = hostname === 'training.eduk12.top' || (development && hostname === 'training.localhost')
   const trainingClassroom = /^\/student\/classroom\/(?:enter|join\/[^/]+|answer\/[^/]+)\/?$/.test(window.location.pathname)
   const isTrainingAdminPath = value => ['/admin/training', '/admin/training/accounts', '/admin/training/courses', '/admin/training/resources', '/admin/training/profile'].includes(value.replace(/\/$/, ''))

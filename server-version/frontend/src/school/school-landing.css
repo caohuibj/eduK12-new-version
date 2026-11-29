@@ -44,6 +44,8 @@
 @media(hover:hover) { .hs-feature:hover { background:rgba(247,255,236,.96);box-shadow:inset 0 0 0 2px #578b6599,0 4px 16px #244b3526; } }
 .hs-section-kicker { color:#5c8066;letter-spacing:.1em;font-size:13px;font-weight:600;margin:0 0 13px; }
 .hs-app:has(.hs-public-header) .hs-footer { background:#f3f7f1; }
+.hs-footer-admin { display:inline-flex;align-items:center;min-height:44px;margin-inline:12px;color:inherit;text-decoration:underline;text-underline-offset:3px; }
+.hs-footer-admin:focus-visible { outline:2px solid currentColor;outline-offset:3px;border-radius:4px; }
 .hs-join-login { margin:28px 0 20px;text-align:center;font-size:14px;color:#627661; }
 .hs-app .hs-join-login button { border:0;background:transparent;text-decoration:underline;min-height:44px;padding:8px;color:#356957; }
 .hs-app .hs-auth-back { display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;padding:8px 0;margin:0 0 16px;font-weight:500;font-size:14px; }

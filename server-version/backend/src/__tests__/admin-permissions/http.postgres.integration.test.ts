@@ -41,6 +41,28 @@ suite('real HTTP middleware, routes and current PostgreSQL authority',()=>{
     expect((await call('training','/admin/permissions/accounts')).status).toBe(403)
     expect((await call('system','/admin/permissions/accounts')).status).toBe(200)
   })
+  it('filters the directory by effective administrator entry and keeps ordinary accounts searchable', async () => {
+    const endpoint = '/admin/permissions/accounts'
+    const list = (query:string) => call('system', endpoint + query)
+    const ids = (result:Awaited<ReturnType<typeof list>>) => result.body.data.accounts.map((row:{id:string})=>row.id)
+    expect(ids(await list('?scope=administrators'))).toEqual(expect.arrayContaining([systemId,trainingId]))
+    expect(ids(await list('?scope=administrators'))).not.toContain(users.get('legacy')!.id)
+    expect(ids(await list('?entry=TRAINING'))).toEqual([trainingId])
+    expect(ids(await list('?entry=SYSTEM'))).toEqual([systemId])
+    expect(ids(await list('?scope=directory&keyword='+users.get('legacy')!.username.toUpperCase()))).toEqual([users.get('legacy')!.id])
+    expect((await list('?entry=INVALID')).status).toBe(400)
+    expect((await call('training','/admin/permissions/education/schools?keyword=synthetic')).status).toBe(403)
+  })
+  it('returns only school names and identifiers matching the system administrator search', async () => {
+    const school = { id: randomUUID(), name: 'Synthetic grant school ' + randomUUID(), createdByUserId: systemId }
+    await db.organization.createMany({ data: [
+      { ...school, productDomain: 'SCHOOL' },
+      { ...school, id: randomUUID(), productDomain: 'LEGACY' },
+    ] })
+    const result = await call('system','/admin/permissions/education/schools?keyword='+encodeURIComponent(school.name))
+    expect(result.status).toBe(200)
+    expect(result.body.data).toEqual([{ id: school.id, name: school.name }])
+  })
   it('password-only, future and expired key proofs cannot create admin authority',async()=>{
     expect((await call('training','/users','GET',undefined,false)).status).toBe(401)
     expect((await call('system','/admin/permissions/accounts','GET',undefined,false)).status).toBe(401)

@@ -14,7 +14,12 @@ class IngressTests(unittest.TestCase):
     def replace(self,file,old,new):
         p=self.root/file;p.write_text(p.read_text().replace(old,new))
     def test_all_current_hosts_and_existing_bindings_preserved(self):
-        self.assertEqual(len(validate(self.root, bundle(ROOT))),8)
+        existing = bundle(ROOT).replace(' research.eduk12.top;', ';')
+        self.assertEqual(set(validate(self.root, existing)), {
+            'admin.eduk12.top', 'api.eduk12.top', 'eduk12.top', 'research.eduk12.top',
+            'school.eduk12.top', 'survey.eduk12.top', 'teacher.eduk12.top',
+            'training.eduk12.top', 'www.eduk12.top',
+        })
     def test_missing_include_and_certificate_cannot_pass(self):
         for name in ['eduk12-school.conf','eduk12-products.conf','eduk12-admin.conf']:
             with self.subTest(name=name):

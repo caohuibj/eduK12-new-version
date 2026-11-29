@@ -20,6 +20,8 @@ describe('product entry only imports the selected application', () => {
     ['SCHOOL.EDUK12.TOP.','school','false','School','/school/favicon.svg?v=20261025-a1'],
     ['school.localhost','school','true','School','/school/favicon.svg?v=20261025-a1'],
     ['teacher.eduk12.top','teacher','false','慧育空间','/vite.svg'],
+    ['research.eduk12.top','survey','false','Research','/survey/huisurvey-w2-emblem.svg'],
+    ['survey.eduk12.top','survey','false','Research','/survey/huisurvey-w2-emblem.svg'],
   ])('keeps %s entry selection after the synchronous shared brand bootstrap',async(hostname,expected,development,title,favicon)=>{
     const html=readFileSync('index.html','utf8'),script=readFileSync('public/entry-brand.js','utf8')
     expect(html.indexOf('src="/entry-brand.js"')).toBeGreaterThanOrEqual(0)
@@ -40,6 +42,7 @@ describe('product entry only imports the selected application', () => {
     ['teacher.eduk12.top', '/participate', 'teacher'],
     ['survey.eduk12.top', '/', 'survey'],
     ['survey.eduk12.top', '/r/example', 'participant'],
+    ['research.eduk12.top', '/r/example', 'participant'],
     ['survey.eduk12.top', '/r', 'survey'],
     ['survey.eduk12.top.evil.example', '/r/example', 'platform'],
   ])('%s%s loads %s only', async (hostname, pathname, expected) => {

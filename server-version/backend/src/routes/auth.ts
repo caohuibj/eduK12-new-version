@@ -8,6 +8,7 @@ import { requirePositiveAccountExtension } from '../middleware/accountExtensionV
 import { registrationRateLimit, withRegistrationAdmission } from '../middleware/registrationAdmission'
 
 import { trainingLogin, trainingCodeRateLimit, resolveTrainingCode } from '../modules/training/auth'
+import { surveyPublicOrigins } from '../modules/survey/public-origin'
 
 const router = Router()
 // The shared legacy/Training authentication routes must not be usable via
@@ -17,7 +18,7 @@ const router = Router()
 const productHosts = new Map([
   ['school.eduk12.top', '校园版'],
   ['teacher.eduk12.top', '教师版'],
-  ['survey.eduk12.top', '研究版'],
+  ...surveyPublicOrigins.map(origin => [new URL(origin).hostname, '研究版'] as const),
 ])
 const localProductHosts = new Map([
   ['school.localhost', '校园版'],

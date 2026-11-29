@@ -50,6 +50,22 @@ describe('Survey cross-product origin and public projection regression',()=>{
     platformSurveyOriginGuard(request(null),originless,vi.fn())
     expect(originless.status).toHaveBeenCalledWith(403)
   })
+  it('allows writes from the two exact Research origins and keeps platform administration separate',()=>{
+    process.env.NODE_ENV='production'
+    for(const origin of ['https://research.eduk12.top','https://survey.eduk12.top']){
+      const next=vi.fn()
+      surveyOriginGuard(request(origin),response(),next)
+      expect(next).toHaveBeenCalledOnce()
+      const platform=response()
+      platformSurveyOriginGuard(request(origin),platform,vi.fn())
+      expect(platform.status).toHaveBeenCalledWith(403)
+    }
+    const wrong=response()
+    const next=vi.fn()
+    surveyOriginGuard(request('https://research.eduk12.top.example.test'),wrong,next)
+    expect(next).not.toHaveBeenCalled()
+    expect(wrong.status).toHaveBeenCalledWith(403)
+  })
 })
 
 it('admits the exact local Training origin only in development',()=>{

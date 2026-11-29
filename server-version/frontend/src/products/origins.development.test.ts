@@ -27,7 +27,7 @@ describe('explicit loopback Survey presentation links', () => {
     vi.stubEnv('DEV', false)
     expect(productOrigins('http://localhost:5174')).toBeNull()
     expect(productOrigins('http://localhost:5174', true)?.survey).toBe('http://survey.localhost:5174')
-    expect(productOrigins('https://survey.eduk12.top')).toEqual({ admin: 'https://admin.eduk12.top', training: 'https://training.eduk12.top', survey: 'https://survey.eduk12.top', school: 'https://school.eduk12.top', teacher: 'https://teacher.eduk12.top' })
+    expect(productOrigins('https://survey.eduk12.top')).toEqual({ admin: 'https://admin.eduk12.top', training: 'https://training.eduk12.top', survey: 'https://research.eduk12.top', school: 'https://school.eduk12.top', teacher: 'https://teacher.eduk12.top' })
   })
   it.each([undefined, '', 'training', 'SURVEY', ' survey'])(
     'preserves default subdomain links for option %j', option => {

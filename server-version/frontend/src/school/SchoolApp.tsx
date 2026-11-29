@@ -23,7 +23,7 @@ import {SchoolReportHeader} from './SchoolReportPresentation'
 import {canManageSchoolActivities,canReadSchoolClasses,schoolNavigation,workspaceHref,workspacePage,workspacePath} from './school-navigation'
 import {schoolFeatures} from './school-features'
 import {SchoolFeaturePage} from './SchoolFeaturePage'
-import {SchoolLanding,SchoolPublicHeader,SchoolCodeRegistration,type SchoolRegistrationEntry} from './SchoolLanding'
+import {SchoolLanding,SchoolPublicHeader,SchoolCodeRegistration,SchoolFooter,type SchoolRegistrationEntry} from './SchoolLanding'
 
 
 import {createEducationAssessmentResourceAdapter} from '../api/educationAssessmentResourceClient'
@@ -712,6 +712,6 @@ function SchoolApplication(){
         {['admission','recovery'].includes(page)&&!professionalAdmissionPage&&!administratorAdmissionPage&&!professionalRecoveryPage&&!classId&&(schoolAdmin||psychologyStaff)&&<section className="hs-panel"><h2>先选择一个班级</h2><p>在上方选择学校和班级后，继续处理该班级的事务。</p></section>}
       </SchoolWorkspaceShell>}
     </main>
-    <footer className="hs-footer">School · 科学支持 · 专业陪伴 · 健康成长</footer>
+    <SchoolFooter showAdminLogin={publicHome}/>
   </div>
 }

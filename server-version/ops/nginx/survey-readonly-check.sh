@@ -2,7 +2,11 @@
 # Read-only Survey domain verification. Never reload/restart nginx, issue certs,
 # modify production settings, or disclose private-key contents.
 set -euo pipefail
-domain=survey.eduk12.top
+domain=${1:-research.eduk12.top}
+case "$domain" in
+  research.eduk12.top|survey.eduk12.top) ;;
+  *) echo 'Use research.eduk12.top or survey.eduk12.top'; exit 2 ;;
+esac
 printf '%s\n' '[Survey] DNS resolve:'
 getent ahosts "$domain" | head -5 || { echo 'BLOCKED: Survey DNS lookup failed'; exit 20; }
 printf '%s\n' '[Survey] HTTPS certificate/HTTP response:'
@@ -18,8 +22,14 @@ fi
 actual="$(nginx -T 2>&1)" || {
   echo 'UNVERIFIED: nginx -T needs access to host config. No retry with password.'; exit 23;
 }
-if ! printf '%s\n' "$actual" | grep -Eq 'server_name[[:space:]]+survey\.eduk12\.top([[:space:];]|$)'; then
-  echo 'BLOCKED: no explicit survey.eduk12.top server_name in Nginx effective config'; exit 24;
+if ! printf '%s\n' "$actual" | awk -v host="$domain" '
+  $1 == "server_name" {
+    sub(/;.*/, "")
+    for (i = 2; i <= NF; i++) if ($i == host) found = 1
+  }
+  END { exit !found }
+'; then
+  echo "BLOCKED: no explicit $domain server_name in Nginx effective config"; exit 24;
 fi
 printf '%s\n' '[Survey] Read-only Product/API route check:'
 # A healthy SPA root is insufficient: require backend JSON through actual Host.

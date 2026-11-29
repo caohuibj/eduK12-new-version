@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { adminWorkspaceRedirect, entryAdminEnrollmentRedirect, entryAdminEnrollmentUrl, productOrigins, surveyAdminLoginUrl, surveyInvitationUrl, surveyRecruitmentUrl } from './origins'
+import { adminWorkspaceRedirect, entryAdminEnrollmentRedirect, entryAdminEnrollmentUrl, entryAdminLoginUrl, productOrigins, surveyAdminLoginUrl, surveyInvitationUrl, surveyRecruitmentUrl } from './origins'
 import { surveyGovernanceNavigation } from '../components/app-shell/navigation'
 
 describe('trusted product origin links', () => {
-  it.each(['https://admin.eduk12.top','https://survey.eduk12.top','https://school.eduk12.top','https://teacher.eduk12.top','https://training.eduk12.top','http://TRAINING.EDUK12.TOP.:8080'])(
+  it.each(['https://admin.eduk12.top','https://research.eduk12.top','https://survey.eduk12.top','https://school.eduk12.top','https://teacher.eduk12.top','https://training.eduk12.top','http://TRAINING.EDUK12.TOP.:8080'])(
     'uses canonical HTTPS production origins for %s', origin => {
-      expect(productOrigins(origin, false)).toEqual({admin:'https://admin.eduk12.top',training:'https://training.eduk12.top',survey:'https://survey.eduk12.top',school:'https://school.eduk12.top',teacher:'https://teacher.eduk12.top'})
+      expect(productOrigins(origin, false)).toEqual({admin:'https://admin.eduk12.top',training:'https://training.eduk12.top',survey:'https://research.eduk12.top',school:'https://school.eduk12.top',teacher:'https://teacher.eduk12.top'})
       expect(surveyAdminLoginUrl(origin, false)).toBe('https://admin.eduk12.top/admin/login?returnTo=%2Fadmin%2Fsurvey-researchers')
     })
   it('moves legacy administrator deep links to the fixed host and leaves participant links on Training', () => {
@@ -19,7 +19,7 @@ describe('trusted product origin links', () => {
   })
   it.each([
     ['TRAINING','training','/admin/training'],
-    ['SURVEY','survey','/admin/survey-researchers'],
+    ['SURVEY','research','/admin/survey-researchers'],
     ['HUISCHOOL','school','/admin/huischool'],
     ['HUITEACHER','teacher','/admin/huiteacher'],
   ] as const)('uses the product entry and fixed, branded binding destination for %s', (entry,host,returnTo) => {
@@ -42,6 +42,12 @@ describe('trusted product origin links', () => {
     expect(entryAdminEnrollmentRedirect('/admin/security/enroll','?activate=1','https://training.eduk12.top',false)).toBeNull()
     expect(entryAdminEnrollmentRedirect(path,'?activate=1','http://teacher.localhost:5173',true))
       .toBe('http://localhost:5173/admin/security/enroll?returnTo=%2Fadmin%2Fhuiteacher&activate=1')
+    expect(entryAdminEnrollmentRedirect(path,'?activate=1','https://survey.eduk12.top',false))
+      .toBe('https://admin.eduk12.top/admin/security/enroll?returnTo=%2Fadmin%2Fsurvey-researchers&activate=1')
+  })
+  it('opens the canonical School administrator login from School without changing account authority', () => {
+    expect(entryAdminLoginUrl('HUISCHOOL','https://school.eduk12.top',false))
+      .toBe('https://admin.eduk12.top/admin/login?returnTo=%2Fadmin%2Fhuischool')
   })
   it.each(['localhost','127.0.0.1','survey.localhost','training.localhost'])(
     'preserves local protocol and port with an allowed admin cookie host: %s', host => {
@@ -69,14 +75,16 @@ describe('trusted product origin links', () => {
     expect(url.origin).toBe('http://survey.localhost:5173')
     expect(url.pathname).toBe('/'+kind);expect(url.search).toBe('')
     expect(new URLSearchParams(url.hash.slice(1)).get('token')).toBe('synthetic&?#/token')
-    expect(surveyInvitationUrl(kind,'synthetic-token','https://training.eduk12.top',false)).toBe(`https://survey.eduk12.top/${kind}#token=synthetic-token`)
+    expect(surveyInvitationUrl(kind,'synthetic-token','https://training.eduk12.top',false)).toBe(`https://research.eduk12.top/${kind}#token=synthetic-token`)
   })
   it('maps only the exact server recruitment URL contract to the local environment', () => {
     const source='https://survey.eduk12.top/r/0fc1aafe-fb69-4c89-a33a-c9092388fd20#entry=synthetic_token-1'
     expect(surveyRecruitmentUrl(source,'http://survey.localhost:5173',true)).toBe(source.replace('https://survey.eduk12.top','http://survey.localhost:5173'))
-    expect(surveyRecruitmentUrl(source,'https://survey.eduk12.top',false)).toBe(source)
+    const current = source.replace('https://survey.eduk12.top','https://research.eduk12.top')
+    expect(surveyRecruitmentUrl(source,'https://survey.eduk12.top',false)).toBe(current)
+    expect(surveyRecruitmentUrl(current,'https://research.eduk12.top',false)).toBe(current)
   })
-  it.each(['https://evil.test/r/id#entry=x','http://survey.eduk12.top/r/id#entry=x','https://survey.eduk12.top:123/r/id#entry=x',
+  it.each(['https://evil.test/r/id#entry=x','http://survey.eduk12.top/r/id#entry=x','https://survey.eduk12.top:123/r/id#entry=x','https://research.eduk12.top.attacker.test/r/id#entry=x',
     'https://user@survey.eduk12.top/r/id#entry=x','https://survey.eduk12.top/r/id?x=1#entry=x',
     'https://survey.eduk12.top/r/%2f%2fevil#entry=x','https://survey.eduk12.top/r/id#entry=x&next=y',
     'https://survey.eduk12.top/r/id#entry=','https://survey.eduk12.top/r/id#entry=%3Cscript%3E',

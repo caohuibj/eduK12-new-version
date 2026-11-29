@@ -363,6 +363,8 @@ C/平台镜像的可选地域源：现有镜像链 `ci.yml → ci-images.yml →
 
 仓库 `server-version/ops/nginx/nginx.production.conf`、`eduk12-products.conf`、`eduk12-school.conf` 对应已上线的主站/www、API、training、teacher、survey、school。总模板与所有明确 include 文件是一个配置包，不能只覆盖总模板。独立 Certbot lineage 保持现状：school 使用 `school.eduk12.top`，teacher/survey 使用 `eduk12-products`，training 使用 `training.eduk12.top`，主站/www 使用 `eduk12.top`，API 使用 `api.eduk12.top`。私钥和生产证书不提交仓库。
 
+Research 迁移候选使用 `research.eduk12.top` 生成新的招募、邀请和恢复链接，旧 `survey.eduk12.top` 仍完整代理原请求。切换前核对两个域名的 DNS 和现有 `eduk12-products` 证书。先把三个域名配置到该 lineage 的 HTTP-01 webroot，确认证书同时包含 Research、Survey 和 Teacher，再启用 Research 的 HTTPS server_name 和生成新版链接的应用产物。回退时保留旧域名的 DNS、证书和应用路径，已有浏览器会话和续答继续使用原访问域名。
+
 部署准备时保存当前完整 `nginx -T` 输出并运行 `python3 server-version/scripts/release/ingress.py --existing <当前完整配置快照>`，校验候选包必须包含所有已知及现行额外 HTTPS 域名、保留证书绑定和原 Host 转发、保留 school 的 ACME 路由。未知现行入口不能静默删除；应先将其正式纳入候选。该程序只读，不写线上配置、申请证书或 reload。独立候选解析完成、回退文件及下载/证书路径就绪后，按当次部署授权提交配置；nginx 原生检查通过后只做平滑 reload，并最多等待 20 秒让新 TLS 工作进程就绪。
 
 school 续期使用 `/var/www/eduk12-school-acme`，仓库 `renew-school.sh` 安装到 `/opt/eduk12-new/deploy/tls-school/renew-school.sh`（root 持有、0755），绑定 school 的 Certbot deploy hook。续期先检查配置再 reload；不重启应用或数据库。用户已验收的线上结果保存在 `/opt/eduk12-new/deploy/tls-school/20261013T235636Z/result.json`：school 及现有四站 HTTPS 首页 200，school 静态资源 200、匿名校园 API 401；应用版本仍为 `47893b10`。这些是现场验收，不冒充 GitHub 门禁。
