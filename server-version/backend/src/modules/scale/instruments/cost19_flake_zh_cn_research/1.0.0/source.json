@@ -247,7 +247,12 @@
             "alternatives": 1.0,
             "emotional": 1.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "task",
+            "outside",
+            "alternatives",
+            "emotional"
+          ]
         }
       },
       {
@@ -338,7 +343,12 @@
             "alternatives": 9.0,
             "emotional": 9.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "task",
+            "outside",
+            "alternatives",
+            "emotional"
+          ]
         }
       },
       {
@@ -429,7 +439,12 @@
             "alternatives": 4.0,
             "emotional": 5.5
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "task",
+            "outside",
+            "alternatives",
+            "emotional"
+          ]
         }
       },
       {
@@ -516,7 +531,12 @@
             "alternatives": 4.0,
             "emotional": 5.5
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "task",
+            "outside",
+            "alternatives",
+            "emotional"
+          ]
         }
       }
     ],

@@ -378,7 +378,12 @@
             "school": 0
           },
           "totalScoreKeys": [
-            "anxiety_total"
+            "anxiety_total",
+            "panic_somatic",
+            "generalized",
+            "separation",
+            "social",
+            "school"
           ]
         }
       },
@@ -561,7 +566,12 @@
             "school": 8
           },
           "totalScoreKeys": [
-            "anxiety_total"
+            "anxiety_total",
+            "panic_somatic",
+            "generalized",
+            "separation",
+            "social",
+            "school"
           ]
         }
       },
@@ -744,7 +754,12 @@
             "school": 3
           },
           "totalScoreKeys": [
-            "anxiety_total"
+            "anxiety_total",
+            "panic_somatic",
+            "generalized",
+            "separation",
+            "social",
+            "school"
           ]
         }
       },
@@ -923,7 +938,12 @@
             "school": 4
           },
           "totalScoreKeys": [
-            "anxiety_total"
+            "anxiety_total",
+            "panic_somatic",
+            "generalized",
+            "separation",
+            "social",
+            "school"
           ]
         }
       }

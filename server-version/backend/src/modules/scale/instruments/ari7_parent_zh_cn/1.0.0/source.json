@@ -222,7 +222,8 @@
             "impact": 0
           },
           "totalScoreKeys": [
-            "irritability"
+            "irritability",
+            "impact"
           ]
         }
       },
@@ -265,7 +266,8 @@
             "impact": 2
           },
           "totalScoreKeys": [
-            "irritability"
+            "irritability",
+            "impact"
           ]
         }
       },
@@ -308,7 +310,8 @@
             "impact": 1
           },
           "totalScoreKeys": [
-            "irritability"
+            "irritability",
+            "impact"
           ]
         }
       },
@@ -351,7 +354,8 @@
             "impact": 2
           },
           "totalScoreKeys": [
-            "irritability"
+            "irritability",
+            "impact"
           ]
         }
       },
@@ -390,7 +394,8 @@
             "impact": 2
           },
           "totalScoreKeys": [
-            "irritability"
+            "irritability",
+            "impact"
           ]
         }
       },
@@ -429,7 +434,8 @@
             "impact": null
           },
           "totalScoreKeys": [
-            "irritability"
+            "irritability",
+            "impact"
           ]
         }
       }

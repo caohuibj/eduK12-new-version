@@ -279,7 +279,14 @@
             "doubt": 1.0,
             "flexibility": 1.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "breadth",
+            "depth",
+            "commitment",
+            "identification",
+            "doubt",
+            "flexibility"
+          ]
         }
       },
       {
@@ -400,7 +407,14 @@
             "doubt": 5.0,
             "flexibility": 5.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "breadth",
+            "depth",
+            "commitment",
+            "identification",
+            "doubt",
+            "flexibility"
+          ]
         }
       },
       {
@@ -521,7 +535,14 @@
             "doubt": 3.0,
             "flexibility": 3.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "breadth",
+            "depth",
+            "commitment",
+            "identification",
+            "doubt",
+            "flexibility"
+          ]
         }
       },
       {
@@ -638,7 +659,14 @@
             "doubt": 3.0,
             "flexibility": 3.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "breadth",
+            "depth",
+            "commitment",
+            "identification",
+            "doubt",
+            "flexibility"
+          ]
         }
       }
     ],

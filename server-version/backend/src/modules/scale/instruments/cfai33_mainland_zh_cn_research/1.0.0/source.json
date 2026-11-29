@@ -311,7 +311,12 @@
             "parental_control": 3
           },
           "totalScoreKeys": [
-            "family_function_total"
+            "family_function_total",
+            "mutuality",
+            "communication",
+            "conflict",
+            "parental_concern",
+            "parental_control"
           ]
         }
       },
@@ -462,7 +467,12 @@
             "parental_control": 15
           },
           "totalScoreKeys": [
-            "family_function_total"
+            "family_function_total",
+            "mutuality",
+            "communication",
+            "conflict",
+            "parental_concern",
+            "parental_control"
           ]
         }
       },
@@ -613,7 +623,12 @@
             "parental_control": 3
           },
           "totalScoreKeys": [
-            "family_function_total"
+            "family_function_total",
+            "mutuality",
+            "communication",
+            "conflict",
+            "parental_concern",
+            "parental_control"
           ]
         }
       },
@@ -764,7 +779,12 @@
             "parental_control": 15
           },
           "totalScoreKeys": [
-            "family_function_total"
+            "family_function_total",
+            "mutuality",
+            "communication",
+            "conflict",
+            "parental_concern",
+            "parental_control"
           ]
         }
       },
@@ -915,7 +935,12 @@
             "parental_control": 9
           },
           "totalScoreKeys": [
-            "family_function_total"
+            "family_function_total",
+            "mutuality",
+            "communication",
+            "conflict",
+            "parental_concern",
+            "parental_control"
           ]
         }
       },
@@ -1062,7 +1087,12 @@
             "parental_control": 3
           },
           "totalScoreKeys": [
-            "family_function_total"
+            "family_function_total",
+            "mutuality",
+            "communication",
+            "conflict",
+            "parental_concern",
+            "parental_control"
           ]
         }
       }

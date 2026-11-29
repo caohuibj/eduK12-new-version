@@ -215,7 +215,10 @@
             "environment": 1.0,
             "self": 1.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "environment",
+            "self"
+          ]
         }
       },
       {
@@ -272,7 +275,10 @@
             "environment": 5.0,
             "self": 5.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "environment",
+            "self"
+          ]
         }
       },
       {
@@ -329,7 +335,10 @@
             "environment": 3.0,
             "self": 2.8
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "environment",
+            "self"
+          ]
         }
       },
       {
@@ -382,7 +391,10 @@
             "environment": null,
             "self": 2.8
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "environment",
+            "self"
+          ]
         }
       }
     ],

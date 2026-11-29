@@ -299,7 +299,15 @@
             "daytime": 6.0
           },
           "totalScoreKeys": [
-            "sleep_total"
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
           ]
         }
       },
@@ -441,7 +449,15 @@
             "daytime": 18.0
           },
           "totalScoreKeys": [
-            "sleep_total"
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
           ]
         }
       },
@@ -583,7 +599,15 @@
             "daytime": 15.0
           },
           "totalScoreKeys": [
-            "sleep_total"
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
           ]
         }
       },
@@ -721,7 +745,15 @@
             "daytime": 15.0
           },
           "totalScoreKeys": [
-            "sleep_total"
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
           ]
         }
       },
@@ -863,7 +895,15 @@
           },
           "quality": "interpretable",
           "totalScoreKeys": [
-            "sleep_total"
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
           ]
         }
       },
@@ -1005,7 +1045,15 @@
           },
           "quality": "interpretable",
           "totalScoreKeys": [
-            "sleep_total"
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
           ]
         }
       },
@@ -1147,7 +1195,15 @@
           },
           "quality": "interpretable",
           "totalScoreKeys": [
-            "sleep_total"
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
           ]
         }
       }

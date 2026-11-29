@@ -245,7 +245,9 @@
             "regulation": 1.0
           },
           "totalScoreKeys": [
-            "awareness"
+            "awareness",
+            "knowledge",
+            "regulation"
           ]
         }
       },
@@ -333,7 +335,9 @@
             "regulation": 5.0
           },
           "totalScoreKeys": [
-            "awareness"
+            "awareness",
+            "knowledge",
+            "regulation"
           ]
         }
       },
@@ -421,7 +425,9 @@
             "regulation": 2.888888888888889
           },
           "totalScoreKeys": [
-            "awareness"
+            "awareness",
+            "knowledge",
+            "regulation"
           ]
         }
       },
@@ -505,7 +511,9 @@
             "regulation": 2.888888888888889
           },
           "totalScoreKeys": [
-            "awareness"
+            "awareness",
+            "knowledge",
+            "regulation"
           ]
         }
       }

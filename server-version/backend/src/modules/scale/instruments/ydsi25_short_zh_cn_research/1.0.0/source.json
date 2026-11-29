@@ -276,7 +276,12 @@
             "creation": 0.0
           },
           "totalScoreKeys": [
-            "overall"
+            "overall",
+            "technical",
+            "programming",
+            "information",
+            "communication",
+            "creation"
           ]
         }
       },
@@ -395,7 +400,12 @@
             "creation": 5.0
           },
           "totalScoreKeys": [
-            "overall"
+            "overall",
+            "technical",
+            "programming",
+            "information",
+            "communication",
+            "creation"
           ]
         }
       },
@@ -514,7 +524,12 @@
             "creation": 2.5
           },
           "totalScoreKeys": [
-            "overall"
+            "overall",
+            "technical",
+            "programming",
+            "information",
+            "communication",
+            "creation"
           ]
         }
       },
@@ -633,7 +648,12 @@
             "creation": 3.0
           },
           "totalScoreKeys": [
-            "overall"
+            "overall",
+            "technical",
+            "programming",
+            "information",
+            "communication",
+            "creation"
           ]
         }
       },
@@ -748,7 +768,12 @@
             "creation": 2.0
           },
           "totalScoreKeys": [
-            "overall"
+            "overall",
+            "technical",
+            "programming",
+            "information",
+            "communication",
+            "creation"
           ]
         }
       }

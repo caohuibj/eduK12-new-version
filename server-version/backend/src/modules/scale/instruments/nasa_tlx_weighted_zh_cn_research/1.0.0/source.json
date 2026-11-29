@@ -259,7 +259,13 @@
             "weighted": 0.0
           },
           "totalScoreKeys": [
-            "weighted"
+            "weighted",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
           ]
         }
       },
@@ -363,7 +369,13 @@
             "weighted": 100.0
           },
           "totalScoreKeys": [
-            "weighted"
+            "weighted",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
           ]
         }
       },
@@ -467,7 +479,13 @@
             "weighted": 48.0
           },
           "totalScoreKeys": [
-            "weighted"
+            "weighted",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
           ]
         }
       },
@@ -571,7 +589,13 @@
             "weighted": 40.0
           },
           "totalScoreKeys": [
-            "weighted"
+            "weighted",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
           ]
         }
       },
@@ -671,7 +695,13 @@
             "weighted": null
           },
           "totalScoreKeys": [
-            "weighted"
+            "weighted",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
           ]
         }
       },
@@ -771,7 +801,13 @@
             "weighted": null
           },
           "totalScoreKeys": [
-            "weighted"
+            "weighted",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
           ]
         }
       }

@@ -63,6 +63,12 @@ bash "$U" content --entry "$ENTRY" --ops-overlay "$OPS" --scale-main-sha "$MAIN_
 - CSHQ-CH-R按表3保留30个原编号、两套作答选项及8个领域。总分的30题各计一次，第7、12题同时进入两个领域。此稿采用公开材料重建的简体措辞，2025作者实卷、回顾期与临床界值需另核。[原研究表3](https://link.springer.com/article/10.1007/s12519-025-00915-5/tables/3)
 - EATQ-R采用作者校正的65题自评短版，CDSE-SF采用25题英文底本，CAAS采用24题国际版，CES采用中职研究附录，VISA采用26项保留题表。备案区分了本项目译文、已发表中文样本及实际用卷。[逐项版本记录](https://drive.google.com/drive/folders/1yIjeLw7BuHyahHulXuoT20rzKT7Mj40y)
 - yDSI按指南区分“不明白”的有效零分和“拒绝作答”的缺失。NASA-TLX经典版用六项评定和十五次比较计权，Raw TLX另建六项等权版；两个特殊算法均按版本固定。SUS的0–100分为量尺换算值。[yDSI计分指南](https://doi.org/10.5281/zenodo.4608010) · [NASA官方说明](https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/)
-- 第四步待补原始材料的是Wu与Watkins的SCCS-20、Kuder SWVI-r 72项及Zhu等的ECIPQ中文14项。第三步的Olweus小学38题、初中56题和SSIS-RS学前教师逐题表继续保留各自的群体汇总或已评分录入途径。逐项备案列明已排除的异版资料。
+第三步的 Olweus 小学 38 题、初中 56 题和 SSIS-RS 学前教师逐题表继续保留各自的群体汇总或已评分录入途径。第四步还有三份原卷待补。取得材料后可按下表逐项核对，再加入第四步组合验收清单。
+
+| 任务与目标版本 | 已核实的材料 | 仍需核对的原始材料 |
+| --- | --- | --- |
+| 4.04 · Wu 与 Watkins 自我概念清晰度量表 SCCS-20 | 香港青少年研究记录了从题池筛题、替换题目以及七点作答方式。[原研究](https://doi.org/10.2117/psysoc.2009.67) · [相关学位论文目录](https://doi.org/10.5353/TH_B3124615) | 最终施测的 20 条中文题干、题序和逐题计分方向。常用的 12 题版本不能复原这份题本。 |
+| 4.18 · Kuder 工作价值观量表 SWVI-r | 出版方的技术说明列有 12 个分量表，每个分量表 6 题。[技术说明](https://www.kuder.com/wp-content/uploads/2022/11/SWVI-r-Technical-Brief.pdf) | 修订版 72 道题的完整题本、作答锚点和题号到分量表的计分键。报告若呈现百分位，还需对应常模换算表。 |
+| 4.21 · Zhu 等的 ECIPQ 中文青少年版 | 原研究确认保留网络受欺凌及网络施欺两个维度，各 7 题。[中文版验证研究](https://doi.org/10.1111/hsc.13466) | 保留的 14 条实际中文题干、顺序、作答时段及频率锚点，连同两维度的计分键。国际版 22 题的题号不能直接套用。 |
 
 管理员在隔离测试库通过Excel预检、保存、重复提交和草稿回读。逐题作答和报告渲染使用冻结的合成答卷，手机版与桌面版各复核54个组合。学校、教师和研究者的实际发放另行登记。[交付工作表](https://docs.google.com/spreadsheets/d/12C0PcZnEvVn1BGcRRl0VbHt9yKromjJU0dEcngPAtb4/edit#gid=24112916)

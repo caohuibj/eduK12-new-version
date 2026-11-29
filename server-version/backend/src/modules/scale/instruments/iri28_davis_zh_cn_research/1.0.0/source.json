@@ -297,7 +297,12 @@
             "fantasy": 8,
             "personal_distress": 8
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "perspective_taking",
+            "empathic_concern",
+            "fantasy",
+            "personal_distress"
+          ]
         }
       },
       {
@@ -424,7 +429,12 @@
             "fantasy": 20,
             "personal_distress": 20
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "perspective_taking",
+            "empathic_concern",
+            "fantasy",
+            "personal_distress"
+          ]
         }
       },
       {
@@ -551,7 +561,12 @@
             "fantasy": 0,
             "personal_distress": 0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "perspective_taking",
+            "empathic_concern",
+            "fantasy",
+            "personal_distress"
+          ]
         }
       },
       {
@@ -678,7 +693,12 @@
             "fantasy": 28,
             "personal_distress": 28
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "perspective_taking",
+            "empathic_concern",
+            "fantasy",
+            "personal_distress"
+          ]
         }
       },
       {
@@ -805,7 +825,12 @@
             "fantasy": 12,
             "personal_distress": 12
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "perspective_taking",
+            "empathic_concern",
+            "fantasy",
+            "personal_distress"
+          ]
         }
       },
       {
@@ -928,7 +953,12 @@
             "fantasy": null,
             "personal_distress": 8
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "perspective_taking",
+            "empathic_concern",
+            "fantasy",
+            "personal_distress"
+          ]
         }
       }
     ],

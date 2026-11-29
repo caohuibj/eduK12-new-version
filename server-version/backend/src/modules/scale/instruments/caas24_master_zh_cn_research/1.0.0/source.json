@@ -271,7 +271,11 @@
             "confidence": 6.0
           },
           "totalScoreKeys": [
-            "adaptability"
+            "adaptability",
+            "concern",
+            "control",
+            "curiosity",
+            "confidence"
           ]
         }
       },
@@ -385,7 +389,11 @@
             "confidence": 30.0
           },
           "totalScoreKeys": [
-            "adaptability"
+            "adaptability",
+            "concern",
+            "control",
+            "curiosity",
+            "confidence"
           ]
         }
       },
@@ -499,7 +507,11 @@
             "confidence": 18.0
           },
           "totalScoreKeys": [
-            "adaptability"
+            "adaptability",
+            "concern",
+            "control",
+            "curiosity",
+            "confidence"
           ]
         }
       },
@@ -609,7 +621,11 @@
             "confidence": 18.0
           },
           "totalScoreKeys": [
-            "adaptability"
+            "adaptability",
+            "concern",
+            "control",
+            "curiosity",
+            "confidence"
           ]
         }
       }

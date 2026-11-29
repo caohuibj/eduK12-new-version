@@ -441,7 +441,20 @@
             "shy": 2.0,
             "sur": 2.3333333333333335
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "acv",
+            "aff",
+            "agg",
+            "att",
+            "dep",
+            "fea",
+            "fru",
+            "inh",
+            "ple",
+            "per",
+            "shy",
+            "sur"
+          ]
         }
       },
       {
@@ -724,7 +737,20 @@
             "shy": 4.0,
             "sur": 3.6666666666666665
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "acv",
+            "aff",
+            "agg",
+            "att",
+            "dep",
+            "fea",
+            "fru",
+            "inh",
+            "ple",
+            "per",
+            "shy",
+            "sur"
+          ]
         }
       },
       {
@@ -1007,7 +1033,20 @@
             "shy": 3.0,
             "sur": 3.3333333333333335
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "acv",
+            "aff",
+            "agg",
+            "att",
+            "dep",
+            "fea",
+            "fru",
+            "inh",
+            "ple",
+            "per",
+            "shy",
+            "sur"
+          ]
         }
       },
       {
@@ -1286,7 +1325,20 @@
             "shy": 3.0,
             "sur": 3.3333333333333335
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "acv",
+            "aff",
+            "agg",
+            "att",
+            "dep",
+            "fea",
+            "fru",
+            "inh",
+            "ple",
+            "per",
+            "shy",
+            "sur"
+          ]
         }
       },
       {
@@ -1553,7 +1605,20 @@
             "shy": null,
             "sur": 2.3333333333333335
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "acv",
+            "aff",
+            "agg",
+            "att",
+            "dep",
+            "fea",
+            "fru",
+            "inh",
+            "ple",
+            "per",
+            "shy",
+            "sur"
+          ]
         }
       }
     ],

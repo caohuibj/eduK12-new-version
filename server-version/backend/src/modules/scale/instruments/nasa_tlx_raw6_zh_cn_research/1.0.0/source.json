@@ -199,7 +199,13 @@
             "frustration": 0.0
           },
           "totalScoreKeys": [
-            "raw"
+            "raw",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
           ]
         }
       },
@@ -243,7 +249,13 @@
             "frustration": 100.0
           },
           "totalScoreKeys": [
-            "raw"
+            "raw",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
           ]
         }
       },
@@ -287,7 +299,13 @@
             "frustration": 85.0
           },
           "totalScoreKeys": [
-            "raw"
+            "raw",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
           ]
         }
       },
@@ -327,7 +345,13 @@
             "frustration": 85.0
           },
           "totalScoreKeys": [
-            "raw"
+            "raw",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
           ]
         }
       }

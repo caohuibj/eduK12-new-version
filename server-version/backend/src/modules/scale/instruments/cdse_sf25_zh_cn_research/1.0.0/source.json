@@ -274,7 +274,12 @@
             "solving": 0.0
           },
           "totalScoreKeys": [
-            "decision"
+            "decision",
+            "appraisal",
+            "information",
+            "selection",
+            "planning",
+            "solving"
           ]
         }
       },
@@ -393,7 +398,12 @@
             "solving": 4.0
           },
           "totalScoreKeys": [
-            "decision"
+            "decision",
+            "appraisal",
+            "information",
+            "selection",
+            "planning",
+            "solving"
           ]
         }
       },
@@ -512,7 +522,12 @@
             "solving": 1.8
           },
           "totalScoreKeys": [
-            "decision"
+            "decision",
+            "appraisal",
+            "information",
+            "selection",
+            "planning",
+            "solving"
           ]
         }
       },
@@ -627,7 +642,12 @@
             "solving": 1.8
           },
           "totalScoreKeys": [
-            "decision"
+            "decision",
+            "appraisal",
+            "information",
+            "selection",
+            "planning",
+            "solving"
           ]
         }
       }

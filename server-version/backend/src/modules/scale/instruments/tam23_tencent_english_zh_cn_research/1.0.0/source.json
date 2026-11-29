@@ -266,7 +266,13 @@
             "att": 4.0,
             "bi": 5.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "cse",
+            "peu",
+            "pu",
+            "att",
+            "bi"
+          ]
         }
       },
       {
@@ -374,7 +380,13 @@
             "att": 20.0,
             "bi": 25.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "cse",
+            "peu",
+            "pu",
+            "att",
+            "bi"
+          ]
         }
       },
       {
@@ -482,7 +494,13 @@
             "att": 12.0,
             "bi": 14.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "cse",
+            "peu",
+            "pu",
+            "att",
+            "bi"
+          ]
         }
       },
       {
@@ -586,7 +604,13 @@
             "att": 12.0,
             "bi": 14.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "cse",
+            "peu",
+            "pu",
+            "att",
+            "bi"
+          ]
         }
       }
     ],

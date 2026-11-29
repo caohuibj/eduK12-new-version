@@ -283,7 +283,9 @@
             "depression": 0
           },
           "totalScoreKeys": [
-            "anxiety_depression_total"
+            "anxiety_depression_total",
+            "anxiety",
+            "depression"
           ]
         }
       },
@@ -399,7 +401,9 @@
             "depression": 30
           },
           "totalScoreKeys": [
-            "anxiety_depression_total"
+            "anxiety_depression_total",
+            "anxiety",
+            "depression"
           ]
         }
       },
@@ -515,7 +519,9 @@
             "depression": 13
           },
           "totalScoreKeys": [
-            "anxiety_depression_total"
+            "anxiety_depression_total",
+            "anxiety",
+            "depression"
           ]
         }
       },
@@ -627,7 +633,9 @@
             "depression": null
           },
           "totalScoreKeys": [
-            "anxiety_depression_total"
+            "anxiety_depression_total",
+            "anxiety",
+            "depression"
           ]
         }
       }

@@ -598,7 +598,39 @@
             "facet_24": 3.0,
             "facet_25": 3.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "domain_1",
+            "domain_2",
+            "domain_3",
+            "domain_4",
+            "domain_5",
+            "domain_6",
+            "facet_1",
+            "facet_2",
+            "facet_3",
+            "facet_4",
+            "facet_5",
+            "facet_6",
+            "facet_7",
+            "facet_8",
+            "facet_9",
+            "facet_10",
+            "facet_11",
+            "facet_12",
+            "facet_13",
+            "facet_14",
+            "facet_15",
+            "facet_16",
+            "facet_17",
+            "facet_18",
+            "facet_19",
+            "facet_20",
+            "facet_21",
+            "facet_22",
+            "facet_23",
+            "facet_24",
+            "facet_25"
+          ]
         }
       },
       {
@@ -1040,7 +1072,39 @@
             "facet_24": 3.0,
             "facet_25": 3.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "domain_1",
+            "domain_2",
+            "domain_3",
+            "domain_4",
+            "domain_5",
+            "domain_6",
+            "facet_1",
+            "facet_2",
+            "facet_3",
+            "facet_4",
+            "facet_5",
+            "facet_6",
+            "facet_7",
+            "facet_8",
+            "facet_9",
+            "facet_10",
+            "facet_11",
+            "facet_12",
+            "facet_13",
+            "facet_14",
+            "facet_15",
+            "facet_16",
+            "facet_17",
+            "facet_18",
+            "facet_19",
+            "facet_20",
+            "facet_21",
+            "facet_22",
+            "facet_23",
+            "facet_24",
+            "facet_25"
+          ]
         }
       },
       {
@@ -1482,7 +1546,39 @@
             "facet_24": 3.0,
             "facet_25": 3.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "domain_1",
+            "domain_2",
+            "domain_3",
+            "domain_4",
+            "domain_5",
+            "domain_6",
+            "facet_1",
+            "facet_2",
+            "facet_3",
+            "facet_4",
+            "facet_5",
+            "facet_6",
+            "facet_7",
+            "facet_8",
+            "facet_9",
+            "facet_10",
+            "facet_11",
+            "facet_12",
+            "facet_13",
+            "facet_14",
+            "facet_15",
+            "facet_16",
+            "facet_17",
+            "facet_18",
+            "facet_19",
+            "facet_20",
+            "facet_21",
+            "facet_22",
+            "facet_23",
+            "facet_24",
+            "facet_25"
+          ]
         }
       },
       {
@@ -1920,7 +2016,39 @@
             "facet_24": 3.0,
             "facet_25": 3.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "domain_1",
+            "domain_2",
+            "domain_3",
+            "domain_4",
+            "domain_5",
+            "domain_6",
+            "facet_1",
+            "facet_2",
+            "facet_3",
+            "facet_4",
+            "facet_5",
+            "facet_6",
+            "facet_7",
+            "facet_8",
+            "facet_9",
+            "facet_10",
+            "facet_11",
+            "facet_12",
+            "facet_13",
+            "facet_14",
+            "facet_15",
+            "facet_16",
+            "facet_17",
+            "facet_18",
+            "facet_19",
+            "facet_20",
+            "facet_21",
+            "facet_22",
+            "facet_23",
+            "facet_24",
+            "facet_25"
+          ]
         }
       }
     ],

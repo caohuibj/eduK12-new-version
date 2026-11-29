@@ -212,7 +212,11 @@
             "value": 1.0,
             "cost": 1.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "expectancy",
+            "value",
+            "cost"
+          ]
         }
       },
       {
@@ -266,7 +270,11 @@
             "value": 6.0,
             "cost": 6.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "expectancy",
+            "value",
+            "cost"
+          ]
         }
       },
       {
@@ -320,7 +328,11 @@
             "value": 3.6666666666666665,
             "cost": 4.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "expectancy",
+            "value",
+            "cost"
+          ]
         }
       },
       {
@@ -370,7 +382,11 @@
             "value": 3.6666666666666665,
             "cost": 4.0
           },
-          "totalScoreKeys": []
+          "totalScoreKeys": [
+            "expectancy",
+            "value",
+            "cost"
+          ]
         }
       }
     ],
