@@ -1,0 +1,95 @@
+{
+  "toolKey": "assq27_parent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "1.0.0-source-research",
+  "version": "1.0.0-research-illustrated",
+  "title": "怎样理解不同情境中的观察",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "assq27_parent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "assq"
+    ],
+    "scoreOrder": [
+      "assq"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "assq",
+        "scoreLabel": "观察特征总分",
+        "headline": "观察特征总分",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "assq27_parent_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "27个观察项目相加，0–54分。原瑞典临床研究中，家长评定19分或以上可提示进一步评估，应结合观察机会和专业访谈。",
+        "bands": [
+          {
+            "key": "below",
+            "label": "低于原研究关注界值",
+            "summary": "结合访谈了解近期实际感受及生活影响。",
+            "guidance": []
+          },
+          {
+            "key": "review",
+            "label": "达到原研究筛查界值",
+            "summary": "由具备资质的专业人员与当事人一起进一步了解。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "原版及阈值来自特定样本。观察机会、沟通方式和所需支持会影响结果。",
+      "家长与教师的观察有各自情境。两种分数独立保存，不能相加。单次筛查不足以确定诊断。"
+    ],
+    "disclaimer": "管理员使用合成答卷的报告预览。实际评估须结合填写者、生活情境、研究样本与专业判断。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

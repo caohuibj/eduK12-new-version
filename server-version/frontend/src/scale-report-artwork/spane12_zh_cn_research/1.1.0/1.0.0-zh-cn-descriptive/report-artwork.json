@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "spane12_zh_cn_research/1.1.0/1.0.0-zh-cn-descriptive",
+  "hero": {
+    "file": "concept.webp",
+    "width": 880,
+    "height": 360,
+    "alt": "三栏分别表示积极体验、消极体验和两者之差，积极与消极体验可以同时出现。"
+  },
+  "bands": []
+}

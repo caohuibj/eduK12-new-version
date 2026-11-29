@@ -1,0 +1,155 @@
+{
+  "toolKey": "piq12_teacher_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "none-v1",
+  "version": "1.0.0-teacher-descriptive",
+  "title": "PIQ 感知融合问卷（简体中文教师版）",
+  "report": {
+    "reportVersion": "1.0.0-teacher-descriptive",
+    "artworkKey": "piq12_teacher_zh_cn_research/1.0.0/1.0.0-teacher-descriptive",
+    "primaryScoreKeys": [
+      "emotional_inclusion",
+      "social_inclusion",
+      "academic_self_concept"
+    ],
+    "scoreOrder": [
+      "emotional_inclusion",
+      "social_inclusion",
+      "academic_self_concept"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "emotional_inclusion",
+        "headline": "在校情绪体验",
+        "scoreLabel": "在校情绪体验",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映教师对该学生到校意愿、学校情绪体验的了解。分数越高表示教师观察到的体验越积极。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "social_inclusion",
+        "headline": "同伴融入",
+        "scoreLabel": "同伴融入",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映教师观察到的同伴联系与班级归属。分数越高表示教师观察到的同伴融入越多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "academic_self_concept",
+        "headline": "学业自我概念（教师估计）",
+        "scoreLabel": "学业自我概念（教师估计）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映教师从学生的学习表现和任务应对推测的学业能力体验。可在学生愿意时了解其本人的看法。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "必须答完全部12项才展示三个分数，4、8、12反向计分。每维4–16分。当前不补估缺项。",
+      "教师提供的是观察角度。中文作者公开表第9项语义更宽于英语版，不能合并比较英中分数。",
+      "一般工具推荐三至九年级，中国验证为融合小学一至六年级智力或发展障碍学生的教师报告。项目先限定两者重叠的三至六年级。",
+      "本项目尚未核对中国研究实际施测文件和官网简中PDF是否逐字一致。"
+    ],
+    "disclaimer": "教师观察仅用于受控研究和支持讨论，不作诊断、个体标签、学校比较或教育安置依据。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "TEACHER_REPORT",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "template": {
+    "title": "PIQ 感知融合问卷（简体中文教师版）",
+    "artworkKey": "piq12_teacher_zh_cn_research/1.0.0/1.0.0-teacher-descriptive",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "请结合您对这位学生近期在校活动的实际观察阅读三项分数。同一维度应和具体情境一起理解。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "emotional_inclusion",
+        "display": "RAW",
+        "label": "在校情绪体验"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映教师对该学生到校意愿、学校情绪体验的了解。分数越高表示教师观察到的体验越积极。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "social_inclusion",
+        "display": "RAW",
+        "label": "同伴融入"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映教师观察到的同伴联系与班级归属。分数越高表示教师观察到的同伴融入越多。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "academic_self_concept",
+        "display": "RAW",
+        "label": "学业自我概念（教师估计）"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映教师从学生的学习表现和任务应对推测的学业能力体验。可在学生愿意时了解其本人的看法。"
+      }
+    ],
+    "limitations": [
+      "必须答完全部12项才展示三个分数，4、8、12反向计分。每维4–16分。当前不补估缺项。",
+      "教师提供的是观察角度。中文作者公开表第9项语义更宽于英语版，不能合并比较英中分数。",
+      "一般工具推荐三至九年级，中国验证为融合小学一至六年级智力或发展障碍学生的教师报告。项目先限定两者重叠的三至六年级。",
+      "本项目尚未核对中国研究实际施测文件和官网简中PDF是否逐字一致。"
+    ],
+    "disclaimer": "教师观察仅用于受控研究和支持讨论，不作诊断、个体标签、学校比较或教育安置依据。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-teacher-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

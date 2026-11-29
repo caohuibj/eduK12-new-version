@@ -3,7 +3,7 @@ import AdminContentPermissions from '../../admin/AdminContentPermissions'
 import StandardOnboardingStatus from './StandardOnboardingStatus'
 import {EntryAdmissionChoices,type StandardCombinationEntryAdmissionProduct} from '../../components/scale-governance/EntryAdmissionChoices'
 import GovernedToolsWorkspace from './GovernedToolsWorkspace'
-import {useCallback,useEffect,useRef,useState,type ReactNode} from 'react'
+import {lazy,Suspense,useCallback,useEffect,useRef,useState,type ReactNode} from 'react'
 import {BookOpen,ChevronDown,RefreshCw,ShieldCheck,FlaskConical,Archive} from 'lucide-react'
 import ToolManagementDesign from './ToolManagementDesign'
 import AdminStepUp from '../../admin/AdminStepUp'
@@ -14,6 +14,7 @@ import CatalogClassificationTags from '../../components/scale-governance/Catalog
 import LibraryPreflightPanel from '../../components/scale-governance/LibraryPreflightPanel'
 import StandardDelegationPanel,{type StandardDelegationTarget} from './StandardDelegationPanel'
 import StandardEntryAssignmentLinks from './StandardEntryAssignmentLinks'
+const ScaleCatalogWorkspace = lazy(() => import('../../admin/scale-catalog/ScaleCatalogWorkspace'))
 const labels:Record<Axis,string>={CONTENT:'量表内容',PARAMETERS:'参数',REPORT:'文字报告'}
 const states:Record<string,string>={APPROVED:'已批准 · 待试运行',TRIAL_RUNNING:'自动试运行中',TRIAL_FAILED:'试运行未通过',ONLINE:'已上线',WITHDRAWN:'已停止新增使用'}
 const withdrawalEffect='撤下后，仅停止接受新被试入场。已入场的被试仍可在原完成期限内按原冻结版本继续作答并提交。'
@@ -29,14 +30,14 @@ const versionLabel=(part:VersionPart)=>{
  const title=(part.reference as {metadata?:{reportVariant?:{title?:unknown}}}|undefined)?.metadata?.reportVariant?.title
  return part.axis==='REPORT'&&part.payload!==null?`${typeof title==='string'?title:'标准版'} · ${part.version}`:part.version
 }
-export default function StandardTripletWorkspace({authored,actorId}:{authored:ReactNode;actorId?:string}){
+export default function StandardTripletWorkspace({authored,actorId,initialView='standard'}:{authored:ReactNode;actorId?:string;initialView?:'catalog'|'standard'}){
  const [revisionSource,setRevisionSource]=useState<{releaseId:string;combinationHash:string}|null>(null)
  const [intake,setIntake]=useState<{target:StandardOnboardingTarget;workspace:'import'|'drafts'}|null>(null)
  const [combinationTarget,setCombinationTarget]=useState<StandardOnboardingTarget|null>(null)
  const [delegation,setDelegation]=useState<{catalogKey:string;releaseId:string;location:'current'|'history'}|null>(null)
  const [focusedDelegation,setFocusedDelegation]=useState<StandardDelegationTarget|null>(null)
  const [publishedAssignment,setPublishedAssignment]=useState<StandardDelegationTarget|null>(null)
- const [view,setView]=useState<'standard'|'authored'|'management'|'governed'|'onboarding'|'components'|'grants'>('standard'),[page,setPage]=useState(1),[more,setMore]=useState(false)
+ const [view,setView]=useState<'catalog'|'standard'|'authored'|'management'|'governed'|'onboarding'|'components'|'grants'>(initialView),[page,setPage]=useState(1),[more,setMore]=useState(false)
  const [rows,setRows]=useState<StandardItem[]>([]),[loading,setLoading]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('')
  const [filters,setFilters]=useState<CatalogFilters>(EMPTY_CATALOG_FILTERS),[appliedFilters,setAppliedFilters]=useState<CatalogFilters>(EMPTY_CATALOG_FILTERS),[tagFacets,setTagFacets]=useState<CatalogTagFacets>(EMPTY_CATALOG_FACETS)
  const [entryProducts,setEntryProducts]=useState<Record<string,StandardCombinationEntryAdmissionProduct[]>>({})
@@ -47,11 +48,16 @@ export default function StandardTripletWorkspace({authored,actorId}:{authored:Re
  const [detail,setDetail]=useState<Record<string,StandardDetail>>({}),[selection,setSelection]=useState<Record<string,Selection>>({}),[preview,setPreview]=useState<Record<string,StandardPreview>>({}),[reason,setReason]=useState('')
  const refresh=useCallback(async()=>{
   const version=++requestVersion.current;setLoading(true);setError('')
-  try{const r=await api<CatalogDiscoveryPage<StandardItem>>('/catalog?'+catalogQuery(page,appliedFilters));if(version!==requestVersion.current)return;setRows(r.list);setMore(r.hasMore);setTagFacets(r.tagFacets??EMPTY_CATALOG_FACETS);return r.list}
+  try{
+   const query=new URLSearchParams(catalogQuery(page,appliedFilters))
+   if(combinationTarget){query.set('exactToolKey',combinationTarget.instrumentKey);query.set('exactInstrumentVersion',combinationTarget.instrumentVersion)}
+   const r=await api<CatalogDiscoveryPage<StandardItem>>('/catalog?'+query);if(version!==requestVersion.current)return;setRows(r.list);setMore(r.hasMore);setTagFacets(r.tagFacets??EMPTY_CATALOG_FACETS);return r.list}
   catch(e){if(version===requestVersion.current){setRows([]);setMore(false);setError(e instanceof Error?e.message:'读取失败')}}
   finally{if(version===requestVersion.current)setLoading(false)}
- },[page,appliedFilters])
- useEffect(()=>{void refresh();return invalidateCatalog},[refresh,invalidateCatalog])
+ },[page,appliedFilters,combinationTarget])
+ const browsingCatalog = view === 'catalog'
+ const viewingVersions = view === 'standard'
+ useEffect(()=>{if(viewingVersions)void refresh();return invalidateCatalog},[refresh,invalidateCatalog,viewingVersions])
  const applyFilters=(next:CatalogFilters)=>{invalidateCatalog();setCombinationTarget(null);setAppliedFilters({...next,keyword:next.keyword.trim()});setPage(1)}
  const key=(r:StandardItem)=>r.toolKey+'@'+r.instrumentVersion
  const inspect=async(r:StandardItem)=>{
@@ -98,29 +104,30 @@ export default function StandardTripletWorkspace({authored,actorId}:{authored:Re
  })
  const openIntake=(target:StandardOnboardingTarget,workspace:'import'|'drafts')=>{setRevisionSource(null);setIntake({target,workspace});setView('components')}
  const findCombination=(target:StandardOnboardingTarget)=>{
-  const next={...EMPTY_CATALOG_FILTERS,keyword:target.instrumentKey}
-  setFilters(next);applyFilters(next);setCombinationTarget(target);setView('standard')
+  const next={...EMPTY_CATALOG_FILTERS}
+  setRows([]);setMore(false);setFilters(next);applyFilters(next);setCombinationTarget(target);setView('standard')
  }
  const matchesTarget=(r:StandardItem)=>combinationTarget?.instrumentKey===r.toolKey&&combinationTarget.instrumentVersion===r.instrumentVersion
  const openPublishedDelegation=(target:StandardDelegationTarget)=>{setDelegation(null);setFocusedDelegation(target);setPublishedAssignment(null);setView('standard')}
  const delegationButton=(r:StandardItem,state:StandardState,location:'current'|'history')=>actorId&&['ONLINE','WITHDRAWN'].includes(state.state)?<>
-  <button type="button" disabled={busy} onClick={()=>{setFocusedDelegation(null);setDelegation({catalogKey:key(r),releaseId:state.id,location})}}>{state.state==='ONLINE'?'分配权限':'管理原委托'}</button>
-  {state.state==='ONLINE'&&<StandardEntryAssignmentLinks toolKey={r.toolKey} releaseId={state.id}/>}
+  <button type="button" disabled={busy} onClick={()=>{setFocusedDelegation(null);setDelegation({catalogKey:key(r),releaseId:state.id,location})}}>{state.state==='WITHDRAWN'?'管理原委托':state.entries && !state.entries.some(product=>product==='SCHOOL'||product==='TEACHER')?'查看原教育入口委托':'分配权限'}</button>
+  {state.state==='ONLINE'&&<StandardEntryAssignmentLinks toolKey={r.toolKey} releaseId={state.id} entries={state.entries}/>}
  </>:null
  const delegationPanel=(r:StandardItem,state:StandardState,location:'current'|'history')=>{
   if(!actorId||delegation?.catalogKey!==key(r)||delegation.releaseId!==state.id||delegation.location!==location)return null
   const mapping=detail[key(r)]?.versionMappings?.find(value=>value.identity.releaseId===state.id)
   const contentVersion=mapping?.axes?.CONTENT?.sourceVersion??detail[key(r)]?.available.find(part=>part.axis==='CONTENT'&&part.hash===state.versions?.CONTENT?.hash)?.sourceVersion??r.instrumentVersion
-  return <StandardDelegationPanel key={actorId+':'+state.id} actorId={actorId} combination={{id:state.id,title:r.title,instrumentVersion:contentVersion,contentVersion:state.versions?.CONTENT?.version??'待核对',parametersVersion:state.versions?.PARAMETERS?.version??'待核对',reportVersion:state.versions?.REPORT?.version??'待核对'}} onClose={()=>setDelegation(null)}/>
+  return <StandardDelegationPanel key={actorId+':'+state.id} actorId={actorId} initialProduct={state.entries?.includes('TEACHER')&&!state.entries.includes('SCHOOL')?'TEACHER':'SCHOOL'} combination={{id:state.id,title:r.title,instrumentVersion:contentVersion,contentVersion:state.versions?.CONTENT?.version??'待核对',parametersVersion:state.versions?.PARAMETERS?.version??'待核对',reportVersion:state.versions?.REPORT?.version??'待核对'}} onClose={()=>setDelegation(null)}/>
  }
  return <div className="system-page system-standard-workspace">
- <header className="sys-heading"><div><p className="system-eyebrow">版本审核 · 自动试运行</p><h1>工具库治理</h1><p>核对内容及可选参数、报告。系统管理员批准后自动试运行，通过才上线。</p></div>{view==='standard'&&<button disabled={loading||busy} onClick={()=>void refreshCatalogAndHistory()}><RefreshCw size={16}/>刷新</button>}</header>
- <nav className="sys-view-tabs" aria-label="工具类型"><button aria-pressed={view==='standard'} onClick={()=>setView('standard')}><BookOpen size={16}/>标准量表</button><button aria-pressed={view==='components'} onClick={()=>{setIntake(null);setView('components')}}>批量导入与草稿</button><button aria-pressed={view==='grants'} onClick={()=>setView('grants')}>精确授权</button><button aria-pressed={view==='onboarding'} onClick={()=>setView('onboarding')}><ShieldCheck size={16}/>接入状态</button><button aria-pressed={view==='authored'} onClick={()=>setView('authored')}><Archive size={16}/>自编工具入库</button><button aria-pressed={view==='governed'} onClick={()=>setView('governed')}><BookOpen size={16}/>其他工具与组合</button><button aria-pressed={view==='management'} onClick={()=>setView('management')}><ShieldCheck size={16}/>权限与授权</button></nav>
- {view==='components'?(actorId?<ScaleComponentManager key={actorId} actorId={actorId} initialCombination={revisionSource} initialIntake={intake} onAssign={openPublishedDelegation}/>:<p>需要系统管理员会话。</p>):view==='grants'?(actorId?<section className="sys-panel"><h2>现有精确内容授权</h2><p>发布时批准业务入口；下方复用既有精确版本委托。使用权仍由现有入口管理或委托服务签发，不因导入自动授予。</p><AdminContentPermissions actorId={actorId}/></section>:<p>需要系统管理员会话。</p>):view==='onboarding'?<StandardOnboardingStatus onOpenWorkspace={actorId?openIntake:undefined} onFindCombination={findCombination}/>:view==='governed'?<GovernedToolsWorkspace/>:view==='management'?<ToolManagementDesign/>:view==='authored'?authored:<>{error&&<p role="alert" className="sys-message sys-error">{error}</p>}{notice&&<p role="status" className="sys-message">{notice}</p>}{busy&&<p role="status" className="sys-message">正在核对版本或执行隔离试运行，请保留当前页面。评分、报告、数据库提交及回读全部成功后才会上线。</p>}
+ <header className="sys-heading"><div><p className="system-eyebrow">{browsingCatalog?'系统管理':'版本审核 · 自动试运行'}</p><h1>工具库治理</h1><p>{browsingCatalog?'按测量内容查找量表，核对题本版本与可用入口。':'核对内容及可选参数、报告。系统管理员批准后自动试运行，通过才上线。'}</p></div>{view==='standard'&&<button disabled={loading||busy} onClick={()=>void refreshCatalogAndHistory()}><RefreshCw size={16}/>刷新</button>}</header>
+ <nav className="sys-view-tabs" aria-label="工具类型"><button type="button" aria-pressed={browsingCatalog} onClick={()=>setView('catalog')}><BookOpen size={16}/>量表目录</button><button aria-pressed={view==='standard'} onClick={()=>setView('standard')}><BookOpen size={16}/>标准量表版本治理</button><button aria-pressed={view==='components'} onClick={()=>{setIntake(null);setView('components')}}>批量导入与草稿</button><button aria-pressed={view==='grants'} onClick={()=>setView('grants')}>精确授权</button><button aria-pressed={view==='onboarding'} onClick={()=>setView('onboarding')}><ShieldCheck size={16}/>接入状态</button><button aria-pressed={view==='authored'} onClick={()=>setView('authored')}><Archive size={16}/>自编工具入库</button><button aria-pressed={view==='governed'} onClick={()=>setView('governed')}><BookOpen size={16}/>其他工具与组合</button><button aria-pressed={view==='management'} onClick={()=>setView('management')}><ShieldCheck size={16}/>权限与授权</button></nav>
+ {actorId && (initialView==='catalog'||browsingCatalog) && <div hidden={!browsingCatalog}><Suspense fallback={<p role="status">正在打开量表目录…</p>}><ScaleCatalogWorkspace active={browsingCatalog} actorId={actorId} onOpenGovernance={target=>findCombination({instrumentKey:target.toolKey,instrumentVersion:target.instrumentVersion,name:target.title})}/></Suspense></div>}
+ {view==='catalog'?null:view==='components'?(actorId?<ScaleComponentManager key={actorId} actorId={actorId} initialCombination={revisionSource} initialIntake={intake} onAssign={openPublishedDelegation}/>:<p>需要系统管理员会话。</p>):view==='grants'?(actorId?<section className="sys-panel"><h2>现有精确内容授权</h2><p>发布时批准业务入口；下方复用既有精确版本委托。使用权仍由现有入口管理或委托服务签发，不因导入自动授予。</p><AdminContentPermissions actorId={actorId}/></section>:<p>需要系统管理员会话。</p>):view==='onboarding'?<StandardOnboardingStatus onOpenWorkspace={actorId?openIntake:undefined} onFindCombination={findCombination}/>:view==='governed'?<GovernedToolsWorkspace/>:view==='management'?<ToolManagementDesign/>:view==='authored'?authored:<>{error&&<p role="alert" className="sys-message sys-error">{error}</p>}{notice&&<p role="status" className="sys-message">{notice}</p>}{busy&&<p role="status" className="sys-message">正在核对版本或执行隔离试运行，请保留当前页面。评分、报告、数据库提交及回读全部成功后才会上线。</p>}
  {actorId&&publishedAssignment&&<button type="button" disabled={busy} onClick={()=>openPublishedDelegation(publishedAssignment)}>去分配</button>}
  {actorId&&focusedDelegation&&<div className="sys-panel"><StandardDelegationPanel key={actorId+':'+focusedDelegation.combination.id}
   actorId={actorId} combination={focusedDelegation.combination} initialProduct={focusedDelegation.product} onClose={()=>setFocusedDelegation(null)}/></div>}
- <div className="sys-workspace"><div className="sys-content"><section className="sys-panel"><div className="sys-section-heading"><div><h2>标准量表</h2><p>每份版本独立保留；未审核工具不会因本次改造自动上线。</p></div><span className="sys-badge">第 {page} 页</span></div><CatalogDiscoveryFilters filters={filters} facets={tagFacets} onChange={setFilters} onApply={applyFilters} disabled={busy}/>
+ <div className="sys-workspace"><div className="sys-content"><section className="sys-panel"><div className="sys-section-heading"><div><h2>标准量表</h2><p>按精确题本核对内容、参数、报告和审批历史。</p></div><span className="sys-badge">第 {page} 页</span></div><CatalogDiscoveryFilters filters={filters} facets={tagFacets} onChange={setFilters} onApply={applyFilters} disabled={busy}/>
  {loading&&<p role="status">正在读取版本状态…</p>}
  {combinationTarget&&!loading&&<p role="status">目标题本 {combinationTarget.name} · {combinationTarget.instrumentVersion}{rows.some(matchesTarget)?'。':'，当前页未找到该版本。'}</p>}
  <div className="sys-records" aria-busy={loading}>{rows.map(r=>{

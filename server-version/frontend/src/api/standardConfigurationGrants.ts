@@ -74,7 +74,10 @@ export function sameStandardConfigurationOperation(actorId:string,pending:Standa
 }
 const base='/questionnaire-products'
 export const standardConfigurationGrantsApi={
-  catalog:(page=1,filters?:CatalogFilters)=>api.get<{page:number;hasMore:boolean;list:StandardConfigurationChoice[];tagFacets?:CatalogTagFacets}>(base+'/standard-combinations/catalog',{params:filters?Object.fromEntries(new URLSearchParams(catalogQuery(page,filters))):{page}}),
+  catalog:(page=1,filters?:CatalogFilters,target?:{toolKey:string;releaseId?:string})=>
+    api.get<{page:number;hasMore:boolean;list:StandardConfigurationChoice[];tagFacets?:CatalogTagFacets}>(base+'/standard-combinations/catalog',{
+      params:{...(target?.releaseId?{page:1}:filters?Object.fromEntries(new URLSearchParams(catalogQuery(page,filters))):{page}),...target},
+    }),
   grants:(id:string,query:{page?:number;userId?:string}={})=>api.get<{page:number;hasMore:boolean;list:StandardConfigurationUse[]}>(base+'/standard-combinations/'+encodeURIComponent(id)+'/use-grants',{params:{page:1,...query}}),
   issue:(choice:Pick<StandardConfigurationChoice,'id'|'combinationHash'>,input:{requestId:string;userId:string;configurationName?:string;expectedUseVersion?:number;expectedUseId?:string;replaces?:StandardConfigurationReplacement})=>
     api.post<StandardConfigurationIssueResult>(base+'/standard-combinations/'+encodeURIComponent(choice.id)+'/use-grants',{

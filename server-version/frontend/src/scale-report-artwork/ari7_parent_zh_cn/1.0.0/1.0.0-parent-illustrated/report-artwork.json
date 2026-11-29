@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "ari7_parent_zh_cn/1.0.0/1.0.0-parent-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 640,
+    "alt": "和孩子一起回顾一次经历。依次回想发生了什么事、情绪持续了多久、什么帮助孩子缓下来。"
+  },
+  "bands": []
+}

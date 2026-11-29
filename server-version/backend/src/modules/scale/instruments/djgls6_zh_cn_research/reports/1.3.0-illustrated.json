@@ -1,0 +1,162 @@
+{
+  "toolKey": "djgls6_zh_cn_research",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "none-v1",
+  "version": "1.3.0-illustrated",
+  "title": "我想要怎样的陪伴与支持",
+  "report": {
+    "reportVersion": "1.3.0-illustrated",
+    "artworkKey": "djgls6_zh_cn_research/1.1.0/1.3.0-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "primaryScoreKeys": [
+      "loneliness"
+    ],
+    "scoreOrder": [
+      "loneliness",
+      "emotional",
+      "social"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "loneliness",
+        "scoreLabel": "联结不足感受总分（0–6）",
+        "headline": "联结不足感受总分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "总分反映这次回答中出现的联结不足线索。无论日常见到多少人，希望有人理解或可以依靠都是常见的需要。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "回想你最近更想要哪一种支持。先选择一个对你可行的小动作，例如约一位信任的人见面聊近况。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "emotional",
+        "scoreLabel": "亲近与陪伴不足（0–3）",
+        "headline": "亲近与陪伴不足",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这三题关注亲近、陪伴和被接纳的感受。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "想想有没有一位你觉得可以谈心的人，或一种让你感到被理解的相处方式。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "social",
+        "scoreLabel": "可依靠的联结不足（0–3）",
+        "headline": "可依靠的联结不足",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这三题关注在需要时有没有可以信任、依靠的人。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "可以从熟悉的人或稳定参与的活动里，试着找一种你愿意建立或保持的联系。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "适用于成年本人非商业研究。当前为独立简体研究译稿，与香港老年验证版本分开记录。",
+      "按作者的两组各三题折算为0或1，合计0–6。三档响应的中间选项对每道题均记1。对应题组有缺答时分数留空。",
+      "报告未设等级、地区常模或诊断界值。"
+    ],
+    "disclaimer": "结果帮助你理解当前的联结需要。关系、环境和生活变动都可能影响这次回答。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.3.0-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": false,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": false,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "scoreDerivedLabels": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "scoreDerivedLabels": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  },
+  "template": {
+    "title": "我想要怎样的陪伴与支持",
+    "artworkKey": "djgls6_zh_cn_research/1.1.0/1.3.0-illustrated",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "loneliness",
+        "label": "联结不足感受总分（0–6）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "总分反映这次回答中出现的联结不足线索。无论日常见到多少人，希望有人理解或可以依靠都是常见的需要。\n回想你最近更想要哪一种支持。先选择一个对你可行的小动作，例如约一位信任的人见面聊近况。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "emotional",
+        "label": "亲近与陪伴不足（0–3）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这三题关注亲近、陪伴和被接纳的感受。\n想想有没有一位你觉得可以谈心的人，或一种让你感到被理解的相处方式。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "social",
+        "label": "可依靠的联结不足（0–3）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这三题关注在需要时有没有可以信任、依靠的人。\n可以从熟悉的人或稳定参与的活动里，试着找一种你愿意建立或保持的联系。"
+      }
+    ],
+    "limitations": [
+      "适用于成年本人非商业研究。当前为独立简体研究译稿，与香港老年验证版本分开记录。",
+      "按作者的两组各三题折算为0或1，合计0–6。三档响应的中间选项对每道题均记1。对应题组有缺答时分数留空。",
+      "报告未设等级、地区常模或诊断界值。"
+    ],
+    "disclaimer": "结果帮助你理解当前的联结需要。关系、环境和生活变动都可能影响这次回答。"
+  }
+}

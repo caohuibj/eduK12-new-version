@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "nasa_tlx_raw6_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "回看完成任务的代价。哪一方面最费力；时间节奏和任务要求怎样影响你；再做一次时你会调整什么。"
+  },
+  "bands": []
+}

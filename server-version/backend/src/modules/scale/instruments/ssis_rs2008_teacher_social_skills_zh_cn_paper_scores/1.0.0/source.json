@@ -1,0 +1,1771 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "ssis_rs2008_teacher_social_skills_zh_cn_paper_scores",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 2,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "SSIS-RS 2008 教师社交技能域｜已评分记录转录",
+      "abbreviation": "SSIS-RS 教师既有评分",
+      "instrumentFamily": "Social Skills Improvement System Rating Scales"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [
+        "TEACHER_OBSERVATION"
+      ],
+      "constructDefinition": "转录正式教师社交技能域的七个分项和总原始分，用于合规研究复核。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "play"
+      ]
+    },
+    "population": {
+      "respondentTypes": [
+        "TEACHER"
+      ],
+      "developmentalEvidence": "PARTIAL",
+      "populationNotes": "适用于3–5岁儿童获准的正式教师评分记录。独立完成教师纸本后由研究人员转录，教师版工具族年龄不能扩大本草稿范围。",
+      "minAge": 3,
+      "maxAge": 5
+    },
+    "administration": {
+      "itemCount": 8,
+      "estimatedMinutes": 3,
+      "administrationModes": [
+        "PAPER"
+      ],
+      "timeFrame": "按原评分材料记录的时段和评定日期",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "仅由获准的研究人员填写。请先核对原报告的工具版次、答题人和评定日期，再转录正式评分记录中的原始分。缺少分数的字段保留空白。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "仅转录有效正式评分记录。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ssis-teacher-preschool-cn",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "population": "中国幼儿园教师评定3–5岁儿童",
+        "studyDesign": "中国样本心理测量研究",
+        "rating": "MIXED",
+        "citation": "10.1002/pits.22193",
+        "url": "https://doi.org/10.1002/pits.22193",
+        "doi": "10.1002/pits.22193",
+        "notes": "研究纳入超过4000名中国3–5岁儿童。此证据限学前教师社交技能域；如本地实际使用稿不同，需再确证对应。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "ssis_rs2008_teacher_social_skills_zh_cn_paper_scores-v1",
+    "requiredRightsActions": [
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "Pearson专有工具。原问卷应采购自官方渠道并由具备相应资格者按正式资料评分。研究平台复制、修改或翻译须书面许可，使用机器转录及展示既有原始分另核适用权限。https://www.pearsonclinical.asia/research/research-permissions-and-licensing.html"
+    ]
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.pearsonassessments.com/en-us/Store/Professional-Assessments/Behavior/Social-Skills-Improvement-System-SSIS-Rating-Scales/p/100000322",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "独立撰写的简中评分结果转录字段与描述，没有题干、响应或常模表。仅抄录经许可的2008教师版正式评分记录。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "ssis_rs2008_teacher_social_skills_zh_cn_paper_scores-v1",
+    "respondentTypes": [
+      "TEACHER"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 36,
+        "maxExclusive": 72
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "text": "仅由获准的研究人员填写。请先核对原报告的工具版次、答题人和评定日期，再转录正式评分记录中的原始分。缺少分数的字段保留空白。",
+    "source": "https://www.pearsonassessments.com/en-us/Store/Professional-Assessments/Behavior/Social-Skills-Improvement-System-SSIS-Rating-Scales/p/100000322；平台独立填写说明。"
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "ssis_rs2008_teacher_social_skills_zh_cn_paper_scores-v1",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "teacher_observer",
+      "source": {
+        "title": "SSIS-RS 2008 教师社交技能域｜已评分记录转录",
+        "url": "https://www.pearsonassessments.com/en-us/Store/Professional-Assessments/Behavior/Social-Skills-Improvement-System-SSIS-Rating-Scales/p/100000322",
+        "citation": "Gresham & Elliott (2008). Social Skills Improvement System Rating Scales. Pearson 2008教师版正式材料。"
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "Pearson专有工具。原问卷应采购自官方渠道并由具备相应资格者按正式资料评分。研究平台复制、修改或翻译须书面许可，使用机器转录及展示既有原始分另核适用权限。https://www.pearsonclinical.asia/research/research-permissions-and-licensing.html"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "raw_0_138",
+          "options": [
+            {
+              "value": "0",
+              "label": "0",
+              "score": 0
+            },
+            {
+              "value": "1",
+              "label": "1",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "2",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "3",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "4",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "6",
+              "score": 6
+            },
+            {
+              "value": "7",
+              "label": "7",
+              "score": 7
+            },
+            {
+              "value": "8",
+              "label": "8",
+              "score": 8
+            },
+            {
+              "value": "9",
+              "label": "9",
+              "score": 9
+            },
+            {
+              "value": "10",
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": "11",
+              "label": "11",
+              "score": 11
+            },
+            {
+              "value": "12",
+              "label": "12",
+              "score": 12
+            },
+            {
+              "value": "13",
+              "label": "13",
+              "score": 13
+            },
+            {
+              "value": "14",
+              "label": "14",
+              "score": 14
+            },
+            {
+              "value": "15",
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": "16",
+              "label": "16",
+              "score": 16
+            },
+            {
+              "value": "17",
+              "label": "17",
+              "score": 17
+            },
+            {
+              "value": "18",
+              "label": "18",
+              "score": 18
+            },
+            {
+              "value": "19",
+              "label": "19",
+              "score": 19
+            },
+            {
+              "value": "20",
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": "21",
+              "label": "21",
+              "score": 21
+            },
+            {
+              "value": "22",
+              "label": "22",
+              "score": 22
+            },
+            {
+              "value": "23",
+              "label": "23",
+              "score": 23
+            },
+            {
+              "value": "24",
+              "label": "24",
+              "score": 24
+            },
+            {
+              "value": "25",
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": "26",
+              "label": "26",
+              "score": 26
+            },
+            {
+              "value": "27",
+              "label": "27",
+              "score": 27
+            },
+            {
+              "value": "28",
+              "label": "28",
+              "score": 28
+            },
+            {
+              "value": "29",
+              "label": "29",
+              "score": 29
+            },
+            {
+              "value": "30",
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": "31",
+              "label": "31",
+              "score": 31
+            },
+            {
+              "value": "32",
+              "label": "32",
+              "score": 32
+            },
+            {
+              "value": "33",
+              "label": "33",
+              "score": 33
+            },
+            {
+              "value": "34",
+              "label": "34",
+              "score": 34
+            },
+            {
+              "value": "35",
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": "36",
+              "label": "36",
+              "score": 36
+            },
+            {
+              "value": "37",
+              "label": "37",
+              "score": 37
+            },
+            {
+              "value": "38",
+              "label": "38",
+              "score": 38
+            },
+            {
+              "value": "39",
+              "label": "39",
+              "score": 39
+            },
+            {
+              "value": "40",
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": "41",
+              "label": "41",
+              "score": 41
+            },
+            {
+              "value": "42",
+              "label": "42",
+              "score": 42
+            },
+            {
+              "value": "43",
+              "label": "43",
+              "score": 43
+            },
+            {
+              "value": "44",
+              "label": "44",
+              "score": 44
+            },
+            {
+              "value": "45",
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": "46",
+              "label": "46",
+              "score": 46
+            },
+            {
+              "value": "47",
+              "label": "47",
+              "score": 47
+            },
+            {
+              "value": "48",
+              "label": "48",
+              "score": 48
+            },
+            {
+              "value": "49",
+              "label": "49",
+              "score": 49
+            },
+            {
+              "value": "50",
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": "51",
+              "label": "51",
+              "score": 51
+            },
+            {
+              "value": "52",
+              "label": "52",
+              "score": 52
+            },
+            {
+              "value": "53",
+              "label": "53",
+              "score": 53
+            },
+            {
+              "value": "54",
+              "label": "54",
+              "score": 54
+            },
+            {
+              "value": "55",
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": "56",
+              "label": "56",
+              "score": 56
+            },
+            {
+              "value": "57",
+              "label": "57",
+              "score": 57
+            },
+            {
+              "value": "58",
+              "label": "58",
+              "score": 58
+            },
+            {
+              "value": "59",
+              "label": "59",
+              "score": 59
+            },
+            {
+              "value": "60",
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": "61",
+              "label": "61",
+              "score": 61
+            },
+            {
+              "value": "62",
+              "label": "62",
+              "score": 62
+            },
+            {
+              "value": "63",
+              "label": "63",
+              "score": 63
+            },
+            {
+              "value": "64",
+              "label": "64",
+              "score": 64
+            },
+            {
+              "value": "65",
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": "66",
+              "label": "66",
+              "score": 66
+            },
+            {
+              "value": "67",
+              "label": "67",
+              "score": 67
+            },
+            {
+              "value": "68",
+              "label": "68",
+              "score": 68
+            },
+            {
+              "value": "69",
+              "label": "69",
+              "score": 69
+            },
+            {
+              "value": "70",
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": "71",
+              "label": "71",
+              "score": 71
+            },
+            {
+              "value": "72",
+              "label": "72",
+              "score": 72
+            },
+            {
+              "value": "73",
+              "label": "73",
+              "score": 73
+            },
+            {
+              "value": "74",
+              "label": "74",
+              "score": 74
+            },
+            {
+              "value": "75",
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": "76",
+              "label": "76",
+              "score": 76
+            },
+            {
+              "value": "77",
+              "label": "77",
+              "score": 77
+            },
+            {
+              "value": "78",
+              "label": "78",
+              "score": 78
+            },
+            {
+              "value": "79",
+              "label": "79",
+              "score": 79
+            },
+            {
+              "value": "80",
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": "81",
+              "label": "81",
+              "score": 81
+            },
+            {
+              "value": "82",
+              "label": "82",
+              "score": 82
+            },
+            {
+              "value": "83",
+              "label": "83",
+              "score": 83
+            },
+            {
+              "value": "84",
+              "label": "84",
+              "score": 84
+            },
+            {
+              "value": "85",
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": "86",
+              "label": "86",
+              "score": 86
+            },
+            {
+              "value": "87",
+              "label": "87",
+              "score": 87
+            },
+            {
+              "value": "88",
+              "label": "88",
+              "score": 88
+            },
+            {
+              "value": "89",
+              "label": "89",
+              "score": 89
+            },
+            {
+              "value": "90",
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": "91",
+              "label": "91",
+              "score": 91
+            },
+            {
+              "value": "92",
+              "label": "92",
+              "score": 92
+            },
+            {
+              "value": "93",
+              "label": "93",
+              "score": 93
+            },
+            {
+              "value": "94",
+              "label": "94",
+              "score": 94
+            },
+            {
+              "value": "95",
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": "96",
+              "label": "96",
+              "score": 96
+            },
+            {
+              "value": "97",
+              "label": "97",
+              "score": 97
+            },
+            {
+              "value": "98",
+              "label": "98",
+              "score": 98
+            },
+            {
+              "value": "99",
+              "label": "99",
+              "score": 99
+            },
+            {
+              "value": "100",
+              "label": "100",
+              "score": 100
+            },
+            {
+              "value": "101",
+              "label": "101",
+              "score": 101
+            },
+            {
+              "value": "102",
+              "label": "102",
+              "score": 102
+            },
+            {
+              "value": "103",
+              "label": "103",
+              "score": 103
+            },
+            {
+              "value": "104",
+              "label": "104",
+              "score": 104
+            },
+            {
+              "value": "105",
+              "label": "105",
+              "score": 105
+            },
+            {
+              "value": "106",
+              "label": "106",
+              "score": 106
+            },
+            {
+              "value": "107",
+              "label": "107",
+              "score": 107
+            },
+            {
+              "value": "108",
+              "label": "108",
+              "score": 108
+            },
+            {
+              "value": "109",
+              "label": "109",
+              "score": 109
+            },
+            {
+              "value": "110",
+              "label": "110",
+              "score": 110
+            },
+            {
+              "value": "111",
+              "label": "111",
+              "score": 111
+            },
+            {
+              "value": "112",
+              "label": "112",
+              "score": 112
+            },
+            {
+              "value": "113",
+              "label": "113",
+              "score": 113
+            },
+            {
+              "value": "114",
+              "label": "114",
+              "score": 114
+            },
+            {
+              "value": "115",
+              "label": "115",
+              "score": 115
+            },
+            {
+              "value": "116",
+              "label": "116",
+              "score": 116
+            },
+            {
+              "value": "117",
+              "label": "117",
+              "score": 117
+            },
+            {
+              "value": "118",
+              "label": "118",
+              "score": 118
+            },
+            {
+              "value": "119",
+              "label": "119",
+              "score": 119
+            },
+            {
+              "value": "120",
+              "label": "120",
+              "score": 120
+            },
+            {
+              "value": "121",
+              "label": "121",
+              "score": 121
+            },
+            {
+              "value": "122",
+              "label": "122",
+              "score": 122
+            },
+            {
+              "value": "123",
+              "label": "123",
+              "score": 123
+            },
+            {
+              "value": "124",
+              "label": "124",
+              "score": 124
+            },
+            {
+              "value": "125",
+              "label": "125",
+              "score": 125
+            },
+            {
+              "value": "126",
+              "label": "126",
+              "score": 126
+            },
+            {
+              "value": "127",
+              "label": "127",
+              "score": 127
+            },
+            {
+              "value": "128",
+              "label": "128",
+              "score": 128
+            },
+            {
+              "value": "129",
+              "label": "129",
+              "score": 129
+            },
+            {
+              "value": "130",
+              "label": "130",
+              "score": 130
+            },
+            {
+              "value": "131",
+              "label": "131",
+              "score": 131
+            },
+            {
+              "value": "132",
+              "label": "132",
+              "score": 132
+            },
+            {
+              "value": "133",
+              "label": "133",
+              "score": 133
+            },
+            {
+              "value": "134",
+              "label": "134",
+              "score": 134
+            },
+            {
+              "value": "135",
+              "label": "135",
+              "score": 135
+            },
+            {
+              "value": "136",
+              "label": "136",
+              "score": 136
+            },
+            {
+              "value": "137",
+              "label": "137",
+              "score": 137
+            },
+            {
+              "value": "138",
+              "label": "138",
+              "score": 138
+            }
+          ]
+        },
+        {
+          "key": "raw_0_21",
+          "options": [
+            {
+              "value": "0",
+              "label": "0",
+              "score": 0
+            },
+            {
+              "value": "1",
+              "label": "1",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "2",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "3",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "4",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "6",
+              "score": 6
+            },
+            {
+              "value": "7",
+              "label": "7",
+              "score": 7
+            },
+            {
+              "value": "8",
+              "label": "8",
+              "score": 8
+            },
+            {
+              "value": "9",
+              "label": "9",
+              "score": 9
+            },
+            {
+              "value": "10",
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": "11",
+              "label": "11",
+              "score": 11
+            },
+            {
+              "value": "12",
+              "label": "12",
+              "score": 12
+            },
+            {
+              "value": "13",
+              "label": "13",
+              "score": 13
+            },
+            {
+              "value": "14",
+              "label": "14",
+              "score": 14
+            },
+            {
+              "value": "15",
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": "16",
+              "label": "16",
+              "score": 16
+            },
+            {
+              "value": "17",
+              "label": "17",
+              "score": 17
+            },
+            {
+              "value": "18",
+              "label": "18",
+              "score": 18
+            },
+            {
+              "value": "19",
+              "label": "19",
+              "score": 19
+            },
+            {
+              "value": "20",
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": "21",
+              "label": "21",
+              "score": 21
+            }
+          ]
+        },
+        {
+          "key": "raw_0_18",
+          "options": [
+            {
+              "value": "0",
+              "label": "0",
+              "score": 0
+            },
+            {
+              "value": "1",
+              "label": "1",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "2",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "3",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "4",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "6",
+              "score": 6
+            },
+            {
+              "value": "7",
+              "label": "7",
+              "score": 7
+            },
+            {
+              "value": "8",
+              "label": "8",
+              "score": 8
+            },
+            {
+              "value": "9",
+              "label": "9",
+              "score": 9
+            },
+            {
+              "value": "10",
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": "11",
+              "label": "11",
+              "score": 11
+            },
+            {
+              "value": "12",
+              "label": "12",
+              "score": 12
+            },
+            {
+              "value": "13",
+              "label": "13",
+              "score": 13
+            },
+            {
+              "value": "14",
+              "label": "14",
+              "score": 14
+            },
+            {
+              "value": "15",
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": "16",
+              "label": "16",
+              "score": 16
+            },
+            {
+              "value": "17",
+              "label": "17",
+              "score": 17
+            },
+            {
+              "value": "18",
+              "label": "18",
+              "score": 18
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "PAPER_SOCIAL_SKILLS_TOTAL",
+          "content": "社交技能总原始分（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 0,
+          "responseSetKey": "raw_0_138",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_COMMUNICATION",
+          "content": "沟通（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 1,
+          "responseSetKey": "raw_0_21",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_COOPERATION",
+          "content": "合作（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 2,
+          "responseSetKey": "raw_0_18",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_ASSERTION",
+          "content": "主动表达（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 3,
+          "responseSetKey": "raw_0_21",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_RESPONSIBILITY",
+          "content": "责任行为（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 4,
+          "responseSetKey": "raw_0_18",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_EMPATHY",
+          "content": "同理心（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "raw_0_18",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_ENGAGEMENT",
+          "content": "社交参与（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 6,
+          "responseSetKey": "raw_0_21",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_SELF_CONTROL",
+          "content": "自我控制（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 7,
+          "responseSetKey": "raw_0_21",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "PAPER_SOCIAL_SKILLS_TOTAL",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_COMMUNICATION",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_COOPERATION",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_ASSERTION",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_RESPONSIBILITY",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_EMPATHY",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_ENGAGEMENT",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_SELF_CONTROL",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "social_skills_total",
+            "type": "total",
+            "label": "社交技能总原始分",
+            "description": "概览同一正式教师计分表记录的社交技能频率和表现。现场、观察者和时点都会影响分数。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_SOCIAL_SKILLS_TOTAL",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "communication",
+            "type": "dimension",
+            "label": "沟通",
+            "description": "用于查看该教师观察到的回应、表达和日常交流表现。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_COMMUNICATION",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "cooperation",
+            "type": "dimension",
+            "label": "合作",
+            "description": "用于查看该教师观察到的配合共同任务和遵守活动规则的表现。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_COOPERATION",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "assertion",
+            "type": "dimension",
+            "label": "主动表达",
+            "description": "用于查看该教师观察到的发起互动、求助和表达需求的表现。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_ASSERTION",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "responsibility",
+            "type": "dimension",
+            "label": "责任行为",
+            "description": "用于查看该教师观察到的可靠性和对任务与他人的负责行为。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_RESPONSIBILITY",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "empathy",
+            "type": "dimension",
+            "label": "同理心",
+            "description": "用于查看该教师观察到的对他人情绪或需要的关心。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_EMPATHY",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "engagement",
+            "type": "dimension",
+            "label": "社交参与",
+            "description": "用于查看该教师观察到的加入互动或共同活动的表现。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_ENGAGEMENT",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "self_control",
+            "type": "dimension",
+            "label": "自我控制",
+            "description": "用于查看该教师观察到的控制冲动和处理冲突时的行为。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_SELF_CONTROL",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        }
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "ssis_rs2008_teacher_social_skills_zh_cn_paper_scores/1.0.0/1.0.0-researcher-descriptive",
+        "primaryScoreKeys": [
+          "social_skills_total"
+        ],
+        "scoreOrder": [
+          "social_skills_total",
+          "communication",
+          "cooperation",
+          "assertion",
+          "responsibility",
+          "empathy",
+          "engagement",
+          "self_control"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "social_skills_total",
+            "headline": "社交技能总原始分",
+            "scoreLabel": "社交技能总原始分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "概览同一正式教师计分表记录的社交技能频率和表现。现场、观察者和时点都会影响分数。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "communication",
+            "headline": "沟通",
+            "scoreLabel": "沟通",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于查看该教师观察到的回应、表达和日常交流表现。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "cooperation",
+            "headline": "合作",
+            "scoreLabel": "合作",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于查看该教师观察到的配合共同任务和遵守活动规则的表现。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "assertion",
+            "headline": "主动表达",
+            "scoreLabel": "主动表达",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于查看该教师观察到的发起互动、求助和表达需求的表现。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "responsibility",
+            "headline": "责任行为",
+            "scoreLabel": "责任行为",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于查看该教师观察到的可靠性和对任务与他人的负责行为。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "empathy",
+            "headline": "同理心",
+            "scoreLabel": "同理心",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于查看该教师观察到的对他人情绪或需要的关心。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "engagement",
+            "headline": "社交参与",
+            "scoreLabel": "社交参与",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于查看该教师观察到的加入互动或共同活动的表现。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "self_control",
+            "headline": "自我控制",
+            "scoreLabel": "自我控制",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于查看该教师观察到的控制冲动和处理冲突时的行为。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "原量表教师社会技能域含46题，本页只有八个录入字段。缺少的分数保留空白，不以0补齐。",
+          "分别抄录原始分。总分来自原报告，不在此处重算。百分位、等级、标准分和国外常模不录入。",
+          "中国3–5岁教师社交技能域研究支持相应场景。中国 SSIS-RS-C 另一篇家长研究不能作为教师同版证据。"
+        ],
+        "disclaimer": "此页面仅供研究人员转录和复核已评分记录。禁止据此做儿童诊断、教育安置、选拔或师生排名。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "TEACHER_REPORT",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      },
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "ssis_rs2008_teacher_social_skills_zh_cn_paper_scores",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "smallest-valid-recorded-values",
+        "answers": [
+          {
+            "itemCode": "PAPER_SOCIAL_SKILLS_TOTAL",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_COMMUNICATION",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_COOPERATION",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_ASSERTION",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_RESPONSIBILITY",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_EMPATHY",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_ENGAGEMENT",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_SELF_CONTROL",
+            "responseValue": "0"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "social_skills_total": 0,
+            "communication": 0,
+            "cooperation": 0,
+            "assertion": 0,
+            "responsibility": 0,
+            "empathy": 0,
+            "engagement": 0,
+            "self_control": 0
+          },
+          "totalScoreKeys": [
+            "social_skills_total",
+            "communication",
+            "cooperation",
+            "assertion",
+            "responsibility",
+            "empathy",
+            "engagement",
+            "self_control"
+          ]
+        }
+      },
+      {
+        "name": "representative-recorded-values",
+        "answers": [
+          {
+            "itemCode": "PAPER_SOCIAL_SKILLS_TOTAL",
+            "responseValue": "69"
+          },
+          {
+            "itemCode": "PAPER_COMMUNICATION",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_COOPERATION",
+            "responseValue": "9"
+          },
+          {
+            "itemCode": "PAPER_ASSERTION",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_RESPONSIBILITY",
+            "responseValue": "9"
+          },
+          {
+            "itemCode": "PAPER_EMPATHY",
+            "responseValue": "9"
+          },
+          {
+            "itemCode": "PAPER_ENGAGEMENT",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_SELF_CONTROL",
+            "responseValue": "10"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "social_skills_total": 69,
+            "communication": 10,
+            "cooperation": 9,
+            "assertion": 10,
+            "responsibility": 9,
+            "empathy": 9,
+            "engagement": 10,
+            "self_control": 10
+          },
+          "totalScoreKeys": [
+            "social_skills_total",
+            "communication",
+            "cooperation",
+            "assertion",
+            "responsibility",
+            "empathy",
+            "engagement",
+            "self_control"
+          ]
+        }
+      },
+      {
+        "name": "largest-valid-recorded-values",
+        "answers": [
+          {
+            "itemCode": "PAPER_SOCIAL_SKILLS_TOTAL",
+            "responseValue": "138"
+          },
+          {
+            "itemCode": "PAPER_COMMUNICATION",
+            "responseValue": "21"
+          },
+          {
+            "itemCode": "PAPER_COOPERATION",
+            "responseValue": "18"
+          },
+          {
+            "itemCode": "PAPER_ASSERTION",
+            "responseValue": "21"
+          },
+          {
+            "itemCode": "PAPER_RESPONSIBILITY",
+            "responseValue": "18"
+          },
+          {
+            "itemCode": "PAPER_EMPATHY",
+            "responseValue": "18"
+          },
+          {
+            "itemCode": "PAPER_ENGAGEMENT",
+            "responseValue": "21"
+          },
+          {
+            "itemCode": "PAPER_SELF_CONTROL",
+            "responseValue": "21"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "social_skills_total": 138,
+            "communication": 21,
+            "cooperation": 18,
+            "assertion": 21,
+            "responsibility": 18,
+            "empathy": 18,
+            "engagement": 21,
+            "self_control": 21
+          },
+          "totalScoreKeys": [
+            "social_skills_total",
+            "communication",
+            "cooperation",
+            "assertion",
+            "responsibility",
+            "empathy",
+            "engagement",
+            "self_control"
+          ]
+        }
+      },
+      {
+        "name": "missing-official-total-preserves-dimensions",
+        "answers": [
+          {
+            "itemCode": "PAPER_COMMUNICATION",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_COOPERATION",
+            "responseValue": "9"
+          },
+          {
+            "itemCode": "PAPER_ASSERTION",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_RESPONSIBILITY",
+            "responseValue": "9"
+          },
+          {
+            "itemCode": "PAPER_EMPATHY",
+            "responseValue": "9"
+          },
+          {
+            "itemCode": "PAPER_ENGAGEMENT",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_SELF_CONTROL",
+            "responseValue": "10"
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "social_skills_total": null,
+            "communication": 10,
+            "cooperation": 9,
+            "assertion": 10,
+            "responsibility": 9,
+            "empathy": 9,
+            "engagement": 10,
+            "self_control": 10
+          },
+          "totalScoreKeys": [
+            "social_skills_total",
+            "communication",
+            "cooperation",
+            "assertion",
+            "responsibility",
+            "empathy",
+            "engagement",
+            "self_control"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -10,6 +10,7 @@ import { SURVEY_NATIVE_SJT_PROTOCOL,SurveySituationalProtocolError } from './sit
 import {isGovernedSource} from './governed-tool.model'
 import {readGovernedSource} from './governed-tool.service'
 import {isSurveyStandardSource,readOnlineStandardSnapshot} from './standard-triplet.catalog'
+import type {StandardAssignmentTarget} from '../measurement-content/standard-assignment-target'
 import {canonicalScalePresentation} from './catalog-scale.presentation'
 import { Prisma, PrismaClient } from '@prisma/client'
 import { prisma } from '../../config/database'
@@ -346,15 +347,15 @@ async function readCatalogSourceSnapshot(input:{actorUserId:string;ref:CatalogSo
   return snapshot(ref,row!.title,definition,definition,definition,null,{organizationId:ref.organizationId,revision:row!.revision,definitionDigest:row!.definitionDigest,createdByUserId:row!.createdByUserId})
 }
 /** Administrative caller owns authorization; omitted kind selects Scale, never a cross-product scan. */
-export async function listCatalogSources(input:{actorUserId:string;kind?:SurveyKind;organizationId?:string;page?:number;limit?:number;query?:string;includeGoverned?:boolean;discovery?:CatalogDiscoveryFilters},db:Database=prisma):Promise<CatalogSourcePage>{
-  const kind=input.kind??'SCALE'
+export async function listCatalogSources(input:{actorUserId:string;kind?:SurveyKind;organizationId?:string;page?:number;limit?:number;query?:string;includeGoverned?:boolean;discovery?:CatalogDiscoveryFilters;standardTarget?:StandardAssignmentTarget},db:Database=prisma):Promise<CatalogSourcePage>{
+  const kind=input.kind??'SCALE',target=input.standardTarget
   if(kind==='SJT'&&db===prisma)return prisma.$transaction(tx=>listCatalogSources(input,tx))
-  const limit=Math.min(25,Math.max(1,Math.floor(input.limit||25))),page=Math.max(1,Math.floor(input.page||1))
+  const limit=Math.min(25,Math.max(1,Math.floor(input.limit||25))),page=target?.releaseId?1:Math.max(1,Math.floor(input.page||1))
   if(page>CATALOG_MAX_PAGE)throw new CatalogSourceError('SOURCE_CATALOG_PAGE_LIMIT_EXCEEDED',400)
   let offset=(page-1)*limit
   const query=input.query?.trim()??'',pattern='%'+query.replace(/[\\%_]/g,'\\$&')+'%',contains={contains:query,mode:'insensitive' as const}
   const take=limit+1,refs:Array<{ref:CatalogSourceRef;title:string}>=[]
-  const records=catalogDiscoveryRecords(),filters=input.discovery??{},sourceTags=new Map<string,CatalogClassificationTag[]>()
+  const records=catalogDiscoveryRecords(),filters=target?.releaseId?{}:input.discovery??{},sourceTags=new Map<string,CatalogClassificationTag[]>()
   const sourceFacetTags:CatalogClassificationTag[]=[]
   const tagsForRef=(ref:CatalogSourceRef)=>sourceTags.get(ref.sourceId+':'+ref.sourceVersion)??sourceTags.get(ref.sourceId)
   const profileHeaders=new Map<string,{available:boolean;reason:string|null}>()
@@ -379,12 +380,13 @@ export async function listCatalogSources(input:{actorUserId:string;kind?:SurveyK
       FROM survey_standard_releases t
       ${discoveryJoin(records,{kind:Prisma.sql`'SCALE'`,key:Prisma.sql`t.tool_key`,version:Prisma.sql`t.snapshot->>'instrumentVersion'`,metadata:Prisma.sql`t.snapshot#>'{parts,CONTENT,reference,metadata}'`,locale:Prisma.sql`t.snapshot#>>'{definition,versionAxes,locale}'`,engine:Prisma.sql`NULL`,scoring:Prisma.sql`NULL`})}
       WHERE ${input.includeGoverned!==false} AND t.state='ONLINE'
-       AND (${query}='' OR t.tool_key ILIKE ${pattern} OR t.snapshot->>'title' ILIKE ${pattern} OR t.combination_hash ILIKE ${pattern})
+       ${target?Prisma.sql`AND t.tool_key=${target.toolKey}`:Prisma.empty}
+       ${target?.releaseId?Prisma.sql`AND t.id=${target.releaseId}`:Prisma.sql`AND (${query}='' OR t.tool_key ILIKE ${pattern} OR t.snapshot->>'title' ILIKE ${pattern} OR t.combination_hash ILIKE ${pattern})`}
       UNION ALL
       SELECT 1,s.id,NULL,s.id,s.id,s.instrument_version,s.name,s.id,discovery.ids,discovery.terms,discovery.tags
       FROM scales s
       ${discoveryJoin(records,{kind:Prisma.sql`'SCALE'`,key:Prisma.sql`s.code`,version:Prisma.sql`s.instrument_version`,engine:Prisma.sql`NULL`,scoring:Prisma.sql`NULL`},Prisma.sql`to_jsonb(s.tags)`)}
-      WHERE s.status='PUBLISHED' AND s.instrument_class='STANDARD' AND s.standard_source_kind='CODE_PACKAGE'
+      WHERE ${!target} AND s.status='PUBLISHED' AND s.instrument_class='STANDARD' AND s.standard_source_kind='CODE_PACKAGE'
        AND (${query}='' OR s.name ILIKE ${pattern} OR s.code ILIKE ${pattern})
        AND NOT EXISTS(SELECT 1 FROM survey_standard_releases online WHERE ${input.includeGoverned!==false} AND online.state='ONLINE' AND online.tool_key=s.code)
       `,filters,text:[Prisma.sql`v.title`,Prisma.sql`v.sort_key`,Prisma.sql`v."sourceVersion"`],order:Prisma.sql`v.tier,v.sort_key,v.sort_date,v.sort_id`,limit:take,offset}))

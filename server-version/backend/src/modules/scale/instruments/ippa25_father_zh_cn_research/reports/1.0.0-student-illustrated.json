@@ -1,0 +1,112 @@
+{
+  "toolKey": "ippa25_father_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-student-illustrated",
+  "title": "IPPA·父亲｜和爸爸相处的时候",
+  "report": {
+    "reportVersion": "1.0.0-student-illustrated",
+    "artworkKey": "ippa25_father_zh_cn_research/1.0.0/1.0.0-student-illustrated",
+    "primaryScoreKeys": [
+      "attachment_total"
+    ],
+    "scoreOrder": [
+      "attachment_total"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "attachment_total",
+        "headline": "父亲相处体验总分",
+        "summary": "这个分数记下你这次怎样感受到和爸爸的相处。分数越高，表示你这次报告的信任、被理解或易于沟通的整体感受较多。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "父亲相处体验总分（25–125）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一次你愿意同爸爸说心里话的情形。也可以想一次不太容易开口的时候。如果想找支持，可以先挑一件愿意说的事，和你信任的人聊聊。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "只根据你自己对和爸爸相处的感受理解这份报告。不同人、不同情形的关系感受可以不同。",
+      "答完所有题才显示总分。一次回答不能说明关系会一直这样，也不能为你或别人贴上类型标签。",
+      "如果相处让你感到不安全，可以先找一位能帮你的可信成年人，不需要先去和对方解释。"
+    ],
+    "disclaimer": "这是根据这一次自评生成的研究试算结果。它可帮助回顾经历，不能用于诊断、排名或选拔。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-student-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  },
+  "template": {
+    "title": "IPPA·父亲｜和爸爸相处的时候",
+    "artworkKey": "ippa25_father_zh_cn_research/1.0.0/1.0.0-student-illustrated",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "attachment_total",
+        "label": "父亲相处体验总分（25–125）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这个分数记下你这次怎样感受到和爸爸的相处。分数越高，表示你这次报告的信任、被理解或易于沟通的整体感受较多。"
+      },
+      {
+        "type": "TEXT",
+        "text": "想一次你愿意同爸爸说心里话的情形。也可以想一次不太容易开口的时候。如果想找支持，可以先挑一件愿意说的事，和你信任的人聊聊。"
+      }
+    ],
+    "limitations": [
+      "只根据你自己对和爸爸相处的感受理解这份报告。不同人、不同情形的关系感受可以不同。",
+      "答完所有题才显示总分。一次回答不能说明关系会一直这样，也不能为你或别人贴上类型标签。",
+      "如果相处让你感到不安全，可以先找一位能帮你的可信成年人，不需要先去和对方解释。"
+    ],
+    "disclaimer": "这是根据这一次自评生成的研究试算结果。它可帮助回顾经历，不能用于诊断、排名或选拔。"
+  }
+}

@@ -1,0 +1,1830 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "csbsdp_itc_parent_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "婴幼儿沟通与象征行为检核表（CSBS DP，24题及家长关注项）",
+      "abbreviation": "CSBS DP ITC",
+      "instrumentFamily": "Communication and Symbolic Behavior Scales Developmental Profile: Infant-Toddler Checklist"
+    },
+    "construct": {
+      "primaryDomain": "PARENT_OBSERVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "婴幼儿以目光、手势、声音、词和物品进行沟通的行为。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "csbsdp"
+      ]
+    },
+    "population": {
+      "minAge": 0,
+      "maxAge": 2,
+      "populationNotes": "6–24月龄婴幼儿，由日常照顾者填写。",
+      "respondentTypes": [
+        "PARENT"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 25,
+      "estimatedMinutes": 6,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "目前或日常的典型表现",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "参照作者团队发布的繁体版及英文版重述，声母示例按普通话表达；保留24计分题和1个家长关注项。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "csbsdp_itc_parent_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Wetherby & Prizant (2001/2002). CSBS DP Infant–Toddler Checklist and Screening Cutoffs. 中文原译：林初穗，2006。",
+        "url": "https://firstwords.fsu.edu/pdf/CSBSDPI-TChcklstChina.pdf",
+        "locale": "zh-TW",
+        "territory": "US",
+        "population": "6–24月龄婴幼儿，由日常照顾者填写。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "参照作者团队发布的繁体版及英文版重述，声母示例按普通话表达；保留24计分题和1个家长关注项。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-TW",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://firstwords.fsu.edu/pdf/CSBSDPI-TChcklstChina.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "参照作者团队发布的繁体版及英文版重述，声母示例按普通话表达；保留24计分题和1个家长关注项。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请按你平时照顾孩子时看到的表现作答。拿不准时选择最接近的一项。并非每个月龄的孩子都已能做出表中的所有行为。最后一题记录你的关注，不计入总分。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "PARENT"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 6,
+        "maxExclusive": 25
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "total": 0.0,
+            "social": 0.0,
+            "speech": 0.0,
+            "symbol": 0.0,
+            "gaze": 0.0,
+            "communicate": 0.0,
+            "gesture": 0.0,
+            "sounds": 0.0,
+            "words": 0.0,
+            "understand": 0.0,
+            "object": 0.0
+          },
+          "totalScoreKeys": [
+            "total",
+            "social",
+            "speech",
+            "symbol",
+            "gaze",
+            "communicate",
+            "gesture",
+            "sounds",
+            "words",
+            "understand",
+            "object"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "total": 57.0,
+            "social": 26.0,
+            "speech": 14.0,
+            "symbol": 17.0,
+            "gaze": 8.0,
+            "communicate": 8.0,
+            "gesture": 10.0,
+            "sounds": 8.0,
+            "words": 6.0,
+            "understand": 6.0,
+            "object": 11.0
+          },
+          "totalScoreKeys": [
+            "total",
+            "social",
+            "speech",
+            "symbol",
+            "gaze",
+            "communicate",
+            "gesture",
+            "sounds",
+            "words",
+            "understand",
+            "object"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "total": 40.0,
+            "social": 19.0,
+            "speech": 9.0,
+            "symbol": 12.0,
+            "gaze": 6.0,
+            "communicate": 6.0,
+            "gesture": 7.0,
+            "sounds": 6.0,
+            "words": 3.0,
+            "understand": 4.0,
+            "object": 8.0
+          },
+          "totalScoreKeys": [
+            "total",
+            "social",
+            "speech",
+            "symbol",
+            "gaze",
+            "communicate",
+            "gesture",
+            "sounds",
+            "words",
+            "understand",
+            "object"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "total": null,
+            "social": null,
+            "speech": 9.0,
+            "symbol": 12.0,
+            "gaze": null,
+            "communicate": 6.0,
+            "gesture": 7.0,
+            "sounds": 6.0,
+            "words": 3.0,
+            "understand": 4.0,
+            "object": 8.0
+          },
+          "totalScoreKeys": [
+            "total",
+            "social",
+            "speech",
+            "symbol",
+            "gaze",
+            "communicate",
+            "gesture",
+            "sounds",
+            "words",
+            "understand",
+            "object"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "csbsdp_itc_parent_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "parent_observer",
+      "source": {
+        "title": "Communication and Symbolic Behavior Scales Developmental Profile: Infant-Toddler Checklist",
+        "citation": "Wetherby & Prizant (2001/2002). CSBS DP Infant–Toddler Checklist and Screening Cutoffs. 中文原译：林初穗，2006。",
+        "url": "https://firstwords.fsu.edu/pdf/CSBSDPI-TChcklstChina.pdf",
+        "publicationYear": 2002
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "r",
+          "options": [
+            {
+              "value": 1,
+              "label": "还不会",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "有时会",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "经常会",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "key": "sound",
+          "options": [
+            {
+              "value": 1,
+              "label": "没有",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "1–2种",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "3–4种",
+              "score": 2
+            },
+            {
+              "value": 4,
+              "label": "5–8种",
+              "score": 3
+            },
+            {
+              "value": 5,
+              "label": "超过8种",
+              "score": 4
+            }
+          ]
+        },
+        {
+          "key": "word",
+          "options": [
+            {
+              "value": 1,
+              "label": "没有",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "1–3个",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "4–10个",
+              "score": 2
+            },
+            {
+              "value": 4,
+              "label": "11–30个",
+              "score": 3
+            },
+            {
+              "value": 5,
+              "label": "超过30个",
+              "score": 4
+            }
+          ]
+        },
+        {
+          "key": "block",
+          "options": [
+            {
+              "value": 1,
+              "label": "不会叠",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "2块",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "3–4块",
+              "score": 2
+            },
+            {
+              "value": 4,
+              "label": "5块及以上",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "key": "concern",
+          "options": [
+            {
+              "value": 1,
+              "label": "没有",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "有",
+              "score": 1
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "你能看出孩子什么时候高兴、什么时候不高兴吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "孩子玩玩具时，会看向你，看看你是不是在看自己吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "孩子会看着你微笑或笑出声吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "当你看向并指着房间另一边的玩具时，孩子也会朝那里看吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "孩子需要帮忙或想要够不着的东西时，会设法让你知道吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "你没有注意孩子时，孩子会设法引起你的注意吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "孩子会故意做点什么来逗你笑吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "孩子会让你看看自己感兴趣的东西，只是想和你一起看，并不要求你做什么吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "孩子会拿起东西递给你吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "孩子会把东西举给你看，但不把它交给你吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "孩子会挥手和人打招呼吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "孩子会用手指向东西吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "孩子会点头表示“是”或“要”吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "孩子会发出声音或说话来引起注意或寻求帮助吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "孩子会把声音连起来发，例如“妈妈”“爸爸”“拜拜”吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "在“妈、拿、巴、达、嘎、哇、拉、呀、撒、沙”这些音里，孩子大约会发几种开头的辅音？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "sound",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "孩子会有意义地使用多少个你听得懂的不同词？即使发音不完全准确，也可以算。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "word",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "孩子会把两个词连起来说吗，例如“还要饼干”或“爸爸拜拜”？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "你叫孩子的名字时，孩子会抬眼看你或转头朝向你吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "不用手势提示时，孩子能听懂多少个不同的词或短语？例如你只说“肚子在哪儿”“把球给我”或“过来”，孩子就能相应地做。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "word",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "孩子对玩各种不同的东西感兴趣吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "杯子、奶瓶、碗、勺子、梳子或发刷、牙刷、小毛巾、球、玩具车和玩具电话中，孩子大约会正确使用几种？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "sound",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "孩子能把几块积木（或几个套环）叠起来？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "block",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "孩子会玩假装游戏吗，例如喂毛绒玩具、哄娃娃睡觉，或把动物玩偶放进玩具车？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "你对孩子的发展是否有特别担心的地方？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "concern",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "total",
+            "type": "total",
+            "label": "整体沟通与象征行为",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "social",
+            "type": "dimension",
+            "label": "社会沟通",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "speech",
+            "type": "dimension",
+            "label": "言语表达",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "symbol",
+            "type": "dimension",
+            "label": "象征行为",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "gaze",
+            "type": "dimension",
+            "label": "情绪和目光",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "communicate",
+            "type": "dimension",
+            "label": "沟通行为",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "gesture",
+            "type": "dimension",
+            "label": "手势",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "sounds",
+            "type": "dimension",
+            "label": "声音",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "words",
+            "type": "dimension",
+            "label": "用词",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "understand",
+            "type": "dimension",
+            "label": "词义理解",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "object",
+            "type": "dimension",
+            "label": "使用物品",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "csbsdp_itc_parent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "total"
+        ],
+        "scoreOrder": [
+          "total",
+          "social",
+          "speech",
+          "symbol",
+          "gaze",
+          "communicate",
+          "gesture",
+          "sounds",
+          "words",
+          "understand",
+          "object"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "total",
+            "scoreLabel": "整体沟通与象征行为",
+            "headline": "整体沟通与象征行为",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "原始分0–57分，反映家长在日常生活中观察到的整体沟通与象征行为表现。较高表示观察到的相应表现更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "social",
+            "scoreLabel": "社会沟通",
+            "headline": "社会沟通",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "原始分0–26分，反映家长在日常生活中观察到的社会沟通表现。较高表示观察到的相应表现更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "speech",
+            "scoreLabel": "言语表达",
+            "headline": "言语表达",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "原始分0–14分，反映家长在日常生活中观察到的言语表达表现。较高表示观察到的相应表现更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "symbol",
+            "scoreLabel": "象征行为",
+            "headline": "象征行为",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "原始分0–17分，反映家长在日常生活中观察到的象征行为表现。较高表示观察到的相应表现更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "gaze",
+            "scoreLabel": "情绪和目光",
+            "headline": "情绪和目光",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "原始分0–8分，反映家长在日常生活中观察到的情绪和目光表现。较高表示观察到的相应表现更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "communicate",
+            "scoreLabel": "沟通行为",
+            "headline": "沟通行为",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "原始分0–8分，反映家长在日常生活中观察到的沟通行为表现。较高表示观察到的相应表现更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "gesture",
+            "scoreLabel": "手势",
+            "headline": "手势",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "原始分0–10分，反映家长在日常生活中观察到的手势表现。较高表示观察到的相应表现更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "sounds",
+            "scoreLabel": "声音",
+            "headline": "声音",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "原始分0–8分，反映家长在日常生活中观察到的声音表现。较高表示观察到的相应表现更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "words",
+            "scoreLabel": "用词",
+            "headline": "用词",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "原始分0–6分，反映家长在日常生活中观察到的用词表现。较高表示观察到的相应表现更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "understand",
+            "scoreLabel": "词义理解",
+            "headline": "词义理解",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "原始分0–6分，反映家长在日常生活中观察到的词义理解表现。较高表示观察到的相应表现更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "object",
+            "scoreLabel": "使用物品",
+            "headline": "使用物品",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "原始分0–11分，反映家长在日常生活中观察到的使用物品表现。较高表示观察到的相应表现更多。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "原始分随月龄而变化。手势、目光属于较早出现的沟通表现。",
+          "美国6–24月龄切点须按月龄和维度对照；本项目尚无简体常模。此表只覆盖婴幼儿，学龄期非言语沟通仍是后续范围。"
+        ],
+        "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "PARENT_REPORT",
+          "audience": "parent",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

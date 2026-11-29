@@ -1,0 +1,121 @@
+{
+  "toolKey": "mpmi_s22_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "怎样记得将来要做的事",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "pma",
+      "pmsi",
+      "pmse"
+    ],
+    "scoreOrder": [
+      "pma",
+      "pmsi",
+      "pmse"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "pma",
+        "headline": "记住原定事项：自述习惯，不是记忆测试",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份报告带走一句话：让提醒替自己分担，不用独自记住一切证明能力。\n\n题目问一般日常频率，没有固定最近七天或一个月。三项均分各1–5，没有总分；记事这一项已统一计分方向，越大表示较常自述能及时想起原本打算做的事情，不是更常忘记，也不是客观记忆成绩。\n\n例如，到约定时间想起还一本借书，是可回顾的情境，不是报告已认定的表现。精力、任务数量、重要性和提醒条件都可能影响体验。已有好用线索可保留；一次错过也不能据此贴“记性差”标签或判断疾病。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一件普通待办，想想行动前什么线索最容易被看到。只了解当时安排，不把忘记一次扩大成整体能力结论。"
+          },
+          {
+            "category": "strategy",
+            "text": "为一件非紧急小事设置一个与行动地点或时间接近的提醒，再看实际有没有帮上忙。重要安排仍使用可靠方式核实，不把问卷分数当安全保证。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "pmsi",
+        "headline": "内部提醒：在脑中过一遍，不必一直惦记",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "七题均分1–5，越大表示更常在心里排练步骤、回想待办或检查是否完成，不代表记忆更强或方法更有效。\n\n例如，做事前在脑中过一下第一步，只是可能的习惯，报告没有读出你的具体策略。对有些任务有帮助的方式，对另一些任务可能只是增加惦记和负担。\n\n已有轻松、够用的安排可以保留。不要求反复检查或持续把所有事情挂在脑中，使用得更多也不是目标。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "只为一件小事简短想清第一步，之后转到行动。若反复回想让自己更累，可以把要点交给一份清单或合适提醒，不增加检查次数来提高分数。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "pmse",
+        "headline": "外部提醒：用工具不是能力不足",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "七题均分1–5，越大表示较常使用清单、日历、便条、提前摆放物品或稳定时间安排，不代表记性更差，也不保证一定记得。\n\n例如，把要归还的书提前放进包里，是一种可能线索，不是系统已判断你依赖工具。方法还需要在正确时点被注意到，并适合实际行动。\n\n已有有效提醒可保留。工具不是越多越好，重复通知、摆放位置和隐私也值得考虑，不必把生活安排成一套复杂系统。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一个会在行动前看到、又安全且不暴露隐私的提醒位置或时间。试用后只调整一处，避免挡路或堆叠通知；不需要换掉已有好用的办法。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "仅供19–71岁成人回顾日常习惯，本独立中文稿未验证；三项不是客观记忆、疾病或工作能力判断。 若有漏答但仍能计算，均分只依据已答题，解释需更谨慎；漏答不算零分。"
+    ],
+    "disclaimer": "用于回顾成年人的日常记事与提醒习惯，不是考试，也不能用于诊断。中文为平台工作译稿。",
+    "artworkKey": "mpmi_s22_zh_cn_research/1.0.0/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

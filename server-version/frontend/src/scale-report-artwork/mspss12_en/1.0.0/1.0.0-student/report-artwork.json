@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "mspss12_en/1.0.0/1.0.0-student",
+  "hero": {
+    "file": "conversation.webp",
+    "alt": "课间，两位同学在树下聊天。后面有一位大人正在听一位学生说话。",
+    "width": 900,
+    "height": 600
+  },
+  "bands": []
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "scc12_campbell_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "读懂自己的清晰度得分。清楚：我能描述自己的特点；一致：不同看法能合在一起；稳定：隔一段时间也认得自己。"
+  },
+  "bands": []
+}

@@ -1,0 +1,151 @@
+{
+  "toolKey": "swyc_bpsc_parent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "1.0.0-us-age",
+  "version": "1.0.0-research-illustrated",
+  "title": "怎样理解孩子的社会情绪表现",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "swyc_bpsc_parent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "inflex",
+      "irrit",
+      "routine"
+    ],
+    "scoreOrder": [
+      "inflex",
+      "irrit",
+      "routine"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "inflex",
+        "scoreLabel": "适应变化",
+        "headline": "适应变化",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "swyc_bpsc_parent_zh_cn_research-original-us-v1",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "本项范围0–8分。原研究中达到3分提示值得进一步了解孩子的表现及所需支持。",
+        "bands": [
+          {
+            "key": "review",
+            "label": "原研究建议进一步了解",
+            "summary": "结合本次观察和实际生活中的困难，考虑与熟悉孩子的专业人员进一步讨论。",
+            "guidance": []
+          },
+          {
+            "key": "within",
+            "label": "未达到原研究关注界值",
+            "summary": "可继续在日常生活中观察；如有具体担忧，可直接与专业人员讨论。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "irrit",
+        "scoreLabel": "烦躁与安抚",
+        "headline": "烦躁与安抚",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "swyc_bpsc_parent_zh_cn_research-original-us-v1",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "本项范围0–8分。原研究中达到3分提示值得进一步了解孩子的表现及所需支持。",
+        "bands": [
+          {
+            "key": "review",
+            "label": "原研究建议进一步了解",
+            "summary": "结合本次观察和实际生活中的困难，考虑与熟悉孩子的专业人员进一步讨论。",
+            "guidance": []
+          },
+          {
+            "key": "within",
+            "label": "未达到原研究关注界值",
+            "summary": "可继续在日常生活中观察；如有具体担忧，可直接与专业人员讨论。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "routine",
+        "scoreLabel": "作息与日常习惯",
+        "headline": "作息与日常习惯",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "swyc_bpsc_parent_zh_cn_research-original-us-v1",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "本项范围0–8分。原研究中达到3分提示值得进一步了解孩子的表现及所需支持。",
+        "bands": [
+          {
+            "key": "review",
+            "label": "原研究建议进一步了解",
+            "summary": "结合本次观察和实际生活中的困难，考虑与熟悉孩子的专业人员进一步讨论。",
+            "guidance": []
+          },
+          {
+            "key": "within",
+            "label": "未达到原研究关注界值",
+            "summary": "可继续在日常生活中观察；如有具体担忧，可直接与专业人员讨论。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "分界提示需要进一步了解，不足以确定诊断。",
+      "请结合月龄、生活变化和照顾者实际遇到的困难。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "scoreDerivedLabels": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

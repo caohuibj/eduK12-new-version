@@ -1,0 +1,766 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "ces11_career_exploration_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "职业探索量表（11题双维度，简体研究译本）",
+      "abbreviation": "CES-11",
+      "instrumentFamily": "Career Exploration Survey, 11 behavioral items"
+    },
+    "construct": {
+      "primaryDomain": "MOTIVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "记录近三个月主动了解职业环境与反思个人经历的情况。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "ces11"
+      ]
+    },
+    "population": {
+      "minAge": 15,
+      "maxAge": 18,
+      "populationNotes": "高中及中职研究试用，项目限定15–18岁。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 11,
+      "estimatedMinutes": 3,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "过去三个月",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "根据中国中职研究附录B的英文11题翻译。作者报告两端锚点，中间三档为本项目措辞；与江苏高一实际题本尚待对照。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ces11_career_exploration_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Sustainability (2021), 13, 7876, Appendix B. Stumpf et al. (1983), Career Exploration Survey.",
+        "url": "https://doi.org/10.3390/su13147876",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "population": "中国中等职业教育阶段学生。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "根据中国中职研究附录B的英文11题翻译。作者报告两端锚点，中间三档为本项目措辞；与江苏高一实际题本尚待对照。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://doi.org/10.3390/su13147876",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "根据中国中职研究附录B的英文11题翻译。作者报告两端锚点，中间三档为本项目措辞；与江苏高一实际题本尚待对照。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "回想过去三个月实际做过的事情。下面每句话在多大程度上符合你的情况？",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 180,
+        "maxExclusive": 228
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "environment": 1.0,
+            "self": 1.0
+          },
+          "totalScoreKeys": [
+            "environment",
+            "self"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "environment": 5.0,
+            "self": 5.0
+          },
+          "totalScoreKeys": [
+            "environment",
+            "self"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "environment": 3.0,
+            "self": 2.8
+          },
+          "totalScoreKeys": [
+            "environment",
+            "self"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "environment": null,
+            "self": 2.8
+          },
+          "totalScoreKeys": [
+            "environment",
+            "self"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "ces11_career_exploration_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Career Exploration Survey, 11 behavioral items",
+        "citation": "Sustainability (2021), 13, 7876, Appendix B. Stumpf et al. (1983), Career Exploration Survey.",
+        "url": "https://doi.org/10.3390/su13147876",
+        "publicationYear": 2021
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全不符合",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "较不符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "部分符合",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "比较符合",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "完全符合",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "我了解过自己可以考虑的职业。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "我参加过不同的职业介绍或生涯指导活动。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "我收集过有关某种工作或某家单位的具体信息。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "我主动和了解我感兴趣职业领域的人聊过。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "我了解过自己感兴趣领域的就业市场和工作机会。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "我查找过自己特别感兴趣的职业方向的资料。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "我想过以往的经历和未来的职业有什么联系。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "我花时间思考自己是怎样的人。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "我认真回顾过自己过去的经历。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "思考职业发展时，我回顾过自己走过的路。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "对于自己过去做过的事对未来职业有什么意义，我有了新的认识。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "environment",
+            "type": "dimension",
+            "label": "环境探索",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "self",
+            "type": "dimension",
+            "label": "自我探索",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "ces11_career_exploration_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "environment",
+          "self"
+        ],
+        "scoreOrder": [
+          "environment",
+          "self"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "environment",
+            "scoreLabel": "环境探索",
+            "headline": "环境探索",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "六题平均分为1–5分，反映这段时间通过资料、交谈或活动了解职业环境的程度。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "记录一次确实带来新信息的交谈或参访。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "self",
+            "scoreLabel": "自我探索",
+            "headline": "自我探索",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "五题平均分为1–5分，反映这段时间梳理个人经历及其职业意义的程度。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "写下一次经历，以及它让你更看重工作中的什么。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "报告给出两个领域的题均分，跨研究对照须统一题号、回顾期和单位。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

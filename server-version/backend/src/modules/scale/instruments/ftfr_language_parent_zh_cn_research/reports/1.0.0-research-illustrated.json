@@ -1,0 +1,128 @@
+{
+  "toolKey": "ftfr_language_parent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "孩子怎样理解别人说的话",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "ftfr_language_parent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "understand"
+    ],
+    "scoreOrder": [
+      "language",
+      "understand",
+      "express",
+      "communicate",
+      "impact"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "language",
+        "scoreLabel": "语言与沟通领域",
+        "headline": "语言与沟通领域",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应原题的平均分，范围0–2分。较高表示家长在相应语言活动中观察到较多困难。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "understand",
+        "scoreLabel": "口语理解",
+        "headline": "口语理解",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应原题的平均分，范围0–2分。较高表示家长在相应语言活动中观察到较多困难。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "express",
+        "scoreLabel": "语言表达",
+        "headline": "语言表达",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应原题的平均分，范围0–2分。较高表示家长在相应语言活动中观察到较多困难。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "communicate",
+        "scoreLabel": "言语沟通",
+        "headline": "言语沟通",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应原题的平均分，范围0–2分。较高表示家长在相应语言活动中观察到较多困难。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "impact",
+        "scoreLabel": "对日常生活的影响",
+        "headline": "对日常生活的影响",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "领域后的独立影响题，0–3分。分数越高表示家长观察到的日常影响越大。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "分数反映家长在过去六个月的观察。跨语言数据对照时需核对版本及样本。",
+      "本项目单独呈现此领域；原量表的总体评估和原人群百分位需按手册另行开展。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

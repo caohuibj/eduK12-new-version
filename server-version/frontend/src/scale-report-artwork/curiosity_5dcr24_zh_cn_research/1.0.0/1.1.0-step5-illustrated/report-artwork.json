@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "curiosity_5dcr24_zh_cn_research/1.0.0/1.1.0-step5-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "你在哪些时候感到好奇。回想一个让你想弄明白的问题；你会查资料、观察还是问人；遇到不确定时感觉怎样。"
+  },
+  "bands": []
+}

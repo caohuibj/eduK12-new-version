@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "cdrisc2_zh_cn/1.0.1/1.0.1-guided",
+  "hero": {
+    "file": "hero.webp",
+    "alt": "面对变化与困难。两题总分范围0至8。得分越高，表示这次自评中适应和恢复的倾向越强。",
+    "width": 960,
+    "height": 380
+  },
+  "bands": []
+}

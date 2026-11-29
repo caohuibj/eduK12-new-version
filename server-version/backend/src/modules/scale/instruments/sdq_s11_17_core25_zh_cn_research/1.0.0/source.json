@@ -1,0 +1,2074 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "sdq_s11_17_core25_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "长处与困难问卷（SDQ，11–17岁简体自评核心25题）",
+      "abbreviation": "SDQ S11–17",
+      "instrumentFamily": "Strengths and Difficulties Questionnaire, self-completed ages 11–17, core 25"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "青少年本人回顾情绪、行为、注意、同伴关系与亲社会表现。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "sdq"
+      ]
+    },
+    "population": {
+      "minAge": 11,
+      "maxAge": 17,
+      "populationNotes": "11–17岁青少年本人填写。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 25,
+      "estimatedMinutes": 6,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "过去六个月",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "sdq_s11_17_core25_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Goodman (1997), The Strengths and Difficulties Questionnaire. Youthinmind official Simplified Chinese S11–17 form and June 2016 UK scoring instructions. 简体项目语言逐题对照官方简体题本。",
+        "url": "https://www.sdqinfo.org/py/sdqinfo/b3.py?language=Chineseqz%28Simplified%29",
+        "locale": "zh-CN",
+        "territory": "GB",
+        "population": "11–17岁青少年本人填写。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.sdqinfo.org/py/sdqinfo/b3.py?language=Chineseqz%28Simplified%29",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "项目简体逐项语言复审稿，已按官方简体S11–17纸本核对25个核心题及方向。双面原卷的影响补充页继续使用其独立版本。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请根据过去六个月的实际情况，看看每句话是否符合你。每题选一个答案。即使不十分确定，也请尽量作答。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 132,
+        "maxExclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "专业储备，当前仅以合成答卷在隔离管理员环境验收。实际施测及个体解释需要相应服务角色、合适的专业人员与已核实的中文版本。"
+    ],
+    "allowedDeploymentModes": [
+      "STANDALONE"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "emotional": 0,
+            "conduct": 2,
+            "hyperactivity": 4,
+            "peer": 4,
+            "prosocial": 0,
+            "internalising": 4,
+            "externalising": 6,
+            "total_difficulties": 10
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "internalising",
+            "externalising",
+            "total_difficulties"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "scores": {
+            "emotional": 10,
+            "conduct": 8,
+            "hyperactivity": 6,
+            "peer": 6,
+            "prosocial": 10,
+            "internalising": 16,
+            "externalising": 14,
+            "total_difficulties": 30
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "internalising",
+            "externalising",
+            "total_difficulties"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "emotional": 8,
+            "conduct": 8,
+            "hyperactivity": 7,
+            "peer": 5,
+            "prosocial": 7,
+            "internalising": 13,
+            "externalising": 15,
+            "total_difficulties": 28
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "internalising",
+            "externalising",
+            "total_difficulties"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "emotional": 8,
+            "conduct": 8,
+            "hyperactivity": 7,
+            "peer": 5,
+            "prosocial": 8,
+            "internalising": 13,
+            "externalising": 15,
+            "total_difficulties": 28
+          },
+          "quality": "limited",
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "internalising",
+            "externalising",
+            "total_difficulties"
+          ]
+        }
+      },
+      {
+        "name": "某维度恰好答三项",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "emotional": 3,
+            "conduct": 4,
+            "hyperactivity": 6,
+            "peer": 3,
+            "prosocial": 6,
+            "internalising": 6,
+            "externalising": 10,
+            "total_difficulties": 16
+          },
+          "quality": "limited",
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "internalising",
+            "externalising",
+            "total_difficulties"
+          ]
+        }
+      },
+      {
+        "name": "某维度只答两项",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "emotional": null,
+            "conduct": 4,
+            "hyperactivity": 6,
+            "peer": 3,
+            "prosocial": 6,
+            "internalising": null,
+            "externalising": 10,
+            "total_difficulties": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "internalising",
+            "externalising",
+            "total_difficulties"
+          ]
+        }
+      },
+      {
+        "name": "仅亲社会不足三项",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "emotional": 4,
+            "conduct": 4,
+            "hyperactivity": 6,
+            "peer": 3,
+            "prosocial": null,
+            "internalising": 7,
+            "externalising": 10,
+            "total_difficulties": 17
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "internalising",
+            "externalising",
+            "total_difficulties"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "sdq_s11_17_core25_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Strengths and Difficulties Questionnaire, self-completed ages 11–17, core 25",
+        "citation": "Goodman (1997), The Strengths and Difficulties Questionnaire. Youthinmind official Simplified Chinese S11–17 form and June 2016 UK scoring instructions. 简体项目语言逐题对照官方简体题本。",
+        "url": "https://www.sdqinfo.org/py/sdqinfo/b3.py?language=Chineseqz%28Simplified%29",
+        "publicationYear": 1997
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "r",
+          "options": [
+            {
+              "value": 1,
+              "label": "不符合",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "有点符合",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "完全符合",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "我会尽量友善地对待别人，也会关心他们的感受。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 1,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "我总是静不下来，很难长时间保持不动。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 2,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "我经常头痛、肚子痛，或者觉得恶心。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 3,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "我常常和别人分享东西，比如吃的、游戏和笔。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 4,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "我很容易生气，也常常发脾气。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "我通常独来独往，常常一个人玩，或是不和别人来往。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 6,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "平时别人吩咐我做的事，我一般都会照做。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 7,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "我有很多担心的事。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 8,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "别人受伤、难过或身体不舒服时，我都愿意帮忙。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 9,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "坐着的时候，我的手脚还是不停地动，或者身体扭来扭去。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 10,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "我至少有一个好朋友。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 11,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "我经常和别人发生争斗，硬要别人按我的想法做事。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 12,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "我常常不开心，心情沉重，或是会流眼泪。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 13,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "和我年龄差不多的人一般都喜欢我。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 14,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "我很容易分心，很难专心。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 15,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "到了新环境里，我会感到紧张，也很容易对自己没信心。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 16,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "我对比我小的孩子很友善。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 17,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "我常常被别人说是在撒谎，或是说我不老实。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 18,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "别的孩子或青少年常常针对我，或者欺负我。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 19,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "我常常主动帮助别人，比如父母、老师和同学。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 20,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "做事之前，我会先想一想。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 21,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "我会从家里、学校或别的地方拿走不属于我的东西。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 22,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "比起和同龄人，我和成年人相处得更好。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 23,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "很多事情都会让我害怕，我很容易受到惊吓。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 24,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "我会把正在做的事做完。我能集中注意力。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 25,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "reverse"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "emotional",
+            "type": "dimension",
+            "label": "情绪症状",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 10
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 3
+            }
+          },
+          {
+            "key": "conduct",
+            "type": "dimension",
+            "label": "品行方面的困难",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 10
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 3
+            }
+          },
+          {
+            "key": "hyperactivity",
+            "type": "dimension",
+            "label": "多动与注意困难",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 10
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 3
+            }
+          },
+          {
+            "key": "peer",
+            "type": "dimension",
+            "label": "同伴交往困难",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 10
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 3
+            }
+          },
+          {
+            "key": "prosocial",
+            "type": "dimension",
+            "label": "亲社会行为",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 10
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 3
+            }
+          },
+          {
+            "key": "internalising",
+            "type": "dimension",
+            "label": "内化困难",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 20
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 6
+            }
+          },
+          {
+            "key": "externalising",
+            "type": "dimension",
+            "label": "外化困难",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 20
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 6
+            }
+          },
+          {
+            "key": "total_difficulties",
+            "type": "total",
+            "label": "总困难分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 40
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 12
+            }
+          }
+        ],
+        "scorerKey": "sdq.self.core25.prorating"
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "sdq_s11_17_core25_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "total_difficulties"
+        ],
+        "scoreOrder": [
+          "emotional",
+          "conduct",
+          "hyperactivity",
+          "peer",
+          "prosocial",
+          "internalising",
+          "externalising",
+          "total_difficulties"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "emotional",
+            "scoreLabel": "情绪症状",
+            "headline": "情绪症状",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示这方面报告的困难更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "conduct",
+            "scoreLabel": "品行方面的困难",
+            "headline": "品行方面的困难",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示这方面报告的困难更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "hyperactivity",
+            "scoreLabel": "多动与注意困难",
+            "headline": "多动与注意困难",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示这方面报告的困难更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "peer",
+            "scoreLabel": "同伴交往困难",
+            "headline": "同伴交往困难",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示这方面报告的困难更多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "prosocial",
+            "scoreLabel": "亲社会行为",
+            "headline": "亲社会行为",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示更多体贴和帮助他人的行为。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "internalising",
+            "scoreLabel": "内化困难",
+            "headline": "内化困难",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "将两个对应分量表的可用整数分相加，范围0–20。亲社会分单独报告。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "externalising",
+            "scoreLabel": "外化困难",
+            "headline": "外化困难",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "将两个对应分量表的可用整数分相加，范围0–20。亲社会分单独报告。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "total_difficulties",
+            "scoreLabel": "总困难分",
+            "headline": "总困难分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "将四个困难分量表的可用整数分相加，范围0–40。亲社会分单独报告。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "各维度可以反映不同的生活经验。较高亲社会分表示更多长处。",
+          "英国四区间参考只有在人群条件匹配时可用。临床判断和支持服务需要进一步了解具体情境。"
+        ],
+        "disclaimer": "管理员使用合成答卷的报告预览。实际评估须结合填写者、生活情境、研究样本与专业判断。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      }
+    }
+  }
+}

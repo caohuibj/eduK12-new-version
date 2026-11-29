@@ -628,6 +628,45 @@ test('actual Git diffs select different documentation, presentation, content, fr
   } finally {rmSync(fixture,{recursive:true,force:true});}
 });
 
+test('large platform diffs keep the full diagnostic plan out of GitHub job outputs', () => {
+  const fixture = mkdtempSync(join(tmpdir(), 'ci-job-output-'));
+  const git = (...args) => execFileSync('git', args, { cwd: fixture, encoding: 'utf8' }).trim();
+  const commit = () => {
+    git('add', '.');
+    git('-c', 'user.name=CI', '-c', 'user.email=ci@example.invalid', 'commit', '-qm', 'fixture');
+  };
+  try {
+    git('init', '-q');
+    writeFileSync(join(fixture, 'base.txt'), 'base');
+    commit();
+    const base = git('rev-parse', 'HEAD');
+    const folder = 'server-version/frontend/src/scale-report-artwork';
+    mkdirSync(join(fixture, folder), { recursive: true });
+    const count = 1500;
+    for (let i = 0; i < count; i++) {
+      writeFileSync(join(fixture, folder, `large_research_scale_${i}_1.0.0_research_illustrated.webp`), 'fixture');
+    }
+    commit();
+
+    const outputFile = join(fixture, 'github-output');
+    const output = JSON.parse(execFileSync(process.execPath, [new URL('./content-scope.mjs', import.meta.url).pathname], {
+      cwd: fixture, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024,
+      env: { ...process.env, CI_EVENT: 'pull_request', CI_BASE_SHA: base, CI_FORCE_FULL: 'false',
+        CI_IS_DRAFT: 'true', CI_PR_REPOSITORY: 'owner/repo', GITHUB_REPOSITORY: 'owner/repo', GITHUB_OUTPUT: outputFile },
+    }));
+    assert.equal(output.scenario, 'platform');
+    assert.equal(JSON.parse(output.release_plan).changes.length, count);
+    assert.ok(Buffer.byteLength(output.release_plan, 'utf16le') > 1024 * 1024);
+    const jobOutputs = readFileSync(outputFile, 'utf8');
+    assert.ok(Buffer.byteLength(jobOutputs, 'utf16le') < 1024 * 1024);
+    assert.match(jobOutputs, /^release_plan=null$/m);
+    assert.match(jobOutputs, /^scenario=platform$/m);
+    assert.match(jobOutputs, /^codeql=true$/m);
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
+});
+
 test('the existing learning-motivation JSON uses Scale checks without admitting arbitrary root data or behavior',()=>{
   const file='server-version/backend/src/modules/scale/instruments/learning-motivation-wave1-data.json';
   const regular={file,status:'M',oldMode:'100644',newMode:'100644'};

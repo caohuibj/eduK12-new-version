@@ -1,0 +1,1144 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "cost19_flake_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "学习成本量表（Flake，19题简体研究译本）",
+      "abbreviation": "Cost-19",
+      "instrumentFamily": "Multidimensional Cost Scale"
+    },
+    "construct": {
+      "primaryDomain": "MOTIVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "区分课程本身、外部事务、放弃其他机会与情绪方面的学习代价。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "cost19"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "原研究为大学课程，本次限定18岁及以上成人课程研究。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 19,
+      "estimatedMinutes": 4,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "本次自评",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "按最终表9翻译19题。原文两端重复印作同意，本研究操作定义为1完全不同意、9完全同意。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "cost19_flake_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Flake et al. (2015), Measuring cost: the forgotten component of expectancy-value theory, Table 9; see 2018 corrigendum.",
+        "url": "https://doi.org/10.1016/j.cedpsych.2015.03.002",
+        "locale": "en",
+        "territory": "US",
+        "population": "美国高校课程中的学生，包括微积分课程样本。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "按最终表9翻译19题。原文两端重复印作同意，本研究操作定义为1完全不同意、9完全同意。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://doi.org/10.1016/j.cedpsych.2015.03.002",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "按最终表9翻译19题。原文两端重复印作同意，本研究操作定义为1完全不同意、9完全同意。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请以本次指定的一门课程为对象。从1（完全不同意）到9（完全同意），为每句话选择一个答案。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "task": 1.0,
+            "outside": 1.0,
+            "alternatives": 1.0,
+            "emotional": 1.0
+          },
+          "totalScoreKeys": [
+            "task",
+            "outside",
+            "alternatives",
+            "emotional"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 9
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "task": 9.0,
+            "outside": 9.0,
+            "alternatives": 9.0,
+            "emotional": 9.0
+          },
+          "totalScoreKeys": [
+            "task",
+            "outside",
+            "alternatives",
+            "emotional"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 8
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 8
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 8
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "task": 6.0,
+            "outside": 5.5,
+            "alternatives": 4.0,
+            "emotional": 5.5
+          },
+          "totalScoreKeys": [
+            "task",
+            "outside",
+            "alternatives",
+            "emotional"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 8
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 8
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 8
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "task": null,
+            "outside": 5.5,
+            "alternatives": 4.0,
+            "emotional": 5.5
+          },
+          "totalScoreKeys": [
+            "task",
+            "outside",
+            "alternatives",
+            "emotional"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "cost19_flake_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Multidimensional Cost Scale",
+        "citation": "Flake et al. (2015), Measuring cost: the forgotten component of expectancy-value theory, Table 9; see 2018 corrigendum.",
+        "url": "https://doi.org/10.1016/j.cedpsych.2015.03.002",
+        "publicationYear": 2015
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 1,
+              "label": "1 完全不同意",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "2",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "3",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "4",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "5 既不同意也不反对",
+              "score": 5
+            },
+            {
+              "value": 6,
+              "label": "6",
+              "score": 6
+            },
+            {
+              "value": 7,
+              "label": "7",
+              "score": 7
+            },
+            {
+              "value": 8,
+              "label": "8",
+              "score": 8
+            },
+            {
+              "value": 9,
+              "label": "9 完全同意",
+              "score": 9
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "这门课要求我花费太多时间。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "这门课需要我投入太多精力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "这门课占用的时间太多了。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "这门课的学习任务太重了。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "这门课需要付出的努力太多了。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "我还有太多别的事要办，没法为这门课付出所需的努力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "别的事情也占用我的时间，留给这门课的时间不够。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "我还有很多其他责任，没法在这门课上投入必要的精力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "由于还要做别的事情，我没有时间投入这门课。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "为了上这门课，我不得不牺牲太多。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "这门课让我不得不放弃太多我看重的活动。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "上这门课让我错过了太多我在意的事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "因为要上这门课，我没法花那么多时间去做其他想做的事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "我为这门课担心得太多。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "这门课让我觉得太累了。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "这门课让我在情绪上感到耗竭。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "这门课让我感到太挫败了。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "这门课带给我的压力太大。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "这门课让我觉得太焦虑了。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "task",
+            "type": "dimension",
+            "label": "课程本身需要的投入",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "outside",
+            "type": "dimension",
+            "label": "其他事务占用的精力",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "alternatives",
+            "type": "dimension",
+            "label": "放弃其他活动的代价",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "emotional",
+            "type": "dimension",
+            "label": "情绪方面的代价",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "cost19_flake_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "task",
+          "outside",
+          "alternatives",
+          "emotional"
+        ],
+        "scoreOrder": [
+          "task",
+          "outside",
+          "alternatives",
+          "emotional"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "task",
+            "scoreLabel": "课程本身需要的投入",
+            "headline": "课程本身需要的投入",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "1–9分。反映觉得这门课本身需要多少额外时间和努力。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "挑一个本周最耗时的作业，估一估各步骤用时。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "outside",
+            "scoreLabel": "其他事务占用的精力",
+            "headline": "其他事务占用的精力",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "1–9分。反映其他责任和事务在多大程度上挤占本课的时间和精力。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "列出和上课或做作业争用时间的其他责任。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "alternatives",
+            "scoreLabel": "放弃其他活动的代价",
+            "headline": "放弃其他活动的代价",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "1–9分。反映为这门课放弃了多少自己也看重的活动。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "写下一件因为准备这门课而没有做成、但自己也很看重的事。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "emotional",
+            "scoreLabel": "情绪方面的代价",
+            "headline": "情绪方面的代价",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "1–9分。反映上这门课带来的担忧、疲惫或挫败感。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回想一次感到压力的时刻，辨认让你难受的具体环节。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "在同一门课程内分别观察四类代价，报告给出各维均分。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

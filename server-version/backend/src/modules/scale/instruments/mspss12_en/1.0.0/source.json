@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "mspss12_en",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 2,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "Multidimensional Scale of Perceived Social Support — English 12-item form",
+      "abbreviation": "MSPSS‑12",
+      "instrumentFamily": "Multidimensional Scale of Perceived Social Support"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "本人感受到的家庭、朋友及一位对自己重要的人提供的支持。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "perceived_social_support",
+        "student_self_report",
+        "research"
+      ]
+    },
+    "population": {
+      "populationNotes": "原版在大学生开发研究及后续青少年等样本中使用。香港青少年研究支持三来源结构，但不构成简体中译或在大陆学生施测英语题本的证据。实际启用前需核拟用人群与英语理解水平。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 12,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "PAPER"
+      ],
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "原题次序、原七级作答及分量计分按作者题本。",
+        "本目录尚无可施测题文。"
+      ],
+      "timeFrame": "作者题本未指定回顾期"
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "SUPPORTED",
+          "notes": "原版英语量表有研究用途的心理测量证据，适用于与所引研究相符的人群。作者允许免费研究使用并要求引用。学校平台施测及题文再分发仍须核定独立权利。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "mspss-original-1988",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "英语大学生，原量表开发",
+        "locale": "en",
+        "territory": "US",
+        "rating": "SUFFICIENT",
+        "citation": "Zimet GD, Dahlem NW, Zimet SG, Farley GK. The Multidimensional Scale of Perceived Social Support. Journal of Personality Assessment. 1988;52(1):30–41. doi:10.1207/s15327752jpa5201_2.",
+        "doi": "10.1207/s15327752jpa5201_2",
+        "studyDesign": "量表开发与因素分析"
+      },
+      {
+        "evidenceId": "mspss-hk-adolescent-2020",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "population": "中国香港南亚少数族裔青少年，填写英语版",
+        "territory": "HK",
+        "rating": "MIXED",
+        "citation": "Ma CMS. Measurement Invariance of the Multidimensional Scale of Perceived Social Support Among Chinese and South Asian Ethnic Minority Adolescents in Hong Kong. Frontiers in Psychology. 2020;11:596737.",
+        "doi": "10.3389/fpsyg.2020.596737",
+        "notes": "英语证据限该香港样本。论文另有350名12–18岁华裔青少年填写研究团队中译。该译本不能代表拟用简体题本。",
+        "locale": "en",
+        "studyDesign": "中文版与英文版青少年样本的多组验证性因素分析",
+        "ageRange": "11–18 岁",
+        "sampleSize": 350
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "candidatePreview": {
+    "status": "CATALOG_ONLY",
+    "source": {
+      "title": "Author's English MSPSS 12-item form and scoring instructions",
+      "citation": "Zimet GD, Dahlem NW, Zimet SG, Farley GK. The Multidimensional Scale of Perceived Social Support. Journal of Personality Assessment. 1988;52(1):30–41. doi:10.1207/s15327752jpa5201_2.",
+      "url": "https://12fab08f-d2d3-ce70-6d1a-9d3fa0d8a67b.filesusr.com/ugd/5119f9_2f88fadcd382463daf5821e8af94a865.pdf",
+      "publicationYear": 1988
+    },
+    "reportPlan": {
+      "dimensionLabels": [
+        "整体感受到的支持",
+        "来自家人的支持",
+        "来自朋友的支持",
+        "来自一位对你重要的人的支持"
+      ],
+      "limitations": [
+        "本目录未登记可施测题本。",
+        "描述分只与本次填写相对应，无人群常模。",
+        "香港或大陆中文版文献不替代拟用语种和确切题本的证据。"
+      ],
+      "disclaimer": "问卷描述本人感受到的支持，可用于了解不同支持来源。"
+    },
+    "blockers": [
+      "EXECUTABLE_NOT_REGISTERED",
+      "PLATFORM_REPRODUCTION_AND_DISTRIBUTION_RIGHTS_NOT_ESTABLISHED"
+    ]
+  }
+}

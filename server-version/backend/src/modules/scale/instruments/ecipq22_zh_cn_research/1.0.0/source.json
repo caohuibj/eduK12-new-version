@@ -1,0 +1,1154 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "ecipq22_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "欧洲网络欺凌干预项目问卷（ECIPQ，22题简体研究译本）",
+      "abbreviation": "ECIPQ-22",
+      "instrumentFamily": "European Cyberbullying Intervention Project Questionnaire (ECIP-Q), 22-item form"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "区分过去两个月遭遇的网络侵扰和自己对他人实施的网络行为。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "ecipq22"
+      ]
+    },
+    "population": {
+      "minAge": 14,
+      "maxAge": 18,
+      "populationNotes": "14–18岁青少年本人自评，按原验证研究中学生样本范围限定。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 22,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "过去两个月",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "本项目逐题翻译表1的22个英文题项；报告按两个11题维度输出原始合计。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ecipq22_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Del Rey et al. (2015), Structural validation and cross-cultural robustness of the ECIPQ. doi:10.1016/j.chb.2015.03.065. Álvarez-Marín et al. (2022), Assessing Cyberbullying in Adolescence, Table 1.",
+        "url": "https://doi.org/10.3390/ijerph192114196",
+        "locale": "en",
+        "territory": "ES",
+        "population": "西班牙14–18岁学生",
+        "studyDesign": "青少年分层样本的双因素验证",
+        "rating": "MIXED",
+        "notes": "本项目逐题翻译表1的22个英文题项；报告按两个11题维度输出原始合计。",
+        "sampleSize": 1777
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://doi.org/10.3390/ijerph192114196",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "本项目逐题翻译表1的22个英文题项；报告按两个11题维度输出原始合计。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请回想过去两个月在网上、手机消息或网络聊天中发生的事。前半部分问你遇到了什么，后半部分问你曾做过什么。逐项选择发生频率，无需填写任何人的姓名。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 168,
+        "maxExclusive": 228
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。",
+      "由已安排私密作答与求助渠道的研究团队实施。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "victimization": 0.0,
+            "aggression": 0.0
+          },
+          "totalScoreKeys": [
+            "victimization",
+            "aggression"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "victimization": 44.0,
+            "aggression": 44.0
+          },
+          "totalScoreKeys": [
+            "victimization",
+            "aggression"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "victimization": 21.0,
+            "aggression": 23.0
+          },
+          "totalScoreKeys": [
+            "victimization",
+            "aggression"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "victimization": null,
+            "aggression": 23.0
+          },
+          "totalScoreKeys": [
+            "victimization",
+            "aggression"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "ecipq22_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "European Cyberbullying Intervention Project Questionnaire (ECIP-Q), 22-item form",
+        "citation": "Del Rey et al. (2015), Structural validation and cross-cultural robustness of the ECIPQ. doi:10.1016/j.chb.2015.03.065. Álvarez-Marín et al. (2022), Assessing Cyberbullying in Adolescence, Table 1.",
+        "url": "https://doi.org/10.3390/ijerph192114196",
+        "publicationYear": 2022
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 0,
+              "label": "从未",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "一两次",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "每月一两次",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "大约每周一次",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "每周不止一次",
+              "score": 4
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "有人通过短信或网络消息对我说难听的话，或用难听的称呼叫我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "有人在网上或通过短信向别人说我的坏话。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "有人通过短信或网络消息威胁我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "有人未经允许进入我的账号，窃取我的个人信息。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "有人未经允许进入我的账号，冒充我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "有人另建了一个假账号，冒充是我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "有人在网上发布了我的个人信息。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "有人在网上发布了让我难堪的视频或照片。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "有人改动了已经在网上发布的、与我有关的照片或视频。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "在社交网站或网络聊天室里，有人把我排除在外或不理睬我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "有人在网上散布关于我的谣言。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "我通过短信或网络消息对别人说难听的话，或用难听的称呼叫对方。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "我在网上或通过短信向其他人说过某个人的坏话。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "我通过短信或网络消息威胁过别人。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "我未经允许进入别人的账号，窃取对方的个人信息。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "我未经允许进入别人的账号，冒充对方。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "我另建了一个假账号，冒充别人。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "我在网上发布过别人的个人信息。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "我在网上发布过让别人难堪的视频或照片。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "我改动过已经在网上发布的、与别人有关的照片或视频。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "在社交网站或网络聊天室里，我把别人排除在外或不理睬对方。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "我在网上散布过关于别人的谣言。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "victimization",
+            "type": "dimension",
+            "label": "受到的网络侵扰",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "aggression",
+            "type": "dimension",
+            "label": "自己曾对他人做出的行为",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "ecipq22_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "victimization",
+          "aggression"
+        ],
+        "scoreOrder": [
+          "victimization",
+          "aggression"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "victimization",
+            "scoreLabel": "受到的网络侵扰",
+            "headline": "受到的网络侵扰",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "前11题合计0–44分。分数较高表示在这两个月内，自己遇到的这些行为较多或比较频繁。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "如果有经历仍让你不安，可以找信任的大人说一说，并一起考虑怎样保存证据、屏蔽或举报。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "aggression",
+            "scoreLabel": "自己曾对他人做出的行为",
+            "headline": "自己曾对他人做出的行为",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "后11题合计0–44分。分数较高表示在这两个月内，自己对别人做出的这些行为较多或比较频繁。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "选一件你希望处理得更好的事。可以先停止转发或评论，再想一想怎样尊重对方的边界。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "分数记录自述的行为频率。一次严重事件也值得求助，是否获得支持无需达到某个分数。",
+          "这份报告无法认定责任、调查事实或据以处分学生。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

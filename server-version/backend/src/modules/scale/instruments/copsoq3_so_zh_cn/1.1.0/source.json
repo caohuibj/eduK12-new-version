@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "copsoq3_so_zh_cn",
+    "instrumentVersion": "1.1.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "COPSOQ III 躯体压力（中国医疗人员长版 S1）",
+      "abbreviation": "COPSOQ III SO",
+      "instrumentFamily": "Copenhagen Psychosocial Questionnaire III – SO"
+    },
+    "construct": {
+      "primaryDomain": "WELL_BEING",
+      "secondaryDomains": [],
+      "constructDefinition": "过去四周出现这些身体感受的频率。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "copsoq3"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "18岁及以上在职人员。中文版原研究来自中国医疗人员。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 4,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "过去四周",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "按中国医疗人员长版 S1的题号 SO1 SO2 SO3 SO4 核对。保留中国医疗附录的题意与选项强度，调整直译式句子以便阅读。 本项目各题答全才给该模块均分。独立模块在教师中的测量等值待核。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "copsoq3_so_zh_cn-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Huang et al. (2025). COPSOQ III in China: Preliminary Validation of an International Instrument to Measure Psychosocial Work Factors. Healthcare 13, 825, File S1.",
+        "url": "https://doi.org/10.3390/healthcare13070825",
+        "locale": "en",
+        "territory": "CN",
+        "population": "18岁及以上在职人员。中文版原研究来自中国医疗人员。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "按中国医疗人员长版 S1的题号 SO1 SO2 SO3 SO4 核对。保留中国医疗附录的题意与选项强度，调整直译式句子以便阅读。 本项目各题答全才给该模块均分。独立模块在教师中的测量等值待核。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.1.0",
+    "translationSource": "https://doi.org/10.3390/healthcare13070825",
+    "adaptationMethod": "CULTURAL_ADAPTATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "按中国医疗人员长版 S1的题号 SO1 SO2 SO3 SO4 核对。保留中国医疗附录的题意与选项强度，调整直译式句子以便阅读。 本项目各题答全才给该模块均分。独立模块在教师中的测量等值待核。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请回顾过去四周，选择每种感受出现的频率。",
+    "language": "zh-CN",
+    "version": "1.1.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "SO1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "SO2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "SO3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "SO4",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "so": 100.0
+          },
+          "totalScoreKeys": [
+            "so"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "SO1",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "SO2",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "SO3",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "SO4",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "so": 0.0
+          },
+          "totalScoreKeys": [
+            "so"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "SO1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "SO2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "SO3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "SO4",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "so": 50.0
+          },
+          "totalScoreKeys": [
+            "so"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "SO2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "SO3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "SO4",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "so": null
+          },
+          "totalScoreKeys": [
+            "so"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "copsoq3_so_zh_cn",
+        "locale": "zh-CN",
+        "localizationVersion": "1.1.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Copenhagen Psychosocial Questionnaire III – SO",
+        "citation": "Huang et al. (2025). COPSOQ III in China: Preliminary Validation of an International Instrument to Measure Psychosocial Work Factors. Healthcare 13, 825, File S1.",
+        "url": "https://doi.org/10.3390/healthcare13070825",
+        "publicationYear": 2025
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "9",
+          "options": [
+            {
+              "value": 1,
+              "label": "一直如此",
+              "score": 100
+            },
+            {
+              "value": 2,
+              "label": "大部分时间如此",
+              "score": 75
+            },
+            {
+              "value": 3,
+              "label": "有一部分时间如此",
+              "score": 50
+            },
+            {
+              "value": 4,
+              "label": "只有少部分时间如此",
+              "score": 25
+            },
+            {
+              "value": 5,
+              "label": "完全没有",
+              "score": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "SO1",
+          "content": "你多久会感到胃痛？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "9",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SO2",
+          "content": "你多久会感到头痛？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "9",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SO3",
+          "content": "你多久会感到心悸？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "9",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SO4",
+          "content": "你多久会感到身体不同部位的肌肉紧绷？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "9",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "SO1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SO2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SO3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SO4",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "so",
+            "type": "total",
+            "label": "躯体压力均分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "SO1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SO2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SO3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SO4",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "copsoq3_so_zh_cn/1.1.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "so"
+        ],
+        "scoreOrder": [
+          "so"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "so",
+            "scoreLabel": "躯体压力均分",
+            "headline": "躯体压力均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "本组题逐项换算为0、25、50、75、100分，再取均分。得分越高，表示过去四周出现这些身体感受的频率越高。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "留意是否反复影响日常生活。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "0–100是原始换算分。个人解释结合任务、岗位和作答情境。",
+          "本版没有中国教师常模或个人分界。工作体验只能由本人的报告及实际情况共同理解。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

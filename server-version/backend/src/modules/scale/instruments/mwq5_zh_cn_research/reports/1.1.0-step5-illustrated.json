@@ -1,0 +1,91 @@
+{
+  "toolKey": "mwq5_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "注意力离开任务时",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "mind_wandering"
+    ],
+    "scoreOrder": [
+      "mind_wandering"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "mind_wandering",
+        "headline": "注意力离开任务时，怎样找到一个回来点",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "先读懂这份结果\n\n这五题回顾平时做事、阅读或听讲时走神的情况，没有固定的过去一周或一个月窗口。频率回答取平均，范围1–6；越大表示你这次整体报告这些情况发生得更频繁。它不是这一天走神多少次、每次多少分钟，也不是某节课的实时监测；没有个人高低分界，更不能当作ADHD筛查或诊断。\n\n例如，眼睛读完一段文字，才发现刚才一直在想另一件事，于是返回前面重新读。值得留意的不只是“又走神了”，还包括当时在做什么、身体是否疲惫、有没有事情挂心，以及任务有没有清楚的下一步。这里是帮助观察的例子和可能线索，不是分数已经判断出你的原因。\n\n如果你已有发现走神后回到任务的办法，可以继续用，不必追求一刻也不分心。如果常常卡住，也不等于懒惰或缺乏意志力。休息、任务安排和环境支持都值得核对；一个总体均分不能告诉你哪种任务最困难，或只需靠更努力就能改变。\n\n下面三个小尝试可以选一个，观察是否更容易继续眼前的事；不是要求你训练出完美注意力。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "只选一次愿意回顾的走神，记下正在做什么、发现时回到了哪里、当时有没有疲惫或挂心的事。暂时找不到原因也可以；记录是为了看环节，不是全天计算“失败次数”。"
+          },
+          {
+            "category": "strategy",
+            "text": "开始前写清当前的一小步，例如“读完这一段，写一句它在说什么”。发现思绪离开时，可以标记要回来的位置；安全且不打断任务时，把挂心的事简短记到稍后清单，再返回当前一步。不必先把所有念头清空。"
+          },
+          {
+            "category": "environment",
+            "text": "选一个现实条件试着调整：减少一项不必要的打扰、问清任务要求，或在条件允许时休息一下。如果注意困难持续明显影响工作、学习或日常生活，可以寻求适当的专业帮助；不凭这个分数自行确认或排除某种障碍。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本独立中文成人工作稿尚未验证，无等级或排名；走神自述不是ADHD筛查、能力或意志力评价。"
+    ],
+    "disclaimer": "MWQ：Mrazek 等（2013），CC BY 3.0（https://creativecommons.org/licenses/by/3.0/）。本中文翻译与反馈为独立改编，非作者背书；仅供成人研究与非诊断自我了解。",
+    "artworkKey": "mwq5_zh_cn_research/1.0.1/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

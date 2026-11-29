@@ -1,0 +1,119 @@
+{
+  "toolKey": "go4kidds8_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "哪些日常活动已经能自己做",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "go4kidds8_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "adaptive"
+    ],
+    "scoreOrder": [
+      "adaptive",
+      "understand",
+      "express"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "adaptive",
+        "scoreLabel": "整体适应行为",
+        "headline": "整体适应行为",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "八题合计8–40分。得分较高表示照顾者报告的日常独立性、交流和社会参与程度较高。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "举一个孩子自己完成任务的例子，再举一个在帮助下完成的例子。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "understand",
+        "scoreLabel": "口语理解（单题）",
+        "headline": "口语理解（单题）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "第2题原始观察等级，1–5级，从几乎听不懂口头语言到能理解多种话题的复杂语言。可结合生活实例理解。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回忆一次孩子听懂日常话语的具体情景。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "express",
+        "scoreLabel": "口语表达（单题）",
+        "headline": "口语表达（单题）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "第3题原始观察等级，1–5级，从很少说出有意义的话到能围绕多种话题交流。该题只记录口头表达。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回忆孩子最近如何用说话来表达需要或分享想法。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这是简式适应行为观察。各语言项为单题等级，不对应文兰量表子领域、年龄当量或常模。",
+      "机会、沟通方式与支持条件都会影响观察；应与熟悉孩子的人讨论具体例子。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

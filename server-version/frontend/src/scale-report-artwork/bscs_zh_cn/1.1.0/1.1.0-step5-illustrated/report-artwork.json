@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "bscs_zh_cn/1.1.0/1.1.0-step5-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "日常的自我控制。选一件需要坚持的事；找出最容易分心的时刻；回顾帮助自己完成它的条件。"
+  },
+  "bands": []
+}

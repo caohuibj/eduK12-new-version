@@ -1,0 +1,918 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "go4kidds8_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "GO4KIDDS 简式适应行为量表（照顾者8题）",
+      "abbreviation": "GO4KIDDS",
+      "instrumentFamily": "GO4KIDDS Brief Adaptive Scale"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "照顾者报告有发展障碍儿童在沟通、社交、自理和支持需求方面的表现。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "go4kidds8"
+      ]
+    },
+    "population": {
+      "minAge": 6,
+      "maxAge": 17,
+      "populationNotes": "原研究招募3–20岁有发展障碍者的家长。本版先用于6–17岁、有相应支持需求的儿童。",
+      "respondentTypes": [
+        "PARENT"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 8,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "目前或日常的典型表现",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据作者馆藏论文附录翻译全部8题及40种独立响应描述。语言两项单题在研究报告中明确标出。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "go4kidds8_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Perry, A., Taheri, A., Ting, V. & Weiss, J. The GO4KIDDS Brief Adaptive Scale. Journal of Applied Research in Intellectual Disabilities. Appendix, 8 items.",
+        "url": "https://yorkspace.library.yorku.ca/server/api/core/bitstreams/6f6434dd-59c3-467b-b52a-5cede075edad/content",
+        "locale": "en",
+        "territory": "CA",
+        "population": "原研究招募3–20岁有发展障碍者的家长。本版先用于6–17岁、有相应支持需求的儿童。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据作者馆藏论文附录翻译全部8题及40种独立响应描述。语言两项单题在研究报告中明确标出。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://yorkspace.library.yorku.ca/server/api/core/bitstreams/6f6434dd-59c3-467b-b52a-5cede075edad/content",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据作者馆藏论文附录翻译全部8题及40种独立响应描述。语言两项单题在研究报告中明确标出。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请根据你平时对孩子的了解，每题选出目前最贴近孩子实际表现的一项。每一题的五种描述各不相同，请完整阅读。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "PARENT"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 72,
+        "maxExclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "adaptive": 8.0,
+            "understand": 1.0,
+            "express": 1.0
+          },
+          "totalScoreKeys": [
+            "adaptive",
+            "understand",
+            "express"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "adaptive": 40.0,
+            "understand": 5.0,
+            "express": 5.0
+          },
+          "totalScoreKeys": [
+            "adaptive",
+            "understand",
+            "express"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "adaptive": 24.0,
+            "understand": 4.0,
+            "express": 2.0
+          },
+          "totalScoreKeys": [
+            "adaptive",
+            "understand",
+            "express"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "adaptive": null,
+            "understand": 4.0,
+            "express": 2.0
+          },
+          "totalScoreKeys": [
+            "adaptive",
+            "understand",
+            "express"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "go4kidds8_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "parent_observer",
+      "source": {
+        "title": "GO4KIDDS Brief Adaptive Scale",
+        "citation": "Perry, A., Taheri, A., Ting, V. & Weiss, J. The GO4KIDDS Brief Adaptive Scale. Journal of Applied Research in Intellectual Disabilities. Appendix, 8 items.",
+        "url": "https://yorkspace.library.yorku.ca/server/api/core/bitstreams/6f6434dd-59c3-467b-b52a-5cede075edad/content",
+        "publicationYear": 2015
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "q1",
+          "options": [
+            {
+              "value": 1,
+              "label": "几乎生活的方方面面都需要帮助",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "大部分事情需要帮助，少数能自己做",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "有些事情需要帮助",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "只有少数事情需要帮助",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "不需要帮助",
+              "score": 5
+            }
+          ]
+        },
+        {
+          "key": "q2",
+          "options": [
+            {
+              "value": 1,
+              "label": "几乎听不懂口头语言",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "在熟悉的情境中能理解一些基本词语和简单指令，例如“坐下”",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "能理解大多数基本指令和问题",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "能理解大多数日常用语",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "能理解涉及多种话题的复杂语言",
+              "score": 5
+            }
+          ]
+        },
+        {
+          "key": "q3",
+          "options": [
+            {
+              "value": 1,
+              "label": "很少能说出有明确意义的话",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "能表达基本需求和愿望",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "能表达需求、愿望以及一些想法",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "能围绕少数话题进行有意义的交流",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "能围绕多种话题进行有意义的交流",
+              "score": 5
+            }
+          ]
+        },
+        {
+          "key": "q4",
+          "options": [
+            {
+              "value": 1,
+              "label": "几乎没有与熟悉的成人交往的兴趣",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "兴趣较少，有时会回应熟悉的成人",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "有些兴趣，会回应熟悉的成人，但不主动发起交流",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "有明显兴趣，会回应熟悉的成人，有时也会主动交流",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "与熟悉的成人有多种互动，会回应，也会主动发起",
+              "score": 5
+            }
+          ]
+        },
+        {
+          "key": "q5",
+          "options": [
+            {
+              "value": 1,
+              "label": "几乎没有与其他儿童交往的兴趣",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "兴趣较少，有时会回应其他儿童",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "有些兴趣，会回应其他儿童，但不主动发起交流",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "有明显兴趣，会回应其他儿童，有时也会主动交流",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "与其他儿童有多种互动，会回应，也会主动发起",
+              "score": 5
+            }
+          ]
+        },
+        {
+          "key": "q6",
+          "options": [
+            {
+              "value": 1,
+              "label": "进食完全需要帮助",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "能用手拿食物吃",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "会用勺子，但可能会弄洒",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "会用勺子和叉子",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "能够独立进食，并恰当使用各种餐具",
+              "score": 5
+            }
+          ]
+        },
+        {
+          "key": "q7",
+          "options": [
+            {
+              "value": 1,
+              "label": "白天和夜间都需要使用尿布",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "使用尿布，但会示意需要更换",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "会示意或提出要上厕所，但不能自己完成",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "白天通常能自己如厕，偶尔失误，夜间仍用尿布或拉拉裤",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "白天和夜间都能自己如厕",
+              "score": 5
+            }
+          ]
+        },
+        {
+          "key": "q8",
+          "options": [
+            {
+              "value": 1,
+              "label": "穿脱衣服完全需要帮助",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "能配合穿衣，例如抬起手臂",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "能自己脱下或套上衣服",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "基本能自己穿衣，系纽扣、拉拉链等需要帮助",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "能完全独立地穿脱衣服",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "孩子在日常生活中需要多少支持？例如如厕、穿衣或进食。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "q1",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "孩子对口头语言能理解到什么程度？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "q2",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "孩子能怎样用口头语言与人交流？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "q3",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "孩子通常怎样与熟悉的成人交往？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "q4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "孩子通常怎样与其他儿童交往？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "q5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "孩子目前能怎样进食？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "q6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "孩子目前能怎样如厕？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "q7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "孩子目前能怎样穿脱衣服？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "q8",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "adaptive",
+            "type": "total",
+            "label": "整体适应行为",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "understand",
+            "type": "dimension",
+            "label": "口语理解（单题）",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "express",
+            "type": "dimension",
+            "label": "口语表达（单题）",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "go4kidds8_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "adaptive"
+        ],
+        "scoreOrder": [
+          "adaptive",
+          "understand",
+          "express"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "adaptive",
+            "scoreLabel": "整体适应行为",
+            "headline": "整体适应行为",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "八题合计8–40分。得分较高表示照顾者报告的日常独立性、交流和社会参与程度较高。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "举一个孩子自己完成任务的例子，再举一个在帮助下完成的例子。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "understand",
+            "scoreLabel": "口语理解（单题）",
+            "headline": "口语理解（单题）",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "第2题原始观察等级，1–5级，从几乎听不懂口头语言到能理解多种话题的复杂语言。可结合生活实例理解。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回忆一次孩子听懂日常话语的具体情景。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "express",
+            "scoreLabel": "口语表达（单题）",
+            "headline": "口语表达（单题）",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "第3题原始观察等级，1–5级，从很少说出有意义的话到能围绕多种话题交流。该题只记录口头表达。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回忆孩子最近如何用说话来表达需要或分享想法。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "这是简式适应行为观察。各语言项为单题等级，不对应文兰量表子领域、年龄当量或常模。",
+          "机会、沟通方式与支持条件都会影响观察；应与熟悉孩子的人讨论具体例子。"
+        ],
+        "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "PARENT_REPORT",
+          "audience": "parent",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

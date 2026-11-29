@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "pss10_zh_cn/1.1.0/1.1.0-descriptive",
+  "hero": {
+    "file": "month-reflection.webp",
+    "alt": "书桌上有月历、便签和摊开的笔记本",
+    "width": 1120,
+    "height": 400
+  },
+  "bands": []
+}

@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "instrumentKey": "iri28_davis_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "source": {
+    "url": "https://docs.google.com/document/d/1YCKkyg-OVpT0Qz36qFdHM7yeSGj0DsUYgyyx9u7ubnc/edit?usp=sharing",
+    "referenceUrl": "https://docs.google.com/document/d/1YCKkyg-OVpT0Qz36qFdHM7yeSGj0DsUYgyyx9u7ubnc/edit?usp=sharing",
+    "sha256": "24d54fbbfb41dfe44ee1a65eec6070040c2c40cf635b8d5c6fc74b8c2fd2d92b",
+    "description": "Mark H. Davis (1980, 1983)。Eckerd College 作者页面下载的原28项及四/七题计分键。"
+  },
+  "translationNote": "独立简体直译，保持作者英文28项及次序，只在答案端点给原义的描述。与常见22项IRI‑C、香港验证分析中的结构不同。",
+  "responseSets": [
+    {
+      "key": "agree",
+      "labelsInOrder": [
+        "A 不太能描述我",
+        "B",
+        "C",
+        "D",
+        "E 非常能描述我"
+      ],
+      "pointsInOrder": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "itemCode": "q01",
+      "sourcePosition": "1",
+      "sourceText": "I daydream and fantasize, with some regularity, about things that might happen to me.",
+      "zhCN": "我常常会做白日梦，想象可能发生在自己身上的事情。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "fantasy"
+      ]
+    },
+    {
+      "itemCode": "q02",
+      "sourcePosition": "2",
+      "sourceText": "I often have tender, concerned feelings for people less fortunate than me.",
+      "zhCN": "看到境遇不如自己的人，我常会感到心疼和关切。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "empathic_concern"
+      ]
+    },
+    {
+      "itemCode": "q03",
+      "sourcePosition": "3",
+      "sourceText": "I sometimes find it difficult to see things from the \"other guy's\" point of view.",
+      "zhCN": "有时我觉得很难站在对方的角度看事情。",
+      "responseSet": "agree",
+      "reversed": true,
+      "scoreKeys": [
+        "perspective_taking"
+      ]
+    },
+    {
+      "itemCode": "q04",
+      "sourcePosition": "4",
+      "sourceText": "Sometimes I don't feel very sorry for other people when they are having problems.",
+      "zhCN": "有时别人遇到困难，我并不太为他们难过。",
+      "responseSet": "agree",
+      "reversed": true,
+      "scoreKeys": [
+        "empathic_concern"
+      ]
+    },
+    {
+      "itemCode": "q05",
+      "sourcePosition": "5",
+      "sourceText": "I really get involved with the feelings of the characters in a novel.",
+      "zhCN": "读小说时，我会深深投入到人物的感受当中。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "fantasy"
+      ]
+    },
+    {
+      "itemCode": "q06",
+      "sourcePosition": "6",
+      "sourceText": "In emergency situations, I feel apprehensive and ill-at-ease.",
+      "zhCN": "遇到紧急情况时，我会感到紧张不安。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "personal_distress"
+      ]
+    },
+    {
+      "itemCode": "q07",
+      "sourcePosition": "7",
+      "sourceText": "I am usually objective when I watch a movie or play, and I don't often get completely caught up in it.",
+      "zhCN": "看电影或戏剧时，我通常比较客观，很少完全投入其中。",
+      "responseSet": "agree",
+      "reversed": true,
+      "scoreKeys": [
+        "fantasy"
+      ]
+    },
+    {
+      "itemCode": "q08",
+      "sourcePosition": "8",
+      "sourceText": "I try to look at everybody's side of a disagreement before I make a decision.",
+      "zhCN": "遇到分歧时，我会先试着了解各方的看法，再作决定。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "perspective_taking"
+      ]
+    },
+    {
+      "itemCode": "q09",
+      "sourcePosition": "9",
+      "sourceText": "When I see someone being taken advantage of, I feel kind of protective towards them.",
+      "zhCN": "看到有人被别人利用时，我会有些想保护那个人。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "empathic_concern"
+      ]
+    },
+    {
+      "itemCode": "q10",
+      "sourcePosition": "10",
+      "sourceText": "I sometimes feel helpless when I am in the middle of a very emotional situation.",
+      "zhCN": "身处情绪很激烈的场合时，我有时觉得自己无能为力。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "personal_distress"
+      ]
+    },
+    {
+      "itemCode": "q11",
+      "sourcePosition": "11",
+      "sourceText": "I sometimes try to understand my friends better by imagining how things look from their perspective.",
+      "zhCN": "有时我会想象事情从朋友的角度看是什么样的，以便更理解他们。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "perspective_taking"
+      ]
+    },
+    {
+      "itemCode": "q12",
+      "sourcePosition": "12",
+      "sourceText": "Becoming extremely involved in a good book or movie is somewhat rare for me.",
+      "zhCN": "我很少会特别投入到一本好书或一部好电影中。",
+      "responseSet": "agree",
+      "reversed": true,
+      "scoreKeys": [
+        "fantasy"
+      ]
+    },
+    {
+      "itemCode": "q13",
+      "sourcePosition": "13",
+      "sourceText": "When I see someone get hurt, I tend to remain calm.",
+      "zhCN": "看见有人受伤时，我往往能保持冷静。",
+      "responseSet": "agree",
+      "reversed": true,
+      "scoreKeys": [
+        "personal_distress"
+      ]
+    },
+    {
+      "itemCode": "q14",
+      "sourcePosition": "14",
+      "sourceText": "Other people's misfortunes do not usually disturb me a great deal.",
+      "zhCN": "别人的不幸通常不会让我很难受。",
+      "responseSet": "agree",
+      "reversed": true,
+      "scoreKeys": [
+        "empathic_concern"
+      ]
+    },
+    {
+      "itemCode": "q15",
+      "sourcePosition": "15",
+      "sourceText": "If I'm sure I'm right about something, I don't waste much time listening to other people's arguments.",
+      "zhCN": "如果我确信自己是对的，就不会花太多时间听别人的理由。",
+      "responseSet": "agree",
+      "reversed": true,
+      "scoreKeys": [
+        "perspective_taking"
+      ]
+    },
+    {
+      "itemCode": "q16",
+      "sourcePosition": "16",
+      "sourceText": "After seeing a play or movie, I have felt as though I were one of the characters.",
+      "zhCN": "看完一出戏或一部电影，我有过仿佛自己就是其中一个角色的感觉。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "fantasy"
+      ]
+    },
+    {
+      "itemCode": "q17",
+      "sourcePosition": "17",
+      "sourceText": "Being in a tense emotional situation scares me.",
+      "zhCN": "身处情绪紧张的场合会让我害怕。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "personal_distress"
+      ]
+    },
+    {
+      "itemCode": "q18",
+      "sourcePosition": "18",
+      "sourceText": "When I see someone being treated unfairly, I sometimes don't feel very much pity for them.",
+      "zhCN": "看到有人受到不公平对待时，我有时并不太同情他们。",
+      "responseSet": "agree",
+      "reversed": true,
+      "scoreKeys": [
+        "empathic_concern"
+      ]
+    },
+    {
+      "itemCode": "q19",
+      "sourcePosition": "19",
+      "sourceText": "I am usually pretty effective in dealing with emergencies.",
+      "zhCN": "遇到紧急情况时，我通常能有效处理。",
+      "responseSet": "agree",
+      "reversed": true,
+      "scoreKeys": [
+        "personal_distress"
+      ]
+    },
+    {
+      "itemCode": "q20",
+      "sourcePosition": "20",
+      "sourceText": "I am often quite touched by things that I see happen.",
+      "zhCN": "看到身边发生的事情，我常常会相当感动。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "empathic_concern"
+      ]
+    },
+    {
+      "itemCode": "q21",
+      "sourcePosition": "21",
+      "sourceText": "I believe that there are two sides to every question and try to look at them both.",
+      "zhCN": "我相信每件事都有两面，并会尽量从这两面去看。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "perspective_taking"
+      ]
+    },
+    {
+      "itemCode": "q22",
+      "sourcePosition": "22",
+      "sourceText": "I would describe myself as a pretty soft-hearted person.",
+      "zhCN": "我觉得自己是个挺心软的人。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "empathic_concern"
+      ]
+    },
+    {
+      "itemCode": "q23",
+      "sourcePosition": "23",
+      "sourceText": "When I watch a good movie, I can very easily put myself in the place of a leading character.",
+      "zhCN": "看一部好电影时，我很容易把自己想象成其中一位主角。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "fantasy"
+      ]
+    },
+    {
+      "itemCode": "q24",
+      "sourcePosition": "24",
+      "sourceText": "I tend to lose control during emergencies.",
+      "zhCN": "遇到紧急情况时，我往往控制不住自己的反应。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "personal_distress"
+      ]
+    },
+    {
+      "itemCode": "q25",
+      "sourcePosition": "25",
+      "sourceText": "When I'm upset at someone, I usually try to \"put myself in his shoes\" for a while.",
+      "zhCN": "对某人生气时，我通常会试着设身处地为对方想一会儿。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "perspective_taking"
+      ]
+    },
+    {
+      "itemCode": "q26",
+      "sourcePosition": "26",
+      "sourceText": "When I am reading an interesting story or novel, I imagine how I would feel if the events in the story were happening to me.",
+      "zhCN": "读到有意思的故事或小说时，我会想象如果故事里的事发生在我身上，我会有什么感受。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "fantasy"
+      ]
+    },
+    {
+      "itemCode": "q27",
+      "sourcePosition": "27",
+      "sourceText": "When I see someone who badly needs help in an emergency, I go to pieces.",
+      "zhCN": "在紧急情况下，看到有人迫切需要帮助，我会慌得不知所措。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "personal_distress"
+      ]
+    },
+    {
+      "itemCode": "q28",
+      "sourcePosition": "28",
+      "sourceText": "Before criticizing somebody, I try to imagine how I would feel if I were in their place.",
+      "zhCN": "批评一个人之前，我会先想想如果自己处在对方的位置，会有什么感受。",
+      "responseSet": "agree",
+      "reversed": false,
+      "scoreKeys": [
+        "perspective_taking"
+      ]
+    }
+  ]
+}

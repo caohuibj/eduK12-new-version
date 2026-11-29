@@ -1,0 +1,221 @@
+{
+  "toolKey": "cshq_ch_r30_2025_zh_cn_reconstruction",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "把一周的睡眠放在一起看",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "cshq_ch_r30_2025_zh_cn_reconstruction/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "sleep_total"
+    ],
+    "scoreOrder": [
+      "sleep_total",
+      "bedtime",
+      "onset",
+      "duration",
+      "anxiety",
+      "waking",
+      "parasomnias",
+      "breathing",
+      "daytime"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "sleep_total",
+        "scoreLabel": "睡眠表现总分",
+        "headline": "睡眠表现总分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "30个不同条目各计一次。分数范围为30–90，分数越高，表示这次观察到的睡眠困扰越多。第7、12项各涉及两个领域，计算总分时各只计一次。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一个平常的星期，把上床、夜醒和白天精神情况简要记下来。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "bedtime",
+        "scoreLabel": "就寝抗拒",
+        "headline": "就寝抗拒",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一栏汇总与就寝抗拒有关的5项观察，范围为5–15分。分数越高，表示这方面的表现越突出。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "观察孩子在哪一个就寝环节开始不愿配合，记下当时发生了什么。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "onset",
+        "scoreLabel": "入睡延迟",
+        "headline": "入睡延迟",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一栏汇总与入睡延迟有关的1项观察，范围为1–3分。分数越高，表示这方面的表现越突出。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选几个普通晚上，分别记下上床时间和大约睡着的时间。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "duration",
+        "scoreLabel": "睡眠时长方面的困扰",
+        "headline": "睡眠时长方面的困扰",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一栏汇总与睡眠时长方面的困扰有关的3项观察，范围为3–9分。分数越高，表示这方面的表现越突出。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "可以把上学日和休息日的入睡、起床时间并排记录。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "anxiety",
+        "scoreLabel": "睡眠焦虑",
+        "headline": "睡眠焦虑",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一栏汇总与睡眠焦虑有关的4项观察，范围为4–12分。分数越高，表示这方面的表现越突出。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "白天找个轻松的时刻，听听孩子对关灯、独处或离家过夜有什么感受。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "waking",
+        "scoreLabel": "夜间醒来",
+        "headline": "夜间醒来",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一栏汇总与夜间醒来有关的3项观察，范围为3–9分。分数越高，表示这方面的表现越突出。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "孩子醒来时，留意醒了几次，以及怎样又睡着了。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "parasomnias",
+        "scoreLabel": "睡眠中的异常表现",
+        "headline": "睡眠中的异常表现",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一栏汇总与睡眠中的异常表现有关的7项观察，范围为7–21分。分数越高，表示这方面的表现越突出。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "如果看到了不同寻常的睡眠表现，记下发生时间和具体经过。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "breathing",
+        "scoreLabel": "睡眠呼吸表现",
+        "headline": "睡眠呼吸表现",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一栏汇总与睡眠呼吸表现有关的3项观察，范围为3–9分。分数越高，表示这方面的表现越突出。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "留意打鼾、喘气或呼吸停顿出现的情形。若反复出现，可带着观察记录咨询儿科医生。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "daytime",
+        "scoreLabel": "白天困倦",
+        "headline": "白天困倦",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一栏汇总与白天困倦有关的6项观察，范围为6–18分。分数越高，表示这方面的表现越突出。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想孩子是只在安静活动时犯困，还是在原本活跃的时候也会突然睡着。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本研究重建版用连续原始分描述一次家长观察。正式中文版的临床分界没有移植到本版。",
+      "若持续发现孩子睡眠中有呼吸暂停、喘不过气等表现，可向儿科医生描述具体情况。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

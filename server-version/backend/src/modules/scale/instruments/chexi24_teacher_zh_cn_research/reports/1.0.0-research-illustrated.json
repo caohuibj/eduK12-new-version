@@ -1,0 +1,141 @@
+{
+  "toolKey": "chexi24_teacher_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "孩子在课堂上怎样记住要做的事",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "chexi24_teacher_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "memory_factor",
+      "inhibition_factor"
+    ],
+    "scoreOrder": [
+      "memory_factor",
+      "inhibition_factor",
+      "memory",
+      "planning",
+      "regulation",
+      "inhibition"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "memory_factor",
+        "scoreLabel": "工作记忆因子",
+        "headline": "工作记忆因子",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "13题相加，范围为13–65分。分数越高，表示教师在相应活动中观察到的困难越多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "inhibition_factor",
+        "scoreLabel": "抑制因子",
+        "headline": "抑制因子",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "11题相加，范围为11–55分。分数越高，表示教师在相应活动中观察到的困难越多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "memory",
+        "scoreLabel": "工作记忆分量表",
+        "headline": "工作记忆分量表",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "9题相加，范围为9–45分。分数越高，表示教师在相应活动中观察到的困难越多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "planning",
+        "scoreLabel": "计划",
+        "headline": "计划",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "4题相加，范围为4–20分。分数越高，表示教师在相应活动中观察到的困难越多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "regulation",
+        "scoreLabel": "调节",
+        "headline": "调节",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "5题相加，范围为5–25分。分数越高，表示教师在相应活动中观察到的困难越多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "inhibition",
+        "scoreLabel": "抑制分量表",
+        "headline": "抑制分量表",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "6题相加，范围为6–30分。分数越高，表示教师在相应活动中观察到的困难越多。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "分数反映填写人观察到的困难，课堂安排和观察机会会影响结果。",
+      "本版采用原始分。WMRS 的分数、常模及分界点另行保存。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "TEACHER_REPORT",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

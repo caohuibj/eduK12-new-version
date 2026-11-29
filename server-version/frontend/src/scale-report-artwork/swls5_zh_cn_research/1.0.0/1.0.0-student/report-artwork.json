@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "swls5_zh_cn_research/1.0.0/1.0.0-student",
+  "hero": {
+    "file": "scene.webp",
+    "alt": "一位学生坐在窗边，桌上有打开的本子、一杯茶和一盆绿植。",
+    "width": 480,
+    "height": 480
+  },
+  "bands": []
+}

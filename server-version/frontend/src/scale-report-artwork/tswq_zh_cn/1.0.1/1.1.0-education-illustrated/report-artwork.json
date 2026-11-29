@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "tswq_zh_cn/1.0.1/1.1.0-education-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "回顾在学校工作的体验。什么经历让你觉得属于这所学校；哪次教学让你感到有把握；哪些工作条件可能影响了你的回答。"
+  },
+  "bands": []
+}

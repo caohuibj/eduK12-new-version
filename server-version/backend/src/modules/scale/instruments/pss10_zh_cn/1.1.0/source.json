@@ -1,0 +1,784 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "pss10_zh_cn",
+    "instrumentVersion": "1.1.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 2,
+    "catalogStatus": "REVIEWED",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "感知压力量表（PSS-10，王振简体中文版）",
+      "abbreviation": "PSS-10",
+      "instrumentFamily": "Perceived Stress Scale"
+    },
+    "construct": {
+      "primaryDomain": "SELF_REGULATION",
+      "secondaryDomains": [
+        "WELL_BEING"
+      ],
+      "constructDefinition": "个体在最近一个月中对生活不可预测、不可控制与负荷过重程度的主观感受。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "perceived_stress",
+        "uncontrollability",
+        "overload",
+        "self_report"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "本批项目暂限成年大学新生本人研究。Lu 等研究包括上海交通大学 1,096 名大学新生，均龄 18.3 岁（SD 0.7），未报告年龄端点。最低 18 岁是本批准入决定。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 10,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "过去一个月",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "固定王振简体原表十题和五个响应锚的顺序。合并 PDF 折行，保留原题正文与标点。",
+        "当前供研究内部审核及试算。记录 Mapi/ePROVIDE 与精确译本许可后，再另行审核拟用渠道。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "SUPPORTED"
+        },
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "需在 exact-form package 与 respondent-facing feedback 规则闭环后再开放。"
+        },
+        {
+          "use": "PROGRESS_MONITORING",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "重复测量解释必须结合目标人群证据与纵向安全规则。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "pss10-cn-lu-2017",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "population": "上海交通大学大学新生",
+        "ageRange": "Mean 18.3 years (SD 0.7); age endpoints unreported",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "sampleSize": 1096,
+        "studyDesign": "EFA + CFA + concurrent validity + two-week test-retest (n=129)",
+        "rating": "SUFFICIENT",
+        "citation": "Lu W, Bian Q, Wang W, Wu X, Wang Z, Zhao M. (2017). Chinese version of the Perceived Stress Scale-10: A psychometric study in Chinese university students. PLOS ONE, 12(12), e0189543.",
+        "doi": "10.1371/journal.pone.0189543",
+        "url": "https://doi.org/10.1371/journal.pone.0189543",
+        "notes": "研究方法注明与 Wang 等女警研究同一简体十题版。Cronbach α = .85，两周重测相关 .70。样本全部是大学新生。"
+      },
+      {
+        "evidenceId": "pss10-cn-wang-2011",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "population": "中国在职女警",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "studyDesign": "简体中文翻译和因子结构研究",
+        "rating": "SUFFICIENT",
+        "citation": "Wang Z, Chen J, Boyd JE, et al. (2011). Psychometric properties of the Chinese version of the Perceived Stress Scale in policewomen. PLOS ONE, 6(12), e28610.",
+        "doi": "10.1371/journal.pone.0028610",
+        "url": "https://doi.org/10.1371/journal.pone.0028610",
+        "notes": "CMU 将该文与王振简中题本关联。成人职业样本不作为中学生常模。"
+      },
+      {
+        "evidenceId": "pss10-cn-high-school-2020",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "population": "中国高中学生",
+        "ageRange": "mean 15.26 years (SD 0.56)",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "sampleSize": 1574,
+        "studyDesign": "因子结构、内部一致性及性别测量等值性",
+        "rating": "MIXED",
+        "citation": "Factor Structure of the 10-Item Perceived Stress Scale and Measurement Invariance Across Genders Among Chinese Adolescents. Frontiers in Psychology (2020).",
+        "doi": "10.3389/fpsyg.2020.00537",
+        "url": "https://doi.org/10.3389/fpsyg.2020.00537",
+        "notes": "高中研究从 Chu 与 Kao 的中文版 PSS-14 选题，按学段调整措辞并采用 1–5 编码。用于桥接研究，不支持直接扩大王振简体十题版的适用范围。"
+      },
+      {
+        "evidenceId": "pss10-cn-middle-school-2024",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "population": "中国初中学生",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "sampleSize": 977,
+        "studyDesign": "构念效度与性别、留守状态的测量等值性",
+        "rating": "MIXED",
+        "citation": "Psychometric properties of the perceived stress scale short form (PSS-10) in Chinese adolescents: Validity, measurement invariance across gender and left-behind status. Children and Youth Services Review, 156, 107252 (2024).",
+        "doi": "10.1016/j.childyouth.2023.107252",
+        "url": "https://doi.org/10.1016/j.childyouth.2023.107252",
+        "notes": "初中证据用于后续适龄审查。现有证据尚未确认该研究题本与待授权的王振简体十题版完全一致。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "translationSource": "Carnegie Mellon 所列王振（2008）简体中文十题原表。Lu 等（2017）方法明确同 Wang 等（2011）女警研究用本。",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [
+      "pss10-cn-lu-2017",
+      "pss10-cn-wang-2011",
+      "pss10-cn-high-school-2020",
+      "pss10-cn-middle-school-2024"
+    ],
+    "notes": "逐题与源 PDF 核对，保留中文词序、标点及五个响应锚。源 PDF SHA-256 3a2d8e6f9b9371fd274348f9955d8c11e4ec49fe90baa5ae337a10fe12253066。专家复核和项目用权待完成。",
+    "schemaVersion": 1,
+    "localizationVersion": "1.1.0",
+    "reviewStatus": "PENDING"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "pss10-adult-research-v1",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "pss10-research-data-v1",
+    "audiences": {},
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "pss10-research-rights-v1",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "translation",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "拟用对象为成年大学新生本人，研究招募另核新生资格。",
+      "数字展示、施测及译本使用权待核。"
+    ]
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "language": "zh-CN",
+    "version": "1.1.0",
+    "text": "指导语：\n以下问题询问你在过去一个月的一些感受和想法，对于每一个问题，请选出符合你的情况。",
+    "source": "王振（2008）简体中文原表。https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/pss_10_simplified_chinese.pdf"
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "ADULT_SELF",
+      "source": {
+        "title": "王振（2008）感知压力量表简体中文版（PSS-10）",
+        "citation": "Wang Zhen (2008), Simplified Chinese PSS-10 form on the Carnegie Mellon University laboratory website. Ten-item scoring: Cohen & Williamson (1988).",
+        "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/pss_10_simplified_chinese.pdf",
+        "publicationYear": 2008
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "CMU 指向 Mapi/ePROVIDE。项目数字施测及精确中文题本权利待核。当前为研究内部候审版本。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "frequency_0_4",
+          "options": [
+            {
+              "value": 0,
+              "label": "从未有",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "几乎没有",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "偶尔",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "经常",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "非常多",
+              "score": 4
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "pss01",
+          "content": "在过去的一个月里，你有多少时间因为发生意外的事情而感到心烦意乱？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "frequency_0_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "pss02",
+          "content": "在过去的一个月里，有多少时间你感到无法掌控生活中重要的事情？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "frequency_0_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "pss03",
+          "content": "在过去的一个月里，有多少时间你感觉到神经紧张或“快被压垮了”？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "frequency_0_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "pss04",
+          "content": "在过去的一个月里，有多少时间你对自己处理个人问题的能力感到有信心？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "frequency_0_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "pss05",
+          "content": "在过去的一个月里，有多少时间你感到事情发展和你预料的一样？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "frequency_0_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "pss06",
+          "content": "在过去的一个月里，有多少时间你发现自己无法应付那些你必须去做的事情。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "frequency_0_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "pss07",
+          "content": "在过去的一个月里，日常生活中有多少时间你能够控制自己的愤怒情绪？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "frequency_0_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "pss08",
+          "content": "在过去的一个月里，有多少时间你感到处理事情得心应手（事情都在你的控制之中）？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "frequency_0_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "pss09",
+          "content": "在过去的一个月里，有多少时间你因为一些超出自己控制能力的事情而感到愤怒？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "frequency_0_4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "pss10",
+          "content": "在过去的一个月里，有多少时间你感到问题堆积如山，已经无法逾越？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "frequency_0_4",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "pss01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "pss02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "pss03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "pss04",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "pss05",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "pss06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "pss07",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "pss08",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "pss09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "pss10",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "raw_total",
+            "type": "total",
+            "label": "感知压力原始分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "pss01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "pss02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "pss03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "pss04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "pss05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "pss06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "pss07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "pss08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "pss09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "pss10",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.1.0-base",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        },
+        "primaryScoreKeys": [
+          "raw_total"
+        ],
+        "scoreOrder": [
+          "raw_total"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "raw_total",
+            "headline": "过去一个月，我感受到多少压力？",
+            "scoreLabel": "感知压力原始分（0–40）",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这次总分记录你在过去一个月对生活中的变化、安排和负担的感受。分数越高，表示这次自评报告的感知压力越多。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回想这一个月，挑一件让你感到应接不暇的事。哪些部分眼下可以调整？哪些部分需要和同学、老师或其他信任的人商量？"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "量表的理论分值是 0–40；这一区间只表示计分范围。",
+          "本批适用于成年大学新生本人研究。理解个人总分时，请同时考虑作答时段与生活处境。",
+          "没有可用于诊断的临界分数（cut-off）。"
+        ],
+        "disclaimer": "报告用于了解近期的主观感受。结果不提供风险等级、百分位或诊断意见。"
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    },
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "理论下界",
+        "answers": [
+          {
+            "itemCode": "pss01",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "pss02",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "pss03",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "pss04",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "pss05",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "pss06",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "pss07",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "pss08",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "pss09",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "pss10",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "raw_total": 0
+          },
+          "totalScoreKeys": [
+            "raw_total"
+          ]
+        }
+      },
+      {
+        "name": "理论上界",
+        "answers": [
+          {
+            "itemCode": "pss01",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "pss02",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "pss03",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "pss04",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "pss05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "pss06",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "pss07",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "pss08",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "pss09",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "pss10",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "raw_total": 40
+          },
+          "totalScoreKeys": [
+            "raw_total"
+          ]
+        }
+      },
+      {
+        "name": "混合答卷与反向键",
+        "answers": [
+          {
+            "itemCode": "pss01",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "pss02",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss03",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "pss04",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "pss05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "pss06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "pss07",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss08",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "pss09",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "pss10",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "raw_total": 18
+          },
+          "totalScoreKeys": [
+            "raw_total"
+          ]
+        }
+      },
+      {
+        "name": "完整中位作答",
+        "answers": [
+          {
+            "itemCode": "pss01",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss02",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss03",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss04",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss05",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss06",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss07",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss08",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss09",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss10",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "raw_total": 20
+          },
+          "totalScoreKeys": [
+            "raw_total"
+          ]
+        }
+      },
+      {
+        "name": "缺答无分",
+        "answers": [
+          {
+            "itemCode": "pss01",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss02",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss03",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss04",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss05",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss06",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss07",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss08",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "pss09",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "raw_total": null
+          },
+          "totalScoreKeys": [
+            "raw_total"
+          ]
+        }
+      }
+    ]
+  }
+}

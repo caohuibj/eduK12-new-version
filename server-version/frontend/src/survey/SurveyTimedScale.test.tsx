@@ -22,6 +22,16 @@ function Harness({initialAnswers={},questions=unit,initialIndex=0}:{initialAnswe
 }
 afterEach(()=>vi.restoreAllMocks())
 describe('Survey Scale participant one-by-one delivery',()=>{
+  it('records the exact frozen option for a long day count and restores it when revisited',()=>{
+    const days=Array.from({length:367},(_,day)=>({optionKey:'day-'+day,label:day+'天'}))
+    render(<Harness questions={{...unit,responseOptions:days}}/>)
+    fireEvent.change(screen.getByRole('combobox',{name:'第一题'}),{target:{value:'day-366'}})
+    expect(screen.getByRole('combobox',{name:'第二题'})).toHaveValue('')
+    expect(screen.getByTestId('answers')).toHaveTextContent('"first":"day-366"')
+    fireEvent.click(screen.getByRole('button',{name:'题目导航'}))
+    fireEvent.click(screen.getByRole('button',{name:'第 1 题，已作答'}))
+    expect(screen.getByRole('combobox',{name:'第一题'})).toHaveValue('day-366')
+  })
   it('keeps frozen support visible while skipping an optional question without fabricating an answer',()=>{
     render(<Harness questions={{...unit,instruction:'独立支持说明，不依赖总分。',items:[{...unit.items[0],required:false},{...unit.items[1],required:false}]} as typeof unit}/> )
     expect(screen.getByRole('note')).toHaveTextContent('独立支持说明，不依赖总分。')

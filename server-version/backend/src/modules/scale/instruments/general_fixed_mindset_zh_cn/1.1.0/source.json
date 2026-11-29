@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "general_fixed_mindset_zh_cn",
+    "instrumentVersion": "1.1.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "General Fixed Mindset — Project Chinese 3-item",
+      "abbreviation": "GFM-3",
+      "instrumentFamily": "Implicit Theories / Mindset"
+    },
+    "construct": {
+      "primaryDomain": "MOTIVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "描述个体认为一般聪明程度是固定且难以改变的信念强度。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "fixed_mindset",
+        "entity_theory",
+        "implicit_theories",
+        "intelligence_beliefs",
+        "self_report"
+      ]
+    },
+    "population": {
+      "populationNotes": "本工具为学习动机研究基于 Dweck 隐含理论框架改编的 3 题中文项目版本，原研究用于中学生样本。PILOT 状态不宣称其与任何原版固定心态量表完全等价。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 3,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "一般信念；无特定回忆时段",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保持项目实际使用的 3 个中文题目和 1–6 六点同意度作答格式。",
+        "三题均按固定心态方向正向计分；不在 runtime 中反向生成成长心态分数。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "SUPPORTED"
+        },
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "仅提供一般能力可变性信念的描述性反馈。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "general-fixed-mindset-dweck-1995",
+        "evidenceType": "CONTENT_VALIDITY",
+        "population": "General implicit-theory research samples",
+        "locale": "en",
+        "territory": "US",
+        "studyDesign": "Foundational implicit-theories framework used as the conceptual basis for the project adaptation.",
+        "rating": "UNKNOWN",
+        "citation": "Dweck CS, Chiu C-y, Hong Y-y. (1995). Implicit theories and their role in judgments and reactions. Psychological Inquiry, 6(4), 267–285.",
+        "doi": "10.1207/s15327965pli0604_1",
+        "url": "https://doi.org/10.1207/s15327965pli0604_1",
+        "notes": "Conceptual background only; this citation does not establish exact-form validation of the three project items."
+      },
+      {
+        "evidenceId": "general-fixed-mindset-project-t1-alpha",
+        "evidenceType": "INTERNAL_CONSISTENCY",
+        "population": "T1 middle-school learning-motivation study sample",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "studyDesign": "Internal consistency recomputed from the project Final canonical item data.",
+        "rating": "SUFFICIENT",
+        "citation": "Learning Motivation Project Canonical Data Package — Final scoring audit (internal project evidence).",
+        "notes": "Three-item General Fixed Mindset alpha = 0.866 in the Final T1 general sample."
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.1.0",
+    "translationSource": "Project-authored/adapted Chinese wording used in the T1 learning-motivation questionnaire.",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "COMPLETED",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [
+      "general-fixed-mindset-project-t1-alpha"
+    ],
+    "reviewStatus": "PENDING",
+    "notes": "该 executable 冻结研究实际使用的中文题干与六点作答格式。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "general-fixed-mindset-zh-cn-v1",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": []
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "general-fixed-mindset-zh-cn-v1",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL",
+      "COMMERCIAL"
+    ],
+    "notes": [
+      "项目方确认该项目改编版本的使用与部署权利已完成授权确认。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "General Fixed Mindset — project adaptation",
+        "citation": "Project adaptation informed by Dweck CS, Chiu C-y, Hong Y-y. (1995).",
+        "url": "https://doi.org/10.1207/s15327965pli0604_1",
+        "publicationYear": 1995
+      },
+      "license": {
+        "status": "authorized",
+        "redistribution": "allowed",
+        "note": "项目方确认该项目改编中文版本可用于 Huisurvey 电子施测、计分与展示。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement_1_6_t1_zh_cn",
+          "options": [
+            {
+              "value": "1",
+              "label": "完全不同意",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "比较不同意",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "有点不同意",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "有点同意",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "比较同意",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "完全同意",
+              "score": 6
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "GFM-01",
+          "content": "每个人的聪明程度是大致确定的，很难改变。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "agreement_1_6_t1_zh_cn",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "GFM-02",
+          "content": "每个人的聪明程度不可能改变很多。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement_1_6_t1_zh_cn",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "GFM-03",
+          "content": "每个人都能学会新知识，但是不能改变本来的聪明程度。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement_1_6_t1_zh_cn",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "GFM-01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "GFM-02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "GFM-03",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "general_fixed_mindset",
+            "type": "total",
+            "label": "一般固定心态",
+            "description": "三题平均分；分数越高表示越倾向认为一般聪明程度固定且难以改变。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 2
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "GFM-01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "GFM-02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "GFM-03",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "general_fixed_mindset_zh_cn/1.1.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "general_fixed_mindset"
+        ],
+        "scoreOrder": [
+          "general_fixed_mindset"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "general_fixed_mindset",
+            "scoreLabel": "一般固定心态",
+            "headline": "一般固定心态",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "该分数描述你在多大程度上认为一般“聪明程度”是相对固定、难以改变的。分数较高表示更认同能力具有固定属性；分数较低表示较少认同这种固定观。它测量的是关于能力可变性的信念，而不是实际智力、学习能力或发展潜力。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "再看看现在能做到什么。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "分数按原题和原计分键计算，用于描述本次作答。",
+          "跨学科、年龄组或语言版本比较时，请先核对题本、样本和量尺。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      },
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "general_fixed_mindset_zh_cn",
+        "locale": "zh-CN",
+        "localizationVersion": "1.1.0"
+      }
+    },
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "all-lowest",
+        "answers": [
+          {
+            "itemCode": "GFM-01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GFM-02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GFM-03",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "general_fixed_mindset": 1
+          },
+          "totalScoreKeys": [
+            "general_fixed_mindset"
+          ]
+        }
+      },
+      {
+        "name": "all-highest",
+        "answers": [
+          {
+            "itemCode": "GFM-01",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "GFM-02",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "GFM-03",
+            "responseValue": "6"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "general_fixed_mindset": 6
+          },
+          "totalScoreKeys": [
+            "general_fixed_mindset"
+          ]
+        }
+      },
+      {
+        "name": "two-of-three",
+        "answers": [
+          {
+            "itemCode": "GFM-01",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GFM-02",
+            "responseValue": "6"
+          }
+        ],
+        "expected": {
+          "quality": "limited",
+          "scores": {
+            "general_fixed_mindset": 5
+          },
+          "totalScoreKeys": [
+            "general_fixed_mindset"
+          ]
+        }
+      },
+      {
+        "name": "交错选择核对每个维度",
+        "answers": [
+          {
+            "itemCode": "GFM-01",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GFM-02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "GFM-03",
+            "responseValue": "3"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "general_fixed_mindset": 3.3333333333333335
+          },
+          "totalScoreKeys": [
+            "general_fixed_mindset"
+          ]
+        }
+      },
+      {
+        "name": "整份漏答",
+        "answers": [],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "general_fixed_mindset": null
+          },
+          "totalScoreKeys": [
+            "general_fixed_mindset"
+          ]
+        }
+      }
+    ]
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "version": "1.1.0",
+    "language": "zh-CN",
+    "text": "请想想在日常生活中的真实感受，逐题选择你对这句话的同意程度。请按自己的情况作答。",
+    "source": "项目根据原中文用本补充电子作答说明。"
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  }
+}

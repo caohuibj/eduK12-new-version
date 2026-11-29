@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "res9_zh_cn/1.0.0/1.3.0-illustrated",
+  "hero": {
+    "file": "scene.webp",
+    "alt": "雨停后，一位成人将背包放在路旁，远处有阳光。",
+    "width": 480,
+    "height": 480
+  },
+  "bands": []
+}

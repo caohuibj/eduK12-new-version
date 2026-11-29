@@ -1,0 +1,80 @@
+{
+  "toolKey": "awsa12_adolescent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "怎样理解对性别角色的看法",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "awsa12_adolescent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "attitude"
+    ],
+    "scoreOrder": [
+      "attitude"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "attitude",
+        "scoreLabel": "性别角色态度",
+        "headline": "性别角色态度",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "按原题键反向后取12题均分，1–4分。较高表示对女性应当扮演传统角色这一观念的认同较少。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "原版用二元性别及传统家庭情境提问，覆盖范围有限。",
+      "个人回答不用于评价品德、升学或学校纪律。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

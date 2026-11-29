@@ -1,0 +1,110 @@
+{
+  "toolKey": "texi_self_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.0.1-inhibition-illustrated",
+  "title": "想停一下再行动时",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.0.1-inhibition-illustrated",
+    "primaryScoreKeys": [
+      "inhibition"
+    ],
+    "scoreOrder": [
+      "inhibition",
+      "working_memory"
+    ],
+    "interpretations": [
+      {
+        "scoreLabel": "工作记忆困难均分",
+        "scoreKey": "working_memory",
+        "headline": "把手上的事拆成看得见的几步",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这 9 道题记录你在记住指令、安排顺序和计划活动时感受到的困难。均分在 1–5 分之间，越高表示你这次报告的困难越多。试着回想一次步骤很多的任务，看看是在听到要求、记住下一步，还是在动手时需要支持。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一件最近卡住的事，写下当时最容易漏掉的一步。回想有没有在哪种场合做得更顺。"
+          },
+          {
+            "category": "strategy",
+            "text": "给一项多步骤任务写一张短清单。先看眼前的一步，做完就划掉，再看下一步。"
+          }
+        ]
+      },
+      {
+        "scoreLabel": "抑制与自我调节困难均分",
+        "scoreKey": "inhibition",
+        "headline": "从第一小步开始，给切换留一点时间",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这 11 道题记录你在停下喜欢的活动、开始不太想做的事和做完任务时的体验。均分越高，表示你在这些日常情境中感到的困难越多。任务太大、环境太吵或不知道先做什么，都可能让开始变得困难。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "找一次原本打算做某件事，却被别的事情拉走注意力的经历。想一想哪个提醒对你可能合适。"
+          },
+          {
+            "category": "strategy",
+            "text": "开始前，给手机找一个固定位置，再把任务缩成一个两分钟能起步的动作。观察这样的安排用起来是否顺手。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "题本依据作者网站发布的 Angela Siu 简体中文稿，按大陆日常表达逐条整理。本项目研究稿适用于13–19岁，仍需本地验证。",
+      "本版没有个人临界值。对学生的解释要结合具体场景和近期经历。"
+    ],
+    "disclaimer": "本报告基于本次青少年自评的原始均分，供回顾日常情境和选择可尝试的支持。",
+    "artworkKey": "texi_self_zh_cn_research/1.0.1/1.1.0-inhibition-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-inhibition-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

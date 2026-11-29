@@ -1,0 +1,692 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "erq_ca10_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "儿童青少年情绪调节问卷（ERQ-CA，10题中文研究用本）",
+      "abbreviation": "ERQ-CA",
+      "instrumentFamily": "Emotion Regulation Questionnaire for Children and Adolescents"
+    },
+    "construct": {
+      "primaryDomain": "SELF_REGULATION",
+      "secondaryDomains": [],
+      "constructDefinition": "学生日常调整情绪时使用认知重评与表达抑制两种策略的习惯。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "emotion"
+      ]
+    },
+    "population": {
+      "minAge": 10,
+      "maxAge": 17,
+      "respondentTypes": [
+        "SELF"
+      ],
+      "populationNotes": "实际附录用本用于初中生；陈亮等（2016）研究为中高年级小学生。内部本批结合英文开发样本与简中来源，限10至17岁学生。",
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 10,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED"
+      ],
+      "timeFrame": "平日的情况",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "请仔细阅读每一项，根据自己的实际情况选择最符合的一项。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "chen-2016",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "三所小学中高年级学生，共1,103人。当前用本取自引用该修订的研究附录。",
+        "territory": "CN",
+        "locale": "zh-CN",
+        "studyDesign": "来源研究所用版本与本地登记的适用边界单独记录。",
+        "rating": "MIXED",
+        "citation": "陈亮、刘文、张雪（2016），儿童青少年情绪调节问卷在中高年级小学生中的初步修订。",
+        "url": "https://doi.org/10.16128/j.cnki.1005-3611.2016.02.016",
+        "doi": "10.16128/j.cnki.1005-3611.2016.02.016"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "erq_ca10_zh_cn_research-1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "问卷出处及研究用途见陈亮等（2016）与苏捧论文附录2。当前用于内部研究校对；未取得中文版商用、对外再分发或在线服务的证据。"
+    ]
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "儿童青少年情绪调节问卷（ERQ-CA），苏捧硕士论文附录2的简体中文研究用本 https://www.suplb.cn/uploadfile/ueditor/file/202411/1731926469683d5d.pdf",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "实际附录用本用于初中生；陈亮等（2016）研究为中高年级小学生。内部本批结合英文开发样本与简中来源，限10至17岁学生。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "erq_ca10_zh_cn_research-1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 120,
+        "maxExclusive": 216
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "text": "请仔细阅读每一项，根据自己的实际情况选择最符合的一项。",
+    "source": "儿童青少年情绪调节问卷（ERQ-CA），苏捧硕士论文附录2的简体中文研究用本"
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "erq_ca10_zh_cn_research-1.0.0",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": true
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "erq_ca10_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "儿童青少年情绪调节问卷（ERQ-CA），苏捧硕士论文附录2的简体中文研究用本",
+        "citation": "苏捧，天津师范大学，《初中生自尊与抑郁的纵向关系：情绪调节和自我控制的作用》，附录2第53–54页；方法第3.2.2节明确所用为陈亮、刘文、张雪（2016）修订本。Gullone & Taffe (2012), DOI 10.1037/a0025777。",
+        "url": "https://www.suplb.cn/uploadfile/ueditor/file/202411/1731926469683d5d.pdf"
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "问卷出处及研究用途见陈亮等（2016）与苏捧论文附录2。当前用于内部研究校对；未取得中文版商用、对外再分发或在线服务的证据。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "response",
+          "options": [
+            {
+              "value": "1",
+              "label": "完全不符合",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "不符合",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "中立",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "符合",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "完全符合",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "ERQCA_01",
+          "content": "当我想要高兴的时候，我会想些其他的事情（如老师今天表扬了我）",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "response",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ERQCA_02",
+          "content": "我不愿意表露自己的情绪",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "response",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ERQCA_03",
+          "content": "当我不高兴（如伤心、生气或担心）的时候，我会想一些让自己高兴的事情",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "response",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ERQCA_04",
+          "content": "当我高兴的时候，我会小心地不让它们表现出来",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "response",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ERQCA_05",
+          "content": "我担心某件事情时，我会从积极的角度想它，从而使心情感觉良好",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "response",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ERQCA_06",
+          "content": "我通过不表现情绪的方式来控制自己的情绪",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "response",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ERQCA_07",
+          "content": "当我在某件事情中想感受到更多快乐时，我会换个角度想事情",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "response",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ERQCA_08",
+          "content": "我会换个角度想问题来控制自己的情绪",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "response",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ERQCA_09",
+          "content": "当我不高兴（如伤心、生气或担心）时，我不会让情绪表现出来",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "response",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ERQCA_10",
+          "content": "当我遇到不高兴的事情时，我会从积极的方面想事情，从而使心情感觉良好",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "response",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "ERQCA_01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ERQCA_02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ERQCA_03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ERQCA_04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ERQCA_05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ERQCA_06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ERQCA_07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ERQCA_08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ERQCA_09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ERQCA_10",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "reappraisal",
+            "label": "认知重评",
+            "type": "dimension",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "ERQCA_01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ERQCA_03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ERQCA_05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ERQCA_07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ERQCA_08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ERQCA_10",
+                  "weight": 1
+                }
+              ]
+            },
+            "description": "这六项问你平时会不会调整自己看事情的角度，来改变感受。分数越高，表示你越认同这类做法。"
+          },
+          {
+            "key": "suppression",
+            "label": "表达抑制",
+            "type": "dimension",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "ERQCA_02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ERQCA_04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ERQCA_06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ERQCA_09",
+                  "weight": 1
+                }
+              ]
+            },
+            "description": "这四项问你平时会不会把情绪留在心里、少表现出来。分数越高，表示你越认同这类做法。"
+          }
+        ]
+      },
+      "referencePolicy": {
+        "type": "none"
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "primaryScoreKeys": [
+          "reappraisal",
+          "suppression"
+        ],
+        "scoreOrder": [
+          "reappraisal",
+          "suppression"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "reappraisal",
+            "headline": "认知重评",
+            "scoreLabel": "认知重评",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这六项问你平时会不会调整自己看事情的角度，来改变感受。分数越高，表示你越认同这类做法。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "suppression",
+            "headline": "表达抑制",
+            "scoreLabel": "表达抑制",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这四项问你平时会不会把情绪留在心里、少表现出来。分数越高，表示你越认同这类做法。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "每个维度的题数不同，比较时看各自的分数范围。每个维度须完整作答，两项不合并成总分。",
+          "不同情境适合的做法也会不同。现有报告没有个体常模和临床分界。"
+        ],
+        "disclaimer": "你可以回想具体的一次经历，看看当时的做法怎样影响了你的感受。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        },
+        "artworkKey": "erq_ca10_zh_cn_research/1.0.0/1.0.0-zh-cn-descriptive"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "最低分",
+        "answers": [
+          {
+            "itemCode": "ERQCA_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_10",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "reappraisal": 6,
+            "suppression": 4
+          },
+          "totalScoreKeys": [
+            "reappraisal",
+            "suppression"
+          ]
+        }
+      },
+      {
+        "name": "最高分",
+        "answers": [
+          {
+            "itemCode": "ERQCA_01",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_03",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_04",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_06",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_07",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_08",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_09",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_10",
+            "responseValue": "5"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "reappraisal": 30,
+            "suppression": 20
+          },
+          "totalScoreKeys": [
+            "reappraisal",
+            "suppression"
+          ]
+        }
+      },
+      {
+        "name": "两策略各有侧重",
+        "answers": [
+          {
+            "itemCode": "ERQCA_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_04",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_06",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "ERQCA_09",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "ERQCA_10",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "reappraisal": 6,
+            "suppression": 20
+          },
+          "totalScoreKeys": [
+            "reappraisal",
+            "suppression"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "toolKey": "spane12_zh_cn_research",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "none-v1",
+  "version": "1.0.0-zh-cn-descriptive",
+  "title": "我这四周的感受",
+  "report": {
+    "reportVersion": "1.0.0-zh-cn-descriptive",
+    "primaryScoreKeys": [
+      "spane_p",
+      "spane_n",
+      "spane_b"
+    ],
+    "scoreOrder": [
+      "spane_p",
+      "spane_n",
+      "spane_b"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "spane_p",
+        "headline": "积极体验",
+        "scoreLabel": "积极体验",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "过去四周里，你多常有积极、愉快等感受。六项合计6至30分，较高表示出现得更频繁。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "spane_n",
+        "headline": "消极体验",
+        "scoreLabel": "消极体验",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "过去四周里，你多常有不愉快、悲伤等感受。六项合计6至30分，较高表示出现得更频繁。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "spane_b",
+        "headline": "积极与消极体验平衡",
+        "scoreLabel": "积极与消极体验平衡",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "积极体验分减去消极体验分，范围为−24至24。差值相同的人，两个分量的实际得分可能不同。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "项目中文工作稿限定18岁以上成人研究试用。过去四周是固定回顾期。",
+      "每个六项分量需完整回答。任一分量缺答时，平衡分也留空。"
+    ],
+    "disclaimer": "本报告用于回顾你的体验。它不提供诊断或人群排名。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "spane12_zh_cn_research/1.1.0/1.0.0-zh-cn-descriptive"
+  },
+  "template": {
+    "title": "我这四周的感受",
+    "artworkKey": "spane12_zh_cn_research/1.1.0/1.0.0-zh-cn-descriptive",
+    "limitations": [
+      "项目中文工作稿限定18岁以上成人研究试用。过去四周是固定回顾期。",
+      "每个六项分量需完整回答。任一分量缺答时，平衡分也留空。"
+    ],
+    "disclaimer": "本报告用于回顾你的体验。它不提供诊断或人群排名。",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "回想最近四周，你可能既有愉快的时刻，也有难受的时候。两个分数分别描述这段时间里这些感受出现得有多频繁。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "spane_p",
+        "label": "积极体验",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "过去四周里，你多常有积极、愉快等感受。六项合计6至30分，较高表示出现得更频繁。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "spane_n",
+        "label": "消极体验",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "过去四周里，你多常有不愉快、悲伤等感受。六项合计6至30分，较高表示出现得更频繁。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "spane_b",
+        "label": "积极与消极体验平衡",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "积极体验分减去消极体验分，范围为−24至24。差值相同的人，两个分量的实际得分可能不同。"
+      }
+    ]
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-zh-cn-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

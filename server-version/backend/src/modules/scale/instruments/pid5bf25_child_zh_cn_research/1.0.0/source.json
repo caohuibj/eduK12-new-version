@@ -1,0 +1,2515 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "pid5bf25_child_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "DSM-5 人格量表简版（PID-5-BF，11–17岁自评25题）",
+      "abbreviation": "PID-5-BF",
+      "instrumentFamily": "Personality Inventory for DSM-5 – Brief Form, Child Age 11–17"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "青少年本人报告与五个人格特质领域有关的体验。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "pid5bf25"
+      ]
+    },
+    "population": {
+      "minAge": 11,
+      "maxAge": 17,
+      "populationNotes": "11–17岁青少年本人填写，由专业人员解释。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 25,
+      "estimatedMinutes": 6,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "当前或近期",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "pid5bf25_child_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Krueger et al. (2013). The Personality Inventory for DSM-5 Brief Form–Child Age 11–17. APA, child form and clinician scoring instructions.",
+        "url": "https://www.psychiatry.org/getmedia/e2112f01-d14a-4503-8440-d4a30c519676/APA-DSM5TR-ThePersonalityInventoryForDSM5BriefFormChildAge11To17.pdf",
+        "locale": "en",
+        "territory": "US",
+        "population": "11–17岁青少年本人填写，由专业人员解释。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.psychiatry.org/getmedia/e2112f01-d14a-4503-8440-d4a30c519676/APA-DSM5TR-ThePersonalityInventoryForDSM5BriefFormChildAge11To17.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请根据你通常是怎样的人，选择每句话符合你的程度。尽量回答每一项。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 132,
+        "maxExclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "专业储备，当前仅以合成答卷在隔离管理员环境验收。实际施测及个体解释需要相应服务角色、合适的专业人员与已核实的中文版本。"
+    ],
+    "allowedDeploymentModes": [
+      "STANDALONE"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "overallRaw": 0,
+            "overallMean": 0.0,
+            "negativeRaw": 0,
+            "negativeMean": 0.0,
+            "detachmentRaw": 0,
+            "detachmentMean": 0.0,
+            "antagonismRaw": 0,
+            "antagonismMean": 0.0,
+            "disinhibitionRaw": 0,
+            "disinhibitionMean": 0.0,
+            "psychoticismRaw": 0,
+            "psychoticismMean": 0.0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "overallRaw",
+            "overallMean",
+            "negativeRaw",
+            "negativeMean",
+            "detachmentRaw",
+            "detachmentMean",
+            "antagonismRaw",
+            "antagonismMean",
+            "disinhibitionRaw",
+            "disinhibitionMean",
+            "psychoticismRaw",
+            "psychoticismMean"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "scores": {
+            "overallRaw": 75,
+            "overallMean": 3.0,
+            "negativeRaw": 15,
+            "negativeMean": 3.0,
+            "detachmentRaw": 15,
+            "detachmentMean": 3.0,
+            "antagonismRaw": 15,
+            "antagonismMean": 3.0,
+            "disinhibitionRaw": 15,
+            "disinhibitionMean": 3.0,
+            "psychoticismRaw": 15,
+            "psychoticismMean": 3.0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "overallRaw",
+            "overallMean",
+            "negativeRaw",
+            "negativeMean",
+            "detachmentRaw",
+            "detachmentMean",
+            "antagonismRaw",
+            "antagonismMean",
+            "disinhibitionRaw",
+            "disinhibitionMean",
+            "psychoticismRaw",
+            "psychoticismMean"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "overallRaw": 37,
+            "overallMean": 1.48,
+            "negativeRaw": 4,
+            "negativeMean": 0.8,
+            "detachmentRaw": 9,
+            "detachmentMean": 1.8,
+            "antagonismRaw": 7,
+            "antagonismMean": 1.4,
+            "disinhibitionRaw": 6,
+            "disinhibitionMean": 1.2,
+            "psychoticismRaw": 11,
+            "psychoticismMean": 2.2
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "overallRaw",
+            "overallMean",
+            "negativeRaw",
+            "negativeMean",
+            "detachmentRaw",
+            "detachmentMean",
+            "antagonismRaw",
+            "antagonismMean",
+            "disinhibitionRaw",
+            "disinhibitionMean",
+            "psychoticismRaw",
+            "psychoticismMean"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "overallRaw": 38,
+            "overallMean": 1.52,
+            "negativeRaw": 4,
+            "negativeMean": 0.8,
+            "detachmentRaw": 9,
+            "detachmentMean": 1.8,
+            "antagonismRaw": 7,
+            "antagonismMean": 1.4,
+            "disinhibitionRaw": 6,
+            "disinhibitionMean": 1.2,
+            "psychoticismRaw": 11,
+            "psychoticismMean": 2.2
+          },
+          "quality": "limited",
+          "totalScoreKeys": [
+            "overallRaw",
+            "overallMean",
+            "negativeRaw",
+            "negativeMean",
+            "detachmentRaw",
+            "detachmentMean",
+            "antagonismRaw",
+            "antagonismMean",
+            "disinhibitionRaw",
+            "disinhibitionMean",
+            "psychoticismRaw",
+            "psychoticismMean"
+          ]
+        }
+      },
+      {
+        "name": "1项空缺8",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "overallRaw": 39,
+            "overallMean": 1.56,
+            "negativeRaw": 11,
+            "negativeMean": 2.2,
+            "detachmentRaw": 5,
+            "detachmentMean": 1.0,
+            "antagonismRaw": 7,
+            "antagonismMean": 1.4,
+            "disinhibitionRaw": 9,
+            "disinhibitionMean": 1.8,
+            "psychoticismRaw": 7,
+            "psychoticismMean": 1.4
+          },
+          "quality": "limited",
+          "totalScoreKeys": [
+            "overallRaw",
+            "overallMean",
+            "negativeRaw",
+            "negativeMean",
+            "detachmentRaw",
+            "detachmentMean",
+            "antagonismRaw",
+            "antagonismMean",
+            "disinhibitionRaw",
+            "disinhibitionMean",
+            "psychoticismRaw",
+            "psychoticismMean"
+          ]
+        }
+      },
+      {
+        "name": "2项空缺8",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "overallRaw": 39,
+            "overallMean": 1.56,
+            "negativeRaw": null,
+            "negativeMean": null,
+            "detachmentRaw": 5,
+            "detachmentMean": 1.0,
+            "antagonismRaw": 7,
+            "antagonismMean": 1.4,
+            "disinhibitionRaw": 9,
+            "disinhibitionMean": 1.8,
+            "psychoticismRaw": 7,
+            "psychoticismMean": 1.4
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "overallRaw",
+            "overallMean",
+            "negativeRaw",
+            "negativeMean",
+            "detachmentRaw",
+            "detachmentMean",
+            "antagonismRaw",
+            "antagonismMean",
+            "disinhibitionRaw",
+            "disinhibitionMean",
+            "psychoticismRaw",
+            "psychoticismMean"
+          ]
+        }
+      },
+      {
+        "name": "6项空缺1",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "overallRaw": 38,
+            "overallMean": 1.52,
+            "negativeRaw": 11,
+            "negativeMean": 2.2,
+            "detachmentRaw": 6,
+            "detachmentMean": 1.2,
+            "antagonismRaw": null,
+            "antagonismMean": null,
+            "disinhibitionRaw": 10,
+            "disinhibitionMean": 2.0,
+            "psychoticismRaw": 5,
+            "psychoticismMean": 1.0
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "overallRaw",
+            "overallMean",
+            "negativeRaw",
+            "negativeMean",
+            "detachmentRaw",
+            "detachmentMean",
+            "antagonismRaw",
+            "antagonismMean",
+            "disinhibitionRaw",
+            "disinhibitionMean",
+            "psychoticismRaw",
+            "psychoticismMean"
+          ]
+        }
+      },
+      {
+        "name": "7项空缺1",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "overallRaw": null,
+            "overallMean": null,
+            "negativeRaw": 11,
+            "negativeMean": 2.2,
+            "detachmentRaw": null,
+            "detachmentMean": null,
+            "antagonismRaw": null,
+            "antagonismMean": null,
+            "disinhibitionRaw": 10,
+            "disinhibitionMean": 2.0,
+            "psychoticismRaw": 5,
+            "psychoticismMean": 1.0
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "overallRaw",
+            "overallMean",
+            "negativeRaw",
+            "negativeMean",
+            "detachmentRaw",
+            "detachmentMean",
+            "antagonismRaw",
+            "antagonismMean",
+            "disinhibitionRaw",
+            "disinhibitionMean",
+            "psychoticismRaw",
+            "psychoticismMean"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "pid5bf25_child_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Personality Inventory for DSM-5 – Brief Form, Child Age 11–17",
+        "citation": "Krueger et al. (2013). The Personality Inventory for DSM-5 Brief Form–Child Age 11–17. APA, child form and clinician scoring instructions.",
+        "url": "https://www.psychiatry.org/getmedia/e2112f01-d14a-4503-8440-d4a30c519676/APA-DSM5TR-ThePersonalityInventoryForDSM5BriefFormChildAge11To17.pdf",
+        "publicationYear": 2013
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "r",
+          "options": [
+            {
+              "value": 1,
+              "label": "很不符合或常常不符合",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "有时或有些不符合",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "有时或有些符合",
+              "score": 2
+            },
+            {
+              "value": 4,
+              "label": "很符合或常常符合",
+              "score": 3
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "别人会说我做事不顾后果。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 1,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "我觉得自己做事全凭一时冲动。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 2,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "即使知道有更好的做法，我还是忍不住草率决定。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 3,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "我常常觉得，自己做什么都没什么意义。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 4,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "别人觉得我不负责任。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "我不擅长提前做计划。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 6,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "别人常常觉得我的想法说不通。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 7,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "我几乎什么事都担心。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 8,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "我的情绪很容易被触动，往往一点小事就会这样。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 9,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "我最害怕的就是这辈子孤身一人。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 10,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "即使明知道行不通，我还是只会按同一种方式做事。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 11,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "我曾看见过实际上并不存在的东西。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 12,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "我会避开恋爱关系。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 13,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "我对交朋友不感兴趣。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 14,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "各种各样的小事都容易让我烦躁。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 15,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "我不喜欢和别人太亲近。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 16,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "就算伤了别人的感情，我也觉得没什么大不了的。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 17,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "很少有什么事能让我提起劲来。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 18,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "我渴望得到关注。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 19,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "我常常得和那些我觉得不如我重要的人打交道。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 20,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "我常有一些自己觉得很有道理、别人却觉得奇怪的想法。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 21,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "为了得到自己想要的东西，我会利用别人。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 22,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "我常常出神，突然回过神来才发现已经过了很久。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 23,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "周围的事物常让我觉得不真实，或是比平常还要真实。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 24,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "我很容易就能利用别人为自己谋利。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 25,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "overallRaw",
+            "type": "dimension",
+            "label": "总体原始分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 75
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 19
+            }
+          },
+          {
+            "key": "overallMean",
+            "type": "total",
+            "label": "总体均分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 3
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 19
+            }
+          },
+          {
+            "key": "negativeRaw",
+            "type": "dimension",
+            "label": "负性情绪原始分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 15
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 4
+            }
+          },
+          {
+            "key": "negativeMean",
+            "type": "dimension",
+            "label": "负性情绪均分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 3
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 4
+            }
+          },
+          {
+            "key": "detachmentRaw",
+            "type": "dimension",
+            "label": "疏离原始分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 15
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 4
+            }
+          },
+          {
+            "key": "detachmentMean",
+            "type": "dimension",
+            "label": "疏离均分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 3
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 4
+            }
+          },
+          {
+            "key": "antagonismRaw",
+            "type": "dimension",
+            "label": "对抗性原始分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 15
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 4
+            }
+          },
+          {
+            "key": "antagonismMean",
+            "type": "dimension",
+            "label": "对抗性均分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 3
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 4
+            }
+          },
+          {
+            "key": "disinhibitionRaw",
+            "type": "dimension",
+            "label": "去抑制原始分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 15
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 4
+            }
+          },
+          {
+            "key": "disinhibitionMean",
+            "type": "dimension",
+            "label": "去抑制均分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 3
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 4
+            }
+          },
+          {
+            "key": "psychoticismRaw",
+            "type": "dimension",
+            "label": "异常知觉和思维体验原始分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 15
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 4
+            }
+          },
+          {
+            "key": "psychoticismMean",
+            "type": "dimension",
+            "label": "异常知觉和思维体验均分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 3
+            },
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 4
+            }
+          }
+        ],
+        "scorerKey": "pid5bf.child.prorating"
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "pid5bf25_child_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "overallMean"
+        ],
+        "scoreOrder": [
+          "overallRaw",
+          "overallMean",
+          "negativeRaw",
+          "negativeMean",
+          "detachmentRaw",
+          "detachmentMean",
+          "antagonismRaw",
+          "antagonismMean",
+          "disinhibitionRaw",
+          "disinhibitionMean",
+          "psychoticismRaw",
+          "psychoticismMean"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "overallRaw",
+            "scoreLabel": "总体原始分",
+            "headline": "总体原始分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "计入25题，符合手册缺答条件时按比例折算原始分并四舍五入。分数较高表示对应体验较多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "overallMean",
+            "scoreLabel": "总体均分",
+            "headline": "总体均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用完整或折算后取整的原始分除以该组题数，范围0–3。分数较高表示对应体验较多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "negativeRaw",
+            "scoreLabel": "负性情绪原始分",
+            "headline": "负性情绪原始分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "计入5题，符合手册缺答条件时按比例折算原始分并四舍五入。分数较高表示对应体验较多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "negativeMean",
+            "scoreLabel": "负性情绪均分",
+            "headline": "负性情绪均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用完整或折算后取整的原始分除以该组题数，范围0–3。分数较高表示对应体验较多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "detachmentRaw",
+            "scoreLabel": "疏离原始分",
+            "headline": "疏离原始分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "计入5题，符合手册缺答条件时按比例折算原始分并四舍五入。分数较高表示对应体验较多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "detachmentMean",
+            "scoreLabel": "疏离均分",
+            "headline": "疏离均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用完整或折算后取整的原始分除以该组题数，范围0–3。分数较高表示对应体验较多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "antagonismRaw",
+            "scoreLabel": "对抗性原始分",
+            "headline": "对抗性原始分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "计入5题，符合手册缺答条件时按比例折算原始分并四舍五入。分数较高表示对应体验较多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "antagonismMean",
+            "scoreLabel": "对抗性均分",
+            "headline": "对抗性均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用完整或折算后取整的原始分除以该组题数，范围0–3。分数较高表示对应体验较多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "disinhibitionRaw",
+            "scoreLabel": "去抑制原始分",
+            "headline": "去抑制原始分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "计入5题，符合手册缺答条件时按比例折算原始分并四舍五入。分数较高表示对应体验较多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "disinhibitionMean",
+            "scoreLabel": "去抑制均分",
+            "headline": "去抑制均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用完整或折算后取整的原始分除以该组题数，范围0–3。分数较高表示对应体验较多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "psychoticismRaw",
+            "scoreLabel": "异常知觉和思维体验原始分",
+            "headline": "异常知觉和思维体验原始分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "计入5题，符合手册缺答条件时按比例折算原始分并四舍五入。分数较高表示对应体验较多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "psychoticismMean",
+            "scoreLabel": "异常知觉和思维体验均分",
+            "headline": "异常知觉和思维体验均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用完整或折算后取整的原始分除以该组题数，范围0–3。分数较高表示对应体验较多。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "领域名称是研究维度，不能作为人格障碍或精神病的诊断。",
+          "总表至少答19题，每个领域至少答4题，两种缺答判定独立。"
+        ],
+        "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      }
+    }
+  }
+}

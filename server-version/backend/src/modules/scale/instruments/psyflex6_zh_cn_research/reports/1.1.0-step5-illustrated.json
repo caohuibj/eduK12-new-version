@@ -1,0 +1,91 @@
+{
+  "toolKey": "psyflex6_zh_cn_research",
+  "contentVersion": "1.0.2",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "回看过去七天的心理灵活性",
+  "report": {
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "total"
+    ],
+    "scoreOrder": [
+      "total"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "total",
+        "headline": "这一周，你能不能带着不舒服继续往前走",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这六句话描述的是你在过去七天里的状态：能否回到当下、能否让不舒服的感受停留一会儿、能否和那些妨碍你的想法保持一点距离、能否感觉到内心有个安稳的地方、能否自己决定什么重要，以及有没有投入对你有意义的事。把六题的答案加在一起，分数越高表示你这一周自述的心理灵活性越高，也就是越能在不舒服的时候仍然朝向自己在意的方向行动。它描述的是最近这一周的状态，不是你固定不变的性格，也不是能力或心理健康的评判。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "回想这周里让你卡住的一件小事：当时身体有什么感觉？如果能带着那个感觉往前挪一小步，你会先做哪一步？"
+          },
+          {
+            "category": "reflection",
+            "text": "这只是过去七天的状态描述，会随着处境变化，不能据此判断你的性格、能力或心理健康状况，也不是治疗效果的判断。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这是独立中文工作译稿，尚未完成专家译审、认知访谈或中国人群验证。",
+      "原版面向成人样本，不外推中小学生。",
+      "没有中文常模、等级或百分位；本版本仅做 score_only 呈现，不给出切点。",
+      "高分只表示过去七天自述的心理灵活性更高，不代表能力、人格或心理健康水平。",
+      "作者官方 PDF 未附明示许可，授权状态未闭合，列为待办事项。"
+    ],
+    "disclaimer": "用于成人回顾过去七天的心理灵活状态，不作诊断、能力评价或疗效判断。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "psyflex6_zh_cn_research/1.0.2/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

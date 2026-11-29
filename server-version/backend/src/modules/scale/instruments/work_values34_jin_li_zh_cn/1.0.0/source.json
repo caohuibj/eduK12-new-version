@@ -1,0 +1,1891 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "work_values34_jin_li_zh_cn",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "大学生职业价值观问卷（金盛华、李雪，34题）",
+      "abbreviation": "职业价值观34题",
+      "instrumentFamily": "The Structure of College Students’ Work Values: Intentions and Instruments"
+    },
+    "construct": {
+      "primaryDomain": "MOTIVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "区分选择职业时看重的目标和工作条件，共十个方面。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "work"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "18岁及以上在校大学生。本项目将原附录的句子整理为适合手机阅读的简体表达。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 34,
+      "estimatedMinutes": 8,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "本次自评",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "按中文原附录逐题整理表述，保留原题序、五档锚点及十维归属。报告采用项目约定的维度均分。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "work_values34_jin_li_zh_cn-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "金盛华、李雪（2005）。大学生职业价值观：手段与目的。《心理学报》，37，650–657。图1、图2及附录。",
+        "url": "https://journal.psych.ac.cn/xlxb/CN/article/downloadArticleFile.do?attachType=PDF&id=2604",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "population": "中国大学生，正式调查813人",
+        "studyDesign": "大学生样本的四因子、六因子结构验证",
+        "rating": "MIXED",
+        "notes": "按中文原附录逐题整理表述，保留原题序、五档锚点及十维归属。报告采用项目约定的维度均分。",
+        "sampleSize": 813
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://journal.psych.ac.cn/xlxb/CN/article/downloadArticleFile.do?attachType=PDF&id=2604",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "按中文原附录逐题整理表述，保留原题序、五档锚点及十维归属。报告采用项目约定的维度均分。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "选职业时，下面每条对你有多重要？请按自己的想法逐项选择。前16条描述希望通过工作实现的目标，后18条描述选择工作时看重的条件。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "family": 5.0,
+            "status": 5.0,
+            "achievement": 5.0,
+            "social": 5.0,
+            "stability": 5.0,
+            "fit": 5.0,
+            "ethics": 5.0,
+            "reward": 5.0,
+            "development": 5.0,
+            "benefits": 5.0
+          },
+          "totalScoreKeys": [
+            "family",
+            "status",
+            "achievement",
+            "social",
+            "stability",
+            "fit",
+            "ethics",
+            "reward",
+            "development",
+            "benefits"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "family": 1.0,
+            "status": 1.0,
+            "achievement": 1.0,
+            "social": 1.0,
+            "stability": 1.0,
+            "fit": 1.0,
+            "ethics": 1.0,
+            "reward": 1.0,
+            "development": 1.0,
+            "benefits": 1.0
+          },
+          "totalScoreKeys": [
+            "family",
+            "status",
+            "achievement",
+            "social",
+            "stability",
+            "fit",
+            "ethics",
+            "reward",
+            "development",
+            "benefits"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "family": 3.3333333333333335,
+            "status": 2.8,
+            "achievement": 3.2,
+            "social": 2.6666666666666665,
+            "stability": 3.3333333333333335,
+            "fit": 2.6666666666666665,
+            "ethics": 3.3333333333333335,
+            "reward": 2.6666666666666665,
+            "development": 3.3333333333333335,
+            "benefits": 2.6666666666666665
+          },
+          "totalScoreKeys": [
+            "family",
+            "status",
+            "achievement",
+            "social",
+            "stability",
+            "fit",
+            "ethics",
+            "reward",
+            "development",
+            "benefits"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "family": null,
+            "status": 2.8,
+            "achievement": 3.2,
+            "social": 2.6666666666666665,
+            "stability": 3.3333333333333335,
+            "fit": 2.6666666666666665,
+            "ethics": 3.3333333333333335,
+            "reward": 2.6666666666666665,
+            "development": 3.3333333333333335,
+            "benefits": 2.6666666666666665
+          },
+          "totalScoreKeys": [
+            "family",
+            "status",
+            "achievement",
+            "social",
+            "stability",
+            "fit",
+            "ethics",
+            "reward",
+            "development",
+            "benefits"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "work_values34_jin_li_zh_cn",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "The Structure of College Students’ Work Values: Intentions and Instruments",
+        "citation": "金盛华、李雪（2005）。大学生职业价值观：手段与目的。《心理学报》，37，650–657。图1、图2及附录。",
+        "url": "https://journal.psych.ac.cn/xlxb/CN/article/downloadArticleFile.do?attachType=PDF&id=2604",
+        "publicationYear": 2005
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 5,
+              "label": "很重要",
+              "score": 5
+            },
+            {
+              "value": 4,
+              "label": "较重要",
+              "score": 4
+            },
+            {
+              "value": 3,
+              "label": "一般",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "较不重要",
+              "score": 2
+            },
+            {
+              "value": 1,
+              "label": "很不重要",
+              "score": 1
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "工作让我能方便地照顾父母。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "工作与家庭生活能够协调。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "工作让我能与未来的配偶生活在同一个城市。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "工作让我有机会晋升到较高的职位。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "工作能带给我高于一般水平的年薪。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "我能在工作中受到重视。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "工作让我能享有与较高地位相应的个人空间。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "这份工作能让周围的人羡慕我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "这份工作能让我充满热情。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "工作让我能发挥自己的创造力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "工作让我能实现自己的抱负和目标。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "工作的环境能锻炼我的能力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "工作让我有机会施展能力和特长。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "我的工作能提高我国在这个行业的国际竞争力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "工作让我能为改变目前令人担忧的社会状况出力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "工作让我能为社会发展创造价值。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "工作单位很少经历改革或面临风险。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "这份工作不需要经常出差或到外地工作。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "工作的强度和压力较小。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "我在这个领域有天分。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "这份工作与我的性格相符。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "这份工作符合我的兴趣爱好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "领导的性格和为人符合我的期待。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "工作环境不易让人变得腐败或虚伪。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "工作中很少需要面对道德上的两难。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q26",
+          "content": "入职时的职位就比较高。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 26,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q27",
+          "content": "单位或企业的规模较大。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 27,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q28",
+          "content": "刚入职时的薪酬就比较高。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 28,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q29",
+          "content": "单位有良好的发展前景。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 29,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q30",
+          "content": "单位里的上司和同事容易相处。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 30,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q31",
+          "content": "我在这个领域已经积累了一些朋友。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 31,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q32",
+          "content": "单位提供住房或住宿。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 32,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q33",
+          "content": "单位能帮助解决户口问题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 33,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q34",
+          "content": "单位提供的保险齐全。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 34,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q26",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q28",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q30",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q31",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q32",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q33",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q34",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "family",
+            "type": "dimension",
+            "label": "家庭维护",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "status",
+            "type": "dimension",
+            "label": "地位追求",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "achievement",
+            "type": "dimension",
+            "label": "成就实现",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "social",
+            "type": "dimension",
+            "label": "社会促进",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "stability",
+            "type": "dimension",
+            "label": "轻松稳定",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "fit",
+            "type": "dimension",
+            "label": "兴趣性格",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "ethics",
+            "type": "dimension",
+            "label": "规范道德",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "reward",
+            "type": "dimension",
+            "label": "薪酬声望",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "development",
+            "type": "dimension",
+            "label": "职业发展",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q31",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "benefits",
+            "type": "dimension",
+            "label": "福利待遇",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q33",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q34",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "work_values34_jin_li_zh_cn/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "family",
+          "status",
+          "achievement",
+          "social",
+          "stability",
+          "fit",
+          "ethics",
+          "reward",
+          "development",
+          "benefits"
+        ],
+        "scoreOrder": [
+          "family",
+          "status",
+          "achievement",
+          "social",
+          "stability",
+          "fit",
+          "ethics",
+          "reward",
+          "development",
+          "benefits"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "family",
+            "scoreLabel": "家庭维护",
+            "headline": "家庭维护",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这3题反映你选职业时有多看重照顾家人、协调家庭生活。本栏报告条目均分，1–5分，越高表示越重视。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“家庭维护”？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "status",
+            "scoreLabel": "地位追求",
+            "headline": "地位追求",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这5题反映你选职业时有多看重社会地位、收入及他人重视。本栏报告条目均分，1–5分，越高表示越重视。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“地位追求”？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "achievement",
+            "scoreLabel": "成就实现",
+            "headline": "成就实现",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这5题反映你选职业时有多看重施展能力和实现抱负。本栏报告条目均分，1–5分，越高表示越重视。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“成就实现”？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "social",
+            "scoreLabel": "社会促进",
+            "headline": "社会促进",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这3题反映你选职业时有多看重为社会发展作贡献。本栏报告条目均分，1–5分，越高表示越重视。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“社会促进”？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "stability",
+            "scoreLabel": "轻松稳定",
+            "headline": "轻松稳定",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这3题反映你选职业时有多看重工作节奏、风险和出差安排。本栏报告条目均分，1–5分，越高表示越重视。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“轻松稳定”？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "fit",
+            "scoreLabel": "兴趣性格",
+            "headline": "兴趣性格",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这3题反映你选职业时有多看重工作与个人特点和兴趣的契合。本栏报告条目均分，1–5分，越高表示越重视。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“兴趣性格”？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "ethics",
+            "scoreLabel": "规范道德",
+            "headline": "规范道德",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这3题反映你选职业时有多看重工作环境的价值准则。本栏报告条目均分，1–5分，越高表示越重视。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“规范道德”？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "reward",
+            "scoreLabel": "薪酬声望",
+            "headline": "薪酬声望",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这3题反映你选职业时有多看重起薪、初始职位及单位规模。本栏报告条目均分，1–5分，越高表示越重视。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“薪酬声望”？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "development",
+            "scoreLabel": "职业发展",
+            "headline": "职业发展",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这3题反映你选职业时有多看重单位前景和工作中的人际条件。本栏报告条目均分，1–5分，越高表示越重视。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“职业发展”？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "benefits",
+            "scoreLabel": "福利待遇",
+            "headline": "福利待遇",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这3题反映你选职业时有多看重住房、户口及保险条件。本栏报告条目均分，1–5分，越高表示越重视。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“福利待遇”？"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "各维度有自己的含义。研究者可保留原始作答并按相同题组复算。",
+          "与福利、户口或家庭有关的条件可能因地区、年代和个人情况而不同。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "toolKey": "sdq_s11_17_core25_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.0.0-source-research",
+  "referencePolicy": {
+    "type": "declared",
+    "selections": [
+      {
+        "scoreKey": "emotional",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research"
+      },
+      {
+        "scoreKey": "conduct",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research"
+      },
+      {
+        "scoreKey": "hyperactivity",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research"
+      },
+      {
+        "scoreKey": "peer",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research"
+      },
+      {
+        "scoreKey": "prosocial",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research"
+      },
+      {
+        "scoreKey": "total_difficulties",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research"
+      }
+    ]
+  },
+  "references": [
+    {
+      "schemaVersion": 1,
+      "instrumentType": "scale",
+      "instrumentKey": "sdq_s11_17_core25_zh_cn_research",
+      "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+      "status": "ACTIVE",
+      "entries": [
+        {
+          "scoreKey": "emotional",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "英国11–17岁本人自评，2016年手册的四段分界。",
+            "match": {
+              "minAgeMonthsInclusive": 132,
+              "maxAgeMonthsExclusive": 216,
+              "countriesOrRegions": [
+                "GB"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Youthinmind, Scoring the Strengths and Difficulties Questionnaire for age 4–17 or 18+ (20 June 2016), self-completed four-band solution.",
+            "url": "https://uploads.teachablecdn.com/attachments/fQxU7zn4RbWjVWDRciEP_SDQ_English%28UK%29_4-17scoring.pdf",
+            "publicationYear": 1997
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "typical",
+                "label": "英国样本常见区间",
+                "minInclusive": 0,
+                "maxInclusive": 4
+              },
+              {
+                "key": "slightly",
+                "label": "稍偏离常见区间",
+                "minInclusive": 5,
+                "maxInclusive": 5
+              },
+              {
+                "key": "raised",
+                "label": "较明显偏离常见区间",
+                "minInclusive": 6,
+                "maxInclusive": 6
+              },
+              {
+                "key": "high",
+                "label": "明显偏离常见区间",
+                "minInclusive": 7,
+                "maxInclusive": 10
+              }
+            ]
+          },
+          "limitations": [
+            "仅用于相应研究人群和填答版本。尚无本项目大陆简体版本的本地界值。"
+          ]
+        },
+        {
+          "scoreKey": "conduct",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "英国11–17岁本人自评，2016年手册的四段分界。",
+            "match": {
+              "minAgeMonthsInclusive": 132,
+              "maxAgeMonthsExclusive": 216,
+              "countriesOrRegions": [
+                "GB"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Youthinmind, Scoring the Strengths and Difficulties Questionnaire for age 4–17 or 18+ (20 June 2016), self-completed four-band solution.",
+            "url": "https://uploads.teachablecdn.com/attachments/fQxU7zn4RbWjVWDRciEP_SDQ_English%28UK%29_4-17scoring.pdf",
+            "publicationYear": 1997
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "typical",
+                "label": "英国样本常见区间",
+                "minInclusive": 0,
+                "maxInclusive": 3
+              },
+              {
+                "key": "slightly",
+                "label": "稍偏离常见区间",
+                "minInclusive": 4,
+                "maxInclusive": 4
+              },
+              {
+                "key": "raised",
+                "label": "较明显偏离常见区间",
+                "minInclusive": 5,
+                "maxInclusive": 5
+              },
+              {
+                "key": "high",
+                "label": "明显偏离常见区间",
+                "minInclusive": 6,
+                "maxInclusive": 10
+              }
+            ]
+          },
+          "limitations": [
+            "仅用于相应研究人群和填答版本。尚无本项目大陆简体版本的本地界值。"
+          ]
+        },
+        {
+          "scoreKey": "hyperactivity",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "英国11–17岁本人自评，2016年手册的四段分界。",
+            "match": {
+              "minAgeMonthsInclusive": 132,
+              "maxAgeMonthsExclusive": 216,
+              "countriesOrRegions": [
+                "GB"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Youthinmind, Scoring the Strengths and Difficulties Questionnaire for age 4–17 or 18+ (20 June 2016), self-completed four-band solution.",
+            "url": "https://uploads.teachablecdn.com/attachments/fQxU7zn4RbWjVWDRciEP_SDQ_English%28UK%29_4-17scoring.pdf",
+            "publicationYear": 1997
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "typical",
+                "label": "英国样本常见区间",
+                "minInclusive": 0,
+                "maxInclusive": 5
+              },
+              {
+                "key": "slightly",
+                "label": "稍偏离常见区间",
+                "minInclusive": 6,
+                "maxInclusive": 6
+              },
+              {
+                "key": "raised",
+                "label": "较明显偏离常见区间",
+                "minInclusive": 7,
+                "maxInclusive": 7
+              },
+              {
+                "key": "high",
+                "label": "明显偏离常见区间",
+                "minInclusive": 8,
+                "maxInclusive": 10
+              }
+            ]
+          },
+          "limitations": [
+            "仅用于相应研究人群和填答版本。尚无本项目大陆简体版本的本地界值。"
+          ]
+        },
+        {
+          "scoreKey": "peer",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "英国11–17岁本人自评，2016年手册的四段分界。",
+            "match": {
+              "minAgeMonthsInclusive": 132,
+              "maxAgeMonthsExclusive": 216,
+              "countriesOrRegions": [
+                "GB"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Youthinmind, Scoring the Strengths and Difficulties Questionnaire for age 4–17 or 18+ (20 June 2016), self-completed four-band solution.",
+            "url": "https://uploads.teachablecdn.com/attachments/fQxU7zn4RbWjVWDRciEP_SDQ_English%28UK%29_4-17scoring.pdf",
+            "publicationYear": 1997
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "typical",
+                "label": "英国样本常见区间",
+                "minInclusive": 0,
+                "maxInclusive": 2
+              },
+              {
+                "key": "slightly",
+                "label": "稍偏离常见区间",
+                "minInclusive": 3,
+                "maxInclusive": 3
+              },
+              {
+                "key": "raised",
+                "label": "较明显偏离常见区间",
+                "minInclusive": 4,
+                "maxInclusive": 4
+              },
+              {
+                "key": "high",
+                "label": "明显偏离常见区间",
+                "minInclusive": 5,
+                "maxInclusive": 10
+              }
+            ]
+          },
+          "limitations": [
+            "仅用于相应研究人群和填答版本。尚无本项目大陆简体版本的本地界值。"
+          ]
+        },
+        {
+          "scoreKey": "prosocial",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "英国11–17岁本人自评，2016年手册的四段分界。",
+            "match": {
+              "minAgeMonthsInclusive": 132,
+              "maxAgeMonthsExclusive": 216,
+              "countriesOrRegions": [
+                "GB"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Youthinmind, Scoring the Strengths and Difficulties Questionnaire for age 4–17 or 18+ (20 June 2016), self-completed four-band solution.",
+            "url": "https://uploads.teachablecdn.com/attachments/fQxU7zn4RbWjVWDRciEP_SDQ_English%28UK%29_4-17scoring.pdf",
+            "publicationYear": 1997
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "high",
+                "label": "明显偏离常见区间",
+                "minInclusive": 0,
+                "maxInclusive": 4
+              },
+              {
+                "key": "raised",
+                "label": "较明显偏离常见区间",
+                "minInclusive": 5,
+                "maxInclusive": 5
+              },
+              {
+                "key": "slightly",
+                "label": "稍偏离常见区间",
+                "minInclusive": 6,
+                "maxInclusive": 6
+              },
+              {
+                "key": "typical",
+                "label": "英国样本常见区间",
+                "minInclusive": 7,
+                "maxInclusive": 10
+              }
+            ]
+          },
+          "limitations": [
+            "仅用于相应研究人群和填答版本。尚无本项目大陆简体版本的本地界值。"
+          ]
+        },
+        {
+          "scoreKey": "total_difficulties",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "英国11–17岁本人自评，2016年手册的四段分界。",
+            "match": {
+              "minAgeMonthsInclusive": 132,
+              "maxAgeMonthsExclusive": 216,
+              "countriesOrRegions": [
+                "GB"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Youthinmind, Scoring the Strengths and Difficulties Questionnaire for age 4–17 or 18+ (20 June 2016), self-completed four-band solution.",
+            "url": "https://uploads.teachablecdn.com/attachments/fQxU7zn4RbWjVWDRciEP_SDQ_English%28UK%29_4-17scoring.pdf",
+            "publicationYear": 1997
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "typical",
+                "label": "英国样本常见区间",
+                "minInclusive": 0,
+                "maxInclusive": 14
+              },
+              {
+                "key": "slightly",
+                "label": "稍偏离常见区间",
+                "minInclusive": 15,
+                "maxInclusive": 17
+              },
+              {
+                "key": "raised",
+                "label": "较明显偏离常见区间",
+                "minInclusive": 18,
+                "maxInclusive": 19
+              },
+              {
+                "key": "high",
+                "label": "明显偏离常见区间",
+                "minInclusive": 20,
+                "maxInclusive": 40
+              }
+            ]
+          },
+          "limitations": [
+            "仅用于相应研究人群和填答版本。尚无本项目大陆简体版本的本地界值。"
+          ]
+        }
+      ]
+    }
+  ]
+}

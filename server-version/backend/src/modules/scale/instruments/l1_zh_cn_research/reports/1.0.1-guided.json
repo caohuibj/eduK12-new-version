@@ -1,0 +1,96 @@
+{
+  "toolKey": "l1_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.0.1-guided",
+  "title": "对近来生活的总体评价",
+  "report": {
+    "reportVersion": "1.0.1-guided",
+    "primaryScoreKeys": [
+      "life_satisfaction"
+    ],
+    "scoreOrder": [
+      "life_satisfaction"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "life_satisfaction",
+        "headline": "总体满意度：一题总览，不是人生判决",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份报告带走一句话：保留值得留下的部分，也给真正需要改变的事一点支持，不追求满分。\n\n这道题问的是综合各方面后，对近来生活的总体满意程度，不是只问此刻心情，也没有指定最近七天或一个月。答案1–11，越大表示这次整体评价越满意；数字不是百分比、成功程度或个人价值，没有中文高低等级。\n\n例如，工作比较顺利，同时健康或照护安排很吃力，仍然可能形成某种总体评价。这只是帮助回顾的场景，不是报告从单题查出了你的生活领域。相同答案也可能来自很不同的处境，一题不能分清原因、替每方面打分或诊断疾病。\n\n如果已有让生活较合适的安排，可以继续保留，不必再提高数字；如果有不满意的部分，也可以承认它。经济、健康、环境和他人的支持不全由个人控制，不能把问题都归到心态。先选一个最在意、且有现实调整空间的方面即可；需要更大支持时，也不用先完成一个自我改善任务才有资格求助。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "说清一件想保留的事和一件当前想获得支持的事，两者可以同时存在。不必为了平衡而强迫感恩，也不需要给所有生活领域列分数。"
+          },
+          {
+            "category": "strategy",
+            "text": "只选一个安全、可行的下一步，如问清一条信息、减少一项非必要负担或争取具体协助。受条件限制时可以先了解资源，不把“本周一定完成”当新压力。"
+          },
+          {
+            "category": "support",
+            "text": "愿意时再回看真实需要是否得到照顾，不必每天重测或只追数字。若长期不满意带来明显困扰或影响生活，可找可信的人或合适专业支持一起了解，不凭单题判断病因。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "仅一题总体评价，不能推出生活各领域、变化原因或疾病；本独立中文稿尚未验证，不作等级或排名。"
+    ],
+    "disclaimer": "非商业使用；本译文和反馈依CC BY-NC-SA 4.0同许可提供。仅供成人研究与自我了解，不用于心理诊断、录取、人事决策或道德评价。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "AI-assisted editorial self-review for standard R1.1.0; not human expert approval",
+        "reviewedAt": "2026-10-29T16:43:04Z",
+        "basis": "本次AI文字自审对应l1_zh_cn_research的标准增强版R1.1.0：独立读取当前source题本、指导语、计分、参数、报告、受众与既有本地审计；核对真实分数范围/方向、固定解释与假设例子、可选行动、简短边界及未改动scoreKey/source/bands。仅作报告文字自审，不是人工专家、作者、译审或本地效度批准；未运行schema validator、计分器、golden、PG、报告渲染、CI或DB。"
+      }
+    },
+    "artworkKey": "l1_zh_cn_research/1.0.1/1.0.1-guided"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.1-guided",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

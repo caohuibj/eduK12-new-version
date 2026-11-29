@@ -1,0 +1,176 @@
+{
+  "toolKey": "rcads25_youth_ucla2024_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-student-illustrated",
+  "title": "RCADS-25｜看看这次记录的感受",
+  "report": {
+    "reportVersion": "1.0.0-student-illustrated",
+    "artworkKey": "rcads25_youth_ucla2024_zh_cn/1.0.0/1.0.0-student-illustrated",
+    "primaryScoreKeys": [
+      "anxiety_depression_total"
+    ],
+    "scoreOrder": [
+      "anxiety_depression_total",
+      "anxiety",
+      "depression"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "anxiety_depression_total",
+        "headline": "焦虑与低落相关体验总分",
+        "summary": "这个总分汇总25道题上你报告的担心、害怕和低落相关体验。分数越高，表示你回答这些感受发生得较多。总分会合在一起呈现，要了解具体情况可分别读两个分项。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "焦虑与低落相关体验总分（0–75）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "如果这些感受常出现，已经影响到睡觉、上学或平时活动，可以告诉一位你信任的成年人，请对方陪你寻求学校心理老师或医疗专业人员的帮助。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "anxiety",
+        "headline": "焦虑相关体验",
+        "summary": "这个分数关心你报告的担心、害怕和不安出现的频率。想一想这些感受在什么情境下更明显。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "焦虑相关体验（0–45）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "试着用一句话说清楚当时发生了什么、你担心什么，找愿意帮你的成年人一起想办法。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "depression",
+        "headline": "低落相关体验",
+        "summary": "这个分数关心你报告的低落、兴趣减少、精力或其他相关感受出现的频率。精力和睡眠变化也可能跟身体、生活安排有关。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "低落相关体验（0–30）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想最近一次觉得事情有意思或稍微有力气的时候。如果低落持续或平时活动受影响，可以请可信任的成年人陪你找专业支持。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这是你对自己感受的记录。如果有题没读懂，可以请大人帮你读，答案由你自己选。",
+      "担心和低落有时会一起出现，也可以分别说。两个分项题数不同，适合各自联系实际经历来读。",
+      "每个分数都要等对应的题答完才会显示。分数只是你这次说到的感受，不能告诉你这些感受为什么出现。",
+      "如果你现在担心自己可能受伤或觉得不安全，请马上告诉身边一位能帮你的成年人。"
+    ],
+    "disclaimer": "这份报告帮助你回顾感受和寻找支持，不能作为诊断，也不用于排名、选拔或决定待遇。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-student-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  },
+  "template": {
+    "title": "RCADS-25｜看看这次记录的感受",
+    "artworkKey": "rcads25_youth_ucla2024_zh_cn/1.0.0/1.0.0-student-illustrated",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "anxiety_depression_total",
+        "label": "焦虑与低落相关体验总分（0–75）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这个总分汇总25道题上你报告的担心、害怕和低落相关体验。分数越高，表示你回答这些感受发生得较多。总分会合在一起呈现，要了解具体情况可分别读两个分项。"
+      },
+      {
+        "type": "TEXT",
+        "text": "如果这些感受常出现，已经影响到睡觉、上学或平时活动，可以告诉一位你信任的成年人，请对方陪你寻求学校心理老师或医疗专业人员的帮助。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "anxiety",
+        "label": "焦虑相关体验（0–45）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这个分数关心你报告的担心、害怕和不安出现的频率。想一想这些感受在什么情境下更明显。"
+      },
+      {
+        "type": "TEXT",
+        "text": "试着用一句话说清楚当时发生了什么、你担心什么，找愿意帮你的成年人一起想办法。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "depression",
+        "label": "低落相关体验（0–30）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这个分数关心你报告的低落、兴趣减少、精力或其他相关感受出现的频率。精力和睡眠变化也可能跟身体、生活安排有关。"
+      },
+      {
+        "type": "TEXT",
+        "text": "回想最近一次觉得事情有意思或稍微有力气的时候。如果低落持续或平时活动受影响，可以请可信任的成年人陪你找专业支持。"
+      }
+    ],
+    "limitations": [
+      "这是你对自己感受的记录。如果有题没读懂，可以请大人帮你读，答案由你自己选。",
+      "担心和低落有时会一起出现，也可以分别说。两个分项题数不同，适合各自联系实际经历来读。",
+      "每个分数都要等对应的题答完才会显示。分数只是你这次说到的感受，不能告诉你这些感受为什么出现。",
+      "如果你现在担心自己可能受伤或觉得不安全，请马上告诉身边一位能帮你的成年人。"
+    ],
+    "disclaimer": "这份报告帮助你回顾感受和寻找支持，不能作为诊断，也不用于排名、选拔或决定待遇。"
+  }
+}

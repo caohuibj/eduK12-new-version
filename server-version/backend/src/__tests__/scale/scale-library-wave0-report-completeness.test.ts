@@ -13,7 +13,7 @@ const scopedKeys = new Set([
 
 describe('Wave 0 scale report completeness', () => {
   it('keeps every scoped package scoreable with a complete descriptive report', () => {
-    const packages = listScalePackages().filter((pkg) => scopedKeys.has(pkg.key))
+    const packages = listScalePackages().filter((pkg) => scopedKeys.has(pkg.key) && pkg.instrumentVersion === (pkg.key === 'adexi_v1' ? '2.0.0' : '1.0.0'))
     expect(packages).toHaveLength(6)
 
     for (const pkg of packages) {

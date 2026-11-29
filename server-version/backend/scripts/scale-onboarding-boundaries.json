@@ -27,6 +27,126 @@
       "path": "src/modules/scale/packages/sdq-teacher-impact-scorer.ts",
       "sha256": "1966ada4007cc6383b669dd5797144c7a722109cabc0eb217452889b8c2d982a",
       "exportName": "sdqTeacherT410Scorer"
+    },
+    {
+      "key": "ydsi.short.v1",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/ydsi-short-scorer.ts",
+      "sha256": "52848e71781f81f17b74899b552b0236de1a1f065246c1c12b8e800c3c321acd",
+      "exportName": "ydsiShortScorer",
+      "instrumentSource": "src/modules/scale/instruments/ydsi25_short_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "nasa.tlx.weighted.v1",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/nasa-tlx-weighted-scorer.ts",
+      "sha256": "b4e1cf362cf5068717d84730a2726ed606a5c137b79bd3c45aa08d3901622fc5",
+      "exportName": "nasaTlxWeightedScorer",
+      "instrumentSource": "src/modules/scale/instruments/nasa_tlx_weighted_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "pvq.rr.centered.v1",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/pvq-rr-centered-scorer.ts",
+      "sha256": "dbbb40c251c517efea2996c933d5f5f0c6d87ee37a11b61ad2cb20e1b13af414",
+      "exportName": "pvqRrCenteredScorer",
+      "instrumentSource": "src/modules/scale/instruments/pvq_rr57_male_zh_cn/1.0.0/instrument.ts"
+    },
+    {
+      "key": "promis.pediatric.pain8a.v2",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/promis-pediatric-pain8a-v2-scorer.ts",
+      "sha256": "f573f671ad9009610cc516d5a5edccd1e523cc9b6373d060732de70f5d336276",
+      "exportName": "promisPediatricPain8aScorer",
+      "instrumentSource": "src/modules/scale/instruments/promis_ped_pain8a_v2_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "urica.psychotherapy.readiness",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/urica-psychotherapy-readiness-scorer.ts",
+      "sha256": "dad2a11a4872df0954303780509acca5d4625d49f85f55c8df1567cd41cb8272",
+      "exportName": "uricaReadinessScorer",
+      "instrumentSource": "src/modules/scale/instruments/urica32_therapy_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "pid5bf.child.prorating",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/pid5bf-child-prorating-scorer.ts",
+      "sha256": "b529e1887903fc985f5c58e746cf193b50b0431d1749f5f34723607fefae47e9",
+      "exportName": "pidChildScorer",
+      "instrumentSource": "src/modules/scale/instruments/pid5bf25_child_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "pqbc.child.distress",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/pqbc-child-distress-scorer.ts",
+      "sha256": "e0da29339de896c6f968c25ce5c2ae9cd05283c430062dbbbd0def607a73c9bd",
+      "exportName": "pqbcChildScorer",
+      "instrumentSource": "src/modules/scale/instruments/pqbc21_child_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "asq.youth.outpatient",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/asq-youth-outpatient-scorer.ts",
+      "sha256": "c1adc2ab864c2d4501943a4ea05f4cb7bbf65cd280fea363d99a2f48d5e71002",
+      "exportName": "asqOutpatientScorer",
+      "instrumentSource": "src/modules/scale/instruments/asq5_youth_clinician_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "crafft.v21.branches",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/crafft-v21-branches-scorer.ts",
+      "sha256": "c06fa60453935fa0863f1c62b3246d12bdee2933aeb9ff73a8498e2d6d9ca4b6",
+      "exportName": "crafft21Scorer",
+      "instrumentSource": "src/modules/scale/instruments/crafft21_adolescent_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "cats2.self.dimensional",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/cats2-dimensional-scorer.ts",
+      "sha256": "67be3e1fa9fe27fec183985b42b78badc26fb445662ba8716fa9b413098c2e78",
+      "exportName": "cats2DimensionalScorer",
+      "instrumentSource": "src/modules/scale/instruments/cats2_self_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "cats2.care.dimensional",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/cats2-dimensional-scorer.ts",
+      "sha256": "67be3e1fa9fe27fec183985b42b78badc26fb445662ba8716fa9b413098c2e78",
+      "exportName": "cats2DimensionalScorer",
+      "instrumentSource": "src/modules/scale/instruments/cats2_care_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "esq.child.corcplus",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/esq-corcplus-missing-scorer.ts",
+      "sha256": "5c17daa7aaf9753598aa148db9f50b03a882145f37f4a196725cf5b0c39fc7f5",
+      "exportName": "esqCorcPlusScorer",
+      "instrumentSource": "src/modules/scale/instruments/esq12_child_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "esq.teen.corcplus",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/esq-corcplus-missing-scorer.ts",
+      "sha256": "5c17daa7aaf9753598aa148db9f50b03a882145f37f4a196725cf5b0c39fc7f5",
+      "exportName": "esqCorcPlusScorer",
+      "instrumentSource": "src/modules/scale/instruments/esq12_teen_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "esq.parent.corcplus",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/esq-corcplus-missing-scorer.ts",
+      "sha256": "5c17daa7aaf9753598aa148db9f50b03a882145f37f4a196725cf5b0c39fc7f5",
+      "exportName": "esqCorcPlusScorer",
+      "instrumentSource": "src/modules/scale/instruments/esq12_parent_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "sdq.self.core25.prorating",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/sdq-self-core25-prorating-scorer.ts",
+      "sha256": "55cb100bfb18af1af1da0097296f9dcd16b2a0eadd163c0f0307419721b82cd7",
+      "exportName": "sdqSelfCore25Scorer",
+      "instrumentSource": "src/modules/scale/instruments/sdq_s11_17_core25_zh_cn_research/1.0.0/instrument.ts"
     }
   ]
 }

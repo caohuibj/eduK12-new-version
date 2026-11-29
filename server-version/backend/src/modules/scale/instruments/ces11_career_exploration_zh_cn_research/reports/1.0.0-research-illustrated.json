@@ -1,0 +1,102 @@
+{
+  "toolKey": "ces11_career_exploration_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "把探索分成两件事",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "ces11_career_exploration_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "environment",
+      "self"
+    ],
+    "scoreOrder": [
+      "environment",
+      "self"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "environment",
+        "scoreLabel": "环境探索",
+        "headline": "环境探索",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "六题平均分为1–5分，反映这段时间通过资料、交谈或活动了解职业环境的程度。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "记录一次确实带来新信息的交谈或参访。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "self",
+        "scoreLabel": "自我探索",
+        "headline": "自我探索",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "五题平均分为1–5分，反映这段时间梳理个人经历及其职业意义的程度。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "写下一次经历，以及它让你更看重工作中的什么。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "报告给出两个领域的题均分，跨研究对照须统一题号、回顾期和单位。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

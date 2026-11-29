@@ -1,0 +1,84 @@
+{
+  "toolKey": "teacher_subject_liking_chemistry_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-education-illustrated",
+  "title": "化学｜学生眼中的学科热情",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-education-illustrated",
+    "primaryScoreKeys": [
+      "teacher_subject_liking"
+    ],
+    "scoreOrder": [
+      "teacher_subject_liking"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "teacher_subject_liking",
+        "headline": "我怎样感受老师对化学的兴趣",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这些题记录你是否认同“老师喜欢化学，觉得内容有趣、有乐趣”。分数越高，表示你平均更认同这些描述。 三题按1–6计分，至少回答两题才计算均分。相同的课堂，不同学生也可能有不同的感受。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一节具体的课：老师是怎样讲解或回应问题的？哪一处让你觉得老师喜欢这门学科？"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "三题记录你在这一学科课堂上感受到的教师热情，分数反映学生的观察。",
+      "本报告采用原始均分，尚无同版学科常模或经验阈值。请结合具体课堂，而非用于教师排名。"
+    ],
+    "disclaimer": "这是一份帮助你理解最近学习体验的记录。它不是诊断、能力鉴定或排名，也不用于升学分流或替你决定是否购买补习。",
+    "artworkKey": "teacher_subject_liking_chemistry_zh_cn/1.1.0/1.1.0-education-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-education-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

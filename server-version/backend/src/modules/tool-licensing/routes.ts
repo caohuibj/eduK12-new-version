@@ -13,6 +13,8 @@ import {
 import { createToolLicenseBatch, previewToolLicenseBatch } from './batch'
 import { isExpandedToolLicensingEnabled, isToolLicensingEnabled } from './runtime'
 
+const toolLicenseToolMatchQuery = toolLicenseToolDirectoryQuery.omit({ page: true })
+
 const expandedFamilies = {
   SCHOOL: ['SCALE', 'FORM', 'COGNITIVE', 'SJT', 'BUNDLE'],
   TEACHER: ['SCALE', 'FORM', 'COGNITIVE', 'SJT', 'BUNDLE'],
@@ -48,7 +50,7 @@ toolLicensesRouter.get('/tools', handler(req => {
   return listLicenseTools(prisma, product, query)
 }))
 toolLicensesRouter.get('/current-tools', handler(req => {
-  const { product, ...query } = toolLicenseToolDirectoryQuery.omit({page:true}).parse(req.query)
+  const { product, ...query } = toolLicenseToolMatchQuery.parse(req.query)
   return listCurrentLicenseSet(prisma, product, query)
 }))
 toolLicensesRouter.get('/taxonomy', handler(req => {
@@ -56,7 +58,7 @@ toolLicensesRouter.get('/taxonomy', handler(req => {
   return listLicenseTaxonomy(prisma, product)
 }))
 toolLicensesRouter.get('/tool-details', handler(req => {
-  const { product, ...query } = toolLicenseToolDirectoryQuery.omit({page:true}).required({key:true}).parse(req.query)
+  const { product, ...query } = toolLicenseToolMatchQuery.required({key:true}).parse(req.query)
   return getLicenseToolDetails(prisma, product, query)
 }))
 toolLicensesRouter.get('/', handler(async req => {

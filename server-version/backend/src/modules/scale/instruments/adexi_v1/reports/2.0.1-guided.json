@@ -1,0 +1,109 @@
+{
+  "toolKey": "adexi_v1",
+  "contentVersion": "2.0.1",
+  "parameterVersion": "default",
+  "version": "2.0.1-guided",
+  "title": "成人执行功能自评",
+  "report": {
+    "reportVersion": "2.0.1-guided",
+    "primaryScoreKeys": [
+      "working_memory",
+      "inhibition"
+    ],
+    "scoreOrder": [
+      "working_memory",
+      "inhibition"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "working_memory",
+        "headline": "工作记忆相关困难（自评）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "该分数反映本次自评中与记住、保持和处理多步骤信息有关的困难程度；分数越高表示报告的困难更多。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回顾哪些指令、步骤或情境最容易需要重复确认。"
+          },
+          {
+            "category": "strategy",
+            "text": "可以尝试把较长指令拆成短步骤，并使用清单或外部提醒。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "inhibition",
+        "headline": "抑制相关困难（自评）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "该分数反映本次自评中与抑制冲动、停止活动和抑制不合适反应有关的困难程度；分数越高表示报告的困难更多。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回顾哪些活动或情境中最容易出现先行动后思考或难以停止。"
+          },
+          {
+            "category": "environment",
+            "text": "可以在需要转换活动时预留提示和缓冲时间。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "ADEXI 结果是参与者自评的描述性分数，不代表行为任务表现。",
+      "本版本 不提供群体参考、典型范围、异常判断或百分位。"
+    ],
+    "disclaimer": "本量表不是诊断工具；结果仅描述本次自评，不能替代专业评估或医疗建议。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "adexi_v1/2.0.1/2.0.1-guided"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "2.0.1-guided",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

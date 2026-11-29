@@ -1,0 +1,108 @@
+{
+  "toolKey": "copsoq3_job_satisfaction_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-descriptive",
+  "report": {
+    "reportVersion": "1.0.0-descriptive",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "primaryScoreKeys": [
+      "job_satisfaction"
+    ],
+    "scoreOrder": [
+      "job_satisfaction"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "job_satisfaction",
+        "headline": "工作满意度（0–100）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本次分数汇总了对工作前景、整体工作和工资三个方面的满意程度。得分越高，表示本次自评报告的满意度越高。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "这三个方面可能感受不同。想一想，哪一项你最想继续保持？哪一项值得和同事或主管再谈谈？"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "按三项的五档映射 100、75、50、25、0 取等权均分，三项答全才出分。0–100 是量表刻度，不是人群百分位。",
+      "当前结果仅为成人在职研究的描述信息，未经验证不与中国医疗长版或其他简中版本合并。"
+    ],
+    "disclaimer": "这是描述性研究报告。结果需要结合实际情境，不作诊断、人群排名或高风险决策。",
+    "artworkKey": "copsoq3_job_satisfaction_zh_cn_research/1.0.0/1.0.0-descriptive"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "template": {
+    "title": "工作满意度 · COPSOQ III 国际中版（简中研究稿）",
+    "artworkKey": "copsoq3_job_satisfaction_zh_cn_research/1.0.0/1.0.0-descriptive",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "job_satisfaction",
+        "label": "工作满意度（0–100）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "本次分数汇总了对工作前景、整体工作和工资三个方面的满意程度。得分越高，表示本次自评报告的满意度越高。"
+      },
+      {
+        "type": "TEXT",
+        "text": "这三个方面可能感受不同。想一想，哪一项你最想继续保持？哪一项值得和同事或主管再谈谈？"
+      }
+    ],
+    "limitations": [
+      "按三项的五档映射 100、75、50、25、0 取等权均分，三项答全才出分。0–100 是量表刻度，不是人群百分位。",
+      "当前结果仅为成人在职研究的描述信息，未经验证不与中国医疗长版或其他简中版本合并。"
+    ],
+    "disclaimer": "这是描述性研究报告。结果需要结合实际情境，不作诊断、人群排名或高风险决策。"
+  }
+}

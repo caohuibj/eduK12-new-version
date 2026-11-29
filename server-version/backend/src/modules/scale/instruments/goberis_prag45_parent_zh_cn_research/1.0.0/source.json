@@ -1,0 +1,1907 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "goberis_prag45_parent_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "儿童语用能力检核表（Goberis，照顾者45项）",
+      "abbreviation": "Pragmatics Checklist",
+      "instrumentFamily": "Pragmatics Checklist (Goberis)"
+    },
+    "construct": {
+      "primaryDomain": "PARENT_OBSERVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "不同交际目的下，儿童使用手势、词及句子表达的状况。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "goberis"
+      ]
+    },
+    "population": {
+      "minAge": 2,
+      "maxAge": 7,
+      "populationNotes": "本版用于2–7岁儿童，由熟悉其交流的照顾者填写；研究包括听力正常和失聪或弱听儿童。",
+      "respondentTypes": [
+        "PARENT"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 45,
+      "estimatedMinutes": 10,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "目前或日常的典型表现",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "依据科罗拉多大学所载45项原表及发表研究整理。本版保留四种表达方式，采用原研究所报告的较长句项目比例。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "goberis_prag45_parent_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Goberis et al. (2012). The missing link in language development of deaf and hard of hearing children: pragmatic language development. Semin Speech Lang, 33, 297–309.",
+        "url": "https://www.colorado.edu/center/oddace/sites/default/files/attached-files/pragmatics_checklist_portrait.pdf",
+        "locale": "en",
+        "territory": "US",
+        "population": "本版用于2–7岁儿童，由熟悉其交流的照顾者填写；研究包括听力正常和失聪或弱听儿童。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "依据科罗拉多大学所载45项原表及发表研究整理。本版保留四种表达方式，采用原研究所报告的较长句项目比例。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.colorado.edu/center/oddace/sites/default/files/attached-files/pragmatics_checklist_portrait.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "依据科罗拉多大学所载45项原表及发表研究整理。本版保留四种表达方式，采用原研究所报告的较长句项目比例。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请按孩子在日常交流中最典型的表现，为每种交际目的选择一种表达方式。这里的手势指动作示意，手语词指有约定意义的手语表达。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "PARENT"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 24,
+        "maxExclusive": 96
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "complex": 0.0
+          },
+          "totalScoreKeys": [
+            "complex"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "complex": 100.0
+          },
+          "totalScoreKeys": [
+            "complex"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "complex": 26.666666666666668
+          },
+          "totalScoreKeys": [
+            "complex"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "complex": null
+          },
+          "totalScoreKeys": [
+            "complex"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "goberis_prag45_parent_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "parent_observer",
+      "source": {
+        "title": "Pragmatics Checklist (Goberis)",
+        "citation": "Goberis et al. (2012). The missing link in language development of deaf and hard of hearing children: pragmatic language development. Semin Speech Lang, 33, 297–309.",
+        "url": "https://www.colorado.edu/center/oddace/sites/default/files/attached-files/pragmatics_checklist_portrait.pdf",
+        "publicationYear": 2012
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "r",
+          "options": [
+            {
+              "value": 1,
+              "label": "尚未出现",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "只用手势，不用词或手语词",
+              "score": 0
+            },
+            {
+              "value": 3,
+              "label": "用一至三个词或手语词",
+              "score": 0
+            },
+            {
+              "value": 4,
+              "label": "用四个词或以上组成的句子",
+              "score": 100
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "能礼貌地提出请求。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "能做出选择。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "能描述自己想要的物品。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "能说清楚自己的具体需要。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "会求助。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "能告诉别人一个游戏怎么玩。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "能告诉别人怎样制作一样东西。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "会根据对方是谁、自己想要什么，调整指令或请求的说法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "能说出自己的感受，例如“我很开心”。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "能解释自己的感受，例如“我很开心，因为今天是我生日”。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "能为自己的行为作解释或说明理由。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "能表达意见，并说出支持自己看法的理由。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "会表达不满。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "会把责任归到别人身上。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "被问到时能提供相关的个人信息，姓名、地址、电话号码、出生日期中至少能提供两种。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "能用礼貌的方式与人交流。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "能按情境打招呼、告别、道谢或引起对方注意。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "会留意正在说话的人。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "信息没有说完整时，会换一种说法或补充。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "能适时引入新话题，不会没头没尾地从话题中间说起。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "能让对话继续下去。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "能结束对话，而不会一声不响地走开。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "别人正在交谈时，能选合适的时机加入。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "会道歉或解释自己的行为。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "听不明白时会请对方说清楚。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q26",
+          "content": "能把遇到的问题说出来。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 26,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q27",
+          "content": "会批评别人。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 27,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q28",
+          "content": "会表达不同意见。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 28,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q29",
+          "content": "会称赞别人。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 29,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q30",
+          "content": "会作出承诺。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 30,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q31",
+          "content": "会提问以获取更多信息。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 31,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q32",
+          "content": "会有条理地提问来收集信息，例如玩“二十个问题”猜谜游戏。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 32,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q33",
+          "content": "会因为好奇而提问。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 33,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q34",
+          "content": "会通过提问来解决问题，例如“我该怎么办？”“怎么才能知道？”。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 34,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q35",
+          "content": "会通过提问来预测接下来会怎样，例如“如果……会发生什么？”。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 35,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q36",
+          "content": "会扮演不同角色，或和扮演其他角色的人一起演。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 36,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q37",
+          "content": "会借助道具玩角色游戏，例如把香蕉当作电话。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 37,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q38",
+          "content": "描述一件事时能说出主要经过。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 38,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q39",
+          "content": "能正确复述听别人讲过的故事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 39,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q40",
+          "content": "能根据四至六幅连续图画讲故事，并说对每一幅发生的事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 40,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q41",
+          "content": "能自己编故事，有开头、有几个合乎逻辑的事件，也有结尾。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 41,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q42",
+          "content": "能解释两个物品、动作或情景之间的关系。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 42,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q43",
+          "content": "能比较两个物品、动作或情景，说出相同和不同之处。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 43,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q44",
+          "content": "会说谎。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 44,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q45",
+          "content": "能用语言表现幽默或讽刺。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 45,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q26",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q28",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q30",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q31",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q32",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q33",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q34",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q35",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q36",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q37",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q38",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q39",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q40",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q41",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q42",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q43",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q44",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q45",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "complex",
+            "type": "total",
+            "label": "使用较长句表达的项目比例",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q31",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q33",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q34",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q35",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q36",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q37",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q38",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q39",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q40",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q41",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q42",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q43",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q44",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q45",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "goberis_prag45_parent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "complex"
+        ],
+        "scoreOrder": [
+          "complex"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "complex",
+            "scoreLabel": "使用较长句表达的项目比例",
+            "headline": "使用较长句表达的项目比例",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "45项中，通常能用四个或更多词组成的句子来表达的项目所占百分比。较高表示用较长句完成的语用活动较多。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "四个词的界定受语言和分词方式影响，跨语言比较前需统一编码。",
+          "说谎、表达不同意见等在这里指一种沟通能力，不作行为好坏的评价。"
+        ],
+        "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "PARENT_REPORT",
+          "audience": "parent",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

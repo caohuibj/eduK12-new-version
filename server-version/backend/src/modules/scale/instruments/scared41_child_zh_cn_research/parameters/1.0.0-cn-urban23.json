@@ -1,0 +1,84 @@
+{
+  "toolKey": "scared41_child_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.0.0-cn-urban23",
+  "referencePolicy": {
+    "type": "declared",
+    "selections": [
+      {
+        "scoreKey": "anxiety_total",
+        "referenceVersion": "scared41-cn-urban2002-raw23-v1",
+        "referenceKind": "criterion_threshold"
+      }
+    ]
+  },
+  "references": [
+    {
+      "schemaVersion": 1,
+      "instrumentType": "scale",
+      "instrumentKey": "scared41_child_zh_cn_research",
+      "referenceVersion": "scared41-cn-urban2002-raw23-v1",
+      "status": "ACTIVE",
+      "entries": [
+        {
+          "scoreKey": "anxiety_total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "中国城市小学二至初中学生自评的历史参考。本项目限定8–16岁，须另核城市取样适用。",
+            "match": {
+              "minAgeMonthsInclusive": 96,
+              "maxAgeMonthsExclusive": 204,
+              "gradeLevels": [
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9"
+              ],
+              "primaryLanguages": [
+                "zh-CN"
+              ],
+              "countriesOrRegions": [
+                "CN"
+              ]
+            }
+          },
+          "source": {
+            "citation": "王凯、苏林雁、朱焱、翟静、杨志伟、张纪水。儿童焦虑性情绪障碍筛查表的中国城市常模。中国临床心理学杂志，2002，10(4):270–272。",
+            "url": "https://doi.org/10.16128/j.cnki.1005-3611.2002.04.009",
+            "publicationYear": 2002
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "under23",
+                "label": "低于历史研究参考点",
+                "minInclusive": 0,
+                "maxInclusive": 22
+              },
+              {
+                "key": "from23",
+                "label": "达到历史研究参考点",
+                "minInclusive": 23,
+                "maxInclusive": 82
+              }
+            ]
+          },
+          "limitations": [
+            "本参考仅复现历史中国城市儿童自评研究的总分≥23。用于内部研究评估，不作诊断或全国常模。",
+            "判断此前，需确认参与者是中国大陆城市研究范围内的儿童、本人简体自评，且原始分有效。年龄8–16、二至九年级为本项目保守的参考适用设定。",
+            "其他要素的研究证据不能用于推断个人问题。有感受影响日常时，无论分数如何都可以寻求支持。"
+          ]
+        }
+      ]
+    }
+  ]
+}

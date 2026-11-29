@@ -1,0 +1,1402 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "rcads25_youth_ucla2024_zh_cn",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "儿童焦虑和忧郁量表（RCADS‑25，UCLA 2024简体儿童自评）",
+      "abbreviation": "RCADS-25",
+      "instrumentFamily": "Revised Child Anxiety and Depression Scale"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [
+        "WELL_BEING"
+      ],
+      "constructDefinition": "儿童青少年本人报告焦虑和低落相关体验出现的频率，含两项分量和一个合并总分。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "self_report",
+        "child_emotional_symptoms",
+        "rcads25_youth_ucla2024_zh_cn"
+      ]
+    },
+    "population": {
+      "minAge": 9,
+      "maxAge": 12,
+      "populationNotes": "官方量表族面向8–18岁。当前大陆研究准备先按9–12岁，参照深圳邻近版本的开发年龄。深圳研究另有改写和两周回顾，不能作为本下载题本等值性证明。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 25,
+      "estimatedMinutes": 8,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "官方2024简体题本未规定固定回顾窗口",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "原UCLA简体25题，包括第12、17题跨行续句。仅正规化PDF兼容汉字和排版换行，保留原词句、题序、四级作答及Child FIRST署名。仅儿童自己完成。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "当前研发仅用于内部内容和引擎验证，面向真实参与者的研究须另审。"
+        },
+        {
+          "use": "SCREENING",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "未在该精确中文版本冻结可用原始分阈值。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "rcads25_youth_ucla2024_zh_cn-evidence-1",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "citation": "Lu S, Lyu R, Chorpita BF. Validating the Revised Child Anxiety and Depression Scale-Short Version (RCADS-25) in Chinese Preadolescents. Child Psychiatry & Human Development, 2025.",
+        "url": "https://doi.org/10.1007/s10578-025-01892-6",
+        "population": "深圳三所学校的4–5年级学生，9–12岁，534人",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "studyDesign": "2025发表，详见来源方法",
+        "rating": "MIXED",
+        "notes": "研究题本以RCADS‑47简中条目改写并指定过去两周，作为邻近证据。焦虑α=.86，低落α=.82，合并α=.91。未提供可迁移的中文原始分阈值。",
+        "sampleSize": 534
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "RCADS-25-Y-ZH-SG © 1998 Bruce F. Chorpita and Susan H. Spence，Shuang Lu 译。UCLA Child FIRST 官方2024简体儿童自评下载。 https://rcads.ucla.edu/sites/default/files/2024-03/RCADS25%20Youth%20%28Chinese-Simplified%29%202024.pdf（PDF SHA-256 31ba371957c09d6e5b02aa7ee97183eb81fdf2131390fdd1f051b7de937208d1）",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "原UCLA简体25题，包括第12、17题跨行续句。仅正规化PDF兼容汉字和排版换行，保留原词句、题序、四级作答及Child FIRST署名。仅儿童自己完成。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "下面是一些关于青少年的描述。请按照你的情况选择这些描述有多经常发生在你身上,答案不分对错。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "UCLA Child FIRST 2024 简体儿童自评版首页指导。PDF 不限定过去两周；保持原来的频率说明。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 108,
+        "maxExclusive": 156
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "© Chorpita & Spence。UCLA Child FIRST 是官方公开来源，禁止公开转发和商业分发，组织内部引用来源分发允许。实际研究使用和数字平台纳入需分别取得书面许可。本地研发合成验证，未开始正式施测。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全选首档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "anxiety_depression_total": 0,
+            "anxiety": 0,
+            "depression": 0
+          },
+          "totalScoreKeys": [
+            "anxiety_depression_total",
+            "anxiety",
+            "depression"
+          ]
+        }
+      },
+      {
+        "name": "全选末档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "anxiety_depression_total": 75,
+            "anxiety": 45,
+            "depression": 30
+          },
+          "totalScoreKeys": [
+            "anxiety_depression_total",
+            "anxiety",
+            "depression"
+          ]
+        }
+      },
+      {
+        "name": "交错档位检验分量表对应",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "anxiety_depression_total": 41,
+            "anxiety": 28,
+            "depression": 13
+          },
+          "totalScoreKeys": [
+            "anxiety_depression_total",
+            "anxiety",
+            "depression"
+          ]
+        }
+      },
+      {
+        "name": "缺首题，不折算所属分数",
+        "answers": [
+          {
+            "itemCode": "q02",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "anxiety_depression_total": null,
+            "anxiety": 15,
+            "depression": null
+          },
+          "totalScoreKeys": [
+            "anxiety_depression_total",
+            "anxiety",
+            "depression"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "rcads25_youth_ucla2024_zh_cn",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "儿童焦虑和忧郁量表（RCADS‑25，UCLA 2024简体儿童自评）",
+        "citation": "RCADS-25-Y-ZH-SG © 1998 Bruce F. Chorpita and Susan H. Spence，Shuang Lu 译。UCLA Child FIRST 官方2024简体儿童自评下载。",
+        "url": "https://rcads.ucla.edu/sites/default/files/2024-03/RCADS25%20Youth%20%28Chinese-Simplified%29%202024.pdf",
+        "publicationYear": 2024
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "© Chorpita & Spence。UCLA Child FIRST 是官方公开来源，禁止公开转发和商业分发，组织内部引用来源分发允许。实际研究使用和数字平台纳入需分别取得书面许可。本地研发合成验证，未开始正式施测。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "source",
+          "options": [
+            {
+              "value": 0,
+              "label": "从来没有",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "有时会",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "经常",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "总是",
+              "score": 3
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q01",
+          "content": "我感觉空虚或悲伤",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q02",
+          "content": "我一想到自己有什么事情做的不好时,我就很烦恼",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q03",
+          "content": "我害怕自己一个人在家",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q04",
+          "content": "我觉得任何东西都没那么好玩了",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q05",
+          "content": "我担心有什么可怕的事情会发生在我家人身上",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q06",
+          "content": "我害怕待在拥挤的地方(比如商场、电影院、公共汽车、操场)",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q07",
+          "content": "我非常在意别人怎么看我",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q08",
+          "content": "我睡不好觉",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q09",
+          "content": "我害怕自己一个人睡觉",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "我胃口不好",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "无缘无故的,我会突然觉得头晕眼花",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "我必须一直重复地做一些动作(比如洗手、打扫卫生、把东西放整齐)",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "我感觉没有力气做任何事情",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "无缘无故的,我会突然开始发抖",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "我没办法清楚地思考",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "我觉得自己没有价值、自己很没用",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "我必须通过在脑子里想一些特殊的东西(比如一些数字、词语)才能阻止不好的事情发生",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "我会想关于死亡的事情",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "我感觉不想动",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "我担心我会突然无缘无故地感觉恐慌、害怕",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "我常常觉得很累",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "我担心自己会在别人面前出丑",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "我必须用特定的方法做一些事情,才能避免坏事发生",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "我感觉坐立不安",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "我担心不好的事情会发生在自己身上",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "anxiety_depression_total",
+            "type": "total",
+            "label": "焦虑与低落相关体验总分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "anxiety",
+            "type": "dimension",
+            "label": "焦虑相关体验",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "depression",
+            "type": "dimension",
+            "label": "低落相关体验",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "rcads25_youth_ucla2024_zh_cn/1.0.0/1.0.0-student-illustrated",
+        "primaryScoreKeys": [
+          "anxiety_depression_total"
+        ],
+        "scoreOrder": [
+          "anxiety_depression_total",
+          "anxiety",
+          "depression"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "anxiety_depression_total",
+            "headline": "焦虑与低落相关体验总分",
+            "summary": "这个总分汇总25道题上你报告的担心、害怕和低落相关体验。分数越高，表示你回答这些感受发生得较多。总分会合在一起呈现，要了解具体情况可分别读两个分项。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "焦虑与低落相关体验总分（0–75）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "如果这些感受常出现，已经影响到睡觉、上学或平时活动，可以告诉一位你信任的成年人，请对方陪你寻求学校心理老师或医疗专业人员的帮助。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "anxiety",
+            "headline": "焦虑相关体验",
+            "summary": "这个分数关心你报告的担心、害怕和不安出现的频率。想一想这些感受在什么情境下更明显。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "焦虑相关体验（0–45）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "试着用一句话说清楚当时发生了什么、你担心什么，找愿意帮你的成年人一起想办法。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "depression",
+            "headline": "低落相关体验",
+            "summary": "这个分数关心你报告的低落、兴趣减少、精力或其他相关感受出现的频率。精力和睡眠变化也可能跟身体、生活安排有关。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "低落相关体验（0–30）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回想最近一次觉得事情有意思或稍微有力气的时候。如果低落持续或平时活动受影响，可以请可信任的成年人陪你找专业支持。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "这是你对自己感受的记录。如果有题没读懂，可以请大人帮你读，答案由你自己选。",
+          "担心和低落有时会一起出现，也可以分别说。两个分项题数不同，适合各自联系实际经历来读。",
+          "每个分数都要等对应的题答完才会显示。分数只是你这次说到的感受，不能告诉你这些感受为什么出现。",
+          "如果你现在担心自己可能受伤或觉得不安全，请马上告诉身边一位能帮你的成年人。"
+        ],
+        "disclaimer": "这份报告帮助你回顾感受和寻找支持，不能作为诊断，也不用于排名、选拔或决定待遇。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

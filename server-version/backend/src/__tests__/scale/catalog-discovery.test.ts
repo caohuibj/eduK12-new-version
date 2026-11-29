@@ -10,7 +10,7 @@ import { catalogClassificationTags, catalogTagFacets, catalogDiscoveryQueryField
 
 const families = ['academic_self_concept', 'academic_self_efficacy', 'domain_fixed_mindset', 'teacher_subject_liking', 'tutoring_necessity', 'value_cost']
 const subjects = ['chinese', 'mathematics', 'english', 'physics', 'chemistry', 'biology']
-const sources = listScaleInstrumentSources().filter(source => families.some(family => subjects.some(subject => source.identity.instrumentKey === `${family}_${subject}_zh_cn`)))
+const sources = listScaleInstrumentSources().filter(source => source.identity.instrumentVersion === '1.0.0' && families.some(family => subjects.some(subject => source.identity.instrumentKey === `${family}_${subject}_zh_cn`)))
 const tagged = sources.map(source => ({ source, tags: catalogClassificationTags(source.catalog.construct) }))
 const match = (keyword = '', tags: string[] = []) => tagged.filter(row => matchesCatalogDiscovery([row.source.catalog.identity.canonicalName], row.tags, { keyword, tags }))
 
@@ -81,7 +81,7 @@ describe('content-backed catalog labels without changing approved source identit
   })
   it('reuses aliases and exact tag filtering in the general library without altering availability', () => {
     const model = buildUnifiedScaleLibraryReadModel({ locale: 'zh-CN', territory: 'CN', viewerRole: 'ADMIN', nowIso: '2026-10-25T00:00:00.000Z' })
-    const subset = model.entries.filter(entry => sources.some(source => source.identity.instrumentKey === entry.identity.instrumentKey))
+    const subset = model.entries.filter(entry => entry.identity.instrumentVersion === '1.0.0' && sources.some(source => source.identity.instrumentKey === entry.identity.instrumentKey))
     const before = subset.map(entry => canonicalHash(entry.availability))
     expect(filterUnifiedScaleLibraryEntries(subset, { keyword: '学生' })).toHaveLength(36)
     expect(filterUnifiedScaleLibraryEntries(subset, { tags: ['mathematics', 'MOTIVATION'] })).toHaveLength(6)

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "adexi_v1/2.0.1/2.0.1-guided",
+  "hero": {
+    "file": "hero.webp",
+    "alt": "成人执行功能自评。工作记忆困难范围9至45；抑制控制困难范围5至25。分量表各自求和。得分越高，报告的困难越多。",
+    "width": 960,
+    "height": 380
+  },
+  "bands": []
+}

@@ -1,0 +1,85 @@
+{
+  "toolKey": "sus10_brooke_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "回到刚完成的操作",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "sus10_brooke_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "usability"
+    ],
+    "scoreOrder": [
+      "usability"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "usability",
+        "scoreLabel": "系统可用性得分",
+        "headline": "系统可用性得分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "总分范围0–100。分数越高，表示这次使用后，你对系统易用性的整体评价越好。这个数值不能当成百分位。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "怎样修改会让这一步更顺手。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "只有在同一系统、任务及施测条件下才宜比较。",
+      "一次作答不能指出具体是哪个界面导致困难，可结合任务观察来定位。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

@@ -1,0 +1,1076 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "sdq_t4_17_zh_cn_paper_scores_age4_10",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "长处与困难调查表（T4–17 教师纸表含影响附页（本批4–10岁），已评分结果录入）",
+      "abbreviation": "SDQ 纸本评分记录",
+      "instrumentFamily": "Strengths and Difficulties Questionnaire"
+    },
+    "construct": {
+      "primaryDomain": "BEHAVIORAL_DIFFICULTIES",
+      "secondaryDomains": [],
+      "constructDefinition": "录入已按正式程序取得的SDQ分量分、总困难分及教师影响分。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "strengths"
+      ]
+    },
+    "population": {
+      "minAge": 4,
+      "maxAge": 10,
+      "respondentTypes": [
+        "TEACHER"
+      ],
+      "populationNotes": "T4–17 教师纸表含影响附页（本批4–10岁）。工作人员转录的是评分记录。",
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 7,
+      "estimatedMinutes": 3,
+      "administrationModes": [
+        "PAPER"
+      ],
+      "timeFrame": "按原纸本时间窗与署名日期",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "工作人员录入已经取得的正式评分记录。请在 Youthinmind 简体中文纸本页选择“T4–17”双面教师版。官方入口 https://www.sdqinfo.org/py/sdqinfo/b3.py?language=Chineseqz%28Simplified%29 。纸上原始回答请通过获准渠道评分 https://sdqinfo.org/py/sdqinfo/c0.py 。按评分记录录入数值；没有分数的栏位保留空白，不能用0表示缺失。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "du-2008",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "中国上海儿童和青少年，多报告人研究；并非本登记版本的个体常模。",
+        "territory": "CN",
+        "locale": "zh-CN",
+        "studyDesign": "来源研究所用版本与本地登记的适用边界单独记录。",
+        "rating": "MIXED",
+        "citation": "Du Y, Kou J & Coghill D (2008). The validity, reliability and normative scores of the parent, teacher and self report versions of the Strengths and Difficulties Questionnaire in China. https://doi.org/10.1186/1753-2000-2-8",
+        "url": "https://doi.org/10.1186/1753-2000-2-8",
+        "doi": "10.1186/1753-2000-2-8"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "sdq_t4_17_zh_cn_paper_scores_age4_10-1.0.0",
+    "requiredRightsActions": [
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "当前系统只转录并展示已取得的正式评分结果。官网要求电子问卷制作及从原题电脑计分先获许可；原问卷、原始答项及计分程序不在此录入表中。https://sdqinfo.org/ ；https://sdqinfo.org/py/sdqinfo/c0.py"
+    ]
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "Youthinmind 官方简体中文纸表目录（T4–17 教师纸表含影响附页（本批4–10岁）） https://www.sdqinfo.org/py/sdqinfo/b3.py?language=Chineseqz%28Simplified%29",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "T4–17 教师纸表含影响附页（本批4–10岁）。工作人员转录的是评分记录。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "sdq_t4_17_zh_cn_paper_scores_age4_10-1.0.0",
+    "respondentTypes": [
+      "TEACHER"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 48,
+        "maxExclusive": 132
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "text": "工作人员录入已经取得的正式评分记录。请在 Youthinmind 简体中文纸本页选择“T4–17”双面教师版。官方入口 https://www.sdqinfo.org/py/sdqinfo/b3.py?language=Chineseqz%28Simplified%29 。纸上原始回答请通过获准渠道评分 https://sdqinfo.org/py/sdqinfo/c0.py 。按评分记录录入数值；没有分数的栏位保留空白，不能用0表示缺失。",
+    "source": "Youthinmind 官方简体中文纸表目录（T4–17 教师纸表含影响附页（本批4–10岁））"
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "sdq_t4_17_zh_cn_paper_scores_age4_10-1.0.0",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": true
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "sdq_t4_17_zh_cn_paper_scores_age4_10",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "teacher_observer",
+      "source": {
+        "title": "Youthinmind 官方简体中文纸表目录（T4–17 教师纸表含影响附页（本批4–10岁））",
+        "url": "https://www.sdqinfo.org/py/sdqinfo/b3.py?language=Chineseqz%28Simplified%29",
+        "citation": "纸表版本和官方评分路径分别见简体中文目录及 https://sdqinfo.org/py/sdqinfo/c0.py 。Du Y, Kou J & Coghill D (2008). The validity, reliability and normative scores of the parent, teacher and self report versions of the Strengths and Difficulties Questionnaire in China. https://doi.org/10.1186/1753-2000-2-8"
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "当前系统只转录并展示已取得的正式评分结果。官网要求电子问卷制作及从原题电脑计分先获许可；原问卷、原始答项及计分程序不在此录入表中。https://sdqinfo.org/ ；https://sdqinfo.org/py/sdqinfo/c0.py"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "raw6",
+          "options": [
+            {
+              "value": "0",
+              "label": "0",
+              "score": 0
+            },
+            {
+              "value": "1",
+              "label": "1",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "2",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "3",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "4",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "6",
+              "score": 6
+            }
+          ]
+        },
+        {
+          "key": "raw10",
+          "options": [
+            {
+              "value": "0",
+              "label": "0",
+              "score": 0
+            },
+            {
+              "value": "1",
+              "label": "1",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "2",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "3",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "4",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "6",
+              "score": 6
+            },
+            {
+              "value": "7",
+              "label": "7",
+              "score": 7
+            },
+            {
+              "value": "8",
+              "label": "8",
+              "score": 8
+            },
+            {
+              "value": "9",
+              "label": "9",
+              "score": 9
+            },
+            {
+              "value": "10",
+              "label": "10",
+              "score": 10
+            }
+          ]
+        },
+        {
+          "key": "raw40",
+          "options": [
+            {
+              "value": "0",
+              "label": "0",
+              "score": 0
+            },
+            {
+              "value": "1",
+              "label": "1",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "2",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "3",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "4",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "6",
+              "score": 6
+            },
+            {
+              "value": "7",
+              "label": "7",
+              "score": 7
+            },
+            {
+              "value": "8",
+              "label": "8",
+              "score": 8
+            },
+            {
+              "value": "9",
+              "label": "9",
+              "score": 9
+            },
+            {
+              "value": "10",
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": "11",
+              "label": "11",
+              "score": 11
+            },
+            {
+              "value": "12",
+              "label": "12",
+              "score": 12
+            },
+            {
+              "value": "13",
+              "label": "13",
+              "score": 13
+            },
+            {
+              "value": "14",
+              "label": "14",
+              "score": 14
+            },
+            {
+              "value": "15",
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": "16",
+              "label": "16",
+              "score": 16
+            },
+            {
+              "value": "17",
+              "label": "17",
+              "score": 17
+            },
+            {
+              "value": "18",
+              "label": "18",
+              "score": 18
+            },
+            {
+              "value": "19",
+              "label": "19",
+              "score": 19
+            },
+            {
+              "value": "20",
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": "21",
+              "label": "21",
+              "score": 21
+            },
+            {
+              "value": "22",
+              "label": "22",
+              "score": 22
+            },
+            {
+              "value": "23",
+              "label": "23",
+              "score": 23
+            },
+            {
+              "value": "24",
+              "label": "24",
+              "score": 24
+            },
+            {
+              "value": "25",
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": "26",
+              "label": "26",
+              "score": 26
+            },
+            {
+              "value": "27",
+              "label": "27",
+              "score": 27
+            },
+            {
+              "value": "28",
+              "label": "28",
+              "score": 28
+            },
+            {
+              "value": "29",
+              "label": "29",
+              "score": 29
+            },
+            {
+              "value": "30",
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": "31",
+              "label": "31",
+              "score": 31
+            },
+            {
+              "value": "32",
+              "label": "32",
+              "score": 32
+            },
+            {
+              "value": "33",
+              "label": "33",
+              "score": 33
+            },
+            {
+              "value": "34",
+              "label": "34",
+              "score": 34
+            },
+            {
+              "value": "35",
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": "36",
+              "label": "36",
+              "score": 36
+            },
+            {
+              "value": "37",
+              "label": "37",
+              "score": 37
+            },
+            {
+              "value": "38",
+              "label": "38",
+              "score": 38
+            },
+            {
+              "value": "39",
+              "label": "39",
+              "score": 39
+            },
+            {
+              "value": "40",
+              "label": "40",
+              "score": 40
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "PAPER_EMOTIONAL",
+          "content": "请抄录正式评分单所列的“情绪症状”（0至10分）。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 0,
+          "responseSetKey": "raw10",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_CONDUCT",
+          "content": "请抄录正式评分单所列的“品行问题”（0至10分）。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 1,
+          "responseSetKey": "raw10",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_HYPERACTIVITY",
+          "content": "请抄录正式评分单所列的“多动与注意”（0至10分）。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 2,
+          "responseSetKey": "raw10",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_PEER",
+          "content": "请抄录正式评分单所列的“同伴关系困难”（0至10分）。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 3,
+          "responseSetKey": "raw10",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_PROSOCIAL",
+          "content": "请抄录正式评分单所列的“亲社会行为”（0至10分）。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 4,
+          "responseSetKey": "raw10",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_TOTAL_DIFFICULTIES",
+          "content": "请抄录正式评分单所列的“总困难分”（0至40分）。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "raw40",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_IMPACT",
+          "content": "请抄录正式评分单所列的“影响分”（0至6分）。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 6,
+          "responseSetKey": "raw6",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "PAPER_EMOTIONAL",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_CONDUCT",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_HYPERACTIVITY",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_PEER",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_PROSOCIAL",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_TOTAL_DIFFICULTIES",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_IMPACT",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "emotional",
+            "label": "情绪症状",
+            "type": "dimension",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 0,
+            "range": {
+              "min": 0,
+              "max": 10
+            },
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "PAPER_EMOTIONAL",
+                  "weight": 1
+                }
+              ]
+            },
+            "description": "反映所报告的担心、低落、害怕等情绪体验。"
+          },
+          {
+            "key": "conduct",
+            "label": "品行问题",
+            "type": "dimension",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 0,
+            "range": {
+              "min": 0,
+              "max": 10
+            },
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "PAPER_CONDUCT",
+                  "weight": 1
+                }
+              ]
+            },
+            "description": "反映所报告的规则遵守、冲突等行为表现。"
+          },
+          {
+            "key": "hyperactivity",
+            "label": "多动与注意",
+            "type": "dimension",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 0,
+            "range": {
+              "min": 0,
+              "max": 10
+            },
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "PAPER_HYPERACTIVITY",
+                  "weight": 1
+                }
+              ]
+            },
+            "description": "反映所报告的活动水平、注意和做事前思考的情况。"
+          },
+          {
+            "key": "peer",
+            "label": "同伴关系困难",
+            "type": "dimension",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 0,
+            "range": {
+              "min": 0,
+              "max": 10
+            },
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "PAPER_PEER",
+                  "weight": 1
+                }
+              ]
+            },
+            "description": "反映所报告的同伴交往情况与相处困难。"
+          },
+          {
+            "key": "prosocial",
+            "label": "亲社会行为",
+            "type": "dimension",
+            "direction": "higher_is_better",
+            "canonical": true,
+            "displayPrecision": 0,
+            "range": {
+              "min": 0,
+              "max": 10
+            },
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "PAPER_PROSOCIAL",
+                  "weight": 1
+                }
+              ]
+            },
+            "description": "描述关心和帮助他人的表现，分数越高表示报告的这类行为越多。"
+          },
+          {
+            "key": "total_difficulties",
+            "label": "总困难分",
+            "type": "dimension",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 0,
+            "range": {
+              "min": 0,
+              "max": 40
+            },
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "PAPER_TOTAL_DIFFICULTIES",
+                  "weight": 1
+                }
+              ]
+            },
+            "description": "合计情绪、品行、多动与注意、同伴四个分量。亲社会行为单独报告。"
+          },
+          {
+            "key": "impact",
+            "label": "影响分",
+            "type": "dimension",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 0,
+            "range": {
+              "min": 0,
+              "max": 6
+            },
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "PAPER_IMPACT",
+                  "weight": 1
+                }
+              ]
+            },
+            "description": "反映困难带来的苦恼及日常影响，其依据和总困难分不同。"
+          }
+        ],
+        "scorerKey": "sdq.paper-result.v1"
+      },
+      "referencePolicy": {
+        "type": "none"
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "primaryScoreKeys": [
+          "emotional",
+          "conduct",
+          "hyperactivity",
+          "peer",
+          "prosocial",
+          "total_difficulties",
+          "impact"
+        ],
+        "scoreOrder": [
+          "emotional",
+          "conduct",
+          "hyperactivity",
+          "peer",
+          "prosocial",
+          "total_difficulties",
+          "impact"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "emotional",
+            "headline": "情绪症状",
+            "scoreLabel": "情绪症状",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "反映所报告的担心、低落、害怕等情绪体验。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "conduct",
+            "headline": "品行问题",
+            "scoreLabel": "品行问题",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "反映所报告的规则遵守、冲突等行为表现。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "hyperactivity",
+            "headline": "多动与注意",
+            "scoreLabel": "多动与注意",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "反映所报告的活动水平、注意和做事前思考的情况。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "peer",
+            "headline": "同伴关系困难",
+            "scoreLabel": "同伴关系困难",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "反映所报告的同伴交往情况与相处困难。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "prosocial",
+            "headline": "亲社会行为",
+            "scoreLabel": "亲社会行为",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "描述关心和帮助他人的表现，分数越高表示报告的这类行为越多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "total_difficulties",
+            "headline": "总困难分",
+            "scoreLabel": "总困难分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "合计情绪、品行、多动与注意、同伴四个分量。亲社会行为单独报告。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "impact",
+            "headline": "影响分",
+            "scoreLabel": "影响分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "反映困难带来的苦恼及日常影响，其依据和总困难分不同。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "这里展示已评分记录中的原始分，不能用这些分数倒推出逐题作答。",
+          "每个分量0至10分，总困难0至40分。本教师扩展纸本的影响分0至6。未录入的指标留空。"
+        ],
+        "disclaimer": "本报告是既有纸本评分记录的中文转录。它不提供诊断、分档或学校间比较。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "TEACHER_REPORT",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        },
+        "artworkKey": "sdq_t4_17_zh_cn_paper_scores_age4_10/1.0.0/1.0.0-zh-cn-descriptive"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "已评分单混合值",
+        "answers": [
+          {
+            "itemCode": "PAPER_EMOTIONAL",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "PAPER_CONDUCT",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "PAPER_HYPERACTIVITY",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "PAPER_PEER",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "PAPER_PROSOCIAL",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "PAPER_TOTAL_DIFFICULTIES",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_IMPACT",
+            "responseValue": "3"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "emotional": 2,
+            "conduct": 3,
+            "hyperactivity": 4,
+            "peer": 1,
+            "prosocial": 7,
+            "total_difficulties": 10,
+            "impact": 3
+          },
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "total_difficulties",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "已评分单全零",
+        "answers": [
+          {
+            "itemCode": "PAPER_EMOTIONAL",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_CONDUCT",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_HYPERACTIVITY",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_PEER",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_PROSOCIAL",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_TOTAL_DIFFICULTIES",
+            "responseValue": "0"
+          },
+          {
+            "itemCode": "PAPER_IMPACT",
+            "responseValue": "0"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "emotional": 0,
+            "conduct": 0,
+            "hyperactivity": 0,
+            "peer": 0,
+            "prosocial": 0,
+            "total_difficulties": 0,
+            "impact": 0
+          },
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "total_difficulties",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "已评分单上界",
+        "answers": [
+          {
+            "itemCode": "PAPER_EMOTIONAL",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_CONDUCT",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_HYPERACTIVITY",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_PEER",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_PROSOCIAL",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_TOTAL_DIFFICULTIES",
+            "responseValue": "40"
+          },
+          {
+            "itemCode": "PAPER_IMPACT",
+            "responseValue": "6"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "emotional": 10,
+            "conduct": 10,
+            "hyperactivity": 10,
+            "peer": 10,
+            "prosocial": 10,
+            "total_difficulties": 40,
+            "impact": 6
+          },
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "total_difficulties",
+            "impact"
+          ]
+        }
+      }
+    ]
+  }
+}

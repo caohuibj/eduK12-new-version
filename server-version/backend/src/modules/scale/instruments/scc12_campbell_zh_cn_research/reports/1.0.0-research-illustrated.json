@@ -1,0 +1,85 @@
+{
+  "toolKey": "scc12_campbell_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "读懂自己的清晰度得分",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "scc12_campbell_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "clarity"
+    ],
+    "scoreOrder": [
+      "clarity"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "clarity",
+        "scoreLabel": "自我概念清晰度",
+        "headline": "自我概念清晰度",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "12题按同一方向计分后相加，范围12–60分。分数较高表示对自己的描述更清楚，也更稳定、更一致。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "写下一件最近做的选择。你对自己的哪一点认识帮助你做了决定？"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "人的自我认识会随情境和经历改变。一次作答只反映这次的感受。",
+      "与其他样本比较时须确认译本和单位；本版没有年龄常模或个人分界。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

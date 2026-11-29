@@ -1,0 +1,145 @@
+{
+  "toolKey": "ydsi25_short_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "看看自己能独立完成哪些事",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "ydsi25_short_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "overall"
+    ],
+    "scoreOrder": [
+      "overall",
+      "technical",
+      "programming",
+      "information",
+      "communication",
+      "creation"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "overall",
+        "scoreLabel": "数字技能自评总均分",
+        "headline": "数字技能自评总均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "25题平均为0–5分，包含独立编程题。分数越高，越认为自己能独立完成所列活动。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "区分做过、了解和仍想学习的事。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "technical",
+        "scoreLabel": "技术操作",
+        "headline": "技术操作",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本项为0–5分。分数越高，表示你越认为自己能独立完成这类活动。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "programming",
+        "scoreLabel": "编程",
+        "headline": "编程",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本项为0–5分。分数越高，表示你越认为自己能独立完成这类活动。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "information",
+        "scoreLabel": "信息查找与判断",
+        "headline": "信息查找与判断",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本项为0–5分。分数越高，表示你越认为自己能独立完成这类活动。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "communication",
+        "scoreLabel": "在线沟通与互动",
+        "headline": "在线沟通与互动",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本项为0–5分。分数越高，表示你越认为自己能独立完成这类活动。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "creation",
+        "scoreLabel": "内容创作",
+        "headline": "内容创作",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本项为0–5分。分数越高，表示你越认为自己能独立完成这类活动。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "自评技能与实际操作技能可分别收集。",
+      "作者短版的四个领域各六项，编程一题仅进入其单项和全表均分。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

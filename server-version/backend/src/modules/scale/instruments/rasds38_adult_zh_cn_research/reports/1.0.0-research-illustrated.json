@@ -1,0 +1,128 @@
+{
+  "toolKey": "rasds38_adult_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "复元对自己意味着什么",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "rasds38_adult_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "total"
+    ],
+    "scoreOrder": [
+      "total",
+      "valued",
+      "future",
+      "illness",
+      "belonging"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "total",
+        "scoreLabel": "个人复元总分",
+        "headline": "个人复元总分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "全部38题原始分相加，38–152分。个人复元反映自己对生活和进展的感受。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "valued",
+        "scoreLabel": "做有价值的事",
+        "headline": "做有价值的事",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "将本领域已答题的均分除以4，再乘以100。范围25–100，表示相对于本领域最高可得分的百分比。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "future",
+        "scoreLabel": "展望未来",
+        "headline": "展望未来",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "将本领域已答题的均分除以4，再乘以100。范围25–100，表示相对于本领域最高可得分的百分比。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "illness",
+        "scoreLabel": "管理病情",
+        "headline": "管理病情",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "将本领域已答题的均分除以4，再乘以100。范围25–100，表示相对于本领域最高可得分的百分比。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "belonging",
+        "scoreLabel": "人际联系和归属感",
+        "headline": "人际联系和归属感",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "将本领域已答题的均分除以4，再乘以100。范围25–100，表示相对于本领域最高可得分的百分比。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "领域分是相对于最高分的百分比，不能解读为康复概率。",
+      "同一个人多次填写时，应记录当时的生活及支持环境。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

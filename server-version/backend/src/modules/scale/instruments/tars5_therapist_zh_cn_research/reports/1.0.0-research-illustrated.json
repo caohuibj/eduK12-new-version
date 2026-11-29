@@ -1,0 +1,93 @@
+{
+  "toolKey": "tars5_therapist_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "本周的理解和实际运用",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "tars5_therapist_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "receipt",
+      "enactment"
+    ],
+    "scoreOrder": [
+      "receipt",
+      "enactment"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "receipt",
+        "scoreLabel": "本次会谈的理解和认同",
+        "headline": "本次会谈的理解和认同",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "前2题均分为0–100。反映治疗师对本次会谈中理解与认同的观察。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "enactment",
+        "scoreLabel": "过去一周的实际运用",
+        "headline": "过去一周的实际运用",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "后3题均分为0–100。需要有上周练习和落实建议的观察依据。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "记录当周约定了哪些练习。",
+      "评定可能受到治疗师观察机会和任务难度影响。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "OBSERVER_REPORT",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "toolKey": "sdo7_long16_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "如何阅读对群体关系的态度",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "sdo7_long16_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "sdo"
+    ],
+    "scoreOrder": [
+      "sdo",
+      "dom",
+      "anti"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "sdo",
+        "scoreLabel": "社会支配倾向",
+        "headline": "社会支配倾向",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "正反向题统一后取平均，范围1–7分。较高表示对群体等级关系的认同程度较高。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "dom",
+        "scoreLabel": "群体支配",
+        "headline": "群体支配",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "正反向题统一后取平均，范围1–7分。较高表示对群体之间直接的支配关系的认同程度较高。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "anti",
+        "scoreLabel": "反平等倾向",
+        "headline": "反平等倾向",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "正反向题统一后取平均，范围1–7分。较高表示对维持群体之间的不平等的认同程度较高。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "本表描述回答者对一般群体关系的看法，不能据此推断针对某个群体的行为。",
+      "比较社会态度数据时须记录文化背景、匿名性和抽样方式。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

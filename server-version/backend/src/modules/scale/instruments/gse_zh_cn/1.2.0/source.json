@@ -1,0 +1,780 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "gse_zh_cn",
+    "instrumentVersion": "1.2.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 2,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "一般自我效能感量表（GSE‑10，大陆措辞研究修订）",
+      "abbreviation": "GSE",
+      "instrumentFamily": "General Self-Efficacy Scale"
+    },
+    "construct": {
+      "primaryDomain": "SELF_EFFICACY",
+      "secondaryDomains": [],
+      "constructDefinition": "对自己能应对困难、意外与挑战的总体信念。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "self_report",
+        "research",
+        "zh-CN"
+      ]
+    },
+    "population": {
+      "minAge": 12,
+      "maxAge": 18,
+      "gradeRange": {
+        "minGrade": 7,
+        "maxGrade": 12
+      },
+      "populationNotes": "12至18岁、七至十二年级学生的内部研究范围；既有原版或其他中文样本的测量表现不能直接移用至本项目修订稿。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 10,
+      "estimatedMinutes": 4,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED"
+      ],
+      "timeFrame": "通常的情况，无指定回顾期",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保持固定顺序和原分值。题文、指导语和选项均为项目大陆措辞研究修订。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "内部研发和研究范围，确切简体工具本地适用性须核定。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "gse-published-chinese-appendix",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "locale": "zh-Hant",
+        "territory": "HK",
+        "population": "中国大学生",
+        "studyDesign": "中、德、西语版本心理测量比较；附录C为中文题本",
+        "rating": "SUFFICIENT",
+        "citation": "Schwarzer et al. (1997). Applied Psychology, 46(1),69–88.",
+        "url": "https://userpage.fu-berlin.de/~health/self/schwa_baessler1997.pdf",
+        "notes": "附录C为目标题位来源，原样本不是当前中学生。"
+      },
+      {
+        "evidenceId": "gse-cn-zeng-2020",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "population": "中国大陆学校与大学学生",
+        "sampleSize": 9578,
+        "studyDesign": "三个横断面研究",
+        "rating": "MIXED",
+        "citation": "Zeng G et al. (2022). Current Psychology, 41, 3970–3980.",
+        "url": "https://doi.org/10.1007/s12144-020-00924-9",
+        "doi": "10.1007/s12144-020-00924-9",
+        "notes": "校级样本8164，不替代专用常模；论文检验结构，本产品仅沿标准总分。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-Hant",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.2.0",
+    "translationSource": "以作者资料中固定的繁体中文原件为底本，并回核本项目较早的简体转写 1.1.0，结合原发布版意思校读，重写不自然的表达，未通过等值检验。 https://userpage.fu-berlin.de/~health/self/schwa_baessler1997.pdf",
+    "adaptationMethod": "CULTURAL_ADAPTATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "项目大陆措辞研究修订；旧版历史仍可回读。待独立审校、学生认知访谈及桥接比较。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请读下面十句话，想一想每句话有多符合你平时的情况，再选出最合适的一项。",
+    "language": "zh-CN",
+    "version": "1.2.0",
+    "source": "项目大陆措辞研究修订，基于同键 1.1.0 版并参照原作者资料。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "gse_zh_cn-1.2.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 144,
+        "maxExclusive": 228
+      },
+      "grades": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    "requiredContextKeys": [
+      "birthYearMonth",
+      "gradeLevel"
+    ]
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "gse_zh_cn-1.1.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "gse_zh_cn-1.2.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "Schwarzer 2014 FAQ 允许署名的研究使用及为研究复制；非商业研究电子施测须按其权限规则。第三方平台使用、公开复制与商业权限另核。",
+      "https://userpage.fu-berlin.de/health/faq_gse.pdf",
+      "本版为项目内部措辞修订，保留原量尺结构并另存为新内容版本，尚待当地审校和验证。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "gse",
+        "locale": "zh-CN",
+        "localizationVersion": "1.2.0"
+      },
+      "respondentType": "SELF",
+      "source": {
+        "title": "一般自我效能感量表（GSE‑10，大陆措辞研究修订）",
+        "citation": "Schwarzer, R., Bäßler, J., Kwiatek, P., Schröder, K., & Zhang, J. X. (1997). The assessment of optimistic self-beliefs. Applied Psychology, 46(1), 69–88, Appendix C, p.87. 当前中文措辞为项目独立研究适配。",
+        "url": "https://userpage.fu-berlin.de/~health/self/schwa_baessler1997.pdf",
+        "publicationYear": 1997
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "Schwarzer 2014 FAQ 允许署名的研究使用及为研究复制；非商业研究电子施测须按其权限规则。第三方平台使用、公开复制与商业权限另核。 本版含项目自行调整的中文措辞。本次应用范围为内部研究试算；公开测量等值性与外部使用权限须单独确认。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "gse_scale",
+          "options": [
+            {
+              "value": "1",
+              "label": "完全不符合我",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "有点符合我",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "大体符合我",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "完全符合我",
+              "score": 4
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "GSE_01",
+          "content": "只要我尽力去做，我总能解决难题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "gse_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "GSE_02",
+          "content": "即使别人反对我，我也能找到办法得到自己想要的东西。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "gse_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "GSE_03",
+          "content": "对我来说，坚持自己的目标并实现它们很容易。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "gse_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "GSE_04",
+          "content": "遇到突发情况时，我有信心能有效应对。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "gse_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "GSE_05",
+          "content": "靠自己的应变能力，我能处理没想到的情况。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "gse_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "GSE_06",
+          "content": "只要下足功夫，我就能解决大多数难题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "gse_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "GSE_07",
+          "content": "遇到困难时，我能保持冷静，因为我相信自己有办法处理。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "gse_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "GSE_08",
+          "content": "遇到难题时，我通常能想出好几种解决办法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "gse_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "GSE_09",
+          "content": "碰上麻烦时，我通常能想到应对的办法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "gse_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "GSE_10",
+          "content": "无论遇到什么事，我都能应对。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "gse_scale",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "GSE_01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "GSE_02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "GSE_03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "GSE_04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "GSE_05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "GSE_06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "GSE_07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "GSE_08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "GSE_09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "GSE_10",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "general_self_efficacy",
+            "type": "total",
+            "label": "一般自我效能自评总分",
+            "description": "对自己能应对困难、意外与挑战的总体信念。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "GSE_01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "GSE_02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "GSE_03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "GSE_04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "GSE_05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "GSE_06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "GSE_07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "GSE_08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "GSE_09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "GSE_10",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.2.0-content-preview",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        },
+        "primaryScoreKeys": [
+          "general_self_efficacy"
+        ],
+        "scoreOrder": [
+          "general_self_efficacy"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "general_self_efficacy",
+            "scoreLabel": "一般自我效能自评总分（10–40）",
+            "headline": "遇到难题时，你相信自己能想出办法吗？",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这个分数来自十道题的回答。分数越高，表示你在这次填写时越相信自己可以想办法应对困难或变化。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "想起一件卡住的小事，先列出两种应对方式，再选一个现在最容易试的。也可以先请别人帮忙想。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "这十题了解你对自己应对困难的看法。",
+          "只有十题都回答才算总分。报告没有常模或能力等级。",
+          "本项目以作者资料库收录的 Zhang 与 Schwarzer 中文版为底本，按大陆学生日常用语调整题目、选项和指导语。新的用词仍需目标学生认知访谈和跨版本等值性验证。"
+        ],
+        "disclaimer": "相信自己与眼前做成一件事是两种体验。可以给自己时间试一试，也可向信任的人寻求支持。"
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "minimum",
+        "answers": [
+          {
+            "itemCode": "GSE_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_10",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "general_self_efficacy": 10
+          },
+          "totalScoreKeys": [
+            "general_self_efficacy"
+          ]
+        }
+      },
+      {
+        "name": "middle",
+        "answers": [
+          {
+            "itemCode": "GSE_01",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_02",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_03",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_04",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_05",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_06",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_07",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_08",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_09",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_10",
+            "responseValue": "2"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "general_self_efficacy": 20
+          },
+          "totalScoreKeys": [
+            "general_self_efficacy"
+          ]
+        }
+      },
+      {
+        "name": "maximum",
+        "answers": [
+          {
+            "itemCode": "GSE_01",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_02",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_03",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_05",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_06",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_07",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_08",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_09",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_10",
+            "responseValue": "4"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "general_self_efficacy": 40
+          },
+          "totalScoreKeys": [
+            "general_self_efficacy"
+          ]
+        }
+      },
+      {
+        "name": "mixed",
+        "answers": [
+          {
+            "itemCode": "GSE_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_02",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "GSE_04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_06",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_07",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "GSE_08",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_10",
+            "responseValue": "4"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "general_self_efficacy": 25
+          },
+          "totalScoreKeys": [
+            "general_self_efficacy"
+          ]
+        }
+      },
+      {
+        "name": "missing",
+        "answers": [
+          {
+            "itemCode": "GSE_02",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "GSE_04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_06",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "GSE_07",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "GSE_08",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "GSE_09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "GSE_10",
+            "responseValue": "4"
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "general_self_efficacy": null
+          },
+          "totalScoreKeys": [
+            "general_self_efficacy"
+          ]
+        }
+      }
+    ]
+  }
+}

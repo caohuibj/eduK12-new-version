@@ -1,0 +1,220 @@
+{
+  "toolKey": "apq42_parent_global_zh_cn_research",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "none-v1",
+  "version": "1.3.0-illustrated",
+  "title": "阿拉巴马教养问卷：家庭里的日常做法",
+  "report": {
+    "reportVersion": "1.3.0-illustrated",
+    "artworkKey": "apq42_parent_global_zh_cn_research/1.1.0/1.3.0-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    },
+    "primaryScoreKeys": [
+      "involvement",
+      "positive_parenting",
+      "poor_monitoring",
+      "inconsistent_discipline",
+      "corporal_punishment"
+    ],
+    "scoreOrder": [
+      "involvement",
+      "positive_parenting",
+      "poor_monitoring",
+      "inconsistent_discipline",
+      "corporal_punishment"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "involvement",
+        "scoreLabel": "亲子参与（10–50）",
+        "headline": "亲子参与",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一部分整理你平时关心、陪伴和参与孩子生活的做法。分数越高，表示你报告的参与更频繁。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "可以问孩子，最近哪次你陪伴或听他说话最有帮助，然后留出一点时间把它再做一次。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "positive_parenting",
+        "scoreLabel": "积极教养（6–30）",
+        "headline": "积极教养",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一部分记录表扬、鼓励等做法的频率。具体指出孩子做了什么，往往有助于他理解哪种做法值得保持。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "例如，当你看到孩子把约定好的物品整理好时，说出你注意到的具体动作。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "poor_monitoring",
+        "scoreLabel": "监督不足（10–50）",
+        "headline": "监督不足",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一部分反映你较难掌握孩子去向和同伴活动的情况。分数较高表示你报告的这类情形更频繁。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "可以先和孩子约好一个双方都方便的联系时间，再根据年龄逐步调整安排。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "inconsistent_discipline",
+        "scoreLabel": "管教不一致（6–30）",
+        "headline": "管教不一致",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一部分反映家庭规则或提醒有时执行不一致的情况。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "和孩子及其他照顾者商量一条具体、可执行的约定，试行几天后再一起看看哪里需要修改。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "corporal_punishment",
+        "scoreLabel": "体罚（3–15）",
+        "headline": "体罚",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一部分整理报告中用身体惩罚应对冲突的频率。它不是对整个家庭的评价。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "如果冲突逐渐升级，可以先让自己和孩子处在安全位置，平复后再说明界限，或请信任的成年人协助。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本报告针对6–13岁儿童，由其家长根据家庭中通常发生的情况填写，属于独立简体中文研究译稿。",
+      "五个维度分别求和。七个其他管教题单独保留在题本中，本报告没有全卷总分。维度题数不同，请按各自范围理解。",
+      "各维度题目完整作答后才报告该分数。当前没有样本常模、判定界值和诊断结论。"
+    ],
+    "disclaimer": "这份结果帮助家长回顾本次报告的日常做法；家庭支持决策应结合具体事件、孩子年龄及双方的反馈。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.3.0-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": false,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "scoreDerivedLabels": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "scoreDerivedLabels": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "scoreDerivedLabels": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  },
+  "template": {
+    "title": "阿拉巴马教养问卷：家庭里的日常做法",
+    "artworkKey": "apq42_parent_global_zh_cn_research/1.1.0/1.3.0-illustrated",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "involvement",
+        "label": "亲子参与（10–50）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这一部分整理你平时关心、陪伴和参与孩子生活的做法。分数越高，表示你报告的参与更频繁。\n可以问孩子，最近哪次你陪伴或听他说话最有帮助，然后留出一点时间把它再做一次。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "positive_parenting",
+        "label": "积极教养（6–30）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这一部分记录表扬、鼓励等做法的频率。具体指出孩子做了什么，往往有助于他理解哪种做法值得保持。\n例如，当你看到孩子把约定好的物品整理好时，说出你注意到的具体动作。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "poor_monitoring",
+        "label": "监督不足（10–50）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这一部分反映你较难掌握孩子去向和同伴活动的情况。分数较高表示你报告的这类情形更频繁。\n可以先和孩子约好一个双方都方便的联系时间，再根据年龄逐步调整安排。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "inconsistent_discipline",
+        "label": "管教不一致（6–30）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这一部分反映家庭规则或提醒有时执行不一致的情况。\n和孩子及其他照顾者商量一条具体、可执行的约定，试行几天后再一起看看哪里需要修改。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "corporal_punishment",
+        "label": "体罚（3–15）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这一部分整理报告中用身体惩罚应对冲突的频率。它不是对整个家庭的评价。\n如果冲突逐渐升级，可以先让自己和孩子处在安全位置，平复后再说明界限，或请信任的成年人协助。"
+      }
+    ],
+    "limitations": [
+      "本报告针对6–13岁儿童，由其家长根据家庭中通常发生的情况填写，属于独立简体中文研究译稿。",
+      "五个维度分别求和。七个其他管教题单独保留在题本中，本报告没有全卷总分。维度题数不同，请按各自范围理解。",
+      "各维度题目完整作答后才报告该分数。当前没有样本常模、判定界值和诊断结论。"
+    ],
+    "disclaimer": "这份结果帮助家长回顾本次报告的日常做法；家庭支持决策应结合具体事件、孩子年龄及双方的反馈。"
+  }
+}

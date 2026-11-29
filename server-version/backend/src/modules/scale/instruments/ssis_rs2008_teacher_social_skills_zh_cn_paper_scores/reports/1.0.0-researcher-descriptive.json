@@ -1,0 +1,261 @@
+{
+  "toolKey": "ssis_rs2008_teacher_social_skills_zh_cn_paper_scores",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "none-v1",
+  "version": "1.0.0-researcher-descriptive",
+  "title": "SSIS-RS 2008 教师社交技能域｜已评分记录转录",
+  "report": {
+    "reportVersion": "1.0.0-researcher-descriptive",
+    "artworkKey": "ssis_rs2008_teacher_social_skills_zh_cn_paper_scores/1.0.0/1.0.0-researcher-descriptive",
+    "primaryScoreKeys": [
+      "social_skills_total"
+    ],
+    "scoreOrder": [
+      "social_skills_total",
+      "communication",
+      "cooperation",
+      "assertion",
+      "responsibility",
+      "empathy",
+      "engagement",
+      "self_control"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "social_skills_total",
+        "headline": "社交技能总原始分",
+        "scoreLabel": "社交技能总原始分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "概览同一正式教师计分表记录的社交技能频率和表现。现场、观察者和时点都会影响分数。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "communication",
+        "headline": "沟通",
+        "scoreLabel": "沟通",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于查看该教师观察到的回应、表达和日常交流表现。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "cooperation",
+        "headline": "合作",
+        "scoreLabel": "合作",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于查看该教师观察到的配合共同任务和遵守活动规则的表现。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "assertion",
+        "headline": "主动表达",
+        "scoreLabel": "主动表达",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于查看该教师观察到的发起互动、求助和表达需求的表现。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "responsibility",
+        "headline": "责任行为",
+        "scoreLabel": "责任行为",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于查看该教师观察到的可靠性和对任务与他人的负责行为。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "empathy",
+        "headline": "同理心",
+        "scoreLabel": "同理心",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于查看该教师观察到的对他人情绪或需要的关心。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "engagement",
+        "headline": "社交参与",
+        "scoreLabel": "社交参与",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于查看该教师观察到的加入互动或共同活动的表现。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "self_control",
+        "headline": "自我控制",
+        "scoreLabel": "自我控制",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于查看该教师观察到的控制冲动和处理冲突时的行为。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "原量表教师社会技能域含46题，本页只有八个录入字段。缺少的分数保留空白，不以0补齐。",
+      "分别抄录原始分。总分来自原报告，不在此处重算。百分位、等级、标准分和国外常模不录入。",
+      "中国3–5岁教师社交技能域研究支持相应场景。中国 SSIS-RS-C 另一篇家长研究不能作为教师同版证据。"
+    ],
+    "disclaimer": "此页面仅供研究人员转录和复核已评分记录。禁止据此做儿童诊断、教育安置、选拔或师生排名。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "TEACHER_REPORT",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "template": {
+    "title": "SSIS-RS 2008 教师社交技能域｜已评分记录转录",
+    "artworkKey": "ssis_rs2008_teacher_social_skills_zh_cn_paper_scores/1.0.0/1.0.0-researcher-descriptive",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "研究人员须核对版本、教师角色与评定日期，只录入已获准的原始评分。可结合原报告和实际观察讨论。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "social_skills_total",
+        "display": "RAW",
+        "label": "社交技能总原始分"
+      },
+      {
+        "type": "TEXT",
+        "text": "概览同一正式教师计分表记录的社交技能频率和表现。现场、观察者和时点都会影响分数。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "communication",
+        "display": "RAW",
+        "label": "沟通"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于查看该教师观察到的回应、表达和日常交流表现。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "cooperation",
+        "display": "RAW",
+        "label": "合作"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于查看该教师观察到的配合共同任务和遵守活动规则的表现。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "assertion",
+        "display": "RAW",
+        "label": "主动表达"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于查看该教师观察到的发起互动、求助和表达需求的表现。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "responsibility",
+        "display": "RAW",
+        "label": "责任行为"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于查看该教师观察到的可靠性和对任务与他人的负责行为。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "empathy",
+        "display": "RAW",
+        "label": "同理心"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于查看该教师观察到的对他人情绪或需要的关心。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "engagement",
+        "display": "RAW",
+        "label": "社交参与"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于查看该教师观察到的加入互动或共同活动的表现。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "self_control",
+        "display": "RAW",
+        "label": "自我控制"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于查看该教师观察到的控制冲动和处理冲突时的行为。"
+      }
+    ],
+    "limitations": [
+      "原量表教师社会技能域含46题，本页只有八个录入字段。缺少的分数保留空白，不以0补齐。",
+      "分别抄录原始分。总分来自原报告，不在此处重算。百分位、等级、标准分和国外常模不录入。",
+      "中国3–5岁教师社交技能域研究支持相应场景。中国 SSIS-RS-C 另一篇家长研究不能作为教师同版证据。"
+    ],
+    "disclaimer": "此页面仅供研究人员转录和复核已评分记录。禁止据此做儿童诊断、教育安置、选拔或师生排名。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-researcher-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

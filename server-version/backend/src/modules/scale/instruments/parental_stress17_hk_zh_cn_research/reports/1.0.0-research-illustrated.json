@@ -1,0 +1,80 @@
+{
+  "toolKey": "parental_stress17_hk_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "哪些养育情境带来了压力或支持",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "parental_stress17_hk_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "stress"
+    ],
+    "scoreOrder": [
+      "stress"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "stress",
+        "scoreLabel": "养育压力总分",
+        "headline": "养育压力总分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "按本版本题键将正向养育体验反向，再将各题相加，范围17–102分。较高表示家长报告的养育压力较大。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "这份量表测量家长的压力。单次得分不能判断照顾质量或给孩子定性。",
+      "本版没有可直接用于大陆项目的临床分界。两种题本的题数、时间窗和选项不同，应分别分析。"
+    ],
+    "disclaimer": "管理员使用合成答卷的报告预览。实际评估须结合填写者、生活情境、研究样本与专业判断。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

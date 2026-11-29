@@ -1,0 +1,806 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "ftfr_memory_parent_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "5-15R 记忆领域（家长版，11题及生活影响）",
+      "abbreviation": "5-15R-M",
+      "instrumentFamily": "Five-to-Fifteen Revised, Parent Questionnaire"
+    },
+    "construct": {
+      "primaryDomain": "PARENT_OBSERVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "家长从日常情境报告孩子在这一发展领域遇到的困难。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "ftfr"
+      ]
+    },
+    "population": {
+      "minAge": 5,
+      "maxAge": 17,
+      "populationNotes": "供熟悉5–17岁儿童青少年的家长填写。",
+      "respondentTypes": [
+        "PARENT"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 12,
+      "estimatedMinutes": 3,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "过去六个月",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "原题号依照作者5-15R家长表。独立呈现完整领域及附带的生活影响题，分量表采用题均分。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ftfr_memory_parent_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Kadesjö et al. (2004), The FTF (Five to Fifteen), European Child & Adolescent Psychiatry. 5-15R 英国家长表与 2018 手册表1。",
+        "url": "https://5-15.org/pdf/515_en-GB.pdf",
+        "locale": "en",
+        "territory": "SE",
+        "population": "供熟悉5–17岁儿童青少年的家长填写。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "原题号依照作者5-15R家长表。独立呈现完整领域及附带的生活影响题，分量表采用题均分。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://5-15.org/pdf/515_en-GB.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "原题号依照作者5-15R家长表。独立呈现完整领域及附带的生活影响题，分量表采用题均分。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请回想过去六个月，和同年龄的孩子相比，每种情况在孩子身上有多符合。最后一题请考虑在家、在学校和与朋友相处时的影响。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "PARENT"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 60,
+        "maxExclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q61",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q62",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q63",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q64",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q65",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q66",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q67",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q68",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q69",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q70",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q71",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q72",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "memory": 0.0,
+            "impact": 0.0
+          },
+          "totalScoreKeys": [
+            "memory",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q61",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q62",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q63",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q64",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q65",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q66",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q67",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q68",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q69",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q70",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q71",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q72",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "memory": 2.0,
+            "impact": 3.0
+          },
+          "totalScoreKeys": [
+            "memory",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q61",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q62",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q63",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q64",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q65",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q66",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q67",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q68",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q69",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q70",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q71",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q72",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "memory": 1.4545454545454546,
+            "impact": 3.0
+          },
+          "totalScoreKeys": [
+            "memory",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q62",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q63",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q64",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q65",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q66",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q67",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q68",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q69",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q70",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q71",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q72",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "memory": null,
+            "impact": 3.0
+          },
+          "totalScoreKeys": [
+            "memory",
+            "impact"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "ftfr_memory_parent_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "parent_observer",
+      "source": {
+        "title": "Five-to-Fifteen Revised, Parent Questionnaire",
+        "citation": "Kadesjö et al. (2004), The FTF (Five to Fifteen), European Child & Adolescent Psychiatry. 5-15R 英国家长表与 2018 手册表1。",
+        "url": "https://5-15.org/pdf/515_en-GB.pdf",
+        "publicationYear": 2018
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "r",
+          "options": [
+            {
+              "value": 1,
+              "label": "不符合",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "有时符合或有些符合",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "符合",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "key": "impact",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全没有",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "有一点",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "比较大",
+              "score": 2
+            },
+            {
+              "value": 4,
+              "label": "非常大",
+              "score": 3
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q61",
+          "content": "很难记住自己的出生日期、家庭住址等个人信息。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q62",
+          "content": "很难记住别人的名字，例如老师或同学的名字。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q63",
+          "content": "很难记住星期、月份和季节的名称。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q64",
+          "content": "很难记住在学校学到的知识，例如历史事件或化学式。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q65",
+          "content": "很难记住刚发生的事，例如谁打过电话，或几小时前吃了什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q66",
+          "content": "很难记住一段时间前的经历，例如旅行中发生的事，或节日收到了什么礼物。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q67",
+          "content": "很难记住自己把东西放在哪里。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q68",
+          "content": "很难记住和同伴的约定，或老师布置了什么家庭作业。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q69",
+          "content": "很难背会儿歌、歌曲或乘法口诀。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q70",
+          "content": "很难记住较长或包含好几个步骤的指令。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q71",
+          "content": "很难学会新技能，例如新活动或游戏的规则。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q72",
+          "content": "这些记忆方面的困难给孩子的日常生活带来多大影响？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "impact",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q61",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q62",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q63",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q64",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q65",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q66",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q67",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q68",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q69",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q70",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q71",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q72",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "memory",
+            "type": "total",
+            "label": "记忆方面的困难",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q61",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q62",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q63",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q64",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q65",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q66",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q67",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q68",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q69",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q70",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q71",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "impact",
+            "type": "dimension",
+            "label": "对日常生活的影响",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q72",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "ftfr_memory_parent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "memory"
+        ],
+        "scoreOrder": [
+          "memory",
+          "impact"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "memory",
+            "scoreLabel": "记忆方面的困难",
+            "headline": "记忆方面的困难",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "原表第61–71题均分，范围0–2分。高分表示家长看到的日常记忆困难较多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "impact",
+            "scoreLabel": "对日常生活的影响",
+            "headline": "对日常生活的影响",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "领域后的独立影响题，0–3分。分数越高表示家长观察到的日常影响越大。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "分数反映家长在过去六个月的观察。跨语言数据对照时需核对版本及样本。",
+          "本项目单独呈现此领域；原量表的总体评估和原人群百分位需按手册另行开展。"
+        ],
+        "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "PARENT_REPORT",
+          "audience": "parent",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

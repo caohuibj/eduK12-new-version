@@ -1,0 +1,214 @@
+{
+  "responseValues": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "scoring": {
+    "scoringVersion": "1.0.0",
+    "defaultMissingPolicy": {
+      "type": "complete_required"
+    },
+    "itemRules": [
+      {
+        "itemCode": "q01",
+        "transform": {
+          "type": "identity"
+        }
+      },
+      {
+        "itemCode": "q02",
+        "transform": {
+          "type": "identity"
+        }
+      },
+      {
+        "itemCode": "q03",
+        "transform": {
+          "type": "reverse"
+        }
+      },
+      {
+        "itemCode": "q04",
+        "transform": {
+          "type": "identity"
+        }
+      },
+      {
+        "itemCode": "q05",
+        "transform": {
+          "type": "identity"
+        }
+      },
+      {
+        "itemCode": "q06",
+        "transform": {
+          "type": "reverse"
+        }
+      },
+      {
+        "itemCode": "q07",
+        "transform": {
+          "type": "identity"
+        }
+      },
+      {
+        "itemCode": "q08",
+        "transform": {
+          "type": "identity"
+        }
+      },
+      {
+        "itemCode": "q09",
+        "transform": {
+          "type": "reverse"
+        }
+      },
+      {
+        "itemCode": "q10",
+        "transform": {
+          "type": "identity"
+        }
+      },
+      {
+        "itemCode": "q11",
+        "transform": {
+          "type": "identity"
+        }
+      },
+      {
+        "itemCode": "q12",
+        "transform": {
+          "type": "reverse"
+        }
+      },
+      {
+        "itemCode": "q13",
+        "transform": {
+          "type": "identity"
+        }
+      },
+      {
+        "itemCode": "q14",
+        "transform": {
+          "type": "identity"
+        }
+      },
+      {
+        "itemCode": "q15",
+        "transform": {
+          "type": "identity"
+        }
+      },
+      {
+        "itemCode": "q16",
+        "transform": {
+          "type": "reverse"
+        }
+      },
+      {
+        "itemCode": "q17",
+        "transform": {
+          "type": "identity"
+        }
+      },
+      {
+        "itemCode": "q18",
+        "transform": {
+          "type": "identity"
+        }
+      }
+    ],
+    "scores": [
+      {
+        "key": "school_belonging_mean",
+        "type": "total",
+        "label": "学校归属感",
+        "direction": "higher_is_more",
+        "canonical": true,
+        "displayPrecision": 2,
+        "source": {
+          "type": "items",
+          "aggregation": "mean",
+          "items": [
+            {
+              "itemCode": "q01",
+              "weight": 1
+            },
+            {
+              "itemCode": "q02",
+              "weight": 1
+            },
+            {
+              "itemCode": "q03",
+              "weight": 1
+            },
+            {
+              "itemCode": "q04",
+              "weight": 1
+            },
+            {
+              "itemCode": "q05",
+              "weight": 1
+            },
+            {
+              "itemCode": "q06",
+              "weight": 1
+            },
+            {
+              "itemCode": "q07",
+              "weight": 1
+            },
+            {
+              "itemCode": "q08",
+              "weight": 1
+            },
+            {
+              "itemCode": "q09",
+              "weight": 1
+            },
+            {
+              "itemCode": "q10",
+              "weight": 1
+            },
+            {
+              "itemCode": "q11",
+              "weight": 1
+            },
+            {
+              "itemCode": "q12",
+              "weight": 1
+            },
+            {
+              "itemCode": "q13",
+              "weight": 1
+            },
+            {
+              "itemCode": "q14",
+              "weight": 1
+            },
+            {
+              "itemCode": "q15",
+              "weight": 1
+            },
+            {
+              "itemCode": "q16",
+              "weight": 1
+            },
+            {
+              "itemCode": "q17",
+              "weight": 1
+            },
+            {
+              "itemCode": "q18",
+              "weight": 1
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

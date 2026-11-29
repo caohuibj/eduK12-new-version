@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "smfq13_child_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "简化情绪量表（SMFQ‑13，儿童简体自评研究译稿）",
+      "abbreviation": "SMFQ-13",
+      "instrumentFamily": "Short Mood and Feelings Questionnaire"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [
+        "WELL_BEING"
+      ],
+      "constructDefinition": "儿童青少年本人报告过去两周抑郁相关的感受、想法及活动表现。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "self_report",
+        "child_emotional_symptoms",
+        "smfq13_child_zh_cn_research"
+      ]
+    },
+    "population": {
+      "minAge": 12,
+      "maxAge": 18,
+      "populationNotes": "12–18岁是本轮中学研究预备范围。大陆1728名中学生研究仅支持其所用译本，当前英源直译尚待逐项人群验证。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 13,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "过去两周",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保留作者英文短版的13题及题序。大陆已发表不同译本的验证证据，但未获得可逐字确认的完整版。此次项目简译、逐题理由和原英文对照保留在内部材料。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "当前研发仅用于内部内容和引擎验证，面向真实参与者的研究须另审。"
+        },
+        {
+          "use": "SCREENING",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "未在该精确中文版本冻结可用原始分阈值。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "smfq13_child_zh_cn_research-evidence-1",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "citation": "程培霞、曹枫林、苏林雁。简化情绪量表中文版用于中学生的信度和效度。中国心理卫生杂志，2009，23(1):60–62+72。",
+        "url": "https://zxws.cbpt.cnki.net/portal/journal/portal/client/paper/4f7ebb510c0798861f7cabdddc27784b",
+        "population": "中国四所中学的1,728名学生",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "studyDesign": "2009发表，详见来源方法",
+        "rating": "MIXED",
+        "notes": "α=.89，30人四周重测相关r=.84，效标为其他问卷。未证实研究译本与项目译稿逐题相同。",
+        "sampleSize": 1728
+      },
+      {
+        "evidenceId": "smfq13_child_zh_cn_research-evidence-2",
+        "evidenceType": "CRITERION",
+        "citation": "Psychometric properties of the short mood and feelings scale among Chinese adolescents using item response theory. Front Psychiatry, 2025.",
+        "url": "https://doi.org/10.3389/fpsyt.2025.1561728",
+        "population": "906名中国青少年，平均约15岁",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "studyDesign": "2025发表，详见来源方法",
+        "rating": "MIXED",
+        "notes": "以完整版本＞7进行分类对照来筛选9题式。4.5为9题分界，未用独立诊断访谈验证该点。",
+        "sampleSize": 906
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "Adrian Angold & Elizabeth J. Costello © 1987，Duke University Developmental Epidemiology Program。对应作者英文儿童自评短版，Angold等1995发表。 https://eadn-wc02-15579226.nxedge.io/wp-content/uploads/2025/04/MFQ-Child-Short.pdf（PDF SHA-256 24d569ea39b3d05387e9a7593dcac94674410c7f3cbe3ef11562aecd794393f7）",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "保留作者英文短版的13题及题序。大陆已发表不同译本的验证证据，但未获得可逐字确认的完整版。此次项目简译、逐题理由和原英文对照保留在内部材料。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "这些说法和你最近的感受、想法或行为有关。请想一想过去两周：如果这句话不符合你，选“不符合”；有时符合，选“有时符合”；大部分时候都符合，选“符合”。每题由你自己选择。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据作者英文儿童自评短版的两周作答说明直接翻译。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 144,
+        "maxExclusive": 228
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring",
+      "translation"
+    ],
+    "notes": [
+      "Duke允许免费下载用于临床或科研施测，PhenX列为可免费使用协议与作者版权。本项目简译的公开再分发与平台部署范围另确认。当前限内部受控研发。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全选首档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "mood_total": 0
+          },
+          "totalScoreKeys": [
+            "mood_total"
+          ]
+        }
+      },
+      {
+        "name": "全选末档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "mood_total": 26
+          },
+          "totalScoreKeys": [
+            "mood_total"
+          ]
+        }
+      },
+      {
+        "name": "交错档位检验分量表对应",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "mood_total": 13
+          },
+          "totalScoreKeys": [
+            "mood_total"
+          ]
+        }
+      },
+      {
+        "name": "缺首题，不折算所属分数",
+        "answers": [
+          {
+            "itemCode": "q02",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "mood_total": null
+          },
+          "totalScoreKeys": [
+            "mood_total"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "smfq13_child_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "简化情绪量表（SMFQ‑13，儿童简体自评研究译稿）",
+        "citation": "Adrian Angold & Elizabeth J. Costello © 1987，Duke University Developmental Epidemiology Program。对应作者英文儿童自评短版，Angold等1995发表。",
+        "url": "https://eadn-wc02-15579226.nxedge.io/wp-content/uploads/2025/04/MFQ-Child-Short.pdf",
+        "publicationYear": 1995
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "Duke允许免费下载用于临床或科研施测，PhenX列为可免费使用协议与作者版权。本项目简译的公开再分发与平台部署范围另确认。当前限内部受控研发。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "source",
+          "options": [
+            {
+              "value": 0,
+              "label": "不符合",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "有时符合",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "符合",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q01",
+          "content": "我感到很难受，或者很不开心。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q02",
+          "content": "我觉得什么事都没有意思。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q03",
+          "content": "我累得只是坐在那里，什么也没做。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q04",
+          "content": "我觉得很不安，坐立不定。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q05",
+          "content": "我觉得自己已经很没用了。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q06",
+          "content": "我经常哭。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q07",
+          "content": "我觉得很难把事情想清楚，或者很难集中注意力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q08",
+          "content": "我讨厌自己。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q09",
+          "content": "我觉得自己是个坏人。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "我感到孤单。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "我觉得没有人真正爱我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "我觉得自己永远比不上其他孩子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "我觉得自己做什么都不对。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "mood_total",
+            "type": "total",
+            "label": "低落相关感受总分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "smfq13_child_zh_cn_research/1.0.0/1.0.0-student-illustrated",
+        "primaryScoreKeys": [
+          "mood_total"
+        ],
+        "scoreOrder": [
+          "mood_total"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "mood_total",
+            "headline": "低落相关感受总分",
+            "summary": "这个分数汇总过去两周你对心情、兴趣、精力和对自己看法的回答。分数越高，表示这次填写时你报告的低落相关感受较多。可以想想，什么时候这些感受更明显，什么时候稍微轻一些。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "低落相关感受总分（0–26）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "可以记下过去两周中一件特别难熬的事，以及一个让你稍微好一点的时刻。如果低落持续、很难完成日常活动，和信任的成年人或专业人员聊聊，不用等到分数变化。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "这是你对自己感受的记录。如果有题没读懂，可以请大人帮你读，答案由你自己选。",
+          "分数记下的是你在过去两周里的感受。答完全部题目才会显示总分，留空的题不会被算作‘不符合’。",
+          "可以想想哪些时候最难熬，哪些时候轻松一点。如果想让别人知道你最近的情况，可以从一件愿意说的小事讲起。",
+          "如果你现在担心自己可能受伤或觉得不安全，请马上告诉身边一位能帮你的成年人。"
+        ],
+        "disclaimer": "这份报告帮助你回顾感受和寻找支持，不能作为诊断，也不用于排名、选拔或决定待遇。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

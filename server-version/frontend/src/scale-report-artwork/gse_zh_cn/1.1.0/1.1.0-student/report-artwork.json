@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "gse_zh_cn/1.1.0/1.1.0-student",
+  "hero": {
+    "file": "scene.webp",
+    "alt": "一位学生蹲在自行车旁检查车链，附近放着修理工具。",
+    "width": 480,
+    "height": 480
+  },
+  "bands": []
+}

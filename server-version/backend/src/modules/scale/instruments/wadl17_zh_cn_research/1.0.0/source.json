@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "wadl17_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "Waisman 日常生活活动量表（W-ADL，照顾者17题）",
+      "abbreviation": "W-ADL",
+      "instrumentFamily": "Waisman Activities of Daily Living Scale"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "日常生活中自我照料、家庭活动及社区事务的独立程度。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "wadl17"
+      ]
+    },
+    "population": {
+      "minAge": 10,
+      "maxAge": 17,
+      "populationNotes": "本项目在原研究覆盖的青少年范围中选取10–17岁、有发展障碍者，由熟悉其生活的照顾者填写。",
+      "respondentTypes": [
+        "PARENT"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 17,
+      "estimatedMinutes": 4,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "目前或日常的典型表现",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据作者17项原表译为简体，保留三档与日常钱款条目的部分完成说明。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "wadl17_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Maenner et al. (2013). Evaluation of an activities of daily living scale for adolescents and adults with developmental disabilities. Original W-ADL (University of Wisconsin–Madison).",
+        "url": "https://family.waisman.wisc.edu/wp-content/uploads/sites/679/2019/06/W-ADL.pdf",
+        "locale": "en",
+        "territory": "US",
+        "population": "本项目在原研究覆盖的青少年范围中选取10–17岁、有发展障碍者，由熟悉其生活的照顾者填写。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据作者17项原表译为简体，保留三档与日常钱款条目的部分完成说明。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://family.waisman.wisc.edu/wp-content/uploads/sites/679/2019/06/W-ADL.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据作者17项原表译为简体，保留三档与日常钱款条目的部分完成说明。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请按孩子目前实际完成每项活动的情况选择。请区分是自己完成、得到帮助后完成，还是完全不做。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "PARENT"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 120,
+        "maxExclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "daily": 0.0
+          },
+          "totalScoreKeys": [
+            "daily"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "daily": 34.0
+          },
+          "totalScoreKeys": [
+            "daily"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "daily": 25.0
+          },
+          "totalScoreKeys": [
+            "daily"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "daily": null
+          },
+          "totalScoreKeys": [
+            "daily"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "wadl17_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "parent_observer",
+      "source": {
+        "title": "Waisman Activities of Daily Living Scale",
+        "citation": "Maenner et al. (2013). Evaluation of an activities of daily living scale for adolescents and adults with developmental disabilities. Original W-ADL (University of Wisconsin–Madison).",
+        "url": "https://family.waisman.wisc.edu/wp-content/uploads/sites/679/2019/06/W-ADL.pdf",
+        "publicationYear": 2013
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "daily",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全不做",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "在帮助下完成",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "独立完成",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "整理自己的床铺。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "完成日常家务，例如收拾房间、把物品放回原处或做简单清洁。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "外出办事，包括去商店购物。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "在家做简单维修，例如换灯泡或拧紧松动的螺丝。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "洗衣服并把衣物晾干或烘干。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "洗澡。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "打理个人卫生，例如刷牙、梳头或刷头发。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "穿衣和脱衣。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "上厕所。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "准备无需混合或烹饪的简单食物，例如三明治或即食麦片。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "混合并烹调简单食物，例如煎蛋、做薄饼或用微波炉加热食物。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "准备一顿完整的饭菜。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "摆放和收拾餐具。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "用杯子喝水。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "从盘子里取食进食。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "洗餐具，包括使用洗碗机。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "处理日常钱款和银行事务，例如保管现金、核对账目和缴费。能完成其中一部分时选“在帮助下完成”。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "daily",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "daily",
+            "type": "total",
+            "label": "日常生活独立性",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "wadl17_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "daily"
+        ],
+        "scoreOrder": [
+          "daily"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "daily",
+            "scoreLabel": "日常生活独立性",
+            "headline": "日常生活独立性",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "17项合计0–34分。分数越高，表示照顾者观察到能独立完成的日常活动更多。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "机会和家庭分工会影响实际参与；对年龄较小的儿童尤其需要结合情境。",
+          "本分数不换算为文兰日常生活标准分，不据此判定独立生活资格。"
+        ],
+        "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "PARENT_REPORT",
+          "audience": "parent",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

@@ -16,6 +16,7 @@ import {getCatalogSourceSnapshot,listCatalogSources,assertCatalogSourcesCurrent,
 import type {ResearchFrozenUnit} from './publication.service'
 import {surveyStandardUseInput,readSurveyStandardUse,readSurveyStandardSupersedes,assertSurveyStandardUseAuthority,surveyStandardSourceForRecheck} from '../assessment-authorization/survey-standard-use'
 import {readCurrentStandardCombination} from '../measurement-content/standard-combination-source'
+import type {StandardAssignmentTarget} from '../measurement-content/standard-assignment-target'
 import {standardConfigurationIdentity,selectedConfigurationPointer} from '../assessment-authorization/standard-configuration-binding'
 import {sealSelectedConfigurationBinding} from '../assessment-authorization/selected-configuration'
 
@@ -27,8 +28,10 @@ const view=(r:Grant)=>{const selected=readSurveyStandardUse(r),supersedes=select
   ...(selected?{recipientId:r.userId,issuerId:r.createdBy,configurationName:r.snapshot.provenance.configurationName,selectedBinding:selectedConfigurationPointer(selected),...(supersedes?{supersedes}:{})}:{}),
   sourceRef:r.snapshot.ref,sourceProvenance:{...r.snapshot.provenance,originalSource:r.snapshot.provenance.source??null,source:r.snapshot.ref,
     definitionDigest:r.snapshot.definitionDigest,adapterVersion:r.snapshot.adapterVersion},createdAt:r.createdAt,revokedAt:r.revokedAt}}
-export async function sourceCatalog(actorUserId:string,input:{kind?:CatalogSourceRef['kind'];organizationId?:string;page:number;discovery?:CatalogDiscoveryFilters}){
+export async function sourceCatalog(actorUserId:string,input:{kind?:CatalogSourceRef['kind'];organizationId?:string;page:number;discovery?:CatalogDiscoveryFilters;standardTarget?:StandardAssignmentTarget}){
   await assertSurveyManager(prisma,actorUserId)
+  if(input.standardTarget&&((input.kind&&input.kind!=='SCALE')||input.organizationId))
+    fail(400,'精确量表版本仅适用于标准量表来源')
   const result=await listCatalogSources({actorUserId,...input},prisma)
   const list=[]
   for(const row of result.list){

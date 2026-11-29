@@ -1,0 +1,80 @@
+{
+  "toolKey": "asq5_youth_clinician_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "访谈结束前需要确认哪些事",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "asq5_youth_clinician_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "pathway"
+    ],
+    "scoreOrder": [
+      "pathway"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "pathway",
+        "scoreLabel": "访谈后续流程代码",
+        "headline": "访谈后续流程代码",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "0表示按常规完成本次筛查；1表示非急性阳性，须由受训人员进行简短安全评估；2表示此刻有想法，须立即由专业团队确保有人陪同并安排紧急评估；3表示信息待核实，专业人员须当场继续确认安全。流程代码没有加总或风险排序的含义。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "流程代码仅供核对专业处置路径。筛查本身不能预测个体行为。",
+      "不得用于无人值守的在线普筛，实际安全评估和处置由现场专业人员负责。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "OBSERVER_REPORT",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

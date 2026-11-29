@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "instrumentKey": "ippa25_mother_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "source": {
+    "url": "https://prevention.psu.edu/wp-content/uploads/2017/05/IPPA-Manual-OCT-2023.pdf",
+    "referenceUrl": "https://prevention.psu.edu/wp-content/uploads/2017/05/IPPA-Manual-OCT-2023.pdf",
+    "sha256": "42393ce0e24dac3295ff53984a30f78b5bc2c904f0be698f516d33574bda5997",
+    "description": "Armsden & Greenberg。作者2023手册，修订独立母亲分册25题。题本印刷第i页，计分第6页。"
+  },
+  "translationNote": "按作者英文修订母亲册逐题简译，保留25题和原序。大陆556名初中生研究有对应家长因子证据。当前从作者英文重新译为简体，未把该研究数据视作此稿直接验证。",
+  "responseSets": [
+    {
+      "key": "frequency",
+      "labelsInOrder": [
+        "从不或几乎从不符合",
+        "不太常符合",
+        "有时符合",
+        "经常符合",
+        "总是或几乎总是符合"
+      ],
+      "pointsInOrder": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "itemCode": "q01",
+      "sourcePosition": "1",
+      "sourceText": "My mother respects my feeling.",
+      "zhCN": "我妈妈尊重我的感受。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q02",
+      "sourcePosition": "2",
+      "sourceText": "I feel my mother does a good job as my mother.",
+      "zhCN": "我觉得我妈妈是个很称职的妈妈。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q03",
+      "sourcePosition": "3",
+      "sourceText": "I wish I had a different mother.",
+      "zhCN": "我希望自己有另外一位妈妈。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q04",
+      "sourcePosition": "4",
+      "sourceText": "My mother accepts me as I am.",
+      "zhCN": "我妈妈接受我本来的样子。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q05",
+      "sourcePosition": "5",
+      "sourceText": "I like to get my mother’s point of view on things I’m concerned about.",
+      "zhCN": "遇到我在意的事情，我想听听我妈妈的看法。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q06",
+      "sourcePosition": "6",
+      "sourceText": "I feel it’s no use letting my feelings show around my mother.",
+      "zhCN": "在我妈妈面前表达自己的感受，我觉得没有用。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q07",
+      "sourcePosition": "7",
+      "sourceText": "My mother can tell when I’m upset about something.",
+      "zhCN": "我妈妈看得出我什么时候心烦。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q08",
+      "sourcePosition": "8",
+      "sourceText": "Talking over my problems with my mother makes me feel ashamed or foolish.",
+      "zhCN": "和我妈妈谈自己的问题，会让我觉得难为情或觉得自己有点傻。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q09",
+      "sourcePosition": "9",
+      "sourceText": "My mother expects too much from me.",
+      "zhCN": "我妈妈对我的期望太高。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q10",
+      "sourcePosition": "10",
+      "sourceText": "I get upset easily around my mother.",
+      "zhCN": "和我妈妈在一起时，我很容易感到心烦。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q11",
+      "sourcePosition": "11",
+      "sourceText": "I get upset a lot more than my mother knows about.",
+      "zhCN": "我心烦的次数比我妈妈知道的多得多。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q12",
+      "sourcePosition": "12",
+      "sourceText": "When we discuss things, my mother cares about my point of view.",
+      "zhCN": "讨论事情时，我妈妈在意我的看法。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q13",
+      "sourcePosition": "13",
+      "sourceText": "My mother trusts my judgment.",
+      "zhCN": "我妈妈相信我的判断。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q14",
+      "sourcePosition": "14",
+      "sourceText": "My mother has her own problems, so I don’t bother her with mine.",
+      "zhCN": "我妈妈有自己的烦恼，所以我不拿我的烦恼去打扰她。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q15",
+      "sourcePosition": "15",
+      "sourceText": "My mother helps me to understand myself better.",
+      "zhCN": "我妈妈帮助我更了解自己。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q16",
+      "sourcePosition": "16",
+      "sourceText": "I tell my mother about my problems and troubles.",
+      "zhCN": "我会把自己的问题和烦恼告诉我妈妈。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q17",
+      "sourcePosition": "17",
+      "sourceText": "I feel angry with my mother.",
+      "zhCN": "我会生我妈妈的气。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q18",
+      "sourcePosition": "18",
+      "sourceText": "I don’t get much attention from my mother.",
+      "zhCN": "我觉得自己没有得到我妈妈多少关注。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q19",
+      "sourcePosition": "19",
+      "sourceText": "My mother helps me to talk about my difficulties.",
+      "zhCN": "我妈妈会帮助我把自己的困难说出来。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q20",
+      "sourcePosition": "20",
+      "sourceText": "My mother understands me.",
+      "zhCN": "我妈妈理解我。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q21",
+      "sourcePosition": "21",
+      "sourceText": "When I am angry about something, my mother tries to be understanding.",
+      "zhCN": "我为一件事生气时，我妈妈会尽力理解我的感受。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q22",
+      "sourcePosition": "22",
+      "sourceText": "I trust my mother.",
+      "zhCN": "我信任我妈妈。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q23",
+      "sourcePosition": "23",
+      "sourceText": "My mother doesn’t understand what I’m going through these days.",
+      "zhCN": "我妈妈不了解我最近在经历什么。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q24",
+      "sourcePosition": "24",
+      "sourceText": "I can count on my mother when I need to get something off my chest.",
+      "zhCN": "我心里有话想说出来时，可以找我妈妈倾诉。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q25",
+      "sourcePosition": "25",
+      "sourceText": "If my mother knows something is bothering me, she asks me about it.",
+      "zhCN": "如果我妈妈知道我有烦恼，就会问我怎么了。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    }
+  ]
+}

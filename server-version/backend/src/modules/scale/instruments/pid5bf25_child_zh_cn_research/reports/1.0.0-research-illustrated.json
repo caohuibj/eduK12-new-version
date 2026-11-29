@@ -1,0 +1,212 @@
+{
+  "toolKey": "pid5bf25_child_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "在不同情境下理解特质体验",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "pid5bf25_child_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "overallMean"
+    ],
+    "scoreOrder": [
+      "overallRaw",
+      "overallMean",
+      "negativeRaw",
+      "negativeMean",
+      "detachmentRaw",
+      "detachmentMean",
+      "antagonismRaw",
+      "antagonismMean",
+      "disinhibitionRaw",
+      "disinhibitionMean",
+      "psychoticismRaw",
+      "psychoticismMean"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "overallRaw",
+        "scoreLabel": "总体原始分",
+        "headline": "总体原始分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "计入25题，符合手册缺答条件时按比例折算原始分并四舍五入。分数较高表示对应体验较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "overallMean",
+        "scoreLabel": "总体均分",
+        "headline": "总体均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用完整或折算后取整的原始分除以该组题数，范围0–3。分数较高表示对应体验较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "negativeRaw",
+        "scoreLabel": "负性情绪原始分",
+        "headline": "负性情绪原始分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "计入5题，符合手册缺答条件时按比例折算原始分并四舍五入。分数较高表示对应体验较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "negativeMean",
+        "scoreLabel": "负性情绪均分",
+        "headline": "负性情绪均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用完整或折算后取整的原始分除以该组题数，范围0–3。分数较高表示对应体验较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "detachmentRaw",
+        "scoreLabel": "疏离原始分",
+        "headline": "疏离原始分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "计入5题，符合手册缺答条件时按比例折算原始分并四舍五入。分数较高表示对应体验较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "detachmentMean",
+        "scoreLabel": "疏离均分",
+        "headline": "疏离均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用完整或折算后取整的原始分除以该组题数，范围0–3。分数较高表示对应体验较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "antagonismRaw",
+        "scoreLabel": "对抗性原始分",
+        "headline": "对抗性原始分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "计入5题，符合手册缺答条件时按比例折算原始分并四舍五入。分数较高表示对应体验较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "antagonismMean",
+        "scoreLabel": "对抗性均分",
+        "headline": "对抗性均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用完整或折算后取整的原始分除以该组题数，范围0–3。分数较高表示对应体验较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "disinhibitionRaw",
+        "scoreLabel": "去抑制原始分",
+        "headline": "去抑制原始分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "计入5题，符合手册缺答条件时按比例折算原始分并四舍五入。分数较高表示对应体验较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "disinhibitionMean",
+        "scoreLabel": "去抑制均分",
+        "headline": "去抑制均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用完整或折算后取整的原始分除以该组题数，范围0–3。分数较高表示对应体验较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "psychoticismRaw",
+        "scoreLabel": "异常知觉和思维体验原始分",
+        "headline": "异常知觉和思维体验原始分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "计入5题，符合手册缺答条件时按比例折算原始分并四舍五入。分数较高表示对应体验较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "psychoticismMean",
+        "scoreLabel": "异常知觉和思维体验均分",
+        "headline": "异常知觉和思维体验均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用完整或折算后取整的原始分除以该组题数，范围0–3。分数较高表示对应体验较多。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "领域名称是研究维度，不能作为人格障碍或精神病的诊断。",
+      "总表至少答19题，每个领域至少答4题，两种缺答判定独立。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

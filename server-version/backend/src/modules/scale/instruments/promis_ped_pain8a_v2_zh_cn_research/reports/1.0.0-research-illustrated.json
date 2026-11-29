@@ -1,0 +1,104 @@
+{
+  "toolKey": "promis_ped_pain8a_v2_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "过去七天疼痛影响了哪些事",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "promis_ped_pain8a_v2_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "tscore"
+    ],
+    "scoreOrder": [
+      "raw",
+      "tscore",
+      "se"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "raw",
+        "scoreLabel": "疼痛干扰原始分",
+        "headline": "疼痛干扰原始分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "8题相加为8–40分。较高表示过去七天疼痛更常妨碍日常活动。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "tscore",
+        "scoreLabel": "疼痛干扰T分",
+        "headline": "疼痛干扰T分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "按儿童本人v2.0短表换算，原始分8–40对应T分34.0–78.0。较高表示较多干扰；两次结果的差异也受测量误差影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "se",
+        "scoreLabel": "T分的测量标准误",
+        "headline": "T分的测量标准误",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "同一张儿童本人换算表列出的标准误，单位为T分。它描述估计的不确定性。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "T分使用原版标尺。简体译稿仍需验证，解释时请结合近期活动和健康状况。",
+      "原始分、T分和标准误各自的单位不同。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

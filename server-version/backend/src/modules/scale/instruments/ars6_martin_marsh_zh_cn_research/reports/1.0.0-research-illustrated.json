@@ -1,0 +1,84 @@
+{
+  "toolKey": "ars6_martin_marsh_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "学习受挫后怎样调整",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "ars6_martin_marsh_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "resilience"
+    ],
+    "scoreOrder": [
+      "resilience"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "resilience",
+        "scoreLabel": "学业韧性均分",
+        "headline": "学业韧性均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "六题平均分为1–7分。分数越高，你越觉得自己在考试压力或学习受挫时能够调整过来。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "写下下一次愿意尝试的小步骤。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "得分反映当时对自己应对方式的判断。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

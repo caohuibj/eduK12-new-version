@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "gms18_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "做同一件事可以有几种理由。做的过程让我觉得有趣吗；它和自己的目标或价值有什么关系；别人的看法或内心压力占多大分量。"
+  },
+  "bands": []
+}

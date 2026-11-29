@@ -1,0 +1,210 @@
+{
+  "toolKey": "ebq16_zh_cn_research",
+  "contentVersion": "1.0.2",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "你怎样看待情绪",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "general_controllability",
+      "neg_usefulness",
+      "pos_usefulness",
+      "total"
+    ],
+    "scoreOrder": [
+      "neg_controllability",
+      "pos_controllability",
+      "neg_usefulness",
+      "pos_usefulness",
+      "general_controllability",
+      "general_usefulness",
+      "total"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "neg_controllability",
+        "headline": "怎样看待不舒服情绪的可改变性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四题和分范围4–28，数字越大，表示你越认同“人们的负面情绪难以改变、无法学会调节”等一般看法，不是在测你这次有没有控制住情绪。\n\n例如，担心持续了一阵子，可能让人形成“开始担心就停不下来”的印象。如果你也有过这样的想法，可以观察它适用于哪些情境、有没有例外。情绪会不会变化，可能与休息、环境、关系和现实问题有关；找到一点影响空间，不等于必须立刻消除感受，也不把难以缓和归咎于不够努力。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次不舒服的感受从出现到稍有变化的过程，分别记下自己做了什么、外部条件变了什么，允许“暂时没变化”的记录。"
+          },
+          {
+            "category": "strategy",
+            "text": "若愿意尝试，选一种安全、负担小的支持或环境调整，观察有没有帮助；不把即时效果当成个人能力考核。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "pos_controllability",
+        "headline": "怎样看待愉快情绪的可调节性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四题和分范围4–28，数字越大，表示你越认同“人们的积极情绪难以改变、无法学会调节”等看法，不表示你更开心或更不开心。\n\n例如，一次愉快聚会之后，有人觉得好心情只能碰运气，有人会留意哪些相处和活动有助于延续满足感。调节不只有“变得更开心”：很兴奋、却需要准备休息时，也可能希望让节奏慢下来。若你愿意了解自己的经验，可以观察什么条件有影响，同时允许愉快自然起伏，不把一直开心当成责任。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一次愉快或兴奋的片段，记下它如何开始、如何变化，以及当时自己想延续感受还是放慢节奏。"
+          },
+          {
+            "category": "environment",
+            "text": "为一种自己愿意的体验留一点现实空间，例如安静享受、与人分享或适时休息；不要求某个活动必须制造快乐。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "neg_usefulness",
+        "headline": "怎样看待不舒服情绪的作用",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四题和分范围4–28，数字越大，表示你越认同“负面情绪没有用、不需要或有害”等看法，不是在记录实际有多少负面情绪。\n\n例如，担心可能让人留意准备不足，愤怒可能提示界限被越过；但强烈、持续的难受也会消耗人。若这些例子与你有关，可以区分“它是否提供信息”和“接下来怎样行动”。看到某种可能的作用，不等于必须喜欢或忍受痛苦，更不必把每次难受都解释成有益成长。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "挑一个具体感受，问它是否提醒了某件在意的事或某个需要；若暂时找不到作用，也可以如实保留。"
+          },
+          {
+            "category": "strategy",
+            "text": "把可能的信息转成一个可选择的动作，例如核对情况、沟通界限或寻求帮助；不必照着情绪带来的每个冲动行动。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "pos_usefulness",
+        "headline": "怎样看待愉快情绪的作用",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四题和分范围4–28，数字越大，表示你越认同“积极情绪没有用、不需要或有害”等看法，不是快乐程度的分数。\n\n例如，完成一件在意的小事后的满足，可能让人愿意休息、与人联结或继续投入；但兴奋时也可能需要核对计划和风险。如果你愿意，可以留意一种愉快感受在某件事里起了什么作用，而不是要求所有正面感受都必然有益。允许自己享受一点开心，也不需要先证明它能提高效率。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一个愉快片段，看看它有没有帮助休息、联结或投入，也允许答案是“我只是喜欢那一刻”。"
+          },
+          {
+            "category": "strategy",
+            "text": "遇到兴奋时，既保留这份感受，也给重要决定留出核对事实和现实条件的时间，不把开心当成唯一依据。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "general_controllability",
+        "headline": "合看不同情绪的“难以改变”信念",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这八题合并前面两组可改变性题目，和分范围8–56；数字越大，表示更认同不同情绪难以改变。它不是多测出一项新的控制能力，也不表示积极与不舒服情绪的看法一定相同。\n\n例如，一个人可能相信愉快能被延续，却觉得担心很难松动。若你想重新看看这类看法，可以保留这种细节：对什么情绪、在什么条件下、改变到什么程度，而不是只回答“情绪到底能不能控制”。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "用两句话分别描述自己对愉快和不舒服情绪的看法，看看是否有不同；无需把它们改成一致的答案。"
+          },
+          {
+            "category": "strategy",
+            "text": "把绝对的“永远不能改变”换成一个可以观察的问题，例如“在这些条件下，会不会变化一点”，暂时不急着下结论。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "general_usefulness",
+        "headline": "合看不同情绪的“没有用”信念",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这八题合并前面两组作用题目，和分范围8–56；数字越大，表示更认同不同情绪没有用或有害。它与两组分数使用相同题目，不是额外独立的一项特质。\n\n例如，同样是担心，准备出行时可能提醒检查证件，反复核对后却也可能让人疲惫。若你愿意，可以把“有用或无用”放回具体情境，分别看它提供了什么信息、带来了什么负担，而不要求给所有感受一个永久评价。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选同一种感受的两个不同场景，分别记录它可能帮助了什么、又消耗了什么；不必得出统一好坏结论。"
+          },
+          {
+            "category": "strategy",
+            "text": "需要行动时，把感受提供的信息与事实、资源一起考虑，选择可行的回应，而不是只凭“这种情绪好不好”决定。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "total",
+        "headline": "情绪信念，是一份可以继续了解的看法记录",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "16题总和范围16–112，数字越大，表示总体更认同“情绪难以改变、没有用或有害”等陈述，不是情绪问题的严重程度。总分、两项综合分和四组内容反复使用同一批题目，不能再把七个分数相加。\n\n这些看法可能来自你自己的经历、他人的反应或身处的环境。例如，曾经多次尝试仍不好受，可能使人更怀疑调节是否有用。如果某个观念与你的生活有关，可以先理解它怎样形成，再找一个愿意继续观察的问题；不需要为了得到某个分数而假装积极。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选择一条最犹豫的看法，写下支持它的经历和可能不完全适用的场合；两边都允许存在。"
+          },
+          {
+            "category": "support",
+            "text": "若想进一步讨论，可把这条具体看法和经历带给可信任的人或专业人员；目标是多了解自己的处境，不是把答案改成标准答案。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "中文为尚未验证的研究工作稿，没有个人高低、常模或诊断分级；分数反映看法而非实际能力，漏答不当作最低分。"
+    ],
+    "disclaimer": "用于成年人的自我了解与日常反思，不是考试，也不能用于诊断。中文为平台工作译稿。",
+    "artworkKey": "ebq16_zh_cn_research/1.0.2/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

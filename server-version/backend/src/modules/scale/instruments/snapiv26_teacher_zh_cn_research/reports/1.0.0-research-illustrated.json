@@ -1,0 +1,106 @@
+{
+  "toolKey": "snapiv26_teacher_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "教师在哪些情境中看到这些表现",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "snapiv26_teacher_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "inattention",
+      "hyperactivity",
+      "opposition"
+    ],
+    "scoreOrder": [
+      "inattention",
+      "hyperactivity",
+      "opposition"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "inattention",
+        "scoreLabel": "注意困难",
+        "headline": "注意困难",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "9题分别按0–3分评定，取本领域题均分。较高表示在该观察情境中表现更明显。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "hyperactivity",
+        "scoreLabel": "多动与冲动",
+        "headline": "多动与冲动",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "9题分别按0–3分评定，取本领域题均分。较高表示在该观察情境中表现更明显。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "opposition",
+        "scoreLabel": "对立与违抗",
+        "headline": "对立与违抗",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "8题分别按0–3分评定，取本领域题均分。较高表示在该观察情境中表现更明显。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "家庭和学校提供不同观察机会，请分别保存各方分数。",
+      "各分量表为连续指标；临床评估还需要核实持续时间、功能损害和跨场景表现。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "TEACHER_REPORT",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "toolKey": "ribs23_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "一个点子怎样长出来",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "ribs23_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "ideation"
+    ],
+    "scoreOrder": [
+      "ideation"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "ideation",
+        "scoreLabel": "创意构想行为总分",
+        "headline": "创意构想行为总分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "23题合计23–115分。分数越高，表示这次自述中产生、延伸和交流想法等行为更常见。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "你会同谁讨论或怎样试一试。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这里记录平时怎样想点子，作品质量和实际创造力还需要其他材料。",
+      "高中生与成人的总分比较需要先检验版本和测量等值。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

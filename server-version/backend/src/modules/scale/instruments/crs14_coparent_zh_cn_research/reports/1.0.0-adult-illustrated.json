@@ -1,0 +1,112 @@
+{
+  "toolKey": "crs14_coparent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-adult-illustrated",
+  "title": "CRS-14｜共同养育中的配合",
+  "report": {
+    "reportVersion": "1.0.0-adult-illustrated",
+    "artworkKey": "crs14_coparent_zh_cn_research/1.0.0/1.0.0-adult-illustrated",
+    "primaryScoreKeys": [
+      "coparenting_mean"
+    ],
+    "scoreOrder": [
+      "coparenting_mean"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "coparenting_mean",
+        "headline": "共同养育配合均分",
+        "summary": "这份分数记录你对你和伴侣共同照顾同一名儿童的体验。分数越高，表示这次回答里你报告了更多协作、支持与认可，或较少冲突。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "共同养育配合均分（0–6）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一件反复出现的小事，例如睡前安排或接送，先说你看到了什么，再和伴侣商量谁做哪一步、什么时候回看是否合用。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这份报告反映填写者一个人的感受。同一个家庭里，双方对一件事可能有不同的看法。",
+      "请围绕同一名孩子阅读这份结果。它不评价整段伴侣关系，也不能代替对冲突或安全问题的具体了解。",
+      "14题答全后才显示平均分。单题涉及不同情境，这里不把两题拼成一个稳定的分领域结论。"
+    ],
+    "disclaimer": "这是根据这一次自评生成的研究试算结果。它可帮助回顾经历，不能用于诊断、排名或选拔。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-adult-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  },
+  "template": {
+    "title": "CRS-14｜共同养育中的配合",
+    "artworkKey": "crs14_coparent_zh_cn_research/1.0.0/1.0.0-adult-illustrated",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "coparenting_mean",
+        "label": "共同养育配合均分（0–6）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这份分数记录你对你和伴侣共同照顾同一名儿童的体验。分数越高，表示这次回答里你报告了更多协作、支持与认可，或较少冲突。"
+      },
+      {
+        "type": "TEXT",
+        "text": "选一件反复出现的小事，例如睡前安排或接送，先说你看到了什么，再和伴侣商量谁做哪一步、什么时候回看是否合用。"
+      }
+    ],
+    "limitations": [
+      "这份报告反映填写者一个人的感受。同一个家庭里，双方对一件事可能有不同的看法。",
+      "请围绕同一名孩子阅读这份结果。它不评价整段伴侣关系，也不能代替对冲突或安全问题的具体了解。",
+      "14题答全后才显示平均分。单题涉及不同情境，这里不把两题拼成一个稳定的分领域结论。"
+    ],
+    "disclaimer": "这是根据这一次自评生成的研究试算结果。它可帮助回顾经历，不能用于诊断、排名或选拔。"
+  }
+}

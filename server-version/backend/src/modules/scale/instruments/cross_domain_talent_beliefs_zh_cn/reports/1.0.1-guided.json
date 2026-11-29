@@ -1,0 +1,81 @@
+{
+  "toolKey": "cross_domain_talent_beliefs_zh_cn",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.0.1-guided",
+  "title": "跨学科天赋信念",
+  "report": {
+    "reportVersion": "1.0.1-guided",
+    "primaryScoreKeys": [
+      "cross_domain_talent_beliefs"
+    ],
+    "scoreOrder": [
+      "cross_domain_talent_beliefs"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "cross_domain_talent_beliefs",
+        "headline": "跨学科天赋差异信念",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "该分数描述你在多大程度上认同“人的天赋会在不同学科之间有稳定高低差异”这一观点。分数较高表示更倾向认为学科间天赋差异明显；分数较低表示较少认同这种差异观。它测量的是一种信念，不是对你本人或他人真实学科能力结构的判断。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "这是项目自编 4 题试用指标，不是公开标准量表的直接翻译。",
+      "本版本 不提供常模、百分位、界值 或任何“天赋类型”分类。",
+      "分数只反映对学科间天赋差异的信念，不能用于推断某个学生真实在哪些学科更有天赋。",
+      "该构念与一般固定心态有关但并不相同，两者应分别解释。"
+    ],
+    "disclaimer": "本报告仅用于研究和描述性自我了解，不用于天赋鉴定、选科分流、能力预测、诊断或高风险教育决策。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "cross_domain_talent_beliefs_zh_cn/1.0.1/1.0.1-guided"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.1-guided",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

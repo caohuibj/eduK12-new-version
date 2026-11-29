@@ -134,6 +134,7 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
  const toolParams=licenseCatalogParams(product,toolQuery,focusedKey,toolTag,cognitiveFilter)
  const tools=usePage<Tool>(base+'/tools',toolParams.toString()+'&page='+toolPage,active)
  const hasToolFilter=Boolean(focusedKey||toolQuery||toolTag||cognitiveFilter.domains.length||cognitiveFilter.suite)
+ const toolSearchPending=toolInput.trim()!==toolQuery
  useEffect(()=>{
   if(!active||!showTags)return
   let cancelled=false
@@ -305,15 +306,21 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
  const toggleTool=(tool:Tool)=>setSelected(old=>old.some(item=>item.key===tool.key)?old.filter(item=>item.key!==tool.key):[...old,{...tool,limitInput:'',used:editing?.tools.find(item=>item.key===tool.key)?.used??0}])
  const addTools=(list:readonly Tool[])=>setSelected(old=>{
   const existing=new Set(old.map(item=>item.key))
-  return [...old,...list.filter(item=>!existing.has(item.key)).map(item=>({...item,limitInput:'',used:editing?.tools.find(tool=>tool.key===item.key)?.used??0}))]
+  const additions=list.filter(item=>{
+   if(existing.has(item.key))return false
+   existing.add(item.key)
+   return true
+  })
+  return [...old,...additions.map(item=>({...item,limitInput:'',used:editing?.tools.find(tool=>tool.key===item.key)?.used??0}))]
  })
  const selectAll=()=>void mutate(async()=>{
   const result=await api.get<{list:Tool[]}>(base+'/current-tools?'+toolParams)
   if(!Array.isArray(result.data?.list))throw new Error('可授权工具清单读取失败，请刷新后重试。')
   if(!result.data.list.length){setNotice('当前没有匹配的可授权工具。');return}
   addTools(result.data.list)
-  const added=result.data.list.filter(tool=>!selectedKeys.has(tool.key)).length
-  setNotice(`匹配 ${result.data.list.length} 个工具，本次新增 ${added} 个。请核对清单与额度。`)
+  const matched=new Set(result.data.list.map(tool=>tool.key))
+  const added=[...matched].filter(key=>!selectedKeys.has(key)).length
+  setNotice(`匹配 ${matched.size} 个工具，本次新增 ${added} 个。请核对清单与额度。`)
  })
  const oldTools=new Map(renewing?.tools.map(tool=>[tool.key,tool]))
  const selectedKeys=new Set(selected.map(tool=>tool.key))
@@ -408,8 +415,9 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
      </li>)}</ul>
      <nav className="tool-license-paging" aria-label="工具目录分页"><button type="button" disabled={locked||tools.loading||toolPage===1} onClick={()=>setToolPage(page=>page-1)}>上一页工具</button><span>第 {toolPage} 页</span><button type="button" disabled={locked||tools.loading||!tools.data?.hasMore} onClick={()=>setToolPage(page=>page+1)}>下一页工具</button></nav>
      {toolTag&&<p>当前标签：{toolTag}</p>}
-     <div className="system-actions"><button type="button" disabled={locked||!tools.data?.list.length} onClick={()=>addTools(tools.data?.list??[])}>选择当前页全部工具</button>
-      <button type="button" disabled={locked||tools.loading||!tools.data?.list.length||toolInput.trim()!==toolQuery} onClick={selectAll}>加入全部匹配工具</button></div>
+     {toolSearchPending&&<p className="sys-muted">先搜索以应用更改后的关键词。</p>}
+     <div className="system-actions"><button type="button" disabled={locked||tools.loading||toolSearchPending||!tools.data?.list.length} onClick={()=>addTools(tools.data?.list??[])}>选择当前页全部工具</button>
+      <button type="button" disabled={locked||tools.loading||!tools.data?.list.length||toolSearchPending} onClick={selectAll}>{focusedKey?'加入当前工具':'加入全部匹配工具'}</button></div>
     </section>
    </div>
    <h4>3 · 确认范围与期限</h4><p>已选 {selected.length} 个工具。额度留空表示不限次数。{product==='SCHOOL'||product==='TEACHER'?'发布活动时按作答人数上限预留额度；活动截止不得晚于商业许可到期，未用余额在活动到期后退回。':'额度按成功发布计次。'}受测作答不另查商业许可。发布校验试点未启用时，此处额度仅为许可配置。</p>

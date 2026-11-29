@@ -1,0 +1,2165 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "scared41_child_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "儿童焦虑性情绪障碍筛查表（SCARED‑41，儿童简体自评）",
+      "abbreviation": "SCARED-41",
+      "instrumentFamily": "Screen for Child Anxiety Related Emotional Disorders"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [
+        "WELL_BEING"
+      ],
+      "constructDefinition": "儿童本人最近三个月报告的焦虑相关体验及五类不同表现。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "self_report",
+        "child_emotional_symptoms",
+        "scared41_child_zh_cn_research"
+      ]
+    },
+    "population": {
+      "minAge": 8,
+      "maxAge": 18,
+      "populationNotes": "作者设置8–18岁儿童及青少年。中国社区证据集中于小学及初中，尚不外推到所有高中或全国儿童。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 41,
+      "estimatedMinutes": 10,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "最近三个月",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保留 Pitt 中文版全部41题原序及表头“无、有时、经常”。仅合并 PDF 换行，保留词句。儿童自己作答，家长反馈另用独立家长版。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "SUPPORTED",
+          "notes": "当前研发仅用于内部内容和引擎验证，面向真实参与者的研究须另审。"
+        },
+        {
+          "use": "SCREENING",
+          "evidenceStatus": "SUPPORTED",
+          "notes": "有匹配历史样本的筛查参考，当前不启用。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "scared41_child_zh_cn_research-evidence-1",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "citation": "Su L, Wang K, Fan F, Su Y, Gao X. Reliability and validity of the screen for child anxiety related emotional disorders (SCARED) in Chinese children.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17628391/",
+        "population": "12个中国城市的1,559名小学与初中儿童，平均11.8岁（SD 2.11）",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "studyDesign": "2008发表，详见来源方法",
+        "rating": "MIXED",
+        "notes": "支持中文41题使用和五维结构。早期38题版和5题简版应分别验收。",
+        "sampleSize": 1559
+      },
+      {
+        "evidenceId": "scared41_child_zh_cn_research-evidence-2",
+        "evidenceType": "CRITERION",
+        "citation": "王凯、苏林雁、朱焱等。儿童焦虑性情绪障碍筛查表的中国城市常模。中国临床心理学杂志，2002，10(4):270–272。",
+        "url": "https://doi.org/10.16128/j.cnki.1005-3611.2002.04.009",
+        "population": "中国城市小学与初中儿童的历史样本",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "studyDesign": "2002发表，详见来源方法",
+        "rating": "MIXED",
+        "notes": "原表直接引用；论文时期的中国城市资料，23分仅作为匹配样本的进一步了解参考，不能用于诊断。"
+      }
+    ],
+    "referenceApplicability": [
+      {
+        "applicabilityId": "scared41-cn-urban2002-raw23-v1",
+        "referenceVersion": "scared41-cn-urban2002-raw23-v1",
+        "referenceKind": "criterion_threshold",
+        "respondent": "SELF",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "minAgeMonthsInclusive": 96,
+        "maxAgeMonthsExclusive": 204,
+        "samplingMethod": "UNKNOWN",
+        "notes": "只作同题本历史城市样本的研究参考。月龄为本项目限制。匹配历史城市学段和实际研究场景另核。"
+      }
+    ]
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "Boris Birmaher、David Brent 等。1999 复核版，匹兹堡大学临床工具页所载中文儿童自评表。PDF末页列王凯等2002、Su等2008。 https://www.pediatricbipolar.pitt.edu/sites/default/files/assets/AH/Chinese%20Screen%20for%20Child%20Anxiety%20Related%20Disorders%20%28SCARED%29.pdf（PDF SHA-256 be3c3ca4a25a12485de553450e4506d7ea70ef682891af4e7e0522fb91b649d7）",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [
+      "scared41_child_zh_cn_research-evidence-1",
+      "scared41_child_zh_cn_research-evidence-2"
+    ],
+    "notes": "保留 Pitt 中文版全部41题原序及表头“无、有时、经常”。仅合并 PDF 换行，保留词句。儿童自己作答，家长反馈另用独立家长版。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请你根据最近3个月的实际感受作答。没有标准答案，请根据自己的体验为每句话选一个最符合的选项。不要漏项。8至11岁如有不懂的地方，大人可以解释怎样作答，由你自己选择。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "匹兹堡大学中文原表最近三个月指导，纸笔打勾改成逐题选择；原版儿童表建议8–11岁由临床人员解释题意或由成人陪同答疑。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 96,
+        "maxExclusive": 228
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "作者机构网站提供原表用于临床和研究参考；本稿仅用于本地受控研发与合成答卷验证。实际数字部署及再分发范围须确认。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全选首档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "anxiety_total": 0,
+            "panic_somatic": 0,
+            "generalized": 0,
+            "separation": 0,
+            "social": 0,
+            "school": 0
+          },
+          "totalScoreKeys": [
+            "anxiety_total",
+            "panic_somatic",
+            "generalized",
+            "separation",
+            "social",
+            "school"
+          ]
+        }
+      },
+      {
+        "name": "全选末档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "anxiety_total": 82,
+            "panic_somatic": 26,
+            "generalized": 18,
+            "separation": 16,
+            "social": 14,
+            "school": 8
+          },
+          "totalScoreKeys": [
+            "anxiety_total",
+            "panic_somatic",
+            "generalized",
+            "separation",
+            "social",
+            "school"
+          ]
+        }
+      },
+      {
+        "name": "交错档位检验分量表对应",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "anxiety_total": 41,
+            "panic_somatic": 10,
+            "generalized": 13,
+            "separation": 10,
+            "social": 5,
+            "school": 3
+          },
+          "totalScoreKeys": [
+            "anxiety_total",
+            "panic_somatic",
+            "generalized",
+            "separation",
+            "social",
+            "school"
+          ]
+        }
+      },
+      {
+        "name": "缺首题，不折算所属分数",
+        "answers": [
+          {
+            "itemCode": "q02",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "anxiety_total": null,
+            "panic_somatic": null,
+            "generalized": 9,
+            "separation": 8,
+            "social": 7,
+            "school": 4
+          },
+          "totalScoreKeys": [
+            "anxiety_total",
+            "panic_somatic",
+            "generalized",
+            "separation",
+            "social",
+            "school"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "scared41_child_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "儿童焦虑性情绪障碍筛查表（SCARED‑41，儿童简体自评）",
+        "citation": "Boris Birmaher、David Brent 等。1999 复核版，匹兹堡大学临床工具页所载中文儿童自评表。PDF末页列王凯等2002、Su等2008。",
+        "url": "https://www.pediatricbipolar.pitt.edu/sites/default/files/assets/AH/Chinese%20Screen%20for%20Child%20Anxiety%20Related%20Disorders%20%28SCARED%29.pdf",
+        "publicationYear": 1999
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "作者机构网站提供原表用于临床和研究参考；本稿仅用于本地受控研发与合成答卷验证。实际数字部署及再分发范围须确认。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "source",
+          "options": [
+            {
+              "value": 0,
+              "label": "无",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "有时",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "经常",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q01",
+          "content": "当我感到害怕时，出现呼吸困难（出气不赢）",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q02",
+          "content": "我在学校时感到头痛",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q03",
+          "content": "我不喜欢与不太熟悉的人在一起",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q04",
+          "content": "如果我不在家里睡觉，就觉得内心不安",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q05",
+          "content": "我经常担心别人是不是喜欢我..",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q06",
+          "content": "当我害怕时，感到马上要死去似的",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q07",
+          "content": "我总是感到紧张不安",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q08",
+          "content": "父母无论去哪里我总是离不开他们",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q09",
+          "content": "别人说我好像很紧张的样子",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "当我与不熟悉的人在一起时就感到紧张",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "在学校时就出现肚子痛",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "当我害怕时，自己感觉快要发疯，失去控制了",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "我总担心让我自己一个人睡觉",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "我担心自己不象其他孩子一样好",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "当我害怕时，感到恍恍惚惚,好像周围的一切不真实似的",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "我梦见父母发生了不幸的事情.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "我担心又要去上学.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "我害怕时，心跳会加快",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "我手脚发抖打颤.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "我梦见发生了对我不利的事情.",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "我对于一些精心为我而安排的事感到不安和不自在",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "当我害怕时，我会出汗",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "我是一个忧虑的人",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "我无缘无故地感到害怕",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "我害怕一个人呆在家里",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q26",
+          "content": "我觉得和不熟悉的人说话很困难",
+          "type": "single",
+          "required": true,
+          "sortOrder": 26,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q27",
+          "content": "我害怕时感到不能呼吸",
+          "type": "single",
+          "required": true,
+          "sortOrder": 27,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q28",
+          "content": "别人说我担心得太多了",
+          "type": "single",
+          "required": true,
+          "sortOrder": 28,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q29",
+          "content": "我不愿离开自己的家",
+          "type": "single",
+          "required": true,
+          "sortOrder": 29,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q30",
+          "content": "我担心以前那种紧张（或惊恐）的感觉再次出现",
+          "type": "single",
+          "required": true,
+          "sortOrder": 30,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q31",
+          "content": "我总担心父母会出事",
+          "type": "single",
+          "required": true,
+          "sortOrder": 31,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q32",
+          "content": "当我与不熟悉的人在一起时，觉得害羞",
+          "type": "single",
+          "required": true,
+          "sortOrder": 32,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q33",
+          "content": "我担心将来会发生什么事情",
+          "type": "single",
+          "required": true,
+          "sortOrder": 33,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q34",
+          "content": "我害怕时感到恶心、想吐",
+          "type": "single",
+          "required": true,
+          "sortOrder": 34,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q35",
+          "content": "我担心自己能不能把事情做好",
+          "type": "single",
+          "required": true,
+          "sortOrder": 35,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q36",
+          "content": "我害怕去上学",
+          "type": "single",
+          "required": true,
+          "sortOrder": 36,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q37",
+          "content": "我担忧已发生了什么事",
+          "type": "single",
+          "required": true,
+          "sortOrder": 37,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q38",
+          "content": "我害怕时，感到头昏",
+          "type": "single",
+          "required": true,
+          "sortOrder": 38,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q39",
+          "content": "当我与其他伙伴或大人在一起做事情时(如在朗读、说话、游戏、做体育活动时)，如果他们看着我，我就感到紧张",
+          "type": "single",
+          "required": true,
+          "sortOrder": 39,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q40",
+          "content": "当我去参加活动、跳舞或者有不熟悉的人在场时，就感到紧张",
+          "type": "single",
+          "required": true,
+          "sortOrder": 40,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q41",
+          "content": "我是一个害羞的人",
+          "type": "single",
+          "required": true,
+          "sortOrder": 41,
+          "responseSetKey": "source",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q26",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q28",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q30",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q31",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q32",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q33",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q34",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q35",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q36",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q37",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q38",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q39",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q40",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q41",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "anxiety_total",
+            "type": "total",
+            "label": "焦虑相关体验总分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q31",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q33",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q34",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q35",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q36",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q37",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q38",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q39",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q40",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q41",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "panic_somatic",
+            "type": "dimension",
+            "label": "害怕时的身体反应",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q34",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q38",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "generalized",
+            "type": "dimension",
+            "label": "日常和未来的担心",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q33",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q35",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q37",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "separation",
+            "type": "dimension",
+            "label": "和家人分开时的不安",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q31",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "social",
+            "type": "dimension",
+            "label": "和不熟悉的人相处时的紧张",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q39",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q40",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q41",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "school",
+            "type": "dimension",
+            "label": "上学相关不适和担心",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q36",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "scared41_child_zh_cn_research/1.0.0/1.0.0-student-illustrated",
+        "primaryScoreKeys": [
+          "anxiety_total"
+        ],
+        "scoreOrder": [
+          "anxiety_total",
+          "panic_somatic",
+          "generalized",
+          "separation",
+          "social",
+          "school"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "anxiety_total",
+            "headline": "焦虑相关体验总分",
+            "summary": "这个分数汇总你过去三个月对41道题的回答。分数越高，表示你报告的焦虑相关感受或身体反应较多。可以结合下面的分项，想想哪种情况最值得聊一聊。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "焦虑相关体验总分（0–82）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "如果这些感受常出现，已经影响到睡觉、上学或平时活动，可以告诉一位你信任的成年人，请对方陪你寻求学校心理老师或医疗专业人员的帮助。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "panic_somatic",
+            "headline": "害怕时的身体反应",
+            "summary": "这组回答涉及害怕时的呼吸、心跳、抖动和其他身体感觉。身体不舒服也可能有其他原因。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "害怕时的身体反应（0–26）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "记下不舒服开始时你在做什么、持续多久、什么让你缓下来。反复出现或明显不舒服时，告诉可信任的成年人。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "generalized",
+            "headline": "日常和未来的担心",
+            "summary": "这组回答涉及对日常表现、他人看法或还未发生的事的担心。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "日常和未来的担心（0–18）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "选一件最近反复担心的事，用一句话写清最担心什么，再想想谁能帮你核实或一起做一个小计划。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "separation",
+            "headline": "和家人分开时的不安",
+            "summary": "这组回答涉及离开家人、独处或担心家人出事时的感受。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "和家人分开时的不安（0–16）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "如果离开家人让你不安，可以和照顾者商量分别前的一件具体安排，比如约定什么时候能联系。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "social",
+            "headline": "和不熟悉的人相处时的紧张",
+            "summary": "这组回答涉及不熟悉的人在场、被别人看着做事或参加集体活动时的紧张。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "和不熟悉的人相处时的紧张（0–14）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "找出一种让你较安心的参加方式，例如先和熟悉的人一起去，或提前了解活动怎么进行。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "school",
+            "headline": "上学相关不适和担心",
+            "summary": "这组回答涉及想到上学或在校时出现的担心和身体不适。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "上学相关不适和担心（0–8）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "留意不舒服通常出现在哪个时段、哪些地方。可以把一个具体例子告诉可信任的大人。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "这是你对自己感受的记录。如果有题没读懂，可以请大人帮你读，答案由你自己选。",
+          "分数只描述过去三个月你报告的担心和身体感受。某一组的题答完才会显示那一组的分数。各组题数不同，可以分别看它们对应的经历。",
+          "如果反复担心或身体不舒服影响了日常生活，可以挑一件具体的事告诉你信任的大人，一起想想下一步。"
+        ],
+        "disclaimer": "这份报告帮助你回顾感受和寻找支持，不能作为诊断，也不用于排名、选拔或决定待遇。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

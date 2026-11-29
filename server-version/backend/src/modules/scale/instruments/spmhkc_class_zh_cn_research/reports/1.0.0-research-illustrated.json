@@ -1,0 +1,176 @@
+{
+  "toolKey": "spmhkc_class_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "主要课堂中哪些感受影响了孩子",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "spmhkc_class_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "sensory"
+    ],
+    "scoreOrder": [
+      "sensory",
+      "social",
+      "vision",
+      "hearing",
+      "touch",
+      "smell",
+      "body",
+      "balance",
+      "plan"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "sensory",
+        "scoreLabel": "感觉系统总分",
+        "headline": "感觉系统总分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "50道感觉系统题合计50–200分，较高分表示在填写情境中与感觉处理有关的困难较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "social",
+        "scoreLabel": "社交参与",
+        "headline": "社交参与",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "在主要课堂情境中，社交参与相关的11道题合计11–44分。较高分表示观察到的困难较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "vision",
+        "scoreLabel": "视觉",
+        "headline": "视觉",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "在主要课堂情境中，视觉相关的8道题合计8–32分。较高分表示观察到的困难较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "hearing",
+        "scoreLabel": "听觉",
+        "headline": "听觉",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "在主要课堂情境中，听觉相关的8道题合计8–32分。较高分表示观察到的困难较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "touch",
+        "scoreLabel": "触觉",
+        "headline": "触觉",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "在主要课堂情境中，触觉相关的9道题合计9–36分。较高分表示观察到的困难较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "smell",
+        "scoreLabel": "味觉和嗅觉",
+        "headline": "味觉和嗅觉",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "在主要课堂情境中，味觉和嗅觉相关的7道题合计7–28分。较高分表示观察到的困难较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "body",
+        "scoreLabel": "身体意识",
+        "headline": "身体意识",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "在主要课堂情境中，身体意识相关的8道题合计8–32分。较高分表示观察到的困难较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "balance",
+        "scoreLabel": "平衡和动作",
+        "headline": "平衡和动作",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "在主要课堂情境中，平衡和动作相关的10道题合计10–40分。较高分表示观察到的困难较多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "plan",
+        "scoreLabel": "动作计划和构思",
+        "headline": "动作计划和构思",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "在主要课堂情境中，动作计划和构思相关的10道题合计10–40分。较高分表示观察到的困难较多。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "各领域及总分保留香港版原始分；常模转换需要与当前题数、人群一致的资料。",
+      "家庭与课堂表题目、题数不同，请分别解释；本次结果供观察和后续讨论。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "TEACHER_REPORT",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

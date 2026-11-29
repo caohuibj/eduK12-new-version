@@ -1,0 +1,234 @@
+{
+  "toolKey": "maia2_37_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.0-adult-descriptive-illustrated",
+  "title": "留意身体发出的信号",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-adult-descriptive-illustrated",
+    "primaryScoreKeys": [
+      "noticing",
+      "not_distracting",
+      "not_worrying",
+      "attention_regulation",
+      "emotional_awareness",
+      "self_regulation",
+      "body_listening",
+      "trusting"
+    ],
+    "scoreOrder": [
+      "noticing",
+      "not_distracting",
+      "not_worrying",
+      "attention_regulation",
+      "emotional_awareness",
+      "self_regulation",
+      "body_listening",
+      "trusting"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "noticing",
+        "headline": "先知道自己注意到了什么，不要求整天扫描身体",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本报告分别呈现八个方面的0–5均分，没有整体总分。这一组四题关注是否注意到紧绷、舒适、身体不适和呼吸变化；数字越大，表示你报告这些觉察更常发生，不是身体更健康或判断得更准确。\n\n例如，忙完一段工作后才发现肩膀紧，或坐下来时注意到某处很舒服。如果这类观察对你有帮助，可以保留；如果一时没有明显感觉，也不用努力找出一个答案。注意到身体可以是一条生活信息，不必变成全天监测自己的任务。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "在坐下、起身等自然停顿里，选择一个愿意注意的身体细节，大致描述即可，不刻意寻找异常。"
+          },
+          {
+            "category": "reflection",
+            "text": "留意什么环境让你容易觉察、什么环境让你忙不过来；选择一个已有帮助的条件保留，而不是增加整天打卡。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "not_distracting",
+        "headline": "不适出现时，给回应留一点选择",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这六题已按原规则反向整理，均分0–5。数字越大，表示你报告较少忽略、硬撑或通过忙别的事来避开身体不适，不是更应该忍住疼痛。\n\n例如，久坐后不舒服，可能继续埋头做事，也可能先调整安排。如果这与你的经历有关，可以先看当时实际需要什么，再决定休息、改变姿势、适当分散注意或求助。分散注意有时也合适；重点不是守着感觉不放，而是不让“只能硬撑”成为唯一选项。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次轻微不适，记下最初怎样回应，以及当时是否有休息或照护的条件；不把选择简单判成对错。"
+          },
+          {
+            "category": "environment",
+            "text": "下次愿意停顿时，先安排一项现实照顾，例如暂停某个负担或请求协助，再决定注意力放在哪里，不要求持续盯着不适。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "not_worrying",
+        "headline": "分开身体感觉与随后出现的猜测",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这五题经过原计分方向处理，均分0–5。数字越大，表示你报告面对不适或疼痛时较少担忧、较能保持平静，不是症状一定无须处理。\n\n例如，感觉到一次不舒服，心里随即跳出“是不是很严重”的猜测。如果这种经历熟悉，可以先分开已经知道的感觉与尚未确定的解释。能够担心少一点时，可以保留有帮助的支持；担心难以放下时，也不需要靠责备自己解决。平静与按实际情况寻求照护可以同时存在。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "把“我注意到的感觉”和“我担心它意味着什么”各说一句，先不把猜测当作已确定的事实。"
+          },
+          {
+            "category": "support",
+            "text": "若不适或担忧需要帮助，可以把具体感受、变化和疑问清楚说明给合适的照护或支持人员，而不是让问卷替你判断。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "attention_regulation",
+        "headline": "能把注意带向身体，也能回到眼前的事",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这七题均分0–5，数字越大，表示你更常报告自己能有意关注身体、在分心后返回，或兼顾整体身体感觉。它不是持续专注时间或客观注意力测试。\n\n例如，交谈中注意到自己的姿势，随后仍能听对方说话。若身体注意对你有帮助，可以在自然停顿里使用；若当下任务需要看外界，也可以把注意转出去。走神不是失败，不需要为了分数把注意一直留在身体里。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "在自己愿意时，短暂留意一种自然感觉，再有意回到周围或手头的事，体验注意可以来回选择。"
+          },
+          {
+            "category": "environment",
+            "text": "选一个不需要兼顾安全操作或复杂任务的停顿；如果向内注意让你更不舒服，可以停止，转向外界或寻求支持。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "emotional_awareness",
+        "headline": "留意身体与情绪的联系，但不急着判定原因",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这五题均分0–5，数字越大，表示你报告更常注意到生气、平静、高兴等状态伴随的身体变化，不代表已经准确识别变化的原因。\n\n例如，谈完一件在意的事后，肩膀松了一点，或高兴时注意到呼吸更轻松。如果这样的联系对你有帮助，可以把它记作线索；同一种感觉也可能有不同来源，不必套固定的“身体部位对应情绪表”，更不能把所有身体不适都解释成心情造成。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一个感受较清楚的日常片段，分别用普通词描述情绪与身体感觉，允许它们没有明显联系。"
+          },
+          {
+            "category": "strategy",
+            "text": "在需要判断下一步时，同时看看情境、身体状态和已知事实；把身心联系当作一种可能信息，不当成唯一原因。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "self_regulation",
+        "headline": "身体觉察可以是一种安顿方式，不是必须有效的办法",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四题均分0–5，数字越大，表示你更常报告能借助身体或呼吸的觉察获得平静。分数不是某种练习已经有效的证明，也不表示所有困难都应靠自己调节。\n\n例如，思绪很乱时，有人觉得注意自然呼吸或身体接触椅子的感觉有帮助，也有人更需要和人说话、换个环境。若已有合适的方法，可以保留；若向内注意不舒服，可以不用它。适合自己的支持不必只有一条路。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "在愿意且相对舒适的时刻，试着短暂留意自然感觉，看看是否适合自己；不强行改变呼吸，也不追求立刻平静。"
+          },
+          {
+            "category": "support",
+            "text": "给自己留一个不依赖身体关注的替代选项，例如与人交流、调整环境或寻求实际协助；无效时可以换方法，不归咎自己。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "body_listening",
+        "headline": "听见身体的提示，再结合处境作决定",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这三题均分0–5，数字越大，表示你报告更常通过身体感觉了解情绪、思考自己需要怎样做，不是身体提示一定准确。\n\n例如，约定一件事情时发现自己一直紧绷，可以提醒你再看看负担、意愿或环境；它本身却不能证明这件事一定危险或一定不该做。如果你愿意，可以先听见感觉，再核对事实和其他需要，给判断多一条信息，而不是把决定完全交给感觉。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "遇到一个身体提示，先写“我注意到什么”，再列出两种可能的背景解释，暂时不把其中一种定为答案。"
+          },
+          {
+            "category": "strategy",
+            "text": "结合事实、资源和自己的意愿，选择一个可核实的回应，例如问清安排或调整负担；需要时请合适的人一起判断。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "trusting",
+        "headline": "自在和安心可以被照顾，不需要被强迫",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这三题均分0–5，数字越大，表示你报告更常在身体里感到自在、安全，并愿意信任身体感觉。这是主观体验，不是实际身体状况或环境安全的证明。\n\n例如，有人会在熟悉的地方或得到支持时更容易放松。如果这种经验属于你，可以留意哪些条件在帮忙；如果安心不容易出现，也不说明你做错了什么。生活经历、身体状态和环境都可能参与其中，可以先寻找一点相对舒适，而不要求自己立刻喜欢所有身体感觉。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "environment",
+            "text": "从外部条件选一处自己愿意的调整，例如座位、光线、衣物舒适度或隐私空间，看看是否更自在。"
+          },
+          {
+            "category": "support",
+            "text": "若向内关注让你更不安，可以先停下，选择外界活动或可信任的陪伴；不必为了“学会信任身体”勉强自己。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这是尚未验证的中文工作稿，只作成人自我了解，无总分或个人分级，不判断疾病或客观能力。漏答不是0分；留意身体不能替代必要照护，也不必勉强忍受不适。"
+    ],
+    "disclaimer": "用于成人回顾日常身体觉察体验，不是考试、健康诊断或疗效判断。中文为平台独立工作译稿。",
+    "artworkKey": "maia2_37_zh_cn_research/1.0.1/1.1.0-adult-descriptive-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-adult-descriptive-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "srq_a32_en/1.0.0/1.0.0-descriptive",
+  "hero": {
+    "file": "learning-reasons.webp",
+    "alt": "四张大小相同的卡片介绍学习理由。外在调节对应外界要求，内摄调节对应内心的应当感，认同调节对应个人认可的价值，内在动机对应学习过程的兴趣。四种理由可以并存。",
+    "width": 880,
+    "height": 474
+  },
+  "bands": []
+}

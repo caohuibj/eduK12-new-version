@@ -1,0 +1,144 @@
+{
+  "toolKey": "cats2_self_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.0.0-source-research",
+  "referencePolicy": {
+    "type": "declared",
+    "selections": [
+      {
+        "scoreKey": "dsm",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "cats2_self_zh_cn_research-published-research"
+      },
+      {
+        "scoreKey": "icd",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "cats2_self_zh_cn_research-published-research"
+      }
+    ]
+  },
+  "references": [
+    {
+      "schemaVersion": 1,
+      "instrumentType": "scale",
+      "instrumentKey": "cats2_self_zh_cn_research",
+      "referenceVersion": "cats2_self_zh_cn_research-published-research",
+      "status": "ACTIVE",
+      "entries": [
+        {
+          "scoreKey": "dsm",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国、德国和挪威7–17岁临床样本；本人版。",
+            "match": {
+              "minAgeMonthsInclusive": 84,
+              "maxAgeMonthsExclusive": 216,
+              "countriesOrRegions": [
+                "US",
+                "DE",
+                "NO"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Sachser et al. (2022). The Child and Adolescent Trauma Screen 2 (CATS-2). Eur J Psychotraumatol, 13:2105580. 作者中英文自评及照顾者表、计分页。",
+            "url": "https://www.uni-ulm.de/fileadmin/website_uni_ulm/med.cibits/Validierungsstudie_zum_CATS-2_Sachser_et_al._2022.pdf",
+            "publicationYear": 2022
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "below",
+                "label": "低于原研究关注界值",
+                "minInclusive": 0,
+                "maxInclusive": 14
+              },
+              {
+                "key": "moderate",
+                "label": "原研究中度困扰区间",
+                "minInclusive": 15,
+                "maxInclusive": 20
+              },
+              {
+                "key": "review",
+                "label": "达到原研究筛查界值",
+                "minInclusive": 21,
+                "maxInclusive": 24
+              },
+              {
+                "key": "higher",
+                "label": "达到原研究较高界值",
+                "minInclusive": 25,
+                "maxInclusive": 60
+              }
+            ]
+          },
+          "limitations": [
+            "仅用于相应研究人群和填答版本。尚无本项目大陆简体版本的本地界值。"
+          ]
+        },
+        {
+          "scoreKey": "icd",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国、德国和挪威7–17岁临床样本；本人版。",
+            "match": {
+              "minAgeMonthsInclusive": 84,
+              "maxAgeMonthsExclusive": 216,
+              "countriesOrRegions": [
+                "US",
+                "DE",
+                "NO"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Sachser et al. (2022). The Child and Adolescent Trauma Screen 2 (CATS-2). Eur J Psychotraumatol, 13:2105580. 作者中英文自评及照顾者表、计分页。",
+            "url": "https://www.uni-ulm.de/fileadmin/website_uni_ulm/med.cibits/Validierungsstudie_zum_CATS-2_Sachser_et_al._2022.pdf",
+            "publicationYear": 2022
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "below",
+                "label": "低于原研究关注界值",
+                "minInclusive": 0,
+                "maxInclusive": 4
+              },
+              {
+                "key": "moderate",
+                "label": "原研究中度困扰区间",
+                "minInclusive": 5,
+                "maxInclusive": 6
+              },
+              {
+                "key": "review",
+                "label": "达到原研究筛查界值",
+                "minInclusive": 7,
+                "maxInclusive": 8
+              },
+              {
+                "key": "higher",
+                "label": "达到原研究较高界值",
+                "minInclusive": 9,
+                "maxInclusive": 18
+              }
+            ]
+          },
+          "limitations": [
+            "仅用于相应研究人群和填答版本。尚无本项目大陆简体版本的本地界值。"
+          ]
+        }
+      ]
+    }
+  ]
+}
