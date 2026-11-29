@@ -1,0 +1,80 @@
+{
+  "toolKey": "dscs2019_safety3_student_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "学生怎样看学校里的安全",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "dscs2019_safety3_student_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "safety"
+    ],
+    "scoreOrder": [
+      "safety"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "safety",
+        "scoreLabel": "学生感受到的校园安全",
+        "headline": "学生感受到的校园安全",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "原卷第4、13、19题原始分取均值，范围1–4分。较高表示更认同本校学生处于安全环境。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "学校安全感适合在班级或学校层面研究。样本大小、年级和作答环境都会影响比较。",
+      "没有事故或危险预测界值。学生报告具体安全问题时，应按学校现有流程单独处理。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

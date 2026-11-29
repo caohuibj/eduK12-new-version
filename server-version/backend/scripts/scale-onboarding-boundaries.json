@@ -139,6 +139,14 @@
       "sha256": "5c17daa7aaf9753598aa148db9f50b03a882145f37f4a196725cf5b0c39fc7f5",
       "exportName": "esqCorcPlusScorer",
       "instrumentSource": "src/modules/scale/instruments/esq12_parent_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "sdq.self.core25.prorating",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/sdq-self-core25-prorating-scorer.ts",
+      "sha256": "55cb100bfb18af1af1da0097296f9dcd16b2a0eadd163c0f0307419721b82cd7",
+      "exportName": "sdqSelfCore25Scorer",
+      "instrumentSource": "src/modules/scale/instruments/sdq_s11_17_core25_zh_cn_research/1.0.0/instrument.ts"
     }
   ]
 }

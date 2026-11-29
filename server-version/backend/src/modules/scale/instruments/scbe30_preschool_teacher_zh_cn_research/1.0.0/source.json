@@ -1,0 +1,1519 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "scbe30_preschool_teacher_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "幼儿社会能力与行为评定简表（SCBE-30，学前教师评定）",
+      "abbreviation": "SCBE-30",
+      "instrumentFamily": "Social Competence and Behavior Evaluation – Short Form"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "幼儿园教师对幼儿合作与协商、愤怒与攻击、焦虑与退缩三个方面的观察。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "scbe30"
+      ]
+    },
+    "population": {
+      "minAge": 3,
+      "maxAge": 6,
+      "populationNotes": "3–6岁学前儿童，由熟悉其日常活动的幼儿园教师填写。",
+      "respondentTypes": [
+        "TEACHER"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 30,
+      "estimatedMinutes": 7,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "幼儿园日常观察",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "scbe30_preschool_teacher_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "LaFreniere & Dumas (1996). Social competence and behavior evaluation in children ages 3 to 6 years: the short form (SCBE-30). Psychol Assess, 8, 369–377. Liu et al. (2012), 中国幼儿研究; 中文30题见 BMC Public Health (2024), doi:10.1186/s12889-024-19895-8, Supplement 1. 教师情境参照 Lam & Wong (2017).",
+        "url": "https://doi.org/10.1186/s12889-024-19895-8",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "population": "3–6岁学前儿童，由熟悉其日常活动的幼儿园教师填写。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://doi.org/10.1186/s12889-024-19895-8",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请根据你在幼儿园中对这名幼儿日常行为的实际观察，判断每一种行为出现的频率。请尽可能独立评定。没有观察依据时可暂缓完成。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "TEACHER"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 36,
+        "maxExclusive": 84
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "专业储备，当前仅以合成答卷在隔离管理员环境验收。实际施测及个体解释需要相应服务角色、合适的专业人员与已核实的中文版本。"
+    ],
+    "allowedDeploymentModes": [
+      "STANDALONE"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "anger": 10.0,
+            "competence": 10.0,
+            "anxiety": 10.0
+          },
+          "totalScoreKeys": [
+            "anger",
+            "competence",
+            "anxiety"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 6
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "anger": 60.0,
+            "competence": 60.0,
+            "anxiety": 60.0
+          },
+          "totalScoreKeys": [
+            "anger",
+            "competence",
+            "anxiety"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "anger": 40.0,
+            "competence": 37.0,
+            "anxiety": 40.0
+          },
+          "totalScoreKeys": [
+            "anger",
+            "competence",
+            "anxiety"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "anger": null,
+            "competence": 37.0,
+            "anxiety": 40.0
+          },
+          "totalScoreKeys": [
+            "anger",
+            "competence",
+            "anxiety"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "scbe30_preschool_teacher_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "teacher_observer",
+      "source": {
+        "title": "Social Competence and Behavior Evaluation – Short Form",
+        "citation": "LaFreniere & Dumas (1996). Social competence and behavior evaluation in children ages 3 to 6 years: the short form (SCBE-30). Psychol Assess, 8, 369–377. Liu et al. (2012), 中国幼儿研究; 中文30题见 BMC Public Health (2024), doi:10.1186/s12889-024-19895-8, Supplement 1. 教师情境参照 Lam & Wong (2017).",
+        "url": "https://doi.org/10.1186/s12889-024-19895-8",
+        "publicationYear": 1996
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "r",
+          "options": [
+            {
+              "value": 1,
+              "label": "从不",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "几乎没有",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "有时候",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "经常",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "很频繁",
+              "score": 5
+            },
+            {
+              "value": 6,
+              "label": "总是",
+              "score": 6
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "容易烦躁、发脾气。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "能和别人商量着解决冲突。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "常常独自待着，很少和大家一起活动。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "遇到困难时容易有挫败感。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "会帮助或安慰遇到困难的小朋友。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "不太参加活动，常在一旁看别人玩。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "受到批评时显得不以为意。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "会考虑其他小朋友的意见。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "显得不开心、伤心或情绪低落。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "容易和其他孩子发生冲突。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "参加同伴活动时表现自在、得心应手。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "在同伴活动中显得害羞或不自在。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "容易尖叫或大声吵闹。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "能和其他孩子合作完成任务。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "集体活动时不说话，或不和别人来往。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "被人打断时会生气。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "对自己取得的成果感到高兴。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "显得胆小害怕，不愿接触陌生环境。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "会推、踢、打、抓或咬其他孩子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "遇到分歧时能作出让步。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "在集体中常常不引人注意。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "生气时会打老师。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "会关心年龄比自己小的孩子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "显得烦恼或忧虑。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "会强迫其他孩子做事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q26",
+          "content": "懂得爱护玩具。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 26,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q27",
+          "content": "容易感到疲倦。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 27,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q28",
+          "content": "会和老师对着干。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 28,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q29",
+          "content": "会帮忙做值日。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 29,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q30",
+          "content": "常常看不出明显的情绪变化，很少流露笑容。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 30,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q26",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q28",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q30",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "anger",
+            "type": "dimension",
+            "label": "愤怒与攻击",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "competence",
+            "type": "dimension",
+            "label": "社会能力",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q29",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "anxiety",
+            "type": "dimension",
+            "label": "焦虑与退缩",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "scbe30_preschool_teacher_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "anger",
+          "competence",
+          "anxiety"
+        ],
+        "scoreOrder": [
+          "anger",
+          "competence",
+          "anxiety"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "anger",
+            "scoreLabel": "愤怒与攻击",
+            "headline": "愤怒与攻击",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "本维度十项相加，范围10–60分。较高表示更常观察到生气、冲突或外显行为。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "competence",
+            "scoreLabel": "社会能力",
+            "headline": "社会能力",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "本维度十项相加，范围10–60分。较高表示更常观察到合作、协商和支持同伴的行为。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "anxiety",
+            "scoreLabel": "焦虑与退缩",
+            "headline": "焦虑与退缩",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "本维度十项相加，范围10–60分。较高表示更常观察到害怕、退缩或情绪低落等行为。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "三项分数分别表示不同方面，方向不同，不能相加为好坏总分。",
+          "本版参照公开中文条目，用教师观察指导语。跨家庭与幼儿园的评定需分别验证。"
+        ],
+        "disclaimer": "管理员使用合成答卷的报告预览。实际评估须结合填写者、生活情境、研究样本与专业判断。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "TEACHER_REPORT",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

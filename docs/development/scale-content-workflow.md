@@ -85,3 +85,7 @@ bash "$U" content --entry "$ENTRY" --ops-overlay "$OPS" --scale-main-sha "$MAIN_
 | 4.21 · 网络互动与安全 | 欧洲网络欺凌干预项目问卷 ECIPQ 22题，项目简体研究译本 | 回顾过去两个月。受到的侵扰与自己实施的行为各11题，原始合计各0–44分。报告向本人反馈，教师和研究者无法读取个人分数与解读。[22题原文表1](https://doi.org/10.3390/ijerph192114196) |
 
 以上四个题本分别保留内容版本、解释参数和报告版本。全部使用连续分数；本次研究译本或措辞整理版均未建立本地常模。三份原定版本及四个替代版本之间没有等值换算依据。[四份替代题本的原文、备案、报告与导入包](https://drive.google.com/drive/folders/1HqdSTnaYsdKKJ3npsNuguLFIuxZVwKen)
+
+### 九步交付与全目录复核
+
+原计划的159项开发任务已逐项核对。管理员可按一级、二级分类查看可定位的简体题本数量，再按任务编号核对实际版本、替代依据和图文样例。第九步还为11–17岁 SDQ 自评、学龄校园欺凌及学前社交能力补入可逐题施测的简体版本。[全目录覆盖明细](../scale-instruments/research-drafts/nine-step-coverage-review.md) · [第九步导入与报告复核](../scale-instruments/research-drafts/step-9-review.md)

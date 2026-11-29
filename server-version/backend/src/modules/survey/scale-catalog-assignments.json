@@ -866,6 +866,58 @@
     },
     {
       "aliases": [
+        "ASSQ",
+        "Autism Spectrum Screening Questionnaire – parent"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "assq27_parent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "孤独症谱系筛查问卷（ASSQ，学龄家长评定27题）",
+      "leafId": "dev.neuro",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/assq27_parent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.autismalert.org/uploads/PDF/ARTICLE--Screening%20Questionnaire%20for%20Aspergers%20and%20High%20Functioning%20Autism%20in%20School%20Age%20Children.pdf"
+    },
+    {
+      "aliases": [
+        "ASSQ",
+        "Autism Spectrum Screening Questionnaire – teacher"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "教师评定"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "assq27_teacher_zh_cn_research",
+      "version": "1.0.0",
+      "title": "孤独症谱系筛查问卷（ASSQ，学龄教师评定27题）",
+      "leafId": "dev.neuro",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/assq27_teacher_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.autismalert.org/uploads/PDF/ARTICLE--Screening%20Questionnaire%20for%20Aspergers%20and%20High%20Functioning%20Autism%20in%20School%20Age%20Children.pdf"
+    },
+    {
+      "aliases": [
         "AWSA",
         "Attitudes Toward Women Scale for Adolescents"
       ],
@@ -1690,7 +1742,10 @@
       "title": "儿童执行功能量表（CHEXI，教师评定24题）",
       "leafId": "cog.wm",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/chexi24_teacher_zh_cn_research/1.0.0/source.json",
-      "sourceUrl": "https://chexi.se/onewebmedia/Child%20Executive%20Functioning%20Inventory_SimplifiedChinese.pdf"
+      "sourceUrl": "https://chexi.se/onewebmedia/Child%20Executive%20Functioning%20Inventory_SimplifiedChinese.pdf",
+      "relatedLeafIds": [
+        "cog.inh"
+      ]
     },
     {
       "key": "chime_s24_zh_cn_research",
@@ -5721,6 +5776,30 @@
     },
     {
       "aliases": [
+        "DSCS-S Safety",
+        "Delaware School Climate Survey–Student, School Safety 2019"
+      ],
+      "population": [
+        "初中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "dscs2019_safety3_student_zh_cn_research",
+      "version": "1.0.0",
+      "title": "特拉华学校氛围问卷学生版（2019版学校安全感，3题）",
+      "leafId": "school.safe",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/dscs2019_safety3_student_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.delawarepbs.org/wp-content/uploads/2022/03/DSCS-Technical-Manual-Update-summer-21.pdf"
+    },
+    {
+      "aliases": [
         "EATQ-R65",
         "Early Adolescent Temperament Questionnaire–Revised, short self-report"
       ],
@@ -5743,6 +5822,54 @@
       "leafId": "person.temp",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/eatqr65_short_self_zh_cn_research/1.0.0/source.json",
       "sourceUrl": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/files/2022/06/EATQ-Rshortscoresheet1_withsyntax-fixed-6-22-22.pdf"
+    },
+    {
+      "aliases": [
+        "EBIPQ",
+        "European Bullying Intervention Project Questionnaire"
+      ],
+      "population": [
+        "初中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "ebipq14_middle_zh_cn_research",
+      "version": "1.0.0",
+      "title": "欧洲校园欺凌干预项目问卷（EBIPQ，初中14题）",
+      "leafId": "school.safe",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/ebipq14_middle_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6338959/"
+    },
+    {
+      "aliases": [
+        "EBIPQ",
+        "European Bullying Intervention Project Questionnaire"
+      ],
+      "population": [
+        "小学",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "ebipq14_primary_zh_cn_research",
+      "version": "1.0.0",
+      "title": "欧洲校园欺凌干预项目问卷（EBIPQ，小学三至六年级14题）",
+      "leafId": "school.safe",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/ebipq14_primary_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6338959/"
     },
     {
       "key": "ebq16_zh_cn_research",
@@ -5998,7 +6125,10 @@
       "title": "预期、价值与成本量表（数学课，10题简体研究译本）",
       "leafId": "learn.value",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/evc10_math_zh_cn_research/1.0.0/source.json",
-      "sourceUrl": "https://doi.org/10.1177/0272431614556890"
+      "sourceUrl": "https://doi.org/10.1177/0272431614556890",
+      "relatedLeafIds": [
+        "learn.cost"
+      ]
     },
     {
       "aliases": [
@@ -6025,7 +6155,10 @@
       "title": "预期、价值与成本量表（科学课，10题简体研究译本）",
       "leafId": "learn.value",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/evc10_science_zh_cn_research/1.0.0/source.json",
-      "sourceUrl": "https://doi.org/10.1177/0272431614556890"
+      "sourceUrl": "https://doi.org/10.1177/0272431614556890",
+      "relatedLeafIds": [
+        "learn.cost"
+      ]
     },
     {
       "key": "ffmq15_zh_cn_research",
@@ -8393,6 +8526,54 @@
       "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4110058/"
     },
     {
+      "aliases": [
+        "MLQ",
+        "Meaning in Life Questionnaire"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "mlq10_adult_zh_cn_research",
+      "version": "1.0.0",
+      "title": "生命意义问卷（MLQ，成人研究版10题）",
+      "leafId": "self.values",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/mlq10_adult_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://singteach.nie.edu.sg/wp-content/uploads/2021/12/Steger-et-al-2006_The-meaning-in-life-questionnaire.pdf"
+    },
+    {
+      "aliases": [
+        "MLQ",
+        "Meaning in Life Questionnaire"
+      ],
+      "population": [
+        "高中",
+        "未成年人",
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "mlq10_grade10_zh_cn_research",
+      "version": "1.0.0",
+      "title": "生命意义问卷（MLQ，高一研究版10题）",
+      "leafId": "self.values",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/mlq10_grade10_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://singteach.nie.edu.sg/wp-content/uploads/2021/12/Steger-et-al-2006_The-meaning-in-life-questionnaire.pdf"
+    },
+    {
       "key": "mpfi24_zh_cn",
       "version": "1.0.0",
       "title": "Multidimensional Psychological Flexibility Inventory — 24-item Chinese Short Form",
@@ -8648,6 +8829,54 @@
       "registerRange": "A75:R75",
       "taxonomyReviewRange": "A75:L75",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/orvis92_zh_cn_research/1.0.1/source.json"
+    },
+    {
+      "aliases": [
+        "Parental Stress Scale",
+        "Parental Stress Scale – Hong Kong 17-item six-point form"
+      ],
+      "population": [
+        "成年人",
+        "家长"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "parental_stress17_hk_zh_cn_research",
+      "version": "1.0.0",
+      "title": "养育压力量表（PSS，香港中文17题简体适配）",
+      "leafId": "family.stress",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/parental_stress17_hk_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://theses.lib.polyu.edu.hk/bitstream/200/8698/1/b29255351.pdf"
+    },
+    {
+      "aliases": [
+        "Parental Stress Scale",
+        "Parental Stress Scale – Berry & Jones original"
+      ],
+      "population": [
+        "成年人",
+        "家长"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "parental_stress18_original_zh_cn_research",
+      "version": "1.0.0",
+      "title": "养育压力量表（PSS，原版18题简体译稿）",
+      "leafId": "family.stress",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/parental_stress18_original_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.corc.uk.net/media/2764/parent-stress-scale-fillable-pdf.pdf"
     },
     {
       "key": "pba23_2018_zh_cn",
@@ -9551,6 +9780,30 @@
     },
     {
       "aliases": [
+        "SCBE-30",
+        "Social Competence and Behavior Evaluation – Short Form"
+      ],
+      "population": [
+        "学龄前",
+        "未成年人"
+      ],
+      "respondent": [
+        "教师评定"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "scbe30_preschool_teacher_zh_cn_research",
+      "version": "1.0.0",
+      "title": "幼儿社会能力与行为评定简表（SCBE-30，学前教师评定）",
+      "leafId": "social.skill",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/scbe30_preschool_teacher_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://doi.org/10.1186/s12889-024-19895-8"
+    },
+    {
+      "aliases": [
         "SCC",
         "SCCS",
         "SCC-12",
@@ -9674,6 +9927,32 @@
       "registerRange": "A78:R78",
       "taxonomyReviewRange": "A78:L78",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/sdq_parent_zh_cn/1.0.0/instrument.ts"
+    },
+    {
+      "aliases": [
+        "SDQ S11–17",
+        "Strengths and Difficulties Questionnaire, self-completed ages 11–17, core 25"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "sdq_s11_17_core25_zh_cn_research",
+      "version": "1.0.0",
+      "title": "长处与困难问卷（SDQ，11–17岁简体自评核心25题）",
+      "leafId": "mh.beh",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/sdq_s11_17_core25_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.sdqinfo.org/py/sdqinfo/b3.py?language=Chineseqz%28Simplified%29"
     },
     {
       "key": "sdq_s11_17_zh_cn_extended_paper_scores",
@@ -12186,7 +12465,8 @@
       "title": "TEXI 青少年执行功能量表｜青少年自评（简体中文研究版）",
       "leafId": "cog.ef",
       "relatedLeafIds": [
-        "cog.wm"
+        "cog.wm",
+        "cog.inh"
       ],
       "aliases": [
         "TEXI",

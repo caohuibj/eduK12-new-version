@@ -1,0 +1,326 @@
+{
+  "toolKey": "sdq_s11_17_core25_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "1.0.0-source-research",
+  "version": "1.0.0-research-illustrated",
+  "title": "哪些方面是长处，哪些方面需要支持",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "sdq_s11_17_core25_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "total_difficulties"
+    ],
+    "scoreOrder": [
+      "emotional",
+      "conduct",
+      "hyperactivity",
+      "peer",
+      "prosocial",
+      "internalising",
+      "externalising",
+      "total_difficulties"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "emotional",
+        "scoreLabel": "情绪症状",
+        "headline": "情绪症状",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示这方面报告的困难更多。",
+        "bands": [
+          {
+            "key": "typical",
+            "label": "英国样本常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "slightly",
+            "label": "稍偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "raised",
+            "label": "较明显偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "明显偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "conduct",
+        "scoreLabel": "品行方面的困难",
+        "headline": "品行方面的困难",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示这方面报告的困难更多。",
+        "bands": [
+          {
+            "key": "typical",
+            "label": "英国样本常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "slightly",
+            "label": "稍偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "raised",
+            "label": "较明显偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "明显偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "hyperactivity",
+        "scoreLabel": "多动与注意困难",
+        "headline": "多动与注意困难",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示这方面报告的困难更多。",
+        "bands": [
+          {
+            "key": "typical",
+            "label": "英国样本常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "slightly",
+            "label": "稍偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "raised",
+            "label": "较明显偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "明显偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "peer",
+        "scoreLabel": "同伴交往困难",
+        "headline": "同伴交往困难",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示这方面报告的困难更多。",
+        "bands": [
+          {
+            "key": "typical",
+            "label": "英国样本常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "slightly",
+            "label": "稍偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "raised",
+            "label": "较明显偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "明显偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "prosocial",
+        "scoreLabel": "亲社会行为",
+        "headline": "亲社会行为",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示更多体贴和帮助他人的行为。",
+        "bands": [
+          {
+            "key": "high",
+            "label": "明显偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "raised",
+            "label": "较明显偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "slightly",
+            "label": "稍偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "typical",
+            "label": "英国样本常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "internalising",
+        "scoreLabel": "内化困难",
+        "headline": "内化困难",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "将两个对应分量表的可用整数分相加，范围0–20。亲社会分单独报告。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "externalising",
+        "scoreLabel": "外化困难",
+        "headline": "外化困难",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "将两个对应分量表的可用整数分相加，范围0–20。亲社会分单独报告。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "total_difficulties",
+        "scoreLabel": "总困难分",
+        "headline": "总困难分",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "将四个困难分量表的可用整数分相加，范围0–40。亲社会分单独报告。",
+        "bands": [
+          {
+            "key": "typical",
+            "label": "英国样本常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "slightly",
+            "label": "稍偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "raised",
+            "label": "较明显偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "明显偏离常见区间",
+            "summary": "仅相对于英国本人自评数据。结合青少年的实际生活和长处进一步理解。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "各维度可以反映不同的生活经验。较高亲社会分表示更多长处。",
+      "英国四区间参考只有在人群条件匹配时可用。临床判断和支持服务需要进一步了解具体情境。"
+    ],
+    "disclaimer": "管理员使用合成答卷的报告预览。实际评估须结合填写者、生活情境、研究样本与专业判断。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}
