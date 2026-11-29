@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
     testType: 'pairedassociate',
+    taxonomy: {
+      label: "图形位置配对学习",
+      primary: "06.02",
+      secondary: [],
+      aliases: ["配对联想学习", "配对记忆", "Paired Associate Learning"],
+      rationale: "通过重复呈现学习图形与位置的对应，以学习曲线和达标所需轮次描述联结学习。",
+      metrics: ["learningSlope", "trialsToCriterion"],
+      reviewedVersions: {
+        "1.0.0/1.0.0": null,
+      },
+    },
     educationalPurpose: '记住每个图形对应的位置，越学越快。',
     plainAbilityHint: '图形-位置的配对学习',
     interactionFamily: 'position_selection',

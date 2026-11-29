@@ -1,7 +1,7 @@
 import {afterEach,describe,expect,it,vi} from 'vitest'
 vi.mock('../../config/database',()=>({prisma:{}}))
 import {AdminPermissionError} from '../../modules/admin-permissions/service'
-import {eligibleBatchSubjects,listLicenseSubjects,listLicenseTools,requireLicenseSubject,requireLicenseTools} from '../../modules/tool-licensing/directory'
+import {eligibleBatchSubjects,getLicenseToolDetails,listCurrentLicenseSet,listLicenseSubjects,listLicenseTools,requireLicenseSubject,requireLicenseTools} from '../../modules/tool-licensing/directory'
 
 const id='10000000-0000-4000-8000-000000000001'
 type Db=Parameters<typeof listLicenseTools>[0]
@@ -144,6 +144,17 @@ describe('tool licence tool directory',()=>{
  it.each([[],['SCALE:x','SCALE:x'],['UNKNOWN:x'],['SCALE:has space'],['SCALE:x\u0000'],Array.from({length:129},(_,i)=>'SCALE:'+i)])('rejects invalid/unbounded tool sets before querying: %j',async(keys)=>{
   const {db,query}=database()
   await expect(requireLicenseTools(db,'TRAINING',keys)).rejects.toBeInstanceOf(AdminPermissionError)
+  expect(query).not.toHaveBeenCalled()
+ })
+ it.each([{domains:'17'},{constructs:'03.99'},{suite:'unreviewed'},{tag:'  '}])('rejects unknown taxonomy filters on list and bulk selection: %j',async(filter)=>{
+  const {db,query}=database()
+  await expect(listLicenseTools(db,'SCHOOL',filter)).rejects.toMatchObject({statusCode:400})
+  await expect(listCurrentLicenseSet(db,'SCHOOL',filter)).rejects.toMatchObject({statusCode:400})
+  expect(query).not.toHaveBeenCalled()
+ })
+ it('requires an exact commercial key before reading version details',async()=>{
+  const {db,query}=database()
+  await expect(getLicenseToolDetails(db,'TRAINING',{})).rejects.toMatchObject({statusCode:400})
   expect(query).not.toHaveBeenCalled()
  })
  it('bounds pagination and rejects invalid identities before querying',async()=>{

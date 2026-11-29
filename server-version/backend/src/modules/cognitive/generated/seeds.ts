@@ -56,6 +56,13 @@ import { seeds as task53 } from '../tasks/cogest/seeds'
 import { seeds as task54 } from '../tasks/maze/seeds'
 import { seeds as task55 } from '../tasks/auditoryrt/seeds'
 import { seeds as task56 } from '../tasks/auditorynback/seeds'
+import { seeds as task57 } from '../tasks/ant/seeds'
+import { seeds as task58 } from '../tasks/choicert/seeds'
+import { seeds as task59 } from '../tasks/countingspan/seeds'
+import { seeds as task60 } from '../tasks/enumeration/seeds'
+import { seeds as task61 } from '../tasks/mandarinphonology/seeds'
+import { seeds as task62 } from '../tasks/perceptual-confidence/seeds'
+import { seeds as task63 } from '../tasks/sentencereadingfluency/seeds'
 export const cognitiveSeeds = [
   task0[0],
   task1[0],
@@ -208,4 +215,13 @@ export const cognitiveSeeds = [
   task25[15],
   task25[16],
   task25[17],
+  task57[0],
+  task58[0],
+  task59[0],
+  task60[0],
+  task61[0],
+  task62[0],
+  task63[0],
+  task63[1],
+  task63[2],
 ]

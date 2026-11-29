@@ -46,6 +46,10 @@ export const toolLicenseDirectoryQuery = z.object({
 
 export const toolLicenseToolDirectoryQuery = toolLicenseDirectoryQuery.extend({
   key: toolLicenseKeySchema.optional(),
+  tag: z.string().max(160).optional(),
+  domains: z.string().max(100).optional(),
+  constructs: z.string().max(700).optional(),
+  suite: z.string().max(64).optional(),
 })
 
 export const toolLicenseRecordStatus = z.enum(['SCHEDULED','ACTIVE','EXPIRING','EXPIRED','TERMINATED'])

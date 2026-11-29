@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
     testType: 'bart',
+    taxonomy: {
+      label: "气球风险决策",
+      primary: "14.02",
+      secondary: [],
+      aliases: ["气球冒险", "BART", "气球模拟风险任务", "BART 泵压任务"],
+      rationale: "在一次次充气和兑现之间选择，以已兑现轮次的平均泵数和爆裂数描述本次决策。",
+      metrics: ["adjustedPumps", "explosionCount"],
+      reviewedVersions: {
+        "1.0.0/1.0.0": null,
+        "1.0.0/1.1.0": null,
+      },
+    },
     educationalPurpose: '给气球一点点打气赚奖励，吹爆就没有了。',
     plainAbilityHint: '逐步决策的描述性观察',
     interactionFamily: 'incremental_button',

@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'runningspan',
+  taxonomy: {
+    label: "动态记忆广度",
+    primary: "05.05",
+    secondary: [],
+    aliases: ["运行记忆广度", "运行广度", "Running Span"],
+    rationale: "在不定长序列中持续保留最近若干项目，用末段回忆准确率和侵入率描述更新。",
+    metrics: ["runningSpanAccuracy", "intrusionRate"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '字母一个接一个出现、不知道何时停，任务是在心里一直保留“最近的几个”。',
   plainAbilityHint: '在干扰下持续更新并按序回忆',
   interactionFamily: 'item_ordering',

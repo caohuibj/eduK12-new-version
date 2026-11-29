@@ -56,6 +56,13 @@ import { executionEntries as task53 } from '../tasks/cogest/package'
 import { executionEntries as task54 } from '../tasks/maze/package'
 import { executionEntries as task55 } from '../tasks/auditoryrt/package'
 import { executionEntries as task56 } from '../tasks/auditorynback/package'
+import { executionEntries as task57 } from '../tasks/ant/package'
+import { executionEntries as task58 } from '../tasks/choicert/package'
+import { executionEntries as task59 } from '../tasks/countingspan/package'
+import { executionEntries as task60 } from '../tasks/enumeration/package'
+import { executionEntries as task61 } from '../tasks/mandarinphonology/package'
+import { executionEntries as task62 } from '../tasks/perceptual-confidence/package'
+import { executionEntries as task63 } from '../tasks/sentencereadingfluency/package'
 export const cognitiveExecutionEntries = [
   task0[0],
   task1[0],
@@ -137,5 +144,12 @@ export const cognitiveExecutionEntries = [
   task53[1],
   task56[1],
   task25[1],
+  task57[0],
   task21[1],
+  task58[0],
+  task59[0],
+  task60[0],
+  task61[0],
+  task62[0],
+  task63[0],
 ]

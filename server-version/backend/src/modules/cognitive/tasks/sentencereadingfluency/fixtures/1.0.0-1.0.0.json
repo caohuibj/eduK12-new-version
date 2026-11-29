@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "sentencereadingfluency",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic one-minute original-grade session. First judgment correct (8 Han characters), second wrong (9), third explicitly skipped, fourth visible at cutoff; signed numerator -1 with 44 remaining unseen. No real student data.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "gradeBand": "g1-2",
+          "minimumGrade": 1,
+          "maximumGrade": 2,
+          "profile": "experience",
+          "windowMs": 60000,
+          "bankVersion": "zh-sentence-fluency-original-v1",
+          "totalTrials": 1,
+          "itemLimit": 48,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "g1-fixed-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "phase": "test",
+              "gradeBand": "g1-2",
+              "bankVersion": "zh-sentence-fluency-original-v1",
+              "startedAtPerfMs": 1000,
+              "endedAtPerfMs": 61015,
+              "responseDurationMs": 60000,
+              "endReason": "deadline",
+              "interrupted": false,
+              "rows": [
+                {
+                  "itemId": "read-12-f11",
+                  "onsetMs": 0,
+                  "action": "judgment",
+                  "choice": true,
+                  "actionMs": 10000
+                },
+                {
+                  "itemId": "read-12-f05",
+                  "onsetMs": 10010,
+                  "action": "judgment",
+                  "choice": true,
+                  "actionMs": 20000
+                },
+                {
+                  "itemId": "read-12-f28",
+                  "onsetMs": 20030,
+                  "action": "skip",
+                  "choice": null,
+                  "actionMs": 32000
+                },
+                {
+                  "itemId": "read-12-f15",
+                  "onsetMs": 32020,
+                  "action": "unfinished",
+                  "choice": null,
+                  "actionMs": null
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "netCharactersPerMinute": -1,
+          "netSentencesPerMinute": 0,
+          "correctSentencesPerMinute": 1,
+          "errorRate": 0.5,
+          "effectiveSeconds": 60,
+          "correctCount": 1,
+          "errorCount": 1,
+          "answeredCount": 2,
+          "correctCharacterCount": 8,
+          "errorCharacterCount": 9,
+          "skippedCount": 1,
+          "unfinishedCount": 1,
+          "unreachedCount": 44
+        },
+        "qualityFlags": {
+          "interrupted": false,
+          "noJudgments": false,
+          "bankExhausted": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "gradeBand": "g1-2",
+          "minimumGrade": 1,
+          "maximumGrade": 2,
+          "profile": "experience",
+          "windowMs": 60000,
+          "bankVersion": "zh-sentence-fluency-original-v1",
+          "totalTrials": 1,
+          "itemLimit": 48,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "g1-fixed-golden",
+        "trials": []
+      },
+      "expectedError": "句子默读需要一份完整的限时段记录"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "gradeBand": "g1-2",
+          "minimumGrade": 1,
+          "maximumGrade": 2,
+          "profile": "experience",
+          "windowMs": 60000,
+          "bankVersion": "zh-sentence-fluency-original-v1",
+          "totalTrials": 1,
+          "itemLimit": 48,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "g1-fixed-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "phase": "test",
+              "gradeBand": "g1-2",
+              "bankVersion": "zh-sentence-fluency-original-v1",
+              "startedAtPerfMs": 1000,
+              "endedAtPerfMs": 61015,
+              "responseDurationMs": 60000,
+              "endReason": "deadline",
+              "interrupted": false,
+              "rows": [
+                {
+                  "itemId": "read-12-f11",
+                  "onsetMs": 0,
+                  "action": "unfinished",
+                  "choice": null,
+                  "actionMs": null
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "netCharactersPerMinute": null,
+          "netSentencesPerMinute": null,
+          "correctSentencesPerMinute": null,
+          "errorRate": null,
+          "effectiveSeconds": 60,
+          "correctCount": 0,
+          "errorCount": 0,
+          "answeredCount": 0,
+          "correctCharacterCount": 0,
+          "errorCharacterCount": 0,
+          "skippedCount": 0,
+          "unfinishedCount": 1,
+          "unreachedCount": 47
+        },
+        "qualityFlags": {
+          "interrupted": false,
+          "noJudgments": true,
+          "bankExhausted": false
+        }
+      }
+    }
+  ]
+}

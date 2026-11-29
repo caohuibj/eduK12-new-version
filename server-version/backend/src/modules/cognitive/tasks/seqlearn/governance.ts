@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'seqlearn',
+  taxonomy: {
+    label: "序列反应学习",
+    primary: "06.06",
+    secondary: [],
+    aliases: ["序列反应时", "SRT", "内隐序列学习"],
+    rationale: "比较重复规律与对照序列中的反应时并结合准确率，观察学习到的位置规律。",
+    metrics: ["srtPatternAdvantageMs", "accuracy"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '信号出现在四个格子之一，尽快按对应按键——位置规律藏在你的反应时间里。',
   plainAbilityHint: '从重复结构中隐性学习的速度变化',
   interactionFamily: 'keypad_sequence',

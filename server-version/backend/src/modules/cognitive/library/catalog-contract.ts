@@ -16,6 +16,7 @@
  *    DRAFT + RESEARCH_READY / PUBLISHED + RESEARCH_GRADE 均是合法状态组合）。
  *  - 本模块为 build-time 只读元数据：不得被 scorer / submit / runtime / hash 路径 import。
  */
+import type { CognitiveProfile } from '../cognitive.types'
 import type { ScientificMaturity } from '../../assessment-governance/scientific-maturity'
 
 /** 科学成熟度（与 DRAFT/PUBLISHED/RETIRED 产品发布状态完全独立）。 */
@@ -37,7 +38,32 @@ export type CognitiveInteractionFamily =
 
 export type CognitiveSensitivity = 'low' | 'moderate' | 'high'
 
+/** Directory metadata for finding a task; metric keys refer to its exact scoring identity. */
+export interface NativeTaxonomyMapping {
+  label: string
+  primary: string
+  secondary: readonly string[]
+  aliases: readonly string[]
+  rationale: string
+  metrics: readonly string[]
+}
+
+interface ReviewedVersionTaxonomy extends Partial<NativeTaxonomyMapping> {
+  /** Only these frozen config/profile pairs use the more specific classification. */
+  configOverrides?: readonly {
+    configVersions: readonly string[]
+    profiles: readonly CognitiveProfile[]
+    mapping: Partial<NativeTaxonomyMapping>
+  }[]
+}
+
+export interface NativeTaxonomyDeclaration extends NativeTaxonomyMapping {
+  /** Reviewed engine/scoring pairs. A null entry inherits the task-level mapping. */
+  reviewedVersions: Readonly<Record<string, ReviewedVersionTaxonomy | null>>
+}
+
 export interface CognitiveLibraryCatalogEntry {
+  taxonomy?: NativeTaxonomyDeclaration
   /** 身份键，必须与 cognitive registry 的 testType 一致（fake 禁止出现）。 */
   testType: string
   /** 面向学生/家长的教育化用途描述（产品语言，不使用科研构念术语）。 */

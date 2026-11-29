@@ -76,4 +76,11 @@ import { mazeRegistryEntryV11 as task73 } from '../tasks/maze/maze.registry'
 import { auditoryrtRegistryEntry as task74 } from '../tasks/auditoryrt/auditoryrt.registry'
 import { auditorynbackRegistryEntry as task75 } from '../tasks/auditorynback/auditorynback.registry'
 import { auditorynbackV11RegistryEntry as task76 } from '../tasks/auditorynback/auditorynback-v11.registry'
-export const cognitiveRunnerEntries = [task0, task1, task2, task3, task4, task5, task6, task7, task8, task9, task10, task11, task12, task13, task14, task15, task16, task17, task18, task19, task20, task21, task22, task23, task24, task25, task26, task27, task28, task29, task30, task31, task32, task33, task34, task35, task36, task37, task38, task39, task40, task41, task42, task43, task44, task45, task46, task47, task48, task49, task50, task51, task52, task53, task54, task55, task56, task57, task58, task59, task60, task61, task62, task63, task64, task65, task66, task67, task68, task69, task70, task71, task72, task73, task74, task75, task76]
+import { antRegistryEntry as task77 } from '../tasks/ant/ant.registry'
+import { choiceRtRegistryEntry as task78 } from '../tasks/choicert/task.registry'
+import { countingSpanEntry as task79 } from '../tasks/countingspan/countingspan.registry'
+import { enumerationRegistryEntry as task80 } from '../tasks/enumeration/enumeration.registry'
+import { mandarinPhonologyRunner as task81 } from '../tasks/mandarinphonology/task.registry'
+import { confidenceRegistryEntry as task82 } from '../tasks/perceptual-confidence/task.registry'
+import { readingRegistryEntry as task83 } from '../tasks/sentencereadingfluency/sentencereadingfluency.registry'
+export const cognitiveRunnerEntries = [task0, task1, task2, task3, task4, task5, task6, task7, task8, task9, task10, task11, task12, task13, task14, task15, task16, task17, task18, task19, task20, task21, task22, task23, task24, task25, task26, task27, task28, task29, task30, task31, task32, task33, task34, task35, task36, task37, task38, task39, task40, task41, task42, task43, task44, task45, task46, task47, task48, task49, task50, task51, task52, task53, task54, task55, task56, task57, task58, task59, task60, task61, task62, task63, task64, task65, task66, task67, task68, task69, task70, task71, task72, task73, task74, task75, task76, task77, task78, task79, task80, task81, task82, task83]

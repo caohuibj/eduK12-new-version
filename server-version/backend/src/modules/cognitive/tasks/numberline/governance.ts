@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'numberline',
+  taxonomy: {
+    label: "数轴定位估计",
+    primary: "11.03",
+    secondary: ["11.02"],
+    aliases: ["数字线估计", "数轴估计", "Number Line"],
+    rationale: "将指定数字定位到数轴，按位置误差及落入误差区间的比例描述数量估计。",
+    metrics: ["paePercent", "withinTenRate"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+      "1.1.0/1.1.0": null,
+    },
+  },
   educationalPurpose: '在这条数字线上，点出你心里那个数的位置，看看估计得有多准。',
   plainAbilityHint: '把数字放到数轴上的估计能力',
   interactionFamily: 'position_selection',

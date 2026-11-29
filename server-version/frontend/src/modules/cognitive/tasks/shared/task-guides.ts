@@ -3,6 +3,13 @@ export type TaskGuide = { steps: [string, string, string]; result: string }
 const guide = (see: string, decide: string, act: string, result: string): TaskGuide => ({ steps: [see, decide, act], result })
 
 export const cognitiveTaskGuides: Record<string, TaskGuide> = {
+  ant: guide('先看中央十字', '箭头出现后找正中间的一支', '中间箭头朝左就选左', '星号提示箭头可能出现的位置。作答方向由目标行中间的箭头决定。'),
+  'perceptual-confidence': guide('看左右两块图案', '选择有竖条纹的一边', '选出你有多确定', '先选位置，再报告这次判断的把握程度。'),
+  enumeration: guide('看一闪而过的白点', '等黑白花纹消失', '调整滑杆并确认点数', '如果刚才看到了五个白点，就把滑杆调到 5 再确认。'),
+  countingspan: guide('第一屏有三个圆', '第二屏有两个圆', '回忆时依次选 3、2', '每屏先报出圆的数量。到回忆时，按每屏出现的顺序回答。'),
+  mandarinphonology: guide('听清本题要比较什么', '听三个音节', '选择不同的那个', '例如本题比较开头，前两个音节开头相同、第三个不同，就选第三个。'),
+  sentencereadingfluency: guide('默读短句', '想一想它说得对不对', '选择对或错', '看完整句话再判断。限时从第一句正式题出现时开始。'),
+  choicert: guide('等待中央图形出现', '圆形对应 D', '选择 D', '先看本组有哪些选项。图形出现后，尽快选它对应的键位。'),
   reaction: guide('等待圆点', '圆点变绿', '立即反应', '绿色出现前保持不动；看到绿色后才点击或按键。'),
   memory: guide('看到 3 → 7 → 1', '按原顺序记住', '输入 3 → 7 → 1', '等数字全部消失，再按出现顺序输入。'),
   digitbackward: guide('看到 3 → 7 → 1', '把顺序倒过来', '输入 1 → 7 → 3', '从最后一个数字开始，一路倒回第一个数字。'),

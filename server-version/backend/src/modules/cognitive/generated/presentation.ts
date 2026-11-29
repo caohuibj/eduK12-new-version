@@ -56,4 +56,11 @@ import { participantPresentations as task53 } from '../tasks/cogest/participant-
 import { participantPresentations as task54 } from '../tasks/maze/participant-presentation'
 import { participantPresentations as task55 } from '../tasks/auditoryrt/participant-presentation'
 import { participantPresentations as task56 } from '../tasks/auditorynback/participant-presentation'
-export const cognitivePresentations = [...task0, ...task1, ...task2, ...task3, ...task4, ...task5, ...task6, ...task7, ...task8, ...task9, ...task10, ...task11, ...task12, ...task13, ...task14, ...task15, ...task16, ...task17, ...task18, ...task19, ...task20, ...task21, ...task22, ...task23, ...task24, ...task25, ...task26, ...task27, ...task28, ...task29, ...task30, ...task31, ...task32, ...task33, ...task34, ...task35, ...task36, ...task37, ...task38, ...task39, ...task40, ...task41, ...task42, ...task43, ...task44, ...task45, ...task46, ...task47, ...task48, ...task49, ...task50, ...task51, ...task52, ...task53, ...task54, ...task55, ...task56]
+import { participantPresentations as task57 } from '../tasks/ant/participant-presentation'
+import { participantPresentations as task58 } from '../tasks/choicert/participant-presentation'
+import { participantPresentations as task59 } from '../tasks/countingspan/participant-presentation'
+import { participantPresentations as task60 } from '../tasks/enumeration/participant-presentation'
+import { participantPresentations as task61 } from '../tasks/mandarinphonology/participant-presentation'
+import { participantPresentations as task62 } from '../tasks/perceptual-confidence/participant-presentation'
+import { participantPresentations as task63 } from '../tasks/sentencereadingfluency/participant-presentation'
+export const cognitivePresentations = [...task0, ...task1, ...task2, ...task3, ...task4, ...task5, ...task6, ...task7, ...task8, ...task9, ...task10, ...task11, ...task12, ...task13, ...task14, ...task15, ...task16, ...task17, ...task18, ...task19, ...task20, ...task21, ...task22, ...task23, ...task24, ...task25, ...task26, ...task27, ...task28, ...task29, ...task30, ...task31, ...task32, ...task33, ...task34, ...task35, ...task36, ...task37, ...task38, ...task39, ...task40, ...task41, ...task42, ...task43, ...task44, ...task45, ...task46, ...task47, ...task48, ...task49, ...task50, ...task51, ...task52, ...task53, ...task54, ...task55, ...task56, ...task57, ...task58, ...task59, ...task60, ...task61, ...task62, ...task63]

@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
     testType: 'stroop',
+    taxonomy: {
+      label: "色词干扰",
+      primary: "07.03",
+      secondary: [],
+      aliases: ["Stroop", "色词 Stroop", "斯特鲁普", "颜色词干扰"],
+      rationale: "在颜色与词义冲突时按任务规则作答，根据一致与冲突条件之差描述干扰控制。",
+      metrics: ["stroopEffectMs", "incongruentAccuracy"],
+      reviewedVersions: {
+        "1.0.0/1.0.0": null,
+        "1.0.0/1.1.0": null,
+      },
+    },
     educationalPurpose: '当颜色和文字含义"打架"时，快速说出正确的颜色。',
     plainAbilityHint: '冲突信息下的抗干扰表现',
     interactionFamily: 'button_choice',

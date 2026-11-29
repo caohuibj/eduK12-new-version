@@ -11,7 +11,7 @@ function fixture(){
   let record:any=null
   const user={id:'admin',platformRole:'SYSTEM_ADMIN',isActive:true,isFrozen:false,expiresAt:null}
   const db:any={user:{findUnique:vi.fn(async()=>user)},cognitiveTestConfig:{
-    findUnique:vi.fn(async()=>record),create:vi.fn(async({data})=>{record={id:'new-config',...data};return record}),
+    findMany:vi.fn(async()=>record ? [record] : []),create:vi.fn(async({data})=>{record={id:'new-config',...data};return record}),
   },assessmentManagementEvent:{create:vi.fn(async()=>({id:'audit'}))}}
   db.$transaction=vi.fn(async(fn:any)=>fn(db))
   return {db,user,set:(value:any)=>{record=value},get:()=>record}
@@ -41,6 +41,20 @@ describe('selected cognitive draft installation',()=>{
     const result=await installCognitiveConfigs(f.db,{schemaVersion:1,items:[{...identity,testType:'missing'},identity]},'admin')
     expect(result).toMatchObject({hasBlocked:true,rows:[{action:'BLOCKED',reasons:['CONFIG_SEED_NOT_REGISTERED']},{action:'CREATED_DRAFT'}]})
     expect(f.db.cognitiveTestConfig.create).toHaveBeenCalledTimes(1)
+  })
+  it('reads current state inside the write transaction even if an earlier preview proposed creation', async () => {
+    const f = fixture()
+    const plan = await planCognitiveConfigInstall(f.db, input, 'admin')
+    expect(plan.rows[0].action).toBe('CREATE_DRAFT')
+    f.db.$transaction.mockImplementationOnce(async (work: any) => {
+      f.set({ ...source, id: 'created-since-preview', status: 'PUBLISHED', accessPolicy: 'OPEN' })
+      return work(f.db)
+    })
+    const applied = await installCognitiveConfigs(f.db, input, 'admin')
+    expect(applied.rows[0]).toMatchObject({ action: 'ALREADY_PRESENT', configId: 'created-since-preview', status: 'PUBLISHED' })
+    expect(f.db.cognitiveTestConfig.findMany).toHaveBeenCalledTimes(2)
+    expect(f.db.cognitiveTestConfig.create).not.toHaveBeenCalled()
+    expect(f.db.assessmentManagementEvent.create).not.toHaveBeenCalled()
   })
   it('requires an active system administrator and an exact declared execution identity',async()=>{
     const f=fixture();f.user.isFrozen=true

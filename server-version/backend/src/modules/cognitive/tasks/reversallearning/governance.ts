@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
     testType: 'reversallearning',
+    taxonomy: {
+      label: "概率反转学习",
+      primary: "14.05",
+      secondary: ["14.04"],
+      aliases: ["反转学习", "逆转学习", "Reversal Learning"],
+      rationale: "学习带反馈的选项价值，在价值反转后重新调整，比较反转阶段正确率及反转代价。",
+      metrics: ["reversalAccuracy", "reversalCost"],
+      reviewedVersions: {
+        "1.0.0/1.0.0": null,
+        "1.1.0/1.0.0": null,
+      },
+    },
     educationalPurpose: '根据反馈学会哪边更"划算"，并在规则反转后重新学习。',
     plainAbilityHint: '根据反馈调整选择',
     interactionFamily: 'button_choice',

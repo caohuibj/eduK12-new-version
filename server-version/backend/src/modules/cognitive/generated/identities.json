@@ -403,9 +403,44 @@
       "scoringVersion": "1.1.0"
     },
     {
+      "testType": "ant",
+      "engineVersion": "2.0.0",
+      "scoringVersion": "2.0.0"
+    },
+    {
       "testType": "bart",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.1.0"
+    },
+    {
+      "testType": "choicert",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "countingspan",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "enumeration",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "mandarinphonology",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "perceptual-confidence",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "sentencereadingfluency",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
     }
   ],
   "runners": [
@@ -716,6 +751,34 @@
     {
       "testType": "auditorynback",
       "engineVersion": "1.1.0"
+    },
+    {
+      "testType": "ant",
+      "engineVersion": "2.0.0"
+    },
+    {
+      "testType": "choicert",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "countingspan",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "enumeration",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "mandarinphonology",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "perceptual-confidence",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "sentencereadingfluency",
+      "engineVersion": "1.0.0"
     }
   ]
 }
