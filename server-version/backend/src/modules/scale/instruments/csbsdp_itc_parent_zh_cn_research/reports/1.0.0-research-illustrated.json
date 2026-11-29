@@ -1,0 +1,260 @@
+{
+  "toolKey": "csbsdp_itc_parent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "1.0.0-us-age",
+  "version": "1.0.0-research-illustrated",
+  "title": "在开口说话之前怎样交流",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "csbsdp_itc_parent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "total"
+    ],
+    "scoreOrder": [
+      "total",
+      "social",
+      "speech",
+      "symbol",
+      "gaze",
+      "communicate",
+      "gesture",
+      "sounds",
+      "words",
+      "understand",
+      "object"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "total",
+        "scoreLabel": "整体沟通与象征行为",
+        "headline": "整体沟通与象征行为",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "csbsdp_itc_parent_zh_cn_research-original-us-v1",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "原始分0–57分，反映家长在日常生活中观察到的整体沟通与象征行为表现。较高表示观察到的相应表现更多。",
+        "bands": [
+          {
+            "key": "review",
+            "label": "原研究建议进一步了解",
+            "summary": "结合本次观察和实际生活中的困难，考虑与熟悉孩子的专业人员进一步讨论。",
+            "guidance": []
+          },
+          {
+            "key": "within",
+            "label": "未达到原研究关注界值",
+            "summary": "可继续在日常生活中观察；如有具体担忧，可直接与专业人员讨论。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "social",
+        "scoreLabel": "社会沟通",
+        "headline": "社会沟通",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "csbsdp_itc_parent_zh_cn_research-original-us-v1",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "原始分0–26分，反映家长在日常生活中观察到的社会沟通表现。较高表示观察到的相应表现更多。",
+        "bands": [
+          {
+            "key": "review",
+            "label": "原研究建议进一步了解",
+            "summary": "结合本次观察和实际生活中的困难，考虑与熟悉孩子的专业人员进一步讨论。",
+            "guidance": []
+          },
+          {
+            "key": "within",
+            "label": "未达到原研究关注界值",
+            "summary": "可继续在日常生活中观察；如有具体担忧，可直接与专业人员讨论。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "speech",
+        "scoreLabel": "言语表达",
+        "headline": "言语表达",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "csbsdp_itc_parent_zh_cn_research-original-us-v1",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "原始分0–14分，反映家长在日常生活中观察到的言语表达表现。较高表示观察到的相应表现更多。",
+        "bands": [
+          {
+            "key": "review",
+            "label": "原研究建议进一步了解",
+            "summary": "结合本次观察和实际生活中的困难，考虑与熟悉孩子的专业人员进一步讨论。",
+            "guidance": []
+          },
+          {
+            "key": "within",
+            "label": "未达到原研究关注界值",
+            "summary": "可继续在日常生活中观察；如有具体担忧，可直接与专业人员讨论。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "symbol",
+        "scoreLabel": "象征行为",
+        "headline": "象征行为",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "csbsdp_itc_parent_zh_cn_research-original-us-v1",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "原始分0–17分，反映家长在日常生活中观察到的象征行为表现。较高表示观察到的相应表现更多。",
+        "bands": [
+          {
+            "key": "review",
+            "label": "原研究建议进一步了解",
+            "summary": "结合本次观察和实际生活中的困难，考虑与熟悉孩子的专业人员进一步讨论。",
+            "guidance": []
+          },
+          {
+            "key": "within",
+            "label": "未达到原研究关注界值",
+            "summary": "可继续在日常生活中观察；如有具体担忧，可直接与专业人员讨论。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "gaze",
+        "scoreLabel": "情绪和目光",
+        "headline": "情绪和目光",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "原始分0–8分，反映家长在日常生活中观察到的情绪和目光表现。较高表示观察到的相应表现更多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "communicate",
+        "scoreLabel": "沟通行为",
+        "headline": "沟通行为",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "原始分0–8分，反映家长在日常生活中观察到的沟通行为表现。较高表示观察到的相应表现更多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "gesture",
+        "scoreLabel": "手势",
+        "headline": "手势",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "原始分0–10分，反映家长在日常生活中观察到的手势表现。较高表示观察到的相应表现更多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "sounds",
+        "scoreLabel": "声音",
+        "headline": "声音",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "原始分0–8分，反映家长在日常生活中观察到的声音表现。较高表示观察到的相应表现更多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "words",
+        "scoreLabel": "用词",
+        "headline": "用词",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "原始分0–6分，反映家长在日常生活中观察到的用词表现。较高表示观察到的相应表现更多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "understand",
+        "scoreLabel": "词义理解",
+        "headline": "词义理解",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "原始分0–6分，反映家长在日常生活中观察到的词义理解表现。较高表示观察到的相应表现更多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "object",
+        "scoreLabel": "使用物品",
+        "headline": "使用物品",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "原始分0–11分，反映家长在日常生活中观察到的使用物品表现。较高表示观察到的相应表现更多。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "原始分随月龄而变化。手势、目光属于较早出现的沟通表现。",
+      "美国6–24月龄切点须按月龄和维度对照；本项目尚无简体常模。此表只覆盖婴幼儿，学龄期非言语沟通仍是后续范围。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "scoreDerivedLabels": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

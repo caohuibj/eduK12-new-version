@@ -1,0 +1,163 @@
+{
+  "toolKey": "swyc_bpsc_parent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.0.0-us-age",
+  "referencePolicy": {
+    "type": "declared",
+    "selections": [
+      {
+        "scoreKey": "inflex",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "swyc_bpsc_parent_zh_cn_research-original-us-v1"
+      },
+      {
+        "scoreKey": "irrit",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "swyc_bpsc_parent_zh_cn_research-original-us-v1"
+      },
+      {
+        "scoreKey": "routine",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "swyc_bpsc_parent_zh_cn_research-original-us-v1"
+      }
+    ]
+  },
+  "references": [
+    {
+      "schemaVersion": 1,
+      "instrumentType": "scale",
+      "instrumentKey": "swyc_bpsc_parent_zh_cn_research",
+      "referenceVersion": "swyc_bpsc_parent_zh_cn_research-original-us-v1",
+      "status": "ACTIVE",
+      "entries": [
+        {
+          "scoreKey": "inflex",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，1–17月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 1,
+              "maxAgeMonthsExclusive": 18,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "SWYC Scoring Cheat Sheet and Comprehensive Scoring Chart, The Survey of Well-being of Young Children.",
+            "url": "https://www.teamupcenter.org/score-the-swyc/",
+            "publicationYear": 2018
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "within",
+                "label": "低于原研究关注界值",
+                "minInclusive": 0,
+                "maxInclusive": 2
+              },
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 3,
+                "maxInclusive": 8
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "irrit",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，1–17月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 1,
+              "maxAgeMonthsExclusive": 18,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "SWYC Scoring Cheat Sheet and Comprehensive Scoring Chart, The Survey of Well-being of Young Children.",
+            "url": "https://www.teamupcenter.org/score-the-swyc/",
+            "publicationYear": 2018
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "within",
+                "label": "低于原研究关注界值",
+                "minInclusive": 0,
+                "maxInclusive": 2
+              },
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 3,
+                "maxInclusive": 8
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "routine",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，1–17月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 1,
+              "maxAgeMonthsExclusive": 18,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "SWYC Scoring Cheat Sheet and Comprehensive Scoring Chart, The Survey of Well-being of Young Children.",
+            "url": "https://www.teamupcenter.org/score-the-swyc/",
+            "publicationYear": 2018
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "within",
+                "label": "低于原研究关注界值",
+                "minInclusive": 0,
+                "maxInclusive": 2
+              },
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 3,
+                "maxInclusive": 8
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        }
+      ]
+    }
+  ]
+}

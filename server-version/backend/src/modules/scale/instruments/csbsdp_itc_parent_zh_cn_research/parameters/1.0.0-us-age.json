@@ -1,0 +1,3234 @@
+{
+  "toolKey": "csbsdp_itc_parent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.0.0-us-age",
+  "referencePolicy": {
+    "type": "declared",
+    "selections": [
+      {
+        "scoreKey": "social",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "csbsdp_itc_parent_zh_cn_research-original-us-v1"
+      },
+      {
+        "scoreKey": "speech",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "csbsdp_itc_parent_zh_cn_research-original-us-v1"
+      },
+      {
+        "scoreKey": "symbol",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "csbsdp_itc_parent_zh_cn_research-original-us-v1"
+      },
+      {
+        "scoreKey": "total",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "csbsdp_itc_parent_zh_cn_research-original-us-v1"
+      }
+    ]
+  },
+  "references": [
+    {
+      "schemaVersion": 1,
+      "instrumentType": "scale",
+      "instrumentKey": "csbsdp_itc_parent_zh_cn_research",
+      "referenceVersion": "csbsdp_itc_parent_zh_cn_research-original-us-v1",
+      "status": "ACTIVE",
+      "entries": [
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，6–6月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 6,
+              "maxAgeMonthsExclusive": 7,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 7
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 8,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，7–7月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 7,
+              "maxAgeMonthsExclusive": 8,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 7
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 8,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，8–8月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 8,
+              "maxAgeMonthsExclusive": 9,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 7
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 8,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，9–9月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 9,
+              "maxAgeMonthsExclusive": 10,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 8
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 9,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，10–10月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 10,
+              "maxAgeMonthsExclusive": 11,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 11
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 12,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，11–11月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 11,
+              "maxAgeMonthsExclusive": 12,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 12
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 13,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，12–12月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 12,
+              "maxAgeMonthsExclusive": 13,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 13
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 14,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，13–13月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 13,
+              "maxAgeMonthsExclusive": 14,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 14
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 15,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，14–14月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 14,
+              "maxAgeMonthsExclusive": 15,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 15
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 16,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，15–15月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 15,
+              "maxAgeMonthsExclusive": 16,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 17
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 18,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，16–16月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 16,
+              "maxAgeMonthsExclusive": 17,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 17
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 18,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，17–17月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 17,
+              "maxAgeMonthsExclusive": 18,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 17
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 18,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，18–18月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 18,
+              "maxAgeMonthsExclusive": 19,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 17
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 18,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，19–19月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 19,
+              "maxAgeMonthsExclusive": 20,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 17
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 18,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，20–20月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 20,
+              "maxAgeMonthsExclusive": 21,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 18
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 19,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，21–21月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 21,
+              "maxAgeMonthsExclusive": 22,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 18
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 19,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，22–22月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 22,
+              "maxAgeMonthsExclusive": 23,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 18
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 19,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，23–23月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 23,
+              "maxAgeMonthsExclusive": 24,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 18
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 19,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "social",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，24–24月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 24,
+              "maxAgeMonthsExclusive": 25,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 18
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 19,
+                "maxInclusive": 26
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，6–6月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 6,
+              "maxAgeMonthsExclusive": 7,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 1
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 2,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，7–7月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 7,
+              "maxAgeMonthsExclusive": 8,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 1
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 2,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，8–8月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 8,
+              "maxAgeMonthsExclusive": 9,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 3
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 4,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，9–9月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 9,
+              "maxAgeMonthsExclusive": 10,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 3
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 4,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，10–10月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 10,
+              "maxAgeMonthsExclusive": 11,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 4
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 5,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，11–11月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 11,
+              "maxAgeMonthsExclusive": 12,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 4
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 5,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，12–12月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 12,
+              "maxAgeMonthsExclusive": 13,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 5
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 6,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，13–13月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 13,
+              "maxAgeMonthsExclusive": 14,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 5
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 6,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，14–14月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 14,
+              "maxAgeMonthsExclusive": 15,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 6
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 7,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，15–15月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 15,
+              "maxAgeMonthsExclusive": 16,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 6
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 7,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，16–16月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 16,
+              "maxAgeMonthsExclusive": 17,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 6
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 7,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，17–17月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 17,
+              "maxAgeMonthsExclusive": 18,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 6
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 7,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，18–18月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 18,
+              "maxAgeMonthsExclusive": 19,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 7
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 8,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，19–19月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 19,
+              "maxAgeMonthsExclusive": 20,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 7
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 8,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，20–20月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 20,
+              "maxAgeMonthsExclusive": 21,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 7
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 8,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，21–21月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 21,
+              "maxAgeMonthsExclusive": 22,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 8
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 9,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，22–22月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 22,
+              "maxAgeMonthsExclusive": 23,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 8
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 9,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，23–23月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 23,
+              "maxAgeMonthsExclusive": 24,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 8
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 9,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "speech",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，24–24月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 24,
+              "maxAgeMonthsExclusive": 25,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 8
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 9,
+                "maxInclusive": 14
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，6–6月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 6,
+              "maxAgeMonthsExclusive": 7,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 2
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 3,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，7–7月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 7,
+              "maxAgeMonthsExclusive": 8,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 2
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 3,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，8–8月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 8,
+              "maxAgeMonthsExclusive": 9,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 3
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 4,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，9–9月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 9,
+              "maxAgeMonthsExclusive": 10,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 3
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 4,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，10–10月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 10,
+              "maxAgeMonthsExclusive": 11,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 4
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 5,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，11–11月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 11,
+              "maxAgeMonthsExclusive": 12,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 5
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 6,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，12–12月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 12,
+              "maxAgeMonthsExclusive": 13,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 6
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 7,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，13–13月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 13,
+              "maxAgeMonthsExclusive": 14,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 7
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 8,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，14–14月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 14,
+              "maxAgeMonthsExclusive": 15,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 8
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 9,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，15–15月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 15,
+              "maxAgeMonthsExclusive": 16,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 9
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 10,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，16–16月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 16,
+              "maxAgeMonthsExclusive": 17,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 10
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 11,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，17–17月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 17,
+              "maxAgeMonthsExclusive": 18,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 10
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 11,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，18–18月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 18,
+              "maxAgeMonthsExclusive": 19,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 10
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 11,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，19–19月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 19,
+              "maxAgeMonthsExclusive": 20,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 10
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 11,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，20–20月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 20,
+              "maxAgeMonthsExclusive": 21,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 11
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 12,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，21–21月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 21,
+              "maxAgeMonthsExclusive": 22,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 11
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 12,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，22–22月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 22,
+              "maxAgeMonthsExclusive": 23,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 11
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 12,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，23–23月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 23,
+              "maxAgeMonthsExclusive": 24,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 12
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 13,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "symbol",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，24–24月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 24,
+              "maxAgeMonthsExclusive": 25,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 12
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 13,
+                "maxInclusive": 17
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，6–6月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 6,
+              "maxAgeMonthsExclusive": 7,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 12
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 13,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，7–7月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 7,
+              "maxAgeMonthsExclusive": 8,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 13
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 14,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，8–8月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 8,
+              "maxAgeMonthsExclusive": 9,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 15
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 16,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，9–9月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 9,
+              "maxAgeMonthsExclusive": 10,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 17
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 18,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，10–10月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 10,
+              "maxAgeMonthsExclusive": 11,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 22
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 23,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，11–11月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 11,
+              "maxAgeMonthsExclusive": 12,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 24
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 25,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，12–12月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 12,
+              "maxAgeMonthsExclusive": 13,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 27
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 28,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，13–13月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 13,
+              "maxAgeMonthsExclusive": 14,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 28
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 29,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，14–14月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 14,
+              "maxAgeMonthsExclusive": 15,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 32
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 33,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，15–15月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 15,
+              "maxAgeMonthsExclusive": 16,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 34
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 35,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，16–16月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 16,
+              "maxAgeMonthsExclusive": 17,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 35
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 36,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，17–17月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 17,
+              "maxAgeMonthsExclusive": 18,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 36
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 37,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，18–18月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 18,
+              "maxAgeMonthsExclusive": 19,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 37
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 38,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，19–19月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 19,
+              "maxAgeMonthsExclusive": 20,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 37
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 38,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，20–20月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 20,
+              "maxAgeMonthsExclusive": 21,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 38
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 39,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，21–21月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 21,
+              "maxAgeMonthsExclusive": 22,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 39
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 40,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，22–22月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 22,
+              "maxAgeMonthsExclusive": 23,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 39
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 40,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，23–23月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 23,
+              "maxAgeMonthsExclusive": 24,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 41
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 42,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        },
+        {
+          "scoreKey": "total",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国开发研究参考，24–24月龄，照顾者填写。",
+            "match": {
+              "minAgeMonthsInclusive": 24,
+              "maxAgeMonthsExclusive": 25,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Wetherby & Prizant (2001). CSBS DP Infant–Toddler Checklist: Scoring and Cutoffs, p.7.",
+            "url": "https://firstwords.fsu.edu/pdf/Checklist_Scoring_Cutoffs.pdf",
+            "publicationYear": 2001
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "review",
+                "label": "原研究建议进一步了解",
+                "minInclusive": 0,
+                "maxInclusive": 41
+              },
+              {
+                "key": "within",
+                "label": "处于原研究预期范围",
+                "minInclusive": 42,
+                "maxInclusive": 57
+              }
+            ]
+          },
+          "limitations": [
+            "界值只对应原研究的年龄及人群。中国大陆简体工作稿尚无本地常模；筛查需结合观察和进一步评估。"
+          ]
+        }
+      ]
+    }
+  ]
+}

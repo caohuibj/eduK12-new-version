@@ -1,0 +1,80 @@
+{
+  "toolKey": "goberis_prag45_parent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "孩子会怎样表达不同的意思",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "goberis_prag45_parent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "complex"
+    ],
+    "scoreOrder": [
+      "complex"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "complex",
+        "scoreLabel": "使用较长句表达的项目比例",
+        "headline": "使用较长句表达的项目比例",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "45项中，通常能用四个或更多词组成的句子来表达的项目所占百分比。较高表示用较长句完成的语用活动较多。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "四个词的界定受语言和分词方式影响，跨语言比较前需统一编码。",
+      "说谎、表达不同意见等在这里指一种沟通能力，不作行为好坏的评价。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

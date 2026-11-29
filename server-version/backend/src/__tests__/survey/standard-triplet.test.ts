@@ -11,7 +11,9 @@ describe('three independent versions and real synthetic scoring/report computati
  it.each(ready.map(s=>[s.identity.instrumentKey,s.identity.instrumentVersion]))('composes %s at %s without legacy deployment/rights gates',(key,version)=>{const p=parts(key,version),t=composeTriplet(key,p);expect(t.blockers).toEqual([]);expect(t.reference.metadata.content).toBeTruthy()})
  it('retains chemistry R1.1.0 unchanged while the new R matches the same four-band parameters',()=>{
   const key='teacher_subject_liking_chemistry_zh_cn',p=parts(key,'1.0.0')
-  const reports=registeredParts(key).filter(part=>part.axis==='REPORT'&&part.payload!==null)
+  const reports=registeredParts(key).filter(part=>
+    part.axis==='REPORT' && part.payload!==null && part.sourceVersion===p.CONTENT.sourceVersion
+  )
   expect(reports.map(report=>report.version).sort()).toEqual(['1.1.0','1.1.1'])
   const previous=reports.find(report=>report.version==='1.1.0')!,original=canonicalHash(previous.payload)
   expect(p.REPORT.version).toBe('1.1.1')

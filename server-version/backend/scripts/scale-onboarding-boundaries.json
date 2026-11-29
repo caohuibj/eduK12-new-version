@@ -51,6 +51,14 @@
       "sha256": "dbbb40c251c517efea2996c933d5f5f0c6d87ee37a11b61ad2cb20e1b13af414",
       "exportName": "pvqRrCenteredScorer",
       "instrumentSource": "src/modules/scale/instruments/pvq_rr57_male_zh_cn/1.0.0/instrument.ts"
+    },
+    {
+      "key": "promis.pediatric.pain8a.v2",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/promis-pediatric-pain8a-v2-scorer.ts",
+      "sha256": "f573f671ad9009610cc516d5a5edccd1e523cc9b6373d060732de70f5d336276",
+      "exportName": "promisPediatricPain8aScorer",
+      "instrumentSource": "src/modules/scale/instruments/promis_ped_pain8a_v2_zh_cn_research/1.0.0/instrument.ts"
     }
   ]
 }

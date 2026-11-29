@@ -1564,6 +1564,31 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/cfsr12_zh_cn_research/1.0.1/source.json"
     },
     {
+      "aliases": [
+        "CHEXI",
+        "Childhood Executive Functioning Inventory"
+      ],
+      "population": [
+        "学龄前",
+        "小学",
+        "未成年人"
+      ],
+      "respondent": [
+        "教师评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "chexi24_teacher_zh_cn_research",
+      "version": "1.0.0",
+      "title": "儿童执行功能量表（CHEXI，教师评定24题）",
+      "leafId": "cog.wm",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/chexi24_teacher_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://chexi.se/onewebmedia/Child%20Executive%20Functioning%20Inventory_SimplifiedChinese.pdf"
+    },
+    {
       "key": "chime_s24_zh_cn_research",
       "version": "1.0.1",
       "title": "正念体验综合问卷短版（CHIME-S，24题中文工作稿）",
@@ -4353,6 +4378,30 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/csacs9_zh_cn/1.0.1/source.json"
     },
     {
+      "aliases": [
+        "CSBS DP ITC",
+        "Communication and Symbolic Behavior Scales Developmental Profile: Infant-Toddler Checklist"
+      ],
+      "population": [
+        "婴幼儿",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "csbsdp_itc_parent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "婴幼儿沟通与象征行为检核表（CSBS DP，24题及家长关注项）",
+      "leafId": "lang.non",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/csbsdp_itc_parent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://firstwords.fsu.edu/pdf/CSBSDPI-TChcklstChina.pdf"
+    },
+    {
       "key": "cshq_ch_r2025_caregiver_zh_cn_paper_scores",
       "version": "1.0.0",
       "title": "CSHQ-CH-R 2025 照护者版｜已评分记录转录",
@@ -5741,6 +5790,91 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/fs8_en/1.0.0/source.json"
     },
     {
+      "aliases": [
+        "5-15R-L",
+        "Five-to-Fifteen Revised, Parent Questionnaire"
+      ],
+      "population": [
+        "学龄前",
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "ftfr_language_parent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "5-15R 语言与沟通领域（家长版，21题及生活影响）",
+      "leafId": "lang.rec",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/ftfr_language_parent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://5-15.org/pdf/515_en-GB.pdf",
+      "relatedLeafIds": [
+        "lang.exp",
+        "lang.prag"
+      ]
+    },
+    {
+      "aliases": [
+        "5-15R-M",
+        "Five-to-Fifteen Revised, Parent Questionnaire"
+      ],
+      "population": [
+        "学龄前",
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "ftfr_memory_parent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "5-15R 记忆领域（家长版，11题及生活影响）",
+      "leafId": "cog.mem",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/ftfr_memory_parent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://5-15.org/pdf/515_en-GB.pdf"
+    },
+    {
+      "aliases": [
+        "5-15R-S",
+        "Five-to-Fifteen Revised, Parent Questionnaire"
+      ],
+      "population": [
+        "学龄前",
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "ftfr_social_parent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "5-15R 社交技能领域（家长版，27题及生活影响）",
+      "leafId": "lang.non",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/ftfr_social_parent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://5-15.org/pdf/515_en-GB.pdf"
+    },
+    {
       "key": "gad7_zh_cn_research",
       "version": "1.1.0",
       "title": "广泛性焦虑量表（GAD-7，简体中文研究工作译稿）（中文研究译稿）",
@@ -5830,6 +5964,62 @@
       "leafId": "self.mot",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/gms18_zh_cn_research/1.0.0/source.json",
       "sourceUrl": "https://www.lrcs.uqam.ca/wp-content/uploads/2023/02/GMS-anglais-18-items.pdf"
+    },
+    {
+      "aliases": [
+        "GO4KIDDS",
+        "GO4KIDDS Brief Adaptive Scale"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "go4kidds8_zh_cn_research",
+      "version": "1.0.0",
+      "title": "GO4KIDDS 简式适应行为量表（照顾者8题）",
+      "leafId": "dev.adapt",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/go4kidds8_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://yorkspace.library.yorku.ca/server/api/core/bitstreams/6f6434dd-59c3-467b-b52a-5cede075edad/content",
+      "relatedLeafIds": [
+        "lang.rec",
+        "lang.exp"
+      ]
+    },
+    {
+      "aliases": [
+        "Pragmatics Checklist",
+        "Pragmatics Checklist (Goberis)"
+      ],
+      "population": [
+        "婴幼儿",
+        "学龄前",
+        "小学",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "goberis_prag45_parent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "儿童语用能力检核表（Goberis，照顾者45项）",
+      "leafId": "lang.prag",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/goberis_prag45_parent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.colorado.edu/center/oddace/sites/default/files/attached-files/pragmatics_checklist_portrait.pdf"
     },
     {
       "key": "grit_s_zh_cn",
@@ -8178,6 +8368,56 @@
       "sourceUrl": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.00758/full"
     },
     {
+      "aliases": [
+        "PedsQL 4.0",
+        "Pediatric Quality of Life Inventory 4.0 Generic Core Scales"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "pedsql40_parent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "PedsQL 4.0 通用核心量表（8–12岁家长代理版，23题）",
+      "leafId": "health.qol",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/pedsql40_parent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://repository.niddk.nih.gov/media/studies/logic/Forms/Boster_Sarcopenia/QL08P%20English%20Peds%20QL%20Parent%20Report%20for%20Children%20Ages%208-12.pdf"
+    },
+    {
+      "aliases": [
+        "PedsQL 4.0",
+        "Pediatric Quality of Life Inventory 4.0 Generic Core Scales"
+      ],
+      "population": [
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "pedsql40_teen_zh_cn_research",
+      "version": "1.0.0",
+      "title": "PedsQL 4.0 通用核心量表（13–18岁青少年自评版，23题）",
+      "leafId": "health.qol",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/pedsql40_teen_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://repository.niddk.nih.gov/media/studies/logic/Forms/QL13C_TeenReport.pdf"
+    },
+    {
       "key": "phq4_zh_cn_research",
       "version": "1.0.0",
       "title": "超简抑郁焦虑筛查量表（PHQ-4） — 中文研究工作译稿",
@@ -8270,6 +8510,32 @@
       "contentLocale": "zh-CN",
       "targetLocale": "zh-CN",
       "sourceUrl": "https://piqinfo.ch/wp-content/uploads/2024/02/PIQ-Chinese_2024.pdf"
+    },
+    {
+      "aliases": [
+        "PROMIS PI 8a",
+        "PROMIS Pediatric Short Form v2.0 – Pain Interference 8a"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "promis_ped_pain8a_v2_zh_cn_research",
+      "version": "1.0.0",
+      "title": "PROMIS 儿科疼痛干扰短表（v2.0 8a，本人8题）",
+      "leafId": "health.pain",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/promis_ped_pain8a_v2_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://phenx-portal.s3.amazonaws.com/public/phenx-content/workingGrops/SCD_Pain/Outreach/SRSP/05b_Pain_Interference_Child.pdf"
     },
     {
       "key": "pss10_zh_cn",
@@ -10065,6 +10331,58 @@
       "sourceUrl": "https://eddiener.com/wp-content/uploads/2024/10/SPANE-Scale.pdf"
     },
     {
+      "aliases": [
+        "SPM-HKC",
+        "Sensory Processing Measure – Hong Kong Chinese"
+      ],
+      "population": [
+        "学龄前",
+        "小学",
+        "初中",
+        "未成年人"
+      ],
+      "respondent": [
+        "教师评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "spmhkc_class_zh_cn_research",
+      "version": "1.0.0",
+      "title": "感觉处理量表香港中文版（主要课堂表，71题）",
+      "leafId": "motor.sense",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/spmhkc_class_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://theses.lib.polyu.edu.hk/bitstream/200/7242/1/b26527698.pdf"
+    },
+    {
+      "aliases": [
+        "SPM-HKC",
+        "Sensory Processing Measure – Hong Kong Chinese"
+      ],
+      "population": [
+        "学龄前",
+        "小学",
+        "初中",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "spmhkc_home_zh_cn_research",
+      "version": "1.0.0",
+      "title": "感觉处理量表香港中文版（家庭表，79题）",
+      "leafId": "motor.sense",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/spmhkc_home_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://theses.lib.polyu.edu.hk/bitstream/200/7242/1/b26527698.pdf"
+    },
+    {
       "key": "srlo44_zh_cn_research",
       "version": "1.0.0",
       "title": "在线学习自我调节问卷（SRL-O44，独立中文研究工作稿）",
@@ -10298,6 +10616,344 @@
       "contentLocale": "zh-CN",
       "targetLocale": "zh-CN",
       "sourceUrl": "https://labs.psychology.illinois.edu/~ediener/Documents/SWLS_Chinese.pdf"
+    },
+    {
+      "aliases": [
+        "BPSC",
+        "Baby Pediatric Symptom Checklist"
+      ],
+      "population": [
+        "婴幼儿",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_bpsc_parent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 婴儿行为症状检查表（BPSC，12题）",
+      "leafId": "dev.soc",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_bpsc_parent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.tuftsmedicine.org/sites/default/files/2024-01/scoring-cheat-sheet-v2.pdf"
+    },
+    {
+      "aliases": [
+        "SWYC-M",
+        "Survey of Well-being of Young Children – Developmental Milestones"
+      ],
+      "population": [
+        "婴幼儿",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_milestones_12m_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 发展里程碑（12月龄表）",
+      "leafId": "dev.mile",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_milestones_12m_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.teamupcenter.org/swyc-translations/"
+    },
+    {
+      "aliases": [
+        "SWYC-M",
+        "Survey of Well-being of Young Children – Developmental Milestones"
+      ],
+      "population": [
+        "婴幼儿",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_milestones_15m_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 发展里程碑（15月龄表）",
+      "leafId": "dev.mile",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_milestones_15m_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.teamupcenter.org/swyc-translations/"
+    },
+    {
+      "aliases": [
+        "SWYC-M",
+        "Survey of Well-being of Young Children – Developmental Milestones"
+      ],
+      "population": [
+        "婴幼儿",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_milestones_18m_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 发展里程碑（18月龄表）",
+      "leafId": "dev.mile",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_milestones_18m_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.teamupcenter.org/swyc-translations/"
+    },
+    {
+      "aliases": [
+        "SWYC-M",
+        "Survey of Well-being of Young Children – Developmental Milestones"
+      ],
+      "population": [
+        "婴幼儿",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_milestones_24m_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 发展里程碑（24月龄表）",
+      "leafId": "dev.mile",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_milestones_24m_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.teamupcenter.org/swyc-translations/"
+    },
+    {
+      "aliases": [
+        "SWYC-M",
+        "Survey of Well-being of Young Children – Developmental Milestones"
+      ],
+      "population": [
+        "婴幼儿",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_milestones_2m_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 发展里程碑（2月龄表）",
+      "leafId": "dev.mile",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_milestones_2m_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.teamupcenter.org/swyc-translations/"
+    },
+    {
+      "aliases": [
+        "SWYC-M",
+        "Survey of Well-being of Young Children – Developmental Milestones"
+      ],
+      "population": [
+        "婴幼儿",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_milestones_30m_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 发展里程碑（30月龄表）",
+      "leafId": "dev.mile",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_milestones_30m_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.teamupcenter.org/swyc-translations/"
+    },
+    {
+      "aliases": [
+        "SWYC-M",
+        "Survey of Well-being of Young Children – Developmental Milestones"
+      ],
+      "population": [
+        "婴幼儿",
+        "学龄前",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_milestones_36m_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 发展里程碑（36月龄表）",
+      "leafId": "dev.mile",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_milestones_36m_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.teamupcenter.org/swyc-translations/"
+    },
+    {
+      "aliases": [
+        "SWYC-M",
+        "Survey of Well-being of Young Children – Developmental Milestones"
+      ],
+      "population": [
+        "学龄前",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_milestones_48m_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 发展里程碑（48月龄表）",
+      "leafId": "dev.mile",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_milestones_48m_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.teamupcenter.org/swyc-translations/"
+    },
+    {
+      "aliases": [
+        "SWYC-M",
+        "Survey of Well-being of Young Children – Developmental Milestones"
+      ],
+      "population": [
+        "婴幼儿",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_milestones_4m_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 发展里程碑（4月龄表）",
+      "leafId": "dev.mile",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_milestones_4m_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.teamupcenter.org/swyc-translations/"
+    },
+    {
+      "aliases": [
+        "SWYC-M",
+        "Survey of Well-being of Young Children – Developmental Milestones"
+      ],
+      "population": [
+        "学龄前",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_milestones_60m_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 发展里程碑（60月龄表）",
+      "leafId": "dev.mile",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_milestones_60m_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.teamupcenter.org/swyc-translations/"
+    },
+    {
+      "aliases": [
+        "SWYC-M",
+        "Survey of Well-being of Young Children – Developmental Milestones"
+      ],
+      "population": [
+        "婴幼儿",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_milestones_6m_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 发展里程碑（6月龄表）",
+      "leafId": "dev.mile",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_milestones_6m_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.teamupcenter.org/swyc-translations/"
+    },
+    {
+      "aliases": [
+        "SWYC-M",
+        "Survey of Well-being of Young Children – Developmental Milestones"
+      ],
+      "population": [
+        "婴幼儿",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_milestones_9m_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 发展里程碑（9月龄表）",
+      "leafId": "dev.mile",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_milestones_9m_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.teamupcenter.org/swyc-translations/"
+    },
+    {
+      "aliases": [
+        "PPSC",
+        "Preschool Pediatric Symptom Checklist"
+      ],
+      "population": [
+        "婴幼儿",
+        "学龄前",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "swyc_ppsc_parent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SWYC 学龄前行为症状检查表（PPSC，18题）",
+      "leafId": "dev.soc",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/swyc_ppsc_parent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.tuftsmedicine.org/sites/default/files/2024-01/scoring-cheat-sheet-v2.pdf"
     },
     {
       "key": "talis2018_classroom_disruption_zh_cn",
@@ -12136,6 +12792,32 @@
       "leafId": "career.id",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/visa26_song_zh_cn_research/1.0.0/source.json",
       "sourceUrl": "https://www.techscience.com/jpa/v36n4/68682/html"
+    },
+    {
+      "aliases": [
+        "W-ADL",
+        "Waisman Activities of Daily Living Scale"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "wadl17_zh_cn_research",
+      "version": "1.0.0",
+      "title": "Waisman 日常生活活动量表（W-ADL，照顾者17题）",
+      "leafId": "dev.adl",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/wadl17_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://family.waisman.wisc.edu/wp-content/uploads/sites/679/2019/06/W-ADL.pdf"
     },
     {
       "key": "who5",
