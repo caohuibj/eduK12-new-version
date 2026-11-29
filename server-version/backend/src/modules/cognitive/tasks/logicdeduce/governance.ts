@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'logicdeduce',
+  taxonomy: {
+    label: "多条件逻辑推断",
+    primary: "08.02",
+    secondary: [],
+    aliases: ["逻辑演绎", "演绎推理", "逻辑推断"],
+    rationale: "根据题面给定的条件推出满足约束的选项，以正确率描述推断。",
+    metrics: ["accuracy"],
+    reviewedVersions: {
+      "1.0.0/1.0.0": null,
+      "2.0.0/2.0.0": null,
+    },
+  },
   educationalPurpose: '读懂题目的每个条件，逐步推出答案。',
   plainAbilityHint: '用逻辑条件做推理',
   interactionFamily: 'multi_option_selection',

@@ -5,6 +5,8 @@ import { requireRecentAdminKey } from '../../admin-permissions/guards'
 import { success, error } from '../../../utils/response'
 import { BAD_REQUEST, CognitiveServiceError } from '../cognitive.errors'
 import { cognitiveSeeds } from '../generated/seeds'
+import { resolveNativeTaxonomy } from '../library/native-taxonomy'
+import { getCognitiveConstruct, getCognitiveDomain } from '../library/taxonomy'
 import { reportMetaSchema } from '../schemas/report-meta'
 import { getCognitiveRegistryEntry } from '../cognitive.registry'
 import { isCognitiveNewAdmissionEnabled } from '../product-eligibility'
@@ -41,12 +43,27 @@ const handle = (work: (req: Request) => Promise<unknown>) => async (req: Request
 
 function intakeRow(candidate: CognitiveInstallIdentity, plan: CognitiveInstallRow, report: unknown, existingName?: string) {
   const entry = getCognitiveRegistryEntry(candidate.testType, candidate.engineVersion, candidate.scoringVersion)
+  const mapping = resolveNativeTaxonomy(candidate.testType, candidate.engineVersion, candidate.scoringVersion)
+  const construct = mapping && getCognitiveConstruct(mapping.primary)
+  const domain = mapping && getCognitiveDomain(mapping.primary.split('.')[0])
+  const taxonomy = mapping && construct && domain ? {
+    label: mapping.label,
+    primaryPath: domain.label + ' → ' + construct.label,
+    aliases: [...new Set([...mapping.aliases, ...construct.aliases])],
+  } : undefined
   const selectedReport = reportMetaSchema.safeParse(report)
   return {
     ...candidate,
+    taxonomy,
     name: entry?.name ?? existingName ?? candidate.testType,
     reportVersion: selectedReport.success ? selectedReport.data.reportVersion : entry?.reportDefinitionVersion ?? null,
-    profiles: Object.values(entry?.profiles ?? {}).map(profile => ({ key: profile.profile, estimatedMinutes: profile.estimatedMinutes })),
+    profiles: Object.values(entry?.profiles ?? {}).map(profile => {
+      const exact = resolveNativeTaxonomy(candidate.testType, candidate.engineVersion, candidate.scoringVersion, candidate.configVersion, profile.profile)
+      const classification = exact && exact !== mapping
+        ? [exact.primary, ...exact.secondary].map(key => getCognitiveConstruct(key)!.label).join('、')
+        : undefined
+      return { key: profile.profile, estimatedMinutes: profile.estimatedMinutes, classification }
+    }),
     reportMetrics: Object.values(entry?.metricDefinitions ?? {}).filter(metric => metric.role !== 'research_only').map(metric => metric.label),
     plan,
   }

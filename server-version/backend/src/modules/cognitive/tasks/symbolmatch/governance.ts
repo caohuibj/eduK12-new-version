@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'symbolmatch',
+  taxonomy: {
+    label: "符号数字匹配",
+    primary: "04.04",
+    secondary: [],
+    aliases: ["符号数字配对", "符号匹配", "Symbol Digit Matching"],
+    rationale: "依照图例完成符号与数字的快速配对，以正确率和用时描述匹配速度。",
+    metrics: ["medianRtMs", "accuracy"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '照着图例，尽快找出符号对应的数字。',
   plainAbilityHint: '查表配对的速度与准确',
   interactionFamily: 'button_choice',

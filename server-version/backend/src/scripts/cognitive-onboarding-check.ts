@@ -167,9 +167,12 @@ async function main() {
     const { resolveParticipantPresentation } = await import(
       '../modules/cognitive/participant-presentation'
     )
+    const { resolveNativeTaxonomy, listNativeTaxonomyConfigOverrides } = await import('../modules/cognitive/library/native-taxonomy')
+    const { catalogTaxonomyIssues, catalogConfigTaxonomyIssues } = await import('../modules/cognitive/onboarding/taxonomy')
     const { validateExecutableFixtures } = await import(
       '../modules/cognitive/onboarding/fixtures'
     )
+    const taxonomyOverrides = listNativeTaxonomyConfigOverrides()
     for (const selected of selectedPackages)
       for (const id of selected.identities) {
         const stages: any[] = []
@@ -187,6 +190,18 @@ async function main() {
             'Declared execution export is absent from the generated runtime registry.',
           )
         const definition = buildCognitiveV2TaskDefinition(entry)
+        if (selected.catalogFile) {
+          const mapping = resolveNativeTaxonomy(id.testType, id.engineVersion, id.scoringVersion)
+          const issues = catalogTaxonomyIssues(mapping, definition.metrics)
+          for (const override of taxonomyOverrides) {
+            if (override.testType === id.testType && override.engineVersion === id.engineVersion && override.scoringVersion === id.scoringVersion)
+              issues.push(...catalogConfigTaxonomyIssues(override, definition, cognitiveSeeds))
+          }
+          const blockers = issues.map(issue => add('COG_CATALOG_TAXONOMY_INVALID', 'REGISTRATION',
+            issue.message, selected.catalogFile, issue.field))
+          local.push(...blockers)
+          stage('catalog-taxonomy', blockers)
+        }
         for (const issue of validateTaskDefinition(definition).filter(
           (i) => i.severity === 'error',
         )) {

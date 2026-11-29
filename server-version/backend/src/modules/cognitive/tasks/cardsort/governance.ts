@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
     testType: 'cardsort',
+    taxonomy: {
+      label: "规则卡片分类",
+      primary: "07.04",
+      secondary: [],
+      aliases: ["卡片分类", "规则转换", "卡片分类任务"],
+      rationale: "比较规则切换前后的反应，结合切换代价与沿用旧规则的错误判断转换表现。",
+      metrics: ["switchCostRtMs", "perseverativeErrorRate"],
+      reviewedVersions: {
+        "1.0.0/1.0.0": null,
+      },
+    },
     educationalPurpose: '按不断变化的规则把卡片分到正确的一边。',
     plainAbilityHint: '规则切换与坚持',
     interactionFamily: 'button_choice',

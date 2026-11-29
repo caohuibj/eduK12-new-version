@@ -1,8 +1,16 @@
-# Cognitive task package authoring (PR1 boundary)
+# Cognitive task package authoring
 
-This is the structural migration. The full onboarding decision/blocker CLI and
-standard-only PILOT publication remain PR2. Currently both standard and research
-are still required for publication. No AI service participates in these checks.
+Declare at least one supported execution profile. The publication gate validates
+each declared profile and requires metrics to reference profiles supplied by that
+definition. A task offering only experience and research can retain that pair.
+Use the offline onboarding check and the existing human publication review.
+[Publication gate](../backend/src/modules/cognitive/v2/publication-gate.ts)
+
+For each product task, declare its catalog classification in the task-owned `governance.ts`. Use a stable primary construct key from the [catalog dictionary](../backend/src/modules/cognitive/library/taxonomy.ts), a Chinese display name, search aliases, optional secondary construct keys, and a rationale citing the task’s actual scoring metrics. In `reviewedVersions`, list each reviewed `engineVersion/scoringVersion` pair. Use `null` to inherit the task declaration or override the fields that differ for a historical instrument. The [embedded figures declaration](../backend/src/modules/cognitive/tasks/embeddedfigures/governance.ts) illustrates both cases.
+
+Use `configOverrides` on a reviewed version when the administered configuration and profile change what the participant actually does. Name the exact registered seed `configVersions` and supported `profiles`. Each listed config/profile pair inherits the version mapping with the specified fields replaced. Only include metric keys available under that profile. For example, [Trail Making](../backend/src/modules/cognitive/tasks/trailmaking/governance.ts) adds rule switching and the B-versus-A cost to its reviewed standard/research configurations; the experience profile runs part A and uses the visual search classification.
+
+Run the existing `cognitive:onboarding-check` for the task. Its `catalog-taxonomy` check verifies each product identity’s construct and metric references, as well as the exact seed identity, profile and supported metrics for each configured override. The classification supplies administrator search metadata. Reporting evidence and product admission use their existing reviews. See the [approved two-level taxonomy](../../docs/development/cognitive-measurement-taxonomy.md) for construct boundaries and suite purposes.
 
 ## Add a task using existing runtime capabilities
 
@@ -34,13 +42,13 @@ are still required for publication. No AI service participates in these checks.
 6. Review changed paths and generated output. `content-policy.cjs` exposes the
    TASK_OWNED / GENERATED / TEST / SHARED_CORE classifier foundation. Classification
    alone is not approval: generated files must pass exact drift checking and task
-   fixtures must exercise behavior. PR2 will expose this through onboarding-check.
+   fixtures must exercise behavior. The offline onboarding check below applies these checks.
 7. Submit for human content/scientific review. Create DRAFT configuration and use
    explicit publish only after the current readiness gates pass.
 
 A missing file/export, duplicate identity/runner, missing runner, generated drift,
 or forbidden import produces a stable `COG_*` diagnostic. Full versioned JSON
-blockers, evidence-scope qualification and content-only CLI are PR2 deliverables.
+blockers, evidence-scope qualification and content-only options are described below.
 
 ## Presentation and historical reports
 

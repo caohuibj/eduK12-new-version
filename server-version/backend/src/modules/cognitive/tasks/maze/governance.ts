@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'maze',
+  taxonomy: {
+    label: "迷宫寻路",
+    primary: "02.05",
+    secondary: ["07.06"],
+    aliases: ["迷宫学习", "路线规划", "迷宫导航"],
+    rationale: "在迷宫中走到目标位置，以路径效率和完成数描述导航与路线规划。",
+    metrics: ["pathEfficiency", "completedCount"],
+    reviewedVersions: {
+      "1.0.1/1.0.1": null,
+      "1.1.0/1.0.1": null,
+    },
+  },
   educationalPurpose: '在迷宫中从左上角走到右下角，尽量走最短路径。',
   plainAbilityHint: '空间导航与路线规划',
   interactionFamily: 'click_sequence',

@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'proofread',
+  taxonomy: {
+    label: "中文字词校对",
+    primary: "10.06",
+    secondary: [],
+    aliases: ["文本校对", "错别字辨认", "文字纠错", "Proofreading"],
+    rationale: "找出句子中的用字问题，以校对选择的正确率描述表现。",
+    metrics: ["accuracy"],
+    reviewedVersions: {
+      "1.0.0/1.0.0": null,
+      "1.1.0/1.1.0": null,
+    },
+  },
   educationalPurpose: '读句子找出错误的字词。',
   plainAbilityHint: '对文字细节做校对检查',
   interactionFamily: 'multi_option_selection',

@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'pursuitrotor',
+  taxonomy: {
+    label: "移动目标追踪",
+    primary: "12.04",
+    secondary: [],
+    aliases: ["追踪旋转", "手眼追踪", "旋转追踪", "Pursuit Rotor"],
+    rationale: "连续移动指针追随目标，用指针位于目标内的时间比例描述协调。",
+    metrics: ["onTargetRate"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '一个点在圆轨道上匀速转动，用指针尽量跟着它走。',
   plainAbilityHint: '手眼协调与视觉追踪',
   interactionFamily: 'position_selection',

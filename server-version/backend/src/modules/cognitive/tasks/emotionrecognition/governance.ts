@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
     testType: 'emotionrecognition',
+    taxonomy: {
+      label: "面部表情分类",
+      primary: "13.02",
+      secondary: [],
+      aliases: ["情绪识别", "表情识别", "六类情绪面孔分类"],
+      rationale: "对冻结的合成面孔作情绪类别判断，按正确率和类别平衡正确率描述表情分类。",
+      metrics: ["accuracy", "balancedAccuracy"],
+      reviewedVersions: {
+        "1.0.0/1.0.0": null,
+      },
+    },
     educationalPurpose: '看图片里人物的表情，选出对应的情绪。',
     plainAbilityHint: '表情的情绪分类（描述性）',
     interactionFamily: 'multi_option_selection',

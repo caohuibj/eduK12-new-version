@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'visualwm',
+  taxonomy: {
+    label: "视觉颜色变化检测",
+    primary: "05.02",
+    secondary: [],
+    aliases: ["视觉工作记忆", "彩色方块", "Change Detection"],
+    rationale: "短暂保持方块颜色并判断探测位置的颜色有无变化，以变化检测的正确率描述视觉保持。",
+    metrics: ["accuracy", "hitRate"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+      "1.1.0/1.0.0": null,
+    },
+  },
   educationalPurpose: '记住几个彩色方块的颜色，判断其中一个有没有变。',
   plainAbilityHint: '视觉信息的短暂保持与比较',
   interactionFamily: 'multi_option_selection',

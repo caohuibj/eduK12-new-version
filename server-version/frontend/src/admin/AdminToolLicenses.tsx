@@ -7,12 +7,13 @@ import {BatchConfirmation, isBatchReceipt, matchesBatchPreview, readPendingBatch
 import {firstLicenseCutover,toolLicenseRolloutLabel,type ToolLicenseEnrollment} from './toolLicenseRollout'
 import {licenseAssignmentPath} from './standardAssignmentTarget'
 import {LicenseHistory} from './LicenseRecordDetails'
+import {CognitiveLicenseBrowser, CognitiveVersionDetails, type CognitiveFilter, type LicenseClassification} from './CognitiveLicenseCatalog'
 import './tool-licenses.css'
 
 const base='/admin/permissions/tool-licenses'
 const catalog='/admin/tool-catalog-tags'
 type Subject={id:string;label:string;description?:string}
-type Tool={key:string;name:string;family:string;tags?:string[]}
+type Tool={key:string;name:string;family:string;tags?:string[];taxonomy?:LicenseClassification}
 type LicenseTool=Tool&{limit:number|null;used:number}
 type License={id:string;product:Product;subjectId:string;nextLicenseId?:string|null;missingTools?:string[];enrollment?:ToolLicenseEnrollment;subjectType:string;subjectLabel:string;startsAt:string;expiresAt:string;revision:number;status:'SCHEDULED'|'ACTIVE'|'EXPIRED'|'TERMINATED';reason:string;tools:LicenseTool[]}
 type TerminationImpact=Pick<License,'id'|'revision'|'product'|'status'|'subjectLabel'>&{tools:Array<Pick<Tool,'key'|'name'>>;meteredPublications:number;outstandingReservations:number}
@@ -22,6 +23,21 @@ type Issue={requestId:string;product:Product;subjectId:string;startsAt:string;ex
 const states={SCHEDULED:'待生效',ACTIVE:'有效',EXPIRED:'已到期',TERMINATED:'已终止'}
 const recordStates={...states,EXPIRING:'30 天内到期'}
 const families:Record<string,string>={SCALE:'量表',FORM:'表单',COGNITIVE:'认知测评',SJT:'情境测评',COMBINATION:'普通组合',COMPOSITION:'普通组合',BUNDLE:'组合包'}
+const licenseToolSummary=(tool:Tool)=>tool.taxonomy?.scope?tool.name+' · '+tool.taxonomy.scope:tool.name
+const emptyCognitiveFilter: CognitiveFilter = { domains: [], constructs: [], suite: '' }
+
+function licenseCatalogParams(product: Product, query: string, key: string | undefined, tag: string, filter: CognitiveFilter) {
+  const params = new URLSearchParams({ product })
+  if (query) params.set('q', query)
+  if (key) params.set('key', key)
+  if (tag) params.set('tag', tag)
+  const broadDomains = filter.domains.filter(domain => !filter.constructs.some(key => key.startsWith(domain + '.')))
+  if (broadDomains.length) params.set('domains', broadDomains.join(','))
+  if (filter.constructs.length) params.set('constructs', filter.constructs.join(','))
+  if (filter.suite) params.set('suite', filter.suite)
+  return params
+}
+
 const message=(error:unknown)=>error instanceof Error?error.message:typeof(error as {message?:unknown})?.message==='string'?(error as {message:string}).message:'操作未完成，请稍后核对。'
 const uncertain=(error:unknown)=>{const status=(error as {status?:number})?.status;return status===undefined||status===408||status>=500}
 const displayTime=(value:string)=>new Date(value).toLocaleString('zh-CN',{hour12:false})
@@ -104,6 +120,7 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
  const [subject,setSubject]=useState<Subject|null>(null),[subjectInput,setSubjectInput]=useState(''),[subjectQuery,setSubjectQuery]=useState(''),[subjectPage,setSubjectPage]=useState(1)
  const [toolInput,setToolInput]=useState(''),[toolQuery,setToolQuery]=useState(''),[toolPage,setToolPage]=useState(1),[selected,setSelected]=useState<SelectedTool[]>([])
  const [focusedKey,setFocusedKey]=useState(initialToolKey)
+ const [cognitiveFilter,setCognitiveFilter]=useState(emptyCognitiveFilter)
  const [startsAt,setStartsAt]=useState(localTime(new Date())),[expiresAt,setExpiresAt]=useState(''),[reason,setReason]=useState('')
  const [editing,setEditing]=useState<License|null>(null),[renewing,setRenewing]=useState<License|null>(null)
  const [listSubject,setListSubject]=useState(initialSubjectId??''),[listPage,setListPage]=useState(1),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('')
@@ -114,9 +131,9 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
  const subjects=usePage<Subject>(base+'/subjects',new URLSearchParams({product,q:subjectQuery,page:String(subjectPage)}).toString(),active)
  const schoolDetails=usePage<Subject>(base+'/subjects/'+encodeURIComponent(initialSubjectId??''),new URLSearchParams({product}).toString(),
   active&&Boolean(initialSubjectId)&&['SCHOOL','TEACHER'].includes(product))
- const tools=usePage<Tool>(toolTag?catalog:base+'/tools',new URLSearchParams({
-  product,q:toolQuery,page:String(toolPage),...(focusedKey?{key:focusedKey}:{}),...(toolTag?{tag:toolTag}:{}),
- }).toString(),active)
+ const toolParams=licenseCatalogParams(product,toolQuery,focusedKey,toolTag,cognitiveFilter)
+ const tools=usePage<Tool>(base+'/tools',toolParams.toString()+'&page='+toolPage,active)
+ const hasToolFilter=Boolean(focusedKey||toolQuery||toolTag||cognitiveFilter.domains.length||cognitiveFilter.suite)
  useEffect(()=>{
   if(!active||!showTags)return
   let cancelled=false
@@ -211,7 +228,7 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
   if(!reason.trim())throw new Error('请填写本次授权原因。')
   const chosen=selectedInput()
   if(editing){
-   if(!window.confirm(`确认调整 ${editing.subjectLabel} 的 ${products[product]} 工具清单与额度？已用次数保留，有效期不变。\n${selected.map(tool=>tool.name).join('、')}\n原因：${reason.trim()}`))return
+   if(!window.confirm(`确认调整 ${editing.subjectLabel} 的 ${products[product]} 工具清单与额度？已用次数保留，有效期不变。\n${selected.map(licenseToolSummary).join('、')}\n原因：${reason.trim()}`))return
    try{
     const result=await api.put<License>(base+'/'+encodeURIComponent(editing.id),{expectedRevision:editing.revision,reason:reason.trim(),tools:chosen})
     if(!result.data||result.data.id!==editing.id||result.data.product!==product)throw new Error('调整回执不完整，请回读核对。')
@@ -238,7 +255,7 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
   }
   if(!subject)return
   const intent:Issue={...request,subjectId:subject.id}
-  if(!window.confirm(`确认向 ${subject.label} 签发 ${products[product]} 工具许可？\n${displayTime(intent.startsAt)} 至 ${displayTime(intent.expiresAt)}\n${selected.map(tool=>tool.name+'（'+(tool.limitInput.trim()===''?'不限次数':tool.limitInput+'次')+'）').join('、')}\n原因：${intent.reason}${running?'\n'+firstLicenseCutover:''}`))return
+  if(!window.confirm(`确认向 ${subject.label} 签发 ${products[product]} 工具许可？\n${displayTime(intent.startsAt)} 至 ${displayTime(intent.expiresAt)}\n${selected.map(tool=>licenseToolSummary(tool)+'（'+(tool.limitInput.trim()===''?'不限次数':tool.limitInput+'次')+'）').join('、')}\n原因：${intent.reason}${running?'\n'+firstLicenseCutover:''}`))return
   try{sessionStorage.setItem(storageKey,JSON.stringify(intent))}catch{setStorageError('无法保存待核对请求，已阻止签发。请保留当前页面并检查浏览器存储。');return}
   setPending(intent);await sendIssue(intent)
  })
@@ -291,13 +308,12 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
   return [...old,...list.filter(item=>!existing.has(item.key)).map(item=>({...item,limitInput:'',used:editing?.tools.find(tool=>tool.key===item.key)?.used??0}))]
  })
  const selectAll=()=>void mutate(async()=>{
-  const result=await api.get<{list:Tool[]}>(toolTag
-   ?catalog+'/matches?'+new URLSearchParams({product,tag:toolTag})
-   :base+'/current-tools?'+new URLSearchParams({product}))
+  const result=await api.get<{list:Tool[]}>(base+'/current-tools?'+toolParams)
   if(!Array.isArray(result.data?.list))throw new Error('可授权工具清单读取失败，请刷新后重试。')
   if(!result.data.list.length){setNotice('当前没有匹配的可授权工具。');return}
   addTools(result.data.list)
-  setNotice(`已加入当前 ${result.data.list.length} 个可授权工具。签发前请核对清单与额度。`)
+  const added=result.data.list.filter(tool=>!selectedKeys.has(tool.key)).length
+  setNotice(`匹配 ${result.data.list.length} 个工具，本次新增 ${added} 个。请核对清单与额度。`)
  })
  const oldTools=new Map(renewing?.tools.map(tool=>[tool.key,tool]))
  const selectedKeys=new Set(selected.map(tool=>tool.key))
@@ -309,6 +325,7 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
  const running=licenses.data?.enforcedProducts?.includes(product)??false
  const runningFamilies=licenses.data?.pilotToolFamilies?.[product]?.map(key=>families[key]??key).join('、')
  const clearFocus=()=>{setFocusedKey(undefined);setToolPage(1);setListPage(1)}
+ const clearFilters=()=>{clearFocus();setToolInput('');setToolQuery('');setToolTag('');setCognitiveFilter(emptyCognitiveFilter)}
  const focusedSchool=schoolDetails.data?.list[0]
  const selectedSubjects=batchMode?batchSubjects:subject?[subject]:[]
  const chooseSubject=(value:Subject)=>{
@@ -336,7 +353,7 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
    <p>批量签发结果待核对，原对象、范围及请求编号已保留。</p>
    <button type="button" disabled={busy} onClick={confirmBatch}>重试同一批次并核对结果</button>
   </section>}
-  {batchPreview&&<BatchConfirmation preview={batchPreview.result} selectedSubjects={batchSubjects} busy={busy}
+  {batchPreview&&<BatchConfirmation preview={batchPreview.result} selectedSubjects={batchSubjects} toolScopes={new Map(selected.map(tool=>[tool.key,tool.taxonomy?.scope]))} busy={busy}
    onCancel={()=>setBatchPreview(null)} onConfirm={confirmBatch} formatTime={displayTime} commercialCheckEnabled={running}/>}
   <section className="tool-license-editor" aria-label="编制工具许可">
    <h3>{editing?'调整工具范围与额度':renewing?renewing.status==='TERMINATED'?'重新签发工具许可':'续期工具许可':'新建工具许可'}</h3>
@@ -362,13 +379,13 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
      <nav className="tool-license-paging" aria-label="授权对象分页"><button type="button" disabled={locked||subjects.loading||subjectPage===1||Boolean(editing)||Boolean(renewing)} onClick={()=>setSubjectPage(page=>page-1)}>上一页对象</button><span>第 {subjectPage} 页</span><button type="button" disabled={locked||subjects.loading||!subjects.data?.hasMore||Boolean(editing)||Boolean(renewing)} onClick={()=>setSubjectPage(page=>page+1)}>下一页对象</button></nav>
     </section>
     <section aria-label="查找许可工具"><h4>2 · 选择工具</h4>
-     <form className="sys-search" onSubmit={event=>{event.preventDefault();clearFocus();setToolQuery(toolInput.trim());tools.refresh()}}><label><span className="sr-only">搜索许可工具</span><input type="search" maxLength={120} disabled={locked} value={toolInput} placeholder="按名称搜索工具" onChange={event=>setToolInput(event.target.value)}/></label><button disabled={locked}>搜索工具</button></form>
+     <form className="sys-search" onSubmit={event=>{event.preventDefault();clearFocus();setToolQuery(toolInput.trim());tools.refresh()}}><label><span className="sr-only">搜索许可工具</span><input type="search" maxLength={120} disabled={locked} value={toolInput} placeholder="名称、别名或缩写" onChange={event=>setToolInput(event.target.value)}/></label><button disabled={locked}>搜索工具</button></form>
+     <CognitiveLicenseBrowser product={product} filter={cognitiveFilter} disabled={locked} onChange={next=>{clearFocus();setCognitiveFilter(next)}}/>
      <details open={showTags} onToggle={event=>{
       const open=event.currentTarget.open
       setShowTags(open)
-      if(!open&&!locked){setToolTag('');setToolPage(1)}
      }}>
-      <summary>按标签筛选工具</summary>
+      <summary>更多筛选</summary>
       <label className="system-field">工具标签
        <select disabled={locked} value={toolTag} onChange={event=>{clearFocus();setToolTag(event.target.value)}}>
         <option value="">全部标签</option>{tagOptions.map(tag=><option key={tag} value={tag}>{tag}</option>)}
@@ -376,13 +393,23 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
       </label>
       {tagError&&<p role="alert">{tagError}</p>}
      </details>
+     {hasToolFilter&&<button type="button" disabled={locked} onClick={clearFilters}>清除筛选</button>}
      {tools.loading&&<p role="status">正在读取工具目录…</p>}{tools.error&&<p role="alert">{tools.error}</p>}
-     {!tools.loading&&tools.data&&!tools.data.list.length&&<p>{focusedKey?'此工具当前无法在该入口签发新许可。':'没有符合条件的可授权工具。'}</p>}
-     <ul className="tool-license-options">{tools.data?.list.map(tool=><li key={tool.key}><label className="tool-license-check"><input type="checkbox" checked={selected.some(item=>item.key===tool.key)} disabled={locked} onChange={()=>toggleTool(tool)}/><span><strong>{tool.name}</strong><small>{families[tool.family]??tool.family}</small></span></label></li>)}</ul>
+     {!tools.loading&&tools.data&&!tools.data.list.length&&<p>{focusedKey?'此工具当前无法在该入口签发新许可。':'没有符合当前条件的可授权工具。'}</p>}
+     <ul className="tool-license-options">{tools.data?.list.map(tool=><li className="tool-license-result" key={tool.key}>
+      <label className="tool-license-check"><input type="checkbox" checked={selectedKeys.has(tool.key)} disabled={locked} onChange={()=>toggleTool(tool)}/>
+       <span><strong>{tool.taxonomy?.label??tool.name}</strong>
+        {tool.taxonomy?.label&&tool.taxonomy.label!==tool.name&&<small>{tool.name}</small>}
+        <small>{tool.taxonomy?.primaryPath||families[tool.family]||tool.family}{tool.taxonomy?.scope&&' · '+tool.taxonomy.scope}</small>
+        {tool.taxonomy?.matchReason&&<small>{tool.taxonomy.matchReason}</small>}
+       </span>
+      </label>
+      {tool.taxonomy&&<CognitiveVersionDetails toolKey={tool.key} filters={toolParams}/>}
+     </li>)}</ul>
      <nav className="tool-license-paging" aria-label="工具目录分页"><button type="button" disabled={locked||tools.loading||toolPage===1} onClick={()=>setToolPage(page=>page-1)}>上一页工具</button><span>第 {toolPage} 页</span><button type="button" disabled={locked||tools.loading||!tools.data?.hasMore} onClick={()=>setToolPage(page=>page+1)}>下一页工具</button></nav>
      {toolTag&&<p>当前标签：{toolTag}</p>}
      <div className="system-actions"><button type="button" disabled={locked||!tools.data?.list.length} onClick={()=>addTools(tools.data?.list??[])}>选择当前页全部工具</button>
-      <button type="button" disabled={locked} onClick={selectAll}>{toolTag?'加入该标签下全部可授权工具':'加入本入口全部可授权工具'}</button></div>
+      <button type="button" disabled={locked||tools.loading||!tools.data?.list.length||toolInput.trim()!==toolQuery} onClick={selectAll}>加入全部匹配工具</button></div>
     </section>
    </div>
    <h4>3 · 确认范围与期限</h4><p>已选 {selected.length} 个工具。额度留空表示不限次数。{product==='SCHOOL'||product==='TEACHER'?'发布活动时按作答人数上限预留额度；活动截止不得晚于商业许可到期，未用余额在活动到期后退回。':'额度按成功发布计次。'}受测作答不另查商业许可。发布校验试点未启用时，此处额度仅为许可配置。</p>
@@ -392,7 +419,7 @@ function ProductLicenses({actorId,product,active,initialToolKey,initialSubjectId
     {!!renewalChanges.removed.length&&<p>下一期移除 {renewalChanges.removed.map(tool=>tool.name).join('、')}</p>}
     {!!renewalChanges.changed.length&&<p>调整下一期额度 {renewalChanges.changed.map(tool=>tool.name).join('、')}</p>}
    </section>}
-   <ul className="tool-license-selected">{selected.map(tool=><li key={tool.key}><div><strong>{tool.name}</strong><small>{families[tool.family]??tool.family}{editing?' · 已用 '+tool.used+' 次':''}</small></div><label>额度 · {tool.name}<input inputMode="numeric" type="number" step="1" min={editing?Math.max(1,tool.used):1} max={2147483647} placeholder="不限次数" disabled={locked} value={tool.limitInput} onChange={event=>setSelected(old=>old.map(item=>item.key===tool.key?{...item,limitInput:event.target.value}:item))}/></label><button type="button" disabled={locked} onClick={()=>setSelected(old=>old.filter(item=>item.key!==tool.key))}>移除 {tool.name}</button></li>)}</ul>
+   <ul className="tool-license-selected">{selected.map(tool=><li key={tool.key}><div><strong>{tool.name}</strong><small>{families[tool.family]??tool.family}{tool.taxonomy?.scope&&' · '+tool.taxonomy.scope}{editing?' · 已用 '+tool.used+' 次':''}</small></div><label>额度 · {tool.name}<input inputMode="numeric" type="number" step="1" min={editing?Math.max(1,tool.used):1} max={2147483647} placeholder="不限次数" disabled={locked} value={tool.limitInput} onChange={event=>setSelected(old=>old.map(item=>item.key===tool.key?{...item,limitInput:event.target.value}:item))}/></label><button type="button" disabled={locked} onClick={()=>setSelected(old=>old.filter(item=>item.key!==tool.key))}>移除 {tool.name}</button></li>)}</ul>
    <div className="tool-license-grid"><label className="system-field">生效时间（本地时间）<input type="datetime-local" step="any" disabled={locked||Boolean(editing)} value={startsAt} onChange={event=>setStartsAt(event.target.value)}/></label><label className="system-field">到期时间（本地时间）<input type="datetime-local" step="any" disabled={locked||Boolean(editing)} value={expiresAt} onChange={event=>setExpiresAt(event.target.value)}/></label></div>
    <div className="system-actions"><button type="button" disabled={locked||Boolean(editing)||!startsAt} onClick={()=>setExpiresAt(monthsAfter(startsAt,6))}>半年</button><button type="button" disabled={locked||Boolean(editing)||!startsAt} onClick={()=>setExpiresAt(monthsAfter(startsAt,12))}>一年</button><small>快捷期限从生效时间计算，填写后仍可自行修改到期时刻。</small></div>
    <label className="system-field">本次授权原因<textarea rows={3} maxLength={500} value={reason} disabled={locked} onChange={event=>setReason(event.target.value)}/></label>
