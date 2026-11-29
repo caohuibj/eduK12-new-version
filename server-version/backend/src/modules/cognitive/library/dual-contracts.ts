@@ -74,6 +74,10 @@ const SCORING_DECLARATIONS: Record<string, CognitiveScoringContractDeclaration> 
   alternativeuses: {testType:'alternativeuses',clientObservedFacts:["冻结提示、作答方式、去标识原作品、施测时间、两份逐维评分及评分人代码"],runtimeReconstructableFacts:["版本、种子及相应的正式材料次序"],serverDerivedFacts:["fluency", "flexibility", "originality"]},
   creativerevision: {testType:'creativerevision',clientObservedFacts:["冻结提示、作答方式、去标识原作品、施测时间、两份逐维评分及评分人代码"],runtimeReconstructableFacts:["版本、种子及相应的正式材料次序"],serverDerivedFacts:["fit", "improvement", "originality"]},
   rapidnaming: {testType:'rapidnaming',clientObservedFacts:["图版顺序、总用时、学生的逐格观察分类和中断"],runtimeReconstructableFacts:["版本、种子及相应的正式材料次序"],serverDerivedFacts:["elapsedMs", "correctlyNamedPerSecond", "errors"]},
+  rhythmtapping: {testType:'rhythmtapping',clientObservedFacts:["冻结间隔为 450、500 或 550 毫秒。有声段舍去最初两拍，按最近的节拍槽配对，超窗和重复按键单列。静音段仅计算连续槽间隔。"],runtimeReconstructableFacts:["版本、种子及相应的正式材料次序"],serverDerivedFacts:["estimatedAsynchronyMs", "continuationCv"]},
+  rotationadapt: {testType:'rotationadapt',clientObservedFacts:["四次基线、十二次旋转、四次撤除，每个四次段均衡四个方向。反馈旋转为左或右 30 度，按扰动方向统一误差符号。"],runtimeReconstructableFacts:["版本、种子及相应的正式材料次序"],serverDerivedFacts:["adaptationDeg", "aftereffectDeg"]},
+  soundflash: {testType:'soundflash',clientObservedFacts:["每组八种条件各两次，记录声调度时间、实际显示帧回调和作答。相邻双刺激间隔为 83 毫秒，试次间留有间隔。"],runtimeReconstructableFacts:["版本、种子及相应的正式材料次序"],serverDerivedFacts:["fissionDifference", "fusionDifference"]},
+  motorretention: {testType:'motorretention',clientObservedFacts:["每段 20 秒，体验、标准、科研每访分别四、六、八段。服务端将训练摘要、复测开始与结束绑定同一学生会话。每五键构成一次尝试，末尾不满五键不算完整序列。"],runtimeReconstructableFacts:["版本、种子及相应的正式材料次序"],serverDerivedFacts:["trainingGain", "retentionChange", "transferDifference"]},
   recognitionconfidence: {testType:'recognitionconfidence',clientObservedFacts:['逐阶段呈现、选择或输入、时间和中断'],runtimeReconstructableFacts:['冻结材料、区组、种子及依作答生成的步骤'],serverDerivedFacts:["type2Auc", "accuracy"]},
   delayedjudgment: {testType:'delayedjudgment',clientObservedFacts:['逐阶段呈现、选择或输入、时间和中断'],runtimeReconstructableFacts:['冻结材料、区组、种子及依作答生成的步骤'],serverDerivedFacts:["predictionAuc", "recallRate"]},
   selectiverestudy: {testType:'selectiverestudy',clientObservedFacts:['逐阶段呈现、选择或输入、时间和中断'],runtimeReconstructableFacts:['冻结材料、区组、种子及依作答生成的步骤'],serverDerivedFacts:["gainDifference", "weakPicks"]},
@@ -606,6 +610,26 @@ const RESEARCH_CAPTURE_DECLARATIONS: Record<string, CognitiveResearchCaptureDecl
   alternativeuses: {testType:'alternativeuses',currentlyAvailableFacts:["冻结提示、作答方式、去标识原作品、施测时间、两份逐维评分及评分人代码"],futureCaptureFacts:["按事件粒度补充独立重评、真实评分者一致性及目标年龄可懂度。"]},
   creativerevision: {testType:'creativerevision',currentlyAvailableFacts:["冻结提示、作答方式、去标识原作品、施测时间、两份逐维评分及评分人代码"],futureCaptureFacts:["按事件粒度补充独立重评、真实评分者一致性及目标年龄可懂度。"]},
   rapidnaming: {testType:'rapidnaming',currentlyAvailableFacts:["图版顺序、总用时、学生的逐格观察分类和中断"],futureCaptureFacts:["按事件粒度收集主试按键时延、观察者一致性、目标年龄图名熟悉度。"]},
+  rhythmtapping: {
+    testType: 'rhythmtapping',
+    currentlyAvailableFacts: ['冻结间隔为 450、500 或 550 毫秒。有声段舍去最初两拍，按最近的节拍槽配对，超窗和重复按键单列。静音段仅计算连续槽间隔。'],
+    futureCaptureFacts: ['实测目标键盘的键入时序与声音输出时延，用校准记录检验目标年龄组的敲击重测稳定性。'],
+  },
+  rotationadapt: {
+    testType: 'rotationadapt',
+    currentlyAvailableFacts: ['四次基线、十二次旋转、四次撤除，每个四次段均衡四个方向。反馈旋转为左或右 30 度，按扰动方向统一误差符号。'],
+    futureCaptureFacts: ['在不同指针设备上测量轨迹定位误差，复核按事件粒度排除异常轨迹后适应量和后效的稳定性。'],
+  },
+  soundflash: {
+    testType: 'soundflash',
+    currentlyAvailableFacts: ['每组八种条件各两次，记录声调度时间、实际显示帧回调和作答。相邻双刺激间隔为 83 毫秒，试次间留有间隔。'],
+    futureCaptureFacts: ['同步测量屏幕亮度变化和声音输出的物理时差，核对错时试次的排除规则及各条件效应的重测稳定性。'],
+  },
+  motorretention: {
+    testType: 'motorretention',
+    currentlyAvailableFacts: ['每段 20 秒，体验、标准、科研每访分别四、六、八段。服务端将训练摘要、复测开始与结束绑定同一学生会话。每五键构成一次尝试，末尾不满五键不算完整序列。'],
+    futureCaptureFacts: ['在目标学生中核实实际延迟间隔、两访间的额外练习及缺访原因，检验保持指标的稳定性。'],
+  },
   recognitionconfidence: {
     testType: 'recognitionconfidence',
     currentlyAvailableFacts: ['词语和选项、再认反应、信心等级或跳过、阶段起止和中断'],

@@ -70,6 +70,7 @@ export async function compilePrivateComposition(tx:Prisma.TransactionClient,c:Pr
  const cognitive=await readEducationCognitiveSources(tx,c,cognitiveSources)
  for(const source of cognitiveSources){
   const native=cognitive.get(educationCognitiveLeafKey(source))!
+  if(native.config.testType==='motorretention')privateToolFail('EDUCATION_COGNITIVE_ADMINISTRATION_MISMATCH',400)
   const oral = isExaminerTask(native.config.testType)
   const teacherObserver = c.entry==='SCHOOL' && definition.administration.responseMode==='TEACHER_REPORT'
   if (oral ? !(teacherObserver && native.artifact && reviewedOralIdentity(native.config)) : definition.administration.responseMode!=='SELF')

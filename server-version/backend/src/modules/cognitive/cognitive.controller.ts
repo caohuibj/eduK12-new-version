@@ -1,3 +1,4 @@
+import {motorVisitClock} from './device-performance/motor-visit-clock'
 import {catalogDiscoveryQueryFields} from '../scale/library/catalog-discovery'
 import { enqueueExportJob } from '../../services/exportJobService'
 import { registerAssessmentExport, resolveAssessmentExport } from '../../services/assessmentExportArtifact'
@@ -53,6 +54,12 @@ import { projectRelationalUnitFinalResponse } from '../assessment-relational/res
  * 模式：controller 只做 参数解析/鉴权调用/响应映射，业务在 service。
  */
 export const cognitiveController = {
+  async motorVisit(req: Request, res: Response) {
+    try {
+      if (!req.user) return unauthorized(res)
+      return success(res, await motorVisitClock(req.user.userId, req.params.id, req.body))
+    } catch (err) {return handleError(res,err)}
+  },
   async listTests(req: Request, res: Response) {
     try {
       if (!req.user) return unauthorized(res)

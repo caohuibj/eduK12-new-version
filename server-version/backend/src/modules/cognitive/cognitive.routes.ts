@@ -84,6 +84,7 @@ router.post('/sessions/:id/video-capabilities', authenticate, cognitiveVideoCont
 router.post('/sessions/:id/restart', authenticate, requireRole(UserRole.STUDENT), cognitiveController.restartSession)
 
 // Final-only Cognitive submit: the complete trial sequence is persisted once.
+router.post('/sessions/:id/motor-visit', authenticate, requireRole(UserRole.STUDENT), respondentAttemptAccess, relationalCognitiveFinalConsentGuard, cognitiveController.motorVisit)
 router.post('/sessions/:id/submit', authenticate, respondentAttemptAccess, relationalCognitiveFinalConsentGuard, cognitiveController.submitSessionFinal)
 
 // D5 — Append-only Trial

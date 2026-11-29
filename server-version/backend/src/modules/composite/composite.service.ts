@@ -3156,6 +3156,7 @@ const createCognitiveChild = async (db: Db, attempt: any, item: any, userId: str
   }
   const config = assignment?.config
   if (!assignment || !config) throw compositeBadRequest('认知任务配置不存在')
+  if(config.testType==='motorretention')throw compositeBadRequest('跨日序列须使用登录学生的独立分配')
   if (isExaminerTask(config.testType)) {
     const proof=readVerifiedCompositionAttempt(educationAttempt,db,attempt.id,userId,{compositeId:attempt.compositeAssessmentId,assignmentRef:attempt.assignmentRef??''})
     if (!userId || proof?.origin.entry!=='SCHOOL' || proof.origin.variantKey!=='STUDENT:TEACHER_REPORT') throw compositeForbidden('主试观察任务须由学校任务分配的主试操作')

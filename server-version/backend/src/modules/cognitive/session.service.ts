@@ -311,6 +311,8 @@ const isPrismaUniqueViolation = (err: unknown): boolean =>
 
 /** 组装 runner payload（D4 §12）：绝不返回 participantKey / *Encrypted / userId。 */
 const buildRunnerPayload = async (session: {
+  userId?: string|null
+  compositeAttemptId?: string|null
   id: string
   assignmentId: string | null
   testType: string
@@ -346,6 +348,7 @@ const buildRunnerPayload = async (session: {
   const report = frozenReport ?? readFrozenReport(session.assignment?.resolvedReportSnapshotEncrypted)
   const entry = report ? null : requireCognitiveRegistryEntry(session.testType, session.engineVersion, session.scoringVersion)
   return { storedConfig, payload: {
+    ...(session.testType==='motorretention' && session.userId && session.assignmentId && !session.compositeAttemptId ? { motorVisitClock: true as const } : {}),
     ...(oral ? { examinerAdministration } : {}),
     sessionId: session.id,
     ...(admission ? { sessionEpoch: admission.attemptEpoch } : {}),
