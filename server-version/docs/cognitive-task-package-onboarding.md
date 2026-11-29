@@ -12,6 +12,8 @@ Use `configOverrides` on a reviewed version when the administered configuration 
 
 Run the existing `cognitive:onboarding-check` for the task. Its `catalog-taxonomy` check verifies each product identity’s construct and metric references, as well as the exact seed identity, profile and supported metrics for each configured override. The classification supplies administrator search metadata. Reporting evidence and product admission use their existing reviews. See the [approved two-level taxonomy](../../docs/development/cognitive-measurement-taxonomy.md) for construct boundaries and suite purposes.
 
+Use the [cognitive task quality standard](cognitive-task-quality-standard.md) to review the actual instructions, practice, formal trials and participant report against the simple reaction time and Go/No-Go implementations. It includes independently checkable examples for the first three planned tasks and the evidence needed for interpretation.
+
 ## Add a task using existing runtime capabilities
 
 1. Create `backend/src/modules/cognitive/tasks/<task>/task-package.json`. Follow an

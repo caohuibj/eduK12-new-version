@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "perceptual-confidence",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Hand-counted paired outcomes: three per confidence bin, two correct per bin. Four balanced cell errors in positions 0–3.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 12,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "confidence-golden-12",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:right:4:0",
+              "choice": "left",
+              "confidence": 1,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:right:20:1",
+              "choice": "left",
+              "confidence": 2,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:right:10:1",
+              "choice": "left",
+              "confidence": 3,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:right:20:0",
+              "choice": "left",
+              "confidence": 4,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:left:10:0",
+              "choice": "left",
+              "confidence": 1,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:left:20:1",
+              "choice": "left",
+              "confidence": 2,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:left:20:0",
+              "choice": "left",
+              "confidence": 3,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:left:4:1",
+              "choice": "left",
+              "confidence": 4,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:left:10:1",
+              "choice": "left",
+              "confidence": 1,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:left:4:0",
+              "choice": "left",
+              "confidence": 2,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 10,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:right:4:1",
+              "choice": "right",
+              "confidence": 3,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 11,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:right:10:0",
+              "choice": "right",
+              "confidence": 4,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "pairedCount": 12,
+          "judgedCount": 12,
+          "judgmentAccuracy": 0.6666666666666666,
+          "confidence1Correct": 2,
+          "confidence1Count": 3,
+          "confidence1Accuracy": 0.6666666666666666,
+          "confidence2Correct": 2,
+          "confidence2Count": 3,
+          "confidence2Accuracy": 0.6666666666666666,
+          "confidence3Correct": 2,
+          "confidence3Count": 3,
+          "confidence3Accuracy": 0.6666666666666666,
+          "confidence4Correct": 2,
+          "confidence4Count": 3,
+          "confidence4Accuracy": 0.6666666666666666
+        },
+        "qualityFlags": {
+          "noJudgments": false,
+          "timingDeviation": false,
+          "noPairs": false,
+          "incompletePairs": false,
+          "interrupted": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 12,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "confidence-golden-12",
+        "trials": []
+      },
+      "expectedError": "Expected 12 formal records, received 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 12,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "confidence-golden-12",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "stimulusId": "confidence-golden-12:formal:0:right:4:0",
+              "choice": "left",
+              "confidence": 1,
+              "exposureMs": 206,
+              "judgmentMs": 410,
+              "confidenceMs": 320,
+              "choiceInput": "keyboard",
+              "confidenceInput": "keyboard",
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expectedError": "Expected 12 formal records, received 1"
+    }
+  ]
+}

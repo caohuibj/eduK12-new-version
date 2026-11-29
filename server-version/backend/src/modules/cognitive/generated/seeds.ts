@@ -56,6 +56,9 @@ import { seeds as task53 } from '../tasks/cogest/seeds'
 import { seeds as task54 } from '../tasks/maze/seeds'
 import { seeds as task55 } from '../tasks/auditoryrt/seeds'
 import { seeds as task56 } from '../tasks/auditorynback/seeds'
+import { seeds as task57 } from '../tasks/ant/seeds'
+import { seeds as task58 } from '../tasks/enumeration/seeds'
+import { seeds as task59 } from '../tasks/perceptual-confidence/seeds'
 export const cognitiveSeeds = [
   task0[0],
   task1[0],
@@ -208,4 +211,7 @@ export const cognitiveSeeds = [
   task25[15],
   task25[16],
   task25[17],
+  task57[0],
+  task58[0],
+  task59[0],
 ]

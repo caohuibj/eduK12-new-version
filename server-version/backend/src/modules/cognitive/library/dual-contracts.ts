@@ -47,6 +47,24 @@ export interface CognitiveResearchCaptureDeclaration {
 }
 
 const SCORING_DECLARATIONS: Record<string, CognitiveScoringContractDeclaration> = {
+  ant: {
+    testType: 'ant',
+    clientObservedFacts: ['中央箭头的作答方向、输入类型与响应时间戳', '提示与目标的软件呈现时间戳', '提前按键与中断'],
+    runtimeReconstructableFacts: ['冻结的提示、侧翼、目标朝向及位置', '计划提示延迟和区组内条件顺序'],
+    serverDerivedFacts: ['各条件有效与答对次数', '正确反应时均值及警觉、定向与冲突的有方向差值', '时序、条件覆盖与混合输入质量标记'],
+  },
+  'perceptual-confidence': {
+    testType: 'perceptual-confidence',
+    clientObservedFacts: ['左右判断与作答用时', '信心等级和选择用时', '两步各自的输入方式、缺失与中断'],
+    runtimeReconstructableFacts: ['目标侧、信号强度及正式刺激身份'],
+    serverDerivedFacts: ['方向判断是否正确', '判断与完整配对各自的分母', '各信心档的有效次数与正确率'],
+  },
+  enumeration: {
+    testType: 'enumeration',
+    clientObservedFacts: ['确认的估计数、滑条变动和输入方式', '校准记录、呈现时刻及软件帧观察', '缺失与中断记录'],
+    runtimeReconstructableFacts: ['目标点数、布局种子、掩蔽图案参数与滑条初值', '冻结区组顺序'],
+    serverDerivedFacts: ['各目标点数的答对次数及有效分母', '有方向误差与绝对误差', '时序与中断质量标记'],
+  },
   reaction: {
     testType: 'reaction',
     clientObservedFacts: ['raw rtMs', '响应有无（按/未按）', 'inputMode（自报，COG-P2 前为粗粒度）', 'interrupted'],
@@ -396,6 +414,21 @@ const COMMON_CURRENT_CAPTURE = [
 ]
 
 const RESEARCH_CAPTURE_DECLARATIONS: Record<string, CognitiveResearchCaptureDeclaration> = {
+  ant: {
+    testType: 'ant',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '按条件重建的提示与目标、实际输入方向和反应时间戳'],
+    futureCaptureFacts: ['外部光学设备测得的刺激物理呈现时刻', '外部仪器按事件粒度测得的输入设备延迟'],
+  },
+  'perceptual-confidence': {
+    testType: 'perceptual-confidence',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '逐题目标侧和信号强度、位置判断与序数信心的配对、各阶段的应答用时与输入方式'],
+    futureCaptureFacts: ['独立测量的显示对比度与环境光照', '按事件粒度同步的光学曝光记录'],
+  },
+  enumeration: {
+    testType: 'enumeration',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '目标点数、显示参数及软件帧记录、最终估计与滑条操作过程'],
+    futureCaptureFacts: ['外部仪器按事件粒度测得的点阵物理曝光时长', '独立测得的真实观看距离'],
+  },
   reaction: {
     testType: 'reaction',
     currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '逐试次 rtMs/foreperiodMs/inputMode 自报'],

@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ant",
+    "engineVersion": "2.0.0",
+    "scoringVersion": "2.0.0"
+  },
+  "provenance": "48 formal stimuli and jitter independently recovered from 1388d5db guided ANT protocol. Synthetic correct RT = 400 ms + cue (none 40/central 20) + 60 ms for incongruent. Expected marginal means and signed contrasts calculated analytically.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "randomSeed": "ant-balanced-golden",
+        "config": {
+          "totalTrials": 48,
+          "stimulusSetVersion": "browser-arrows-2.0.0",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "trials": [
+          {"trialIndex":0,"payload":{"cue":"none","flanker":"neutral","location":"top","direction":"right","preCueMs":966,"cueOnMs":966,"cueOffMs":1066,"targetOnMs":1466,"targetOffMs":1906,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1906},"premature":false,"interrupted":false}},
+          {"trialIndex":1,"payload":{"cue":"none","flanker":"neutral","location":"top","direction":"left","preCueMs":932,"cueOnMs":932,"cueOffMs":1032,"targetOnMs":1432,"targetOffMs":1872,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":1872},"premature":false,"interrupted":false}},
+          {"trialIndex":2,"payload":{"cue":"central","flanker":"congruent","location":"bottom","direction":"left","preCueMs":1350,"cueOnMs":1350,"cueOffMs":1450,"targetOnMs":1850,"targetOffMs":2270,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2270},"premature":false,"interrupted":false}},
+          {"trialIndex":3,"payload":{"cue":"none","flanker":"neutral","location":"bottom","direction":"left","preCueMs":1197,"cueOnMs":1197,"cueOffMs":1297,"targetOnMs":1697,"targetOffMs":2137,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2137},"premature":false,"interrupted":false}},
+          {"trialIndex":4,"payload":{"cue":"central","flanker":"neutral","location":"bottom","direction":"right","preCueMs":1244,"cueOnMs":1244,"cueOffMs":1344,"targetOnMs":1744,"targetOffMs":2164,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":2164},"premature":false,"interrupted":false}},
+          {"trialIndex":5,"payload":{"cue":"none","flanker":"congruent","location":"top","direction":"left","preCueMs":1136,"cueOnMs":1136,"cueOffMs":1236,"targetOnMs":1636,"targetOffMs":2076,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2076},"premature":false,"interrupted":false}},
+          {"trialIndex":6,"payload":{"cue":"double","flanker":"neutral","location":"bottom","direction":"right","preCueMs":1422,"cueOnMs":1422,"cueOffMs":1522,"targetOnMs":1922,"targetOffMs":2322,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":2322},"premature":false,"interrupted":false}},
+          {"trialIndex":7,"payload":{"cue":"double","flanker":"neutral","location":"top","direction":"left","preCueMs":1371,"cueOnMs":1371,"cueOffMs":1471,"targetOnMs":1871,"targetOffMs":2271,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2271},"premature":false,"interrupted":false}},
+          {"trialIndex":8,"payload":{"cue":"central","flanker":"neutral","location":"top","direction":"left","preCueMs":1088,"cueOnMs":1088,"cueOffMs":1188,"targetOnMs":1588,"targetOffMs":2008,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2008},"premature":false,"interrupted":false}},
+          {"trialIndex":9,"payload":{"cue":"none","flanker":"congruent","location":"bottom","direction":"left","preCueMs":822,"cueOnMs":822,"cueOffMs":922,"targetOnMs":1322,"targetOffMs":1762,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":1762},"premature":false,"interrupted":false}},
+          {"trialIndex":10,"payload":{"cue":"spatial_valid","flanker":"incongruent","location":"top","direction":"right","preCueMs":741,"cueOnMs":741,"cueOffMs":841,"targetOnMs":1241,"targetOffMs":1701,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1701},"premature":false,"interrupted":false}},
+          {"trialIndex":11,"payload":{"cue":"spatial_valid","flanker":"congruent","location":"top","direction":"right","preCueMs":1422,"cueOnMs":1422,"cueOffMs":1522,"targetOnMs":1922,"targetOffMs":2322,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":2322},"premature":false,"interrupted":false}},
+          {"trialIndex":12,"payload":{"cue":"double","flanker":"incongruent","location":"bottom","direction":"right","preCueMs":638,"cueOnMs":638,"cueOffMs":738,"targetOnMs":1138,"targetOffMs":1598,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1598},"premature":false,"interrupted":false}},
+          {"trialIndex":13,"payload":{"cue":"double","flanker":"congruent","location":"top","direction":"right","preCueMs":482,"cueOnMs":482,"cueOffMs":582,"targetOnMs":982,"targetOffMs":1382,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1382},"premature":false,"interrupted":false}},
+          {"trialIndex":14,"payload":{"cue":"double","flanker":"congruent","location":"top","direction":"left","preCueMs":599,"cueOnMs":599,"cueOffMs":699,"targetOnMs":1099,"targetOffMs":1499,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":1499},"premature":false,"interrupted":false}},
+          {"trialIndex":15,"payload":{"cue":"central","flanker":"congruent","location":"bottom","direction":"right","preCueMs":1074,"cueOnMs":1074,"cueOffMs":1174,"targetOnMs":1574,"targetOffMs":1994,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1994},"premature":false,"interrupted":false}},
+          {"trialIndex":16,"payload":{"cue":"double","flanker":"congruent","location":"bottom","direction":"left","preCueMs":1023,"cueOnMs":1023,"cueOffMs":1123,"targetOnMs":1523,"targetOffMs":1923,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":1923},"premature":false,"interrupted":false}},
+          {"trialIndex":17,"payload":{"cue":"none","flanker":"incongruent","location":"top","direction":"right","preCueMs":1011,"cueOnMs":1011,"cueOffMs":1111,"targetOnMs":1511,"targetOffMs":2011,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":2011},"premature":false,"interrupted":false}},
+          {"trialIndex":18,"payload":{"cue":"central","flanker":"incongruent","location":"bottom","direction":"left","preCueMs":1381,"cueOnMs":1381,"cueOffMs":1481,"targetOnMs":1881,"targetOffMs":2361,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2361},"premature":false,"interrupted":false}},
+          {"trialIndex":19,"payload":{"cue":"central","flanker":"neutral","location":"top","direction":"right","preCueMs":963,"cueOnMs":963,"cueOffMs":1063,"targetOnMs":1463,"targetOffMs":1883,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1883},"premature":false,"interrupted":false}},
+          {"trialIndex":20,"payload":{"cue":"none","flanker":"congruent","location":"bottom","direction":"right","preCueMs":1419,"cueOnMs":1419,"cueOffMs":1519,"targetOnMs":1919,"targetOffMs":2359,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":2359},"premature":false,"interrupted":false}},
+          {"trialIndex":21,"payload":{"cue":"double","flanker":"congruent","location":"bottom","direction":"right","preCueMs":1242,"cueOnMs":1242,"cueOffMs":1342,"targetOnMs":1742,"targetOffMs":2142,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":2142},"premature":false,"interrupted":false}},
+          {"trialIndex":22,"payload":{"cue":"spatial_valid","flanker":"neutral","location":"bottom","direction":"right","preCueMs":832,"cueOnMs":832,"cueOffMs":932,"targetOnMs":1332,"targetOffMs":1732,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1732},"premature":false,"interrupted":false}},
+          {"trialIndex":23,"payload":{"cue":"spatial_valid","flanker":"congruent","location":"top","direction":"left","preCueMs":1396,"cueOnMs":1396,"cueOffMs":1496,"targetOnMs":1896,"targetOffMs":2296,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2296},"premature":false,"interrupted":false}},
+          {"trialIndex":24,"payload":{"cue":"central","flanker":"congruent","location":"top","direction":"left","preCueMs":630,"cueOnMs":630,"cueOffMs":730,"targetOnMs":1130,"targetOffMs":1550,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":1550},"premature":false,"interrupted":false}},
+          {"trialIndex":25,"payload":{"cue":"spatial_valid","flanker":"incongruent","location":"top","direction":"left","preCueMs":1399,"cueOnMs":1399,"cueOffMs":1499,"targetOnMs":1899,"targetOffMs":2359,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2359},"premature":false,"interrupted":false}},
+          {"trialIndex":26,"payload":{"cue":"spatial_valid","flanker":"neutral","location":"top","direction":"right","preCueMs":605,"cueOnMs":605,"cueOffMs":705,"targetOnMs":1105,"targetOffMs":1505,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1505},"premature":false,"interrupted":false}},
+          {"trialIndex":27,"payload":{"cue":"none","flanker":"incongruent","location":"bottom","direction":"right","preCueMs":863,"cueOnMs":863,"cueOffMs":963,"targetOnMs":1363,"targetOffMs":1863,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1863},"premature":false,"interrupted":false}},
+          {"trialIndex":28,"payload":{"cue":"central","flanker":"incongruent","location":"bottom","direction":"right","preCueMs":1062,"cueOnMs":1062,"cueOffMs":1162,"targetOnMs":1562,"targetOffMs":2042,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":2042},"premature":false,"interrupted":false}},
+          {"trialIndex":29,"payload":{"cue":"double","flanker":"neutral","location":"top","direction":"right","preCueMs":983,"cueOnMs":983,"cueOffMs":1083,"targetOnMs":1483,"targetOffMs":1883,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1883},"premature":false,"interrupted":false}},
+          {"trialIndex":30,"payload":{"cue":"spatial_valid","flanker":"neutral","location":"bottom","direction":"left","preCueMs":845,"cueOnMs":845,"cueOffMs":945,"targetOnMs":1345,"targetOffMs":1745,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":1745},"premature":false,"interrupted":false}},
+          {"trialIndex":31,"payload":{"cue":"double","flanker":"neutral","location":"bottom","direction":"left","preCueMs":614,"cueOnMs":614,"cueOffMs":714,"targetOnMs":1114,"targetOffMs":1514,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":1514},"premature":false,"interrupted":false}},
+          {"trialIndex":32,"payload":{"cue":"none","flanker":"neutral","location":"bottom","direction":"right","preCueMs":1329,"cueOnMs":1329,"cueOffMs":1429,"targetOnMs":1829,"targetOffMs":2269,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":2269},"premature":false,"interrupted":false}},
+          {"trialIndex":33,"payload":{"cue":"spatial_valid","flanker":"congruent","location":"bottom","direction":"right","preCueMs":916,"cueOnMs":916,"cueOffMs":1016,"targetOnMs":1416,"targetOffMs":1816,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1816},"premature":false,"interrupted":false}},
+          {"trialIndex":34,"payload":{"cue":"central","flanker":"neutral","location":"bottom","direction":"left","preCueMs":992,"cueOnMs":992,"cueOffMs":1092,"targetOnMs":1492,"targetOffMs":1912,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":1912},"premature":false,"interrupted":false}},
+          {"trialIndex":35,"payload":{"cue":"spatial_valid","flanker":"congruent","location":"bottom","direction":"left","preCueMs":1266,"cueOnMs":1266,"cueOffMs":1366,"targetOnMs":1766,"targetOffMs":2166,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2166},"premature":false,"interrupted":false}},
+          {"trialIndex":36,"payload":{"cue":"spatial_valid","flanker":"incongruent","location":"bottom","direction":"right","preCueMs":1056,"cueOnMs":1056,"cueOffMs":1156,"targetOnMs":1556,"targetOffMs":2016,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":2016},"premature":false,"interrupted":false}},
+          {"trialIndex":37,"payload":{"cue":"double","flanker":"incongruent","location":"bottom","direction":"left","preCueMs":858,"cueOnMs":858,"cueOffMs":958,"targetOnMs":1358,"targetOffMs":1818,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":1818},"premature":false,"interrupted":false}},
+          {"trialIndex":38,"payload":{"cue":"spatial_valid","flanker":"neutral","location":"top","direction":"left","preCueMs":431,"cueOnMs":431,"cueOffMs":531,"targetOnMs":931,"targetOffMs":1331,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":1331},"premature":false,"interrupted":false}},
+          {"trialIndex":39,"payload":{"cue":"spatial_valid","flanker":"incongruent","location":"bottom","direction":"left","preCueMs":707,"cueOnMs":707,"cueOffMs":807,"targetOnMs":1207,"targetOffMs":1667,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":1667},"premature":false,"interrupted":false}},
+          {"trialIndex":40,"payload":{"cue":"central","flanker":"congruent","location":"top","direction":"right","preCueMs":853,"cueOnMs":853,"cueOffMs":953,"targetOnMs":1353,"targetOffMs":1773,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1773},"premature":false,"interrupted":false}},
+          {"trialIndex":41,"payload":{"cue":"none","flanker":"incongruent","location":"bottom","direction":"left","preCueMs":1256,"cueOnMs":1256,"cueOffMs":1356,"targetOnMs":1756,"targetOffMs":2256,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2256},"premature":false,"interrupted":false}},
+          {"trialIndex":42,"payload":{"cue":"double","flanker":"incongruent","location":"top","direction":"right","preCueMs":523,"cueOnMs":523,"cueOffMs":623,"targetOnMs":1023,"targetOffMs":1483,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1483},"premature":false,"interrupted":false}},
+          {"trialIndex":43,"payload":{"cue":"central","flanker":"incongruent","location":"top","direction":"left","preCueMs":1115,"cueOnMs":1115,"cueOffMs":1215,"targetOnMs":1615,"targetOffMs":2095,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2095},"premature":false,"interrupted":false}},
+          {"trialIndex":44,"payload":{"cue":"central","flanker":"incongruent","location":"top","direction":"right","preCueMs":1125,"cueOnMs":1125,"cueOffMs":1225,"targetOnMs":1625,"targetOffMs":2105,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":2105},"premature":false,"interrupted":false}},
+          {"trialIndex":45,"payload":{"cue":"double","flanker":"incongruent","location":"top","direction":"left","preCueMs":1435,"cueOnMs":1435,"cueOffMs":1535,"targetOnMs":1935,"targetOffMs":2395,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2395},"premature":false,"interrupted":false}},
+          {"trialIndex":46,"payload":{"cue":"none","flanker":"incongruent","location":"top","direction":"left","preCueMs":1406,"cueOnMs":1406,"cueOffMs":1506,"targetOnMs":1906,"targetOffMs":2406,"endMs":4000,"answer":{"direction":"left","input":"keyboard","atMs":2406},"premature":false,"interrupted":false}},
+          {"trialIndex":47,"payload":{"cue":"none","flanker":"congruent","location":"top","direction":"right","preCueMs":450,"cueOnMs":450,"cueOffMs":550,"targetOnMs":950,"targetOffMs":1390,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1390},"premature":false,"interrupted":false}}
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "accuracy": 1,
+          "validTrials": 48,
+          "scheduledTrials": 48,
+          "omissions": 0,
+          "prematureCount": 0,
+          "interruptionCount": 0,
+          "timingDeviations": 0,
+          "orientingMeanRtDifferenceMs": 20,
+          "alertingMeanRtDifferenceMs": 40,
+          "conflictMeanRtDifferenceMs": 60,
+          "noneCorrectMeanRtMs": 460,
+          "noneValidCount": 12,
+          "noneCorrectCount": 12,
+          "noneAccuracy": 1,
+          "centralCorrectMeanRtMs": 440,
+          "centralValidCount": 12,
+          "centralCorrectCount": 12,
+          "centralAccuracy": 1,
+          "doubleCorrectMeanRtMs": 420,
+          "doubleValidCount": 12,
+          "doubleCorrectCount": 12,
+          "doubleAccuracy": 1,
+          "spatial_validCorrectMeanRtMs": 420,
+          "spatial_validValidCount": 12,
+          "spatial_validCorrectCount": 12,
+          "spatial_validAccuracy": 1,
+          "congruentCorrectMeanRtMs": 415,
+          "congruentValidCount": 16,
+          "congruentCorrectCount": 16,
+          "congruentAccuracy": 1,
+          "incongruentCorrectMeanRtMs": 475,
+          "incongruentValidCount": 16,
+          "incongruentCorrectCount": 16,
+          "incongruentAccuracy": 1,
+          "neutralCorrectMeanRtMs": 415,
+          "neutralValidCount": 16,
+          "neutralCorrectCount": 16,
+          "neutralAccuracy": 1
+        },
+        "qualityFlags": {
+          "noUsableTrials": false,
+          "lowAccuracy": false,
+          "mixedInput": false,
+          "excludedTrials": false,
+          "orientingUnavailable": false,
+          "alertingUnavailable": false,
+          "conflictUnavailable": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "randomSeed": "ant-balanced-golden",
+        "config": {
+          "totalTrials": 48,
+          "stimulusSetVersion": "browser-arrows-2.0.0",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "trials": []
+      },
+      "expectedError": "ANT expects 48 formal trials, got 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "randomSeed": "ant-balanced-golden",
+        "config": {
+          "totalTrials": 48,
+          "stimulusSetVersion": "browser-arrows-2.0.0",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "trials": [
+          {"trialIndex":0,"payload":{"cue":"none","flanker":"neutral","location":"top","direction":"right","preCueMs":966,"cueOnMs":966,"cueOffMs":1066,"targetOnMs":1466,"targetOffMs":1906,"endMs":4000,"answer":{"direction":"right","input":"keyboard","atMs":1906},"premature":false,"interrupted":false}}
+        ]
+      },
+      "expectedError": "ANT expects 48 formal trials, got 1"
+    }
+  ]
+}

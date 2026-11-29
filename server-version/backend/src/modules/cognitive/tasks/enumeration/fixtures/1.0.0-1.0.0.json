@@ -1,0 +1,1726 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "enumeration",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic observations. Five blocks of offsets 0,+1,-2,0,+2; the final +2 response is interrupted. The 24 included reports therefore have 10 exact, 9 over, 5 under, sum of signed errors 3 and absolute errors 23. No participant data.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "status": "PROJECT_PILOT",
+          "profile": "experience",
+          "sequenceKey": "experience25",
+          "totalTrials": 25,
+          "blocks": 1,
+          "repetitionsPerQuantityPerBlock": 5,
+          "responseMin": 1,
+          "responseMax": 15,
+          "interpretationPolicy": "session_descriptive_v1",
+          "metricDefinitionVersion": "1.0.0",
+          "qualityDefinitionVersion": "1.0.0",
+          "reportDefinitionVersion": "3.0.0",
+          "presentationVersion": "3.0.0",
+          "minimumValidPerCondition": null,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          },
+          "timingToleranceMs": null,
+          "stimulusRecipe": {
+            "id": "enumeration-square5deg-circle-white-grey-mask48-r1",
+            "source": "host_reviewed_candidate",
+            "status": "CANDIDATE_RECIPE_NOT_VALIDATED",
+            "fieldShape": "square_background_circular_sampling_proposal",
+            "fieldDiameterDeg": 5,
+            "dotDiameterDeg": 0.5,
+            "fieldColor": "#808080",
+            "dotColor": "#FFFFFF",
+            "mask": {
+              "rows": 48,
+              "columns": 48,
+              "values": [
+                "#141414",
+                "#EBEBEB"
+              ],
+              "seed": 20261026,
+              "algorithm": "lcg1664525-1013904223-u32-topbit",
+              "scope": "session_fixed"
+            },
+            "fixationMs": 1000,
+            "formalExposureMs": 50,
+            "practiceExposureMs": 1000,
+            "maskMs": 1000
+          }
+        },
+        "randomSeed": "masked-enumeration-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 0,
+                "blockIndex": 0,
+                "positionInBlock": 0,
+                "targetValue": 8,
+                "sliderInitialValue": 7,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 0,
+              "stimulusOnsetPerfMs": 1000,
+              "maskOnsetPerfMs": 1050,
+              "responseStartedAtPerfMs": 2050,
+              "confirmedAtPerfMs": 2500,
+              "endedAtPerfMs": 2500,
+              "responseValue": 8,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 8,
+                  "atPerfMs": 2200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",0,\"test-0\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 1,
+                "blockIndex": 0,
+                "positionInBlock": 1,
+                "targetValue": 7,
+                "sliderInitialValue": 2,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 3000,
+              "stimulusOnsetPerfMs": 4000,
+              "maskOnsetPerfMs": 4050,
+              "responseStartedAtPerfMs": 5050,
+              "confirmedAtPerfMs": 5500,
+              "endedAtPerfMs": 5500,
+              "responseValue": 8,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 8,
+                  "atPerfMs": 5200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",1,\"test-1\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 2,
+                "blockIndex": 0,
+                "positionInBlock": 2,
+                "targetValue": 7,
+                "sliderInitialValue": 6,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 6000,
+              "stimulusOnsetPerfMs": 7000,
+              "maskOnsetPerfMs": 7050,
+              "responseStartedAtPerfMs": 8050,
+              "confirmedAtPerfMs": 8500,
+              "endedAtPerfMs": 8500,
+              "responseValue": 5,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 5,
+                  "atPerfMs": 8200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",2,\"test-2\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 3,
+                "blockIndex": 0,
+                "positionInBlock": 3,
+                "targetValue": 5,
+                "sliderInitialValue": 11,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 9000,
+              "stimulusOnsetPerfMs": 10000,
+              "maskOnsetPerfMs": 10050,
+              "responseStartedAtPerfMs": 11050,
+              "confirmedAtPerfMs": 11500,
+              "endedAtPerfMs": 11500,
+              "responseValue": 5,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 5,
+                  "atPerfMs": 11200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",3,\"test-3\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 4,
+                "blockIndex": 0,
+                "positionInBlock": 4,
+                "targetValue": 5,
+                "sliderInitialValue": 3,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 12000,
+              "stimulusOnsetPerfMs": 13000,
+              "maskOnsetPerfMs": 13050,
+              "responseStartedAtPerfMs": 14050,
+              "confirmedAtPerfMs": 14500,
+              "endedAtPerfMs": 14500,
+              "responseValue": 7,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 7,
+                  "atPerfMs": 14200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",4,\"test-4\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 5,
+                "blockIndex": 0,
+                "positionInBlock": 5,
+                "targetValue": 7,
+                "sliderInitialValue": 12,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 15000,
+              "stimulusOnsetPerfMs": 16000,
+              "maskOnsetPerfMs": 16050,
+              "responseStartedAtPerfMs": 17050,
+              "confirmedAtPerfMs": 17500,
+              "endedAtPerfMs": 17500,
+              "responseValue": 7,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 7,
+                  "atPerfMs": 17200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",5,\"test-5\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 6,
+                "blockIndex": 0,
+                "positionInBlock": 6,
+                "targetValue": 5,
+                "sliderInitialValue": 2,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 18000,
+              "stimulusOnsetPerfMs": 19000,
+              "maskOnsetPerfMs": 19050,
+              "responseStartedAtPerfMs": 20050,
+              "confirmedAtPerfMs": 20500,
+              "endedAtPerfMs": 20500,
+              "responseValue": 6,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 6,
+                  "atPerfMs": 20200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",6,\"test-6\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 7,
+                "blockIndex": 0,
+                "positionInBlock": 7,
+                "targetValue": 6,
+                "sliderInitialValue": 9,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 21000,
+              "stimulusOnsetPerfMs": 22000,
+              "maskOnsetPerfMs": 22050,
+              "responseStartedAtPerfMs": 23050,
+              "confirmedAtPerfMs": 23500,
+              "endedAtPerfMs": 23500,
+              "responseValue": 4,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 4,
+                  "atPerfMs": 23200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",7,\"test-7\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 8,
+                "blockIndex": 0,
+                "positionInBlock": 8,
+                "targetValue": 6,
+                "sliderInitialValue": 12,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 24000,
+              "stimulusOnsetPerfMs": 25000,
+              "maskOnsetPerfMs": 25050,
+              "responseStartedAtPerfMs": 26050,
+              "confirmedAtPerfMs": 26500,
+              "endedAtPerfMs": 26500,
+              "responseValue": 6,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 6,
+                  "atPerfMs": 26200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",8,\"test-8\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 9,
+                "blockIndex": 0,
+                "positionInBlock": 9,
+                "targetValue": 8,
+                "sliderInitialValue": 13,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 27000,
+              "stimulusOnsetPerfMs": 28000,
+              "maskOnsetPerfMs": 28050,
+              "responseStartedAtPerfMs": 29050,
+              "confirmedAtPerfMs": 29500,
+              "endedAtPerfMs": 29500,
+              "responseValue": 10,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 10,
+                  "atPerfMs": 29200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",9,\"test-9\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 10,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 10,
+                "blockIndex": 0,
+                "positionInBlock": 10,
+                "targetValue": 9,
+                "sliderInitialValue": 6,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 30000,
+              "stimulusOnsetPerfMs": 31000,
+              "maskOnsetPerfMs": 31050,
+              "responseStartedAtPerfMs": 32050,
+              "confirmedAtPerfMs": 32500,
+              "endedAtPerfMs": 32500,
+              "responseValue": 9,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 9,
+                  "atPerfMs": 32200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",10,\"test-10\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 11,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 11,
+                "blockIndex": 0,
+                "positionInBlock": 11,
+                "targetValue": 9,
+                "sliderInitialValue": 11,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 33000,
+              "stimulusOnsetPerfMs": 34000,
+              "maskOnsetPerfMs": 34050,
+              "responseStartedAtPerfMs": 35050,
+              "confirmedAtPerfMs": 35500,
+              "endedAtPerfMs": 35500,
+              "responseValue": 10,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 10,
+                  "atPerfMs": 35200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",11,\"test-11\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 12,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 12,
+                "blockIndex": 0,
+                "positionInBlock": 12,
+                "targetValue": 8,
+                "sliderInitialValue": 14,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 36000,
+              "stimulusOnsetPerfMs": 37000,
+              "maskOnsetPerfMs": 37050,
+              "responseStartedAtPerfMs": 38050,
+              "confirmedAtPerfMs": 38500,
+              "endedAtPerfMs": 38500,
+              "responseValue": 6,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 6,
+                  "atPerfMs": 38200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",12,\"test-12\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 13,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 13,
+                "blockIndex": 0,
+                "positionInBlock": 13,
+                "targetValue": 8,
+                "sliderInitialValue": 4,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 39000,
+              "stimulusOnsetPerfMs": 40000,
+              "maskOnsetPerfMs": 40050,
+              "responseStartedAtPerfMs": 41050,
+              "confirmedAtPerfMs": 41500,
+              "endedAtPerfMs": 41500,
+              "responseValue": 8,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 8,
+                  "atPerfMs": 41200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",13,\"test-13\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 14,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 14,
+                "blockIndex": 0,
+                "positionInBlock": 14,
+                "targetValue": 6,
+                "sliderInitialValue": 6,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 42000,
+              "stimulusOnsetPerfMs": 43000,
+              "maskOnsetPerfMs": 43050,
+              "responseStartedAtPerfMs": 44050,
+              "confirmedAtPerfMs": 44500,
+              "endedAtPerfMs": 44500,
+              "responseValue": 8,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 8,
+                  "atPerfMs": 44200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",14,\"test-14\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 15,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 15,
+                "blockIndex": 0,
+                "positionInBlock": 15,
+                "targetValue": 6,
+                "sliderInitialValue": 10,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 45000,
+              "stimulusOnsetPerfMs": 46000,
+              "maskOnsetPerfMs": 46050,
+              "responseStartedAtPerfMs": 47050,
+              "confirmedAtPerfMs": 47500,
+              "endedAtPerfMs": 47500,
+              "responseValue": 6,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 6,
+                  "atPerfMs": 47200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",15,\"test-15\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 16,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 16,
+                "blockIndex": 0,
+                "positionInBlock": 16,
+                "targetValue": 7,
+                "sliderInitialValue": 9,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 48000,
+              "stimulusOnsetPerfMs": 49000,
+              "maskOnsetPerfMs": 49050,
+              "responseStartedAtPerfMs": 50050,
+              "confirmedAtPerfMs": 50500,
+              "endedAtPerfMs": 50500,
+              "responseValue": 8,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 8,
+                  "atPerfMs": 50200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",16,\"test-16\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 17,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 17,
+                "blockIndex": 0,
+                "positionInBlock": 17,
+                "targetValue": 9,
+                "sliderInitialValue": 13,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 51000,
+              "stimulusOnsetPerfMs": 52000,
+              "maskOnsetPerfMs": 52050,
+              "responseStartedAtPerfMs": 53050,
+              "confirmedAtPerfMs": 53500,
+              "endedAtPerfMs": 53500,
+              "responseValue": 7,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 7,
+                  "atPerfMs": 53200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",17,\"test-17\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 18,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 18,
+                "blockIndex": 0,
+                "positionInBlock": 18,
+                "targetValue": 9,
+                "sliderInitialValue": 9,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 54000,
+              "stimulusOnsetPerfMs": 55000,
+              "maskOnsetPerfMs": 55050,
+              "responseStartedAtPerfMs": 56050,
+              "confirmedAtPerfMs": 56500,
+              "endedAtPerfMs": 56500,
+              "responseValue": 9,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 9,
+                  "atPerfMs": 56200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",18,\"test-18\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 19,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 19,
+                "blockIndex": 0,
+                "positionInBlock": 19,
+                "targetValue": 5,
+                "sliderInitialValue": 12,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 57000,
+              "stimulusOnsetPerfMs": 58000,
+              "maskOnsetPerfMs": 58050,
+              "responseStartedAtPerfMs": 59050,
+              "confirmedAtPerfMs": 59500,
+              "endedAtPerfMs": 59500,
+              "responseValue": 7,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 7,
+                  "atPerfMs": 59200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",19,\"test-19\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 20,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 20,
+                "blockIndex": 0,
+                "positionInBlock": 20,
+                "targetValue": 8,
+                "sliderInitialValue": 5,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 60000,
+              "stimulusOnsetPerfMs": 61000,
+              "maskOnsetPerfMs": 61050,
+              "responseStartedAtPerfMs": 62050,
+              "confirmedAtPerfMs": 62500,
+              "endedAtPerfMs": 62500,
+              "responseValue": 8,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 8,
+                  "atPerfMs": 62200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",20,\"test-20\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 21,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 21,
+                "blockIndex": 0,
+                "positionInBlock": 21,
+                "targetValue": 6,
+                "sliderInitialValue": 8,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 63000,
+              "stimulusOnsetPerfMs": 64000,
+              "maskOnsetPerfMs": 64050,
+              "responseStartedAtPerfMs": 65050,
+              "confirmedAtPerfMs": 65500,
+              "endedAtPerfMs": 65500,
+              "responseValue": 7,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 7,
+                  "atPerfMs": 65200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",21,\"test-21\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 22,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 22,
+                "blockIndex": 0,
+                "positionInBlock": 22,
+                "targetValue": 5,
+                "sliderInitialValue": 2,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 66000,
+              "stimulusOnsetPerfMs": 67000,
+              "maskOnsetPerfMs": 67050,
+              "responseStartedAtPerfMs": 68050,
+              "confirmedAtPerfMs": 68500,
+              "endedAtPerfMs": 68500,
+              "responseValue": 3,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 3,
+                  "atPerfMs": 68200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",22,\"test-22\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 23,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 23,
+                "blockIndex": 0,
+                "positionInBlock": 23,
+                "targetValue": 7,
+                "sliderInitialValue": 13,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 69000,
+              "stimulusOnsetPerfMs": 70000,
+              "maskOnsetPerfMs": 70050,
+              "responseStartedAtPerfMs": 71050,
+              "confirmedAtPerfMs": 71500,
+              "endedAtPerfMs": 71500,
+              "responseValue": 7,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 7,
+                  "atPerfMs": 71200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",23,\"test-23\"]"
+              }
+            }
+          },
+          {
+            "trialIndex": 24,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 24,
+                "blockIndex": 0,
+                "positionInBlock": 24,
+                "targetValue": 9,
+                "sliderInitialValue": 12,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 72000,
+              "stimulusOnsetPerfMs": 73000,
+              "maskOnsetPerfMs": 73050,
+              "responseStartedAtPerfMs": 74050,
+              "confirmedAtPerfMs": null,
+              "endedAtPerfMs": 74500,
+              "responseValue": null,
+              "responseInput": null,
+              "sliderChanges": [],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [
+                "window_blur"
+              ],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",24,\"test-24\"]"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "overallAccuracy": 0.4166666666666667,
+          "meanAbsoluteError": 0.9583333333333334,
+          "signedMeanError": 0.125,
+          "correctTrialCount": 10,
+          "overReportedTrialCount": 9,
+          "underReportedTrialCount": 5,
+          "expectedTrialCount": 25,
+          "includedTrialCount": 24,
+          "excludedTrialCount": 1,
+          "byQuantity": [
+            {
+              "targetValue": 5,
+              "expected": 5,
+              "observed": 5,
+              "included": 5,
+              "correct": 1,
+              "overReported": 3,
+              "underReported": 1,
+              "accuracy": 0.2,
+              "meanAbsoluteError": 1.4,
+              "signedMeanError": 0.6
+            },
+            {
+              "targetValue": 6,
+              "expected": 5,
+              "observed": 5,
+              "included": 5,
+              "correct": 2,
+              "overReported": 2,
+              "underReported": 1,
+              "accuracy": 0.4,
+              "meanAbsoluteError": 1,
+              "signedMeanError": 0.2
+            },
+            {
+              "targetValue": 7,
+              "expected": 5,
+              "observed": 5,
+              "included": 5,
+              "correct": 2,
+              "overReported": 2,
+              "underReported": 1,
+              "accuracy": 0.4,
+              "meanAbsoluteError": 0.8,
+              "signedMeanError": 0
+            },
+            {
+              "targetValue": 8,
+              "expected": 5,
+              "observed": 5,
+              "included": 5,
+              "correct": 3,
+              "overReported": 1,
+              "underReported": 1,
+              "accuracy": 0.6,
+              "meanAbsoluteError": 0.8,
+              "signedMeanError": 0
+            },
+            {
+              "targetValue": 9,
+              "expected": 5,
+              "observed": 5,
+              "included": 4,
+              "correct": 2,
+              "overReported": 1,
+              "underReported": 1,
+              "accuracy": 0.5,
+              "meanAbsoluteError": 0.75,
+              "signedMeanError": -0.25
+            }
+          ],
+          "excludedTrialReasons": {
+            "24": [
+              "missing_response",
+              "missing_phase_clock",
+              "interruption"
+            ]
+          },
+          "meanObservedExposureMs": 50,
+          "maxObservedExposureMs": 50,
+          "correctAt5": 1,
+          "includedAt5": 5,
+          "correctAt6": 2,
+          "includedAt6": 5,
+          "correctAt7": 2,
+          "includedAt7": 5,
+          "correctAt8": 3,
+          "includedAt8": 5,
+          "correctAt9": 2,
+          "includedAt9": 4
+        },
+        "qualityFlags": {
+          "noIncludedRecords": false,
+          "technicalExclusions": true
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "status": "PROJECT_PILOT",
+          "profile": "experience",
+          "sequenceKey": "experience25",
+          "totalTrials": 25,
+          "blocks": 1,
+          "repetitionsPerQuantityPerBlock": 5,
+          "responseMin": 1,
+          "responseMax": 15,
+          "interpretationPolicy": "session_descriptive_v1",
+          "metricDefinitionVersion": "1.0.0",
+          "qualityDefinitionVersion": "1.0.0",
+          "reportDefinitionVersion": "3.0.0",
+          "presentationVersion": "3.0.0",
+          "minimumValidPerCondition": null,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          },
+          "timingToleranceMs": null,
+          "stimulusRecipe": {
+            "id": "enumeration-square5deg-circle-white-grey-mask48-r1",
+            "source": "host_reviewed_candidate",
+            "status": "CANDIDATE_RECIPE_NOT_VALIDATED",
+            "fieldShape": "square_background_circular_sampling_proposal",
+            "fieldDiameterDeg": 5,
+            "dotDiameterDeg": 0.5,
+            "fieldColor": "#808080",
+            "dotColor": "#FFFFFF",
+            "mask": {
+              "rows": 48,
+              "columns": 48,
+              "values": [
+                "#141414",
+                "#EBEBEB"
+              ],
+              "seed": 20261026,
+              "algorithm": "lcg1664525-1013904223-u32-topbit",
+              "scope": "session_fixed"
+            },
+            "fixationMs": 1000,
+            "formalExposureMs": 50,
+            "practiceExposureMs": 1000,
+            "maskMs": 1000
+          }
+        },
+        "randomSeed": "masked-enumeration-golden",
+        "trials": []
+      },
+      "expectedError": "正式作答需 25 轮，收到 0 轮"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "status": "PROJECT_PILOT",
+          "profile": "experience",
+          "sequenceKey": "experience25",
+          "totalTrials": 25,
+          "blocks": 1,
+          "repetitionsPerQuantityPerBlock": 5,
+          "responseMin": 1,
+          "responseMax": 15,
+          "interpretationPolicy": "session_descriptive_v1",
+          "metricDefinitionVersion": "1.0.0",
+          "qualityDefinitionVersion": "1.0.0",
+          "reportDefinitionVersion": "3.0.0",
+          "presentationVersion": "3.0.0",
+          "minimumValidPerCondition": null,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          },
+          "timingToleranceMs": null,
+          "stimulusRecipe": {
+            "id": "enumeration-square5deg-circle-white-grey-mask48-r1",
+            "source": "host_reviewed_candidate",
+            "status": "CANDIDATE_RECIPE_NOT_VALIDATED",
+            "fieldShape": "square_background_circular_sampling_proposal",
+            "fieldDiameterDeg": 5,
+            "dotDiameterDeg": 0.5,
+            "fieldColor": "#808080",
+            "dotColor": "#FFFFFF",
+            "mask": {
+              "rows": 48,
+              "columns": 48,
+              "values": [
+                "#141414",
+                "#EBEBEB"
+              ],
+              "seed": 20261026,
+              "algorithm": "lcg1664525-1013904223-u32-topbit",
+              "scope": "session_fixed"
+            },
+            "fixationMs": 1000,
+            "formalExposureMs": 50,
+            "practiceExposureMs": 1000,
+            "maskMs": 1000
+          }
+        },
+        "randomSeed": "masked-enumeration-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "phase": "test",
+              "plan": {
+                "phase": "test",
+                "trialIndex": 0,
+                "blockIndex": 0,
+                "positionInBlock": 0,
+                "targetValue": 8,
+                "sliderInitialValue": 7,
+                "sequenceSeed": "masked-enumeration-golden",
+                "randomizationAlgorithmVersion": "enumeration-fnv1a-utf16-mulberry32-fisher-yates-v1"
+              },
+              "recordOrigin": "live",
+              "startedAtPerfMs": 0,
+              "stimulusOnsetPerfMs": 1000,
+              "maskOnsetPerfMs": 1050,
+              "responseStartedAtPerfMs": 2050,
+              "confirmedAtPerfMs": 2500,
+              "endedAtPerfMs": 2500,
+              "responseValue": 8,
+              "responseInput": "keyboard",
+              "sliderChanges": [
+                {
+                  "value": 8,
+                  "atPerfMs": 2200,
+                  "input": "keyboard"
+                }
+              ],
+              "prematureInputs": 0,
+              "timedOut": false,
+              "interruptions": [],
+              "timingFacts": {
+                "source": "client_reported",
+                "stimulusFrameCount": 3,
+                "maskFrameCount": 60,
+                "stimulusMaxFrameGapMs": 17,
+                "maskMaxFrameGapMs": 17,
+                "incomplete": false,
+                "overflow": false
+              },
+              "calibrationReference": "505b7281b2c7083e5d0d65c6f09039a51b6049351a11dc9df16c276784d93bbd",
+              "renderedStimulusReference": "1bf912308d5a7c2b7a4fdc670a3149238591d37287a09a8a2f6298de7be18b0b",
+              "display": {
+                "referenceMm": 50,
+                "referenceCssPx": 190,
+                "viewingDistanceMm": 400,
+                "viewportWidthCssPx": 820,
+                "viewportHeightCssPx": 1180,
+                "devicePixelRatio": 2,
+                "visualViewportScale": 1,
+                "stimulusSeed": "[\"masked-enumeration-golden\",\"enumeration-square5deg-circle-white-grey-mask48-r1\",\"test\",0,\"test-0\"]"
+              }
+            }
+          }
+        ]
+      },
+      "expectedError": "正式作答需 25 轮，收到 1 轮"
+    }
+  ]
+}

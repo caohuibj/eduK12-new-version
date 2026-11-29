@@ -1,6 +1,6 @@
 # 原生认知测量逐版本分类清单
 
-分类字典 1.0.0。产品源目录包含 56 种任务，合计 80 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
+分类字典 1.0.0。产品源目录包含 59 种任务，合计 83 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
 
 本清单由任务包声明生成。在 `server-version/backend` 执行 `node --import tsx src/scripts/export-cognitive-taxonomy.ts` 可导出当前快照。修订主类、依据或指标时编辑任务的 `governance.ts`。
 
@@ -29,6 +29,7 @@
 | 持续注意 | [持续操作测验](../../server-version/backend/src/modules/cognitive/tasks/cpt/governance.ts) · `cpt` | 1.0.0 / 1.0.0 | — | `dPrime`、`omissionRate`、`rtICV` | 在连续呈现中监测特定目标，结合目标辨别、遗漏与反应稳定性描述持续注意。 |
 | 选择性注意与搜索 | [视觉划消](../../server-version/backend/src/modules/cognitive/tasks/cancellation/governance.ts) · `cancellation` | 1.0.1 / 1.0.0 | — | `hitRate`、`falseAlarmRate` | 在符号阵列中寻找并标记目标，以命中和误选比例描述搜索表现。 |
 | 选择性注意与搜索 | [顺序连线](../../server-version/backend/src/modules/cognitive/tasks/trailmaking/governance.ts) · `trailmaking` | 1.0.0 / 1.0.0 | — | `completionTimeMs`、`errorCount` | 按顺序寻找并连接目标，以正确步骤累计用时和错误数描述搜索。含 B 部分的配置还要求交替切换规则。 |
+| 注意定向与脱离 | [注意网络测验（箭头版）](../../server-version/backend/src/modules/cognitive/tasks/ant/governance.ts) · `ant` | 2.0.0 / 2.0.0 | 警觉与注意准备、干扰控制 | `orientingMeanRtDifferenceMs`、`alertingMeanRtDifferenceMs`、`conflictMeanRtDifferenceMs` | 中央提示与有效空间提示下正确反应的平均用时差反映定向收益。无提示与双提示、侧翼反向与同向的比较分别提供预警和干扰指标。 |
 | 分配性注意 | [中央与周边分配性注意](../../server-version/backend/src/modules/cognitive/tasks/ufov/governance.ts) · `ufov` | 1.0.1 / 1.0.0 | — | `dualCorrectRate`、`centralAccuracy` | 同时辨认中央目标和定位周边目标，以两项均正确的比例描述注意分配。 |
 
 ## 04 加工速度与反应时
@@ -120,6 +121,7 @@
 
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
+| 非符号数量感 | [短时点数判断](../../server-version/backend/src/modules/cognitive/tasks/enumeration/governance.ts) · `enumeration` | 1.0.0 / 1.0.0 | — | `overallAccuracy`、`meanAbsoluteError`、`signedMeanError` | 短时呈现5–9个无符号圆点并掩蔽，以有效作答的完全相符比例、绝对偏差和方向偏差描述数量估计。 |
 | 数轴与数量估计 | [生活数量级估算](../../server-version/backend/src/modules/cognitive/tasks/cogest/governance.ts) · `cogest` | 1.0.0 / 1.0.0 | 语义记忆与知识提取 | `accuracy` | 结合日常知识选出合理量级，用选中预期答案的比例描述本次估算表现。 |
 | 数轴与数量估计 | [生活数量级估算](../../server-version/backend/src/modules/cognitive/tasks/cogest/governance.ts) · `cogest` | 1.1.0 / 1.1.0 | 语义记忆与知识提取 | `accuracy` | 结合日常知识选出合理量级，用选中预期答案的比例描述本次估算表现。 |
 | 数轴与数量估计 | [数轴定位估计](../../server-version/backend/src/modules/cognitive/tasks/numberline/governance.ts) · `numberline` | 1.0.1 / 1.0.0 | 数字符号与数量映射 | `paePercent`、`withinTenRate` | 将指定数字定位到数轴，按位置误差及落入误差区间的比例描述数量估计。 |
@@ -156,7 +158,9 @@
 
 ## 15 元认知与自我调节
 
-当前没有以该领域为主类的原生任务。
+| 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
+| --- | --- | --- | --- | --- | --- |
+| 信心判断与校准 | [知觉判断与信心](../../server-version/backend/src/modules/cognitive/tasks/perceptual-confidence/governance.ts) · `perceptual-confidence` | 1.0.0 / 1.0.0 | — | `pairedCount`、`confidence1Count`、`confidence1Correct`、`confidence1Accuracy`、`confidence2Count`、`confidence2Correct`、`confidence2Accuracy`、`confidence3Count`、`confidence3Correct`、`confidence3Accuracy`、`confidence4Count`、`confidence4Correct`、`confidence4Accuracy` | 先判断哪侧有条纹，再报告自己的把握。将同一道题的客观正误和四档信心配对，比较各档题数与正确率。 |
 
 ## 16 定向功能
 
