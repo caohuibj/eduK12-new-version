@@ -58,12 +58,12 @@ bash "$U" content --entry "$ENTRY" --ops-overlay "$OPS" --scale-main-sha "$MAIN_
 
 ## 第四步与第三步补缺
 
-第四步的26项任务中，23项已具备可导入的简体中文研究用本，涵盖51个不同题本和53个报告组合。CSHQ-CH-R 30题研究重建版另列为第三步补交。两种EVC课程情境各有价值与成本两份报告，共用题本与计分。对照时记录精确C/P/R、学科、年龄、作答者和原始响应。[第四步总账及逐项备案](https://drive.google.com/drive/folders/15IGCqQM0Y1IZC18JdjBULzkjUBR22W8t)
+第四步的26项任务均有可导入的简体中文研究用本。其中23项按原计划交付，另3项采用同类替代。第四步共55个不同题本、57个题本／参数／报告组合。CSHQ-CH-R 30题研究重建版另列为第三步补交。两种EVC课程情境各有价值与成本两份报告，共用题本与计分。对照时记录精确C/P/R、学科、年龄、作答者和原始响应。[第四步总账及逐项备案](https://drive.google.com/drive/folders/15IGCqQM0Y1IZC18JdjBULzkjUBR22W8t)
 
 - CSHQ-CH-R按表3保留30个原编号、两套作答选项及8个领域。总分的30题各计一次，第7、12题同时进入两个领域。此稿采用公开材料重建的简体措辞，2025作者实卷、回顾期与临床界值需另核。[原研究表3](https://link.springer.com/article/10.1007/s12519-025-00915-5/tables/3)
 - EATQ-R采用作者校正的65题自评短版，CDSE-SF采用25题英文底本，CAAS采用24题国际版，CES采用中职研究附录，VISA采用26项保留题表。备案区分了本项目译文、已发表中文样本及实际用卷。[逐项版本记录](https://drive.google.com/drive/folders/1yIjeLw7BuHyahHulXuoT20rzKT7Mj40y)
 - yDSI按指南区分“不明白”的有效零分和“拒绝作答”的缺失。NASA-TLX经典版用六项评定和十五次比较计权，Raw TLX另建六项等权版；两个特殊算法均按版本固定。SUS的0–100分为量尺换算值。[yDSI计分指南](https://doi.org/10.5281/zenodo.4608010) · [NASA官方说明](https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/)
-第三步的 Olweus 小学 38 题、初中 56 题和 SSIS-RS 学前教师逐题表继续保留各自的群体汇总或已评分录入途径。第四步还有三份原卷待补。取得材料后可按下表逐项核对，再加入第四步组合验收清单。
+第三步的 Olweus 小学 38 题、初中 56 题和 SSIS-RS 学前教师逐题表继续保留各自的群体汇总或已评分录入途径。第四步保留三份原定版本的材料缺口，方便日后取得原卷时继续核对。当前覆盖这三项需求的替代题本另设标识。
 
 | 任务与目标版本 | 已核实的材料 | 仍需核对的原始材料 |
 | --- | --- | --- |
@@ -71,4 +71,15 @@ bash "$U" content --entry "$ENTRY" --ops-overlay "$OPS" --scale-main-sha "$MAIN_
 | 4.18 · Kuder 工作价值观量表 SWVI-r | 出版方的技术说明列有 12 个分量表，每个分量表 6 题。[技术说明](https://www.kuder.com/wp-content/uploads/2022/11/SWVI-r-Technical-Brief.pdf) | 修订版 72 道题的完整题本、作答锚点和题号到分量表的计分键。报告若呈现百分位，还需对应常模换算表。 |
 | 4.21 · Zhu 等的 ECIPQ 中文青少年版 | 原研究确认保留网络受欺凌及网络施欺两个维度，各 7 题。[中文版验证研究](https://doi.org/10.1111/hsc.13466) | 保留的 14 条实际中文题干、顺序、作答时段及频率锚点，连同两维度的计分键。国际版 22 题的题号不能直接套用。 |
 
-管理员在隔离测试库通过Excel预检、保存、重复提交和草稿回读。逐题作答和报告渲染使用冻结的合成答卷，手机版与桌面版各复核54个组合。学校、教师和研究者的实际发放另行登记。[交付工作表](https://docs.google.com/spreadsheets/d/12C0PcZnEvVn1BGcRRl0VbHt9yKromjJU0dEcngPAtb4/edit#gid=24112916)
+管理员在隔离测试库通过Excel预检、保存、重复提交和草稿回读。逐题作答和报告渲染使用冻结的合成答卷，首批 54 个组合及替代批 4 个组合均逐份复核了手机题本、手机报告和桌面报告。学校、教师和研究者的实际发放另行登记。[交付工作表](https://docs.google.com/spreadsheets/d/12C0PcZnEvVn1BGcRRl0VbHt9yKromjJU0dEcngPAtb4/edit#gid=24112916)
+
+### 第四步的同类替代题本
+
+| 任务与分类 | 已纳入的简体题本 | 计分与可比范围 |
+| --- | --- | --- |
+| 4.04 · 自我概念与身份认同 | Campbell 自我概念清晰度量表，12题，项目简体研究译本 | 十题反向，保留第6、11题正向，合计12–60分。与采用同版、同计分单位的研究比较。青少年中文版研究采用另一译本。[编制研究](https://www2.psych.ubc.ca/~heine/docs/1996scc.pdf) · [中国青少年追踪研究](https://doi.org/10.3390/bs15091257) |
+| 4.18 · 职业价值观 · 中学生 | 青少年未来全职工作价值观，按 Porfeli 表1纳入计分的8题，项目简体研究译本 | 题干固定为毕业后的全职工作。经济保障及人际各2–8分，能力发挥与成长4–16分。保留原始分；论文中的标准分依据该研究样本计算。[研究全文及表1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2598424/) |
+| 4.18 · 职业价值观 · 大学生 | 金盛华、李雪大学生职业价值观问卷，按原中文附录顺序整理的34题 | 16题测四类目的，18题测六类条件。报告分别展示十个维度的条目均分，范围均为1–5。题序、原题号及适用人群随备案保存。[原研究及中文附录第656–657页](https://journal.psych.ac.cn/xlxb/CN/article/downloadArticleFile.do?attachType=PDF&id=2604) |
+| 4.21 · 网络互动与安全 | 欧洲网络欺凌干预项目问卷 ECIPQ 22题，项目简体研究译本 | 回顾过去两个月。受到的侵扰与自己实施的行为各11题，原始合计各0–44分。报告向本人反馈，教师和研究者无法读取个人分数与解读。[22题原文表1](https://doi.org/10.3390/ijerph192114196) |
+
+以上四个题本分别保留内容版本、解释参数和报告版本。全部使用连续分数；本次研究译本或措辞整理版均未建立本地常模。三份原定版本及四个替代版本之间没有等值换算依据。[四份替代题本的原文、备案、报告与导入包](https://drive.google.com/drive/folders/1HqdSTnaYsdKKJ3npsNuguLFIuxZVwKen)

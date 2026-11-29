@@ -5217,6 +5217,34 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/ebq16_zh_cn_research/1.0.2/source.json"
     },
     {
+      "aliases": [
+        "ECIPQ",
+        "ECIP-Q",
+        "网络欺凌",
+        "网络施欺",
+        "网络受欺凌"
+      ],
+      "population": [
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "ecipq22_zh_cn_research",
+      "version": "1.0.0",
+      "title": "欧洲网络欺凌干预项目问卷（ECIPQ，22题简体研究译本）",
+      "leafId": "digit.safe",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/ecipq22_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://doi.org/10.3390/ijerph192114196"
+    },
+    {
       "key": "erq_ca10_zh_cn_research",
       "version": "1.0.0",
       "title": "儿童青少年情绪调节问卷（ERQ-CA，10题中文研究用本）",
@@ -8387,6 +8415,34 @@
       "contentLocale": "zh-CN",
       "targetLocale": "zh-CN",
       "sourceUrl": "https://www.pediatricbipolar.pitt.edu/sites/default/files/assets/AH/Chinese%20Screen%20for%20Child%20Anxiety%20Related%20Disorders%20%28SCARED%29.pdf"
+    },
+    {
+      "aliases": [
+        "SCC",
+        "SCCS",
+        "SCC-12",
+        "Campbell",
+        "自我概念清晰性"
+      ],
+      "population": [
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "scc12_campbell_zh_cn_research",
+      "version": "1.0.0",
+      "title": "自我概念清晰度量表（Campbell 12题，简体研究译本）",
+      "leafId": "self.id",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/scc12_campbell_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www2.psych.ubc.ca/~heine/docs/1996scc.pdf"
     },
     {
       "key": "sci8_zh_cn_research",
@@ -11914,6 +11970,60 @@
       "registerRange": "A196:R196",
       "taxonomyReviewRange": "A196:L196",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/wihic_teacher_support_actual_zh_cn_lower_secondary_student/1.0.0/source.json"
+    },
+    {
+      "aliases": [
+        "职业价值观34题",
+        "金盛华",
+        "李雪",
+        "工作价值观",
+        "手段与目的"
+      ],
+      "population": [
+        "大学",
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "work_values34_jin_li_zh_cn",
+      "version": "1.0.0",
+      "title": "大学生职业价值观问卷（金盛华、李雪，34题）",
+      "leafId": "career.value",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/work_values34_jin_li_zh_cn/1.0.0/source.json",
+      "sourceUrl": "https://journal.psych.ac.cn/xlxb/CN/article/downloadArticleFile.do?attachType=PDF&id=2604"
+    },
+    {
+      "aliases": [
+        "YDS",
+        "FTWV",
+        "青少年职业价值观",
+        "未来全职工作"
+      ],
+      "population": [
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "yds_ftwv8_porfeli_zh_cn_research",
+      "version": "1.0.0",
+      "title": "青少年未来全职工作价值观（YDS，Porfeli三维8题）",
+      "leafId": "career.value",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/yds_ftwv8_porfeli_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2598424/"
     },
     {
       "aliases": [

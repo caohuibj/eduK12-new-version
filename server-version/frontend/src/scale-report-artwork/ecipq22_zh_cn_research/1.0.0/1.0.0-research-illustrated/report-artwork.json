@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "ecipq22_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "分开看两类网络经历。前11题：我在网上遇到了什么；后11题：我在网上对别人做过什么；遇到威胁时，可以找信任的大人一起处理。"
+  },
+  "bands": []
+}

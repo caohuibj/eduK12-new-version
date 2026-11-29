@@ -1,0 +1,121 @@
+{
+  "toolKey": "yds_ftwv8_porfeli_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "我希望未来的工作带来什么",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "yds_ftwv8_porfeli_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "security",
+      "interpersonal",
+      "mastery"
+    ],
+    "scoreOrder": [
+      "security",
+      "interpersonal",
+      "mastery"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "security",
+        "scoreLabel": "经济保障",
+        "headline": "经济保障",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "两题合计2–8分，越高表示越看重收入和工作的稳定程度。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "找一个你感兴趣的职业，了解它的收入构成或工作稳定性。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "interpersonal",
+        "scoreLabel": "人际与助人",
+        "headline": "人际与助人",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "两题合计2–8分，越高表示越看重与人接触和帮助他人的机会。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想，你希望每天接触哪些人，又希望为谁提供帮助？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "mastery",
+        "scoreLabel": "能力发挥与成长",
+        "headline": "能力发挥与成长",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "四题合计4–16分，越高表示越看重自主决定、承担责任及学习和发挥能力。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回顾一次让你学到新本领的经历，看看以后是否希望在工作中也有这种机会。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "三栏题数不同。要跨维度比较，可回到每题的四档回答；不能直接比较三个合计的大小。",
+      "本版保留原始合计。论文模型用的样本内标准分无法充当中国学生常模。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

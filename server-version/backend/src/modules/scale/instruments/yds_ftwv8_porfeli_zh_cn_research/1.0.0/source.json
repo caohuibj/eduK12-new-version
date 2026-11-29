@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "yds_ftwv8_porfeli_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "青少年未来全职工作价值观（YDS，Porfeli三维8题）",
+      "abbreviation": "YDS-FTWV-8",
+      "instrumentFamily": "Youth Development Study full-time work values, Porfeli (2008) Table 1 scored items"
+    },
+    "construct": {
+      "primaryDomain": "MOTIVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "比较青年人对未来全职工作中经济、人际和能力成长条件的重视程度。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "yds"
+      ]
+    },
+    "population": {
+      "minAge": 14,
+      "maxAge": 18,
+      "populationNotes": "面向14–18岁中学生，原研究追踪美国9–12年级学生。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 8,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "本次自评",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "译自表1所有进入三个维度的八个价值条目，采用毕业后全职工作提示。原项目较大的题池、在校兼职和实际工作经历均另有定义。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "yds_ftwv8_porfeli_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Porfeli, E. J. (2008). The dynamic between work values and part-time work experiences across the high school years. Journal of Vocational Behavior, 73, 143–158. Table 1, Work Value rows.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2598424/",
+        "locale": "en",
+        "territory": "US",
+        "population": "美国9–12年级学生，四次追踪",
+        "studyDesign": "教育到工作过渡期纵向研究",
+        "rating": "MIXED",
+        "notes": "译自表1所有进入三个维度的八个价值条目，采用毕业后全职工作提示。原项目较大的题池、在校兼职和实际工作经历均另有定义。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2598424/",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "译自表1所有进入三个维度的八个价值条目，采用毕业后全职工作提示。原项目较大的题池、在校兼职和实际工作经历均另有定义。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "想象自己完成学业后开始全职工作。下面每一项对你会有多重要？请按你现在的想法逐项选择。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 168,
+        "maxExclusive": 228
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "security": 2.0,
+            "interpersonal": 2.0,
+            "mastery": 4.0
+          },
+          "totalScoreKeys": [
+            "security",
+            "interpersonal",
+            "mastery"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "security": 8.0,
+            "interpersonal": 8.0,
+            "mastery": 16.0
+          },
+          "totalScoreKeys": [
+            "security",
+            "interpersonal",
+            "mastery"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "security": 3.0,
+            "interpersonal": 5.0,
+            "mastery": 12.0
+          },
+          "totalScoreKeys": [
+            "security",
+            "interpersonal",
+            "mastery"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "security": null,
+            "interpersonal": 5.0,
+            "mastery": 12.0
+          },
+          "totalScoreKeys": [
+            "security",
+            "interpersonal",
+            "mastery"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "yds_ftwv8_porfeli_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Youth Development Study full-time work values, Porfeli (2008) Table 1 scored items",
+        "citation": "Porfeli, E. J. (2008). The dynamic between work values and part-time work experiences across the high school years. Journal of Vocational Behavior, 73, 143–158. Table 1, Work Value rows.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2598424/",
+        "publicationYear": 2008
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 1,
+              "label": "一点也不重要",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "有些重要",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "很重要",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "极其重要",
+              "score": 4
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "薪酬待遇好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "工作稳定，不太可能被裁员。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "工作给我机会帮助别人，或为社会作贡献。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "工作主要和人打交道，而不是和东西打交道。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "在工作中有机会自己做决定。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "工作中能承担很多责任。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "工作中能用上自己的技能和能力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "工作中有机会学习许多新东西。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "security",
+            "type": "dimension",
+            "label": "经济保障",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "interpersonal",
+            "type": "dimension",
+            "label": "人际与助人",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "mastery",
+            "type": "dimension",
+            "label": "能力发挥与成长",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "yds_ftwv8_porfeli_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "security",
+          "interpersonal",
+          "mastery"
+        ],
+        "scoreOrder": [
+          "security",
+          "interpersonal",
+          "mastery"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "security",
+            "scoreLabel": "经济保障",
+            "headline": "经济保障",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "两题合计2–8分，越高表示越看重收入和工作的稳定程度。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "找一个你感兴趣的职业，了解它的收入构成或工作稳定性。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "interpersonal",
+            "scoreLabel": "人际与助人",
+            "headline": "人际与助人",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "两题合计2–8分，越高表示越看重与人接触和帮助他人的机会。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想，你希望每天接触哪些人，又希望为谁提供帮助？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "mastery",
+            "scoreLabel": "能力发挥与成长",
+            "headline": "能力发挥与成长",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "四题合计4–16分，越高表示越看重自主决定、承担责任及学习和发挥能力。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回顾一次让你学到新本领的经历，看看以后是否希望在工作中也有这种机会。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "三栏题数不同。要跨维度比较，可回到每题的四档回答；不能直接比较三个合计的大小。",
+          "本版保留原始合计。论文模型用的样本内标准分无法充当中国学生常模。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

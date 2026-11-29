@@ -2,6 +2,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { checkDeclaredScaleImport } from '../../modules/scale/declarative/check'
 import { getScaleInstrumentSource } from '../../modules/scale/onboarding/instrument-registry'
+import { scoreScale } from '../../modules/scale/scale-scoring'
 import { validateScaleInstrumentSource } from '../../modules/scale/onboarding/validate-instrument'
 
 const root = resolve(__dirname, '../../modules/scale/instruments')
@@ -11,7 +12,11 @@ const cost = '1.0.1-cost-illustrated'
 // Task, tool, content version, report version and item count in the accepted import batches.
 const deliveries = [
   ['3.20-R', 'cshq_ch_r30_2025_zh_cn_reconstruction', '1.0.0', illustrated, 30],
+  ['4.04-alt', 'scc12_campbell_zh_cn_research', '1.0.0', illustrated, 12],
   ['4.17', 'caas24_master_zh_cn_research', '1.0.0', illustrated, 24],
+  ['4.18-cn', 'work_values34_jin_li_zh_cn', '1.0.0', illustrated, 34],
+  ['4.18-hs', 'yds_ftwv8_porfeli_zh_cn_research', '1.0.0', illustrated, 8],
+  ['4.21-alt', 'ecipq22_zh_cn_research', '1.0.0', illustrated, 22],
   ['4.23', 'tam23_tencent_english_zh_cn_research', '1.0.0', illustrated, 23],
   ['4.19', 'ces11_career_exploration_zh_cn_research', '1.0.0', illustrated, 11],
   ['4.24', 'sus10_brooke_zh_cn_research', '1.0.0', illustrated, 10],
@@ -79,5 +84,43 @@ describe('Step 4 Chinese research forms and the Step 3 CSHQ supplement', () => {
     const source = getScaleInstrumentSource(key, content)
     if (!source) throw new Error(`Unregistered source: ${key}@${content}`)
     expect(validateScaleInstrumentSource(source)).toEqual({ valid: true, issues: [] })
+  })
+})
+
+// Independently keyed examples from the published item tables.
+describe('Step 4 substitute scoring', () => {
+  function scores(key: string, responses: number[]) {
+    const source = getScaleInstrumentSource(key, '1.0.0')!.executable!
+    const answers = responses.map((responseValue, i) => ({ itemCode: 'q' + (i + 1), responseValue }))
+    return Object.fromEntries(scoreScale(source.definition, answers).scores.map(score => [score.key, score.value]))
+  }
+
+  it('keeps only Campbell items 6 and 11 forward keyed', () => {
+    const answers = Array.from({ length: 12 }, (_, i) => i === 5 || i === 10 ? 5 : 1)
+    expect(scores('scc12_campbell_zh_cn_research', answers)).toEqual({ clarity: 60 })
+    expect(scores('scc12_campbell_zh_cn_research', answers.slice(0, -1))).toEqual({ clarity: null })
+  })
+
+  it('keeps the ten Chinese work-value facets in the appendix order', () => {
+    const answers = [
+      1,1,1, 2,2,2,2,2, 3,3,3,3,3, 4,4,4,
+      5,5,5, 1,1,1, 2,2,2, 3,3,3, 4,4,4, 1,3,5,
+    ]
+    expect(scores('work_values34_jin_li_zh_cn', answers)).toEqual({
+      family:1, status:2, achievement:3, social:4, stability:5,
+      fit:1, ethics:2, reward:3, development:4, benefits:3,
+    })
+  })
+
+  it('uses the two-, two- and four-item raw sums from the YDS paper', () => {
+    expect(scores('yds_ftwv8_porfeli_zh_cn_research', [1,2, 4,3, 4,2,1,3]))
+      .toEqual({ security:3, interpersonal:7, mastery:10 })
+  })
+
+  it('scores the two ECIPQ roles separately and retains a complete domain when the other is missing', () => {
+    const received = Array(11).fill(4)
+    const sent = Array(11).fill(0)
+    expect(scores('ecipq22_zh_cn_research', [...received, ...sent])).toEqual({ victimization:44, aggression:0 })
+    expect(scores('ecipq22_zh_cn_research', [...received, ...sent.slice(0, -1)])).toEqual({ victimization:44, aggression:null })
   })
 })

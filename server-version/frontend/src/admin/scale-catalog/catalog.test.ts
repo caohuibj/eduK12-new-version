@@ -17,8 +17,8 @@ const findRecord = (key: string, version: string) => catalogRecords.find(record 
 
 describe('standard scale catalog classification', () => {
   it('registers each reviewed version at exactly one valid primary path', () => {
-    expect(catalogRecords).toHaveLength(460)
-    expect(new Set(catalogRecords.map(record => scaleCatalogRecordId(record.key, record.version))).size).toBe(460)
+    expect(catalogRecords).toHaveLength(464)
+    expect(new Set(catalogRecords.map(record => scaleCatalogRecordId(record.key, record.version))).size).toBe(catalogRecords.length)
     expect(SCALE_CATALOG_TAXONOMY).toHaveLength(18)
     expect(SCALE_CATALOG_TAXONOMY.flatMap(group => group.children)).toHaveLength(178)
 
