@@ -57,7 +57,9 @@ describe('server-wide discovery before public-catalog pagination', () => {
     const index = all.findIndex(source => source.identity.instrumentKey === 'value_cost_mathematics_zh_cn')
     expect(index).toBeGreaterThanOrEqual(25)
     const result = await standardTripletCatalog('system', 1, { keyword: '学生 数学', tags: ['value_cost'] })
-    expect(result.list.map(row => row.toolKey)).toEqual(['value_cost_mathematics_zh_cn'])
+    expect(result.list.map(row => [row.toolKey, row.instrumentVersion]).sort()).toEqual([
+      ['value_cost_mathematics_zh_cn', '1.0.0'], ['value_cost_mathematics_zh_cn', '1.1.0'],
+    ])
     expect(result.hasMore).toBe(false)
     expect(result.list[0].tags).toContain('student_self_report')
     expect(result.list[0].classificationTags).toContainEqual({ id: 'student_self_report', label: '学生', facet: 'population' })
@@ -119,12 +121,13 @@ describe('server-wide discovery before public-catalog pagination', () => {
   })
   it('filters Survey standard entries across pages and preserves their current approval/availability', async () => {
     const result = await surveyLibraryCatalog('manager', 1, { keyword: '学生 数学', tags: ['value_cost'], origin: 'STANDARD_REGISTRY' })
-    expect(result.list).toHaveLength(1)
-    const row = result.list[0]
-    expect(row.exactVersion).toMatchObject({ instrumentKey: 'value_cost_mathematics_zh_cn' })
-    expect(row.policy).toMatchObject({ decision: 'PENDING', version: 0 })
-    expect(row.states.assignment.ready).toBe(false)
-    expect(row.states.deployment.ready).toBe(false)
+    expect(result.list.map(row => row.exactVersion.instrumentVersion).sort()).toEqual(['1.0.0', '1.1.0'])
+    for (const row of result.list) {
+      expect(row.exactVersion).toMatchObject({ instrumentKey: 'value_cost_mathematics_zh_cn' })
+      expect(row.policy).toMatchObject({ decision: 'PENDING', version: 0 })
+      expect(row.states.assignment.ready).toBe(false)
+      expect(row.states.deployment.ready).toBe(false)
+    }
     expect(result.hasMore).toBe(false)
     expect(mocks.manager).toHaveBeenCalledTimes(2)
     expect(mocks.query.mock.calls.some(([query]) => sqlText(query).includes('scale_library_entries'))).toBe(false)

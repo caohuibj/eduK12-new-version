@@ -12,10 +12,12 @@ beforeEach(()=>{vi.resetAllMocks();mocks.actor.mockResolvedValue({systemAdmin:tr
 describe('shared Training catalog discovery before pagination',()=>{
  it('finds a registered authored version beyond page one by multiple facets and preserves use-grant checks',async()=>{
   const result=await readUnifiedCatalog('system','TRAINING',{page:1,pageSize:25,keyword:'学生 数学',tags:['value_cost','language:zh-CN']})
-  expect(result.list).toHaveLength(1)
-  expect(result.list[0].exactVersion).toMatchObject({instrumentKey:'value_cost_mathematics_zh_cn',instrumentVersion:'1.0.0'})
-  expect(result.list[0].authorization).toMatchObject({mechanism:'DEPLOYMENT_AND_USE_GRANT',useGrantStatus:'NOT_EVALUATED',requiresRuntimeCheck:true})
-  expect(mocks.entries).toHaveBeenCalledWith('system',undefined,{offset:0,limit:24,keyword:'学生 数学',tags:['value_cost','language:zh-CN']},'TRAINING')
+  expect(result.list.map(row=>row.exactVersion.instrumentVersion).sort()).toEqual(['1.0.0','1.1.0'])
+  for(const row of result.list){
+   expect(row.exactVersion).toMatchObject({instrumentKey:'value_cost_mathematics_zh_cn'})
+   expect(row.authorization).toMatchObject({mechanism:'DEPLOYMENT_AND_USE_GRANT',useGrantStatus:'NOT_EVALUATED',requiresRuntimeCheck:true})
+  }
+  expect(mocks.entries).toHaveBeenCalledWith('system',undefined,{offset:0,limit:23,keyword:'学生 数学',tags:['value_cost','language:zh-CN']},'TRAINING')
   expect(result.hasMore).toBe(false)
  })
  it('passes private-source keywords to the existing visibility-scoped query before its LIMIT',async()=>{
