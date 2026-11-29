@@ -1,4 +1,5 @@
-import {oralTaskKey,examinerAdministration,isAssignedOralExaminer} from '../cognitive/tasks/hanziwordreading/administration'
+import { isExaminerTask } from '../cognitive/school-performance/config'
+import { examinerAdministration, isAssignedOralExaminer } from '../cognitive/tasks/hanziwordreading/administration'
 import {claimAnonymousTokenUsage,withAnonymousTokenUsage} from './anonymous-token-usage'
 import {previewTrainingStandardReportEligibility} from './training-standard-report-preview'
 import { isCompositeWholeV2Enabled } from '../assessment-runtime/composite-whole-v2-flag'
@@ -3155,9 +3156,9 @@ const createCognitiveChild = async (db: Db, attempt: any, item: any, userId: str
   }
   const config = assignment?.config
   if (!assignment || !config) throw compositeBadRequest('认知任务配置不存在')
-  if (config.testType === oralTaskKey) {
+  if (isExaminerTask(config.testType)) {
     const proof=readVerifiedCompositionAttempt(educationAttempt,db,attempt.id,userId,{compositeId:attempt.compositeAssessmentId,assignmentRef:attempt.assignmentRef??''})
-    if (!userId || proof?.origin.entry!=='SCHOOL' || proof.origin.variantKey!=='STUDENT:TEACHER_REPORT') throw compositeForbidden('口头认读须由学校任务分配的主试操作')
+    if (!userId || proof?.origin.entry!=='SCHOOL' || proof.origin.variantKey!=='STUDENT:TEACHER_REPORT') throw compositeForbidden('主试观察任务须由学校任务分配的主试操作')
   }
   const anonymous = !userId
   const sessionConfig = prepared ? prepared.snapshot.config : resolvedCompositeCognitiveConfig(assignment)
@@ -5403,8 +5404,8 @@ export const freezeContext = async (attemptId: string, context: { userId?: strin
 }
 
 const cognitiveRunnerPayload = async (session: any, contextSnapshotHash?: string | null, feedbackDeferred = false, parent?: any, deliveredAdmission?: { attemptEpoch: number }, authenticatedActor?:string) => {
-  const oral=session.testType===oralTaskKey
-  if(oral && !(await isAssignedOralExaminer(session.id,authenticatedActor))) throw compositeForbidden('口头认读须由学校任务分配的主试操作')
+  const oral=isExaminerTask(session.testType)
+  if(oral && !(await isAssignedOralExaminer(session.id,authenticatedActor))) throw compositeForbidden('主试观察任务须由学校任务分配的主试操作')
   if (parent) feedbackDeferred = feedbackDeferred || await isLoadedCompositeParticipantFeedbackDeferred(parent)
   const admission = deliveredAdmission ?? (session.frozenAdmissionSnapshotEncrypted ? await (await import('../cognitive/cognitive-admission.service')).loadStoredCognitiveAdmission(session) : null)
   const persistence = parent ? trainingPersistenceMetadata(parent) : undefined

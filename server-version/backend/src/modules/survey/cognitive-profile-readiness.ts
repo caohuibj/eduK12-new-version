@@ -1,9 +1,9 @@
-import {oralTaskKey} from '../cognitive/tasks/hanziwordreading/protocol'
+import { isExaminerTask } from '../cognitive/school-performance/config'
 import {Prisma} from '@prisma/client'
 import type {CognitiveProfileArtifact} from '../assessment-authorization/cognitive-profile-artifact'
 import {cognitiveCatalog} from '../cognitive/generated/catalog'
 
-const nativeTestTypes = Object.keys(cognitiveCatalog).filter(key=>key!==oralTaskKey)
+const nativeTestTypes = Object.keys(cognitiveCatalog).filter(key=>!isExaminerTask(key))
 const requirements={hasPresentation:false,referenceCount:0}
 
 /** Grant compilation and first OPEN use the same execution facts from the exact artifact. */

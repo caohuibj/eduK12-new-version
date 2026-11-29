@@ -1,0 +1,48 @@
+.school-story-panels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 1rem 0;
+}
+.school-story-panels figure {
+  margin: 0;
+}
+.school-story-panels svg {
+  width: 100%;
+  border: 1px solid #b7b9b1;
+  border-radius: 4px;
+}
+.school-story-panels figcaption {
+  text-align: center;
+}
+.school-performance {
+  max-width: 50rem;
+  margin: auto;
+}
+.school-performance label {
+  display: block;
+  margin: 0.65rem 0;
+}
+.school-performance textarea {
+  width: 100%;
+  min-height: 6rem;
+  border: 1px solid #7c8e91;
+  padding: 0.5rem;
+}
+.school-performance fieldset {
+  border: 1px solid #98a6aa;
+  padding: 0.75rem;
+  margin: 0.7rem 0;
+}
+.school-performance select {
+  border: 1px solid #7c8e91;
+  padding: 0.3rem;
+}
+.school-performance .btn-primary {
+  margin: 0.7rem 0.4rem 0.4rem 0;
+}
+@media (max-width: 560px) {
+  .school-story-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

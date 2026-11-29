@@ -1,6 +1,6 @@
 # 原生认知测量逐版本分类清单
 
-分类字典 1.0.0。产品源目录包含 92 种任务，合计 116 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
+分类字典 1.0.0。产品源目录包含 101 种任务，合计 125 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
 
 本清单由任务包声明生成。在 `server-version/backend` 执行 `node --import tsx src/scripts/export-cognitive-taxonomy.ts` 可导出当前快照。修订主类、依据或指标时编辑任务的 `governance.ts`。
 
@@ -114,6 +114,8 @@
 | 类比与关系推理 | [词语类比推理](../../server-version/backend/src/modules/cognitive/tasks/wordanalogy/governance.ts) · `wordanalogy` | 1.1.0 / 1.1.0 | 词义与概念知识 | `accuracy` | 理解第一对词的关系并选择结构对应项，以正确率描述关系类比。 |
 | 因果与假设推理 | [控制变量与因果证据判断](../../server-version/backend/src/modules/cognitive/tasks/causalcontrols/governance.ts) · `causalcontrols` | 1.0.0 / 1.0.0 | — | `comparisonAccuracy`、`conclusionAccuracy` | 控制变量策略与对实验性因果证据的有界解释。 |
 | 复杂问题解决 | [动态微世界问题解决](../../server-version/backend/src/modules/cognitive/tasks/dynamicworld/governance.ts) · `dynamicworld` | 1.0.0 / 1.0.0 | — | `relationAccuracy`、`goalRate`、`meanDistance` | 分别观察对有状态、带延迟耦合的双变量系统的关系识别与目标控制。 |
+| 发散思维与创意生成 | [多种用途与方案生成](../../server-version/backend/src/modules/cognitive/tasks/alternativeuses/governance.ts) · `alternativeuses` | 1.0.0 / 1.0.0 | — | `fluency`、`flexibility`、`originality` | 固定两分钟面向日常物品提出不同用法；逐条排除重复、离题和不可实施的想法，计算有效数、类别数和题目特定新意。 |
+| 创意评价与改进 | [创意评鉴与方案修订](../../server-version/backend/src/modules/cognitive/tasks/creativerevision/governance.ts) · `creativerevision` | 1.0.0 / 1.0.0 | — | `fit`、`improvement`、`originality` | 指出现有方案的一处不足并提交改法和理由。分别评价适切性、实质改进与题目特定新意。 |
 
 ## 09 语言与语义知识
 
@@ -121,11 +123,14 @@
 | --- | --- | --- | --- | --- | --- |
 | 语音与音韵加工 | [普通话音韵意识](../../server-version/backend/src/modules/cognitive/tasks/mandarinphonology/governance.ts) · `mandarinphonology` | 1.0.0 / 1.0.0 | — | `rimeAccuracy`、`toneAccuracy`、`onsetAccuracy` | 听三个普通话单音节，按指定的声母、韵母或声调选出不同的一项，以各条件有效题的选对比例描述。 |
 | 词汇识别与命名 | [中文词汇判断](../../server-version/backend/src/modules/cognitive/tasks/lexicaldecision/governance.ts) · `lexicaldecision` | 1.0.0 / 1.0.0 | — | `dPrime`、`lexicalityEffectMs` | 区分真词与伪词，结合辨别力和词汇性效应描述词汇识别。 |
+| 词汇识别与命名 | [快速连续命名](../../server-version/backend/src/modules/cognitive/tasks/rapidnaming/governance.ts) · `rapidnaming` | 1.0.0 / 1.0.0 | — | `elapsedMs`、`correctlyNamedPerSecond`、`errors` | 在已确认熟悉的图版上连续快速提取图名，记录完成时间和错误情况。 |
 | 词义与概念知识 | [词义理解](../../server-version/backend/src/modules/cognitive/tasks/wordmeaning/governance.ts) · `wordmeaning` | 1.0.0 / 1.0.0 | — | `accuracy` | 选择与目标词或语境对应的释义，以释义选择正确率描述词义掌握。 |
 | 词义与概念知识 | [词义理解](../../server-version/backend/src/modules/cognitive/tasks/wordmeaning/governance.ts) · `wordmeaning` | 1.1.0 / 1.1.0 | — | `accuracy` | 选择与目标词或语境对应的释义，以释义选择正确率描述词义掌握。 |
 | 词语提取与言语流畅性 | [类别语义流畅性](../../server-version/backend/src/modules/cognitive/tasks/semanticfluency/governance.ts) · `semanticfluency` | 1.0.1 / 1.0.0 | 语义记忆与知识提取 | `uniqueValidPerTrial`、`intrusionRate` | 限时输入指定类别的词，用词库内有效不重复产词数及侵入率描述提取流畅性。 |
 | 句法与句子理解 | [句图核对](../../server-version/backend/src/modules/cognitive/tasks/sentencecheck/governance.ts) · `sentencecheck` | 1.0.1 / 1.0.0 | — | `accuracy` | 理解句子的含义并与图像事实核对，以匹配判断正确率描述句子理解。 |
 | 句法与句子理解 | [句图核对](../../server-version/backend/src/modules/cognitive/tasks/sentencecheck/governance.ts) · `sentencecheck` | 1.1.0 / 1.1.0 | — | `accuracy` | 理解句子的含义并与图像事实核对，以匹配判断正确率描述句子理解。 |
+| 话语与叙事理解 | [普通话口头故事理解](../../server-version/backend/src/modules/cognitive/tasks/mandarinstory/governance.ts) · `mandarinstory` | 1.0.0 / 1.0.0 | — | `factCorrect`、`goalCorrect`、`causeCorrect` | 在普通话口头叙事中提取明示信息、理解人物目标并作因果推断。 |
+| 语言表达与叙事生成 | [无字图序口头叙事](../../server-version/backend/src/modules/cognitive/tasks/picturenarration/governance.ts) · `picturenarration` | 1.0.0 / 1.0.0 | — | `structure`、`sequence`、`causal` | 看四幅无字图后独立讲述，按目标、尝试、结果与前后连贯性评分。 |
 
 ## 10 读写与书面语言
 
@@ -136,6 +141,7 @@
 | 篇章阅读理解 | [短文阅读理解](../../server-version/backend/src/modules/cognitive/tasks/readingcomp/governance.ts) · `readingcomp` | 1.0.0 / 1.0.0 | — | `accuracy` | 阅读短文并回答有关内容的问题，按回答正确率描述篇章理解。 |
 | 篇章阅读理解 | [短文阅读理解](../../server-version/backend/src/modules/cognitive/tasks/readingcomp/governance.ts) · `readingcomp` | 1.1.0 / 1.1.0 | — | `accuracy` | 阅读短文并回答有关内容的问题，按回答正确率描述篇章理解。 |
 | 字形拼写与正字法 | [汉字部件位置判断](../../server-version/backend/src/modules/cognitive/tasks/orthographicposition/governance.ts) · `orthographicposition` | 1.0.0 / 1.0.0 | — | `horizontalAccuracy`、`verticalAccuracy`、`illegalAcceptanceRate` | 用原创拟字判断限定部件的常见位置，按左右、上下结构报告有效正确率，并以实际位置不合适题数为分母计算误接纳。 |
+| 书面表达与写作 | [图序引导中文短文写作](../../server-version/backend/src/modules/cognitive/tasks/picturewriting/governance.ts) · `picturewriting` | 1.0.0 / 1.0.0 | — | `content`、`organization`、`language` | 根据原创图序独立写作，按内容、组织与表达评分，保留手写或键入方式。 |
 | 文字校对与修订 | [中文字词校对](../../server-version/backend/src/modules/cognitive/tasks/proofread/governance.ts) · `proofread` | 1.0.0 / 1.0.0 | — | `accuracy` | 找出句子中的用字问题，以校对选择的正确率描述表现。 |
 | 文字校对与修订 | [中文字词校对](../../server-version/backend/src/modules/cognitive/tasks/proofread/governance.ts) · `proofread` | 1.1.0 / 1.1.0 | — | `accuracy` | 找出句子中的用字问题，以校对选择的正确率描述表现。 |
 
@@ -166,8 +172,11 @@
 
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
+| 面孔与人物身份识别 | [跨视角陌生面孔匹配](../../server-version/backend/src/modules/cognitive/tasks/faceidentity/governance.ts) · `faceidentity` | 1.0.0 / 1.0.0 | — | `sameHitRate`、`falseMatchRate` | 在正面和侧转的陌生虚拟面孔间进行同时身份匹配。 |
 | 情绪线索识别 | [面部表情分类](../../server-version/backend/src/modules/cognitive/tasks/emotionrecognition/governance.ts) · `emotionrecognition` | 1.0.0 / 1.0.0 | — | `accuracy`、`balancedAccuracy` | 对冻结的合成面孔作情绪类别判断，按正确率和类别平衡正确率描述表情分类。 |
+| 情绪线索识别 | [普通话声音情绪辨认](../../server-version/backend/src/modules/cognitive/tasks/voiceemotion/governance.ts) · `voiceemotion` | 1.0.0 / 1.0.0 | — | `calmRate`、`joyRate`、`sadRate`、`angerRate` | 根据普通话中性句的合成韵律线索辨认四种设计语气。 |
 | 心理理论与观点采择 | [错误信念与知识可及性](../../server-version/backend/src/modules/cognitive/tasks/beliefaccess/governance.ts) · `beliefaccess` | 1.0.0 / 1.0.0 | — | `controlledAccuracy`、`falseBeliefAccuracy`、`accessAccuracy` | 在获得或未获得信息时区分事实、人物信念与他人对该信念的推断。 |
+| 社会线索与沟通理解 | [共同知识下的指称沟通](../../server-version/backend/src/modules/cognitive/tasks/referentialcommunication/governance.ts) · `referentialcommunication` | 1.0.0 / 1.0.0 | — | `speakerIntrusionRate`、`ruleIntrusionRate` | 根据发话人所在位置和共享视野解释指称，分开记录听从非社会规则时的表现。 |
 | 社会规范与公平判断 | [分配公平性回应](../../server-version/backend/src/modules/cognitive/tasks/trustgame/governance.ts) · `trustgame` | 1.0.1 / 1.0.0 | — | `unfairAcceptanceRate`、`acceptanceRate` | 对预设点数分配选择接受或拒绝，以不公平提议接受率及总接受率描述本次回应。 |
 | 社会学习与互动决策 | [点数分享决策](../../server-version/backend/src/modules/cognitive/tasks/sharegame/governance.ts) · `sharegame` | 1.0.0 / 1.0.0 | — | `givingRate` | 旧版记录的分配比例把超时计入零分配，仅可描述本版已记录点数。 |
 | 社会学习与互动决策 | [点数分享决策](../../server-version/backend/src/modules/cognitive/tasks/sharegame/governance.ts) · `sharegame` | 2.0.0 / 2.0.0 | — | `givingRate`、`answeredRounds` | 仅在明确作出选择的轮次计算点数分配比例，结合有效选择轮数描述分享决策。 |

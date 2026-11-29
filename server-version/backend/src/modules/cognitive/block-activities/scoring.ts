@@ -72,6 +72,7 @@ export function blockScorer<T>(material: string, activity: Activity<T>, summariz
         )
           throw new CognitiveScoringInputError('反应与时限不符')
         if (e.interrupted || (p.duration && (span < p.duration - 25 || span > p.duration + 300))) usable = false
+        if (p.clip && e.value === 'heard' && span < p.clip.ms - 180) usable = false
         previousEnd = e.ended
         step = program.next(e.value)
       }

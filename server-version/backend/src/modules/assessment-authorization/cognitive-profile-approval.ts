@@ -1,4 +1,4 @@
-import {oralTaskKey} from '../cognitive/tasks/hanziwordreading/protocol'
+import { isExaminerTask } from '../cognitive/school-performance/config'
 import {Prisma} from '@prisma/client'
 import {z} from 'zod'
 import {prisma} from '../../config/database'
@@ -32,7 +32,7 @@ export async function previewCognitiveProfileApproval(actorId:string,configId:st
   const {approvedProducts,hasPriorPolicy}=await readApprovedToolEntryProducts(tx,cognitiveProfilePolicyIdentity(configId,selected,source.artifactHash))
   return {configId,profile:selected,title:source.config.name,artifactHash:source.artifactHash,configuration:source.artifact.identity,
    report:source.artifact.resolvedReport,approvedProducts,hasPriorPolicy,previewOnly:true,
-   ...(source.config.testType===oralTaskKey?{eligibleProducts:['SCHOOL' as const]}:{})}
+   ...(isExaminerTask(source.config.testType)?{eligibleProducts:['SCHOOL' as const]}:{})}
  },options)
 }
 export async function approveCognitiveProfile(actorId:string,configId:string,rawProfile:unknown,raw:unknown,proof:AdminSessionProof){
@@ -52,7 +52,7 @@ export async function approveCognitiveProfile(actorId:string,configId:string,raw
    return {requestId:input.requestId,artifactHash:metadata.artifactHash,allowedProducts:metadata.allowedProducts,replayed:true,changed:false}
   }
   const source=await preparePublishedCognitiveProfile(tx,configId,selected)
-  if(source.config.testType===oralTaskKey && products.some(product=>product!=='SCHOOL'))throw new AdminPermissionError(400,'口头认读只支持学校教师观察入口')
+  if(isExaminerTask(source.config.testType) && products.some(product=>product!=='SCHOOL'))throw new AdminPermissionError(400,'主试观察任务只支持学校教师观察入口')
   if(source.artifactHash!==input.expectedArtifactHash)throw new AdminPermissionError(409,'审批预览已变化，请核对精确配置')
   const saved=await saveCognitiveProfileArtifact(source.artifact,publicTemplatesForDatabase(tx))
   await approveCognitiveProfileEntryPolicies(tx,cognitiveProfilePolicyIdentity(configId,selected,saved.artifactHash),products,actorId,input.reason)

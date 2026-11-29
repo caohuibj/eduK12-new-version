@@ -1,0 +1,450 @@
+[
+  {
+    "id": "fb75d879a615",
+    "sentence": 0,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2292
+  },
+  {
+    "id": "9f95261eb4ed",
+    "sentence": 0,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2136
+  },
+  {
+    "id": "27d1c292dfaf",
+    "sentence": 0,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2581
+  },
+  {
+    "id": "f683526b04c7",
+    "sentence": 0,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2069
+  },
+  {
+    "id": "dcc024cf23d7",
+    "sentence": 0,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2292
+  },
+  {
+    "id": "296bc5548960",
+    "sentence": 0,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2136
+  },
+  {
+    "id": "ca88a29cef7e",
+    "sentence": 0,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2581
+  },
+  {
+    "id": "b0d061495c37",
+    "sentence": 0,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2069
+  },
+  {
+    "id": "122a02323154",
+    "sentence": 1,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2418
+  },
+  {
+    "id": "9bb671b81c48",
+    "sentence": 1,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2254
+  },
+  {
+    "id": "bb1c32d0ede7",
+    "sentence": 1,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2723
+  },
+  {
+    "id": "f622687c57ce",
+    "sentence": 1,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2183
+  },
+  {
+    "id": "bda48b8e6225",
+    "sentence": 1,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2418
+  },
+  {
+    "id": "142534cd8488",
+    "sentence": 1,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2254
+  },
+  {
+    "id": "5aba183abe4c",
+    "sentence": 1,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2723
+  },
+  {
+    "id": "a9a1c1458988",
+    "sentence": 1,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2183
+  },
+  {
+    "id": "2dd284e4d4a1",
+    "sentence": 2,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2581
+  },
+  {
+    "id": "7e46b7f3c661",
+    "sentence": 2,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2406
+  },
+  {
+    "id": "a4853cf5292c",
+    "sentence": 2,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2907
+  },
+  {
+    "id": "07d83d4835c3",
+    "sentence": 2,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2331
+  },
+  {
+    "id": "cc7820da9247",
+    "sentence": 2,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2581
+  },
+  {
+    "id": "54fb22772920",
+    "sentence": 2,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2406
+  },
+  {
+    "id": "359d8d008a63",
+    "sentence": 2,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2907
+  },
+  {
+    "id": "dff309ae9ca8",
+    "sentence": 2,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2331
+  },
+  {
+    "id": "8f3e17c47207",
+    "sentence": 3,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2448
+  },
+  {
+    "id": "2164f4d3fb72",
+    "sentence": 3,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2282
+  },
+  {
+    "id": "0a0a9b78bd74",
+    "sentence": 3,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2757
+  },
+  {
+    "id": "8891a614d686",
+    "sentence": 3,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2210
+  },
+  {
+    "id": "52b1154ab8dd",
+    "sentence": 3,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2448
+  },
+  {
+    "id": "3216eb1e65c1",
+    "sentence": 3,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2282
+  },
+  {
+    "id": "cd9f4486147e",
+    "sentence": 3,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2757
+  },
+  {
+    "id": "8eb349df783d",
+    "sentence": 3,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2210
+  },
+  {
+    "id": "8e0d82eea90c",
+    "sentence": 4,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2453
+  },
+  {
+    "id": "6e69ac0d279b",
+    "sentence": 4,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2286
+  },
+  {
+    "id": "df30096bacee",
+    "sentence": 4,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2762
+  },
+  {
+    "id": "066a096ed5c1",
+    "sentence": 4,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2215
+  },
+  {
+    "id": "ab6701ea5633",
+    "sentence": 4,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2453
+  },
+  {
+    "id": "9af825765d63",
+    "sentence": 4,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2286
+  },
+  {
+    "id": "6af5182e94ec",
+    "sentence": 4,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2762
+  },
+  {
+    "id": "50fe4834aeb0",
+    "sentence": 4,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2215
+  },
+  {
+    "id": "9a2ebbe91c09",
+    "sentence": 5,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2363
+  },
+  {
+    "id": "b333346d30e4",
+    "sentence": 5,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2202
+  },
+  {
+    "id": "efa9a9ccdf54",
+    "sentence": 5,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2661
+  },
+  {
+    "id": "c0c0b69ee9cb",
+    "sentence": 5,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2134
+  },
+  {
+    "id": "4653d8947501",
+    "sentence": 5,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2363
+  },
+  {
+    "id": "2e9dbbbf2940",
+    "sentence": 5,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2202
+  },
+  {
+    "id": "d609755f2a54",
+    "sentence": 5,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2661
+  },
+  {
+    "id": "42d1fd71f808",
+    "sentence": 5,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2134
+  },
+  {
+    "id": "0e6ca9791e24",
+    "sentence": 6,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2432
+  },
+  {
+    "id": "8a7b7890f7e4",
+    "sentence": 6,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2266
+  },
+  {
+    "id": "6ab70c1c3c46",
+    "sentence": 6,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2739
+  },
+  {
+    "id": "e3cd8508b4c7",
+    "sentence": 6,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2196
+  },
+  {
+    "id": "2e60b7183816",
+    "sentence": 6,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2432
+  },
+  {
+    "id": "32fc2f81bb71",
+    "sentence": 6,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2266
+  },
+  {
+    "id": "806ec779b792",
+    "sentence": 6,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2739
+  },
+  {
+    "id": "aed398445f81",
+    "sentence": 6,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2196
+  },
+  {
+    "id": "b657bd10da25",
+    "sentence": 7,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2704
+  },
+  {
+    "id": "157de9520e88",
+    "sentence": 7,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2520
+  },
+  {
+    "id": "ce8f698e68f1",
+    "sentence": 7,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 3045
+  },
+  {
+    "id": "15d6f5446b55",
+    "sentence": 7,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2441
+  },
+  {
+    "id": "67d5b909997f",
+    "sentence": 7,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2704
+  },
+  {
+    "id": "9a742267905e",
+    "sentence": 7,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2520
+  },
+  {
+    "id": "0b4ac1a87e15",
+    "sentence": 7,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 3045
+  },
+  {
+    "id": "22ddcd79924c",
+    "sentence": 7,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2441
+  }
+]

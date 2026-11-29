@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "creativerevision",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "AI-authored synthetic work and scoring sheets for deterministic software QA only. No participant, real rater, norm or reliability estimate.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "creativerevision-mandarin-work-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-score-sheet",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 1,
+              "mode": "学生书写原文",
+              "status": "rated",
+              "sample": "想在雨天也能把还书放进窗外的纸箱。原方案只在纸箱上写下“还书处”。增加遮雨或把入口移到有遮挡的位置。",
+              "elapsedMs": 44000,
+              "ratings": [
+                {
+                  "code": "QA-A",
+                  "scores": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "code": "QA-B",
+                  "scores": [
+                    2,
+                    2,
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "rated": 1,
+          "interrupted": 0,
+          "empty": 0,
+          "agreements": 1,
+          "compared": 3,
+          "disputed": 1,
+          "fit": 1.5,
+          "fitCount": 1,
+          "improvement": 2,
+          "improvementCount": 1,
+          "originality": null,
+          "originalityCount": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "disagreement": true
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "creativerevision-mandarin-work-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-score-sheet",
+        "trials": []
+      },
+      "expectedError": "版本、种子或作品数不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "creativerevision-mandarin-work-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-score-sheet",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 1,
+              "mode": "学生书写原文",
+              "status": "rated",
+              "sample": "想在雨天也能把还书放进窗外的纸箱。原方案只在纸箱上写下“还书处”。增加遮雨或把入口移到有遮挡的位置。",
+              "elapsedMs": 44000,
+              "ratings": [
+                {
+                  "code": "QA-A",
+                  "scores": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "完整作品和两份不同盲评记录是计分条件"
+    }
+  ]
+}
