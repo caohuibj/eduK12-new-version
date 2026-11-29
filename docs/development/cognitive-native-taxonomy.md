@@ -1,6 +1,6 @@
 # 原生认知测量逐版本分类清单
 
-分类字典 1.0.0。产品源目录包含 101 种任务，合计 125 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
+分类字典 1.0.0。产品源目录包含 105 种任务，合计 129 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
 
 本清单由任务包声明生成。在 `server-version/backend` 执行 `node --import tsx src/scripts/export-cognitive-taxonomy.ts` 可导出当前快照。修订主类、依据或指标时编辑任务的 `governance.ts`。
 
@@ -12,6 +12,7 @@
 | 视觉辨别与物体识别 | [不完整物体辨认](../../server-version/backend/src/modules/cognitive/tasks/fragmentedobjects/governance.ts) · `fragmentedobjects` | 1.0.0 / 1.0.0 | — | `medianFirstLevel`、`recognizedCount`、`wholeAccuracy` | 同一物体的线索分四级逐渐补全，记录第一次独立命名成功的级别，并用首次出现的其他整图观察命名表现。 |
 | 听觉辨别与声音模式识别 | [纯音频率辨别](../../server-version/backend/src/modules/cognitive/tasks/pitchdiscrimination/governance.ts) · `pitchdiscrimination` | 1.0.0 / 1.0.0 | — | `fineAccuracy`、`middleAccuracy`、`wideAccuracy` | 比较两段短纯音的音高，按2%、5%、12%三种频率差分别计分。 |
 | 时间与节律知觉 | [时距复现](../../server-version/backend/src/modules/cognitive/tasks/timecopy/governance.ts) · `timecopy` | 1.0.1 / 1.0.0 | — | `meanAbsErrorRatio`、`withinTwentyRate` | 观察时距后再现相同时长，以复现误差相对于目标时长的比例描述时间知觉。 |
+| 多感觉整合 | [声诱发闪光整合](../../server-version/backend/src/modules/cognitive/tasks/soundflash/governance.ts) · `soundflash` | 1.0.0 / 1.0.0 | — | `fissionDifference`、`fusionDifference` | 在声音与闪光一致、冲突及单通道条件下比较闪光数量报告。 |
 
 ## 02 视空间加工与导航
 
@@ -78,6 +79,7 @@
 | 联结学习 | [图形位置配对学习](../../server-version/backend/src/modules/cognitive/tasks/pairedassociate/governance.ts) · `pairedassociate` | 1.0.0 / 1.0.0 | — | `learningSlope`、`trialsToCriterion` | 通过重复呈现学习图形与位置的对应，以学习曲线和达标所需轮次描述联结学习。 |
 | 语义记忆与知识提取 | [一般事实线索回忆](../../server-version/backend/src/modules/cognitive/tasks/factrecall/governance.ts) · `factrecall` | 1.0.0 / 1.0.0 | — | `recallAccuracy`、`medianRecallMs` | 已学事实的自主线索提取。看到简短问题，想起答案时先按键，再写下事实词或数字。 |
 | 前瞻记忆 | [事件线索前瞻记忆](../../server-version/backend/src/modules/cognitive/tasks/eventprospective/governance.ts) · `eventprospective` | 1.0.0 / 1.0.0 | — | `hitRate`、`falseAlarmRate`、`costMs` | 先建立形状分类基线，再编码意图，间隔后在持续分类时自行发现线索并执行特别行动。 |
+| 程序与技能学习 | [动作序列技能学习与延迟保持](../../server-version/backend/src/modules/cognitive/tasks/motorretention/governance.ts) · `motorretention` | 1.0.0 / 1.0.0 | — | `trainingGain`、`retentionChange`、`transferDifference` | 在固定时段记录动作序列习得，并以实际跨访次间隔比较保持及迁移。 |
 | 内隐与统计学习 | [序列反应学习](../../server-version/backend/src/modules/cognitive/tasks/seqlearn/governance.ts) · `seqlearn` | 1.0.1 / 1.0.0 | — | `srtPatternAdvantageMs`、`accuracy` | 比较重复规律与对照序列中的反应时并结合准确率，观察学习到的位置规律。 |
 | 启动与非联结学习 | [知觉重复启动](../../server-version/backend/src/modules/cognitive/tasks/repetitionpriming/governance.ts) · `repetitionpriming` | 1.0.0 / 1.0.0 | — | `seenAccuracy`、`unseenAccuracy`、`primingDifference` | 完整黑白线图呈现1500毫秒后遮去，学生判断使用该物时自己通常是否用双手。穿插两道点数比较，再以固定断线程度从四个名称辨认。A/B表将同组匹配图的已见与未见身份互换。没有辨认出来计为该条件的一次未选对，技术中断和跳过记缺失。 |
 
@@ -167,6 +169,8 @@
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
 | 视觉运动整合与追踪 | [移动目标追踪](../../server-version/backend/src/modules/cognitive/tasks/pursuitrotor/governance.ts) · `pursuitrotor` | 1.0.1 / 1.0.0 | — | `onTargetRate` | 连续移动指针追随目标，用指针位于目标内的时间比例描述协调。 |
+| 动作时序与同步 | [节拍同步与继续敲击](../../server-version/backend/src/modules/cognitive/tasks/rhythmtapping/governance.ts) · `rhythmtapping` | 1.0.0 / 1.0.0 | — | `estimatedAsynchronyMs`、`continuationCv` | 在外部节拍和无声延续两种条件下记录按键时序。 |
+| 感觉运动适应 | [视觉反馈旋转适应](../../server-version/backend/src/modules/cognitive/tasks/rotationadapt/governance.ts) · `rotationadapt` | 1.0.0 / 1.0.0 | — | `adaptationDeg`、`aftereffectDeg` | 比较正常反馈、旋转反馈与撤除旋转时的方向误差。 |
 
 ## 13 社会与情绪认知
 

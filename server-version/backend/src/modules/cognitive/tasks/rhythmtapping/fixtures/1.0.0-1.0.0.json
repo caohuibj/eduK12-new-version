@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "rhythmtapping",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic, hand-calculated raw observations and illustrative server interval. No physical calibration or human outcome.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "rhythm-sync-continuation-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "device-hand-example",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "period": 550,
+              "clock": {
+                "sampleRate": 48000,
+                "estimate": "output-timestamp",
+                "latencyMs": 10
+              },
+              "status": "complete",
+              "beats": [
+                400,
+                950,
+                1500,
+                2050,
+                2600,
+                3150,
+                3700,
+                4250
+              ],
+              "taps": [
+                420,
+                970,
+                1520,
+                2070,
+                2620,
+                3170,
+                3720,
+                4270,
+                4820,
+                5370,
+                5920,
+                6470,
+                7020,
+                7570,
+                8120,
+                8670
+              ],
+              "ended": 9200
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "estimatedAsynchronyMs": 20,
+          "continuationCv": 0,
+          "continuationIntervalMs": 550,
+          "pacedHits": 6,
+          "silentHits": 8,
+          "extraTaps": 0,
+          "intervalCount": 7,
+          "calibratedAsynchronyMs": null,
+          "validBlocks": 1,
+          "excludedBlocks": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "sparse": true,
+          "unverifiedDevice": true
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "rhythm-sync-continuation-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "device-hand-example",
+        "trials": []
+      },
+      "expectedError": "冻结配置、材料数量或种子不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "rhythm-sync-continuation-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "device-hand-example",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 1,
+              "period": 550,
+              "clock": {
+                "sampleRate": 48000,
+                "estimate": "output-timestamp",
+                "latencyMs": 10
+              },
+              "status": "complete",
+              "beats": [
+                400,
+                950,
+                1500,
+                2050,
+                2600,
+                3150,
+                3700,
+                4250
+              ],
+              "taps": [
+                420,
+                970,
+                1520,
+                2070,
+                2620,
+                3170,
+                3720,
+                4270,
+                4820,
+                5370,
+                5920,
+                6470,
+                7020,
+                7570,
+                8120,
+                8670
+              ],
+              "ended": 9200
+            }
+          }
+        ]
+      },
+      "expectedError": "正式材料与记录顺序不符"
+    }
+  ]
+}

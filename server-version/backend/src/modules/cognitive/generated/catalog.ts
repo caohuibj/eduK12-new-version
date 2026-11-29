@@ -81,25 +81,29 @@ import { catalog as task78 } from '../tasks/hierarchicalshift/governance'
 import { catalog as task79 } from '../tasks/mandarinphonology/governance'
 import { catalog as task80 } from '../tasks/mandarinstory/governance'
 import { catalog as task81 } from '../tasks/mot/governance'
-import { catalog as task82 } from '../tasks/orthographicposition/governance'
-import { catalog as task83 } from '../tasks/perceptual-confidence/governance'
-import { catalog as task84 } from '../tasks/picturenarration/governance'
-import { catalog as task85 } from '../tasks/picturesource/governance'
-import { catalog as task86 } from '../tasks/picturewriting/governance'
-import { catalog as task87 } from '../tasks/pitchdiscrimination/governance'
-import { catalog as task88 } from '../tasks/posterroradjustment/governance'
-import { catalog as task89 } from '../tasks/rapidnaming/governance'
-import { catalog as task90 } from '../tasks/recognitionconfidence/governance'
-import { catalog as task91 } from '../tasks/referentialcommunication/governance'
-import { catalog as task92 } from '../tasks/repetitionpriming/governance'
-import { catalog as task93 } from '../tasks/revealedpreference/governance'
-import { catalog as task94 } from '../tasks/sceneperspective/governance'
-import { catalog as task95 } from '../tasks/selectiverestudy/governance'
-import { catalog as task96 } from '../tasks/sentencereadingfluency/governance'
-import { catalog as task97 } from '../tasks/symbolquantity/governance'
-import { catalog as task98 } from '../tasks/timedarithmetic/governance'
-import { catalog as task99 } from '../tasks/tonedelaymatch/governance'
-import { catalog as task100 } from '../tasks/voiceemotion/governance'
+import { catalog as task82 } from '../tasks/motorretention/governance'
+import { catalog as task83 } from '../tasks/orthographicposition/governance'
+import { catalog as task84 } from '../tasks/perceptual-confidence/governance'
+import { catalog as task85 } from '../tasks/picturenarration/governance'
+import { catalog as task86 } from '../tasks/picturesource/governance'
+import { catalog as task87 } from '../tasks/picturewriting/governance'
+import { catalog as task88 } from '../tasks/pitchdiscrimination/governance'
+import { catalog as task89 } from '../tasks/posterroradjustment/governance'
+import { catalog as task90 } from '../tasks/rapidnaming/governance'
+import { catalog as task91 } from '../tasks/recognitionconfidence/governance'
+import { catalog as task92 } from '../tasks/referentialcommunication/governance'
+import { catalog as task93 } from '../tasks/repetitionpriming/governance'
+import { catalog as task94 } from '../tasks/revealedpreference/governance'
+import { catalog as task95 } from '../tasks/rhythmtapping/governance'
+import { catalog as task96 } from '../tasks/rotationadapt/governance'
+import { catalog as task97 } from '../tasks/sceneperspective/governance'
+import { catalog as task98 } from '../tasks/selectiverestudy/governance'
+import { catalog as task99 } from '../tasks/sentencereadingfluency/governance'
+import { catalog as task100 } from '../tasks/soundflash/governance'
+import { catalog as task101 } from '../tasks/symbolquantity/governance'
+import { catalog as task102 } from '../tasks/timedarithmetic/governance'
+import { catalog as task103 } from '../tasks/tonedelaymatch/governance'
+import { catalog as task104 } from '../tasks/voiceemotion/governance'
 export const cognitiveCatalog = {
   'reaction': task0,
   'memory': task1,
@@ -183,23 +187,27 @@ export const cognitiveCatalog = {
   'mandarinphonology': task79,
   'mandarinstory': task80,
   'mot': task81,
-  'orthographicposition': task82,
-  'perceptual-confidence': task83,
-  'picturenarration': task84,
-  'picturesource': task85,
-  'picturewriting': task86,
-  'pitchdiscrimination': task87,
-  'posterroradjustment': task88,
-  'rapidnaming': task89,
-  'recognitionconfidence': task90,
-  'referentialcommunication': task91,
-  'repetitionpriming': task92,
-  'revealedpreference': task93,
-  'sceneperspective': task94,
-  'selectiverestudy': task95,
-  'sentencereadingfluency': task96,
-  'symbolquantity': task97,
-  'timedarithmetic': task98,
-  'tonedelaymatch': task99,
-  'voiceemotion': task100,
+  'motorretention': task82,
+  'orthographicposition': task83,
+  'perceptual-confidence': task84,
+  'picturenarration': task85,
+  'picturesource': task86,
+  'picturewriting': task87,
+  'pitchdiscrimination': task88,
+  'posterroradjustment': task89,
+  'rapidnaming': task90,
+  'recognitionconfidence': task91,
+  'referentialcommunication': task92,
+  'repetitionpriming': task93,
+  'revealedpreference': task94,
+  'rhythmtapping': task95,
+  'rotationadapt': task96,
+  'sceneperspective': task97,
+  'selectiverestudy': task98,
+  'sentencereadingfluency': task99,
+  'soundflash': task100,
+  'symbolquantity': task101,
+  'timedarithmetic': task102,
+  'tonedelaymatch': task103,
+  'voiceemotion': task104,
 }
