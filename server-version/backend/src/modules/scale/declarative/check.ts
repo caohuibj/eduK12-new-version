@@ -4,6 +4,7 @@ import {z} from 'zod'
 import {reportArtworkKeySchema} from '../../measurement-content/report-artwork'
 import {frozenTripletInstruction, type Triplet} from '../../survey/standard-triplet.model'
 import {getScaleInstrumentSource} from '../onboarding/instrument-registry'
+import {validateScaleInstrumentSource} from '../onboarding/validate-instrument'
 import {computeDeclaredStandardTrial} from '../../survey/standard-triplet.trial'
 import {validateAudienceReport} from '../library/audience-report-gate'
 import {loadDeclaredScaleAssets, type DeclaredScaleRelease} from './load'
@@ -71,15 +72,39 @@ export function assertDeclaredScaleArtwork(triplet: Triplet, repoRoot: string) {
   }
 }
 
+// Uniform responses can violate the original skip rules or select only missing values.
+const conditionalResearchScorers = new Set([
+  'cats2.care.dimensional', 'cats2.self.dimensional', 'crafft.v21.branches',
+  'esq.child.corcplus', 'esq.parent.corcplus', 'esq.teen.corcplus',
+])
+
+function checkResearchDraftTrial(triplet: Triplet) {
+  const source = getScaleInstrumentSource(triplet.toolKey, triplet.instrumentVersion)
+  const executable = source?.executable
+  const scorerKey = triplet.definition.scoring.scorerKey
+  if (!source || executable?.releaseStatus !== 'DRAFT' || !scorerKey || !conditionalResearchScorers.has(scorerKey)) {
+    return computeDeclaredStandardTrial(triplet)
+  }
+
+  const issues = validateScaleInstrumentSource(source).issues.filter(issue => issue.severity === 'error')
+  if (issues.length) throw new Error(issues.map(issue => issue.message).join('、'))
+  const completed = executable.goldenCases.filter(fixture => fixture.expected.quality === 'interpretable'
+    && triplet.definition.scoring.scores.every(score => Number.isFinite(fixture.expected.scores[score.key])))
+  if (completed.length < 2) throw new Error(`${triplet.toolKey}: 缺少可用于报告试算的有效研究作答`)
+  return computeDeclaredStandardTrial(triplet, completed.map(fixture => fixture.answers))
+}
+
 export function checkDeclaredScaleReleases(
   root: string,
   options: {toolKeys?: readonly string[]; repoRoot?: string} = {},
 ): DeclaredScaleRelease[] {
   const {releases, candidates} = loadDeclaredScaleAssets(root, options.toolKeys)
   const repoRoot = options.repoRoot ?? resolve(root, '../../../../../..')
+  const published = new Set(releases.map(release => release.triplet.combinationHash))
   for (const triplet of candidates) {
     assertDeclaredScaleArtwork(triplet, repoRoot)
-    computeDeclaredStandardTrial(triplet)
+    if (published.has(triplet.combinationHash)) computeDeclaredStandardTrial(triplet)
+    else checkResearchDraftTrial(triplet)
   }
   return releases
 }

@@ -2,17 +2,17 @@ import { resolveScaleReference } from '../assessment-reference/reference'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { renderDeclaredReport, type ReportReferenceFact } from '../measurement-content/report-renderer'
 import { hashScaleDefinition } from '../scale/scale-definition'
-import { scoreScale } from '../scale/scale-scoring'
+import { scoreScale, type ScaleAnswer } from '../scale/scale-scoring'
 import type { Triplet } from './standard-triplet.model'
 
-/** The same three deterministic cases are used by the content checker and publisher. */
-export function computeDeclaredStandardTrial(triplet: Triplet) {
+/** The content checker can supply the registered response paths of a research draft. */
+export function computeDeclaredStandardTrial(triplet: Triplet, researchAnswers?: ScaleAnswer[][]) {
   const {definition, references, toolKey, instrumentVersion, template} = triplet
-  return [0, 0.5, 1].map((fraction, caseIndex) => {
-    const answers = definition.items.map(item => {
-      const set = definition.responseSets.find(candidate => candidate.key === item.responseSetKey)!
-      return {itemCode: item.itemCode, responseValue: set.options[Math.floor((set.options.length - 1) * fraction)].value}
-    })
+  const answerSets = researchAnswers ?? [0, 0.5, 1].map(fraction => definition.items.map(item => {
+    const set = definition.responseSets.find(candidate => candidate.key === item.responseSetKey)!
+    return {itemCode: item.itemCode, responseValue: set.options[Math.floor((set.options.length - 1) * fraction)].value}
+  }))
+  return answerSets.map((answers, caseIndex) => {
     const scores = scoreScale(definition, answers)
     if (!scores.scores.length || scores.scores.some(score => score.status !== 'calculated' || typeof score.value !== 'number' || !Number.isFinite(score.value))) {
       throw new Error('试运行未产生完整有效分数')
