@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "task": "mot",
+  "identities": [
+    {
+      "testType": "mot",
+      "engineVersion": "2.0.0",
+      "scoringVersion": "2.0.0"
+    }
+  ],
+  "backend": {
+    "file": "package.ts",
+    "export": "executionEntries"
+  },
+  "frontend": [
+    {
+      "testType": "mot",
+      "engineVersion": "2.0.0",
+      "file": "server-version/frontend/src/modules/cognitive/tasks/mot/mot.registry.ts",
+      "export": "registryEntry"
+    }
+  ],
+  "catalog": {
+    "file": "governance.ts",
+    "export": "catalog"
+  },
+  "seeds": {
+    "file": "seeds.ts",
+    "export": "seeds",
+    "orders": [
+      null
+    ]
+  },
+  "presentation": {
+    "file": "participant-presentation.ts",
+    "export": "participantPresentations"
+  },
+  "scientific": {
+    "file": "scientific.ts",
+    "export": "scientificGovernance"
+  },
+  "acceptance": {
+    "frontendSuites": [
+      "src/modules/cognitive/tasks/mot/__tests__/MotTask.test.tsx"
+    ]
+  }
+}

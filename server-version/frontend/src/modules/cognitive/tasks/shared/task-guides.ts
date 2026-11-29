@@ -3,6 +3,17 @@ export type TaskGuide = { steps: [string, string, string]; result: string }
 const guide = (see: string, decide: string, act: string, result: string): TaskGuide => ({ steps: [see, decide, act], result })
 
 export const cognitiveTaskGuides: Record<string, TaskGuide> = {
+  fragmentedobjects: guide('看局部线条', '尝试说出或输入物体名称', '看下一层补出的线条', '逐层补全。认出后填写名称，整图题另行记录。'),
+  pitchdiscrimination: guide('先试听', '依次听两个音', '选择较高的那个', '声音播放结束后作答，分别比较每档频率差。'),
+  tonedelaymatch: guide('听第一个音', '度过静默间隔', '判断第二个音与第一个是否相同', '先用很短的间隔建立即时辨听基线。'),
+  alertingcue: guide('盯住中央', '等箭头出现', '按箭头指向的一边', '有时中央会先提示。等方向箭头出现才作答。'),
+  hierarchicalshift: guide('看整体或看局部', '只判断提示的层级', '圆形选左、方形选右', '小圆排成大方形时，看整体选方形，看局部选圆形。'),
+  factrecall: guide('读事实问题', '想起答案时先示意', '填写想起的答案', '想起和输入分别记录，想不起来可以如实选择。'),
+  repetitionpriming: guide('观看完整图', '完成中间活动', '辨认断线图形', '分别记录以前看过和首次见到的材料。'),
+  axcpt: guide('先看第一个字母', '记住它，再看第二个字母', '仅 A 接 X 时选目标组合', '第一个字母和第二个字母共同决定回答。'),
+  gradcpt: guide('持续看渐变图像', '区别城市与山地', '按要求作答或抑制', '图像连续变化，按屏幕规则判断每幅图。'),
+  mot: guide('记住被标出的几个目标', '在移动中持续跟住它们', '移动结束后选回目标', '标记消失后，所有物体外观相同。'),
+  dotratiocomparison: guide('短暂看左右两组点', '估计哪组点更多', '选择点数较多的一侧', '比较点的数量，点的大小和总面积也会变化。'),
   symbolquantity: guide('看数字或点阵', '对照三个选项', '选择数量相同的一项', '看到数字3，可以选恰有三个点的一组。'),
   hanziwordreading: guide('教师准备施测', '单独展示字词', '收回屏幕后记录', '教师根据学生真实的口头作答进行编码。'),
   orthographicposition: guide('看拟字中的熟悉部件', '辨认它放在左、右、上还是下', '判断位置是否合适', '按部件在汉字中的常见位置判断。'),

@@ -1,0 +1,750 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "axcpt",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent unsigned integer schedule; hand tally of 28/4/4/4 opportunities: AX 26 of 27 answered (one omission), BX 1 of 3 (one omission), AY 2 of 4, BY 0 of 4.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 40,
+          "stimulusSetVersion": "letters-context-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "axcpt-independent",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "cue": "H",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 3400,
+              "choice": null,
+              "input": null,
+              "rtMs": null,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "cue": "K",
+              "probe": "M",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "cue": "D",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 3400,
+              "choice": null,
+              "input": null,
+              "rtMs": null,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "cue": "A",
+              "probe": "R",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 10,
+            "payload": {
+              "cue": "B",
+              "probe": "P",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 11,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 12,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 13,
+            "payload": {
+              "cue": "A",
+              "probe": "T",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 14,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 15,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 16,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 17,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 18,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 19,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 20,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 21,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 22,
+            "payload": {
+              "cue": "A",
+              "probe": "M",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 23,
+            "payload": {
+              "cue": "D",
+              "probe": "T",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 24,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 25,
+            "payload": {
+              "cue": "K",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 26,
+            "payload": {
+              "cue": "H",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 27,
+            "payload": {
+              "cue": "B",
+              "probe": "P",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 28,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 29,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 30,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 31,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 32,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 33,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 34,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 35,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 36,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 37,
+            "payload": {
+              "cue": "A",
+              "probe": "R",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 38,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 39,
+            "payload": {
+              "cue": "A",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "answeredCount": 38,
+          "errorCount": 4,
+          "omissionCount": 2,
+          "prematureCount": 0,
+          "interruptedCount": 0,
+          "timingExcluded": 0,
+          "axAnswered": 27,
+          "axOmissions": 1,
+          "axHits": 26,
+          "axHitRate": 0.9629629629629629,
+          "bxAnswered": 3,
+          "bxOmissions": 1,
+          "bxFalseAlarms": 1,
+          "bxFalseAlarmRate": 0.3333333333333333,
+          "ayAnswered": 4,
+          "ayOmissions": 0,
+          "ayFalseAlarms": 2,
+          "ayErrorRate": 0.5,
+          "byAnswered": 4,
+          "byOmissions": 0,
+          "byFalseAlarms": 0,
+          "byErrorRate": 0
+        },
+        "qualityFlags": {
+          "noUsableResponses": false,
+          "hasOmissions": true,
+          "hasExclusions": false,
+          "sparseConditions": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 40,
+          "stimulusSetVersion": "letters-context-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "axcpt-independent",
+        "trials": []
+      },
+      "expectedError": "正式试次数或随机种子与冻结设置不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 40,
+          "stimulusSetVersion": "letters-context-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "axcpt-independent",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "cue": "H",
+              "probe": "X",
+              "cueOnMs": 400,
+              "cueOffMs": 850,
+              "targetOnMs": 1700,
+              "targetOffMs": 2110,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 400,
+              "premature": false,
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expectedError": "正式试次数或随机种子与冻结设置不符"
+    }
+  ]
+}

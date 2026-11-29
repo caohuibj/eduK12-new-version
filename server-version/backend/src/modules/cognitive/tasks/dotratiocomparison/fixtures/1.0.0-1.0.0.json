@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "dotratiocomparison",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent 24-cell worksheet. First three rows excluded in distinct categories; row four wrong, fifth times out, remaining 19 correct. Ratio numerators/denominators 5/6, 7/7, 7/8; broad versus narrow 11/11 and 8/10. Synthetic observations.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 24,
+          "bankVersion": "dot-ratio-procedural-v1",
+          "presentationMs": 250,
+          "fixationMs": 500,
+          "responseWindowMs": 4000,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "class4-handkey",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "b0-half-largerDots-left",
+              "fixationAtMs": 100,
+              "presentedAtMs": 600,
+              "hiddenAtMs": 850,
+              "endAtMs": 1200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": null,
+              "input": null,
+              "interrupted": true,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "itemId": "b0-twoThirds-sameArea-left",
+              "fixationAtMs": 6100,
+              "presentedAtMs": 6600,
+              "hiddenAtMs": 6850,
+              "endAtMs": 7200,
+              "maxFrameGapMs": 90,
+              "frameCount": 15,
+              "response": "left",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "itemId": "b0-half-sameArea-right",
+              "fixationAtMs": 12100,
+              "presentedAtMs": 12600,
+              "hiddenAtMs": 12850,
+              "endAtMs": 13200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": true
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "itemId": "b0-half-sameArea-left",
+              "fixationAtMs": 18100,
+              "presentedAtMs": 18600,
+              "hiddenAtMs": 18850,
+              "endAtMs": 19200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "itemId": "b0-threeQuarters-largerDots-left",
+              "fixationAtMs": 24100,
+              "presentedAtMs": 24600,
+              "hiddenAtMs": 24850,
+              "endAtMs": 28850,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": null,
+              "input": null,
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "itemId": "b0-threeQuarters-sameSize-left",
+              "fixationAtMs": 30100,
+              "presentedAtMs": 30600,
+              "hiddenAtMs": 30850,
+              "endAtMs": 31200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "left",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "itemId": "b0-twoThirds-sameArea-right",
+              "fixationAtMs": 36100,
+              "presentedAtMs": 36600,
+              "hiddenAtMs": 36850,
+              "endAtMs": 37200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "itemId": "b0-half-reverseArea-left",
+              "fixationAtMs": 42100,
+              "presentedAtMs": 42600,
+              "hiddenAtMs": 42850,
+              "endAtMs": 43200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "left",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "itemId": "b0-twoThirds-reverseArea-left",
+              "fixationAtMs": 48100,
+              "presentedAtMs": 48600,
+              "hiddenAtMs": 48850,
+              "endAtMs": 49200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "left",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "itemId": "b0-half-sameSize-right",
+              "fixationAtMs": 54100,
+              "presentedAtMs": 54600,
+              "hiddenAtMs": 54850,
+              "endAtMs": 55200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 10,
+            "payload": {
+              "itemId": "b0-twoThirds-reverseArea-right",
+              "fixationAtMs": 60100,
+              "presentedAtMs": 60600,
+              "hiddenAtMs": 60850,
+              "endAtMs": 61200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 11,
+            "payload": {
+              "itemId": "b0-threeQuarters-largerDots-right",
+              "fixationAtMs": 66100,
+              "presentedAtMs": 66600,
+              "hiddenAtMs": 66850,
+              "endAtMs": 67200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 12,
+            "payload": {
+              "itemId": "b0-half-reverseArea-right",
+              "fixationAtMs": 72100,
+              "presentedAtMs": 72600,
+              "hiddenAtMs": 72850,
+              "endAtMs": 73200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 13,
+            "payload": {
+              "itemId": "b0-threeQuarters-reverseArea-left",
+              "fixationAtMs": 78100,
+              "presentedAtMs": 78600,
+              "hiddenAtMs": 78850,
+              "endAtMs": 79200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "left",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 14,
+            "payload": {
+              "itemId": "b0-twoThirds-sameSize-right",
+              "fixationAtMs": 84100,
+              "presentedAtMs": 84600,
+              "hiddenAtMs": 84850,
+              "endAtMs": 85200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 15,
+            "payload": {
+              "itemId": "b0-twoThirds-sameSize-left",
+              "fixationAtMs": 90100,
+              "presentedAtMs": 90600,
+              "hiddenAtMs": 90850,
+              "endAtMs": 91200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "left",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 16,
+            "payload": {
+              "itemId": "b0-twoThirds-largerDots-left",
+              "fixationAtMs": 96100,
+              "presentedAtMs": 96600,
+              "hiddenAtMs": 96850,
+              "endAtMs": 97200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "left",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 17,
+            "payload": {
+              "itemId": "b0-twoThirds-largerDots-right",
+              "fixationAtMs": 102100,
+              "presentedAtMs": 102600,
+              "hiddenAtMs": 102850,
+              "endAtMs": 103200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 18,
+            "payload": {
+              "itemId": "b0-threeQuarters-sameSize-right",
+              "fixationAtMs": 108100,
+              "presentedAtMs": 108600,
+              "hiddenAtMs": 108850,
+              "endAtMs": 109200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 19,
+            "payload": {
+              "itemId": "b0-half-largerDots-right",
+              "fixationAtMs": 114100,
+              "presentedAtMs": 114600,
+              "hiddenAtMs": 114850,
+              "endAtMs": 115200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 20,
+            "payload": {
+              "itemId": "b0-threeQuarters-sameArea-left",
+              "fixationAtMs": 120100,
+              "presentedAtMs": 120600,
+              "hiddenAtMs": 120850,
+              "endAtMs": 121200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "left",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 21,
+            "payload": {
+              "itemId": "b0-threeQuarters-reverseArea-right",
+              "fixationAtMs": 126100,
+              "presentedAtMs": 126600,
+              "hiddenAtMs": 126850,
+              "endAtMs": 127200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 22,
+            "payload": {
+              "itemId": "b0-threeQuarters-sameArea-right",
+              "fixationAtMs": 132100,
+              "presentedAtMs": 132600,
+              "hiddenAtMs": 132850,
+              "endAtMs": 133200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "right",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          },
+          {
+            "trialIndex": 23,
+            "payload": {
+              "itemId": "b0-half-sameSize-left",
+              "fixationAtMs": 138100,
+              "presentedAtMs": 138600,
+              "hiddenAtMs": 138850,
+              "endAtMs": 139200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": "left",
+              "input": "keyboard",
+              "interrupted": false,
+              "premature": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "scheduledCount": 24,
+          "validCount": 21,
+          "correctCount": 19,
+          "omissions": 1,
+          "interruptedCount": 1,
+          "timingExcludedCount": 1,
+          "prematureCount": 1,
+          "accuracy": 0.9047619047619048,
+          "medianExposureMs": 250,
+          "halfCount": 6,
+          "halfCorrect": 5,
+          "halfAccuracy": 0.8333333333333334,
+          "twoThirdsCount": 7,
+          "twoThirdsCorrect": 7,
+          "twoThirdsAccuracy": 1,
+          "threeQuartersCount": 8,
+          "threeQuartersCorrect": 7,
+          "threeQuartersAccuracy": 0.875,
+          "sameSizeCount": 6,
+          "sameSizeCorrect": 6,
+          "sameSizeAccuracy": 1,
+          "sameAreaCount": 4,
+          "sameAreaCorrect": 3,
+          "sameAreaAccuracy": 0.75,
+          "reverseAreaCount": 6,
+          "reverseAreaCorrect": 6,
+          "reverseAreaAccuracy": 1,
+          "largerDotsCount": 5,
+          "largerDotsCorrect": 4,
+          "largerDotsAccuracy": 0.8,
+          "moreWideCount": 11,
+          "moreWideCorrect": 11,
+          "moreWideAccuracy": 1,
+          "moreNarrowCount": 10,
+          "moreNarrowCorrect": 8,
+          "moreNarrowAccuracy": 0.8,
+          "answeredCount": 20
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": true,
+          "omissions": true,
+          "noChoices": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 24,
+          "bankVersion": "dot-ratio-procedural-v1",
+          "presentationMs": 250,
+          "fixationMs": 500,
+          "responseWindowMs": 4000,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "class4-handkey",
+        "trials": []
+      },
+      "expectedError": "Expected 24 formal records, received 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 24,
+          "bankVersion": "dot-ratio-procedural-v1",
+          "presentationMs": 250,
+          "fixationMs": 500,
+          "responseWindowMs": 4000,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "class4-handkey",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "b0-half-largerDots-left",
+              "fixationAtMs": 100,
+              "presentedAtMs": 600,
+              "hiddenAtMs": 850,
+              "endAtMs": 1200,
+              "maxFrameGapMs": 17,
+              "frameCount": 15,
+              "response": null,
+              "input": null,
+              "interrupted": true,
+              "premature": false
+            }
+          }
+        ]
+      },
+      "expectedError": "Expected 24 formal records, received 1"
+    }
+  ]
+}

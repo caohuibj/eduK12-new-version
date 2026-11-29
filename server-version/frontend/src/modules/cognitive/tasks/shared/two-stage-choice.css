@@ -1,0 +1,39 @@
+.two-stage-board {
+  width: min(94vw, 32rem);
+  min-height: 10rem;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  border: 1px solid #9ba9bb;
+  background: #fbfcfe;
+  color: #18283b;
+  border-radius: 0.7rem;
+  font:
+    600 clamp(2.6rem, 8vw, 4rem) / 1.1 system-ui,
+    sans-serif;
+}
+.two-stage-board > [data-stimulus] {
+  display: none;
+}
+.two-stage-board[data-sequence-stage='fixation'] > [data-stimulus='fixation'],
+.two-stage-board[data-sequence-stage='gap'] > [data-stimulus='fixation'],
+.two-stage-board[data-sequence-stage='cue'] > [data-stimulus='cue'],
+.two-stage-board[data-sequence-stage='target'] > [data-stimulus='target'] {
+  display: grid;
+  place-items: center;
+}
+.two-stage-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(94vw, 32rem);
+  gap: 0.7rem;
+  margin: 1rem auto;
+}
+.two-stage-options button {
+  min-height: 3rem;
+  touch-action: manipulation;
+}
+.two-stage-example {
+  font-size: 1.4rem;
+  text-align: center;
+}

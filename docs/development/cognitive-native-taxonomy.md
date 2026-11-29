@@ -1,6 +1,6 @@
 # 原生认知测量逐版本分类清单
 
-分类字典 1.0.0。产品源目录包含 72 种任务，合计 96 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
+分类字典 1.0.0。产品源目录包含 83 种任务，合计 107 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
 
 本清单由任务包声明生成。在 `server-version/backend` 执行 `node --import tsx src/scripts/export-cognitive-taxonomy.ts` 可导出当前快照。修订主类、依据或指标时编辑任务的 `governance.ts`。
 
@@ -9,6 +9,8 @@
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
 | 视觉辨别与物体识别 | [目标图形匹配（历史版）](../../server-version/backend/src/modules/cognitive/tasks/embeddedfigures/governance.ts) · `embeddedfigures` | 1.0.0 / 1.0.0 | — | `accuracy` | 旧版用分离的多边形匹配形状，可凭位置、缩放和轮廓线索作答。正确率仅用于描述本版图形匹配。 |
+| 视觉辨别与物体识别 | [不完整物体辨认](../../server-version/backend/src/modules/cognitive/tasks/fragmentedobjects/governance.ts) · `fragmentedobjects` | 1.0.0 / 1.0.0 | — | `medianFirstLevel`、`recognizedCount`、`wholeAccuracy` | 同一物体的线索分四级逐渐补全，记录第一次独立命名成功的级别，并用首次出现的其他整图观察命名表现。 |
+| 听觉辨别与声音模式识别 | [纯音频率辨别](../../server-version/backend/src/modules/cognitive/tasks/pitchdiscrimination/governance.ts) · `pitchdiscrimination` | 1.0.0 / 1.0.0 | — | `fineAccuracy`、`middleAccuracy`、`wideAccuracy` | 比较两段短纯音的音高，按2%、5%、12%三种频率差分别计分。 |
 | 时间与节律知觉 | [时距复现](../../server-version/backend/src/modules/cognitive/tasks/timecopy/governance.ts) · `timecopy` | 1.0.1 / 1.0.0 | — | `meanAbsErrorRatio`、`withinTwentyRate` | 观察时距后再现相同时长，以复现误差相对于目标时长的比例描述时间知觉。 |
 
 ## 02 视空间加工与导航
@@ -27,11 +29,15 @@
 
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
+| 警觉与注意准备 | [非空间预警提示反应](../../server-version/backend/src/modules/cognitive/tasks/alertingcue/governance.ts) · `alertingcue` | 1.0.0 / 1.0.0 | — | `alertingBenefitMs`、`warnedOmissions`、`unwarnedOmissions` | 比较同一学生在固定中央位置选择箭头方向时，有无非空间预警的准备时间变化。 |
 | 持续注意 | [持续操作测验](../../server-version/backend/src/modules/cognitive/tasks/cpt/governance.ts) · `cpt` | 1.0.0 / 1.0.0 | — | `dPrime`、`omissionRate`、`rtICV` | 在连续呈现中监测特定目标，结合目标辨别、遗漏与反应稳定性描述持续注意。 |
+| 持续注意 | [渐变持续操作](../../server-version/backend/src/modules/cognitive/tasks/gradcpt/governance.ts) · `gradcpt` | 1.0.0 / 1.0.0 | — | `omissionRate`、`falseAlarmRate`、`medianRtMs`、`rtSdMs` | 需在不间断的城市与山景渐变中维持既定按键规则，分别观察漏答、误按及个体内正确反应用时波动。 |
 | 选择性注意与搜索 | [视觉划消](../../server-version/backend/src/modules/cognitive/tasks/cancellation/governance.ts) · `cancellation` | 1.0.1 / 1.0.0 | — | `hitRate`、`falseAlarmRate` | 在符号阵列中寻找并标记目标，以命中和误选比例描述搜索表现。 |
 | 选择性注意与搜索 | [顺序连线](../../server-version/backend/src/modules/cognitive/tasks/trailmaking/governance.ts) · `trailmaking` | 1.0.0 / 1.0.0 | — | `completionTimeMs`、`errorCount` | 按顺序寻找并连接目标，以正确步骤累计用时和错误数描述搜索。含 B 部分的配置还要求交替切换规则。 |
 | 注意定向与脱离 | [注意网络测验（箭头版）](../../server-version/backend/src/modules/cognitive/tasks/ant/governance.ts) · `ant` | 2.0.0 / 2.0.0 | 警觉与注意准备、干扰控制 | `orientingMeanRtDifferenceMs`、`alertingMeanRtDifferenceMs`、`conflictMeanRtDifferenceMs` | 中央提示与有效空间提示下正确反应的平均用时差反映定向收益。无提示与双提示、侧翼反向与同向的比较分别提供预警和干扰指标。 |
+| 分配性注意 | [多目标追踪](../../server-version/backend/src/modules/cognitive/tasks/mot/governance.ts) · `mot` | 2.0.0 / 2.0.0 | — | `trackedRate`、`load2Rate`、`load3Rate`、`load5Rate` | 学生在移动干扰物中同时跟踪多个已标记目标，通过相同运动速度的2、3、5目标条件估计分配注意表现。 |
 | 分配性注意 | [中央与周边分配性注意](../../server-version/backend/src/modules/cognitive/tasks/ufov/governance.ts) · `ufov` | 1.0.1 / 1.0.0 | — | `dualCorrectRate`、`centralAccuracy` | 同时辨认中央目标和定位周边目标，以两项均正确的比例描述注意分配。 |
+| 注意交替 | [整体与局部目标交替搜索](../../server-version/backend/src/modules/cognitive/tasks/hierarchicalshift/governance.ts) · `hierarchicalshift` | 1.0.0 / 1.0.0 | — | `toGlobalCostMs`、`toLocalCostMs`、`globalSwitchAccuracy`、`localSwitchAccuracy` | 固定圆方反应映射，仅改变需要判断整体轮廓还是组成它的小形状；分别比较转向同一层级与重复该层级。 |
 
 ## 04 加工速度与反应时
 
@@ -53,6 +59,7 @@
 | 视觉与空间短时保持 | [空间方块广度](../../server-version/backend/src/modules/cognitive/tasks/corsi/governance.ts) · `corsi` | 1.0.0 / 1.0.0 | — | `maxSpan` | 保持方块位置的出现顺序并按序重现，以最长正确序列描述空间短时保持。 |
 | 视觉与空间短时保持 | [视觉颜色变化检测](../../server-version/backend/src/modules/cognitive/tasks/visualwm/governance.ts) · `visualwm` | 1.0.1 / 1.0.0 | — | `accuracy`、`hitRate` | 短暂保持方块颜色并判断探测位置的颜色有无变化，以变化检测的正确率描述视觉保持。 |
 | 视觉与空间短时保持 | [视觉颜色变化检测](../../server-version/backend/src/modules/cognitive/tasks/visualwm/governance.ts) · `visualwm` | 1.1.0 / 1.0.0 | — | `accuracy`、`hitRate` | 短暂保持方块颜色并判断探测位置的颜色有无变化，以变化检测的正确率描述视觉保持。 |
+| 非言语声音短时保持 | [非言语声音延迟匹配](../../server-version/backend/src/modules/cognitive/tasks/tonedelaymatch/governance.ts) · `tonedelaymatch` | 1.0.0 / 1.0.0 | — | `baselineAccuracy`、`shortDelayHitRate`、`shortDelayFalseAlarmRate`、`longDelayHitRate`、`longDelayFalseAlarmRate` | 先测短间隔同异辨听，再比较延迟1.5秒或4秒后的音高同异判断。每次只需保持一个音。 |
 | 信息操作与重排 | [数字倒背](../../server-version/backend/src/modules/cognitive/tasks/digitbackward/governance.ts) · `digitbackward` | 1.0.0 / 1.0.0 | — | `maxSpan`、`totalCorrectTrials` | 保持数字后按逆序重现，以正确倒背的广度与正确试次数描述操作表现。 |
 | 信息操作与重排 | [字母数字重排](../../server-version/backend/src/modules/cognitive/tasks/letternumseries/governance.ts) · `letternumseries` | 1.0.1 / 1.0.0 | — | `overallAccuracy`、`lettersAccuracy` | 按要求分别重排混合序列中的数字与字母，以重排正确率描述信息操作。 |
 | 工作记忆更新 | [听觉 N-back](../../server-version/backend/src/modules/cognitive/tasks/auditorynback/governance.ts) · `auditorynback` | 1.0.1 / 1.0.0 | — | `dPrime` | 逐音更新参照，判断当前声音是否匹配先前位置，用目标辨别力描述表现。 |
@@ -68,8 +75,10 @@
 | 情景与来源记忆 | [图片事件顺序记忆](../../server-version/backend/src/modules/cognitive/tasks/picturesequence/governance.ts) · `picturesequence` | 1.0.0 / 1.0.0 | — | `adjacentPairScore`、`learningGain` | 学习并恢复图像事件的顺序，按正确相邻对及多次学习增益描述事件记忆。 |
 | 情景与来源记忆 | [中文词表自由回忆](../../server-version/backend/src/modules/cognitive/tasks/wordlist/governance.ts) · `wordlist` | 1.0.0 / 1.0.0 | — | `immediateAccuracy`、`learningGain`、`delayedRecallAccuracy` | 学习词表并回忆本次呈现的词，按即时回忆、学习增益与延迟回忆指标描述事件记忆。 |
 | 联结学习 | [图形位置配对学习](../../server-version/backend/src/modules/cognitive/tasks/pairedassociate/governance.ts) · `pairedassociate` | 1.0.0 / 1.0.0 | — | `learningSlope`、`trialsToCriterion` | 通过重复呈现学习图形与位置的对应，以学习曲线和达标所需轮次描述联结学习。 |
+| 语义记忆与知识提取 | [一般事实线索回忆](../../server-version/backend/src/modules/cognitive/tasks/factrecall/governance.ts) · `factrecall` | 1.0.0 / 1.0.0 | — | `recallAccuracy`、`medianRecallMs` | 已学事实的自主线索提取。看到简短问题，想起答案时先按键，再写下事实词或数字。 |
 | 前瞻记忆 | [事件线索前瞻记忆](../../server-version/backend/src/modules/cognitive/tasks/eventprospective/governance.ts) · `eventprospective` | 1.0.0 / 1.0.0 | — | `hitRate`、`falseAlarmRate`、`costMs` | 先建立形状分类基线，再编码意图，间隔后在持续分类时自行发现线索并执行特别行动。 |
 | 内隐与统计学习 | [序列反应学习](../../server-version/backend/src/modules/cognitive/tasks/seqlearn/governance.ts) · `seqlearn` | 1.0.1 / 1.0.0 | — | `srtPatternAdvantageMs`、`accuracy` | 比较重复规律与对照序列中的反应时并结合准确率，观察学习到的位置规律。 |
+| 启动与非联结学习 | [知觉重复启动](../../server-version/backend/src/modules/cognitive/tasks/repetitionpriming/governance.ts) · `repetitionpriming` | 1.0.0 / 1.0.0 | — | `seenAccuracy`、`unseenAccuracy`、`primingDifference` | 完整黑白线图呈现1500毫秒后遮去，学生判断使用该物时自己通常是否用双手。穿插两道点数比较，再以固定断线程度从四个名称辨认。A/B表将同组匹配图的已见与未见身份互换。没有辨认出来计为该条件的一次未选对，技术中断和跳过记缺失。 |
 
 ## 07 执行控制
 
@@ -83,6 +92,7 @@
 | 干扰控制 | [色词干扰](../../server-version/backend/src/modules/cognitive/tasks/stroop/governance.ts) · `stroop` | 1.0.0 / 1.1.0 | — | `stroopEffectMs`、`incongruentAccuracy` | 在颜色与词义冲突时按任务规则作答，根据一致与冲突条件之差描述干扰控制。 |
 | 任务切换与认知灵活性 | [规则卡片分类](../../server-version/backend/src/modules/cognitive/tasks/cardsort/governance.ts) · `cardsort` | 1.0.0 / 1.0.0 | — | `switchCostRtMs`、`perseverativeErrorRate` | 比较规则切换前后的反应，结合切换代价与沿用旧规则的错误判断转换表现。 |
 | 任务切换与认知灵活性 | [任务规则切换](../../server-version/backend/src/modules/cognitive/tasks/taskswitch/governance.ts) · `taskswitch` | 1.0.0 / 1.0.0 | — | `switchCostRtMs`、`switchCostAccuracy` | 比较维持与切换规则试次的正确率和反应时，描述任务切换代价。 |
+| 目标维持与规则管理 | [情境线索持续操作 AX-CPT](../../server-version/backend/src/modules/cognitive/tasks/axcpt/governance.ts) · `axcpt` | 1.0.0 / 1.0.0 | — | `bxFalseAlarmRate`、`axHitRate`、`ayErrorRate`、`byErrorRate` | 在常见AX目标引起期待的条件下，保持先前线索并用它判断随后字母。 |
 | 计划与多步组织 | [塔式规划](../../server-version/backend/src/modules/cognitive/tasks/tower/governance.ts) · `tower` | 1.0.0 / 1.0.0 | — | `minimumMoveSolveRate`、`excessMoves` | 在移动规则下到达指定目标，以最少步数解题率与额外移动数描述前瞻规划。 |
 
 ## 08 推理、问题解决与创造性思维
@@ -130,6 +140,7 @@
 
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
+| 非符号数量感 | [双点阵数量比辨别](../../server-version/backend/src/modules/cognitive/tasks/dotratiocomparison/governance.ts) · `dotratiocomparison` | 1.0.0 / 1.0.0 | — | `halfAccuracy`、`twoThirdsAccuracy`、`threeQuartersAccuracy` | 短呈现下非符号数量比辨别。短暂看左右两组点，点消失后选择刚才点数更多的一边。 |
 | 非符号数量感 | [短时点数判断](../../server-version/backend/src/modules/cognitive/tasks/enumeration/governance.ts) · `enumeration` | 1.0.0 / 1.0.0 | — | `overallAccuracy`、`meanAbsoluteError`、`signedMeanError` | 短时呈现5–9个无符号圆点并掩蔽，以有效作答的完全相符比例、绝对偏差和方向偏差描述数量估计。 |
 | 数字符号与数量映射 | [数字与点阵双向匹配](../../server-version/backend/src/modules/cognitive/tasks/symbolquantity/governance.ts) · `symbolquantity` | 1.0.0 / 1.0.0 | — | `numberToDotsAccuracy`、`dotsToNumberAccuracy` | 将阿拉伯数字和点阵精确数量在两个方向匹配，分方向计算正确率。 |
 | 数轴与数量估计 | [生活数量级估算](../../server-version/backend/src/modules/cognitive/tasks/cogest/governance.ts) · `cogest` | 1.0.0 / 1.0.0 | 语义记忆与知识提取 | `accuracy` | 结合日常知识选出合理量级，用选中预期答案的比例描述本次估算表现。 |

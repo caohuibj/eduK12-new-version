@@ -1,0 +1,80 @@
+.mot-task {
+  max-width: 48rem;
+  margin: auto;
+  text-align: center;
+}
+.mot-task p {
+  margin: 0.65rem 0;
+  line-height: 1.65;
+}
+.mot-task h2 {
+  font-weight: 650;
+  font-size: 1.35rem;
+}
+.mot-task > div > label {
+  display: block;
+  margin: 1rem 0;
+}
+.mot-task input[type='number'] {
+  display: block;
+  width: 8rem;
+  margin: 0.3rem auto;
+  border: 1px solid #687a86;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+.mot-task button:not(.mot-probe) {
+  min-height: 44px;
+  margin: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 0.55rem;
+  background: #164d64;
+  color: white;
+}
+.mot-task button:disabled {
+  opacity: 0.45;
+}
+.mot-field {
+  position: relative;
+  margin: auto;
+  background: #ededed;
+  outline: 1px solid #657283;
+}
+.mot-field canvas {
+  height: 100%;
+  width: 100%;
+}
+.mot-field canvas[hidden] {
+  display: none;
+}
+.mot-probe {
+  position: absolute;
+  width: 10%;
+  height: 10%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #202124;
+  color: white;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(0.65rem, 2.5vw, 1rem);
+  padding: 0;
+  line-height: 1;
+}
+.mot-probe[aria-pressed='true'] {
+  background: #124db1;
+  outline: 2px solid #17406a;
+}
+.mot-probe:focus-visible {
+  outline: 3px dashed #9a4700;
+  outline-offset: 2px;
+}
+.mot-ruler {
+  height: 14px;
+  border: 2px solid #263b46;
+  border-top: 0;
+  box-sizing: border-box;
+  margin: 1rem auto;
+}

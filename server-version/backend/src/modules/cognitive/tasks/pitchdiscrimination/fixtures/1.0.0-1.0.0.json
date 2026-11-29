@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "pitchdiscrimination",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent integer BigInt FNV/LCG and permutation reconstruction. Designed by cell: 2% 1/3 valid with 2 choices, 5% 1/2 valid with 2 choices, 12% 4/4. One each unsure, inaudible, interrupted and device failure.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 12,
+          "stimulusSetVersion": "sine-pair-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "headphones-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "T0/middle/643/675.15",
+              "answerIndex": 1,
+              "playback": "completed",
+              "response": "choice",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "itemId": "T0/wide/733.6/655",
+              "answerIndex": 0,
+              "playback": "completed",
+              "response": "choice",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "itemId": "T0/middle/480/504",
+              "answerIndex": 0,
+              "playback": "completed",
+              "response": "choice",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "itemId": "T0/fine/493.68/484",
+              "answerIndex": 1,
+              "playback": "completed",
+              "response": "choice",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "itemId": "T0/fine/478/487.56",
+              "answerIndex": 1,
+              "playback": "completed",
+              "response": "choice",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "itemId": "T0/middle/501.9/478",
+              "answerIndex": null,
+              "playback": "interrupted",
+              "response": "none",
+              "interrupted": true
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "itemId": "T0/wide/556.64/497",
+              "answerIndex": 0,
+              "playback": "completed",
+              "response": "choice",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "itemId": "T0/fine/648/660.96",
+              "answerIndex": null,
+              "playback": "completed",
+              "response": "unsure",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "itemId": "T0/middle/656.25/625",
+              "answerIndex": null,
+              "playback": "completed",
+              "response": "inaudible",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "itemId": "T0/wide/622/696.64",
+              "answerIndex": 1,
+              "playback": "completed",
+              "response": "choice",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 10,
+            "payload": {
+              "itemId": "T0/wide/471/527.52",
+              "answerIndex": 1,
+              "playback": "completed",
+              "response": "choice",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 11,
+            "payload": {
+              "itemId": "T0/fine/673.2/660",
+              "answerIndex": null,
+              "playback": "unavailable",
+              "response": "none",
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "scheduledTrials": 12,
+          "answeredTrials": 8,
+          "unsureTrials": 1,
+          "inaudibleTrials": 1,
+          "interruptedTrials": 1,
+          "playbackFailures": 1,
+          "fineValid": 3,
+          "fineAnswered": 2,
+          "fineCorrect": 1,
+          "fineAccuracy": 0.3333333333333333,
+          "middleValid": 2,
+          "middleAnswered": 2,
+          "middleCorrect": 1,
+          "middleAccuracy": 0.5,
+          "wideValid": 4,
+          "wideAnswered": 4,
+          "wideCorrect": 4,
+          "wideAccuracy": 1
+        },
+        "qualityFlags": {
+          "noUsableAnswers": false,
+          "interruption": true,
+          "playbackProblem": true,
+          "reportedInaudible": true,
+          "uncertain": true,
+          "fineSparse": false,
+          "middleSparse": false,
+          "wideSparse": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 12,
+          "stimulusSetVersion": "sine-pair-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "headphones-golden",
+        "trials": []
+      },
+      "expectedError": "Expected 12 sound records, got 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 12,
+          "stimulusSetVersion": "sine-pair-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "headphones-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "T0/middle/643/675.15",
+              "answerIndex": 1,
+              "playback": "completed",
+              "response": "choice",
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expectedError": "Expected 12 sound records, got 1"
+    }
+  ]
+}
