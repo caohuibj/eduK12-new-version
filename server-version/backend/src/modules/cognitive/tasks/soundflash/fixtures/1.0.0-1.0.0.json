@@ -1,0 +1,640 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "soundflash",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic, hand-calculated raw observations and illustrative server interval. No physical calibration or human outcome.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "sound-induced-flash-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "device-hand-example",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "status": "complete",
+              "clock": {
+                "sampleRate": 48000,
+                "estimate": "output-timestamp",
+                "latencyMs": 10
+              },
+              "events": [
+                {
+                  "flashes": 1,
+                  "beeps": 2,
+                  "scheduled": 500,
+                  "audio": [
+                    500,
+                    583
+                  ],
+                  "visual": [
+                    {
+                      "on": 512,
+                      "off": 528
+                    }
+                  ],
+                  "answer": 2,
+                  "responded": 1000
+                },
+                {
+                  "flashes": 2,
+                  "beeps": 1,
+                  "scheduled": 3500,
+                  "audio": [
+                    3500
+                  ],
+                  "visual": [
+                    {
+                      "on": 3512,
+                      "off": 3528
+                    },
+                    {
+                      "on": 3595,
+                      "off": 3611
+                    }
+                  ],
+                  "answer": 1,
+                  "responded": 4000
+                },
+                {
+                  "flashes": 2,
+                  "beeps": 0,
+                  "scheduled": 6500,
+                  "audio": [],
+                  "visual": [
+                    {
+                      "on": 6512,
+                      "off": 6528
+                    },
+                    {
+                      "on": 6595,
+                      "off": 6611
+                    }
+                  ],
+                  "answer": 2,
+                  "responded": 7000
+                },
+                {
+                  "flashes": 0,
+                  "beeps": 1,
+                  "scheduled": 9500,
+                  "audio": [
+                    9500
+                  ],
+                  "visual": [],
+                  "answer": 0,
+                  "responded": 10000
+                },
+                {
+                  "flashes": 1,
+                  "beeps": 0,
+                  "scheduled": 12500,
+                  "audio": [],
+                  "visual": [
+                    {
+                      "on": 12512,
+                      "off": 12528
+                    }
+                  ],
+                  "answer": 1,
+                  "responded": 13000
+                },
+                {
+                  "flashes": 1,
+                  "beeps": 1,
+                  "scheduled": 15500,
+                  "audio": [
+                    15500
+                  ],
+                  "visual": [
+                    {
+                      "on": 15512,
+                      "off": 15528
+                    }
+                  ],
+                  "answer": 1,
+                  "responded": 16000
+                },
+                {
+                  "flashes": 0,
+                  "beeps": 2,
+                  "scheduled": 18500,
+                  "audio": [
+                    18500,
+                    18583
+                  ],
+                  "visual": [],
+                  "answer": 0,
+                  "responded": 19000
+                },
+                {
+                  "flashes": 2,
+                  "beeps": 2,
+                  "scheduled": 21500,
+                  "audio": [
+                    21500,
+                    21583
+                  ],
+                  "visual": [
+                    {
+                      "on": 21512,
+                      "off": 21528
+                    },
+                    {
+                      "on": 21595,
+                      "off": 21611
+                    }
+                  ],
+                  "answer": 2,
+                  "responded": 22000
+                },
+                {
+                  "flashes": 0,
+                  "beeps": 1,
+                  "scheduled": 24500,
+                  "audio": [
+                    24500
+                  ],
+                  "visual": [],
+                  "answer": 0,
+                  "responded": 25000
+                },
+                {
+                  "flashes": 1,
+                  "beeps": 2,
+                  "scheduled": 27500,
+                  "audio": [
+                    27500,
+                    27583
+                  ],
+                  "visual": [
+                    {
+                      "on": 27512,
+                      "off": 27528
+                    }
+                  ],
+                  "answer": 2,
+                  "responded": 28000
+                },
+                {
+                  "flashes": 1,
+                  "beeps": 0,
+                  "scheduled": 30500,
+                  "audio": [],
+                  "visual": [
+                    {
+                      "on": 30512,
+                      "off": 30528
+                    }
+                  ],
+                  "answer": 1,
+                  "responded": 31000
+                },
+                {
+                  "flashes": 2,
+                  "beeps": 0,
+                  "scheduled": 33500,
+                  "audio": [],
+                  "visual": [
+                    {
+                      "on": 33512,
+                      "off": 33528
+                    },
+                    {
+                      "on": 33595,
+                      "off": 33611
+                    }
+                  ],
+                  "answer": 2,
+                  "responded": 34000
+                },
+                {
+                  "flashes": 2,
+                  "beeps": 2,
+                  "scheduled": 36500,
+                  "audio": [
+                    36500,
+                    36583
+                  ],
+                  "visual": [
+                    {
+                      "on": 36512,
+                      "off": 36528
+                    },
+                    {
+                      "on": 36595,
+                      "off": 36611
+                    }
+                  ],
+                  "answer": 2,
+                  "responded": 37000
+                },
+                {
+                  "flashes": 0,
+                  "beeps": 2,
+                  "scheduled": 39500,
+                  "audio": [
+                    39500,
+                    39583
+                  ],
+                  "visual": [],
+                  "answer": 0,
+                  "responded": 40000
+                },
+                {
+                  "flashes": 1,
+                  "beeps": 1,
+                  "scheduled": 42500,
+                  "audio": [
+                    42500
+                  ],
+                  "visual": [
+                    {
+                      "on": 42512,
+                      "off": 42528
+                    }
+                  ],
+                  "answer": 1,
+                  "responded": 43000
+                },
+                {
+                  "flashes": 2,
+                  "beeps": 1,
+                  "scheduled": 45500,
+                  "audio": [
+                    45500
+                  ],
+                  "visual": [
+                    {
+                      "on": 45512,
+                      "off": 45528
+                    },
+                    {
+                      "on": 45595,
+                      "off": 45611
+                    }
+                  ],
+                  "answer": 1,
+                  "responded": 46000
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "fissionDifference": 100,
+          "fusionDifference": 100,
+          "estimatedVisualMinusAudioMs": 12,
+          "timingExcluded": 0,
+          "unanswered": 0,
+          "oneTwoCount": 2,
+          "oneTwoRate": 1,
+          "oneOneCount": 2,
+          "oneOneRate": 0,
+          "twoOneCount": 2,
+          "twoOneRate": 1,
+          "twoTwoCount": 2,
+          "twoTwoRate": 0,
+          "oneSilentCount": 2,
+          "oneSilentRate": 1,
+          "twoSilentCount": 2,
+          "twoSilentRate": 1,
+          "soundOnlyOneCount": 2,
+          "soundOnlyOneRate": 1,
+          "soundOnlyTwoCount": 2,
+          "soundOnlyTwoRate": 1,
+          "calibratedVisualMinusAudioMs": null,
+          "validBlocks": 1,
+          "excludedBlocks": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "sparse": true,
+          "unverifiedDevice": true
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "sound-induced-flash-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "device-hand-example",
+        "trials": []
+      },
+      "expectedError": "冻结配置、材料数量或种子不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "sound-induced-flash-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "device-hand-example",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 1,
+              "status": "complete",
+              "clock": {
+                "sampleRate": 48000,
+                "estimate": "output-timestamp",
+                "latencyMs": 10
+              },
+              "events": [
+                {
+                  "flashes": 1,
+                  "beeps": 2,
+                  "scheduled": 500,
+                  "audio": [
+                    500,
+                    583
+                  ],
+                  "visual": [
+                    {
+                      "on": 512,
+                      "off": 528
+                    }
+                  ],
+                  "answer": 2,
+                  "responded": 1000
+                },
+                {
+                  "flashes": 2,
+                  "beeps": 1,
+                  "scheduled": 3500,
+                  "audio": [
+                    3500
+                  ],
+                  "visual": [
+                    {
+                      "on": 3512,
+                      "off": 3528
+                    },
+                    {
+                      "on": 3595,
+                      "off": 3611
+                    }
+                  ],
+                  "answer": 1,
+                  "responded": 4000
+                },
+                {
+                  "flashes": 2,
+                  "beeps": 0,
+                  "scheduled": 6500,
+                  "audio": [],
+                  "visual": [
+                    {
+                      "on": 6512,
+                      "off": 6528
+                    },
+                    {
+                      "on": 6595,
+                      "off": 6611
+                    }
+                  ],
+                  "answer": 2,
+                  "responded": 7000
+                },
+                {
+                  "flashes": 0,
+                  "beeps": 1,
+                  "scheduled": 9500,
+                  "audio": [
+                    9500
+                  ],
+                  "visual": [],
+                  "answer": 0,
+                  "responded": 10000
+                },
+                {
+                  "flashes": 1,
+                  "beeps": 0,
+                  "scheduled": 12500,
+                  "audio": [],
+                  "visual": [
+                    {
+                      "on": 12512,
+                      "off": 12528
+                    }
+                  ],
+                  "answer": 1,
+                  "responded": 13000
+                },
+                {
+                  "flashes": 1,
+                  "beeps": 1,
+                  "scheduled": 15500,
+                  "audio": [
+                    15500
+                  ],
+                  "visual": [
+                    {
+                      "on": 15512,
+                      "off": 15528
+                    }
+                  ],
+                  "answer": 1,
+                  "responded": 16000
+                },
+                {
+                  "flashes": 0,
+                  "beeps": 2,
+                  "scheduled": 18500,
+                  "audio": [
+                    18500,
+                    18583
+                  ],
+                  "visual": [],
+                  "answer": 0,
+                  "responded": 19000
+                },
+                {
+                  "flashes": 2,
+                  "beeps": 2,
+                  "scheduled": 21500,
+                  "audio": [
+                    21500,
+                    21583
+                  ],
+                  "visual": [
+                    {
+                      "on": 21512,
+                      "off": 21528
+                    },
+                    {
+                      "on": 21595,
+                      "off": 21611
+                    }
+                  ],
+                  "answer": 2,
+                  "responded": 22000
+                },
+                {
+                  "flashes": 0,
+                  "beeps": 1,
+                  "scheduled": 24500,
+                  "audio": [
+                    24500
+                  ],
+                  "visual": [],
+                  "answer": 0,
+                  "responded": 25000
+                },
+                {
+                  "flashes": 1,
+                  "beeps": 2,
+                  "scheduled": 27500,
+                  "audio": [
+                    27500,
+                    27583
+                  ],
+                  "visual": [
+                    {
+                      "on": 27512,
+                      "off": 27528
+                    }
+                  ],
+                  "answer": 2,
+                  "responded": 28000
+                },
+                {
+                  "flashes": 1,
+                  "beeps": 0,
+                  "scheduled": 30500,
+                  "audio": [],
+                  "visual": [
+                    {
+                      "on": 30512,
+                      "off": 30528
+                    }
+                  ],
+                  "answer": 1,
+                  "responded": 31000
+                },
+                {
+                  "flashes": 2,
+                  "beeps": 0,
+                  "scheduled": 33500,
+                  "audio": [],
+                  "visual": [
+                    {
+                      "on": 33512,
+                      "off": 33528
+                    },
+                    {
+                      "on": 33595,
+                      "off": 33611
+                    }
+                  ],
+                  "answer": 2,
+                  "responded": 34000
+                },
+                {
+                  "flashes": 2,
+                  "beeps": 2,
+                  "scheduled": 36500,
+                  "audio": [
+                    36500,
+                    36583
+                  ],
+                  "visual": [
+                    {
+                      "on": 36512,
+                      "off": 36528
+                    },
+                    {
+                      "on": 36595,
+                      "off": 36611
+                    }
+                  ],
+                  "answer": 2,
+                  "responded": 37000
+                },
+                {
+                  "flashes": 0,
+                  "beeps": 2,
+                  "scheduled": 39500,
+                  "audio": [
+                    39500,
+                    39583
+                  ],
+                  "visual": [],
+                  "answer": 0,
+                  "responded": 40000
+                },
+                {
+                  "flashes": 1,
+                  "beeps": 1,
+                  "scheduled": 42500,
+                  "audio": [
+                    42500
+                  ],
+                  "visual": [
+                    {
+                      "on": 42512,
+                      "off": 42528
+                    }
+                  ],
+                  "answer": 1,
+                  "responded": 43000
+                },
+                {
+                  "flashes": 2,
+                  "beeps": 1,
+                  "scheduled": 45500,
+                  "audio": [
+                    45500
+                  ],
+                  "visual": [
+                    {
+                      "on": 45512,
+                      "off": 45528
+                    },
+                    {
+                      "on": 45595,
+                      "off": 45611
+                    }
+                  ],
+                  "answer": 1,
+                  "responded": 46000
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "正式材料与记录顺序不符"
+    }
+  ]
+}

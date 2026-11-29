@@ -232,6 +232,7 @@ export interface CognitivePresentationDefinitionV1 {
 }
 
 export interface CognitiveSession {
+  motorVisitClock?: true
   examinerAdministration?: 'TEACHER_OBSERVED_STUDENT'
   trainingPersistence?: import('../../training/training-cognitive-retention').TrainingPersistenceDescriptor
   sessionEpoch?: number

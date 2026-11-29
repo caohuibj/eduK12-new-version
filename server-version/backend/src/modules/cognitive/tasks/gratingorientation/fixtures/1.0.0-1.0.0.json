@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "gratingorientation",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic onsite records for deterministic software acceptance. No real kit, examiner, student, normative or reliability evidence.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "gratingorientation-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 2,
+              "setup": {
+                "kit": "QA-KIT-01",
+                "tasteLot": null,
+                "forceMilliNewton": 100,
+                "hand": "右",
+                "purpose": "现场表现测量",
+                "verified": true,
+                "observedAt": "2026-04-05T16:15:00.000Z",
+                "zone": "Asia/Shanghai",
+                "primary": "QA-A",
+                "secondary": null
+              },
+              "status": "observed",
+              "entries": [
+                {
+                  "id": "2.00/5",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "2.00/2",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "2.00/7",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "2.00/3",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "0.75/1",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "2.00/1",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "1.25/7",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "0.75/5",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "0.75/0",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "0.75/6",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "2.00/0",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "0.75/3",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "2.00/6",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "0.75/4",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "1.25/6",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "0.75/2",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "2.00/4",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "0.75/7",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "1.25/3",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "1.25/4",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "1.25/2",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "1.25/5",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "1.25/1",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "1.25/0",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "thinAccuracy": 0.5,
+          "middleAccuracy": 0.75,
+          "wideAccuracy": 1,
+          "lowerMm": 0.75,
+          "upperMm": 1.25,
+          "thinN": 8,
+          "middleN": 8,
+          "wideN": 8,
+          "validItems": 24,
+          "unavailable": 0,
+          "interrupted": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "gratingorientation-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": []
+      },
+      "expectedError": "冻结版本、种子或记录数不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "gratingorientation-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 2,
+              "setup": {
+                "kit": "QA-KIT-01",
+                "tasteLot": null,
+                "forceMilliNewton": 100,
+                "hand": "右",
+                "purpose": "现场表现测量",
+                "verified": true,
+                "observedAt": "2026-04-05T16:15:00.000Z",
+                "zone": "Asia/Shanghai",
+                "primary": "QA-A",
+                "secondary": null
+              },
+              "status": "observed",
+              "entries": [
+                {
+                  "id": "2.00/5",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "2.00/2",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "2.00/7",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "2.00/3",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "0.75/1",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "2.00/1",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "1.25/7",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "0.75/5",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "0.75/0",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "0.75/6",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "2.00/0",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "0.75/3",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "2.00/6",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "0.75/4",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "1.25/6",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "0.75/2",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "2.00/4",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "0.75/7",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "1.25/3",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "1.25/4",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "1.25/2",
+                  "status": "observed",
+                  "values": [
+                    "沿指长"
+                  ]
+                },
+                {
+                  "id": "1.25/5",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                },
+                {
+                  "id": "1.25/1",
+                  "status": "observed",
+                  "values": [
+                    "横过手指"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "缺少或多出逐项观察"
+    },
+    {
+      "name": "unobservable",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "gratingorientation-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 2,
+              "setup": {
+                "kit": "QA-KIT-01",
+                "tasteLot": null,
+                "forceMilliNewton": 100,
+                "hand": "右",
+                "purpose": "现场表现测量",
+                "verified": true,
+                "observedAt": "2026-04-05T16:15:00.000Z",
+                "zone": "Asia/Shanghai",
+                "primary": "QA-A",
+                "secondary": null
+              },
+              "status": "observed",
+              "entries": [
+                {
+                  "id": "2.00/5",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "2.00/2",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "2.00/7",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "2.00/3",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "0.75/1",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "2.00/1",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "1.25/7",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "0.75/5",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "0.75/0",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "0.75/6",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "2.00/0",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "0.75/3",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "2.00/6",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "0.75/4",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "1.25/6",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "0.75/2",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "2.00/4",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "0.75/7",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "1.25/3",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "1.25/4",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "1.25/2",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "1.25/5",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "1.25/1",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "1.25/0",
+                  "status": "unavailable",
+                  "values": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "thinAccuracy": null,
+          "middleAccuracy": null,
+          "wideAccuracy": null,
+          "thinN": 0,
+          "middleN": 0,
+          "wideN": 0,
+          "lowerMm": null,
+          "upperMm": null,
+          "validItems": 0,
+          "unavailable": 24,
+          "interrupted": 0
+        },
+        "qualityFlags": {
+          "noValid": true,
+          "excluded": true
+        }
+      }
+    }
+  ]
+}

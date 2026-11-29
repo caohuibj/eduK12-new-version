@@ -1,0 +1,12 @@
+.reach-board {
+  display: block;
+  width: min(55vh, 100%, 480px);
+  aspect-ratio: 1;
+  background: #f5f6f6;
+  touch-action: none;
+  user-select: none;
+  margin: auto;
+}
+.reach-board.moving {
+  cursor: none;
+}

@@ -473,6 +473,11 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "endstategrip",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "enumeration",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
@@ -508,7 +513,17 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "gestureimitation",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "gradcpt",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "gratingorientation",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -533,9 +548,24 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "modelconstruction",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "mot",
       "engineVersion": "2.0.0",
       "scoringVersion": "2.0.0"
+    },
+    {
+      "testType": "motorretention",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "nineholepeg",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
     },
     {
       "testType": "orthographicposition",
@@ -544,6 +574,11 @@
     },
     {
       "testType": "perceptual-confidence",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "personorientation",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -564,6 +599,11 @@
     },
     {
       "testType": "pitchdiscrimination",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "placeorientation",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -598,6 +638,16 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "rhythmtapping",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "rotationadapt",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "sceneperspective",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
@@ -613,12 +663,27 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "smelltasteid",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "soundflash",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "symbolquantity",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
     {
       "testType": "timedarithmetic",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "timeorientation",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -995,6 +1060,10 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "endstategrip",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "enumeration",
       "engineVersion": "1.0.0"
     },
@@ -1023,7 +1092,15 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "gestureimitation",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "gradcpt",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "gratingorientation",
       "engineVersion": "1.0.0"
     },
     {
@@ -1043,8 +1120,20 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "modelconstruction",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "mot",
       "engineVersion": "2.0.0"
+    },
+    {
+      "testType": "motorretention",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "nineholepeg",
+      "engineVersion": "1.0.0"
     },
     {
       "testType": "orthographicposition",
@@ -1052,6 +1141,10 @@
     },
     {
       "testType": "perceptual-confidence",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "personorientation",
       "engineVersion": "1.0.0"
     },
     {
@@ -1068,6 +1161,10 @@
     },
     {
       "testType": "pitchdiscrimination",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "placeorientation",
       "engineVersion": "1.0.0"
     },
     {
@@ -1095,6 +1192,14 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "rhythmtapping",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "rotationadapt",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "sceneperspective",
       "engineVersion": "1.0.0"
     },
@@ -1107,11 +1212,23 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "smelltasteid",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "soundflash",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "symbolquantity",
       "engineVersion": "1.0.0"
     },
     {
       "testType": "timedarithmetic",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "timeorientation",
       "engineVersion": "1.0.0"
     },
     {

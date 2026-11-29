@@ -70,6 +70,7 @@ const validateAssignment = (assignment: any) => {
   if (assignment.opensAt && assignment.opensAt.getTime() > Date.now()) throw BAD_REQUEST('Cognitive assignment has not opened')
   if (assignment.dueAt && assignment.dueAt.getTime() < Date.now()) throw BAD_REQUEST('Cognitive assignment is past due')
   const config = assignment.config
+  if(config.testType==='motorretention')throw FORBIDDEN('跨日序列须在登录学生的同一独立分配中施测')
   if (isExaminerTask(config.testType)) throw FORBIDDEN('主试观察任务须通过学校教师观察任务施测')
   assertCognitiveProductEligible(config.testType)
   const entry = requireCognitiveRegistryEntry(config.testType, config.engineVersion, config.scoringVersion)
@@ -371,6 +372,7 @@ export const createAccessTokenForAssignment = async (userId: string, role: UserR
   if (isCompositeWrapper(assignment) || assignment.course?.isLibrary) throw BAD_REQUEST('此认知任务仅用于综合测评，不能单独作答或公开分发')
   const config = await prisma.cognitiveTestConfig.findUnique({ where: { id: assignment.configId } })
   if (!config) throw NOT_FOUND('CognitiveTestConfig not found')
+  if(config.testType==='motorretention')throw FORBIDDEN('跨日序列须在登录学生的同一独立分配中施测')
   if (isExaminerTask(config.testType)) throw FORBIDDEN('主试观察任务须通过学校教师观察任务施测')
   assertCognitiveProductEligible(config.testType)
   const expiry = new Date(expiresAt)
