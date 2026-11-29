@@ -1,0 +1,81 @@
+{
+  "toolKey": "cdrisc2_zh_cn",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.0.1-guided",
+  "title": "面对变化与困难",
+  "report": {
+    "reportVersion": "1.0.1-guided",
+    "primaryScoreKeys": [
+      "resilience"
+    ],
+    "scoreOrder": [
+      "resilience"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "resilience",
+        "headline": "近期韧性相关倾向",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "该分数综合描述过去一个月中你对“适应变化”和“经历困难后恢复”这两个核心韧性表现的自我评价。分数较高表示本次自评中更常感到自己能够适应变化并从困难中恢复；分数较低需要结合近期压力、支持资源和具体经历理解。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "CD-RISC2 只有 2 个项目，适合快速描述核心韧性倾向，但不能覆盖韧性的全部心理和社会过程。",
+      "本研究版 不启用任何常模、百分位、界值 或“低韧性/高韧性”分类。",
+      "香港或其他地区公开样本的分布不直接作为中国大陆 K12 个体的规范参照。",
+      "结果反映过去一个月的自我报告，可能随近期事件、压力和支持环境变化。"
+    ],
+    "disclaimer": "本报告仅用于研究和描述性自我了解，不用于心理诊断、风险筛查、治疗决策、能力鉴定或高风险选拔。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "cdrisc2_zh_cn/1.0.1/1.0.1-guided"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.1-guided",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

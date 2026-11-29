@@ -1,0 +1,326 @@
+{
+  "toolKey": "sdq_s11_17_core25_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "1.0.0-source-research",
+  "version": "1.0.1-research-illustrated",
+  "title": "哪些方面是长处，哪些方面需要支持",
+  "report": {
+    "reportVersion": "1.0.1-research-illustrated",
+    "artworkKey": "sdq_s11_17_core25_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "total_difficulties"
+    ],
+    "scoreOrder": [
+      "emotional",
+      "conduct",
+      "hyperactivity",
+      "peer",
+      "prosocial",
+      "internalising",
+      "externalising",
+      "total_difficulties"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "emotional",
+        "scoreLabel": "情绪症状",
+        "headline": "情绪症状",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示这方面报告的困难更多。",
+        "bands": [
+          {
+            "key": "typical",
+            "label": "英国样本常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为0–4分。担心、害怕或心情低落等体验的报告频率落在参考样本的常见范围。仍可问问最近有没有特别困扰的事。",
+            "guidance": []
+          },
+          {
+            "key": "slightly",
+            "label": "稍偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为5分。担心或心情低落等体验比参考样本中的常见情况稍多。可请青少年举一个最近的例子，看看感受通常持续多久。",
+            "guidance": []
+          },
+          {
+            "key": "raised",
+            "label": "较明显偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为6分。本人报告的情绪困扰较多。可以了解它们是否影响睡眠、上学或原本喜欢的活动，以及哪些支持已经有效。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "明显偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为7–10分。本人报告了较多情绪困扰。宜进一步了解持续时间、生活影响及本人希望得到的帮助，并结合专业访谈判断。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "conduct",
+        "scoreLabel": "品行方面的困难",
+        "headline": "品行方面的困难",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示这方面报告的困难更多。",
+        "bands": [
+          {
+            "key": "typical",
+            "label": "英国样本常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为0–3分。发脾气、争执或规则方面的困难落在参考样本的常见范围。可关注平时哪些做法有助于妥善解决分歧。",
+            "guidance": []
+          },
+          {
+            "key": "slightly",
+            "label": "稍偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为4分。本人报告的行为困难略多。可以从最近一次发生分歧的经过聊起，了解当时发生了什么。",
+            "guidance": []
+          },
+          {
+            "key": "raised",
+            "label": "较明显偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为5分。本人报告的行为困难较多。可了解冲突常在哪些环境发生，以及成人怎样回应时有帮助。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "明显偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为6–10分。本人报告的行为困难明显较多。宜结合具体事件及其影响，和青少年一起找出需要支持的情境，避免据分数评价品行。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "hyperactivity",
+        "scoreLabel": "多动与注意困难",
+        "headline": "多动与注意困难",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示这方面报告的困难更多。",
+        "bands": [
+          {
+            "key": "typical",
+            "label": "英国样本常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为0–5分。活动水平和注意方面的困难落在参考样本的常见范围。仍可了解本人在哪类任务中最容易集中注意。",
+            "guidance": []
+          },
+          {
+            "key": "slightly",
+            "label": "稍偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为6分。本人报告了一些额外的坐立不安或注意困难。可问问它们主要出现在长时间的任务中，还是在其他场景也会发生。",
+            "guidance": []
+          },
+          {
+            "key": "raised",
+            "label": "较明显偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为7分。注意或活动调节上的困难较多。可分别了解学习和日常活动中遇到的困难以及哪些提示有帮助。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "明显偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为8–10分。注意或活动调节上的困难明显较多。宜核对在多个环境中的持续时间和功能影响；诊断需要更多资料。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "peer",
+        "scoreLabel": "同伴交往困难",
+        "headline": "同伴交往困难",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示这方面报告的困难更多。",
+        "bands": [
+          {
+            "key": "typical",
+            "label": "英国样本常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为0–2分。本人报告的同伴交往困难处在参考样本的常见范围。可以请青少年说说有事时愿意找哪位同伴。",
+            "guidance": []
+          },
+          {
+            "key": "slightly",
+            "label": "稍偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为3分。同伴交往困难略多。可了解是偶尔难以融入，还是在某段关系中需要支持。",
+            "guidance": []
+          },
+          {
+            "key": "raised",
+            "label": "较明显偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为4分。同伴交往困难较多。可具体了解朋友支持、独处是否出于自愿，以及是否曾遭排斥。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "明显偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为5–10分。本人报告了较多同伴交往困难。宜私下了解校园和其他场景中的关系与安全感，并讨论可联系的支持者。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "prosocial",
+        "scoreLabel": "亲社会行为",
+        "headline": "亲社会行为",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "5项合计0–10。至少回答3项才按已答比例折算并四舍五入。较高表示更多体贴和帮助他人的行为。",
+        "bands": [
+          {
+            "key": "high",
+            "label": "明显偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为0–4分。本人报告的亲社会表现明显较少。宜了解活动机会、表达习惯和人际环境，避免仅凭自评推断一个人缺乏同理心。",
+            "guidance": []
+          },
+          {
+            "key": "raised",
+            "label": "较明显偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为5分。本人报告的亲社会表现较少。可以结合具体情境了解表达关心的方式，并听听熟悉青少年的人有哪些观察。",
+            "guidance": []
+          },
+          {
+            "key": "slightly",
+            "label": "稍偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为6分。本人报告的亲社会表现略少。可了解最近是否有帮助、分享或安慰他人的机会，以及本人习惯怎样表达关心。",
+            "guidance": []
+          },
+          {
+            "key": "typical",
+            "label": "英国样本常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为7–10分。本人报告的体贴、分享或帮助他人的表现处于英国自评参考的常见范围。可以请青少年回想一次愿意帮助别人的经历。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "internalising",
+        "scoreLabel": "内化困难",
+        "headline": "内化困难",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "将两个对应分量表的可用整数分相加，范围0–20。亲社会分单独报告。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "externalising",
+        "scoreLabel": "外化困难",
+        "headline": "外化困难",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "将两个对应分量表的可用整数分相加，范围0–20。亲社会分单独报告。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "total_difficulties",
+        "scoreLabel": "总困难分",
+        "headline": "总困难分",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "sdq_s11_17_core25_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "将四个困难分量表的可用整数分相加，范围0–40。亲社会分单独报告。",
+        "bands": [
+          {
+            "key": "typical",
+            "label": "英国样本常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为0–14分。四个困难维度的合计落在英国本人自评参考的常见范围。如果本人提到具体困扰，仍应结合那一方面单独了解。",
+            "guidance": []
+          },
+          {
+            "key": "slightly",
+            "label": "稍偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为15–17分。四个困难维度的合计略高。可以先找出贡献较大的分量表，再问本人哪一方面最影响生活。",
+            "guidance": []
+          },
+          {
+            "key": "raised",
+            "label": "较明显偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为18–19分。困难总分较高。建议对照情绪、行为、注意及同伴四个维度，了解困难集中在哪些场景、持续了多久。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "明显偏离常见区间",
+            "summary": "英国11–17岁本人自评参考中，本档为20–40分。困难总分明显较高。宜进一步了解生活影响、可获得的支持及本人的优先诉求，并结合专业判断安排后续了解。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "各维度可以反映不同的生活经验。较高亲社会分表示更多长处。",
+      "英国四区间参考只有在人群条件匹配时可用。临床判断和支持服务需要进一步了解具体情境。"
+    ],
+    "disclaimer": "管理员使用合成答卷的报告预览。实际评估须结合填写者、生活情境、研究样本与专业判断。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

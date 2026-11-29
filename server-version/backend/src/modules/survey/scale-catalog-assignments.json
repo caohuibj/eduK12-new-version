@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "9df24d2e9fe7f66ad8245e026e3b41bb555a89c0",
+  "sourceRevision": "27855f28a7594e846e04701077eb2f44eaa0aab7",
   "registerSheetId": 18281101,
   "taxonomyReviewSheetId": 18281202,
   "assignments": [
@@ -646,7 +646,8 @@
       "title": "ADEXI Self-Report",
       "leafId": "cog.ef",
       "relatedLeafIds": [
-        "cog.wm"
+        "cog.wm",
+        "cog.inh"
       ],
       "aliases": [
         "ADEXI",
@@ -665,6 +666,32 @@
       "registerRange": "A120:R120",
       "taxonomyReviewRange": "A120:L120",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/adexi_v1/2.0.0/instrument.ts"
+    },
+    {
+      "key": "adexi_v1",
+      "version": "2.0.1",
+      "title": "成人执行功能量表（ADEXI，自评）（简体修订版）",
+      "leafId": "cog.ef",
+      "relatedLeafIds": [
+        "cog.wm",
+        "cog.inh"
+      ],
+      "aliases": [
+        "ADEXI",
+        "ADEXI executive-function self-report",
+        "执行功能",
+        "Executive function"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/adexi_v1/2.0.1/source.json",
+      "sourceUrl": "https://chexi.se/onewebmedia/ADEXI_SELFREPORT_ENG.pdf"
     },
     {
       "aliases": [
@@ -1579,6 +1606,28 @@
       "registerRange": "A85:R85",
       "taxonomyReviewRange": "A85:L85",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/cdrisc2_zh_cn/1.0.0/instrument.ts"
+    },
+    {
+      "key": "cdrisc2_zh_cn",
+      "version": "1.0.1",
+      "title": "康纳–戴维森心理韧性量表（CD-RISC-2）（简体修订版）",
+      "leafId": "emotion.res",
+      "aliases": [
+        "CD-RISC2",
+        "Connor-Davidson Resilience Scale",
+        "心理韧性与应对",
+        "Resilience"
+      ],
+      "population": [
+        "待核人群"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/cdrisc2_zh_cn/1.0.1/source.json",
+      "sourceUrl": "https://connordavidson-resiliencescale.com/aRISC%20Manual%2001-01-20_F.pdf"
     },
     {
       "aliases": [
@@ -4544,6 +4593,28 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/cross_domain_talent_beliefs_zh_cn/1.0.0/instrument.ts"
     },
     {
+      "key": "cross_domain_talent_beliefs_zh_cn",
+      "version": "1.0.1",
+      "title": "跨学科天赋信念问卷（4题）（简体修订版）",
+      "leafId": "learn.belief",
+      "aliases": [
+        "CDTB-4",
+        "Cross-Domain Talent Beliefs",
+        "学习与能力信念",
+        "Beliefs about learning and ability"
+      ],
+      "population": [
+        "待核人群"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/cross_domain_talent_beliefs_zh_cn/1.0.1/source.json",
+      "sourceUrl": "https://github.com/caohuibj/eduK12-new-version/blob/27855f28a7594e846e04701077eb2f44eaa0aab7/server-version/backend/src/modules/scale/instruments/cross_domain_talent_beliefs_zh_cn/1.0.0/instrument.ts"
+    },
+    {
       "key": "crs14_coparent_zh_cn_research",
       "version": "1.0.0",
       "title": "共同养育关系简表（CRS‑14，成年家长简体研究译稿）",
@@ -5825,6 +5896,31 @@
     },
     {
       "aliases": [
+        "EATQ-R65",
+        "Early Adolescent Temperament Questionnaire–Revised, short self-report"
+      ],
+      "population": [
+        "初中",
+        "未成年人",
+        "小学"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "eatqr65_short_self_zh_cn_research",
+      "version": "1.0.1",
+      "title": "青少年早期气质量表修订版（EATQ-R，65题自评短版简体研究译本）（简体修订版）",
+      "leafId": "person.temp",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/eatqr65_short_self_zh_cn_research/1.0.1/source.json",
+      "sourceUrl": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/files/2022/06/EATQ-Rshortscoresheet1_withsyntax-fixed-6-22-22.pdf"
+    },
+    {
+      "aliases": [
         "EBIPQ",
         "European Bullying Intervention Project Questionnaire"
       ],
@@ -5853,6 +5949,30 @@
         "European Bullying Intervention Project Questionnaire"
       ],
       "population": [
+        "初中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "ebipq14_middle_zh_cn_research",
+      "version": "1.0.1",
+      "title": "欧洲校园欺凌干预项目问卷（EBIPQ，初中14题）（简体修订版）",
+      "leafId": "school.safe",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/ebipq14_middle_zh_cn_research/1.0.1/source.json",
+      "sourceUrl": "https://doi.org/10.1016/j.pse.2016.01.004"
+    },
+    {
+      "aliases": [
+        "EBIPQ",
+        "European Bullying Intervention Project Questionnaire"
+      ],
+      "population": [
         "小学",
         "未成年人"
       ],
@@ -5870,6 +5990,30 @@
       "leafId": "school.safe",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/ebipq14_primary_zh_cn_research/1.0.0/source.json",
       "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6338959/"
+    },
+    {
+      "aliases": [
+        "EBIPQ",
+        "European Bullying Intervention Project Questionnaire"
+      ],
+      "population": [
+        "小学",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "ebipq14_primary_zh_cn_research",
+      "version": "1.0.1",
+      "title": "欧洲校园欺凌干预项目问卷（EBIPQ，小学三至六年级14题）（简体修订版）",
+      "leafId": "school.safe",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/ebipq14_primary_zh_cn_research/1.0.1/source.json",
+      "sourceUrl": "https://doi.org/10.1016/j.pse.2016.01.004"
     },
     {
       "key": "ebq16_zh_cn_research",
@@ -7290,6 +7434,29 @@
       "sourceUrl": "https://docs.google.com/document/d/1YCKkyg-OVpT0Qz36qFdHM7yeSGj0DsUYgyyx9u7ubnc/edit?usp=sharing"
     },
     {
+      "key": "iri28_davis_zh_cn_research",
+      "version": "1.0.1",
+      "title": "人际反应指针（IRI‑28，Davis四维成人简体研究译稿）（简体修订版）",
+      "leafId": "social.emp",
+      "aliases": [
+        "IRI",
+        "共情",
+        "人际反应指针",
+        "IRI-28",
+        "Interpersonal Reactivity Index"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourceUrl": "https://docs.google.com/document/d/1YCKkyg-OVpT0Qz36qFdHM7yeSGj0DsUYgyyx9u7ubnc/edit?usp=sharing",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/iri28_davis_zh_cn_research/1.0.1/source.json"
+    },
+    {
       "key": "jcq_en",
       "version": "1.0.0",
       "title": "Job Crafting Questionnaire — English",
@@ -7366,6 +7533,30 @@
     },
     {
       "aliases": [
+        "JrMAI-A",
+        "Junior Metacognitive Awareness Inventory, Version A"
+      ],
+      "population": [
+        "小学",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "jrmai12_a_zh_cn_research",
+      "version": "1.0.1",
+      "title": "儿童青少年元认知意识量表（Jr. MAI A，12题研究译本）（简体修订版）",
+      "leafId": "learn.strat",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/jrmai12_a_zh_cn_research/1.0.1/source.json",
+      "sourceUrl": "https://doi.org/10.1006/ceps.2001.1091"
+    },
+    {
+      "aliases": [
         "JrMAI-B",
         "Junior Metacognitive Awareness Inventory, Version B"
       ],
@@ -7387,6 +7578,31 @@
       "title": "儿童青少年元认知意识量表（Jr. MAI B，18题研究译本）",
       "leafId": "learn.strat",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/jrmai18_b_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://doi.org/10.1006/ceps.2001.1091"
+    },
+    {
+      "aliases": [
+        "JrMAI-B",
+        "Junior Metacognitive Awareness Inventory, Version B"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "jrmai18_b_zh_cn_research",
+      "version": "1.0.1",
+      "title": "儿童青少年元认知意识量表（Jr. MAI B，18题研究译本）（简体修订版）",
+      "leafId": "learn.strat",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/jrmai18_b_zh_cn_research/1.0.1/source.json",
       "sourceUrl": "https://doi.org/10.1006/ceps.2001.1091"
     },
     {
@@ -8154,6 +8370,28 @@
       "registerRange": "A80:R80",
       "taxonomyReviewRange": "A80:L80",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/l1_zh_cn_research/1.0.0/source.json"
+    },
+    {
+      "key": "l1_zh_cn_research",
+      "version": "1.0.1",
+      "title": "总体生活满意度简表（L-1）（简体修订版）",
+      "leafId": "mh.sat",
+      "aliases": [
+        "L1",
+        "general-life-satisfaction",
+        "幸福感",
+        "Life satisfaction"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/l1_zh_cn_research/1.0.1/source.json",
+      "sourceUrl": "https://access.gesis.org/zis/624"
     },
     {
       "key": "maia2_37_zh_cn_research",
@@ -9927,6 +10165,28 @@
       "registerRange": "A78:R78",
       "taxonomyReviewRange": "A78:L78",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/sdq_parent_zh_cn/1.0.0/instrument.ts"
+    },
+    {
+      "key": "sdq_parent_zh_cn",
+      "version": "1.0.1",
+      "title": "长处与困难调查表（SDQ，家长版）（简体修订版）",
+      "leafId": "mh.beh",
+      "aliases": [
+        "SDQ Parent",
+        "Strengths and Difficulties Questionnaire",
+        "儿童情绪与行为",
+        "Emotional and behavioural difficulties"
+      ],
+      "population": [
+        "未成年人"
+      ],
+      "respondent": [
+        "家长代评"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/sdq_parent_zh_cn/1.0.1/source.json",
+      "sourceUrl": "https://www.sdqinfo.org/py/sdqinfo/b3.py?language=Chineseqz%28Simplified%29"
     },
     {
       "aliases": [
@@ -12407,7 +12667,8 @@
       "title": "TEXI 青少年执行功能量表｜家长评定（简体中文研究版）",
       "leafId": "cog.ef",
       "relatedLeafIds": [
-        "cog.wm"
+        "cog.wm",
+        "cog.inh"
       ],
       "aliases": [
         "TEXI",
@@ -12430,6 +12691,38 @@
       "contentLocale": "zh-CN",
       "targetLocale": "zh-CN",
       "sourceUrl": "https://chexi.se/onewebmedia/Teenage%20Parent_Teacher%20Executive%20Functioning%20Inventory_SimplifiedChinese.pdf"
+    },
+    {
+      "key": "texi_parent_zh_cn_research",
+      "version": "1.0.1",
+      "title": "TEXI 青少年执行功能量表｜家长评定（简体中文研究版）（简体修订版）",
+      "leafId": "cog.ef",
+      "relatedLeafIds": [
+        "cog.wm",
+        "cog.inh"
+      ],
+      "aliases": [
+        "TEXI",
+        "家长评定",
+        "TEXI 家长评定",
+        "Teenage Executive Functioning Inventory",
+        "TEXI Parent",
+        "执行功能",
+        "青少年执行功能",
+        "Executive function"
+      ],
+      "population": [
+        "初中",
+        "高中",
+        "大学生"
+      ],
+      "respondent": [
+        "家长代评"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourceUrl": "https://chexi.se/onewebmedia/Teenage%20Parent_Teacher%20Executive%20Functioning%20Inventory_SimplifiedChinese.pdf",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/texi_parent_zh_cn_research/1.0.1/source.json"
     },
     {
       "key": "texi_self_en",
@@ -12491,6 +12784,38 @@
       "sourceUrl": "https://chexi.se/onewebmedia/Teenage%20Self%20report%20Executive%20Functioning%20Inventory_SimplifiedChinese.pdf"
     },
     {
+      "key": "texi_self_zh_cn_research",
+      "version": "1.0.1",
+      "title": "TEXI 青少年执行功能量表｜青少年自评（简体中文研究版）（简体修订版）",
+      "leafId": "cog.ef",
+      "relatedLeafIds": [
+        "cog.wm",
+        "cog.inh"
+      ],
+      "aliases": [
+        "TEXI",
+        "青少年自评",
+        "TEXI 青少年自评",
+        "Teenage Executive Functioning Inventory",
+        "TEXI Self",
+        "执行功能",
+        "青少年执行功能",
+        "Executive function"
+      ],
+      "population": [
+        "初中",
+        "高中",
+        "大学生"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourceUrl": "https://chexi.se/onewebmedia/Teenage%20Self%20report%20Executive%20Functioning%20Inventory_SimplifiedChinese.pdf",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/texi_self_zh_cn_research/1.0.1/source.json"
+    },
+    {
       "key": "texi_teacher_zh_cn",
       "version": "1.0.0",
       "title": "Teenage Executive Functioning Inventory — Teacher",
@@ -12524,7 +12849,8 @@
       "title": "TEXI 青少年执行功能量表｜教师评定（简体中文研究版）",
       "leafId": "cog.ef",
       "relatedLeafIds": [
-        "cog.wm"
+        "cog.wm",
+        "cog.inh"
       ],
       "aliases": [
         "TEXI",
@@ -12547,6 +12873,38 @@
       "contentLocale": "zh-CN",
       "targetLocale": "zh-CN",
       "sourceUrl": "https://chexi.se/onewebmedia/Teenage%20Parent_Teacher%20Executive%20Functioning%20Inventory_SimplifiedChinese.pdf"
+    },
+    {
+      "key": "texi_teacher_zh_cn_research",
+      "version": "1.0.1",
+      "title": "TEXI 青少年执行功能量表｜教师评定（简体中文研究版）（简体修订版）",
+      "leafId": "cog.ef",
+      "relatedLeafIds": [
+        "cog.wm",
+        "cog.inh"
+      ],
+      "aliases": [
+        "TEXI",
+        "教师评定",
+        "TEXI 教师评定",
+        "Teenage Executive Functioning Inventory",
+        "TEXI Teacher",
+        "执行功能",
+        "青少年执行功能",
+        "Executive function"
+      ],
+      "population": [
+        "初中",
+        "高中",
+        "大学生"
+      ],
+      "respondent": [
+        "教师代评"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourceUrl": "https://chexi.se/onewebmedia/Teenage%20Parent_Teacher%20Executive%20Functioning%20Inventory_SimplifiedChinese.pdf",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/texi_teacher_zh_cn_research/1.0.1/source.json"
     },
     {
       "key": "tipi_zh_cn",

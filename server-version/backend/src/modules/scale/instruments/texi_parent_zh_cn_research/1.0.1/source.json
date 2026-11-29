@@ -1,0 +1,1248 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "texi_parent_zh_cn_research",
+    "instrumentVersion": "1.0.1"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 2,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "TEXI 青少年执行功能量表｜家长评定（简体中文研究版）",
+      "abbreviation": "TEXI 家长评定",
+      "instrumentFamily": "Teenage Executive Functioning Inventory"
+    },
+    "construct": {
+      "primaryDomain": "EXECUTIVE_FUNCTION",
+      "secondaryDomains": [
+        "SELF_REGULATION"
+      ],
+      "constructDefinition": "家长评定报告的青少年日常工作记忆与抑制、自我调节困难。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "texi",
+        "working_memory",
+        "inhibition",
+        "author_hosted_simplified_chinese"
+      ]
+    },
+    "population": {
+      "minAge": 13,
+      "maxAge": 19,
+      "respondentTypes": [
+        "PARENT"
+      ],
+      "developmentalEvidence": "PARTIAL",
+      "populationNotes": "13–19岁为原研究的青少年年龄范围。本版由熟悉其日常的家长作答。大陆简体中文的同版测量证据及常模待核。"
+    },
+    "administration": {
+      "itemCount": 20,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "一般日常情况；原表未指定固定回顾期",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "使用作者网站所列Angela Siu简体中文稿，保留原20题、题序及1–5选项。",
+        "分别报告工作记忆和抑制均分。观察版另保留20题辅助均分。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "作者简体译稿来源明确。暂限受控研究和合成验收，实际使用前按对象与机构逐项核许可及适用性。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "texi-original-2020",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "塞尔维亚青少年及家长",
+        "ageRange": "13–19岁",
+        "locale": "sr",
+        "territory": "RS",
+        "sampleSize": 302,
+        "studyDesign": "横断面自评与家长评定；原研究未检验与行为任务的效度关联。",
+        "rating": "MIXED",
+        "citation": "Thorell, L. B., Lazarević, N., Milovanović, I., & Bugarski Ignjatović, V. (2020). Psychometric properties of the Teenage Executive Functioning Inventory (TEXI): A freely available questionnaire for assessing deficits in working memory and inhibition among adolescents. Child Neuropsychology, 26(6), 857–864. https://doi.org/10.1080/09297049.2020.1726885.",
+        "doi": "10.1080/09297049.2020.1726885",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32090688/",
+        "notes": "原研究提供自评及家长报告的结构与信度证据。简中版本、教师报告与地区常模需独立记录。"
+      },
+      {
+        "evidenceId": "texi-taiwan-traditional-2026",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "台湾高中生及其家长、教师",
+        "sampleSize": 784,
+        "locale": "zh-TW",
+        "territory": "TW",
+        "rating": "MIXED",
+        "citation": "Lin HL, Liu SY, Liu YY, Wei SH. Appl Neuropsychol Child. 2026. doi:10.1080/21622965.2026.2684724",
+        "doi": "10.1080/21622965.2026.2684724",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42253085/",
+        "studyDesign": "三报告人的两因子结构、重测与正向心理健康关系研究。",
+        "notes": "研究使用台湾繁体中文TC-TEXI。作者官网 Angela Siu 简体稿仍需独立验证。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.1",
+    "translationSource": "https://chexi.se/onewebmedia/Teenage%20Parent_Teacher%20Executive%20Functioning%20Inventory_SimplifiedChinese.pdf；Angela Siu，香港中文大学。",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "以作者网站发布的 Angela Siu 简体题本为底本，逐条整理为大陆日常表达。项目措辞修订版保留原题序、报告人、锚点与计分键；独立专家复审及本地验证待完成。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "texi_parent_zh_cn_research-1.0.0",
+    "respondentTypes": [
+      "PARENT"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 156,
+        "maxExclusive": 240
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "texi_parent_zh_cn_research-1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "version": "1.0.1",
+    "language": "zh-CN",
+    "text": "请根据您平时对这名青少年的观察，判断下面每句话与实际情况有多符合。每题从五个选项中选一项。",
+    "source": "项目简体措辞核订。 https://chexi.se/onewebmedia/Teenage%20Parent_Teacher%20Executive%20Functioning%20Inventory_SimplifiedChinese.pdf"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "texi_parent_zh_cn_research-1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display",
+      "translation"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "作者网站允许现成语种的题本用于研究等用途。应用内实际在线施测、展示及特定范围的授权凭证仍需单独核定。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "parent_observer",
+      "source": {
+        "title": "TEXI 青少年执行功能量表｜家长评定（简体中文研究版）",
+        "citation": "Thorell LB, Lazarević N, Milovanović I, Bugarski Ignjatović V. Child Neuropsychology. 2020;26(6):857–864. doi:10.1080/09297049.2020.1726885 Angela Siu（香港中文大学）译本，由 CHEXI 官网发布。",
+        "url": "https://chexi.se/onewebmedia/Teenage%20Parent_Teacher%20Executive%20Functioning%20Inventory_SimplifiedChinese.pdf",
+        "publicationYear": 2020
+      },
+      "license": {
+        "status": "verified",
+        "redistribution": "restricted",
+        "note": "作者官网说明现成语种版本的使用无需另行申请作者许可，https://chexi.se/ 。本版采用 Angela Siu 翻译，署名保留。完整译本重分发、商业范围和面向具体机构的数字化应用授权需单独核实。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "texi_likert_1_5_en",
+          "options": [
+            {
+              "value": "1",
+              "label": "完全不正确",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "不正确",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "部分正确",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "正确",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "完全正确",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "TEXI-01",
+          "content": "很难记住一长串要求。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-02",
+          "content": "一件事做到一半，很难记住接下来要做什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-03",
+          "content": "做事时往往没想清楚后果就行动。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-04",
+          "content": "即使已经被告知某件事不可以做，也很难停下来。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-05",
+          "content": "别人一次交代几件事时，很难全都记住。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-06",
+          "content": "在不适合笑的场合，很难忍住不笑。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-07",
+          "content": "遇到难题时，很难想出新的解决办法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-08",
+          "content": "别人让去拿东西时，会忘记要拿什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-09",
+          "content": "很难提前做计划，比如记得带齐上学或出门旅行要用的东西。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-10",
+          "content": "做喜欢的事时很难停下来，比如到了晚上该睡觉时，还在玩电脑或手机。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-11",
+          "content": "除非有人示范怎么做，否则很难听懂要求。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-12",
+          "content": "任务有好几个步骤，而且得按顺序做时，很难完成。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-13",
+          "content": "很难从错误中吸取教训，常常一再犯同样的错。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-14",
+          "content": "看起来比同龄人更活跃，更容易玩得收不住。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-15",
+          "content": "要做不喜欢的事时，很难提起劲来。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-16",
+          "content": "有别的事更吸引注意时，很难开始做该做的事，比如玩着手机就迟迟不开始写作业。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-17",
+          "content": "别人要求停止一项活动时，很难停下来。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-18",
+          "content": "遇到特别的事，比如聚会、旅行、过生日或赢了比赛，往往比同龄人更兴奋。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-19",
+          "content": "自己开始做的事，常常没能做完。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "TEXI-20",
+          "content": "会把事情拖到最后一刻。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "texi_likert_1_5_en",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "TEXI-01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "TEXI-20",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "working_memory",
+            "type": "dimension",
+            "label": "工作记忆困难均分",
+            "description": "工作记忆题组的9题均分，分数越高代表本次报告的困难越多。",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "TEXI-01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-13",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "inhibition",
+            "type": "dimension",
+            "label": "抑制与自我调节困难均分",
+            "description": "抑制和自我调节题组的11题均分，分数越高代表本次报告的困难越多。",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "TEXI-03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-20",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "total_mean",
+            "type": "total",
+            "label": "全题辅助均分",
+            "description": "平台沿用的20题辅助均分，两个作者分量表为主要结果。",
+            "direction": "higher_is_worse",
+            "canonical": false,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "TEXI-01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "TEXI-20",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.1-base",
+        "primaryScoreKeys": [
+          "working_memory",
+          "inhibition"
+        ],
+        "scoreOrder": [
+          "working_memory",
+          "inhibition",
+          "total_mean"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "working_memory",
+            "scoreLabel": "工作记忆困难均分",
+            "headline": "在家里的日常流程中找得到下一步",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这 9 道题记录您观察到的记住要求、做多步骤任务和安排活动的困难。均分在 1–5 分之间，越高表示本次家长观察到的困难越多。可回想一次收拾物品或完成家务的经过，区分孩子是漏掉某一步，还是需要先看一遍示范。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "与孩子一起回想一件熟悉的事情，问问在哪里容易卡住，哪种提醒曾经有帮助。"
+              },
+              {
+                "category": "strategy",
+                "text": "把一项常规任务分成几步，和孩子一起写在便签上。提醒时只指出眼前一步，适应后按约定逐渐减少提示。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "inhibition",
+            "scoreLabel": "抑制与自我调节困难均分",
+            "headline": "在活动转换前建立可预期的提示",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这 11 道题记录您观察到的停下当前活动、开始或继续完成任务等方面的表现。均分越高，表示本次在家庭情境中观察到的困难越多。可留意何种时间、环境或任务安排让转换特别费力。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "比较一次转换顺利和一次特别困难的情形，留意两次是否有提前约定，以及下一件事是否清楚。"
+              },
+              {
+                "category": "strategy",
+                "text": "与孩子约定一个简短的提前提醒，并商量活动结束后第一步做什么。先在一个日常环节试用，再讨论是否更容易完成转换。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "total_mean",
+            "scoreLabel": "全题辅助均分",
+            "headline": "先看两个维度，再回顾观察记录",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "本报告沿用观察版的20题辅助均分，范围为1–5分。请分别查看工作记忆与抑制均分，并结合亲历的具体情境。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "本研究版依据作者网站发布的简体中文题本整理措辞，适用于13–19岁青少年的研究。大陆样本的效度有待验证。",
+          "按作者分组分别计算9题工作记忆及11题抑制的均分，范围1–5分。某维度有缺答时，其均分留空。全题辅助均分须答全20题。",
+          "家长观察依据您熟悉的日常场景。来自学校的观察和青少年的自评各自保留，了解不同情境时可分别核对。",
+          "本报告使用本次描述分，未配置年龄常模或风险判定阈值。诊断、分流及能力评定需要独立证据。"
+        ],
+        "disclaimer": "本报告基于本次家长观察的原始均分，供回顾日常情境和选择可尝试的支持。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "PARENT_REPORT",
+          "audience": "parent",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      },
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "executive_function",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.1"
+      }
+    },
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "all-definitely-true",
+        "answers": [
+          {
+            "itemCode": "TEXI-01",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-03",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-04",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-06",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-07",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-08",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-09",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-10",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-11",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-12",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-13",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-14",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-15",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-16",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-17",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-18",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-19",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-20",
+            "responseValue": "5"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "working_memory": 5,
+            "inhibition": 5,
+            "total_mean": 5
+          },
+          "totalScoreKeys": [
+            "working_memory",
+            "inhibition",
+            "total_mean"
+          ]
+        }
+      },
+      {
+        "name": "all-definitely-not-true",
+        "answers": [
+          {
+            "itemCode": "TEXI-01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-12",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-13",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-14",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-15",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-16",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-17",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-18",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-19",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-20",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "working_memory": 1,
+            "inhibition": 1,
+            "total_mean": 1
+          },
+          "totalScoreKeys": [
+            "working_memory",
+            "inhibition",
+            "total_mean"
+          ]
+        }
+      },
+      {
+        "name": "all-partially-true",
+        "answers": [
+          {
+            "itemCode": "TEXI-01",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-02",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-04",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-05",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-06",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-07",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-08",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-09",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-10",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-11",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-12",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-13",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-14",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-15",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-16",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-17",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-18",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-19",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "TEXI-20",
+            "responseValue": "3"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "working_memory": 3,
+            "inhibition": 3,
+            "total_mean": 3
+          },
+          "totalScoreKeys": [
+            "working_memory",
+            "inhibition",
+            "total_mean"
+          ]
+        }
+      },
+      {
+        "name": "only-item-13-elevated",
+        "answers": [
+          {
+            "itemCode": "TEXI-01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-12",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-13",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "TEXI-14",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-15",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-16",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-17",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-18",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-19",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "TEXI-20",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "working_memory": 1.4444444444444444,
+            "inhibition": 1,
+            "total_mean": 1.2
+          },
+          "totalScoreKeys": [
+            "working_memory",
+            "inhibition",
+            "total_mean"
+          ]
+        }
+      }
+    ]
+  }
+}

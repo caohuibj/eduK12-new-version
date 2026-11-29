@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "cross_domain_talent_beliefs_zh_cn/1.0.1/1.0.1-guided",
+  "hero": {
+    "file": "hero.webp",
+    "alt": "跨学科天赋信念。四题均分范围1至6。得分越高，表示越认同各学科之间存在天赋差异。",
+    "width": 960,
+    "height": 380
+  },
+  "bands": []
+}

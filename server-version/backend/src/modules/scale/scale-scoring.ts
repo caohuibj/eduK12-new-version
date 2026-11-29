@@ -226,6 +226,9 @@ const scoreRangeFor = (
   ranges: Map<string, ScaleScoreRange>,
   scoreRanges: Map<string, ScaleScoreRange>,
 ): ScaleScoreRange => {
+  // A custom scorer may transform, centre, or branch on the responses. Its
+  // output contract already checks this declared range for each result.
+  if (definition.scoring.scorerKey && score.range) return { ...score.range }
   if (score.source.type === 'items') {
     return aggregateRange(score.source.items.map((item) => ({
       range: ranges.get(item.itemCode) ?? { min: 0, max: 0 },

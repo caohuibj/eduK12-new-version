@@ -1,0 +1,109 @@
+{
+  "toolKey": "jrmai18_b_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.0.1-research-illustrated",
+  "title": "学习前、中、后做了什么",
+  "report": {
+    "reportVersion": "1.0.1-research-illustrated",
+    "artworkKey": "jrmai18_b_zh_cn_research/1.0.1/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "awareness"
+    ],
+    "scoreOrder": [
+      "awareness",
+      "knowledge",
+      "regulation"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "awareness",
+        "scoreLabel": "元认知意识总分",
+        "headline": "元认知意识总分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "总分18–90分，描述学习时留意和调整方法的频繁程度。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "完成后：回想方法是否奏效。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "knowledge",
+        "scoreLabel": "对自己学习过程的了解",
+        "headline": "对自己学习过程的了解",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "依据原研究预设的认知知识条目取均分，反映对自己的学习特点和方法的了解。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "regulation",
+        "scoreLabel": "对学习过程的调节",
+        "headline": "对学习过程的调节",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "按原研究预设的认知调节条目取均分，反映计划、监控和反思学习的频繁程度。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "A、B两版的题数、选项及分数范围各自独立。",
+      "分量表描述作答时报告的习惯，不能替代观察学习过程。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

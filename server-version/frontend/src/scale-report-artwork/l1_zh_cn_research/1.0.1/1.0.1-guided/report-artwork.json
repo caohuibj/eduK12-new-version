@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "l1_zh_cn_research/1.0.1/1.0.1-guided",
+  "hero": {
+    "file": "hero.webp",
+    "alt": "对近来生活的总体评价。总体满意度范围1至11。从完全不满意到完全满意，选择最贴近当下感受的位置。",
+    "width": 960,
+    "height": 380
+  },
+  "bands": []
+}
