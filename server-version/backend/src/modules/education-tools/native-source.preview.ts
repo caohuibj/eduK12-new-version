@@ -10,7 +10,9 @@ import {privateToolFail,type PrivateToolContext} from './private-tool.contracts'
 /** Metadata only. A selected config/profile is compiled at freeze, while task
  * stimuli and native results are served exclusively through the admitted host. */
 export async function readEducationNativePreview(c:PrivateToolContext,input:{provider:'COGNITIVE_CONFIG'|'SJT_RELEASE';versionId:string;contentHash:string;profile?:unknown;artifactHash?:string;responseMode?:string}){
- if((input.responseMode??'SELF')!=='SELF')privateToolFail('EDUCATION_NATIVE_SELF_REQUIRED',400)
+ const mode=input.responseMode??'SELF'
+ const teacherObserver=c.entry==='SCHOOL' && mode==='TEACHER_REPORT' && input.provider==='COGNITIVE_CONFIG' && Boolean(input.artifactHash)
+ if(mode!=='SELF' && !teacherObserver)privateToolFail('EDUCATION_NATIVE_SELF_REQUIRED',400)
  const profile=input.provider==='COGNITIVE_CONFIG'?educationCognitiveProfileSchema.parse(input.profile):undefined
  if(input.provider==='SJT_RELEASE'&&input.profile!==undefined)privateToolFail('EDUCATION_NATIVE_INPUT_INVALID',400)
  return prisma.$transaction(async tx=>{
@@ -19,6 +21,7 @@ export async function readEducationNativePreview(c:PrivateToolContext,input:{pro
   if(!(await readEducationPublicUse(tx,c,[key])).has(key))privateToolFail('PUBLIC_SOURCE_USE_REQUIRED',403)
   const header=(await readEducationPublicSourceHeaders(tx,[source],false,c.entry)).get(key)
   if(!header)privateToolFail('EDUCATION_NATIVE_SOURCE_UNAVAILABLE',404)
+  if((header.nativeRespondentType==='teacher_oral_observation')!==teacherObserver || header.nativeRespondentType==='examiner_profile_required')privateToolFail('EDUCATION_COGNITIVE_ADMINISTRATION_MISMATCH',400)
   if(input.provider==='COGNITIVE_CONFIG'&&input.artifactHash){
    if(header.versions.profile!==profile||header.versions.measurementHash!==input.contentHash)privateToolFail('EDUCATION_COGNITIVE_PROFILE_IDENTITY',409)
    return {id:input.versionId,contentHash:input.contentHash,artifactHash:input.artifactHash,title:header.title,kind:'COGNITIVE',profile,instruction:'',previewOnly:true,canEditOriginal:false}

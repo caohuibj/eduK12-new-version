@@ -57,12 +57,21 @@ import { executionEntries as task54 } from '../tasks/maze/package'
 import { executionEntries as task55 } from '../tasks/auditoryrt/package'
 import { executionEntries as task56 } from '../tasks/auditorynback/package'
 import { executionEntries as task57 } from '../tasks/ant/package'
-import { executionEntries as task58 } from '../tasks/choicert/package'
-import { executionEntries as task59 } from '../tasks/countingspan/package'
-import { executionEntries as task60 } from '../tasks/enumeration/package'
-import { executionEntries as task61 } from '../tasks/mandarinphonology/package'
-import { executionEntries as task62 } from '../tasks/perceptual-confidence/package'
-import { executionEntries as task63 } from '../tasks/sentencereadingfluency/package'
+import { executionEntries as task58 } from '../tasks/beliefaccess/package'
+import { executionEntries as task59 } from '../tasks/causalcontrols/package'
+import { executionEntries as task60 } from '../tasks/choicert/package'
+import { executionEntries as task61 } from '../tasks/countingspan/package'
+import { executionEntries as task62 } from '../tasks/enumeration/package'
+import { executionEntries as task63 } from '../tasks/eventprospective/package'
+import { executionEntries as task64 } from '../tasks/fractionrelations/package'
+import { executionEntries as task65 } from '../tasks/hanziwordreading/package'
+import { executionEntries as task66 } from '../tasks/mandarinphonology/package'
+import { executionEntries as task67 } from '../tasks/orthographicposition/package'
+import { executionEntries as task68 } from '../tasks/perceptual-confidence/package'
+import { executionEntries as task69 } from '../tasks/sceneperspective/package'
+import { executionEntries as task70 } from '../tasks/sentencereadingfluency/package'
+import { executionEntries as task71 } from '../tasks/symbolquantity/package'
+import { executionEntries as task72 } from '../tasks/timedarithmetic/package'
 export const cognitiveExecutionEntries = [
   task0[0],
   task1[0],
@@ -152,4 +161,13 @@ export const cognitiveExecutionEntries = [
   task61[0],
   task62[0],
   task63[0],
+  task64[0],
+  task65[0],
+  task66[0],
+  task67[0],
+  task68[0],
+  task69[0],
+  task70[0],
+  task71[0],
+  task72[0],
 ]

@@ -129,6 +129,7 @@ describe('listPublishedConfigs', () => {
     expect(mockPrisma.cognitiveTestConfig.findMany).toHaveBeenCalledWith(expect.objectContaining({
       where: expect.objectContaining({
         status: 'PUBLISHED',
+        testType: {not:'hanziwordreading'},
         OR: [
           { accessPolicy: { not: 'GRANT' } },
           { id: { in: [] } },
@@ -141,7 +142,7 @@ describe('listPublishedConfigs', () => {
     mockPrisma.cognitiveTestConfig.findMany.mockResolvedValue([])
     await listPublishedConfigs('admin-1', ADMIN)
     expect(mockPrisma.cognitiveTestConfig.findMany).toHaveBeenCalledWith(expect.objectContaining({
-      where: { status: 'PUBLISHED' },
+      where: { status: 'PUBLISHED', testType: {not:'hanziwordreading'} },
     }))
   })
 

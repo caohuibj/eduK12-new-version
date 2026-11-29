@@ -3,6 +3,15 @@ export type TaskGuide = { steps: [string, string, string]; result: string }
 const guide = (see: string, decide: string, act: string, result: string): TaskGuide => ({ steps: [see, decide, act], result })
 
 export const cognitiveTaskGuides: Record<string, TaskGuide> = {
+  symbolquantity: guide('看数字或点阵', '对照三个选项', '选择数量相同的一项', '看到数字3，可以选恰有三个点的一组。'),
+  hanziwordreading: guide('教师准备施测', '单独展示字词', '收回屏幕后记录', '教师根据学生真实的口头作答进行编码。'),
+  orthographicposition: guide('看拟字中的熟悉部件', '辨认它放在左、右、上还是下', '判断位置是否合适', '按部件在汉字中的常见位置判断。'),
+  fractionrelations: guide('看两个分数', '比较大小', '选择左边较大、相等或右边较大', '分子与分母要一起考虑。'),
+  timedarithmetic: guide('看清算式', '心算结果', '输入数值并确认', '在规定时间内逐题填写自己的计算结果。'),
+  eventprospective: guide('看左边的大图形', '辨认形状', '选择对应的形状', '例如看到圆形就选圆形。完成本段后会学下一段规则。'),
+  sceneperspective: guide('找到观察者的位置', '想象站在那里', '选择相应的画面', '先确定观察者面向哪边，再判断物体位置。'),
+  causalcontrols: guide('看清想验证的问题', '比较实验条件', '判断证据支持什么', '只改变要验证的因素，其他条件尽量一致。'),
+  beliefaccess: guide('读清故事', '想象角色当时知道什么', '分别回答故事里的问题', '留意角色离开或转身时发生的变化。'),
   ant: guide('先看中央十字', '箭头出现后找正中间的一支', '中间箭头朝左就选左', '星号提示箭头可能出现的位置。作答方向由目标行中间的箭头决定。'),
   'perceptual-confidence': guide('看左右两块图案', '选择有竖条纹的一边', '选出你有多确定', '先选位置，再报告这次判断的把握程度。'),
   enumeration: guide('看一闪而过的白点', '等黑白花纹消失', '调整滑杆并确认点数', '如果刚才看到了五个白点，就把滑杆调到 5 再确认。'),

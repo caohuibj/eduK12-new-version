@@ -196,3 +196,16 @@ it('pages a long candidate directory and resets paging after search',async()=>{
  expect(screen.queryByRole('navigation',{name:'认知候选分页'})).toBeNull()
  expect(mock.post).not.toHaveBeenCalled()
 })
+
+it('keeps examiner profiles discoverable and requires explicit selection of their only supported product',async()=>{
+ const name='汉字字词认读',published={...plan,testType:'hanziwordreading',action:'ALREADY_PRESENT',configId:'oral-config',status:'PUBLISHED'}
+ mock.get.mockImplementation(async(path:string)=>path.startsWith(root)
+   ?response({...catalog,registered:[{...candidate,testType:'hanziwordreading',name,plan:published}]})
+   :response({configId:'oral-config',profile:'experience',title:name,artifactHash:'a'.repeat(64),approvedProducts:[],eligibleProducts:['SCHOOL']}))
+ render(<CognitiveIntake/>);await screen.findByText(name,{selector:'strong'});choose(name)
+ fireEvent.click(screen.getByRole('button',{name:'预览 Profile 摘要'}))
+ expect(await screen.findByRole('checkbox',{name:'SCHOOL'})).not.toBeChecked()
+ for(const product of ['SURVEY','TRAINING','TEACHER'])expect(screen.queryByRole('checkbox',{name:product})).toBeNull()
+ expect(screen.getByRole('button',{name:'批准并启用此 Profile'})).toBeDisabled()
+ expect(mock.post).not.toHaveBeenCalled()
+})

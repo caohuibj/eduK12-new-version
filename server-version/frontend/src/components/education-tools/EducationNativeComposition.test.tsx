@@ -38,12 +38,26 @@ describe('education native SELF source authoring',()=>{
   fireEvent.click(screen.getByRole('button',{name:'固定问卷版本'}));await screen.findByText(/问卷版本已固定/)
   expect(api.mock.calls.some(([path])=>/grants|assignments|courses|prepare|publish/.test(path))).toBe(false)
  })
- it.each([['SCHOOL','PARENT_REPORT'],['SCHOOL','TEACHER_REPORT'],['TEACHER','STUDENT_REPORT'],['TEACHER','EXPERT_REPORT']] as const)('does not offer native proxy answers in %s %s',async(entry,mode)=>{
+ it.each([['SCHOOL','PARENT_REPORT'],['SCHOOL','TEACHER_REPORT'],['TEACHER','STUDENT_REPORT'],['TEACHER','EXPERT_REPORT']] as const)('limits native tools to the supported administration in %s %s',async(entry,mode)=>{
   const base='/organizations/org/private-tools',root={id:'root',kind:'COMPOSITION',title:'他评问卷',revision:1,contentHash:'a'.repeat(64),definition:{schemaVersion:1,adapterVersion:'1.0.0',administration:{population:entry==='SCHOOL'?'STUDENT':'TEACHER',responseMode:'SELF'},instruction:'',blocks:[]}}
   const api=vi.fn(async(path:string)=>path===base+'?kind=COMPOSITION'?{list:[root],nextCursor:null}:path===base+'/root'?root:{list:[],nextCursor:null})
   render(<EducationCompositionStudio api={api as PrivateToolApi} entry={entry} organizationId="org" actorId="author"/>)
   await waitFor(()=>expect(screen.getByRole('button',{name:'编辑 他评问卷'})).toBeEnabled());fireEvent.click(screen.getByRole('button',{name:'编辑 他评问卷'}));fireEvent.change(await screen.findByRole('combobox',{name:'问卷作答方式'}),{target:{value:mode}})
-  expect(screen.getByRole('button',{name:'获授权认知任务'})).toBeDisabled();expect(screen.getByRole('button',{name:'获授权情境任务'})).toBeDisabled()
-  expect(api.mock.calls.some(([path])=>path.includes('kind=COGNITIVE')||path.includes('kind=SJT'))).toBe(false)
+  const cognitive = screen.getByRole('button', {name:'获授权认知任务'})
+  expect(screen.getByRole('button', {name:'获授权情境任务'})).toBeDisabled()
+  if (entry === 'SCHOOL' && mode === 'TEACHER_REPORT') {
+   expect(cognitive).toBeEnabled()
+   fireEvent.click(cognitive)
+   await waitFor(() => expect(api.mock.calls.some(([path]) => {
+    const url = new URL(path, 'http://localhost')
+    return url.pathname === base + '/public-sources' && url.searchParams.get('kind') === 'COGNITIVE'
+     && url.searchParams.get('responseMode') === 'TEACHER_REPORT'
+   })).toBe(true))
+   expect(screen.queryByRole('button', {name:'加入认知任务'})).not.toBeInTheDocument()
+  } else {
+   expect(cognitive).toBeDisabled()
+   expect(api.mock.calls.some(([path]) => path.includes('kind=COGNITIVE'))).toBe(false)
+  }
+  expect(api.mock.calls.some(([path]) => path.includes('kind=SJT'))).toBe(false)
  })
 })

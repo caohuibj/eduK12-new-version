@@ -1,0 +1,50 @@
+.oral-reading {
+  max-width: 50rem;
+  margin: auto;
+}
+.oral-reading p {
+  line-height: 1.65;
+  margin: 0.75rem 0;
+}
+.oral-reading h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.oral-reading label {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1rem 0;
+}
+.oral-reading select,
+.oral-reading button {
+  min-height: 44px;
+  border: 1px solid #648390;
+  border-radius: 0.5rem;
+  background: white;
+  color: #163842;
+  padding: 0.5rem 0.85rem;
+}
+.oral-reading button {
+  margin: 0.35rem 0.5rem 0.35rem 0;
+}
+.oral-reading button[aria-pressed='true'] {
+  background: #174e5a;
+  color: white;
+}
+.oral-reading button:disabled {
+  opacity: 0.5;
+}
+.oral-reading fieldset {
+  margin: 1rem 0;
+}
+.oral-reading__card {
+  display: grid;
+  min-height: 18rem;
+  place-items: center;
+}
+.oral-reading__card span {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(4.5rem, 18vw, 9rem);
+  line-height: 1.4;
+  color: #111;
+}

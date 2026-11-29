@@ -57,12 +57,21 @@ import { seeds as task54 } from '../tasks/maze/seeds'
 import { seeds as task55 } from '../tasks/auditoryrt/seeds'
 import { seeds as task56 } from '../tasks/auditorynback/seeds'
 import { seeds as task57 } from '../tasks/ant/seeds'
-import { seeds as task58 } from '../tasks/choicert/seeds'
-import { seeds as task59 } from '../tasks/countingspan/seeds'
-import { seeds as task60 } from '../tasks/enumeration/seeds'
-import { seeds as task61 } from '../tasks/mandarinphonology/seeds'
-import { seeds as task62 } from '../tasks/perceptual-confidence/seeds'
-import { seeds as task63 } from '../tasks/sentencereadingfluency/seeds'
+import { seeds as task58 } from '../tasks/beliefaccess/seeds'
+import { seeds as task59 } from '../tasks/causalcontrols/seeds'
+import { seeds as task60 } from '../tasks/choicert/seeds'
+import { seeds as task61 } from '../tasks/countingspan/seeds'
+import { seeds as task62 } from '../tasks/enumeration/seeds'
+import { seeds as task63 } from '../tasks/eventprospective/seeds'
+import { seeds as task64 } from '../tasks/fractionrelations/seeds'
+import { seeds as task65 } from '../tasks/hanziwordreading/seeds'
+import { seeds as task66 } from '../tasks/mandarinphonology/seeds'
+import { seeds as task67 } from '../tasks/orthographicposition/seeds'
+import { seeds as task68 } from '../tasks/perceptual-confidence/seeds'
+import { seeds as task69 } from '../tasks/sceneperspective/seeds'
+import { seeds as task70 } from '../tasks/sentencereadingfluency/seeds'
+import { seeds as task71 } from '../tasks/symbolquantity/seeds'
+import { seeds as task72 } from '../tasks/timedarithmetic/seeds'
 export const cognitiveSeeds = [
   task0[0],
   task1[0],
@@ -217,11 +226,28 @@ export const cognitiveSeeds = [
   task25[17],
   task57[0],
   task58[0],
+  task58[1],
   task59[0],
   task60[0],
   task61[0],
   task62[0],
   task63[0],
-  task63[1],
-  task63[2],
+  task64[0],
+  task65[0],
+  task65[1],
+  task65[2],
+  task65[3],
+  task65[4],
+  task65[5],
+  task66[0],
+  task67[0],
+  task68[0],
+  task69[0],
+  task70[0],
+  task70[1],
+  task70[2],
+  task71[0],
+  task72[0],
+  task72[1],
+  task72[2],
 ]

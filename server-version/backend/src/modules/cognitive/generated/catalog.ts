@@ -56,12 +56,21 @@ import { catalog as task53 } from '../tasks/maze/governance'
 import { catalog as task54 } from '../tasks/auditoryrt/governance'
 import { catalog as task55 } from '../tasks/auditorynback/governance'
 import { catalog as task56 } from '../tasks/ant/governance'
-import { catalog as task57 } from '../tasks/choicert/governance'
-import { catalog as task58 } from '../tasks/countingspan/governance'
-import { catalog as task59 } from '../tasks/enumeration/governance'
-import { catalog as task60 } from '../tasks/mandarinphonology/governance'
-import { catalog as task61 } from '../tasks/perceptual-confidence/governance'
-import { catalog as task62 } from '../tasks/sentencereadingfluency/governance'
+import { catalog as task57 } from '../tasks/beliefaccess/governance'
+import { catalog as task58 } from '../tasks/causalcontrols/governance'
+import { catalog as task59 } from '../tasks/choicert/governance'
+import { catalog as task60 } from '../tasks/countingspan/governance'
+import { catalog as task61 } from '../tasks/enumeration/governance'
+import { catalog as task62 } from '../tasks/eventprospective/governance'
+import { catalog as task63 } from '../tasks/fractionrelations/governance'
+import { catalog as task64 } from '../tasks/hanziwordreading/governance'
+import { catalog as task65 } from '../tasks/mandarinphonology/governance'
+import { catalog as task66 } from '../tasks/orthographicposition/governance'
+import { catalog as task67 } from '../tasks/perceptual-confidence/governance'
+import { catalog as task68 } from '../tasks/sceneperspective/governance'
+import { catalog as task69 } from '../tasks/sentencereadingfluency/governance'
+import { catalog as task70 } from '../tasks/symbolquantity/governance'
+import { catalog as task71 } from '../tasks/timedarithmetic/governance'
 export const cognitiveCatalog = {
   'reaction': task0,
   'memory': task1,
@@ -120,10 +129,19 @@ export const cognitiveCatalog = {
   'auditoryrt': task54,
   'auditorynback': task55,
   'ant': task56,
-  'choicert': task57,
-  'countingspan': task58,
-  'enumeration': task59,
-  'mandarinphonology': task60,
-  'perceptual-confidence': task61,
-  'sentencereadingfluency': task62,
+  'beliefaccess': task57,
+  'causalcontrols': task58,
+  'choicert': task59,
+  'countingspan': task60,
+  'enumeration': task61,
+  'eventprospective': task62,
+  'fractionrelations': task63,
+  'hanziwordreading': task64,
+  'mandarinphonology': task65,
+  'orthographicposition': task66,
+  'perceptual-confidence': task67,
+  'sceneperspective': task68,
+  'sentencereadingfluency': task69,
+  'symbolquantity': task70,
+  'timedarithmetic': task71,
 }

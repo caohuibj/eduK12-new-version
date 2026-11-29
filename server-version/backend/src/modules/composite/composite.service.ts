@@ -1,3 +1,4 @@
+import {oralTaskKey,examinerAdministration,isAssignedOralExaminer} from '../cognitive/tasks/hanziwordreading/administration'
 import {claimAnonymousTokenUsage,withAnonymousTokenUsage} from './anonymous-token-usage'
 import {previewTrainingStandardReportEligibility} from './training-standard-report-preview'
 import { isCompositeWholeV2Enabled } from '../assessment-runtime/composite-whole-v2-flag'
@@ -43,7 +44,7 @@ import {readTrainingCognitiveTaskBinding,loadPinnedTrainingCognitiveProfile} fro
 import {assertCognitiveAssignmentFreeze} from '../assessment-authorization/cognitive-profile-assignment'
 import {readEducationStandardStartSources} from '../education-tools/public-source.standard'
 import {freezeExactStandardScaleDefinition,type ExactStandardScaleRuntimeInput} from './training-standard-combination'
-import {readVerifiedEducationStart,readVerifiedCompositionStart,readVerifiedLongitudinalEducationAttempt,bindVerifiedEducationAttempt,type VerifiedEducationStart,type VerifiedEducationAttempt} from '../assessment-run/education-start-context'
+import {readVerifiedEducationStart,readVerifiedCompositionStart,readVerifiedCompositionAttempt,readVerifiedLongitudinalEducationAttempt,bindVerifiedEducationAttempt,type VerifiedEducationStart,type VerifiedEducationAttempt} from '../assessment-run/education-start-context'
 import {readVerifiedFieldStart,fieldCompositionBinding,type VerifiedFieldStart} from '../huiteacher/fieldComposition.contract'
 import {resolveEducationAssessmentSituationalItems} from '../education-tools/assessment-resource.source'
 import {readEducationSjtSources} from '../education-tools/native-source.sjt'
@@ -3154,6 +3155,10 @@ const createCognitiveChild = async (db: Db, attempt: any, item: any, userId: str
   }
   const config = assignment?.config
   if (!assignment || !config) throw compositeBadRequest('认知任务配置不存在')
+  if (config.testType === oralTaskKey) {
+    const proof=readVerifiedCompositionAttempt(educationAttempt,db,attempt.id,userId,{compositeId:attempt.compositeAssessmentId,assignmentRef:attempt.assignmentRef??''})
+    if (!userId || proof?.origin.entry!=='SCHOOL' || proof.origin.variantKey!=='STUDENT:TEACHER_REPORT') throw compositeForbidden('口头认读须由学校任务分配的主试操作')
+  }
   const anonymous = !userId
   const sessionConfig = prepared ? prepared.snapshot.config : resolvedCompositeCognitiveConfig(assignment)
   const pin=readTrainingCognitiveTaskBinding(assignment.courseSnapshot)
@@ -5397,7 +5402,9 @@ export const freezeContext = async (attemptId: string, context: { userId?: strin
   })
 }
 
-const cognitiveRunnerPayload = async (session: any, contextSnapshotHash?: string | null, feedbackDeferred = false, parent?: any, deliveredAdmission?: { attemptEpoch: number }) => {
+const cognitiveRunnerPayload = async (session: any, contextSnapshotHash?: string | null, feedbackDeferred = false, parent?: any, deliveredAdmission?: { attemptEpoch: number }, authenticatedActor?:string) => {
+  const oral=session.testType===oralTaskKey
+  if(oral && !(await isAssignedOralExaminer(session.id,authenticatedActor))) throw compositeForbidden('口头认读须由学校任务分配的主试操作')
   if (parent) feedbackDeferred = feedbackDeferred || await isLoadedCompositeParticipantFeedbackDeferred(parent)
   const admission = deliveredAdmission ?? (session.frozenAdmissionSnapshotEncrypted ? await (await import('../cognitive/cognitive-admission.service')).loadStoredCognitiveAdmission(session) : null)
   const persistence = parent ? trainingPersistenceMetadata(parent) : undefined
@@ -5423,6 +5430,7 @@ const cognitiveRunnerPayload = async (session: any, contextSnapshotHash?: string
       }
     : undefined
   return {
+    ...(oral ? {examinerAdministration} : {}),
     sessionId: session.id,
     ...(admission ? { sessionEpoch: admission.attemptEpoch } : {}),
     ...(persistence ? { trainingPersistence: persistence } : {}),
@@ -6027,7 +6035,7 @@ const getUnifiedCompositeAttemptState = async (
         type: 'COGNITIVE',
         position: currentUnit.item.position,
         required: currentUnit.item.required,
-        cognitiveSession: await cognitiveRunnerPayload(child, attempt.contextSnapshotHash, attempt.status !== 'COMPLETED', attempt, admission),
+        cognitiveSession: await cognitiveRunnerPayload(child, attempt.contextSnapshotHash, attempt.status !== 'COMPLETED', attempt, admission, context.userId),
       }
     } catch (error) {
       if (isInstrumentFinalSubmitError(error)) throw error
@@ -6772,7 +6780,7 @@ export const getAttemptState = async (
     }
   } else if (current?.type === 'COGNITIVE') {
     const session = cognitiveMap.get(current.id)
-    currentItem = { id: current.id, type: current.type, position: current.position, required: current.required, cognitiveSession: session ? await cognitiveRunnerPayload(session, attempt.contextSnapshotHash, attempt.status !== 'COMPLETED', attempt) : null }
+    currentItem = { id: current.id, type: current.type, position: current.position, required: current.required, cognitiveSession: session ? await cognitiveRunnerPayload(session, attempt.contextSnapshotHash, attempt.status !== 'COMPLETED', attempt, undefined, context.userId) : null }
   }
   return {
     id: attempt.id,
