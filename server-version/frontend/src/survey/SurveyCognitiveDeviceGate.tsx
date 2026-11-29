@@ -33,8 +33,8 @@ export function SurveyCognitiveDeviceGate({onReady,preview=false}:{onReady:()=>v
     finally{if(mounted.current)setBusy(false)}
   }
   return <section className="border rounded-xl bg-white p-4 space-y-3" aria-label="认知任务设备检查">
-    <h4 className="font-semibold">请使用电脑和实体键盘</h4>
-    <p className="text-sm">Go/No-Go 正式任务仅接受键盘反应。浏览器只能检查设备信号和按键，不能认证物理设备或实际显示延迟。</p>
+    <h4 className="font-semibold">请在电脑上进行设备检查</h4>
+    <p className="text-sm">正式作答请按当前任务说明使用键盘、鼠标或屏幕按钮。下方的 Enter 按键用于设备检查。浏览器只能检查设备信号和按键，不能认证物理设备或实际显示延迟。</p>
     {!desktop&&<p role="alert">当前设备不满足本任务的电脑要求。请保留研究私密凭证并使用合适的电脑恢复；不会跳过任务或计为完成。单次匿名作答只能在原标签页恢复。</p>}
     <label className="block text-sm"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> 我正在使用桌面／笔记本电脑和实体键盘</label>
     <label className="block text-sm">在下框按 Enter 检查键盘

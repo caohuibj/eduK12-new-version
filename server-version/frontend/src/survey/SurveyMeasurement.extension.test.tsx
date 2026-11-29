@@ -77,6 +77,7 @@ describe('Survey measurement extension component contracts (not physical timing)
   it('blocks mobile admission even after keyboard event and explicit attestation',()=>{
     vi.spyOn(navigator,'userAgent','get').mockReturnValue('Android Mobile')
     const ready=vi.fn();render(<SurveyCognitiveDeviceGate preview onReady={ready}/>)
+    expect(screen.getByText(/正式作答请按当前任务说明使用键盘、鼠标或屏幕按钮/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('checkbox'));fireEvent.keyDown(screen.getByLabelText('键盘检查'),{key:'Enter'})
     expect(screen.getByRole('button',{name:'开始真实任务预览'})).toBeDisabled();expect(ready).not.toHaveBeenCalled()
   })
