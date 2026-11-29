@@ -255,12 +255,14 @@ describe('expanded Survey public-source publication licensing', () => {
       cognitiveProfile('reaction', 'experience'), cognitiveProfile('reaction', 'research', 'c'.repeat(64)), cognitiveProfile('gonogo'),
       cognitiveProfile('digitbackward', 'experience'), cognitiveProfile('corsi', 'experience'),
       cognitiveProfile('stroop'), cognitiveProfile('flanker'), cognitiveProfile('cpt'), cognitiveProfile('taskswitch'),
+      cognitiveProfile('memory'), cognitiveProfile('patterncompare'), cognitiveProfile('auditorynback'),
     ]))
     expect(mocks.tx.$queryRaw).not.toHaveBeenCalled()
     expect(mocks.authorize).toHaveBeenCalledOnce()
     expect(mocks.authorize).toHaveBeenCalledWith(mocks.tx, expect.objectContaining({
-      toolKeys: ['COGNITIVE:corsi', 'COGNITIVE:cpt', 'COGNITIVE:digitbackward', 'COGNITIVE:flanker',
-        'COGNITIVE:gonogo', 'COGNITIVE:reaction', 'COGNITIVE:stroop', 'COGNITIVE:taskswitch'],
+      toolKeys: ['COGNITIVE:auditorynback', 'COGNITIVE:corsi', 'COGNITIVE:cpt', 'COGNITIVE:digitbackward',
+        'COGNITIVE:flanker', 'COGNITIVE:gonogo', 'COGNITIVE:memory', 'COGNITIVE:patterncompare',
+        'COGNITIVE:reaction', 'COGNITIVE:stroop', 'COGNITIVE:taskswitch'],
     }))
   })
 
@@ -303,7 +305,7 @@ describe('expanded Survey public-source publication licensing', () => {
     const profile = cognitiveProfile('reaction')
     profile.sourceProvenance.cognitiveProfile.configuration.configId = 'another'
     await expect(authorizeSurveyStandardPublication(tx(), input([profile]))).rejects.toThrow('冻结认知配置来源不一致')
-    await expect(authorizeSurveyStandardPublication(tx(), input([cognitiveProfile('patterncompare')]))).rejects.toThrow('冻结认知配置尚不可用于 Survey 发布')
+    await expect(authorizeSurveyStandardPublication(tx(), input([cognitiveProfile('fake')]))).rejects.toThrow('冻结认知配置尚不可用于 Survey 发布')
     expect(mocks.tx.$queryRaw).not.toHaveBeenCalled()
     expect(mocks.authorize).not.toHaveBeenCalled()
   })

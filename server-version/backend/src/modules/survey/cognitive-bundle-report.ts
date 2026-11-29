@@ -15,9 +15,11 @@ import type {FrozenUnitResult} from './final.compute'
 export type FrozenSurveyBundleCognitiveReport={definitionHash:string;artifactHash:string;selectors:string[];reportEnabled:true}
 export function assertSurveyCognitiveTrialBudget(frozen:FrozenSurveyCognitive,count:number){
  const maximum=frozen.schemaVersion===2?frozen.maxTrials:120
- const span=frozen.schemaVersion===2&&['digitbackward','corsi'].includes(frozen.sessionSnapshot.testType)
- if(!Number.isSafeInteger(count)||count<1||count>maximum||!span&&count!==maximum)throw Error('SURVEY_COGNITIVE_TRIAL_BUDGET')
- // The original authoritative span scorer, not this ceiling, verifies terminal levels.
+ const testType=frozen.schemaVersion===2?frozen.sessionSnapshot.testType:null
+ const span=testType==='memory'||testType==='digitbackward'||testType==='corsi'
+ // Span scorers validate the terminal level. Pattern comparison ends when its timer expires.
+ const complete=span?count>=2&&count%2===0:testType==='patterncompare'||count===maximum
+ if(!Number.isSafeInteger(count)||count<1||count>maximum||!complete)throw Error('SURVEY_COGNITIVE_TRIAL_BUDGET')
 }
 /** At accepted FINAL only: the existing report renderer consumes the same frozen
  * definitions and authoritative score. No current reference or registry fallback. */
