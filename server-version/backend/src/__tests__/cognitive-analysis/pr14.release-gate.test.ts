@@ -254,8 +254,8 @@ describe('PR14 Round 2 release gate contracts', () => {
       const entry = getCognitiveRegistryEntry(testType, '1.0.0', releaseScoringVersion(testType))
       expect(entry, testType).toBeDefined()
       expect(entry?.testType, testType).toBe(testType)
-      // Retained PR14 identities remain freezeable; later audited engines supersede these two.
-      expect(entry?.recommendedForCreate, testType).toBe(!['matrix', 'reversallearning'].includes(testType))
+      // Retained PR14 identities remain freezeable; newer reviewed engines are recommended for new assignments.
+      expect(entry?.recommendedForCreate, testType).toBe(!['matrix', 'reversallearning', 'trailmaking'].includes(testType))
       expect(entry?.randomizationAlgorithmVersion, testType).toBeTruthy()
       expect(entry?.configSchema.safeParse({ ...BASE_CONFIGS[testType], __pr14Unknown: true }).success, testType)
         .toBe(false)
@@ -455,8 +455,9 @@ describe('PR14 Round 2 release gate contracts', () => {
 
   it('keeps standalone Round 2 tasks create-ready without silently publishing report packages', () => {
     for (const testType of STANDALONE_RELEASE_TASKS) {
-      const engineVersion = testType === 'reversallearning' ? '1.1.0' : '1.0.0'
-      const entry = getCognitiveRegistryEntry(testType, engineVersion, releaseScoringVersion(testType))!
+      const engineVersion = ['trailmaking', 'reversallearning'].includes(testType) ? '1.1.0' : '1.0.0'
+      const scoringVersion = testType === 'trailmaking' ? '1.1.0' : releaseScoringVersion(testType)
+      const entry = getCognitiveRegistryEntry(testType, engineVersion, scoringVersion)!
       expect(entry.recommendedForCreate, testType).toBe(true)
     }
     expect(getCognitiveRegistryEntry('bart', '1.0.0', '1.0.0')?.recommendedForCreate).toBe(false)

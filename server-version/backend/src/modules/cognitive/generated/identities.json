@@ -658,6 +658,11 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "semanticfluency",
+      "engineVersion": "1.1.0",
+      "scoringVersion": "1.1.0"
+    },
+    {
       "testType": "sentencereadingfluency",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
@@ -691,6 +696,11 @@
       "testType": "tonedelaymatch",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "trailmaking",
+      "engineVersion": "1.1.0",
+      "scoringVersion": "1.1.0"
     },
     {
       "testType": "voiceemotion",
@@ -782,6 +792,10 @@
     {
       "testType": "trailmaking",
       "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "trailmaking",
+      "engineVersion": "1.1.0"
     },
     {
       "testType": "reversallearning",
@@ -894,6 +908,10 @@
     {
       "testType": "semanticfluency",
       "engineVersion": "1.0.1"
+    },
+    {
+      "testType": "semanticfluency",
+      "engineVersion": "1.1.0"
     },
     {
       "testType": "wordproblem",

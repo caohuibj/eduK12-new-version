@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "semanticfluency",
+    "engineVersion": "1.1.0",
+    "scoringVersion": "1.1.0"
+  },
+  "provenance": "Frozen hand-checked regression examples for the reviewed protocol; no participant or norm data.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 2,
+          "durationMs": 45000,
+          "stimulusSetVersion": "semanticfluency-reviewed-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "category": "animals",
+              "responses": [
+                "猫",
+                " 狗 ",
+                "猫",
+                "飞行水壶"
+              ],
+              "responseDurationMs": 45000,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "category": "fruits",
+              "responses": [
+                "苹果",
+                "香蕉"
+              ],
+              "responseDurationMs": 44000,
+              "interrupted": false
+            }
+          }
+        ],
+        "randomSeed": "review-seed"
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "matched": 4,
+          "pending": 1,
+          "duplicates": 1,
+          "validRounds": 2
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "pendingReview": true,
+          "interrupted": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 2,
+          "durationMs": 45000,
+          "stimulusSetVersion": "semanticfluency-reviewed-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "trials": [],
+        "randomSeed": "review-seed"
+      },
+      "expectedError": "类别流畅性正式轮次不完整"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 2,
+          "durationMs": 45000,
+          "stimulusSetVersion": "semanticfluency-reviewed-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "category": "animals",
+              "responses": [
+                "猫",
+                " 狗 ",
+                "猫",
+                "飞行水壶"
+              ],
+              "responseDurationMs": 45000,
+              "interrupted": false
+            }
+          }
+        ],
+        "randomSeed": "review-seed"
+      },
+      "expectedError": "类别流畅性正式轮次不完整"
+    }
+  ]
+}

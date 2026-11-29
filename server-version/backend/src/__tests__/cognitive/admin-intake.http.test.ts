@@ -78,7 +78,12 @@ describe('registered draft Cognitive intake HTTP with synthetic principal and st
     expect(selectors.length).toBeGreaterThan(0)
     expect(new Set(selectors).size).toBe(selectors.length)
     expect(value.data.registered.find((row: any) => row.testType === 'numberline')).toMatchObject({ ...selected, plan: { action: 'CREATE_DRAFT' } })
-    const trail = value.data.registered.find((row: any) => row.testType === 'trailmaking' && row.configVersion === '1.0.0')
+    for (const testType of ['trailmaking', 'semanticfluency']) {
+      expect(value.data.registered.filter((row: any) => row.testType === testType)).toEqual([
+        expect.objectContaining({testType, configVersion: '1.1.0', engineVersion: '1.1.0', scoringVersion: '1.1.0'}),
+      ])
+    }
+    const trail = value.data.registered.find((row: any) => row.testType === 'trailmaking')
     expect(trail.taxonomy.primaryPath).toContain('选择性注意与搜索')
     expect(trail.profiles.find((mode: any) => mode.key === 'experience')).not.toHaveProperty('classification')
     expect(trail.profiles.find((mode: any) => mode.key === 'standard').classification).toContain('任务切换与认知灵活性')

@@ -43,3 +43,8 @@ export const executionSemantics: CognitiveExecutionSemanticsV1[] = [
     "legacyStatus": "PUBLISHED"
   }
 ]
+executionSemantics.push({
+  ...executionSemantics[0],
+  protocol: { ...executionSemantics[0].protocol, key: 'trailmaking/1.1.0/1.1.0', version: '1.1.0' },
+  legacyStatus: 'DRAFT',
+})

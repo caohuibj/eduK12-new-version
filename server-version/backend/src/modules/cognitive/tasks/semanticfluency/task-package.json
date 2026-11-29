@@ -8,6 +8,11 @@
       "engineVersion": "1.0.1",
       "scoringVersion": "1.0.0",
       "order": 115
+    },
+    {
+      "testType": "semanticfluency",
+      "engineVersion": "1.1.0",
+      "scoringVersion": "1.1.0"
     }
   ],
   "backend": {
@@ -20,12 +25,22 @@
       "engineVersion": "1.0.1",
       "file": "server-version/frontend/src/modules/cognitive/tasks/semanticfluency/semanticfluency.registry.ts",
       "export": "semanticfluencyRegistryEntry"
+    },
+    {
+      "testType": "semanticfluency",
+      "engineVersion": "1.1.0",
+      "file": "server-version/frontend/src/modules/cognitive/tasks/semanticfluency/semanticfluency.registry.ts",
+      "export": "semanticfluencyReviewedEntry"
     }
   ],
   "banks": [
     {
       "file": "bank.ts",
       "export": "bankMeta"
+    },
+    {
+      "file": "bank.ts",
+      "export": "reviewedBankMeta"
     }
   ],
   "catalog": {
@@ -37,7 +52,8 @@
     "export": "seeds",
     "orders": [
       115,
-      115
+      115,
+      null
     ]
   },
   "presentation": {
@@ -51,7 +67,8 @@
   "acceptance": {
     "frontendSuites": [
       "src/modules/cognitive/tasks/semanticfluency/__tests__/SemanticfluencyTask.test.tsx",
-      "src/modules/cognitive/tasks/semanticfluency/__tests__/bank.test.ts"
+      "src/modules/cognitive/tasks/semanticfluency/__tests__/bank.test.ts",
+      "src/modules/cognitive/tasks/semanticfluency/__tests__/review-fixes.test.tsx"
     ]
   }
 }

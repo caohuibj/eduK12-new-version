@@ -3,6 +3,7 @@ import type { RegistryEntry } from '../../cognitive.types'
 import { semanticfluencyConfigSchema } from '../../schemas/semanticfluency.config'
 import { semanticfluencyTrialSchema } from '../../schemas/semanticfluency.trial'
 import { scoreSemanticfluencyV1 } from '../../scoring/semanticfluency.v1'
+import { reviewedMeta, reviewedConfig, reviewedTrial, scoreReviewed } from './reviewed'
 import { fixedCountFinalSubmission } from '../../v2/final-submission-budget'
 import { semanticfluencyRegistryMeta } from './definitions'
 
@@ -18,5 +19,11 @@ export const executionEntries = [
     finalSubmission: semanticfluencyFinalSubmission,
     score: scoreSemanticfluencyV1,
     ...semanticfluencyRegistryMeta,
+    recommendedForCreate: false,
+  },
+  {
+    testType: 'semanticfluency', engineVersion: '1.1.0', scoringVersion: '1.1.0',
+    configSchema: reviewedConfig, trialSchema: reviewedTrial,
+    finalSubmission: semanticfluencyFinalSubmission, score: scoreReviewed, ...reviewedMeta,
   },
 ].map((entry, index) => ({ ...entry, executionSemantics: executionSemantics[index] })) as unknown as RegistryEntry<unknown, unknown>[]

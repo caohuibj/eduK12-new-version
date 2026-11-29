@@ -13,7 +13,7 @@ export const rows: [string, string, 'count' | 'ratio' | 'score', string][] = [
   ['tasteN', '味质有效次数', 'count', '仅统计本条件中明确定义并完成核对的观察机会。'],
   ['validItems', '可判定项目数', 'count', '完整观察且按本版本规则可判定的项目数。'],
   ['unavailable', '未能观察的项目数', 'count', '明确标为未能施测或无法核实的项目数；不计入正确率。'],
-  ['interrupted', '中断材料数', 'count', '已中断而未进入计分的正式材料数。'],
+  ['interrupted', '中断材料数', 'count', '提前中止的材料数。中止前已确认的项目按其实际观察计分。'],
 ]
 export const metricDefinitions: Record<string, MetricDefinition> = Object.fromEntries(
   rows.map(([key, label, unit, description]) => [

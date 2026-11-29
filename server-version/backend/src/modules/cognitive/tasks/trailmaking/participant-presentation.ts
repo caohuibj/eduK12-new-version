@@ -1,3 +1,4 @@
+import { reviewedPresentation } from './reviewed-presentation'
 import type { CognitiveParticipantPresentationV1 } from '../../participant-presentation.types'
 
 // Original C/S/R declarations remain addressable; R3 is explicit per identity.
@@ -520,3 +521,5 @@ export const participantPresentations: CognitiveParticipantPresentationV1[] = [
     }
   }
 ]
+
+participantPresentations.push(reviewedPresentation)

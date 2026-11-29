@@ -34,3 +34,15 @@ export const semanticfluencyRegistryEntry: CognitiveFrontendRegistryEntry = {
     disclaimer: '结果反映本次任务表现，不代表诊断或正式能力评估。',
   },
 }
+
+export const semanticfluencyReviewedEntry: CognitiveFrontendRegistryEntry = {
+  ...semanticfluencyRegistryEntry, engineVersion: '1.1.0', scoringVersion: '1.1.0',
+  name: '类别找词（可复核）',
+  metricDefinitions: [
+    { key: 'matched', label: '词库确认词数', displayType: 'number' },
+    { key: 'pending', label: '待复核词数', displayType: 'number' },
+    { key: 'duplicates', label: '重复次数', displayType: 'number' },
+    { key: 'validRounds', label: '有效轮数', displayType: 'number' },
+  ],
+  reportDefinition: { title: '类别找词', headlineMetric: 'matched', summaryMetrics: ['matched','pending','duplicates','validRounds'], showProductIndex: false, disclaimer: '待复核词保留原始回答。' },
+}

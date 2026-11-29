@@ -246,6 +246,7 @@ export const cognitiveExecutionEntries = [
   task104[0],
   task105[0],
   task106[0],
+  task40[1],
   task107[0],
   task108[0],
   task109[0],
@@ -253,5 +254,6 @@ export const cognitiveExecutionEntries = [
   task111[0],
   task112[0],
   task113[0],
+  task19[1],
   task114[0],
 ]
