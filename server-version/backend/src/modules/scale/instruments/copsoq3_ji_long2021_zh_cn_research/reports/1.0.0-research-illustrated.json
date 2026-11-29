@@ -1,0 +1,85 @@
+{
+  "toolKey": "copsoq3_ji_long2021_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "工作不安全感｜回看自己的工作体验",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "copsoq3_ji_long2021_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "ji"
+    ],
+    "scoreOrder": [
+      "ji"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "ji",
+        "scoreLabel": "工作不安全感均分",
+        "headline": "工作不安全感均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本组题逐项换算为0、25、50、75、100分，再取均分。得分越高，表示对失业、技术替代和再就业困难的担忧越高。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "哪些问题还需要进一步了解。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "0–100是原始换算分。个人解释结合任务、岗位和作答情境。",
+      "本版没有中国教师常模或个人分界。工作体验只能由本人的报告及实际情况共同理解。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

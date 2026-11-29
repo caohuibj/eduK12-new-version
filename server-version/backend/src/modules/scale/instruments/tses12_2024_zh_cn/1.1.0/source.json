@@ -1,0 +1,860 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "tses12_2024_zh_cn",
+    "instrumentVersion": "1.1.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "教师效能感量表（TSES，2024题序短版12题）",
+      "abbreviation": "TSES-12",
+      "instrumentFamily": "Teachers’ Sense of Efficacy Scale, short form, 2024 item order"
+    },
+    "construct": {
+      "primaryDomain": "SELF_EFFICACY",
+      "secondaryDomains": [],
+      "constructDefinition": "记录教师自己感受到的教学效能。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "tses12"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "18岁及以上在职教师自评。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 12,
+      "estimatedMinutes": 3,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "当前或通常的工作体验",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "按作者2024短版重新翻译并对照同一文件的三组题号。中文工作译本未独立验证。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "tses12_2024_zh_cn-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Tschannen-Moran & Woolfolk Hoy (2001), Teaching and Teacher Education 17, 783–805. TSES forms (2024), short form and scoring key.",
+        "url": "https://anitawoolfolkhoy.com/wp-content/uploads/2024/07/TSES-Forms-2024.pdf",
+        "locale": "en",
+        "territory": "US",
+        "population": "18岁及以上在职教师自评。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "按作者2024短版重新翻译并对照同一文件的三组题号。中文工作译本未独立验证。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.1.0",
+    "translationSource": "https://anitawoolfolkhoy.com/wp-content/uploads/2024/07/TSES-Forms-2024.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "按作者2024短版重新翻译并对照同一文件的三组题号。中文工作译本未独立验证。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请结合你目前任教时的实际情况，判断自己在每件事上能做到什么程度。1到9由低到高，偶数位于相邻两个文字选项之间。",
+    "language": "zh-CN",
+    "version": "1.1.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "engagement": 1.0,
+            "instruction": 1.0,
+            "management": 1.0
+          },
+          "totalScoreKeys": [
+            "engagement",
+            "instruction",
+            "management"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 9
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "engagement": 9.0,
+            "instruction": 9.0,
+            "management": 9.0
+          },
+          "totalScoreKeys": [
+            "engagement",
+            "instruction",
+            "management"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 8
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 8
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "engagement": 7.0,
+            "instruction": 5.5,
+            "management": 4.0
+          },
+          "totalScoreKeys": [
+            "engagement",
+            "instruction",
+            "management"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 8
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 9
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 8
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "engagement": 7.0,
+            "instruction": 5.5,
+            "management": null
+          },
+          "totalScoreKeys": [
+            "engagement",
+            "instruction",
+            "management"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "tses12_2024_zh_cn",
+        "locale": "zh-CN",
+        "localizationVersion": "1.1.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Teachers’ Sense of Efficacy Scale, short form, 2024 item order",
+        "citation": "Tschannen-Moran & Woolfolk Hoy (2001), Teaching and Teacher Education 17, 783–805. TSES forms (2024), short form and scoring key.",
+        "url": "https://anitawoolfolkhoy.com/wp-content/uploads/2024/07/TSES-Forms-2024.pdf",
+        "publicationYear": 2024
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "ability",
+          "options": [
+            {
+              "value": 1,
+              "label": "1 完全做不到",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "2",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "3 能做到很少",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "4",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "5 能做到一些",
+              "score": 5
+            },
+            {
+              "value": 6,
+              "label": "6",
+              "score": 6
+            },
+            {
+              "value": 7,
+              "label": "7 能做到相当多",
+              "score": 7
+            },
+            {
+              "value": 8,
+              "label": "8",
+              "score": 8
+            },
+            {
+              "value": 9,
+              "label": "9 能做到非常多",
+              "score": 9
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "你在多大程度上能管住课堂上干扰教学的行为？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "ability",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "面对对学习没有兴趣的学生，你能在多大程度上激发他们的学习动力？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "ability",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "你能在多大程度上让学生相信自己能学好功课？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "ability",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "你能在多大程度上帮助学生认识到学习的价值？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "ability",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "你在多大程度上能为学生设计出好的问题？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "ability",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "你在多大程度上能让学生遵守课堂规则？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "ability",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "学生吵闹或干扰课堂时，你能在多大程度上帮助他们平静下来？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "ability",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "面对不同的班级，你能在多大程度上建立有效的课堂管理方式？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "ability",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "你能在多大程度上使用多种方式评价学生的学习？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "ability",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "学生弄不明白时，你能在多大程度上换个说法解释，或另举一个例子？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "ability",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "你能在多大程度上协助家长支持孩子的在校学习？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "ability",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "你能在多大程度上采用其他教学方法开展课堂教学？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "ability",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "engagement",
+            "type": "dimension",
+            "label": "促进学生参与",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "instruction",
+            "type": "dimension",
+            "label": "使用教学策略",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "management",
+            "type": "dimension",
+            "label": "课堂管理",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "tses12_2024_zh_cn/1.1.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "engagement",
+          "instruction",
+          "management"
+        ],
+        "scoreOrder": [
+          "engagement",
+          "instruction",
+          "management"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "engagement",
+            "scoreLabel": "促进学生参与",
+            "headline": "促进学生参与",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "四题均分1–9。分数越高，表示你越有把握调动学生参与或与家庭合作。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回顾一次学生原本不愿意参与、后来愿意尝试的经历。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "instruction",
+            "scoreLabel": "使用教学策略",
+            "headline": "使用教学策略",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "四题均分1–9。分数越高，表示你越有把握运用提问、评价、解释和替代方法。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想最近一次重新解释难点时，你换用了什么例子。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "management",
+            "scoreLabel": "课堂管理",
+            "headline": "课堂管理",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "四题均分1–9。分数越高，表示你越有把握维持适合学习的课堂秩序。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回顾一次课堂受干扰的情况，哪一步帮助学生回到了任务上？"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "三个维度各自反映这次作答的把握程度。结合教学条件及经验解释。",
+          "研究样本的均值不作为个人评优标准。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

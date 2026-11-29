@@ -2057,6 +2057,29 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_cw_en/1.0.0/source.json"
     },
     {
+      "aliases": [
+        "COPSOQ III CW",
+        "Copenhagen Psychosocial Questionnaire III – CW"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "copsoq3_cw_long2021_zh_cn_research",
+      "version": "1.0.0",
+      "title": "COPSOQ III 对工作单位的承诺（国际长版 2021 简体研究译本）",
+      "leafId": "work.commit",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_cw_long2021_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf"
+    },
+    {
       "key": "copsoq3_cw_zh_cn",
       "version": "1.0.0",
       "title": "COPSOQ III CW 组织承诺：2025中国医疗S1中文来源（文字已审校／不可施测）",
@@ -2577,6 +2600,29 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_ji_en/1.0.0/source.json"
     },
     {
+      "aliases": [
+        "COPSOQ III JI",
+        "Copenhagen Psychosocial Questionnaire III – JI"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "copsoq3_ji_long2021_zh_cn_research",
+      "version": "1.0.0",
+      "title": "COPSOQ III 工作不安全感（国际长版 2021 简体研究译本）",
+      "leafId": "work.insec",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_ji_long2021_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf"
+    },
+    {
       "key": "copsoq3_ji_zh_cn",
       "version": "1.0.0",
       "title": "COPSOQ III JI 工作不安全感：2025中国医疗S1中文来源（文字已审校／不可施测）",
@@ -2682,6 +2728,29 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_ju_en/1.0.0/source.json"
     },
     {
+      "aliases": [
+        "COPSOQ III JU",
+        "Copenhagen Psychosocial Questionnaire III – JU"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "copsoq3_ju_long2021_zh_cn_research",
+      "version": "1.0.0",
+      "title": "COPSOQ III 组织公正（国际长版 2021 简体研究译本）",
+      "leafId": "work.fair",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_ju_long2021_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf"
+    },
+    {
       "key": "copsoq3_ju_zh_cn",
       "version": "1.0.0",
       "title": "COPSOQ III JU 组织公正：2025中国医疗S1中文来源（文字已审校／不可施测）",
@@ -2734,6 +2803,29 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_mw_en/1.0.0/source.json"
     },
     {
+      "aliases": [
+        "COPSOQ III MW",
+        "Copenhagen Psychosocial Questionnaire III – MW"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "copsoq3_mw_long2021_zh_cn_research",
+      "version": "1.0.0",
+      "title": "COPSOQ III 工作意义（国际长版 2021 简体研究译本）",
+      "leafId": "work.meaning",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_mw_long2021_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf"
+    },
+    {
       "key": "copsoq3_mw_zh_cn",
       "version": "1.0.0",
       "title": "COPSOQ III MW 工作意义：2025中国医疗S1中文来源（文字已审校／不可施测）",
@@ -2784,6 +2876,29 @@
       "registerRange": "A218:R218",
       "taxonomyReviewRange": "A218:L218",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_pd_en/1.0.0/source.json"
+    },
+    {
+      "aliases": [
+        "COPSOQ III PD",
+        "Copenhagen Psychosocial Questionnaire III – PD"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "copsoq3_pd_long2021_zh_cn_research",
+      "version": "1.0.0",
+      "title": "COPSOQ III 工作中的发展机会（国际长版 2021 简体研究译本）",
+      "leafId": "work.dev",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_pd_long2021_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf"
     },
     {
       "key": "copsoq3_pd_zh_cn",
@@ -3044,6 +3159,29 @@
       "registerRange": "A228:R228",
       "taxonomyReviewRange": "A228:L228",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_qw_en/1.0.0/source.json"
+    },
+    {
+      "aliases": [
+        "COPSOQ III QW",
+        "Copenhagen Psychosocial Questionnaire III – QW"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "copsoq3_qw_long2021_zh_cn_research",
+      "version": "1.0.0",
+      "title": "COPSOQ III 感知工作质量（国际长版 2021 简体研究译本）",
+      "leafId": "work.perf",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_qw_long2021_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf"
     },
     {
       "key": "copsoq3_qw_zh_cn",
@@ -3390,6 +3528,33 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_so_zh_cn/1.0.0/source.json"
     },
     {
+      "key": "copsoq3_so_zh_cn",
+      "version": "1.1.0",
+      "title": "COPSOQ III 躯体压力（中国医疗人员长版 S1）",
+      "leafId": "emotion.react",
+      "relatedLeafIds": [
+        "emotion.stress"
+      ],
+      "aliases": [
+        "COPSOQ3-SO-S1-ZH",
+        "COPSOQ III 2025 Chinese medical personnel supplemental S1, SO; distinct from 2018 international English Long and China K12 official versions",
+        "压力反应",
+        "Stress response"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "职场"
+      ],
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_so_zh_cn/1.1.0/source.json",
+      "sourceUrl": "https://doi.org/10.3390/healthcare13070825"
+    },
+    {
       "key": "copsoq3_ss_en",
       "version": "1.0.0",
       "title": "COPSOQ III SS：领导支持（英文Long目录／暂不可施测）",
@@ -3639,6 +3804,29 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_tm_en/1.0.0/source.json"
     },
     {
+      "aliases": [
+        "COPSOQ III TM",
+        "Copenhagen Psychosocial Questionnaire III – TM"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "copsoq3_tm_long2021_zh_cn_research",
+      "version": "1.0.0",
+      "title": "COPSOQ III 管理层与员工的纵向信任（国际长版 2021 简体研究译本）",
+      "leafId": "work.trust",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_tm_long2021_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf"
+    },
+    {
       "key": "copsoq3_tm_zh_cn",
       "version": "1.0.0",
       "title": "COPSOQ III TM 纵向信任：2025中国医疗S1中文来源（文字已审校／不可施测）",
@@ -3798,6 +3986,29 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_va_en/1.0.0/source.json"
     },
     {
+      "aliases": [
+        "COPSOQ III VA",
+        "Copenhagen Psychosocial Questionnaire III – VA"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "copsoq3_va_long2021_zh_cn_research",
+      "version": "1.0.0",
+      "title": "COPSOQ III 工作多样性（国际长版 2021 简体研究译本）",
+      "leafId": "work.des",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_va_long2021_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf"
+    },
+    {
       "key": "copsoq3_va_zh_cn",
       "version": "1.0.0",
       "title": "COPSOQ III VA 工作多样性：2025中国医疗S1中文来源（文字已审校／不可施测）",
@@ -3850,6 +4061,29 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_we_en/1.0.0/source.json"
     },
     {
+      "aliases": [
+        "COPSOQ III WE",
+        "Copenhagen Psychosocial Questionnaire III – WE"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "copsoq3_we_long2021_zh_cn_research",
+      "version": "1.0.0",
+      "title": "COPSOQ III 工作投入（国际长版 2021 简体研究译本）",
+      "leafId": "work.eng",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_we_long2021_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf"
+    },
+    {
       "key": "copsoq3_we_zh_cn",
       "version": "1.0.0",
       "title": "COPSOQ III WE 工作投入：2025中国医疗S1中文来源（文字已审校／不可施测）",
@@ -3876,6 +4110,30 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_we_zh_cn/1.0.0/source.json"
     },
     {
+      "key": "copsoq3_we_zh_cn",
+      "version": "1.1.0",
+      "title": "COPSOQ III 工作投入（中国医疗人员长版 S1）",
+      "leafId": "work.eng",
+      "aliases": [
+        "COPSOQ3-WE-S1-ZH",
+        "COPSOQ III 2025 Chinese medical personnel supplemental S1, WE; distinct from 2018 international English Long and China K12 official versions",
+        "职业投入",
+        "Work engagement"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "职场"
+      ],
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_we_zh_cn/1.1.0/source.json",
+      "sourceUrl": "https://doi.org/10.3390/healthcare13070825"
+    },
+    {
       "key": "copsoq3_wf_en",
       "version": "1.0.0",
       "title": "COPSOQ III WF：工作生活冲突（英文Long目录／暂不可施测）",
@@ -3900,6 +4158,29 @@
       "registerRange": "A214:R214",
       "taxonomyReviewRange": "A214:L214",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_wf_en/1.0.0/source.json"
+    },
+    {
+      "aliases": [
+        "COPSOQ III WF",
+        "Copenhagen Psychosocial Questionnaire III – WF"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "copsoq3_wf_long2021_zh_cn_research",
+      "version": "1.0.0",
+      "title": "COPSOQ III 工作与私人生活冲突（国际长版 2021 简体研究译本）",
+      "leafId": "work.life",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/copsoq3_wf_long2021_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf"
     },
     {
       "key": "copsoq3_wf_zh_cn",
@@ -10286,6 +10567,34 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/teacher_subject_liking_biology_zh_cn/1.0.0/source.json"
     },
     {
+      "key": "teacher_subject_liking_biology_zh_cn",
+      "version": "1.1.0",
+      "title": "学生感知的教师学科喜爱｜生物",
+      "leafId": "teach.ent",
+      "aliases": [
+        "TSL-3",
+        "Learning Motivation / Wave1",
+        "教学热情",
+        "Teaching enthusiasm"
+      ],
+      "population": [
+        "初中",
+        "高中"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "subject": [
+        "生物"
+      ],
+      "context": [
+        "学校或课堂"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/teacher_subject_liking_biology_zh_cn/1.1.0/source.json"
+    },
+    {
       "key": "teacher_subject_liking_chemistry_zh_cn",
       "version": "1.0.0",
       "title": "学生感知的教师学科喜爱｜化学",
@@ -10314,6 +10623,34 @@
       "registerRange": "A111:R111",
       "taxonomyReviewRange": "A111:L111",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/teacher_subject_liking_chemistry_zh_cn/1.0.0/source.json"
+    },
+    {
+      "key": "teacher_subject_liking_chemistry_zh_cn",
+      "version": "1.1.0",
+      "title": "学生感知的教师学科喜爱｜化学",
+      "leafId": "teach.ent",
+      "aliases": [
+        "TSL-3",
+        "Learning Motivation / Wave1",
+        "教学热情",
+        "Teaching enthusiasm"
+      ],
+      "population": [
+        "初中",
+        "高中"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "subject": [
+        "化学"
+      ],
+      "context": [
+        "学校或课堂"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/teacher_subject_liking_chemistry_zh_cn/1.1.0/source.json"
     },
     {
       "key": "teacher_subject_liking_chinese_zh_cn",
@@ -10346,6 +10683,34 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/teacher_subject_liking_chinese_zh_cn/1.0.0/source.json"
     },
     {
+      "key": "teacher_subject_liking_chinese_zh_cn",
+      "version": "1.1.0",
+      "title": "学生感知的教师学科喜爱｜语文",
+      "leafId": "teach.ent",
+      "aliases": [
+        "TSL-3",
+        "Learning Motivation / Wave1",
+        "教学热情",
+        "Teaching enthusiasm"
+      ],
+      "population": [
+        "初中",
+        "高中"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "subject": [
+        "语文"
+      ],
+      "context": [
+        "学校或课堂"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/teacher_subject_liking_chinese_zh_cn/1.1.0/source.json"
+    },
+    {
       "key": "teacher_subject_liking_english_zh_cn",
       "version": "1.0.0",
       "title": "学生感知的教师学科喜爱｜英语",
@@ -10374,6 +10739,34 @@
       "registerRange": "A113:R113",
       "taxonomyReviewRange": "A113:L113",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/teacher_subject_liking_english_zh_cn/1.0.0/source.json"
+    },
+    {
+      "key": "teacher_subject_liking_english_zh_cn",
+      "version": "1.1.0",
+      "title": "学生感知的教师学科喜爱｜英语",
+      "leafId": "teach.ent",
+      "aliases": [
+        "TSL-3",
+        "Learning Motivation / Wave1",
+        "教学热情",
+        "Teaching enthusiasm"
+      ],
+      "population": [
+        "初中",
+        "高中"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "subject": [
+        "英语"
+      ],
+      "context": [
+        "学校或课堂"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/teacher_subject_liking_english_zh_cn/1.1.0/source.json"
     },
     {
       "key": "teacher_subject_liking_mathematics_zh_cn",
@@ -10406,6 +10799,34 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/teacher_subject_liking_mathematics_zh_cn/1.0.0/source.json"
     },
     {
+      "key": "teacher_subject_liking_mathematics_zh_cn",
+      "version": "1.1.0",
+      "title": "学生感知的教师学科喜爱｜数学",
+      "leafId": "teach.ent",
+      "aliases": [
+        "TSL-3",
+        "Learning Motivation / Wave1",
+        "教学热情",
+        "Teaching enthusiasm"
+      ],
+      "population": [
+        "初中",
+        "高中"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "subject": [
+        "数学"
+      ],
+      "context": [
+        "学校或课堂"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/teacher_subject_liking_mathematics_zh_cn/1.1.0/source.json"
+    },
+    {
       "key": "teacher_subject_liking_physics_zh_cn",
       "version": "1.0.0",
       "title": "学生感知的教师学科喜爱｜物理",
@@ -10434,6 +10855,34 @@
       "registerRange": "A115:R115",
       "taxonomyReviewRange": "A115:L115",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/teacher_subject_liking_physics_zh_cn/1.0.0/source.json"
+    },
+    {
+      "key": "teacher_subject_liking_physics_zh_cn",
+      "version": "1.1.0",
+      "title": "学生感知的教师学科喜爱｜物理",
+      "leafId": "teach.ent",
+      "aliases": [
+        "TSL-3",
+        "Learning Motivation / Wave1",
+        "教学热情",
+        "Teaching enthusiasm"
+      ],
+      "population": [
+        "初中",
+        "高中"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "subject": [
+        "物理"
+      ],
+      "context": [
+        "学校或课堂"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/teacher_subject_liking_physics_zh_cn/1.1.0/source.json"
     },
     {
       "key": "texi_parent_zh_cn",
@@ -10683,6 +11132,30 @@
       "registerRange": "A335:R335",
       "taxonomyReviewRange": "A335:L335",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/tses12_2024_zh_cn/1.0.0/source.json"
+    },
+    {
+      "key": "tses12_2024_zh_cn",
+      "version": "1.1.0",
+      "title": "教师效能感量表（TSES，2024题序短版12题）",
+      "leafId": "teach.eff",
+      "aliases": [
+        "TSES12-2024-ZH-CN",
+        "TSES 2024 short 12, distinct from legacy short12 key, Simplified Chinese working translation",
+        "教学自我效能",
+        "Teaching self-efficacy"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "学校或课堂"
+      ],
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/tses12_2024_zh_cn/1.1.0/source.json",
+      "sourceUrl": "https://anitawoolfolkhoy.com/wp-content/uploads/2024/07/TSES-Forms-2024.pdf"
     },
     {
       "key": "tses12_en_2024",
@@ -11221,6 +11694,30 @@
       "registerRange": "A271:R271",
       "taxonomyReviewRange": "A271:L271",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/uwes9_2004_zh_cn/1.0.0/source.json"
+    },
+    {
+      "key": "uwes9_2004_zh_cn",
+      "version": "1.1.0",
+      "title": "乌特勒支工作投入量表（UWES-9，作者简体中文版）",
+      "leafId": "work.eng",
+      "aliases": [
+        "UWES9-2004-ZH-CN",
+        "UWES-9 author v1.1 December2004 Simplified Chinese starred original, not AI translation",
+        "职业投入",
+        "Work engagement"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "职场"
+      ],
+      "targetLocale": "zh-CN",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/uwes9_2004_zh_cn/1.1.0/source.json",
+      "sourceUrl": "https://www.wilmarschaufeli.nl/publications/Schaufeli/Tests/UWES_CN_9.pdf"
     },
     {
       "key": "uwes9_en",

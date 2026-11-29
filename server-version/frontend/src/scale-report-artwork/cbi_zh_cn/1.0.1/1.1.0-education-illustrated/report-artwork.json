@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "cbi_zh_cn/1.0.1/1.1.0-education-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "辨认疲惫来自哪些情境。从总体的身心疲惫说起；回想工作本身带来的消耗；再看与服务对象接触的感受。"
+  },
+  "bands": []
+}

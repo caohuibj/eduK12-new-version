@@ -1,0 +1,121 @@
+{
+  "toolKey": "tswq_zh_cn",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.0-education-illustrated",
+  "title": "回顾在学校工作的体验",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-education-illustrated",
+    "primaryScoreKeys": [
+      "school_connectedness",
+      "teaching_efficacy",
+      "teacher_subjective_wellbeing"
+    ],
+    "scoreOrder": [
+      "school_connectedness",
+      "teaching_efficacy",
+      "teacher_subjective_wellbeing"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "school_connectedness",
+        "headline": "学校归属：能否在工作中被接纳和尊重",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份报告带走一句话：把学校支持与教学自我感受分开看，不用一个数字评价教师价值。\n\n这份问卷由教师本人回顾过去一个月，不是学生或家长评价老师。学校归属四题相加4–16，越大表示这次更常报告属于学校、能真实做自己、被关心和被尊重等体验。它不是受欢迎程度或融入能力。\n\n例如，提出不同看法时仍被认真听完，可能让人更安心；也有人对课堂工作投入，却在团队中很少找到支持。这里是回顾例子，不是系统已判定你的学校环境。\n\n已有可靠的联系可以保留。若感到孤立或不被尊重，也不是只要自己更主动就该解决；工作安排、同伴互动和学校支持同样重要，不需要勉强披露私人感受来换取归属。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "support",
+            "text": "想一想眼下需要哪种支持：有人听、一起备课、问清资源，还是讨论工作安排。选择安全且合适的人或渠道提出一个具体需要；不必一次讲出全部私人情况，也不要求独自改变整个环境。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "teaching_efficacy",
+        "headline": "教学效能体验：感到有成就，不等于实际绩效分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四题相加4–16。越大表示过去一个月，你更常自述自己教学成功、能帮助学生学习、已有成就或教学有效。它整理的是教师自己的效能体验，不是对实际教学质量的考试，也不代替学生学习证据。\n\n例如，一次讲解终于让某个概念更清楚，可能让人有成就；同一时期另一项尝试仍可能需要调整。例子不是系统已观察到的课堂，也不说明结果都由教师一个人决定。\n\n已有有用的做法可以保留，遇到挑战时也可以找示例、材料和同伴支持。资源、任务与班级情境值得一起看，不能把信心变化等同于教师不胜任。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一次真实教学片段，记下采用了什么做法、有哪些可观察反馈、什么仍不清楚。需要时与合适同伴讨论一个具体问题或资源；既不只靠自我感觉认定有效，也不因一次未达预期就否定整段工作。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "teacher_subjective_wellbeing",
+        "headline": "整体教师体验：分别看支撑，不找及格线",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "八题总和8–32，越大表示这次整体更频繁报告学校归属与教学效能方面的积极体验。总分来自上述两组，不是第三种独立能力，也没有中文及格线、风险档或学校排名。\n\n例如，对教学有成就感、却仍缺少学校支持，和有人可依靠、但教学正遇到挑战，可能得到相近总数。一个整体数字无法决定应当先支持哪一部分；请结合真实工作回顾，而不是从例子认领个人画像。\n\n若已有适合自己的支持和做法，可以继续保留；若某一面很吃力，也可以只先关注这一面。支持不需要等总分变小，工作处境也不只靠个人调整心态。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "从过去一个月选一件想保留的事，或一项最需要支持的工作条件。先选最重要的一项即可，不要求两边都写，也不把报告变成新的绩效记录。"
+          },
+          {
+            "category": "environment",
+            "text": "与合适的人商量一个具体可行的变化，例如澄清一项要求、共享一种资源或减少一项可避免的来回。之后看真实工作是否更可承受，不只追求分数上升；结果不用于考核本人、同事或学校。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "独立中文教师工作稿尚未验证，无本地分档；不评价教学能力，不用于绩效、人事或学校排名。"
+    ],
+    "disclaimer": "这是一份待人工审校的中文工作稿，不是临床诊断，不评价教师能力，不用于绩效问责、录用或学校排名。结果反映这次自述体验；中文分数不能自动与国外样本比较。",
+    "artworkKey": "tswq_zh_cn/1.0.1/1.1.0-education-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-education-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

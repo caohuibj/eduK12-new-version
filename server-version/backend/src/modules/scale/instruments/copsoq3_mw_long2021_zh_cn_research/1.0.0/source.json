@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "copsoq3_mw_long2021_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "COPSOQ III 工作意义（国际长版 2021 简体研究译本）",
+      "abbreviation": "COPSOQ III MW",
+      "instrumentFamily": "Copenhagen Psychosocial Questionnaire III – MW"
+    },
+    "construct": {
+      "primaryDomain": "ENGAGEMENT",
+      "secondaryDomains": [],
+      "constructDefinition": "本人感受到的工作意义和重要程度。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "copsoq3"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "18岁及以上在职人员。本研究译本用于成年工作者的教育研究。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 2,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "通常的工作体验",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "按国际长版 2021 简体研究译本的题号 MW1 MW2 核对。据国际英文题本独立翻译；中国医疗S1只作题义对照。 本项目各题答全才给该模块均分。独立模块在教师中的测量等值待核。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "copsoq3_mw_long2021_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "COPSOQ International Network (2021). COPSOQ III Guidelines and Questionnaire, international LONG, Appendix 1.",
+        "url": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf",
+        "locale": "en",
+        "territory": "DK",
+        "population": "18岁及以上在职人员。本研究译本用于成年工作者的教育研究。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "按国际长版 2021 简体研究译本的题号 MW1 MW2 核对。据国际英文题本独立翻译；中国医疗S1只作题义对照。 本项目各题答全才给该模块均分。独立模块在教师中的测量等值待核。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "按国际长版 2021 简体研究译本的题号 MW1 MW2 核对。据国际英文题本独立翻译；中国医疗S1只作题义对照。 本项目各题答全才给该模块均分。独立模块在教师中的测量等值待核。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请根据你当前工作的实际情况作答。每题选择最符合实际情况的一项。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "MW1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "MW2",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "mw": 100.0
+          },
+          "totalScoreKeys": [
+            "mw"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "MW1",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "MW2",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "mw": 0.0
+          },
+          "totalScoreKeys": [
+            "mw"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "MW1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "MW2",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "mw": 50.0
+          },
+          "totalScoreKeys": [
+            "mw"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "MW2",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "mw": null
+          },
+          "totalScoreKeys": [
+            "mw"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "copsoq3_mw_long2021_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Copenhagen Psychosocial Questionnaire III – MW",
+        "citation": "COPSOQ International Network (2021). COPSOQ III Guidelines and Questionnaire, international LONG, Appendix 1.",
+        "url": "https://www.nsd.no/data/individ/publikasjoner/NSD3109/COPSOQ-network-guidelines-an-questionnaire-COPSOQ-III-180821.pdf",
+        "publicationYear": 2021
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "2",
+          "options": [
+            {
+              "value": 1,
+              "label": "程度非常大",
+              "score": 100
+            },
+            {
+              "value": 2,
+              "label": "程度较大",
+              "score": 75
+            },
+            {
+              "value": 3,
+              "label": "中等程度",
+              "score": 50
+            },
+            {
+              "value": 4,
+              "label": "程度较小",
+              "score": 25
+            },
+            {
+              "value": 5,
+              "label": "程度非常小",
+              "score": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "MW1",
+          "content": "你觉得自己的工作有意义吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "2",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "MW2",
+          "content": "你觉得自己做的工作重要吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "2",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "MW1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "MW2",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "mw",
+            "type": "total",
+            "label": "工作意义均分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "MW1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MW2",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "copsoq3_mw_long2021_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "mw"
+        ],
+        "scoreOrder": [
+          "mw"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "mw",
+            "scoreLabel": "工作意义均分",
+            "headline": "工作意义均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "本组题逐项换算为0、25、50、75、100分，再取均分。得分越高，表示本人感受到的工作意义和重要程度越高。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "哪些部分让你体会到它的重要。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "0–100是原始换算分。个人解释结合任务、岗位和作答情境。",
+          "本版没有中国教师常模或个人分界。工作体验只能由本人的报告及实际情况共同理解。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

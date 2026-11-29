@@ -1,0 +1,136 @@
+{
+  "toolKey": "uwes9_2004_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "最近的工作投入来自哪里",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "uwes9_2004_zh_cn/1.1.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "engagement"
+    ],
+    "scoreOrder": [
+      "engagement",
+      "vigor",
+      "dedication",
+      "absorption"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "engagement",
+        "scoreLabel": "整体工作投入",
+        "headline": "整体工作投入",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "九题均分0–6，表示在工作中感到活力、奉献和专注的整体频率。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "比较两段工作经历，哪些条件让你更容易投入？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "vigor",
+        "scoreLabel": "活力",
+        "headline": "活力",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分0–6。分数越高，表示工作时越经常感到有精神、有动力。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想上周什么时候最有精神，当时你在做什么？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "dedication",
+        "scoreLabel": "奉献",
+        "headline": "奉献",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分0–6。分数越高，表示工作时越经常体验热情、灵感与自豪。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "哪一项工作让你觉得自豪，或重新发现了它的意义？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "absorption",
+        "scoreLabel": "专注",
+        "headline": "专注",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分0–6。分数越高，表示工作时越经常投入其中并沉浸在工作里。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回忆一次工作中忘记时间的经历，当时有哪些条件帮助你专注？"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "正式中文版仍需核对具体行业、人群以及研究用途。",
+      "原始频率均分用于研究描述。请勿单凭得分判断教师工作表现。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ vi.mock('../../middleware/redisRateLimit', () => ({
 }))
 vi.mock('../../utils/sessionRevocation', () => ({ isSessionRevoked: async () => false }))
 
+import { listScaleInstrumentSources } from '../../modules/scale/onboarding/instrument-registry'
 import assignments from '../../modules/survey/scale-catalog-assignments.json'
 import { surveyStandardTripletRouter } from '../../modules/survey/standard-triplet.routes'
 import { UserRole } from '../../types'
@@ -87,7 +88,9 @@ describe('standard scale classifications HTTP boundary', () => {
     expect(result.status).toBe(200)
     expect(result.cacheControl).toBe('no-store')
     expect(result.body.data).toEqual({ ...assignments, reviewWorkbookUrl: null })
-    expect(result.body.data.assignments).toHaveLength(464)
+    const classified = result.body.data.assignments.map((row: { key: string; version: string }) => row.key + '@' + row.version)
+    const registered = listScaleInstrumentSources().map(({ identity }) => identity.instrumentKey + '@' + identity.instrumentVersion)
+    expect(classified.sort()).toEqual(registered.sort())
   })
 
   it('adds only the validated runtime workbook address', async () => {
