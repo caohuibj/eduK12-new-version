@@ -5,19 +5,20 @@ import {authorizedTrainingMaterial} from '../assessment-media/training-materials
 import { isProvisionedGitScalePublisher } from '../scale/onboarding/git-release-actor'
 import {ensureStandardNativeScale} from '../scale/onboarding/standard-release-native'
 import {computeDeclaredStandardTrial} from './standard-triplet.trial'
-import {approveStandardCombinationEntryPolicies,exactStandardCombinationEntryProducts} from '../assessment-governance/tool-entry-policy'
+import {approveStandardCombinationEntryPolicies,exactStandardCombinationEntryProducts,type StandardCombinationEntryProduct} from '../assessment-governance/tool-entry-policy'
 import {toolReference} from './tool-reference'
 import {copyTripletContent} from './standard-triplet.content'
 import {randomUUID} from 'node:crypto'
 import {Prisma,type PrismaClient} from '@prisma/client'
 import {prisma} from '../../config/database'
 import {canonicalHash} from '../assessment-runtime/canonical'
-import {listScaleInstrumentSources} from '../scale/onboarding/instrument-registry'
+import {getScaleInstrumentSource,listScaleInstrumentSources} from '../scale/onboarding/instrument-registry'
 import {resolveScaleReference} from '../assessment-reference/reference'
 import {hashScaleDefinition} from '../scale/scale-definition'
 import {scoreScale} from '../scale/scale-scoring'
 import {databaseContentSource,materializeImportedContent,activateImportedContent} from '../scale/component-import/native-source'
 import {getContentReleaseBatch,publishContentRelease} from '../measurement-content/repository'
+import {standardReleaseEntryProducts} from '../measurement-content/eligible-standard'
 import {describeStandardCombination,standardCombinationMeasurementInput,selectedStandardReport} from '../measurement-content/standard-combination'
 import {scaleMeasurementRelease} from '../measurement-content/scale'
 import {renderDeclaredReport,type ReportReferenceFact} from '../measurement-content/report-renderer'
@@ -43,7 +44,8 @@ export async function standardReleaseRow(db:Db,id:string,lock=false){
  if(!rows[0])fail(404,'审批版本不存在')
  return rows[0]
 }
-const stateView=(r:StandardRelease)=>({id:r.id,state:r.state,version:r.version,approvedBy:r.approved_by,approvedAt:r.approved_at,latestTrial:r.latest_trial,blockers:r.blockers,combinationHash:r.combination_hash,versions:Object.fromEntries(Object.entries(r.snapshot.parts).map(([axis,p])=>[axis,{version:p.version,hash:p.hash}]))})
+type StandardReleaseWithEntries=StandardRelease&{entries?:StandardCombinationEntryProduct[]}
+const stateView=(r:StandardReleaseWithEntries)=>({id:r.id,state:r.state,version:r.version,approvedBy:r.approved_by,approvedAt:r.approved_at,latestTrial:r.latest_trial,blockers:r.blockers,combinationHash:r.combination_hash,...(r.entries?{entries:r.entries}:{}),versions:Object.fromEntries(Object.entries(r.snapshot.parts).map(([axis,p])=>[axis,{version:p.version,hash:p.hash}]))})
 async function partsFor(db:Db,key:string){
  const rows=await db.$queryRaw<Array<{axis:Axis;version:string;content_hash:string;payload:unknown;source_version:string;reference:Part['reference']}>>`SELECT * FROM survey_standard_versions WHERE tool_key=${key} ORDER BY created_at DESC LIMIT 300`
  return [...new Map([...registeredParts(key),...rows.map(r=>({axis:r.axis,version:r.version,hash:r.content_hash,payload:r.payload,sourceVersion:r.source_version,reference:r.reference}))].map(p=>[p.axis+':'+p.hash,p])).values()]
@@ -61,37 +63,58 @@ export async function previewStandardTriplet(db:Db,actor:string,selection:Select
  triplet.reference=toolReference('SCALE',selection.toolKey,{...triplet.reference.metadata,originalScaleRecord:scale},applications,publications)
  return triplet
 }
-export async function standardTripletCatalog(actor:string,page=1,filters:CatalogDiscoveryFilters={}){
+type StandardCatalogFilters=CatalogDiscoveryFilters&{exactToolKey?:string;exactInstrumentVersion?:string}
+export async function standardTripletCatalog(actor:string,page=1,filters:StandardCatalogFilters={}){
  await assertStandardSystem(prisma,actor)
  const all=listScaleInstrumentSources()
- const imported=await prisma.$queryRaw<Array<{tool_key:string;instrument_version:string;title:string;combination_hash:string;versions:Array<{axis:Axis;version:string;hash:string}>;blockers:string[];metadata:{catalog?:{construct?:Parameters<typeof catalogClassificationTags>[0];population?:NonNullable<Parameters<typeof catalogClassificationTags>[1]>['population']};instruction?:{language:string}}}>>`SELECT DISTINCT ON(tool_key,snapshot->>'instrumentVersion')
-  tool_key,snapshot->>'instrumentVersion' AS instrument_version,snapshot->>'title' AS title,combination_hash,blockers,
+ const exact=filters.exactToolKey&&filters.exactInstrumentVersion
+ const importedFlag=Prisma.sql`snapshot#>>'{parts,CONTENT,reference,metadata,databaseSource,kind}'='DB_IMPORTED'`
+ const stored=await prisma.$queryRaw<Array<{tool_key:string;instrument_version:string;title:string;combination_hash:string;versions:Array<{axis:Axis;version:string;hash:string}>;blockers:string[];imported:boolean;metadata:{catalog?:{construct?:Parameters<typeof catalogClassificationTags>[0];population?:NonNullable<Parameters<typeof catalogClassificationTags>[1]>['population']};instruction?:{language:string}}}>>(Prisma.sql`SELECT DISTINCT ON(tool_key,snapshot->>'instrumentVersion',COALESCE(${importedFlag},false))
+  tool_key,snapshot->>'instrumentVersion' AS instrument_version,snapshot->>'title' AS title,combination_hash,blockers,COALESCE(${importedFlag},false) AS imported,
   jsonb_build_array(jsonb_build_object('axis','CONTENT','version',snapshot#>>'{parts,CONTENT,version}','hash',snapshot#>>'{parts,CONTENT,hash}'),
    jsonb_build_object('axis','PARAMETERS','version',snapshot#>>'{parts,PARAMETERS,version}','hash',snapshot#>>'{parts,PARAMETERS,hash}'),
    jsonb_build_object('axis','REPORT','version',snapshot#>>'{parts,REPORT,version}','hash',snapshot#>>'{parts,REPORT,hash}')) AS versions,
   snapshot#>'{parts,CONTENT,reference,metadata}' AS metadata FROM survey_standard_releases
-  WHERE snapshot#>>'{parts,CONTENT,reference,metadata,databaseSource,kind}'='DB_IMPORTED' ORDER BY tool_key,snapshot->>'instrumentVersion',created_at DESC,id DESC`
- const entries=[...all.map(source=>({key:source.identity.instrumentKey,version:source.identity.instrumentVersion,title:source.catalog.identity.canonicalName,source,imported:null as typeof imported[number]|null,
-  tags:scaleSourceClassificationTags(source)})),...imported.map(row=>({key:row.tool_key,version:row.instrument_version,title:row.title,source:null,imported:row,
-   tags:catalogClassificationTags(row.metadata.catalog?.construct??{}, {population:row.metadata.catalog?.population,targetLocale:row.metadata.instruction?.language})}))]
+  WHERE ${exact?Prisma.sql`tool_key=${filters.exactToolKey} AND snapshot->>'instrumentVersion'=${filters.exactInstrumentVersion}`:importedFlag}
+  ORDER BY tool_key,snapshot->>'instrumentVersion',COALESCE(${importedFlag},false),created_at DESC,id DESC`)
+ const historical=stored.filter(row=>row.imported||!getScaleInstrumentSource(row.tool_key,row.instrument_version))
+ if(exact&&historical.some(row=>row.imported)&&(
+  getScaleInstrumentSource(filters.exactToolKey!,filters.exactInstrumentVersion!)||historical.some(row=>!row.imported)
+ ))fail(409,'此题本版本同时存在代码来源和导入来源，请核对精确来源身份')
+ const entries=[...all.map(source=>({key:source.identity.instrumentKey,version:source.identity.instrumentVersion,title:source.catalog.identity.canonicalName,source,stored:null as typeof historical[number]|null,
+  tags:scaleSourceClassificationTags(source)})),...historical.map(row=>({key:row.tool_key,version:row.instrument_version,title:row.title,source:null,stored:row,
+   tags:catalogClassificationTags(row.metadata?.catalog?.construct??{}, {population:row.metadata?.catalog?.population,targetLocale:row.metadata?.instruction?.language})}))]
  const tagFacets=catalogTagFacets(entries.map(e=>e.tags))
- const sources=entries.filter(e=>matchesCatalogDiscovery([e.title,e.key,e.version,e.source?.catalog.identity.instrumentFamily??'',e.source?.catalog.construct.constructDefinition??''],e.tags,filters))
+ const sources=entries.filter(e=>(!filters.exactToolKey||e.key===filters.exactToolKey)
+  &&(!filters.exactInstrumentVersion||e.version===filters.exactInstrumentVersion)&&matchesCatalogDiscovery([e.title,e.key,e.version,e.source?.catalog.identity.instrumentFamily??'',e.source?.catalog.construct.constructDefinition??''],e.tags,filters))
   .sort((a,b)=>(a.key+':'+a.version).localeCompare(b.key+':'+b.version))
- const selected=sources.slice((page-1)*25,page*25),keys=selected.map(s=>s.key)
- const states=keys.length?await prisma.$queryRaw<StandardRelease[]>(Prisma.sql`SELECT * FROM survey_standard_releases WHERE tool_key IN (${Prisma.join(keys)}) ORDER BY created_at DESC`):[]
+ const selected=sources.slice((page-1)*25,page*25)
+ const entryProducts=standardReleaseEntryProducts('r')
+ const states=selected.length?await prisma.$queryRaw<StandardReleaseWithEntries[]>(Prisma.sql`SELECT r.*,${entryProducts.entries} AS entries
+  FROM survey_standard_releases r ${entryProducts.joins}
+  WHERE (r.tool_key,r.snapshot->>'instrumentVersion') IN (${Prisma.join(selected.map(s=>Prisma.sql`(${s.key},${s.version})`))}) ORDER BY r.created_at DESC,r.id DESC`):[]
  return {page,hasMore:page*25<sources.length,tagFacets,list:selected.map(s=>{
-  if(s.imported)return {toolKey:s.key,instrumentVersion:s.version,title:s.title,versions:s.imported.versions,combinationHash:s.imported.combination_hash,blockers:s.imported.blockers,releases:states.filter(r=>r.tool_key===s.key).map(stateView),tags:s.tags.map(t=>t.id),classificationTags:s.tags}
+  const releases=states.filter(r=>r.tool_key===s.key&&r.snapshot.instrumentVersion===s.version
+   &&(r.snapshot.parts.CONTENT.reference.metadata.databaseSource!==undefined)===Boolean(s.stored?.imported)).map(stateView)
+  if(s.stored)return {toolKey:s.key,instrumentVersion:s.version,title:s.title,versions:s.stored.versions,combinationHash:s.stored.combination_hash,blockers:s.stored.blockers,releases,tags:s.tags.map(t=>t.id),classificationTags:s.tags}
   const parts=sourceParts(s.key,s.version),p=Object.fromEntries(parts.map(p=>[p.axis,p])) as Record<Axis,Part>
   let candidate:Triplet|undefined,blockers:string[]=[]
   try{if(parts.length===3)candidate=composeTriplet(s.key,p);else blockers=['尚缺完整的内容、参数与报告版本，当前只有目录资料']}catch(e){blockers=[e instanceof Error?e.message:'版本结构不完整']}
-  return {toolKey:s.key,instrumentVersion:s.version,title:s.title,versions:parts.map(p=>({axis:p.axis,version:p.version,hash:p.hash})),combinationHash:candidate?.combinationHash??null,blockers:[...blockers,...(candidate?.blockers??[])],releases:states.filter(r=>r.tool_key===s.key).map(stateView),tags:s.source!.catalog.construct.constructOverlapTags,classificationTags:s.tags}
+  return {toolKey:s.key,instrumentVersion:s.version,title:s.title,versions:parts.map(p=>({axis:p.axis,version:p.version,hash:p.hash})),combinationHash:candidate?.combinationHash??null,blockers:[...blockers,...(candidate?.blockers??[])],releases,tags:s.source!.catalog.construct.constructOverlapTags,classificationTags:s.tags}
  })}
 }
 export async function standardTripletDetail(actor:string,key:string,version:string){
  await assertStandardSystem(prisma,actor)
  const available=await partsFor(prisma,key)
- const history=await prisma.$queryRaw<StandardRelease[]>`SELECT * FROM survey_standard_releases WHERE tool_key=${key} ORDER BY created_at DESC LIMIT 50`
- const registered=sourceParts(key,version),stored=history.find(r=>r.snapshot.instrumentVersion===version)
+ const entryProducts=standardReleaseEntryProducts('r')
+ const importedFlag=Prisma.sql`COALESCE(r.snapshot#>>'{parts,CONTENT,reference,metadata,databaseSource,kind}'='DB_IMPORTED',false)`
+ const history=await prisma.$queryRaw<Array<StandardReleaseWithEntries&{hasImported:boolean;hasCodePackage:boolean}>>(Prisma.sql`SELECT r.*,${entryProducts.entries} AS entries,
+  bool_or(${importedFlag}) OVER () AS "hasImported",bool_or(NOT ${importedFlag}) OVER () AS "hasCodePackage"
+  FROM survey_standard_releases r ${entryProducts.joins}
+  WHERE r.tool_key=${key} AND r.snapshot->>'instrumentVersion'=${version} ORDER BY r.created_at DESC,r.id DESC LIMIT 50`)
+ const stored=history[0]
+ if(stored?.hasImported&&(stored.hasCodePackage||getScaleInstrumentSource(key,version)))fail(409,'此题本版本同时存在代码来源和导入来源，请核对精确来源身份')
+ const registered=sourceParts(key,version)
  // Historical details use the approved snapshot; a new preview checks current sources.
  const defaults=stored?Object.values(stored.snapshot.parts):registered
  const selection=Object.fromEntries(defaults.map(p=>[p.axis,p.hash])) as Omit<Selection,'toolKey'>

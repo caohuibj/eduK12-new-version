@@ -27,7 +27,7 @@ const catalogQuery = productQuery.extend({
   tag: toolTagInput.optional(),
   page: z.coerce.number().int().min(1).max(10000).default(1),
 }).strict()
-const matchQuery = productQuery.extend({ tag: toolTagInput }).strict()
+const matchQuery = catalogQuery.omit({ page: true }).extend({ tag: toolTagInput })
 const changeInput = productQuery.extend({
   toolKey: toolLicenseKeySchema,
   ...toolTagChangeFields
@@ -64,7 +64,7 @@ export async function listToolCatalogTags(raw: unknown) {
 
 export async function listTaggedLicenseTools(raw: unknown) {
   const input = matchQuery.parse(raw)
-  const rows = await readTaggedRows({ ...input, q: '', page: 1 }, maxCatalogRows+1)
+  const rows = await readTaggedRows({ ...input, page: 1 }, maxCatalogRows+1)
   if (rows.length>maxCatalogRows) throw new AdminPermissionError(409,'该标签匹配超过 2000 项工具，请缩小工具范围')
   return { list: rows.map(taggedTool) }
 }

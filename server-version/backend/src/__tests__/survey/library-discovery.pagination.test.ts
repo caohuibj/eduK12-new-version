@@ -11,6 +11,8 @@ vi.mock('../../modules/measurement-content/repository', () => ({ getContentRelea
 vi.mock('../../modules/survey/final.compute', () => ({ computeSurveyFinal: vi.fn() }))
 
 import { standardTripletCatalog } from '../../modules/survey/standard-triplet.service'
+import { readStandardCatalogIndex } from '../../modules/survey/standard-catalog-index'
+import { prisma } from '../../config/database'
 import { surveyLibraryCatalog } from '../../modules/survey/library-admin.service'
 import { listScaleInstrumentSources } from '../../modules/scale/onboarding/instrument-registry'
 import { buildUnifiedScaleLibraryReadModel } from '../../modules/scale/library/catalog-only-read-model'
@@ -64,6 +66,36 @@ describe('server-wide discovery before public-catalog pagination', () => {
     expect(result.tagFacets.subject.map(tag => tag.id).sort()).toEqual([
       'biology', 'chemistry', 'chinese', 'english', 'mathematics', 'physics', 'subject:science',
     ])
+  })
+  it('filters by the exact tool and C before pagination', async () => {
+    const filters = { keyword: '学生', exactToolKey: 'value_cost_mathematics_zh_cn', exactInstrumentVersion: '1.0.0' }
+    const result = await standardTripletCatalog('system', 1, filters)
+    expect(result.list.map(row => [row.toolKey, row.instrumentVersion])).toEqual([['value_cost_mathematics_zh_cn', '1.0.0']])
+    expect(result.hasMore).toBe(false)
+    expect((await standardTripletCatalog('system', 1, { ...filters, exactInstrumentVersion: 'different-C' })).list).toEqual([])
+  })
+  it('keeps unmapped database identities and separates a source-kind collision', async () => {
+    const toolKey = 'value_cost_mathematics_zh_cn'
+    const native = { toolKey, instrumentVersion: '1.0.0', title: 'Synthetic import', sourceKind: 'DB_IMPORTED',
+      nativeStatus: 'DRAFT', nativeVisibility: 'HIDDEN', locale: 'zh-CN', tagIds: ['academic_self_concept'] }
+    const release = { toolKey, instrumentVersion: '1.0.0', title: 'Imported C', sourceKind: 'DB_IMPORTED',
+      id: 'synthetic-release', state: 'ONLINE', combinationHash: 'synthetic-hash', entries: ['TRAINING'],
+      versions: { CONTENT: '1.0.0:1.0.0', PARAMETERS: 'none-v1', REPORT: 'none-v1' },
+      locale: 'zh-CN', tagIds: ['value_cost'], primaryDomain: 'MOTIVATION', respondentTypes: ['SELF'],
+      minAge: null, maxAge: null, minGrade: null, maxGrade: null, family: null, construct: null, abbreviation: null }
+    mocks.query.mockResolvedValueOnce([{ native: [native, { ...native, toolKey: 'unmapped-import' }], releases: [release] }])
+    const { list } = await readStandardCatalogIndex(prisma)
+    const pair = list.filter(row => row.toolKey === toolKey && row.instrumentVersion === '1.0.0')
+    expect(pair).toEqual([
+      expect.objectContaining({ sourceKind: 'CODE_PACKAGE', identityConflict: true, governanceAvailable: false, releases: [] }),
+      expect.objectContaining({ sourceKind: 'DB_IMPORTED', identityConflict: true, governanceAvailable: false,
+        legacySearchTerms: expect.arrayContaining(['academic_self_concept', '学科自我概念', 'value_cost']),
+        releases: [expect.objectContaining({ id: 'synthetic-release', entries: ['TRAINING'] })] }),
+    ])
+    expect(list.find(row => row.toolKey === 'unmapped-import')).toMatchObject({
+      sourceKind: 'DB_IMPORTED', nativeStatus: 'DRAFT', governanceAvailable: false, releases: [],
+    })
+    expect(mocks.query).toHaveBeenCalledTimes(1)
   })
   it('paginates every source-declared student standard version without duplicates or missing versions', async () => {
     expect(studentVersions.length).toBeGreaterThan(25)

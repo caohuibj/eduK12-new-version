@@ -15,6 +15,7 @@ const productSchema=toolLicenseProductSchema
 const pageSchema=z.object({q:z.string().trim().max(160).default(''),page:z.number().int().min(1).max(10000).default(1)}).strict()
 const subjectId=z.string().guid()
 const toolPageSchema=pageSchema.extend({key:toolLicenseKeySchema.optional()})
+const toolFiltersSchema=toolPageSchema.omit({page:true})
 const PAGE_SIZE=25
 function parse<T>(schema:z.ZodType<T>,raw:unknown):T{
  const result=schema.safeParse(raw)
@@ -163,16 +164,21 @@ async function toolRows(db:Db,product:ToolLicenseProduct,condition:Prisma.Sql,li
  return db.$queryRaw<LicenseTool[]>(Prisma.sql`SELECT key,name,family FROM (${licenseToolDirectorySql(product)}) eligible
   WHERE ${condition} ORDER BY key COLLATE "C" LIMIT ${limit} OFFSET ${offset}`)
 }
-export async function listLicenseTools(db:Db,rawProduct:ToolLicenseProduct,raw:{q?:string;page?:number;key?:string}={}){
+function toolCondition({q,key}:z.output<typeof toolFiltersSchema>){
+ if(key)return Prisma.sql`key=${key}`
+ if(!q)return Prisma.sql`TRUE`
+ return Prisma.sql`strpos(lower(name),lower(${q}))>0 OR strpos(lower(key),lower(${q}))>0`
+}
+export async function listLicenseTools(db:Db,rawProduct:ToolLicenseProduct,raw:z.input<typeof toolPageSchema>={}){
  const product=parse(productSchema,rawProduct),input=parse(toolPageSchema,raw)
- const condition=input.key?Prisma.sql`key=${input.key}`:Prisma.sql`${input.q}='' OR strpos(lower(name),lower(${input.q}))>0 OR strpos(lower(key),lower(${input.q}))>0`
- const rows=await toolRows(db,product,condition,PAGE_SIZE+1,(input.page-1)*PAGE_SIZE)
+ const rows=await toolRows(db,product,toolCondition(input),PAGE_SIZE+1,(input.page-1)*PAGE_SIZE)
  return {list:rows.slice(0,PAGE_SIZE),hasMore:rows.length>PAGE_SIZE}
 }
-export async function listCurrentLicenseSet(db:Db,product:ToolLicenseProduct){
+export async function listCurrentLicenseSet(db:Db,rawProduct:ToolLicenseProduct,raw:z.input<typeof toolFiltersSchema>={}){
+ const product=parse(productSchema,rawProduct),input=parse(toolFiltersSchema,raw)
  const max=2000
- const list=await toolRows(db,product,Prisma.sql`TRUE`,max+1)
- if(list.length>max)throw new AdminPermissionError(409,'当前入口工具超过 2000 项，请按工具范围分批选择')
+ const list=await toolRows(db,product,toolCondition(input),max+1)
+ if(list.length>max)throw new AdminPermissionError(409,'当前筛选匹配超过 2000 项工具，请缩小工具范围')
  return {list}
 }
 export async function requireLicenseTools(db:Db,rawProduct:ToolLicenseProduct,rawKeys:readonly string[]){

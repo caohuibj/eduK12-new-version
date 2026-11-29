@@ -76,6 +76,14 @@ describe('source-scoped metadata pages',()=>{
    expect(second.list[0]).toMatchObject({ref:{sourceId:'survey-standard:b',sourceVersion:'b'.repeat(64)},available:true})
    expect(second.hasMore).toBe(false);expect(empty.list).toEqual([])
    expect(database.$queryRaw).toHaveBeenCalledTimes(3);expect(database.scale.findMany).not.toHaveBeenCalled()
+   const target={toolKey:'selected-b',releaseId:'b'}
+   const linked=await listCatalogSources({actorUserId:'admin',kind:'SCALE',page:3,discovery:{keyword:'older directory filter'},standardTarget:target},database as never)
+   expect(linked).toMatchObject({page:1,hasMore:false,list:[{ref:{sourceId:'survey-standard:b',sourceVersion:'b'.repeat(64)},available:true}]})
+   expect((await listCatalogSources({actorUserId:'admin',kind:'SCALE',standardTarget:{...target,toolKey:'selected-a'}},database as never)).list).toEqual([])
+   expect((await listCatalogSources({actorUserId:'admin',kind:'SCALE',standardTarget:{toolKey:'selected-b'}},database as never)).list)
+    .toMatchObject([{ref:{sourceId:'survey-standard:b',sourceVersion:'b'.repeat(64)},available:true}])
+   expect((await listCatalogSources({actorUserId:'admin',kind:'SCALE',standardTarget:{toolKey:'unapproved-import',releaseId:'raw-import'}},database as never)).list).toEqual([])
+   expect(database.scale.findMany).not.toHaveBeenCalled()
   })
  })
  it('preserves the original teacher/admin Scale visibility while matching before paging',async()=>{

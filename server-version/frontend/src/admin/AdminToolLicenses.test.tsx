@@ -35,6 +35,55 @@ it('queries status and type on the server and adds tools outside the current cat
  expect(client.get).toHaveBeenCalledWith(base+'/current-tools?product=SCHOOL')
  expect(client.post).not.toHaveBeenCalled()
 })
+it.each([false,true])('uses submitted keywords for cross-page selection with tag=%s',async tagged=>{
+ const catalog='/admin/tool-catalog-tags'
+ const matchPath=tagged?catalog+'/matches':base+'/current-tools'
+ const matching={key:'SCALE:match-next',name:'匹配词 · 其他页',family:'SCALE'}
+ const unrelated={key:'FORM:unrelated',name:'未匹配的表单',family:'FORM'}
+ client.get.mockImplementation(async(path:string)=>{
+  const url=new URL(path,'http://local.test')
+  if(url.pathname===catalog+'/labels')return reply({availableTags:['学期重点']})
+  if(url.pathname===matchPath)return reply({list:url.searchParams.get('q')==='匹配词'&&(!tagged||url.searchParams.get('tag')==='学期重点')
+   ?[scale,matching,matching]:[scale,matching,unrelated]})
+  if(url.pathname===catalog||url.pathname===base+'/tools')return reply({list:[scale],hasMore:true})
+  return read(path)
+ })
+ renderLicenses()
+ const region=within(screen.getByRole('region',{name:'查找许可工具'}))
+ if(tagged){
+  const tags=region.getByText('按标签筛选工具').closest('details')!
+  tags.open=true;fireEvent(tags,new Event('toggle'))
+  await region.findByRole('option',{name:'学期重点'})
+  fireEvent.change(region.getByRole('combobox',{name:'工具标签'}),{target:{value:'学期重点'}})
+ }
+ const tool=await region.findByRole('checkbox',{name:scale.name+' 量表'})
+ fireEvent.click(tool)
+ fireEvent.change(screen.getByRole('searchbox',{name:'搜索许可工具'}),{target:{value:'  匹配词  '}})
+ expect(region.getByRole('button',{name:tagged?'加入该标签下全部可授权工具':'加入本入口全部可授权工具'})).toBeDisabled()
+ expect(region.getByRole('button',{name:'选择当前页全部工具'})).toBeDisabled()
+ fireEvent.click(region.getByRole('button',{name:'搜索工具'}))
+ fireEvent.click(region.getByRole('button',{name:'加入全部匹配工具'}))
+ expect(await screen.findByLabelText('额度 · '+matching.name)).toBeVisible()
+ expect(screen.getAllByLabelText('额度 · '+scale.name)).toHaveLength(1)
+ expect(screen.queryByLabelText('额度 · '+unrelated.name)).not.toBeInTheDocument()
+ expect(client.get).toHaveBeenCalledWith(matchPath+'?'+new URLSearchParams({
+  product:'SCHOOL',q:'匹配词',...(tagged?{tag:'学期重点'}:{}),
+ }))
+ expect(client.post).not.toHaveBeenCalled()
+})
+it('keeps all-selection inside the stable tool identity brought in by a details link',async()=>{
+ const key='SCALE:fixture'
+ client.get.mockImplementation(async(path:string)=>{
+  const url=new URL(path,'http://local.test')
+  if(url.pathname===base+'/current-tools')return reply({list:url.searchParams.get('key')===key?[{...scale,key}]:[scale,form]})
+  return read(path)
+ })
+ render(<MemoryRouter><AdminToolLicenses actorId="system" focus={{product:'SCHOOL',toolKey:key}}/></MemoryRouter>)
+ fireEvent.click(await screen.findByRole('button',{name:'加入当前工具'}))
+ expect(await screen.findByLabelText('额度 · '+scale.name)).toBeVisible()
+ expect(screen.queryByLabelText('额度 · '+form.name)).not.toBeInTheDocument()
+ expect(client.get).toHaveBeenCalledWith(base+'/current-tools?'+new URLSearchParams({product:'SCHOOL',key}))
+})
 async function choose(){
  fireEvent.click(await screen.findByRole('button',{name:'选择 '+subject.label}))
  fireEvent.click(screen.getByRole('checkbox',{name:scale.name+' 量表'}))

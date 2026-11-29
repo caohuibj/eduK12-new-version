@@ -13,6 +13,8 @@ import {
 import { createToolLicenseBatch, previewToolLicenseBatch } from './batch'
 import { isExpandedToolLicensingEnabled, isToolLicensingEnabled } from './runtime'
 
+const toolLicenseToolMatchQuery = toolLicenseToolDirectoryQuery.omit({ page: true })
+
 const expandedFamilies = {
   SCHOOL: ['SCALE', 'FORM', 'COGNITIVE', 'SJT', 'BUNDLE'],
   TEACHER: ['SCALE', 'FORM', 'COGNITIVE', 'SJT', 'BUNDLE'],
@@ -48,8 +50,8 @@ toolLicensesRouter.get('/tools', handler(req => {
   return listLicenseTools(prisma, product, query)
 }))
 toolLicensesRouter.get('/current-tools', handler(req => {
-  const { product } = z.object({ product: toolLicenseProductSchema }).strict().parse(req.query)
-  return listCurrentLicenseSet(prisma, product)
+  const { product, ...filters } = toolLicenseToolMatchQuery.parse(req.query)
+  return listCurrentLicenseSet(prisma, product, filters)
 }))
 toolLicensesRouter.get('/', handler(async req => {
   const enforcedProducts = toolLicenseProductSchema.options.filter(isToolLicensingEnabled)
