@@ -10,10 +10,9 @@ import { getCognitiveConstruct, getCognitiveDomain } from '../library/taxonomy'
 import { reportMetaSchema } from '../schemas/report-meta'
 import { getCognitiveRegistryEntry } from '../cognitive.registry'
 import { isCognitiveNewAdmissionEnabled } from '../product-eligibility'
-import { cognitiveInstallSelectionSchema, planCognitiveConfigInstall, installCognitiveConfigs, type CognitiveInstallRow } from './install'
+import { cognitiveInstallSelectionSchema, readCognitiveInstallCatalog, planCognitiveConfigInstall, installCognitiveConfigs, type CognitiveInstallRow } from './install'
 import {
   listCognitiveDraftInstallCandidates, pendingCognitiveInstallCandidates, sameCognitiveInstallIdentity,
-  type CognitiveInstallIdentity,
 } from './admin-catalog'
 
 /** Mounted under the existing authenticated SYSTEM_ADMIN permissions router.
@@ -23,7 +22,8 @@ cognitiveIntakeAdminRouter.use((_req, res, next) => { res.setHeader('Cache-Contr
 
 function registeredSelection(raw: unknown) {
   const selection = cognitiveInstallSelectionSchema.parse(raw)
-  if (selection.items.some(item => !listCognitiveDraftInstallCandidates().some(candidate => sameCognitiveInstallIdentity(candidate, item)))) {
+  const candidates = listCognitiveDraftInstallCandidates()
+  if (selection.items.some(item => !candidates.some(candidate => sameCognitiveInstallIdentity(candidate, item)))) {
     throw BAD_REQUEST('只能选择当前代码登记的推荐草稿精确版本；未登记或其他版本不能入库')
   }
   return selection
@@ -41,9 +41,9 @@ const handle = (work: (req: Request) => Promise<unknown>) => async (req: Request
   }
 }
 
-function intakeRow(candidate: CognitiveInstallIdentity, plan: CognitiveInstallRow, report: unknown, existingName?: string) {
-  const entry = getCognitiveRegistryEntry(candidate.testType, candidate.engineVersion, candidate.scoringVersion)
-  const mapping = resolveNativeTaxonomy(candidate.testType, candidate.engineVersion, candidate.scoringVersion)
+function intakeRow(plan: CognitiveInstallRow, report: unknown, configName?: string) {
+  const entry = getCognitiveRegistryEntry(plan.testType, plan.engineVersion, plan.scoringVersion)
+  const mapping = resolveNativeTaxonomy(plan.testType, plan.engineVersion, plan.scoringVersion)
   const construct = mapping && getCognitiveConstruct(mapping.primary)
   const domain = mapping && getCognitiveDomain(mapping.primary.split('.')[0])
   const taxonomy = mapping && construct && domain ? {
@@ -53,12 +53,13 @@ function intakeRow(candidate: CognitiveInstallIdentity, plan: CognitiveInstallRo
   } : undefined
   const selectedReport = reportMetaSchema.safeParse(report)
   return {
-    ...candidate,
+    testType: plan.testType, configVersion: plan.configVersion,
+    engineVersion: plan.engineVersion, scoringVersion: plan.scoringVersion,
     taxonomy,
-    name: entry?.name ?? existingName ?? candidate.testType,
+    name: configName ?? entry?.name ?? plan.testType,
     reportVersion: selectedReport.success ? selectedReport.data.reportVersion : entry?.reportDefinitionVersion ?? null,
     profiles: Object.values(entry?.profiles ?? {}).map(profile => {
-      const exact = resolveNativeTaxonomy(candidate.testType, candidate.engineVersion, candidate.scoringVersion, candidate.configVersion, profile.profile)
+      const exact = resolveNativeTaxonomy(plan.testType, plan.engineVersion, plan.scoringVersion, plan.configVersion, profile.profile)
       const classification = exact && exact !== mapping
         ? [exact.primary, ...exact.secondary].map(key => getCognitiveConstruct(key)!.label).join('、')
         : undefined
@@ -70,15 +71,14 @@ function intakeRow(candidate: CognitiveInstallIdentity, plan: CognitiveInstallRo
 }
 
 cognitiveIntakeAdminRouter.get('/', handle(async req => {
-  const items = listCognitiveDraftInstallCandidates()
   const enabled = isCognitiveNewAdmissionEnabled()
   // A paused module remains readable; do not invent a database lifecycle state.
-  const rows: CognitiveInstallRow[] = !items.length ? [] : enabled
-    ? (await planCognitiveConfigInstall(prisma, { schemaVersion: 1, items }, req.user!.userId)).rows
-    : items.map(item => ({ ...item, action: 'BLOCKED', reasons: ['认知模块当前暂停新入库；本次未读取已有配置状态'] }))
-  const registered = items.map((candidate, index) => {
-    const seed = cognitiveSeeds.find(item => sameCognitiveInstallIdentity(item, candidate))
-    return intakeRow(candidate, rows[index], seed?.config.report, seed?.name)
+  const rows: CognitiveInstallRow[] = enabled
+    ? await readCognitiveInstallCatalog(prisma, req.user!.userId)
+    : listCognitiveDraftInstallCandidates().map(item => ({ ...item, action: 'BLOCKED', reasons: ['认知模块当前暂停新入库；本次未读取已有配置状态'] }))
+  const registered = rows.map(row => {
+    const seed = cognitiveSeeds.find(item => sameCognitiveInstallIdentity(item, row))
+    return intakeRow(row, seed?.config.report, seed?.name)
   })
 
   // Published seeds have no intake operation, but their installed versions need
@@ -99,7 +99,7 @@ cognitiveIntakeAdminRouter.get('/', handle(async req => {
     })
     for (const { id, config, name, ...candidate } of published) {
       const report = typeof config === 'object' && config && !Array.isArray(config) ? config.report : undefined
-      registered.push(intakeRow(candidate, { ...candidate, configId: id, status: 'PUBLISHED', action: 'ALREADY_PRESENT', reasons: [] }, report, name))
+      registered.push(intakeRow({ ...candidate, configId: id, status: 'PUBLISHED', action: 'ALREADY_PRESENT', reasons: [] }, report, name))
     }
   }
   return {

@@ -1,0 +1,10 @@
+.sentence-fluency { max-width: 42rem; margin: 0 auto; padding: 1rem; color: #172438; }
+.sentence-fluency-progress { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; color: #465569; }
+.sentence-fluency-text { min-height: 5rem; margin: 1.7rem 0; font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 600; line-height: 1.85; overflow-wrap: anywhere; }
+.sentence-fluency-choices { display: flex; flex-wrap: wrap; gap: .7rem; }
+.sentence-fluency button { min-height: 44px; padding: .5rem 1rem; border: 1px solid #24568b; border-radius: .5rem; background: #24568b; color: white; font: inherit; }
+.sentence-fluency button:focus-visible { outline: 3px solid #9b4d00; outline-offset: 3px; }
+.sentence-fluency button.sentence-fluency-skip, .sentence-fluency button.sentence-fluency-secondary { background: white; color: #24568b; }
+.sentence-fluency-keys { color: #465569; margin-top: .75rem; font-size: .9rem; }
+.sentence-fluency h2 { font-size: 1.4rem; font-weight: 650; }
+.sentence-fluency p + button { margin-top: 1rem; }

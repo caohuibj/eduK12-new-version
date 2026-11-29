@@ -91,7 +91,14 @@ describe('cognitive tests catalog', () => {
       'memory/1.0.0/1.0.0',
       'stroop/1.0.0/1.0.0',
     ]))
-    expect(catalog.list.every((row) => row.profiles.length === 3)).toBe(true)
+    for (const row of catalog.list) {
+      const entry = getCognitiveRegistryEntry(row.testType, row.engineVersion, row.scoringVersion)
+      expect(entry).toBeDefined()
+      expect(row.profiles.map(profile => profile.profile).sort()).toEqual(Object.keys(entry!.profiles).sort())
+    }
+    const enumeration = catalog.list.find(row => row.testType === 'enumeration' && row.engineVersion === '1.0.0')
+    expect(enumeration?.profiles.map(profile => profile.profile).sort()).toEqual(['experience', 'research'])
+    expect(reactionEntry().profiles).toHaveProperty('standard')
   })
 
   it('returns a precise version when engine and scoring are supplied', () => {

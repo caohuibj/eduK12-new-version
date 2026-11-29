@@ -1,0 +1,276 @@
+{
+  "practice": [
+    {
+      "id": "practice-rime",
+      "condition": "rime",
+      "tokens": [
+        "la1",
+        "sha1",
+        "gu1"
+      ]
+    },
+    {
+      "id": "practice-tone",
+      "condition": "tone",
+      "tokens": [
+        "mi3",
+        "gao1",
+        "shu1"
+      ]
+    },
+    {
+      "id": "practice-onset",
+      "condition": "onset",
+      "tokens": [
+        "mi3",
+        "gu3",
+        "ma3"
+      ]
+    }
+  ],
+  "formal": [
+    {
+      "id": "rime-01",
+      "condition": "rime",
+      "tokens": [
+        "di1",
+        "ma1",
+        "fa1"
+      ]
+    },
+    {
+      "id": "rime-02",
+      "condition": "rime",
+      "tokens": [
+        "mi3",
+        "gu3",
+        "li3"
+      ]
+    },
+    {
+      "id": "rime-03",
+      "condition": "rime",
+      "tokens": [
+        "gu3",
+        "tu3",
+        "bai3"
+      ]
+    },
+    {
+      "id": "rime-04",
+      "condition": "rime",
+      "tokens": [
+        "mi1",
+        "bao1",
+        "dao1"
+      ]
+    },
+    {
+      "id": "rime-05",
+      "condition": "rime",
+      "tokens": [
+        "pan2",
+        "he2",
+        "lan2"
+      ]
+    },
+    {
+      "id": "rime-06",
+      "condition": "rime",
+      "tokens": [
+        "bei4",
+        "mei4",
+        "lu4"
+      ]
+    },
+    {
+      "id": "rime-07",
+      "condition": "rime",
+      "tokens": [
+        "pai2",
+        "hong2",
+        "long2"
+      ]
+    },
+    {
+      "id": "rime-08",
+      "condition": "rime",
+      "tokens": [
+        "gang1",
+        "shu1",
+        "tang1"
+      ]
+    },
+    {
+      "id": "rime-09",
+      "condition": "rime",
+      "tokens": [
+        "kou3",
+        "shou3",
+        "bi3"
+      ]
+    },
+    {
+      "id": "tone-01",
+      "condition": "tone",
+      "tokens": [
+        "ma1",
+        "bao4",
+        "gu1"
+      ]
+    },
+    {
+      "id": "tone-02",
+      "condition": "tone",
+      "tokens": [
+        "li2",
+        "tang2",
+        "ke4"
+      ]
+    },
+    {
+      "id": "tone-03",
+      "condition": "tone",
+      "tokens": [
+        "mao1",
+        "bi3",
+        "gu3"
+      ]
+    },
+    {
+      "id": "tone-04",
+      "condition": "tone",
+      "tokens": [
+        "tu4",
+        "he2",
+        "dai4"
+      ]
+    },
+    {
+      "id": "tone-05",
+      "condition": "tone",
+      "tokens": [
+        "fei1",
+        "gua1",
+        "mi3"
+      ]
+    },
+    {
+      "id": "tone-06",
+      "condition": "tone",
+      "tokens": [
+        "di4",
+        "mei2",
+        "hu2"
+      ]
+    },
+    {
+      "id": "tone-07",
+      "condition": "tone",
+      "tokens": [
+        "bai3",
+        "li2",
+        "tu3"
+      ]
+    },
+    {
+      "id": "tone-08",
+      "condition": "tone",
+      "tokens": [
+        "li4",
+        "ke4",
+        "gu1"
+      ]
+    },
+    {
+      "id": "tone-09",
+      "condition": "tone",
+      "tokens": [
+        "shu1",
+        "lan2",
+        "he2"
+      ]
+    },
+    {
+      "id": "onset-01",
+      "condition": "onset",
+      "tokens": [
+        "ma1",
+        "mi1",
+        "tu1"
+      ]
+    },
+    {
+      "id": "onset-02",
+      "condition": "onset",
+      "tokens": [
+        "gu1",
+        "ba1",
+        "bei1"
+      ]
+    },
+    {
+      "id": "onset-03",
+      "condition": "onset",
+      "tokens": [
+        "li3",
+        "bao3",
+        "lu3"
+      ]
+    },
+    {
+      "id": "onset-04",
+      "condition": "onset",
+      "tokens": [
+        "da4",
+        "di4",
+        "ku4"
+      ]
+    },
+    {
+      "id": "onset-05",
+      "condition": "onset",
+      "tokens": [
+        "mi3",
+        "gu3",
+        "gai3"
+      ]
+    },
+    {
+      "id": "onset-06",
+      "condition": "onset",
+      "tokens": [
+        "ta1",
+        "ge1",
+        "tang1"
+      ]
+    },
+    {
+      "id": "onset-07",
+      "condition": "onset",
+      "tokens": [
+        "ke3",
+        "kou3",
+        "ma3"
+      ]
+    },
+    {
+      "id": "onset-08",
+      "condition": "onset",
+      "tokens": [
+        "li2",
+        "hu2",
+        "he2"
+      ]
+    },
+    {
+      "id": "onset-09",
+      "condition": "onset",
+      "tokens": [
+        "pi2",
+        "lu2",
+        "pan2"
+      ]
+    }
+  ]
+}

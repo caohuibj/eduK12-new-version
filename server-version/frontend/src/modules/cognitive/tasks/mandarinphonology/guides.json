@@ -1,0 +1,20 @@
+{
+  "rime": {
+    "cue": "请听后面",
+    "cuePinyin": "qing3 ting1 hou4 mian4",
+    "feedback": "前两个的结尾一样，发音的时候嘴巴张开。第三个发音的时候，嘴唇是圆的。",
+    "feedbackPinyin": "qian2 liang3 ge4 de5 jie2 wei3 yi2 yang4 ， fa1 yin1 de5 shi2 hou5 zui3 ba5 zhang1 kai1 。 di4 san1 ge4 fa1 yin1 de5 shi2 hou5 ， zui3 chun2 shi4 yuan2 de5"
+  },
+  "tone": {
+    "cue": "请听声调",
+    "cuePinyin": "qing3 ting1 sheng1 diao4",
+    "feedback": "第一个先低后高。后面两个都很平。",
+    "feedbackPinyin": "di4 yi1 ge4 xian1 di1 hou4 gao1 。 hou4 mian4 liang3 ge4 dou1 hen3 ping2"
+  },
+  "onset": {
+    "cue": "请听开头",
+    "cuePinyin": "qing3 ting1 kai1 tou2",
+    "feedback": "第一个和第三个都先闭住嘴唇发音。第二个的开头不同。",
+    "feedbackPinyin": "di4 yi1 ge4 he2 di4 san1 ge4 dou1 xian1 bi4 zhu4 zui3 chun2 fa1 yin1 。 di4 er4 ge4 de5 kai1 tou2 bu4 tong2"
+  }
+}

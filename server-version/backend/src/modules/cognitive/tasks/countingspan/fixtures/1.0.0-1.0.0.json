@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "countingspan",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "The fixed masks were independently computed using integer FNV1a/LCG and Fisher–Yates. The nine hand-scored positions include a miscount remembered exactly, disjoint count/recall omissions, and a recall-only error. All-position processing 7/9 and recall 6/9, paired agreement 6/7.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 3,
+          "stimulusSetVersion": "circle-square-grid-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "counting-span-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "masks": [
+                183,
+                1567,
+                576,
+                2272
+              ],
+              "countAnswers": [
+                6,
+                6,
+                null,
+                4
+              ],
+              "recallAnswers": [
+                6,
+                6,
+                2,
+                null
+              ],
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "masks": [
+                1184,
+                583
+              ],
+              "countAnswers": [
+                3,
+                5
+              ],
+              "recallAnswers": [
+                4,
+                5
+              ],
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "masks": [
+                1456,
+                2370,
+                2064
+              ],
+              "countAnswers": [
+                5,
+                4,
+                2
+              ],
+              "recallAnswers": [
+                5,
+                4,
+                2
+              ],
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "qualityFlags": {
+          "noUsableData": false,
+          "thinCoverage": false,
+          "interruptedSets": false,
+          "countOmissions": true,
+          "recallOmissions": true,
+          "lowCountingAccuracy": true
+        },
+        "metrics": {
+          "countingAccuracy": 0.7777777777777778,
+          "recallPositionAccuracy": 0.6666666666666666,
+          "ownCountRecallAccuracy": 0.8571428571428571,
+          "countCorrect": 7,
+          "recallCorrectPositions": 6,
+          "ownCountMatches": 6,
+          "pairedAnswers": 7,
+          "validSets": 3,
+          "scheduledSets": 3,
+          "validPositions": 9,
+          "countAnswered": 8,
+          "recallAnswered": 8,
+          "countOmissions": 1,
+          "recallOmissions": 1,
+          "interruptedSets": 0
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 3,
+          "stimulusSetVersion": "circle-square-grid-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "counting-span-golden",
+        "trials": []
+      },
+      "expectedError": "Counting span expects 3 sets, got 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 3,
+          "stimulusSetVersion": "circle-square-grid-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "counting-span-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "masks": [
+                183,
+                1567,
+                576,
+                2272
+              ],
+              "countAnswers": [
+                6,
+                6,
+                null,
+                4
+              ],
+              "recallAnswers": [
+                6,
+                6,
+                2,
+                null
+              ],
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expectedError": "Counting span expects 3 sets, got 1"
+    }
+  ]
+}

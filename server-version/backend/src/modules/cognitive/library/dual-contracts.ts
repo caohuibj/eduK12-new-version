@@ -47,6 +47,30 @@ export interface CognitiveResearchCaptureDeclaration {
 }
 
 const SCORING_DECLARATIONS: Record<string, CognitiveScoringContractDeclaration> = {
+  countingspan: {
+    testType: 'countingspan',
+    clientObservedFacts: ['各屏报告的目标数', '按原始位置记录的回忆答案、遗漏和组中断'],
+    runtimeReconstructableFacts: ['冻结组长、各屏图形以及真实目标数', '组次和回忆位置'],
+    serverDerivedFacts: ['计数正确率和按原位置回忆的部分得分', '回忆与先前自报计数的一致性', '各指标可用的组数与位置数'],
+  },
+  mandarinphonology: {
+    testType: 'mandarinphonology',
+    clientObservedFacts: ['逐题选择及缺答', '录音播放完成状态及中断'],
+    runtimeReconstructableFacts: ['冻结音节和正确选项', '韵母、声调和声母条件及相应录音标识'],
+    serverDerivedFacts: ['各语音条件的正确次数、有效分母及正确率', '影响解释的播放与作答情况'],
+  },
+  sentencereadingfluency: {
+    testType: 'sentencereadingfluency',
+    clientObservedFacts: ['在规定时间内看过的题目和顺序', '逐句判断、跳过及时间记录', '结束或中断状态'],
+    runtimeReconstructableFacts: ['分龄句库、真假答案和各句字数', '冻结时间预算及呈现顺序'],
+    serverDerivedFacts: ['正确与错误判断的句数和字数', '经错答校正的每分钟句数与字数', '时限和题库耗尽对解释的影响'],
+  },
+  choicert: {
+    testType: 'choicert',
+    clientObservedFacts: ['呈现与响应的软件计时、所选按键', '输入来源、提前反应、遗漏与中断'],
+    runtimeReconstructableFacts: ['冻结的二选和四选条件、目标和按键映射', '区组顺序和条件内试次'],
+    serverDerivedFacts: ['分条件正确反应时中位数', '各条件正确、错误、遗漏及有效反应次数'],
+  },
   ant: {
     testType: 'ant',
     clientObservedFacts: ['中央箭头的作答方向、输入类型与响应时间戳', '提示与目标的软件呈现时间戳', '提前按键与中断'],
@@ -414,6 +438,26 @@ const COMMON_CURRENT_CAPTURE = [
 ]
 
 const RESEARCH_CAPTURE_DECLARATIONS: Record<string, CognitiveResearchCaptureDeclaration> = {
+  countingspan: {
+    testType: 'countingspan',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '各屏实际目标数、自报数和相同位置的回忆答案'],
+    futureCaptureFacts: ['逐个目标点数的事件粒度记录', '独立观察的复述策略'],
+  },
+  mandarinphonology: {
+    testType: 'mandarinphonology',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '按冻结音频和条件重建的判断记录'],
+    futureCaptureFacts: ['外部设备按事件粒度测得的声学起止时刻', '经校准的声压与背景噪声'],
+  },
+  sentencereadingfluency: {
+    testType: 'sentencereadingfluency',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '分龄题目序列、作答轨迹及限时结束情况'],
+    futureCaptureFacts: ['阅读过程中按事件粒度记录的视线与回视信息'],
+  },
+  choicert: {
+    testType: 'choicert',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '条件、目标、响应与软件记录的反应时间'],
+    futureCaptureFacts: ['外部设备按事件粒度测得的刺激和实际输入时刻'],
+  },
   ant: {
     testType: 'ant',
     currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '按条件重建的提示与目标、实际输入方向和反应时间戳'],

@@ -56,8 +56,12 @@ import { catalog as task53 } from '../tasks/maze/governance'
 import { catalog as task54 } from '../tasks/auditoryrt/governance'
 import { catalog as task55 } from '../tasks/auditorynback/governance'
 import { catalog as task56 } from '../tasks/ant/governance'
-import { catalog as task57 } from '../tasks/enumeration/governance'
-import { catalog as task58 } from '../tasks/perceptual-confidence/governance'
+import { catalog as task57 } from '../tasks/choicert/governance'
+import { catalog as task58 } from '../tasks/countingspan/governance'
+import { catalog as task59 } from '../tasks/enumeration/governance'
+import { catalog as task60 } from '../tasks/mandarinphonology/governance'
+import { catalog as task61 } from '../tasks/perceptual-confidence/governance'
+import { catalog as task62 } from '../tasks/sentencereadingfluency/governance'
 export const cognitiveCatalog = {
   'reaction': task0,
   'memory': task1,
@@ -116,6 +120,10 @@ export const cognitiveCatalog = {
   'auditoryrt': task54,
   'auditorynback': task55,
   'ant': task56,
-  'enumeration': task57,
-  'perceptual-confidence': task58,
+  'choicert': task57,
+  'countingspan': task58,
+  'enumeration': task59,
+  'mandarinphonology': task60,
+  'perceptual-confidence': task61,
+  'sentencereadingfluency': task62,
 }

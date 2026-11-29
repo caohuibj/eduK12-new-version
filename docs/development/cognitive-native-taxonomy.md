@@ -1,6 +1,6 @@
 # 原生认知测量逐版本分类清单
 
-分类字典 1.0.0。产品源目录包含 59 种任务，合计 83 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
+分类字典 1.0.0。产品源目录包含 63 种任务，合计 87 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
 
 本清单由任务包声明生成。在 `server-version/backend` 执行 `node --import tsx src/scripts/export-cognitive-taxonomy.ts` 可导出当前快照。修订主类、依据或指标时编辑任务的 `governance.ts`。
 
@@ -39,6 +39,7 @@
 | 简单反应速度 | [听觉简单反应时](../../server-version/backend/src/modules/cognitive/tasks/auditoryrt/governance.ts) · `auditoryrt` | 1.0.1 / 1.0.0 | — | `medianRtMs` | 听到信号即按键，有效反应中位时反映当前设备与任务下的反应速度。 |
 | 简单反应速度 | [视觉简单反应时](../../server-version/backend/src/modules/cognitive/tasks/reaction/governance.ts) · `reaction` | 1.0.0 / 1.0.0 | — | `medianRtMs`、`rtICV` | 视觉信号出现后按键，以有效反应的中位时间和稳定性描述简单反应。 |
 | 简单反应速度 | [视觉简单反应时](../../server-version/backend/src/modules/cognitive/tasks/reaction/governance.ts) · `reaction` | 1.0.0 / 1.1.0 | — | `medianRtMs`、`rtICV` | 视觉信号出现后按键，以有效反应的中位时间和稳定性描述简单反应。 |
+| 选择反应速度 | [二选／四选反应时](../../server-version/backend/src/modules/cognitive/tasks/choicert/governance.ts) · `choicert` | 1.0.0 / 1.0.0 | — | `twoMedianRtMs`、`fourMedianRtMs`、`fourMinusTwoMs` | 同一受试者在等概率二选和四选条件中根据中央图形选择固定按键，分别观察正确反应的中位用时。 |
 | 知觉比较速度 | [图形快速比较](../../server-version/backend/src/modules/cognitive/tasks/patterncompare/governance.ts) · `patterncompare` | 1.0.0 / 1.0.0 | — | `correctPerMinute`、`accuracy` | 在固定时间内快速判断图形是否相同，用单位时间内正确数并结合准确率描述加工速度。 |
 | 符号编码与匹配速度 | [符号数字匹配](../../server-version/backend/src/modules/cognitive/tasks/symbolmatch/governance.ts) · `symbolmatch` | 1.0.1 / 1.0.0 | — | `medianRtMs`、`accuracy` | 依照图例完成符号与数字的快速配对，以正确率和用时描述匹配速度。 |
 
@@ -57,6 +58,7 @@
 | 工作记忆更新 | [听觉 N-back](../../server-version/backend/src/modules/cognitive/tasks/auditorynback/governance.ts) · `auditorynback` | 1.1.0 / 1.1.0 | — | `dPrime` | 逐音更新参照，判断当前声音是否匹配先前位置，用目标辨别力描述表现。 |
 | 工作记忆更新 | [视觉 N-back](../../server-version/backend/src/modules/cognitive/tasks/nback/governance.ts) · `nback` | 1.0.0 / 1.0.0 | — | `dPrimeByN`、`maxReliableN` | 持续更新序列中第 N 个位置的参照，按负荷观察目标辨别表现。 |
 | 工作记忆更新 | [动态记忆广度](../../server-version/backend/src/modules/cognitive/tasks/runningspan/governance.ts) · `runningspan` | 1.0.1 / 1.0.0 | — | `runningSpanAccuracy`、`intrusionRate` | 在不定长序列中持续保留最近若干项目，用末段回忆准确率和侵入率描述更新。 |
+| 双任务协调与复杂广度 | [儿童计数广度](../../server-version/backend/src/modules/cognitive/tasks/countingspan/governance.ts) · `countingspan` | 1.0.0 / 1.0.0 | — | `countingAccuracy`、`recallPositionAccuracy` | 每组连续数出各屏目标并保持多个数量，结束后按呈现次序回忆。并列点数正确率与逐位置部分得分。 |
 
 ## 06 学习与长时记忆
 
@@ -101,6 +103,7 @@
 
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
+| 语音与音韵加工 | [普通话音韵意识](../../server-version/backend/src/modules/cognitive/tasks/mandarinphonology/governance.ts) · `mandarinphonology` | 1.0.0 / 1.0.0 | — | `rimeAccuracy`、`toneAccuracy`、`onsetAccuracy` | 听三个普通话单音节，按指定的声母、韵母或声调选出不同的一项，以各条件有效题的选对比例描述。 |
 | 词汇识别与命名 | [中文词汇判断](../../server-version/backend/src/modules/cognitive/tasks/lexicaldecision/governance.ts) · `lexicaldecision` | 1.0.0 / 1.0.0 | — | `dPrime`、`lexicalityEffectMs` | 区分真词与伪词，结合辨别力和词汇性效应描述词汇识别。 |
 | 词义与概念知识 | [词义理解](../../server-version/backend/src/modules/cognitive/tasks/wordmeaning/governance.ts) · `wordmeaning` | 1.0.0 / 1.0.0 | — | `accuracy` | 选择与目标词或语境对应的释义，以释义选择正确率描述词义掌握。 |
 | 词义与概念知识 | [词义理解](../../server-version/backend/src/modules/cognitive/tasks/wordmeaning/governance.ts) · `wordmeaning` | 1.1.0 / 1.1.0 | — | `accuracy` | 选择与目标词或语境对应的释义，以释义选择正确率描述词义掌握。 |
@@ -112,6 +115,7 @@
 
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
+| 阅读流畅性 | [分龄中文限时句子默读](../../server-version/backend/src/modules/cognitive/tasks/sentencereadingfluency/governance.ts) · `sentencereadingfluency` | 1.0.0 / 1.0.0 | — | `netCharactersPerMinute`、`netSentencesPerMinute`、`errorRate` | 在连续时限内默读分龄中文句并判定真伪，以扣除错判后的每分钟字数和句数计量速度，同时保留准确性。 |
 | 篇章阅读理解 | [短文阅读理解](../../server-version/backend/src/modules/cognitive/tasks/readingcomp/governance.ts) · `readingcomp` | 1.0.0 / 1.0.0 | — | `accuracy` | 阅读短文并回答有关内容的问题，按回答正确率描述篇章理解。 |
 | 篇章阅读理解 | [短文阅读理解](../../server-version/backend/src/modules/cognitive/tasks/readingcomp/governance.ts) · `readingcomp` | 1.1.0 / 1.1.0 | — | `accuracy` | 阅读短文并回答有关内容的问题，按回答正确率描述篇章理解。 |
 | 文字校对与修订 | [中文字词校对](../../server-version/backend/src/modules/cognitive/tasks/proofread/governance.ts) · `proofread` | 1.0.0 / 1.0.0 | — | `accuracy` | 找出句子中的用字问题，以校对选择的正确率描述表现。 |

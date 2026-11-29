@@ -39,7 +39,7 @@ Use the [cognitive task quality standard](cognitive-task-quality-standard.md) to
    npm run build
    ```
 
-   Also run frontend typecheck and task/runner/report tests. Generation performs
+   Register the instruction example in the [shared task guide](../frontend/src/modules/cognitive/tasks/shared/task-guides.ts), then run the [guide coverage test](../frontend/src/modules/cognitive/__tests__/CognitiveTaskPresentation.test.tsx) alongside frontend typecheck and task/runner/report tests. Generation performs
    no network or runtime filesystem discovery. A second generate has no diff.
 6. Review changed paths and generated output. `content-policy.cjs` exposes the
    TASK_OWNED / GENERATED / TEST / SHARED_CORE classifier foundation. Classification
