@@ -5,9 +5,10 @@ import {
 import { toolLicenseKey } from '../tool-licensing/contracts'
 import type { FrozenGovernedPackage, ResearchFrozenUnit } from './publication.service'
 import { SurveyWaveError } from './waves.service'
-import { surveyCognitiveProfileTypes } from './cognitive-profile-types'
+import type {FrozenSurveyCognitiveProfile} from './cognitive-profile.definition'
+import {isSurveyCognitiveProfileReady} from './cognitive-profile-readiness'
 
-type LicensedUnit = Pick<ResearchFrozenUnit, 'kind' | 'sourceProvenance'>
+type LicensedUnit = Pick<ResearchFrozenUnit, 'kind' | 'sourceProvenance'> & Partial<Pick<ResearchFrozenUnit, 'compiledDefinition'>>
 const text = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0
 const record = (value: unknown): Record<string, unknown> | undefined =>
   value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined
@@ -90,7 +91,11 @@ export async function authorizeSurveyToolPublication(tx: Prisma.TransactionClien
           || source.kind !== 'COGNITIVE' || source.sourceId !== `cognitive-profile:${configuration.configId}:${configuration.profile}`
           || !text(profile.artifactHash) || profile.artifactHash !== source.sourceVersion)
           fail('冻结认知配置来源不一致')
-        if (surveyCognitiveProfileTypes.includes(configuration.testType)) keys.add(toolLicenseKey('COGNITIVE', configuration.testType))
+        const frozen = unit.compiledDefinition as FrozenSurveyCognitiveProfile | undefined
+        if (frozen?.schemaVersion !== 2 || frozen.artifactHash !== profile.artifactHash
+          || frozen.artifact?.identity?.testType !== configuration.testType || !isSurveyCognitiveProfileReady(frozen.artifact))
+          fail('冻结认知配置尚不可用于 Survey 发布')
+        keys.add(toolLicenseKey('COGNITIVE', configuration.testType))
         continue
       }
     }
