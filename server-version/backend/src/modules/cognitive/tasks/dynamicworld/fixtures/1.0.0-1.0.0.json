@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "dynamicworld",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent display-based synthetic participant, fixed staged trace and hand-specified expected outcomes, separate from the production scorer.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "dynamicworld-reservoir-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "dynamicworld-audit-1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "explore0",
+                  "stimulus": "[\"探索两池的规律\",\"蓝池 3 格，橙池 3 格。每次操作前进一刻，探索后会重置。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"]],0]",
+                  "value": "a+",
+                  "shown": 100,
+                  "responded": 450,
+                  "ended": 450,
+                  "interrupted": false
+                },
+                {
+                  "id": "explore1",
+                  "stimulus": "[\"探索两池的规律\",\"蓝池 3 格，橙池 2 格。每次操作前进一刻，探索后会重置。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"]],0]",
+                  "value": "a-",
+                  "shown": 470,
+                  "responded": 820,
+                  "ended": 820,
+                  "interrupted": false
+                },
+                {
+                  "id": "explore2",
+                  "stimulus": "[\"探索两池的规律\",\"蓝池 3 格，橙池 3 格。每次操作前进一刻，探索后会重置。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"]],0]",
+                  "value": "b+",
+                  "shown": 840,
+                  "responded": 1190,
+                  "ended": 1190,
+                  "interrupted": false
+                },
+                {
+                  "id": "explore3",
+                  "stimulus": "[\"探索两池的规律\",\"蓝池 4 格，橙池 3 格。每次操作前进一刻，探索后会重置。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"]],0]",
+                  "value": "b-",
+                  "shown": 1210,
+                  "responded": 1560,
+                  "ended": 1560,
+                  "interrupted": false
+                },
+                {
+                  "id": "explore4",
+                  "stimulus": "[\"探索两池的规律\",\"蓝池 3 格，橙池 3 格。每次操作前进一刻，探索后会重置。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"]],0]",
+                  "value": "hold",
+                  "shown": 1580,
+                  "responded": 1930,
+                  "ended": 1930,
+                  "interrupted": false
+                },
+                {
+                  "id": "explore5",
+                  "stimulus": "[\"探索两池的规律\",\"蓝池 3 格，橙池 3 格。每次操作前进一刻，探索后会重置。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"]],0]",
+                  "value": "hold",
+                  "shown": 1950,
+                  "responded": 2300,
+                  "ended": 2300,
+                  "interrupted": false
+                },
+                {
+                  "id": "endExplore",
+                  "stimulus": "[\"探索结束\",\"蓝池 3 格，橙池 3 格。\",\"\",[[\"go\",\"记录推断\"]],0]",
+                  "value": "go",
+                  "shown": 2320,
+                  "responded": 2670,
+                  "ended": 2670,
+                  "interrupted": false
+                },
+                {
+                  "id": "directa",
+                  "stimulus": "[\"单独把旋钮甲加一，直接作用是什么？\",\"假设两池都从 3 格开始。\",\"\",[[\"0\",\"蓝池上升\"],[\"1\",\"蓝池下降\"],[\"2\",\"橙池上升\"],[\"3\",\"橙池下降\"]],0]",
+                  "value": "3",
+                  "shown": 2690,
+                  "responded": 3040,
+                  "ended": 3040,
+                  "interrupted": false
+                },
+                {
+                  "id": "directb",
+                  "stimulus": "[\"单独把旋钮乙加一，直接作用是什么？\",\"假设两池都从 3 格开始。\",\"\",[[\"0\",\"蓝池上升\"],[\"1\",\"蓝池下降\"],[\"2\",\"橙池上升\"],[\"3\",\"橙池下降\"]],0]",
+                  "value": "0",
+                  "shown": 3060,
+                  "responded": 3410,
+                  "ended": 3410,
+                  "interrupted": false
+                },
+                {
+                  "id": "lag",
+                  "stimulus": "[\"哪条规律最符合延迟变化？\",\"\",\"\",[[\"0\",\"蓝池达到4格后，下一刻橙池再多1格\"],[\"1\",\"橙池达到4格后，下一刻蓝池再多1格\"],[\"2\",\"两池没有延迟影响\"]],0]",
+                  "value": "1",
+                  "shown": 3430,
+                  "responded": 3780,
+                  "ended": 3780,
+                  "interrupted": false
+                },
+                {
+                  "id": "control0",
+                  "stimulus": "[\"调节两池达到目标\",\"蓝池 3 格，橙池 3 格。目标为蓝池 5 格，橙池 4 格。还可操作 4 次。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"],[\"finish\",\"结束调节\"]],0]",
+                  "value": "a-",
+                  "shown": 3800,
+                  "responded": 4150,
+                  "ended": 4150,
+                  "interrupted": false
+                },
+                {
+                  "id": "control1",
+                  "stimulus": "[\"调节两池达到目标\",\"蓝池 3 格，橙池 4 格。目标为蓝池 5 格，橙池 4 格。还可操作 3 次。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"],[\"finish\",\"结束调节\"]],0]",
+                  "value": "b+",
+                  "shown": 4170,
+                  "responded": 4520,
+                  "ended": 4520,
+                  "interrupted": false
+                },
+                {
+                  "id": "control2",
+                  "stimulus": "[\"调节两池达到目标\",\"蓝池 5 格，橙池 4 格。目标为蓝池 5 格，橙池 4 格。还可操作 2 次。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"],[\"finish\",\"结束调节\"]],0]",
+                  "value": "finish",
+                  "shown": 4540,
+                  "responded": 4890,
+                  "ended": 4890,
+                  "interrupted": false
+                },
+                {
+                  "id": "end",
+                  "stimulus": "[\"本次调节结束\",\"蓝池 5 格，橙池 4 格。目标为蓝池 5 格，橙池 4 格。\",\"\",[[\"go\",\"完成本组\"]],0]",
+                  "value": "go",
+                  "shown": 4910,
+                  "responded": 5260,
+                  "ended": 5260,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "systems": 1,
+          "identified": 3,
+          "relationships": 3,
+          "relationAccuracy": 1,
+          "reachedGoals": 1,
+          "goalRate": 1,
+          "meanDistance": 0,
+          "controlActions": 2,
+          "explorationVariety": 5,
+          "validBlocks": 1,
+          "excludedBlocks": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "sparse": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "dynamicworld-reservoir-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "dynamicworld-audit-1",
+        "trials": []
+      },
+      "expectedError": "区组数、版本或种子不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "dynamicworld-reservoir-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "dynamicworld-audit-1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "explore0",
+                  "stimulus": "[\"探索两池的规律\",\"蓝池 3 格，橙池 3 格。每次操作前进一刻，探索后会重置。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"]],0]",
+                  "value": "a+",
+                  "shown": 100,
+                  "responded": 450,
+                  "ended": 450,
+                  "interrupted": false
+                },
+                {
+                  "id": "explore1",
+                  "stimulus": "[\"探索两池的规律\",\"蓝池 3 格，橙池 2 格。每次操作前进一刻，探索后会重置。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"]],0]",
+                  "value": "a-",
+                  "shown": 470,
+                  "responded": 820,
+                  "ended": 820,
+                  "interrupted": false
+                },
+                {
+                  "id": "explore2",
+                  "stimulus": "[\"探索两池的规律\",\"蓝池 3 格，橙池 3 格。每次操作前进一刻，探索后会重置。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"]],0]",
+                  "value": "b+",
+                  "shown": 840,
+                  "responded": 1190,
+                  "ended": 1190,
+                  "interrupted": false
+                },
+                {
+                  "id": "explore3",
+                  "stimulus": "[\"探索两池的规律\",\"蓝池 4 格，橙池 3 格。每次操作前进一刻，探索后会重置。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"]],0]",
+                  "value": "b-",
+                  "shown": 1210,
+                  "responded": 1560,
+                  "ended": 1560,
+                  "interrupted": false
+                },
+                {
+                  "id": "explore4",
+                  "stimulus": "[\"探索两池的规律\",\"蓝池 3 格，橙池 3 格。每次操作前进一刻，探索后会重置。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"]],0]",
+                  "value": "hold",
+                  "shown": 1580,
+                  "responded": 1930,
+                  "ended": 1930,
+                  "interrupted": false
+                },
+                {
+                  "id": "explore5",
+                  "stimulus": "[\"探索两池的规律\",\"蓝池 3 格，橙池 3 格。每次操作前进一刻，探索后会重置。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"]],0]",
+                  "value": "hold",
+                  "shown": 1950,
+                  "responded": 2300,
+                  "ended": 2300,
+                  "interrupted": false
+                },
+                {
+                  "id": "endExplore",
+                  "stimulus": "[\"探索结束\",\"蓝池 3 格，橙池 3 格。\",\"\",[[\"go\",\"记录推断\"]],0]",
+                  "value": "go",
+                  "shown": 2320,
+                  "responded": 2670,
+                  "ended": 2670,
+                  "interrupted": false
+                },
+                {
+                  "id": "directa",
+                  "stimulus": "[\"单独把旋钮甲加一，直接作用是什么？\",\"假设两池都从 3 格开始。\",\"\",[[\"0\",\"蓝池上升\"],[\"1\",\"蓝池下降\"],[\"2\",\"橙池上升\"],[\"3\",\"橙池下降\"]],0]",
+                  "value": "3",
+                  "shown": 2690,
+                  "responded": 3040,
+                  "ended": 3040,
+                  "interrupted": false
+                },
+                {
+                  "id": "directb",
+                  "stimulus": "[\"单独把旋钮乙加一，直接作用是什么？\",\"假设两池都从 3 格开始。\",\"\",[[\"0\",\"蓝池上升\"],[\"1\",\"蓝池下降\"],[\"2\",\"橙池上升\"],[\"3\",\"橙池下降\"]],0]",
+                  "value": "0",
+                  "shown": 3060,
+                  "responded": 3410,
+                  "ended": 3410,
+                  "interrupted": false
+                },
+                {
+                  "id": "lag",
+                  "stimulus": "[\"哪条规律最符合延迟变化？\",\"\",\"\",[[\"0\",\"蓝池达到4格后，下一刻橙池再多1格\"],[\"1\",\"橙池达到4格后，下一刻蓝池再多1格\"],[\"2\",\"两池没有延迟影响\"]],0]",
+                  "value": "1",
+                  "shown": 3430,
+                  "responded": 3780,
+                  "ended": 3780,
+                  "interrupted": false
+                },
+                {
+                  "id": "control0",
+                  "stimulus": "[\"调节两池达到目标\",\"蓝池 3 格，橙池 3 格。目标为蓝池 5 格，橙池 4 格。还可操作 4 次。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"],[\"finish\",\"结束调节\"]],0]",
+                  "value": "a-",
+                  "shown": 3800,
+                  "responded": 4150,
+                  "ended": 4150,
+                  "interrupted": false
+                },
+                {
+                  "id": "control1",
+                  "stimulus": "[\"调节两池达到目标\",\"蓝池 3 格，橙池 4 格。目标为蓝池 5 格，橙池 4 格。还可操作 3 次。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"],[\"finish\",\"结束调节\"]],0]",
+                  "value": "b+",
+                  "shown": 4170,
+                  "responded": 4520,
+                  "ended": 4520,
+                  "interrupted": false
+                },
+                {
+                  "id": "control2",
+                  "stimulus": "[\"调节两池达到目标\",\"蓝池 5 格，橙池 4 格。目标为蓝池 5 格，橙池 4 格。还可操作 2 次。\",\"\",[[\"a+\",\"旋钮甲加一\"],[\"a-\",\"旋钮甲减一\"],[\"b+\",\"旋钮乙加一\"],[\"b-\",\"旋钮乙减一\"],[\"hold\",\"两个旋钮不动\"],[\"finish\",\"结束调节\"]],0]",
+                  "value": "finish",
+                  "shown": 4540,
+                  "responded": 4890,
+                  "ended": 4890,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "区组尚未完成"
+    }
+  ]
+}

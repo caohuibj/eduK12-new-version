@@ -65,6 +65,21 @@ const SCORING_DECLARATIONS: Record<string, CognitiveScoringContractDeclaration> 
     runtimeReconstructableFacts: ['声音对、同异关系与保持时距'],
     serverDerivedFacts: ['即时和延迟匹配表现、分条件命中与虚报'],
   },
+  recognitionconfidence: {testType:'recognitionconfidence',clientObservedFacts:['逐阶段呈现、选择或输入、时间和中断'],runtimeReconstructableFacts:['冻结材料、区组、种子及依作答生成的步骤'],serverDerivedFacts:["type2Auc", "accuracy"]},
+  delayedjudgment: {testType:'delayedjudgment',clientObservedFacts:['逐阶段呈现、选择或输入、时间和中断'],runtimeReconstructableFacts:['冻结材料、区组、种子及依作答生成的步骤'],serverDerivedFacts:["predictionAuc", "recallRate"]},
+  selectiverestudy: {testType:'selectiverestudy',clientObservedFacts:['逐阶段呈现、选择或输入、时间和中断'],runtimeReconstructableFacts:['冻结材料、区组、种子及依作答生成的步骤'],serverDerivedFacts:["gainDifference", "weakPicks"]},
+  revealedpreference: {testType:'revealedpreference',clientObservedFacts:['逐阶段呈现、选择或输入、时间和中断'],runtimeReconstructableFacts:['冻结材料、区组、种子及依作答生成的步骤'],serverDerivedFacts:["garpViolations", "repeatConsistency"]},
+  effortdiscount: {testType:'effortdiscount',clientObservedFacts:['逐阶段呈现、选择或输入、时间和中断'],runtimeReconstructableFacts:['冻结材料、区组、种子及依作答生成的步骤'],serverDerivedFacts:["choiceRate2", "choiceRate4", "choiceRate6"]},
+  dynamicworld: {testType:'dynamicworld',clientObservedFacts:['逐阶段呈现、选择或输入、时间和中断'],runtimeReconstructableFacts:['冻结材料、区组、种子及依作答生成的步骤'],serverDerivedFacts:["relationAccuracy", "goalRate", "meanDistance"]},
+  picturesource: {testType:'picturesource',clientObservedFacts:['逐阶段呈现、选择或输入、时间和中断'],runtimeReconstructableFacts:['冻结材料、区组、种子及依作答生成的步骤'],serverDerivedFacts:["sourceAccuracy", "hitRate", "falseAlarmRate"]},
+  posterroradjustment: {
+    testType: 'posterroradjustment', clientObservedFacts: ['各呈现帧、首次方向选择及输入方式、抢答与中断'],
+    runtimeReconstructableFacts: ['中央方向、侧翼冲突及区组'], serverDerivedFacts: ['错后和对后匹配数、反应时差和正确率差'],
+  },
+  errorawareness: {
+    testType: 'errorawareness', clientObservedFacts: ['方向选择和时间、反馈前判断及中断'],
+    runtimeReconstructableFacts: ['中央方向及冲突条件'], serverDerivedFacts: ['实际错误的觉察数及正确题的误报数和分母'],
+  },
   alertingcue: {
     testType: 'alertingcue',
     clientObservedFacts: ['提示和刺激帧时刻、箭头作答、输入与中断'],
@@ -572,6 +587,51 @@ const RESEARCH_CAPTURE_DECLARATIONS: Record<string, CognitiveResearchCaptureDecl
     testType: 'tonedelaymatch',
     currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '播放状态、同异判断及中断'],
     futureCaptureFacts: ['按事件粒度补充实际耳机信号与复述策略'],
+  },
+  recognitionconfidence: {
+    testType: 'recognitionconfidence',
+    currentlyAvailableFacts: ['词语和选项、再认反应、信心等级或跳过、阶段起止和中断'],
+    futureCaptureFacts: ['实际 input modality、设备显示延迟和分龄信心词理解'],
+  },
+  delayedjudgment: {
+    testType: 'delayedjudgment',
+    currentlyAvailableFacts: ['线索和配对词、学习与预测时刻、实际回忆输入、阶段中断'],
+    futureCaptureFacts: ['输入法候选与逐字键入时序、材料熟悉度'],
+  },
+  selectiverestudy: {
+    testType: 'selectiverestudy',
+    currentlyAvailableFacts: ['自选与固定顺序、各时段实际重学材料、选择与回忆反应、时刻和中断'],
+    futureCaptureFacts: ['回忆的逐字键入时序、输入法影响和选材理由'],
+  },
+  revealedpreference: {
+    testType: 'revealedpreference',
+    currentlyAvailableFacts: ['呈现的价格、预算及可选组合、实际购买、选择时刻和中断'],
+    futureCaptureFacts: ['实际 input modality、各个组合的浏览过程与符号理解'],
+  },
+  effortdiscount: {
+    testType: 'effortdiscount',
+    currentlyAvailableFacts: ['收益选项、所选负荷、实际分类项目和反应、起止时刻与中断'],
+    futureCaptureFacts: ['实际 input modality、设备切换和区组间疲劳情况'],
+  },
+  dynamicworld: {
+    testType: 'dynamicworld',
+    currentlyAvailableFacts: ['操作前后显示的水位、目标、探索行动、关系判断、控制行动及中断'],
+    futureCaptureFacts: ['按事件粒度捕获思考策略和界面查看顺序'],
+  },
+  picturesource: {
+    testType: 'picturesource',
+    currentlyAvailableFacts: ['图片标识、呈现来源、旧新与来源判断、时刻和中断'],
+    futureCaptureFacts: ['设备 viewport 与实际刺激视角、图片熟悉度及分龄重测'],
+  },
+  posterroradjustment: {
+    testType: 'posterroradjustment',
+    currentlyAvailableFacts: ['中央方向与侧翼、方向选择、呈现时序、区组、输入方式、抢答和中断'],
+    futureCaptureFacts: ['设备 viewport、实际屏显时延及分龄重测稳定性'],
+  },
+  errorawareness: {
+    testType: 'errorawareness',
+    currentlyAvailableFacts: ['实际方向反应、反馈前的错误判断、判断起止时刻和中断'],
+    futureCaptureFacts: ['按事件粒度核实输入延迟及适龄人群对判断提示的理解'],
   },
   alertingcue: {
     testType: 'alertingcue',

@@ -1,6 +1,6 @@
 # 原生认知测量逐版本分类清单
 
-分类字典 1.0.0。产品源目录包含 83 种任务，合计 107 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
+分类字典 1.0.0。产品源目录包含 92 种任务，合计 116 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
 
 本清单由任务包声明生成。在 `server-version/backend` 执行 `node --import tsx src/scripts/export-cognitive-taxonomy.ts` 可导出当前快照。修订主类、依据或指标时编辑任务的 `governance.ts`。
 
@@ -73,6 +73,7 @@
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
 | 情景与来源记忆 | [图片事件顺序记忆](../../server-version/backend/src/modules/cognitive/tasks/picturesequence/governance.ts) · `picturesequence` | 1.0.0 / 1.0.0 | — | `adjacentPairScore`、`learningGain` | 学习并恢复图像事件的顺序，按正确相邻对及多次学习增益描述事件记忆。 |
+| 情景与来源记忆 | [图片来源记忆](../../server-version/backend/src/modules/cognitive/tasks/picturesource/governance.ts) · `picturesource` | 1.0.0 / 1.0.0 | — | `sourceAccuracy`、`hitRate`、`falseAlarmRate` | 将物品旧新再认与已认出旧图的来源识别分别计分。 |
 | 情景与来源记忆 | [中文词表自由回忆](../../server-version/backend/src/modules/cognitive/tasks/wordlist/governance.ts) · `wordlist` | 1.0.0 / 1.0.0 | — | `immediateAccuracy`、`learningGain`、`delayedRecallAccuracy` | 学习词表并回忆本次呈现的词，按即时回忆、学习增益与延迟回忆指标描述事件记忆。 |
 | 联结学习 | [图形位置配对学习](../../server-version/backend/src/modules/cognitive/tasks/pairedassociate/governance.ts) · `pairedassociate` | 1.0.0 / 1.0.0 | — | `learningSlope`、`trialsToCriterion` | 通过重复呈现学习图形与位置的对应，以学习曲线和达标所需轮次描述联结学习。 |
 | 语义记忆与知识提取 | [一般事实线索回忆](../../server-version/backend/src/modules/cognitive/tasks/factrecall/governance.ts) · `factrecall` | 1.0.0 / 1.0.0 | — | `recallAccuracy`、`medianRecallMs` | 已学事实的自主线索提取。看到简短问题，想起答案时先按键，再写下事实词或数字。 |
@@ -94,6 +95,7 @@
 | 任务切换与认知灵活性 | [任务规则切换](../../server-version/backend/src/modules/cognitive/tasks/taskswitch/governance.ts) · `taskswitch` | 1.0.0 / 1.0.0 | — | `switchCostRtMs`、`switchCostAccuracy` | 比较维持与切换规则试次的正确率和反应时，描述任务切换代价。 |
 | 目标维持与规则管理 | [情境线索持续操作 AX-CPT](../../server-version/backend/src/modules/cognitive/tasks/axcpt/governance.ts) · `axcpt` | 1.0.0 / 1.0.0 | — | `bxFalseAlarmRate`、`axHitRate`、`ayErrorRate`、`byErrorRate` | 在常见AX目标引起期待的条件下，保持先前线索并用它判断随后字母。 |
 | 计划与多步组织 | [塔式规划](../../server-version/backend/src/modules/cognitive/tasks/tower/governance.ts) · `tower` | 1.0.0 / 1.0.0 | — | `minimumMoveSolveRate`、`excessMoves` | 在移动规则下到达指定目标，以最少步数解题率与额外移动数描述前瞻规划。 |
+| 错误监控与行为调整 | [错误后的行为调整](../../server-version/backend/src/modules/cognitive/tasks/posterroradjustment/governance.ts) · `posterroradjustment` | 1.0.0 / 1.0.0 | — | `rtDifferenceMs`、`accuracyDifference` | 比较同一学生错后与对后下一次方向选择的速度与正确率。 |
 
 ## 08 推理、问题解决与创造性思维
 
@@ -111,6 +113,7 @@
 | 类比与关系推理 | [词语类比推理](../../server-version/backend/src/modules/cognitive/tasks/wordanalogy/governance.ts) · `wordanalogy` | 1.0.0 / 1.0.0 | 词义与概念知识 | `accuracy` | 理解第一对词的关系并选择结构对应项，以正确率描述关系类比。 |
 | 类比与关系推理 | [词语类比推理](../../server-version/backend/src/modules/cognitive/tasks/wordanalogy/governance.ts) · `wordanalogy` | 1.1.0 / 1.1.0 | 词义与概念知识 | `accuracy` | 理解第一对词的关系并选择结构对应项，以正确率描述关系类比。 |
 | 因果与假设推理 | [控制变量与因果证据判断](../../server-version/backend/src/modules/cognitive/tasks/causalcontrols/governance.ts) · `causalcontrols` | 1.0.0 / 1.0.0 | — | `comparisonAccuracy`、`conclusionAccuracy` | 控制变量策略与对实验性因果证据的有界解释。 |
+| 复杂问题解决 | [动态微世界问题解决](../../server-version/backend/src/modules/cognitive/tasks/dynamicworld/governance.ts) · `dynamicworld` | 1.0.0 / 1.0.0 | — | `relationAccuracy`、`goalRate`、`meanDistance` | 分别观察对有状态、带延迟耦合的双变量系统的关系识别与目标控制。 |
 
 ## 09 语言与语义知识
 
@@ -173,18 +176,24 @@
 
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
+| 价值比较与偏好 | [奖励组合的显示偏好选择](../../server-version/backend/src/modules/cognitive/tasks/revealedpreference/governance.ts) · `revealedpreference` | 1.0.0 / 1.0.0 | — | `garpViolations`、`repeatConsistency` | 在不同价格与预算下观察两种虚拟奖励的实际组合选择及其一致性。 |
 | 风险与不确定性决策 | [气球风险决策](../../server-version/backend/src/modules/cognitive/tasks/bart/governance.ts) · `bart` | 1.0.0 / 1.0.0 | — | `adjustedPumps`、`explosionCount` | 在一次次充气和兑现之间选择，以已兑现轮次的平均泵数和爆裂数描述本次决策。 |
 | 风险与不确定性决策 | [气球风险决策](../../server-version/backend/src/modules/cognitive/tasks/bart/governance.ts) · `bart` | 1.0.0 / 1.1.0 | — | `adjustedPumps`、`explosionCount` | 在一次次充气和兑现之间选择，以已兑现轮次的平均泵数和爆裂数描述本次决策。 |
 | 跨期选择与延迟折扣 | [延迟折扣](../../server-version/backend/src/modules/cognitive/tasks/delaydiscount/governance.ts) · `delaydiscount` | 1.0.1 / 1.0.0 | — | `aucDelayDiscounting`、`laterChoiceRate` | 在即时较小与延后较大奖励之间选择，按延后选择比例与折扣指标描述取舍。 |
 | 奖惩反馈与强化学习 | [牌组奖惩学习](../../server-version/backend/src/modules/cognitive/tasks/gamblingdeck/governance.ts) · `gamblingdeck` | 1.0.1 / 1.0.0 | 风险与不确定性决策 | `advantageousChoiceRate`、`netScore` | 在选项奖惩反馈中学习，按有利选项选择比例及净收益描述选择调整。 |
 | 反转学习与策略适应 | [概率反转学习](../../server-version/backend/src/modules/cognitive/tasks/reversallearning/governance.ts) · `reversallearning` | 1.0.0 / 1.0.0 | 奖惩反馈与强化学习 | `reversalAccuracy`、`reversalCost` | 学习带反馈的选项价值，在价值反转后重新调整，比较反转阶段正确率及反转代价。 |
 | 反转学习与策略适应 | [概率反转学习](../../server-version/backend/src/modules/cognitive/tasks/reversallearning/governance.ts) · `reversallearning` | 1.1.0 / 1.0.0 | 奖惩反馈与强化学习 | `reversalAccuracy`、`reversalCost` | 学习带反馈的选项价值，在价值反转后重新调整，比较反转阶段正确率及反转代价。 |
+| 努力与收益权衡 | [努力折扣选择](../../server-version/backend/src/modules/cognitive/tasks/effortdiscount/governance.ts) · `effortdiscount` | 1.0.0 / 1.0.0 | — | `choiceRate2`、`choiceRate4`、`choiceRate6` | 以实际执行的规则切换认知负荷观察奖励水平与选择之间的关系。 |
 
 ## 15 元认知与自我调节
 
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
 | 信心判断与校准 | [知觉判断与信心](../../server-version/backend/src/modules/cognitive/tasks/perceptual-confidence/governance.ts) · `perceptual-confidence` | 1.0.0 / 1.0.0 | — | `pairedCount`、`confidence1Count`、`confidence1Correct`、`confidence1Accuracy`、`confidence2Count`、`confidence2Correct`、`confidence2Accuracy`、`confidence3Count`、`confidence3Correct`、`confidence3Accuracy`、`confidence4Count`、`confidence4Correct`、`confidence4Accuracy` | 先判断哪侧有条纹，再报告自己的把握。将同一道题的客观正误和四档信心配对，比较各档题数与正确率。 |
+| 元认知辨别力 | [再认判断的信心辨别](../../server-version/backend/src/modules/cognitive/tasks/recognitionconfidence/governance.ts) · `recognitionconfidence` | 1.0.0 / 1.0.0 | — | `type2Auc`、`accuracy` | 在实际对错相配的旧新再认判断中，比较正确与错误判断的信心等级。 |
+| 学习判断与记忆监控 | [延迟学习判断](../../server-version/backend/src/modules/cognitive/tasks/delayedjudgment/governance.ts) · `delayedjudgment` | 1.0.0 / 1.0.0 | — | `predictionAuc`、`recallRate` | 将每一条延迟、仅有线索的学习判断与同一项目的实际线索回忆配对。 |
+| 错误觉察与自我评估 | [反馈前错误觉察](../../server-version/backend/src/modules/cognitive/tasks/errorawareness/governance.ts) · `errorawareness` | 1.0.0 / 1.0.0 | — | `detectionRate`、`falseAlarmRate` | 实际方向错误发生后，观察学生能否在外部反馈前觉察，同时记录误把正确选择当成错误的次数。 |
+| 策略选择与学习调节 | [限时自选重学](../../server-version/backend/src/modules/cognitive/tasks/selectiverestudy/governance.ts) · `selectiverestudy` | 1.0.0 / 1.0.0 | — | `gainDifference`、`weakPicks` | 在相等时间和重学机会下记录实际分配，再比较自选与指定条件的前后回忆变化。 |
 
 ## 16 定向功能
 
