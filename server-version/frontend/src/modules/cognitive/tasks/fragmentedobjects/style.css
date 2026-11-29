@@ -1,0 +1,92 @@
+.fragment-card {
+  box-sizing: border-box;
+  max-width: 36rem;
+  margin: auto;
+  padding: clamp(0.8rem, 3vw, 1.6rem);
+  border: 1px solid #d2dce3;
+  border-radius: 1rem;
+  background: white;
+  text-align: center;
+  color: #1d3445;
+}
+.fragment-card h2 {
+  margin: 0.25rem 0;
+  font-size: clamp(1.3rem, 4vw, 1.75rem);
+}
+.fragment-card p {
+  line-height: 1.55;
+}
+.fragment-step {
+  margin: 0;
+  color: #496274;
+  font-size: 0.9rem;
+}
+.fragment-picture {
+  display: block;
+  width: min(100%, 13rem);
+  height: auto;
+  margin: 0.5rem auto;
+  background: #fff;
+}
+.fragment-card label {
+  display: grid;
+  text-align: left;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+.fragment-card input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #8196a5;
+  border-radius: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  min-height: 48px;
+}
+.fragment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin: 0.85rem 0;
+}
+.fragment-actions button,
+.fragment-card button {
+  min-height: 48px;
+}
+.fragment-card form .fragment-actions button {
+  min-height: 52px;
+  flex: 1;
+}
+.fragment-card small {
+  display: block;
+  text-align: left;
+  color: #784a20;
+}
+.fragment-skip {
+  border: 0;
+  text-decoration: underline;
+  background: transparent;
+  color: #506575;
+  padding: 0.5rem;
+}
+.fragment-example {
+  margin: 0.3rem 0;
+  text-align: center;
+}
+.fragment-example > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.fragment-example > div .fragment-picture {
+  min-width: 0;
+  flex: 0 1 6.5rem;
+  margin: 0 0.2rem;
+}
+.fragment-example > .fragment-picture {
+  width: 7rem;
+}
+.fragment-example figcaption {
+  font-size: 0.9rem;
+}

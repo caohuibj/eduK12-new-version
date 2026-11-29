@@ -1,0 +1,78 @@
+.dot-ratio-task {
+  width: min(100%, 39rem);
+  margin: auto;
+  text-align: center;
+  color: #16283c;
+}
+.dot-ratio-board {
+  display: grid;
+  position: relative;
+  grid-template-columns: 128px 20px 128px;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  color: #172536;
+  min-height: 152px;
+  max-width: 100%;
+}
+.dot-ratio-board svg {
+  width: 128px;
+  height: 128px;
+  visibility: hidden;
+}
+.dot-ratio-board[data-stage='array'] svg {
+  visibility: visible;
+}
+.dot-cross {
+  font: 1.8rem/1 system-ui;
+}
+.dot-ratio-board:not([data-stage='fixation']) .dot-cross {
+  visibility: hidden;
+}
+.dot-answer-prompt {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.dot-ratio-board[data-stage='answer'] .dot-answer-prompt {
+  display: flex;
+}
+.dot-ratio-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.dot-ratio-actions button {
+  width: 7.5rem;
+  min-height: 52px;
+  padding: 0.4rem;
+  border: 1px solid #70869c;
+  border-radius: 0.45rem;
+  background: #fff;
+  color: #1d3e59;
+}
+.dot-ratio-notice p,
+.dot-ratio-task p {
+  margin: 1rem 0;
+}
+.dot-ratio-notice h2 {
+  font-size: 1.4rem;
+  font-weight: 650;
+}
+.dot-ratio-actions button:focus-visible {
+  outline: 3px solid #854719;
+  outline-offset: 2px;
+}
+@media (max-width: 340px) {
+  .dot-ratio-board {
+    grid-template-columns: 112px 10px 112px;
+  }
+  .dot-ratio-board svg {
+    width: 112px;
+    height: 112px;
+  }
+}

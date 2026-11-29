@@ -403,9 +403,19 @@
       "scoringVersion": "1.1.0"
     },
     {
+      "testType": "alertingcue",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "ant",
       "engineVersion": "2.0.0",
       "scoringVersion": "2.0.0"
+    },
+    {
+      "testType": "axcpt",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
     },
     {
       "testType": "bart",
@@ -433,6 +443,11 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "dotratiocomparison",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "enumeration",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
@@ -443,7 +458,22 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "factrecall",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "fractionrelations",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "fragmentedobjects",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "gradcpt",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -453,9 +483,19 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "hierarchicalshift",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "mandarinphonology",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "mot",
+      "engineVersion": "2.0.0",
+      "scoringVersion": "2.0.0"
     },
     {
       "testType": "orthographicposition",
@@ -464,6 +504,16 @@
     },
     {
       "testType": "perceptual-confidence",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "pitchdiscrimination",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "repetitionpriming",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -484,6 +534,11 @@
     },
     {
       "testType": "timedarithmetic",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "tonedelaymatch",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     }
@@ -798,8 +853,16 @@
       "engineVersion": "1.1.0"
     },
     {
+      "testType": "alertingcue",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "ant",
       "engineVersion": "2.0.0"
+    },
+    {
+      "testType": "axcpt",
+      "engineVersion": "1.0.0"
     },
     {
       "testType": "beliefaccess",
@@ -818,6 +881,10 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "dotratiocomparison",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "enumeration",
       "engineVersion": "1.0.0"
     },
@@ -826,7 +893,19 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "factrecall",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "fractionrelations",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "fragmentedobjects",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "gradcpt",
       "engineVersion": "1.0.0"
     },
     {
@@ -834,8 +913,16 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "hierarchicalshift",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "mandarinphonology",
       "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "mot",
+      "engineVersion": "2.0.0"
     },
     {
       "testType": "orthographicposition",
@@ -843,6 +930,14 @@
     },
     {
       "testType": "perceptual-confidence",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "pitchdiscrimination",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "repetitionpriming",
       "engineVersion": "1.0.0"
     },
     {
@@ -859,6 +954,10 @@
     },
     {
       "testType": "timedarithmetic",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "tonedelaymatch",
       "engineVersion": "1.0.0"
     }
   ]

@@ -1,0 +1,5 @@
+# gradCPT 图片与代码来源
+
+“TMB GradCPT City/Mountain Images” by Esterman & DeGutis. Original city, mountain and boundary PNG files are unchanged, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The per-file SHA-256 and upstream Git blob IDs are listed in assets.ts. [Upstream materials and task overview](https://github.com/manybrainsproject/TestMyBrainCodeRepo/tree/ec09ea0d35779bb39997131313dfd1380ee34922/TMB_Tests/TMB_GradCPT)
+
+The fixed research sequence and response attribution adapt TestMyBrain Apr24 (Copyright 2024 The Many Brains Project, Inc. and McLean Hospital), under LGPL-3.0. The source and license texts are supplied in this directory. The project preserved its historical typed implementation from commit 1388d5db6f845b8d907f0e4090e4fd727aea8926. This host adapter records compact paint evidence, reports missed and false responses separately, and withholds performance on interrupted or seriously stalled sessions. No official norms or product endorsement are used. [LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.html)

@@ -1,0 +1,50 @@
+.grad-task {
+  text-align: center;
+}
+.grad-film,
+.grad-pictures {
+  margin: auto;
+}
+.grad-pictures {
+  width: 310px;
+  height: 256px;
+  position: relative;
+  background: white;
+  max-width: none;
+}
+.grad-pictures img {
+  position: absolute;
+  inset: 0;
+  width: 310px;
+  height: 256px;
+  max-width: none;
+}
+.grad-task button,
+.grad-film button {
+  min-height: 48px;
+  padding: 0.65rem 1.4rem;
+  background: #164c65;
+  border-radius: 0.55rem;
+  color: white;
+  margin: 0.5rem;
+}
+.grad-task small {
+  display: block;
+  margin-top: 1.3rem;
+  color: #53646b;
+}
+.grad-examples {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.grad-examples img {
+  width: 110px;
+}
+.grad-examples figure {
+  margin: 0;
+  text-align: center;
+}
+.grad-task p {
+  margin: 0.75rem 0;
+}
