@@ -48,6 +48,7 @@ const buildTaskContext = (session: NonNullable<RunnerState['session']>): Cogniti
   attemptNo: session.attemptNo,
   config: session.config,
   ...(session.presentation ? { presentation: session.presentation } : {}),
+  ...(session.examinerAdministration ? { examinerAdministration: session.examinerAdministration } : {}),
   randomSeed: session.randomSeed,
 })
 

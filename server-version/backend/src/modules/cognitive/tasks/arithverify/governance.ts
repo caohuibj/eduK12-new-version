@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'arithverify',
+  taxonomy: {
+    label: "基础加法验证",
+    primary: "11.04",
+    secondary: [],
+    aliases: ["算术验证", "加法判断", "Arithmetic Verification"],
+    rationale: "判断加法算式正误，按正确率和正确反应用时描述运算流畅性。",
+    metrics: ["accuracy", "medianRtMs"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '判断屏幕上的加法算式对不对，又快又稳地按下对或错。',
   plainAbilityHint: '基础加法运算的准确与流畅程度',
   interactionFamily: 'button_choice',

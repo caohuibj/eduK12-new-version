@@ -1,0 +1,33 @@
+.fact-recall-shell {
+  width: min(100%, 40rem);
+  margin: auto;
+  text-align: left;
+  line-height: 1.7;
+}
+.fact-recall-shell h2 {
+  font-size: clamp(1.2rem, 4vw, 1.65rem);
+  font-weight: 650;
+}
+.fact-recall-shell p,
+.fact-recall label {
+  display: block;
+  margin: 0.85rem 0;
+}
+.fact-recall input {
+  display: block;
+  min-height: 48px;
+  width: 100%;
+  padding: 0.45rem;
+  border: 1px solid #70869c;
+  border-radius: 0.4rem;
+  color: #173245;
+}
+.fact-recall button {
+  min-height: 48px;
+  margin: 0.3rem 0.7rem 0.3rem 0;
+}
+.fact-recall button:focus-visible,
+.fact-recall input:focus-visible {
+  outline: 3px solid #8d4e14;
+  outline-offset: 2px;
+}

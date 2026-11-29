@@ -28,7 +28,11 @@ vi.mock('../../../modules/cognitive/api', () => ({
     listConfigs: () => Promise.resolve({
       code: 0,
       data: {
-        list: [{ id: 'cfg-1', name: '反应时', testType: 'reaction', configVersion: '1.0.0', engineVersion: '1.0.0', scoringVersion: '1.0.0', accessPolicy: 'OPEN' }],
+        list: [
+          { id: 'cfg-1', name: '反应时', testType: 'reaction', configVersion: '1.0.0', engineVersion: '1.0.0', scoringVersion: '1.0.0', accessPolicy: 'OPEN' },
+          { id: 'grad', name: '渐变持续注意', testType: 'gradcpt', configVersion: '1.0.0', engineVersion: '1.0.0', scoringVersion: '1.0.0', accessPolicy: 'GRANT' },
+          { id: 'empty', name: '尚无档位', testType: 'gradcpt', configVersion: '3.0.0', engineVersion: '3.0.0', scoringVersion: '3.0.0', accessPolicy: 'GRANT' },
+        ],
       },
     }),
     listTests: () => Promise.resolve({
@@ -45,6 +49,14 @@ vi.mock('../../../modules/cognitive/api', () => ({
             { profile: 'research', estimatedMinutes: [5, 7], reportCaveats: [] },
           ],
           reportDefinition: { title: '简单反应时', primaryMetrics: ['medianRtMs'], secondaryMetrics: [], disclaimer: '' },
+        }, {
+          testType: 'gradcpt', engineVersion: '0.9.0', scoringVersion: '0.9.0',
+          profiles: [{ profile: 'standard', reportCaveats: [] }],
+        }, {
+          testType: 'gradcpt', engineVersion: '1.0.0', scoringVersion: '1.0.0',
+          profiles: [{ profile: 'experience', reportCaveats: [] }, { profile: 'research', reportCaveats: [] }],
+        }, {
+          testType: 'gradcpt', engineVersion: '3.0.0', scoringVersion: '3.0.0', profiles: [],
         }],
       },
     }),
@@ -53,12 +65,14 @@ vi.mock('../../../modules/cognitive/api', () => ({
   },
 }))
 
+import { cognitiveApi } from '../../../modules/cognitive/api'
 import CognitiveAssignmentList from '../CognitiveAssignmentList'
 
 describe('CognitiveAssignmentList config grants', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     authState.user = { id: 'admin-1', role: 'ADMIN' }
+    vi.mocked(cognitiveApi.createAssignment).mockResolvedValue({ code: 0, message: '', data: { id: 'draft' } })
     mockGet.mockResolvedValue({
       code: 0,
       data: { list: [{ id: 'c1', title: '语文', courseCode: 'YU', isLibrary: false, creatorId: 'admin-1' }] },
@@ -75,5 +89,41 @@ describe('CognitiveAssignmentList config grants', () => {
     expect(screen.getByText('GRANT 需授权')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '授权给教师' })).toBeInTheDocument()
     expect(screen.queryByText('综合测评用')).not.toBeInTheDocument()
+  })
+
+  async function openTeacherDraft(configId: string) {
+    authState.user = { id: 'teacher-1', role: 'TEACHER' }
+    const user = userEvent.setup()
+    render(<MemoryRouter><CognitiveAssignmentList /></MemoryRouter>)
+    await user.click(await screen.findByRole('button', { name: /新建认知任务/ }))
+    await user.type(screen.getByLabelText('标题'), '课堂观察')
+    await user.selectOptions(screen.getByLabelText('课程'), 'c1')
+    await user.selectOptions(screen.getByLabelText('任务类型'), configId)
+    return user
+  }
+
+  it.each([
+    { title: 'uses the first available profile when standard is absent', configId: 'grad', chooseResearch: false, expected: 'experience' },
+    { title: 'submits a manually selected research profile', configId: 'grad', chooseResearch: true, expected: 'research' },
+    { title: 'defaults to standard when the exact version offers it', configId: 'cfg-1', chooseResearch: false, expected: 'standard' },
+  ])('$title', async ({ configId, chooseResearch, expected }) => {
+    const user = await openTeacherDraft(configId)
+    const profile = screen.getByLabelText('测验档位')
+    if (chooseResearch) await user.selectOptions(profile, 'research')
+    expect(profile).toHaveValue(expected)
+    const caveat = screen.queryByText('体验版，结果仅供体验。')
+    if (expected === 'experience') expect(caveat).toBeInTheDocument()
+    else expect(caveat).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '保存草稿' }))
+    expect(cognitiveApi.createAssignment).toHaveBeenCalledWith(expect.objectContaining({ configId, profile: expected }))
+    expect(vi.mocked(cognitiveApi.createAssignment).mock.calls[0][0]).not.toHaveProperty('selectedBinding')
+  })
+
+  it('blocks a catalog version that has no profiles even if another version can be assigned', async () => {
+    await openTeacherDraft('empty')
+    expect(screen.getByLabelText('测验档位')).toBeDisabled()
+    expect(screen.getByText('所选版本没有可用测验档位，请重新选择任务类型。')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '保存草稿' })).toBeDisabled()
+    expect(cognitiveApi.createAssignment).not.toHaveBeenCalled()
   })
 })

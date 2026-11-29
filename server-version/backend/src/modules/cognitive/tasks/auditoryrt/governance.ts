@@ -2,8 +2,19 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'auditoryrt',
-  educationalPurpose: '听到声音就尽快按键，看你的耳朵多快把声音送到手上。',
-  plainAbilityHint: '听觉反应速度',
+  taxonomy: {
+    label: "听觉简单反应时",
+    primary: "04.01",
+    secondary: [],
+    aliases: ["听觉反应时", "声音反应时", "Auditory RT"],
+    rationale: "听到信号即按键，有效反应中位时反映当前设备与任务下的反应速度。",
+    metrics: ["medianRtMs"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
+  educationalPurpose: '听到提示音后尽快按键，观察从播放提示到按键经过的时间。',
+  plainAbilityHint: '对声音信号作出按键反应的速度',
   interactionFamily: 'button_choice',
   rtSensitivity: 'high',
   fineMotorSensitivity: 'low',

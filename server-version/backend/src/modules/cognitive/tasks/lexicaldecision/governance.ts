@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
     testType: 'lexicaldecision',
+    taxonomy: {
+      label: "中文词汇判断",
+      primary: "09.02",
+      secondary: [],
+      aliases: ["词汇判定", "真假词判断", "Lexical Decision"],
+      rationale: "区分真词与伪词，结合辨别力和词汇性效应描述词汇识别。",
+      metrics: ["dPrime", "lexicalityEffectMs"],
+      reviewedVersions: {
+        "1.0.0/1.0.0": null,
+      },
+    },
     educationalPurpose: '尽快判断屏幕上的字符串是不是真词。',
     plainAbilityHint: '词汇识别的速度与准确性',
     interactionFamily: 'button_choice',

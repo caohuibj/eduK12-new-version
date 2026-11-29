@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'sizecongruity',
+  taxonomy: {
+    label: "数值与字号干扰",
+    primary: "07.03",
+    secondary: [],
+    aliases: ["数量大小比较", "数字 Stroop", "大小一致性", "数值干扰"],
+    rationale: "忽略字号比较数值，通过一致与不一致条件之间的用时差和冲突条件准确率观察干扰控制。",
+    metrics: ["sizeCongruityEffectMs", "incongruentAccuracy"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '两个数字比大小：只看数值，别被字体大小带偏。',
   plainAbilityHint: '数值信息与外观信息冲突时的抗干扰表现',
   interactionFamily: 'button_choice',

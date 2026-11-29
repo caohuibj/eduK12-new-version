@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "task": "ant",
+  "identities": [
+    {
+      "testType": "ant",
+      "engineVersion": "2.0.0",
+      "scoringVersion": "2.0.0"
+    }
+  ],
+  "backend": {
+    "file": "package.ts",
+    "export": "executionEntries"
+  },
+  "frontend": [
+    {
+      "testType": "ant",
+      "engineVersion": "2.0.0",
+      "file": "server-version/frontend/src/modules/cognitive/tasks/ant/ant.registry.ts",
+      "export": "antRegistryEntry"
+    }
+  ],
+  "catalog": {
+    "file": "governance.ts",
+    "export": "catalog"
+  },
+  "seeds": {
+    "file": "seeds.ts",
+    "export": "seeds",
+    "orders": [
+      null
+    ]
+  },
+  "presentation": {
+    "file": "participant-presentation.ts",
+    "export": "participantPresentations"
+  },
+  "scientific": {
+    "file": "scientific.ts",
+    "export": "scientificGovernance"
+  },
+  "acceptance": {
+    "frontendSuites": [
+      "src/modules/cognitive/tasks/ant/__tests__/AntTask.test.tsx"
+    ]
+  }
+}

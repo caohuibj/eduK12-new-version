@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
     testType: 'taskswitch',
+    taxonomy: {
+      label: "任务规则切换",
+      primary: "07.04",
+      secondary: [],
+      aliases: ["任务转换", "Task Switching", "任务切换"],
+      rationale: "比较维持与切换规则试次的正确率和反应时，描述任务切换代价。",
+      metrics: ["switchCostRtMs", "switchCostAccuracy"],
+      reviewedVersions: {
+        "1.0.0/1.0.0": null,
+      },
+    },
     educationalPurpose: '按照提示在不同任务规则之间快速切换。',
     plainAbilityHint: '任务切换的灵活性',
     interactionFamily: 'button_choice',

@@ -10,7 +10,8 @@ type InstallPlan={action:'CREATE_DRAFT'|'ALREADY_PRESENT'|'BLOCKED'|'CREATED_DRA
 type InstallRow=Identity&InstallPlan
 type Operation={schemaVersion:1;mode:'PREVIEW'|'APPLY';rows:InstallRow[];hasBlocked:boolean}
 type Candidate=Identity&{name:string;reportVersion:string|null;
-  profiles:Array<{key:string;estimatedMinutes:[number,number]}>;reportMetrics:string[];plan:InstallPlan}
+  taxonomy?:{label:string;primaryPath:string;aliases:string[]};
+  profiles:Array<{key:string;estimatedMinutes:[number,number];classification?:string}>;reportMetrics:string[];plan:InstallPlan}
 type Catalog={schemaVersion:1;registered:Candidate[];pending:Array<{testType:string;sourcePR:441;reasons:string[]}>}
 const root='/admin/permissions/cognitive-intake'
 const identity=(row:Identity):Identity=>({testType:row.testType,configVersion:row.configVersion,engineVersion:row.engineVersion,scoringVersion:row.scoringVersion})
@@ -47,7 +48,11 @@ function CognitiveIntakeWorkspace(){
   const selectionPanel=useRef<HTMLElement>(null)
   const [catalog,setCatalog]=useState<Catalog|null>(null),[selectedKey,setSelectedKey]=useState<string|null>(null)
   useEffect(()=>{if(selectedKey){selectionPanel.current?.focus({preventScroll:true});selectionPanel.current?.scrollIntoView?.({block:'start',behavior:'smooth'})}},[selectedKey])
-  const filtered=catalog?.registered.filter(row=>[row.name,row.testType,row.configVersion,row.engineVersion,row.scoringVersion].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+  const keyword=query.trim().toLowerCase()
+  const filtered=catalog?.registered.filter(row=>[
+    row.name,row.testType,row.configVersion,row.engineVersion,row.scoringVersion,
+    row.taxonomy?.label,row.taxonomy?.primaryPath,...(row.taxonomy?.aliases??[]),...row.profiles.map(profile=>profile.classification),
+  ].some(value=>value?.toLowerCase().includes(keyword)))
   const pages=Math.max(1,Math.ceil((filtered?.length??0)/pageSize))
   const visible=filtered?.slice((page-1)*pageSize,page*pageSize)
   useEffect(()=>{setPage(1)},[query])
@@ -112,7 +117,7 @@ function CognitiveIntakeWorkspace(){
     }finally{finish(request)}
   }
   const [profileKey, setProfileKey] = useState('')
-  const [profilePreview, setProfilePreview] = useState<{ configId: string; profile: string; title: string; artifactHash: string; approvedProducts?: Array<'TRAINING' | 'SURVEY' | 'SCHOOL' | 'TEACHER'>; hasPriorPolicy?: boolean; report?: { title?: string } } | null>(null)
+  const [profilePreview, setProfilePreview] = useState<{ configId: string; profile: string; title: string; artifactHash: string; approvedProducts?: Array<'TRAINING' | 'SURVEY' | 'SCHOOL' | 'TEACHER'>; eligibleProducts?: Array<'TRAINING' | 'SURVEY' | 'SCHOOL' | 'TEACHER'>; hasPriorPolicy?: boolean; report?: { title?: string } } | null>(null)
   const [allowedProducts, setAllowedProducts] = useState<Array<'TRAINING' | 'SURVEY' | 'SCHOOL' | 'TEACHER'>>(['SURVEY', 'TRAINING'])
   const [approvalReason, setApprovalReason] = useState('系统管理员确认参数与报告配置')
   const [profileStatus, setProfileStatus] = useState('')
@@ -161,7 +166,7 @@ function CognitiveIntakeWorkspace(){
     const request = begin(); if (request === null) return
     setError(''); setProfileStatus('')
     try {
-      const response = await api.get<{ configId: string; profile: string; title: string; artifactHash: string; approvedProducts?: Array<'TRAINING' | 'SURVEY' | 'SCHOOL' | 'TEACHER'>; hasPriorPolicy?: boolean; report?: { title?: string } }>(
+      const response = await api.get<{ configId: string; profile: string; title: string; artifactHash: string; approvedProducts?: Array<'TRAINING' | 'SURVEY' | 'SCHOOL' | 'TEACHER'>; eligibleProducts?: Array<'TRAINING' | 'SURVEY' | 'SCHOOL' | 'TEACHER'>; hasPriorPolicy?: boolean; report?: { title?: string } }>(
         `/cognitive/profile-configurations/system/${encodeURIComponent(configId)}/${encodeURIComponent(targetProfile)}`,
       )
       if (!current(request)) return
@@ -169,7 +174,7 @@ function CognitiveIntakeWorkspace(){
       const existing = response.data.approvedProducts ?? []
       setProfileKey(targetProfile)
       setProfilePreview(response.data)
-      setAllowedProducts(existing.length > 0 ? existing : response.data.hasPriorPolicy ? [] : ['SURVEY', 'TRAINING'])
+      setAllowedProducts(response.data.eligibleProducts ? existing.filter(product=>response.data.eligibleProducts!.includes(product)) : existing.length > 0 ? existing : response.data.hasPriorPolicy ? [] : ['SURVEY', 'TRAINING'])
     } catch (caught) {
       if (current(request)) setError(requestError(caught))
     } finally { finish(request) }
@@ -207,16 +212,18 @@ function CognitiveIntakeWorkspace(){
     <div className="sys-workspace"><div className="sys-content">
       <section className="sys-panel" aria-label="已登记认知候选">
         <div className="sys-section-heading"><div><h2><Brain size={18} aria-hidden="true"/>已登记候选</h2><p>每次只处理一个精确版本；其他任务的待审缺口不影响本列表。</p></div><span className="sys-badge">{catalog?`${catalog.registered.length} 项`:'正在读取'}</span></div>
-        <label className="system-field">检索认知候选<input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="名称、任务类型或版本"/></label>
+        <label className="system-field">检索认知候选<input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="名称、别名、分类或版本"/></label>
         {catalog&&<p role="status">找到 {filtered?.length??0} 项，共 {catalog.registered.length} 项。{pages>1&&` 当前第 ${page} / ${pages} 页。`}</p>}
         {catalog&&filtered?.length===0&&query.trim()&&<p>没有符合条件的候选，请更换关键词。</p>}
         {!catalog&&<p role="status">{busy?'正在读取候选与安装状态…':'候选尚未读取，请刷新重试。'}</p>}
         {catalog&&!catalog.registered.length&&<p className="sys-empty">当前没有代码登记的推荐草稿。</p>}
         <div className="sys-records">{visible?.map(row=><article className="sys-record" key={key(row)}><details>
           <summary><span className="sys-record-heading"><strong>{row.name}</strong><small>{row.testType} · 配置 {row.configVersion}</small></span><span className="sys-record-state"><span className="sys-badge" data-status={row.plan.status}>{planLabel(row.plan)}</span><ChevronDown size={17} aria-hidden="true"/></span></summary>
-          <div className="sys-record-body"><dl className="sys-facts"><div><dt>来源</dt><dd>当前代码登记</dd></div><div><dt>报告版本</dt><dd>{row.reportVersion??'未声明'}</dd></div>
+          <div className="sys-record-body"><dl className="sys-facts"><div><dt>来源</dt><dd>当前代码登记</dd></div>{row.taxonomy&&<div><dt>认知分类</dt><dd>{row.taxonomy.primaryPath}</dd></div>}<div><dt>报告版本</dt><dd>{row.reportVersion??'未声明'}</dd></div>
             <div><dt>参数配置与预计时长</dt><dd>{row.profiles.map(profile=>`${profileLabel[profile.key]??profile.key}：${profile.estimatedMinutes[0]}–${profile.estimatedMinutes[1]} 分钟`).join('；')||'未声明'}</dd></div>
             <div><dt>运行与计分版本</dt><dd>{row.engineVersion} / {row.scoringVersion}</dd></div></dl>
+            {row.profiles.some(profile=>profile.classification)&&<dl className="sys-facts">{row.profiles.filter(profile=>profile.classification).map(profile=>
+              <div key={profile.key}><dt>{profileLabel[profile.key]??profile.key}分类</dt><dd>{profile.classification}</dd></div>)}</dl>}
             {row.plan.reasons.length>0&&<ul>{row.plan.reasons.map((reason,index)=><li key={index}>{reason}</li>)}</ul>}
             <button type="button" disabled={busy||needsRefresh||selectedKey===key(row)} onClick={()=>{
               if(locked.current||needsRefresh)return
@@ -248,7 +255,7 @@ function CognitiveIntakeWorkspace(){
               <p>当前已启用入口：{(profilePreview.approvedProducts?.length?profilePreview.approvedProducts.join('、'):'暂无（按下方勾选启用）')}</p>
               {profilePreview.hasPriorPolicy && !profilePreview.approvedProducts?.length && <p className="sys-muted">已有入口策略目前均未启用，请明确选择需要重新启用的入口。</p>}
               <fieldset disabled={busy}><legend>允许使用的产品入口</legend>
-                {(['SURVEY','TRAINING','SCHOOL','TEACHER'] as const).map(prod=><label key={prod}>
+                {(profilePreview.eligibleProducts??['SURVEY','TRAINING','SCHOOL','TEACHER'] as const).map(prod=><label key={prod}>
                   <input type="checkbox" checked={allowedProducts.includes(prod)} onChange={e=>setAllowedProducts(prev=>e.target.checked?[...prev,prod]:prev.filter(x=>x!==prod))}/> {prod}
                 </label>)}
               </fieldset>

@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
     testType: 'matrix',
+    taxonomy: {
+      label: "矩阵规则推理",
+      primary: "08.01",
+      secondary: [],
+      aliases: ["矩阵推理", "图形规律", "矩阵规则"],
+      rationale: "比较矩阵行列的规律并补入缺项，按正确率和规则类型描述归纳表现。",
+      metrics: ["accuracy", "accuracyByRuleFamily"],
+      reviewedVersions: {
+        "1.0.0/1.0.0": null,
+        "1.1.0/1.0.0": null,
+      },
+    },
     educationalPurpose: '找出图形排列的规律，选出合适的答案。',
     plainAbilityHint: '图形规律推理',
     interactionFamily: 'multi_option_selection',

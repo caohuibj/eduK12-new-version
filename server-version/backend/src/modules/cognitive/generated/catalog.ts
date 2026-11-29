@@ -55,6 +55,33 @@ import { catalog as task52 } from '../tasks/cogest/governance'
 import { catalog as task53 } from '../tasks/maze/governance'
 import { catalog as task54 } from '../tasks/auditoryrt/governance'
 import { catalog as task55 } from '../tasks/auditorynback/governance'
+import { catalog as task56 } from '../tasks/alertingcue/governance'
+import { catalog as task57 } from '../tasks/ant/governance'
+import { catalog as task58 } from '../tasks/axcpt/governance'
+import { catalog as task59 } from '../tasks/beliefaccess/governance'
+import { catalog as task60 } from '../tasks/causalcontrols/governance'
+import { catalog as task61 } from '../tasks/choicert/governance'
+import { catalog as task62 } from '../tasks/countingspan/governance'
+import { catalog as task63 } from '../tasks/dotratiocomparison/governance'
+import { catalog as task64 } from '../tasks/enumeration/governance'
+import { catalog as task65 } from '../tasks/eventprospective/governance'
+import { catalog as task66 } from '../tasks/factrecall/governance'
+import { catalog as task67 } from '../tasks/fractionrelations/governance'
+import { catalog as task68 } from '../tasks/fragmentedobjects/governance'
+import { catalog as task69 } from '../tasks/gradcpt/governance'
+import { catalog as task70 } from '../tasks/hanziwordreading/governance'
+import { catalog as task71 } from '../tasks/hierarchicalshift/governance'
+import { catalog as task72 } from '../tasks/mandarinphonology/governance'
+import { catalog as task73 } from '../tasks/mot/governance'
+import { catalog as task74 } from '../tasks/orthographicposition/governance'
+import { catalog as task75 } from '../tasks/perceptual-confidence/governance'
+import { catalog as task76 } from '../tasks/pitchdiscrimination/governance'
+import { catalog as task77 } from '../tasks/repetitionpriming/governance'
+import { catalog as task78 } from '../tasks/sceneperspective/governance'
+import { catalog as task79 } from '../tasks/sentencereadingfluency/governance'
+import { catalog as task80 } from '../tasks/symbolquantity/governance'
+import { catalog as task81 } from '../tasks/timedarithmetic/governance'
+import { catalog as task82 } from '../tasks/tonedelaymatch/governance'
 export const cognitiveCatalog = {
   'reaction': task0,
   'memory': task1,
@@ -112,4 +139,31 @@ export const cognitiveCatalog = {
   'maze': task53,
   'auditoryrt': task54,
   'auditorynback': task55,
+  'alertingcue': task56,
+  'ant': task57,
+  'axcpt': task58,
+  'beliefaccess': task59,
+  'causalcontrols': task60,
+  'choicert': task61,
+  'countingspan': task62,
+  'dotratiocomparison': task63,
+  'enumeration': task64,
+  'eventprospective': task65,
+  'factrecall': task66,
+  'fractionrelations': task67,
+  'fragmentedobjects': task68,
+  'gradcpt': task69,
+  'hanziwordreading': task70,
+  'hierarchicalshift': task71,
+  'mandarinphonology': task72,
+  'mot': task73,
+  'orthographicposition': task74,
+  'perceptual-confidence': task75,
+  'pitchdiscrimination': task76,
+  'repetitionpriming': task77,
+  'sceneperspective': task78,
+  'sentencereadingfluency': task79,
+  'symbolquantity': task80,
+  'timedarithmetic': task81,
+  'tonedelaymatch': task82,
 }

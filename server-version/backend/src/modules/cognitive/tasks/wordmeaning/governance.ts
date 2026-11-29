@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'wordmeaning',
+  taxonomy: {
+    label: "词义理解",
+    primary: "09.03",
+    secondary: [],
+    aliases: ["词汇理解", "词义判断", "词语释义"],
+    rationale: "选择与目标词或语境对应的释义，以释义选择正确率描述词义掌握。",
+    metrics: ["accuracy"],
+    reviewedVersions: {
+      "1.0.0/1.0.0": null,
+      "1.1.0/1.1.0": null,
+    },
+  },
   educationalPurpose: '阅读词语或给定语境，从四个选项中选择最匹配的释义。',
   plainAbilityHint: '理解词语的意思',
   interactionFamily: 'multi_option_selection',

@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'wordanalogy',
+  taxonomy: {
+    label: "词语类比推理",
+    primary: "08.03",
+    secondary: ["09.03"],
+    aliases: ["言语类比推理", "词语关系类比", "Verbal Analogy"],
+    rationale: "理解第一对词的关系并选择结构对应项，以正确率描述关系类比。",
+    metrics: ["accuracy"],
+    reviewedVersions: {
+      "1.0.0/1.0.0": null,
+      "1.1.0/1.1.0": null,
+    },
+  },
   educationalPurpose: '先弄清前一对词的关系，再从选项里找出同样关系的一对。',
   plainAbilityHint: '用言语关系做推理',
   interactionFamily: 'multi_option_selection',

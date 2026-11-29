@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'cogest',
+  taxonomy: {
+    label: "生活数量级估算",
+    primary: "11.03",
+    secondary: ["06.03"],
+    aliases: ["认知估算", "数量估计", "Cognitive Estimation"],
+    rationale: "结合日常知识选出合理量级，用选中预期答案的比例描述本次估算表现。",
+    metrics: ["accuracy"],
+    reviewedVersions: {
+      "1.0.0/1.0.0": null,
+      "1.1.0/1.1.0": null,
+    },
+  },
   educationalPurpose: "根据日常经验估计现实数量的合理量级",
   plainAbilityHint: "根据日常经验估计现实数量的合理量级",
   interactionFamily: 'multi_option_selection',

@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'readingcomp',
+  taxonomy: {
+    label: "短文阅读理解",
+    primary: "10.03",
+    secondary: [],
+    aliases: ["阅读理解", "篇章理解", "短文理解"],
+    rationale: "阅读短文并回答有关内容的问题，按回答正确率描述篇章理解。",
+    metrics: ["accuracy"],
+    reviewedVersions: {
+      "1.0.0/1.0.0": null,
+      "1.1.0/1.1.0": null,
+    },
+  },
   educationalPurpose: '阅读短文后回答理解问题。',
   plainAbilityHint: '阅读理解与信息提取',
   interactionFamily: 'multi_option_selection',

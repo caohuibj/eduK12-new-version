@@ -1,0 +1,15 @@
+.countingspan-screen { display: grid; justify-items: center; gap: .8rem; width: min(100%, 37rem); margin: 0 auto; padding: .6rem; text-align: center; }
+.countingspan-screen h2 { color: #172033; font-size: clamp(1.3rem, 4vw, 1.75rem); font-weight: 700; margin: 0; }
+.countingspan-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.5rem, 2vh, 1.15rem); justify-items: center; align-items: center; width: min(100%, 19rem); padding: .85rem; background: #fff; border: 1px solid #cbd5e1; border-radius: .65rem; }
+.countingspan-board span { display: block; width: clamp(1.3rem, 5vw, 2rem); aspect-ratio: 1; }
+.countingspan-board [data-shape="circle"] { border-radius: 50%; background: #1457a6; }
+.countingspan-board [data-shape="square"] { background: #626e80; }
+.countingspan-numbers, .countingspan-controls, .countingspan-slots { display: flex; justify-content: center; gap: .35rem; flex-wrap: wrap; }
+.countingspan-numbers button, .countingspan-slots button { min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .45rem; background: white; color: #172033; border: 1px solid #95a2b1; border-radius: .45rem; font-size: 1.1rem; }
+.countingspan-screen button[aria-pressed="true"] { outline: 2px solid #245ca1; background: #e8f2ff; color: #172033; }
+.countingspan-slots small, .countingspan-slots strong { display: block; }
+.countingspan-slots small { font-size: .72rem; }
+.countingspan-controls button { min-height: 2.75rem; }
+.countingspan-example { display: grid; gap: .4rem; justify-items: center; }
+.countingspan-example .countingspan-board { width: 9rem; gap: .28rem; padding: .35rem; }
+.countingspan-example .countingspan-board span { width: .9rem; }

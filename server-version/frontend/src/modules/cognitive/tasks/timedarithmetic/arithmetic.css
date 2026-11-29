@@ -1,0 +1,8 @@
+.arithmetic-task { max-width:35rem; margin:0 auto; padding:.75rem; color:#1d3549; }
+.arithmetic-task h2,.arithmetic-task p { margin:.65rem 0; }
+.arithmetic-progress { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
+.arithmetic-item { font-size:clamp(2rem,8vw,3.25rem); font-variant-numeric:tabular-nums; text-align:center; line-height:1.5; }
+.arithmetic-task input { display:block; max-width:16rem; width:100%; min-height:2.8rem; padding:.4rem .6rem; margin:.4rem 0; border:1px solid #7d919e; border-radius:.35rem; background:#fff; font-size:1.15rem; }
+.arithmetic-task button { min-height:2.75rem; padding:.45rem .85rem; border:1px solid #637889; border-radius:.4rem; margin:.25rem .3rem .25rem 0; background:#fff; }
+.arithmetic-task button[type=submit],.arithmetic-task .arithmetic-primary { background:#184b56;color:white; }
+.arithmetic-task [role=alert] { color:#8a4213; }

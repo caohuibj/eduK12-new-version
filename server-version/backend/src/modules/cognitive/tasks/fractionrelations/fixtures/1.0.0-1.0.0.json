@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "fractionrelations",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Schedule independently reconstructed from the frozen item table using integer FNV1a and LCG in Python. Manual tallies (valid/answered/correct): same-denominator 2/2/2, same-numerator 2/2/1, congruent 2/1/1, incongruent 1/1/0 and equivalent 2/2/1. Magnitude 4/7, equivalence 1/2. One skip and one interrupted otherwise correct response.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 10,
+          "stimulusSetVersion": "proper-fractions-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "fractions-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "equivalent-6",
+              "left": [
+                1,
+                2
+              ],
+              "right": [
+                5,
+                10
+              ],
+              "answer": "left",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "itemId": "sameDenominator-4",
+              "left": [
+                7,
+                10
+              ],
+              "right": [
+                3,
+                10
+              ],
+              "answer": "left",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "itemId": "sameDenominator-1",
+              "left": [
+                1,
+                5
+              ],
+              "right": [
+                3,
+                5
+              ],
+              "answer": "right",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "itemId": "sameNumerator-2",
+              "left": [
+                3,
+                4
+              ],
+              "right": [
+                3,
+                8
+              ],
+              "answer": "right",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "itemId": "congruent-6",
+              "left": [
+                5,
+                10
+              ],
+              "right": [
+                3,
+                7
+              ],
+              "answer": null,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "itemId": "equivalent-3",
+              "left": [
+                2,
+                8
+              ],
+              "right": [
+                1,
+                4
+              ],
+              "answer": "equal",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "itemId": "sameNumerator-1",
+              "left": [
+                2,
+                5
+              ],
+              "right": [
+                2,
+                3
+              ],
+              "answer": "right",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "itemId": "incongruent-6",
+              "left": [
+                4,
+                7
+              ],
+              "right": [
+                5,
+                10
+              ],
+              "answer": "left",
+              "interrupted": true
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "itemId": "incongruent-3",
+              "left": [
+                5,
+                8
+              ],
+              "right": [
+                3,
+                4
+              ],
+              "answer": "left",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "itemId": "congruent-3",
+              "left": [
+                1,
+                4
+              ],
+              "right": [
+                3,
+                8
+              ],
+              "answer": "right",
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "magnitudeAccuracy": 0.5714285714285714,
+          "equivalenceAccuracy": 0.5,
+          "validTrials": 9,
+          "answeredTrials": 8,
+          "correctTrials": 5,
+          "plannedTrials": 10,
+          "magnitudeValid": 7,
+          "magnitudeAnswered": 6,
+          "magnitudeCorrect": 4,
+          "skippedTrials": 1,
+          "interruptedTrials": 1,
+          "sameDenominatorValid": 2,
+          "sameDenominatorAnswered": 2,
+          "sameDenominatorCorrect": 2,
+          "sameDenominatorAccuracy": 1,
+          "sameNumeratorValid": 2,
+          "sameNumeratorAnswered": 2,
+          "sameNumeratorCorrect": 1,
+          "sameNumeratorAccuracy": 0.5,
+          "congruentValid": 2,
+          "congruentAnswered": 1,
+          "congruentCorrect": 1,
+          "congruentAccuracy": 0.5,
+          "incongruentValid": 1,
+          "incongruentAnswered": 1,
+          "incongruentCorrect": 0,
+          "incongruentAccuracy": 0,
+          "equivalentValid": 2,
+          "equivalentAnswered": 2,
+          "equivalentCorrect": 1
+        },
+        "qualityFlags": {
+          "noUsableResponses": false,
+          "hasSkips": true,
+          "hasInterruptions": true,
+          "incompleteCoverage": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 10,
+          "stimulusSetVersion": "proper-fractions-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "fractions-golden",
+        "trials": []
+      },
+      "expectedError": "Fraction relations expects 10 trials, got 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 10,
+          "stimulusSetVersion": "proper-fractions-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "fractions-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "equivalent-6",
+              "left": [
+                1,
+                2
+              ],
+              "right": [
+                5,
+                10
+              ],
+              "answer": "left",
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expectedError": "Fraction relations expects 10 trials, got 1"
+    }
+  ]
+}

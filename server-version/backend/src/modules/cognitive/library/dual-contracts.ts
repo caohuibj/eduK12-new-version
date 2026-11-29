@@ -47,6 +47,168 @@ export interface CognitiveResearchCaptureDeclaration {
 }
 
 const SCORING_DECLARATIONS: Record<string, CognitiveScoringContractDeclaration> = {
+  fragmentedobjects: {
+    testType: 'fragmentedobjects',
+    clientObservedFacts: ['逐级补全的自由命名、作答方式及整图基线'],
+    runtimeReconstructableFacts: ['冻结线图、碎片等级、同义词和独立基线材料'],
+    serverDerivedFacts: ['首次正确等级、未认出与整图命名'],
+  },
+  pitchdiscrimination: {
+    testType: 'pitchdiscrimination',
+    clientObservedFacts: ['可听性确认、听音结束、两音选择及中断'],
+    runtimeReconstructableFacts: ['频率差、基频、高音先后与间隔'],
+    serverDerivedFacts: ['按频率差比较正确数和分母'],
+  },
+  tonedelaymatch: {
+    testType: 'tonedelaymatch',
+    clientObservedFacts: ['播放状态、同异判断及中断'],
+    runtimeReconstructableFacts: ['声音对、同异关系与保持时距'],
+    serverDerivedFacts: ['即时和延迟匹配表现、分条件命中与虚报'],
+  },
+  alertingcue: {
+    testType: 'alertingcue',
+    clientObservedFacts: ['提示和刺激帧时刻、箭头作答、输入与中断'],
+    runtimeReconstructableFacts: ['等待时间、提示条件、方向与要求反应'],
+    serverDerivedFacts: ['有无预警的匹配条件耗时差和漏答'],
+  },
+  hierarchicalshift: {
+    testType: 'hierarchicalshift',
+    clientObservedFacts: ['层级提示与刺激时序、圆方选择、输入和中断'],
+    runtimeReconstructableFacts: ['复合图的整体与局部形状、相邻层级与按键转换'],
+    serverDerivedFacts: ['两方向的转换与重复差、分条件正确数和分母'],
+  },
+  factrecall: {
+    testType: 'factrecall',
+    clientObservedFacts: ['问题呈现、想起的时刻、键入答案或未答'],
+    runtimeReconstructableFacts: ['冻结分龄题序、学科内容与可接受的回答'],
+    serverDerivedFacts: ['可接受答案比例、未答与提取和输入所用时长'],
+  },
+  repetitionpriming: {
+    testType: 'repetitionpriming',
+    clientObservedFacts: ['整图观察判断、稍后碎片辨认及中断'],
+    runtimeReconstructableFacts: ['已见与匹配未见材料、交叉卷型及辨认键'],
+    serverDerivedFacts: ['成对可用项目的已见与未见正确率及差值'],
+  },
+  axcpt: {
+    testType: 'axcpt',
+    clientObservedFacts: ['情境字母与探针时刻、组合选择和原始反应'],
+    runtimeReconstructableFacts: ['AX、AY、BX、BY条件与字母序列'],
+    serverDerivedFacts: ['AX命中率、三类非目标错按、漏答及分母'],
+  },
+  gradcpt: {
+    testType: 'gradcpt',
+    clientObservedFacts: ['渐变阶段、实际绘制帧、按键边沿和中断'],
+    runtimeReconstructableFacts: ['连续城市和山地图、图片顺序、渐变和对应窗口'],
+    serverDerivedFacts: ['分条件遗漏、误按及正确反应的个体内耗时波动'],
+  },
+  mot: {
+    testType: 'mot',
+    clientObservedFacts: ['校准、帧时序、最终所选目标与中断'],
+    runtimeReconstructableFacts: ['轨迹、目标身份、负荷及移动计划'],
+    serverDerivedFacts: ['分负荷追踪正确数与有效分母'],
+  },
+  dotratiocomparison: {
+    testType: 'dotratiocomparison',
+    clientObservedFacts: ['显示与遮蔽的实际时刻、较多侧选择和中断'],
+    runtimeReconstructableFacts: ['数目比、总面积与点大小条件、正确侧'],
+    serverDerivedFacts: ['分数目比和视觉面积条件的有效题数与正确率'],
+  },
+  symbolquantity: {
+    testType: 'symbolquantity',
+    clientObservedFacts: ['数字或点阵的选择、跳过和中断'],
+    runtimeReconstructableFacts: ['刺激方向、点数与正确选项'],
+    serverDerivedFacts: ['两种方向的映射正确率'],
+  },
+  hanziwordreading: {
+    testType: 'hanziwordreading',
+    clientObservedFacts: ['教师编码的口头表现、自纠及语言背景'],
+    runtimeReconstructableFacts: ['分龄字词、A/B卷与允许读音'],
+    serverDerivedFacts: ['各类口读编码计数与计分分母'],
+  },
+  orthographicposition: {
+    testType: 'orthographicposition',
+    clientObservedFacts: ['所选组合、用时、输入方式与中断'],
+    runtimeReconstructableFacts: ['部件与合法相对位置'],
+    serverDerivedFacts: ['各条件选择正确率'],
+  },
+  fractionrelations: {
+    testType: 'fractionrelations',
+    clientObservedFacts: ['左右分数与比较选择、中断'],
+    runtimeReconstructableFacts: ['分数大小、等值条件与正确关系'],
+    serverDerivedFacts: ['大小与等值判断正确率'],
+  },
+  timedarithmetic: {
+    testType: 'timedarithmetic',
+    clientObservedFacts: ['各题键入答案、跳过、作答时刻和结束原因'],
+    runtimeReconstructableFacts: ['分龄算式、固定时窗与顺序'],
+    serverDerivedFacts: ['限时内正确产出与错答'],
+  },
+  eventprospective: {
+    testType: 'eventprospective',
+    clientObservedFacts: ['卡片行动和时刻、间隔活动与结束回顾'],
+    runtimeReconstructableFacts: ['目标徽记、卡片组合及意图机会'],
+    serverDerivedFacts: ['命中、误按和分类耗时差'],
+  },
+  sceneperspective: {
+    testType: 'sceneperspective',
+    clientObservedFacts: ['所选视图、用时、输入方式与中断'],
+    runtimeReconstructableFacts: ['观察点和正确视图'],
+    serverDerivedFacts: ['视角转换各条件正确率'],
+  },
+  causalcontrols: {
+    testType: 'causalcontrols',
+    clientObservedFacts: ['实验情境内的两次选择及中断'],
+    runtimeReconstructableFacts: ['比较条件与证据支持的结论'],
+    serverDerivedFacts: ['控制变量与因果解释各自的正确率'],
+  },
+  beliefaccess: {
+    testType: 'beliefaccess',
+    clientObservedFacts: ['三个问题的选择和中断'],
+    runtimeReconstructableFacts: ['角色所知、事实及记忆检查的答案'],
+    serverDerivedFacts: ['结合控制题统计信念归因正确率'],
+  },
+  countingspan: {
+    testType: 'countingspan',
+    clientObservedFacts: ['各屏报告的目标数', '按原始位置记录的回忆答案、遗漏和组中断'],
+    runtimeReconstructableFacts: ['冻结组长、各屏图形以及真实目标数', '组次和回忆位置'],
+    serverDerivedFacts: ['计数正确率和按原位置回忆的部分得分', '回忆与先前自报计数的一致性', '各指标可用的组数与位置数'],
+  },
+  mandarinphonology: {
+    testType: 'mandarinphonology',
+    clientObservedFacts: ['逐题选择及缺答', '录音播放完成状态及中断'],
+    runtimeReconstructableFacts: ['冻结音节和正确选项', '韵母、声调和声母条件及相应录音标识'],
+    serverDerivedFacts: ['各语音条件的正确次数、有效分母及正确率', '影响解释的播放与作答情况'],
+  },
+  sentencereadingfluency: {
+    testType: 'sentencereadingfluency',
+    clientObservedFacts: ['在规定时间内看过的题目和顺序', '逐句判断、跳过及时间记录', '结束或中断状态'],
+    runtimeReconstructableFacts: ['分龄句库、真假答案和各句字数', '冻结时间预算及呈现顺序'],
+    serverDerivedFacts: ['正确与错误判断的句数和字数', '经错答校正的每分钟句数与字数', '时限和题库耗尽对解释的影响'],
+  },
+  choicert: {
+    testType: 'choicert',
+    clientObservedFacts: ['呈现与响应的软件计时、所选按键', '输入来源、提前反应、遗漏与中断'],
+    runtimeReconstructableFacts: ['冻结的二选和四选条件、目标和按键映射', '区组顺序和条件内试次'],
+    serverDerivedFacts: ['分条件正确反应时中位数', '各条件正确、错误、遗漏及有效反应次数'],
+  },
+  ant: {
+    testType: 'ant',
+    clientObservedFacts: ['中央箭头的作答方向、输入类型与响应时间戳', '提示与目标的软件呈现时间戳', '提前按键与中断'],
+    runtimeReconstructableFacts: ['冻结的提示、侧翼、目标朝向及位置', '计划提示延迟和区组内条件顺序'],
+    serverDerivedFacts: ['各条件有效与答对次数', '正确反应时均值及警觉、定向与冲突的有方向差值', '时序、条件覆盖与混合输入质量标记'],
+  },
+  'perceptual-confidence': {
+    testType: 'perceptual-confidence',
+    clientObservedFacts: ['左右判断与作答用时', '信心等级和选择用时', '两步各自的输入方式、缺失与中断'],
+    runtimeReconstructableFacts: ['目标侧、信号强度及正式刺激身份'],
+    serverDerivedFacts: ['方向判断是否正确', '判断与完整配对各自的分母', '各信心档的有效次数与正确率'],
+  },
+  enumeration: {
+    testType: 'enumeration',
+    clientObservedFacts: ['确认的估计数、滑条变动和输入方式', '校准记录、呈现时刻及软件帧观察', '缺失与中断记录'],
+    runtimeReconstructableFacts: ['目标点数、布局种子、掩蔽图案参数与滑条初值', '冻结区组顺序'],
+    serverDerivedFacts: ['各目标点数的答对次数及有效分母', '有方向误差与绝对误差', '时序与中断质量标记'],
+  },
   reaction: {
     testType: 'reaction',
     clientObservedFacts: ['raw rtMs', '响应有无（按/未按）', 'inputMode（自报，COG-P2 前为粗粒度）', 'interrupted'],
@@ -396,6 +558,141 @@ const COMMON_CURRENT_CAPTURE = [
 ]
 
 const RESEARCH_CAPTURE_DECLARATIONS: Record<string, CognitiveResearchCaptureDeclaration> = {
+  fragmentedobjects: {
+    testType: 'fragmentedobjects',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '逐级补全的自由命名、作答方式及整图基线'],
+    futureCaptureFacts: ['按事件粒度补充现场命名与代录一致性'],
+  },
+  pitchdiscrimination: {
+    testType: 'pitchdiscrimination',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '可听性确认、听音结束、两音选择及中断'],
+    futureCaptureFacts: ['按事件粒度补充独立声学校准与听辨'],
+  },
+  tonedelaymatch: {
+    testType: 'tonedelaymatch',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '播放状态、同异判断及中断'],
+    futureCaptureFacts: ['按事件粒度补充实际耳机信号与复述策略'],
+  },
+  alertingcue: {
+    testType: 'alertingcue',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '提示和刺激帧时刻、箭头作答、输入与中断'],
+    futureCaptureFacts: ['按事件粒度补充外部校准的呈现和按键记录'],
+  },
+  hierarchicalshift: {
+    testType: 'hierarchicalshift',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '层级提示与刺激时序、圆方选择、输入和中断'],
+    futureCaptureFacts: ['按事件粒度补充独立观察的视线转移'],
+  },
+  factrecall: {
+    testType: 'factrecall',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '问题呈现、想起的时刻、键入答案或未答'],
+    futureCaptureFacts: ['按事件粒度补充独立评阅异表述及输入法影响'],
+  },
+  repetitionpriming: {
+    testType: 'repetitionpriming',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '整图观察判断、稍后碎片辨认及中断'],
+    futureCaptureFacts: ['按事件粒度补充独立觉察到重复或主动复述的过程'],
+  },
+  axcpt: {
+    testType: 'axcpt',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '情境字母与探针时刻、组合选择和原始反应'],
+    futureCaptureFacts: ['按事件粒度补充独立观察目标规则保持策略'],
+  },
+  gradcpt: {
+    testType: 'gradcpt',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '渐变阶段、实际绘制帧、按键边沿和中断'],
+    futureCaptureFacts: ['按事件粒度补充外部设备校准的显示时序'],
+  },
+  mot: {
+    testType: 'mot',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '校准、帧时序、最终所选目标与中断'],
+    futureCaptureFacts: ['按事件粒度补充眼动和观看距离的独立测量'],
+  },
+  dotratiocomparison: {
+    testType: 'dotratiocomparison',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '显示与遮蔽的实际时刻、较多侧选择和中断'],
+    futureCaptureFacts: ['按事件粒度补充独立校准实际观看距离和点阵帧曝光'],
+  },
+  symbolquantity: {
+    testType: 'symbolquantity',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '数字或点阵的选择、跳过和中断'],
+    futureCaptureFacts: ['按事件粒度记录口头计数策略'],
+  },
+  hanziwordreading: {
+    testType: 'hanziwordreading',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '教师编码的口头表现、自纠及语言背景'],
+    futureCaptureFacts: ['按事件粒度记录独立双评和语言背景'],
+  },
+  orthographicposition: {
+    testType: 'orthographicposition',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '所选组合、用时、输入方式与中断'],
+    futureCaptureFacts: ['按事件粒度记录部件熟悉度'],
+  },
+  fractionrelations: {
+    testType: 'fractionrelations',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '左右分数与比较选择、中断'],
+    futureCaptureFacts: ['按事件粒度记录口头推理或画图策略'],
+  },
+  timedarithmetic: {
+    testType: 'timedarithmetic',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '各题键入答案、跳过、作答时刻和结束原因'],
+    futureCaptureFacts: ['按事件粒度记录逐字符键入时序'],
+  },
+  eventprospective: {
+    testType: 'eventprospective',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '卡片行动和时刻、间隔活动与结束回顾'],
+    futureCaptureFacts: ['按事件粒度记录独立观察线索扫描或复述'],
+  },
+  sceneperspective: {
+    testType: 'sceneperspective',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '所选视图、用时、输入方式与中断'],
+    futureCaptureFacts: ['按事件粒度记录视线转移过程'],
+  },
+  causalcontrols: {
+    testType: 'causalcontrols',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '实验情境内的两次选择及中断'],
+    futureCaptureFacts: ['按事件粒度记录口头说明控制变量的过程'],
+  },
+  beliefaccess: {
+    testType: 'beliefaccess',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '三个问题的选择和中断'],
+    futureCaptureFacts: ['按事件粒度记录语言理解与阅读过程'],
+  },
+  countingspan: {
+    testType: 'countingspan',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '各屏实际目标数、自报数和相同位置的回忆答案'],
+    futureCaptureFacts: ['逐个目标点数的事件粒度记录', '独立观察的复述策略'],
+  },
+  mandarinphonology: {
+    testType: 'mandarinphonology',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '按冻结音频和条件重建的判断记录'],
+    futureCaptureFacts: ['外部设备按事件粒度测得的声学起止时刻', '经校准的声压与背景噪声'],
+  },
+  sentencereadingfluency: {
+    testType: 'sentencereadingfluency',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '分龄题目序列、作答轨迹及限时结束情况'],
+    futureCaptureFacts: ['阅读过程中按事件粒度记录的视线与回视信息'],
+  },
+  choicert: {
+    testType: 'choicert',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '条件、目标、响应与软件记录的反应时间'],
+    futureCaptureFacts: ['外部设备按事件粒度测得的刺激和实际输入时刻'],
+  },
+  ant: {
+    testType: 'ant',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '按条件重建的提示与目标、实际输入方向和反应时间戳'],
+    futureCaptureFacts: ['外部光学设备测得的刺激物理呈现时刻', '外部仪器按事件粒度测得的输入设备延迟'],
+  },
+  'perceptual-confidence': {
+    testType: 'perceptual-confidence',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '逐题目标侧和信号强度、位置判断与序数信心的配对、各阶段的应答用时与输入方式'],
+    futureCaptureFacts: ['独立测量的显示对比度与环境光照', '按事件粒度同步的光学曝光记录'],
+  },
+  enumeration: {
+    testType: 'enumeration',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '目标点数、显示参数及软件帧记录、最终估计与滑条操作过程'],
+    futureCaptureFacts: ['外部仪器按事件粒度测得的点阵物理曝光时长', '独立测得的真实观看距离'],
+  },
   reaction: {
     testType: 'reaction',
     currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '逐试次 rtMs/foreperiodMs/inputMode 自报'],

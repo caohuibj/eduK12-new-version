@@ -2,6 +2,23 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'sharegame',
+  taxonomy: {
+    label: "点数分享决策",
+    primary: "13.07",
+    secondary: [],
+    aliases: ["分享决策", "资源分配", "独裁者博弈", "Dictator Game"],
+    rationale: "从自己的虚拟点数中分给另一方，按分配比例描述本次选择。",
+    metrics: ["givingRate"],
+    reviewedVersions: {
+      "1.0.0/1.0.0": {
+        rationale: "旧版记录的分配比例把超时计入零分配，仅可描述本版已记录点数。",
+      },
+      "2.0.0/2.0.0": {
+        metrics: ["givingRate", "answeredRounds"],
+        rationale: "仅在明确作出选择的轮次计算点数分配比例，结合有效选择轮数描述分享决策。",
+      },
+    },
+  },
   educationalPurpose: '每轮你有一笔点数，决定分多少给一位看不到名字的同伴。',
   plainAbilityHint: '资源分配中的分享偏好',
   interactionFamily: 'multi_option_selection',

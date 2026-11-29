@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'gamblingdeck',
+  taxonomy: {
+    label: "牌组奖惩学习",
+    primary: "14.04",
+    secondary: ["14.02"],
+    aliases: ["宝箱决策学习", "牌组决策", "奖惩学习"],
+    rationale: "在选项奖惩反馈中学习，按有利选项选择比例及净收益描述选择调整。",
+    metrics: ["advantageousChoiceRate", "netScore"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '四个宝箱各藏着不同的输赢规律，边开箱边学习哪个更划算。',
   plainAbilityHint: '从反馈中学习奖惩规律并调整选择',
   interactionFamily: 'multi_option_selection',

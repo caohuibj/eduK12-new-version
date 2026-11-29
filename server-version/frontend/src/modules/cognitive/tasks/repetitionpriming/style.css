@@ -1,0 +1,77 @@
+.rp-card {
+  box-sizing: border-box;
+  width: min(100%, 36rem);
+  margin: auto;
+  padding: clamp(0.6rem, 2vw, 1.5rem);
+  display: grid;
+  gap: 0.7rem;
+  text-align: center;
+  justify-items: center;
+  color: #203748;
+  background: #fff;
+  border-radius: 1rem;
+}
+.rp-card h2 {
+  font-size: clamp(1.05rem, 3vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.rp-card p {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.priming-picture {
+  display: block;
+  width: min(100%, 12rem);
+  height: auto;
+  margin: auto;
+}
+.rp-field {
+  width: min(100%, 12rem);
+  aspect-ratio: 1.2;
+  display: grid;
+  place-items: center;
+  font-size: 2.5rem;
+}
+.rp-example {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rp-example .priming-picture {
+  width: 6rem;
+  margin: 0;
+}
+.rp-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+.rp-card button {
+  min-height: 52px;
+  padding: 0.5rem 0.8rem;
+  background: #edf4f8;
+  color: #19394c;
+  border: 1px solid #738d9e;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+.rp-card button[aria-pressed='true'] {
+  background: #164d69;
+  color: white;
+}
+.rp-card button:disabled {
+  opacity: 0.45;
+}
+.rp-card button:focus-visible {
+  outline: 3px solid #ab6200;
+  outline-offset: 2px;
+}
+@media (max-height: 560px) {
+  .rp-field,
+  .rp-card .priming-picture {
+    width: min(100%, 8rem);
+  }
+}

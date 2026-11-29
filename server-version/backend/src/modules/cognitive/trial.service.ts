@@ -1,3 +1,4 @@
+import { oralTaskKey } from './tasks/hanziwordreading/protocol'
 import {assertTrainingPrivateReferenceAdmissionCurrent} from '../composite/training-private-reference-use'
 import { assertTrainingChildSelected } from '../composite/training-variant-child-scope'
 import { prisma } from '../../config/database'
@@ -41,6 +42,7 @@ const appendTrialsWithPrincipal = async (
     // 行锁：同一 Session 的并发写（append/complete/restart）在此排队。
     const session = await lockSession(tx, sessionId)
     if (!session) throw NOT_FOUND('CognitiveSession not found')
+    if (session.testType === oralTaskKey) throw FORBIDDEN('口头认读须通过学校教师观察任务的最终提交接口')
     if (userId !== null) {
       if (session.userId !== userId) throw FORBIDDEN('Not the owner of this session')
     } else {

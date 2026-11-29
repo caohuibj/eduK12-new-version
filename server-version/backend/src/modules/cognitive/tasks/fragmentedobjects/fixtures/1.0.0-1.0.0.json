@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "fragmentedobjects",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Hand-scored: comb at stage 1, sock at stage 2, backpack not identified at stage 4, key interrupted. One of two separate whole drawings named. Five valid verbatim records.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 6,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "school-fragments",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "x08",
+              "condition": "fragment",
+              "attempts": [
+                "梳子"
+              ],
+              "status": "completed",
+              "entryMode": "verbatim"
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "itemId": "x06",
+              "condition": "fragment",
+              "attempts": [
+                "手套",
+                "袜子"
+              ],
+              "status": "completed",
+              "entryMode": "verbatim"
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "itemId": "x18",
+              "condition": "fragment",
+              "attempts": [
+                null,
+                "头盔",
+                null,
+                "纸包"
+              ],
+              "status": "completed",
+              "entryMode": "verbatim"
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "itemId": "x02",
+              "condition": "fragment",
+              "attempts": [
+                "石头"
+              ],
+              "status": "interrupted",
+              "entryMode": "verbatim"
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "itemId": "x01",
+              "condition": "whole",
+              "attempts": [
+                "一把雨伞"
+              ],
+              "status": "completed",
+              "entryMode": "verbatim"
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "itemId": "x05",
+              "condition": "whole",
+              "attempts": [
+                "小刀"
+              ],
+              "status": "completed",
+              "entryMode": "verbatim"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "validCount": 5,
+          "fragmentCount": 3,
+          "recognizedCount": 2,
+          "unrecognizedCount": 1,
+          "medianFirstLevel": 1.5,
+          "wholeCount": 2,
+          "wholeCorrect": 1,
+          "wholeAccuracy": 0.5,
+          "firstAt1": 1,
+          "firstAt2": 1,
+          "firstAt3": 0,
+          "firstAt4": 0,
+          "verbatimCount": 5
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "incomplete": true,
+          "interrupted": true,
+          "missingBaseline": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 6,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "school-fragments",
+        "trials": []
+      },
+      "expectedError": "Expected 6 formal records, received 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 6,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "school-fragments",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "x08",
+              "condition": "fragment",
+              "attempts": [
+                "梳子"
+              ],
+              "status": "completed",
+              "entryMode": "verbatim"
+            }
+          }
+        ]
+      },
+      "expectedError": "Expected 6 formal records, received 1"
+    }
+  ]
+}

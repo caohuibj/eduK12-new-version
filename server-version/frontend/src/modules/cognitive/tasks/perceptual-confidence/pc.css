@@ -1,0 +1,12 @@
+.pc-task { width: min(100%, 42rem); margin: 0 auto; text-align: center; }
+.pc-task.pc-practice { padding-inline: clamp(0px, calc((100% - 282px) / 2), 1.25rem); }
+.pc-trial { padding: 1rem 0; }
+.pc-trial h3 { font-size: 1.15rem; font-weight: 600; margin: .75rem auto; }
+.pc-field { display: flex; height: 152px; align-items: center; justify-content: center; background: #e8e8e8; color: #202124; font: 32px sans-serif; }
+.pc-patches { display: flex; align-items: center; justify-content: center; gap: 24px; width: 100%; overflow: hidden; }
+.pc-patches canvas { width: 128px; min-width: 128px; height: 128px; flex: 0 0 128px; image-rendering: pixelated; }
+.pc-options { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; }
+.pc-options button { min-width: 5rem; min-height: 52px; }
+.pc-skip { display: block; min-height: 48px; margin: .75rem auto 0; padding: .4rem .75rem; text-decoration: underline; color: #475569; }
+.pc-keyboard-only button { cursor: default; }
+.pc-task p { margin: .6rem 0; }

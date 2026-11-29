@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "mandarinphonology",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Hand-keyed nine-item oracle: three per condition, all rime choices deliberately wrong, all tone and onset choices correct.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 9,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "school-phonology-01",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "tone-07",
+              "response": 2,
+              "completedPlays": 1,
+              "interrupted": false,
+              "audible": true,
+              "responseMs": 500,
+              "input": "pointer",
+              "homeSpeech": "mixed",
+              "pinyin": "learning"
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "itemId": "onset-08",
+              "response": 1,
+              "completedPlays": 1,
+              "interrupted": false,
+              "audible": true,
+              "responseMs": 500,
+              "input": "pointer",
+              "homeSpeech": "mixed",
+              "pinyin": "learning"
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "itemId": "rime-09",
+              "response": 1,
+              "completedPlays": 1,
+              "interrupted": false,
+              "audible": true,
+              "responseMs": 500,
+              "input": "pointer",
+              "homeSpeech": "mixed",
+              "pinyin": "learning"
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "itemId": "rime-08",
+              "response": 3,
+              "completedPlays": 1,
+              "interrupted": false,
+              "audible": true,
+              "responseMs": 500,
+              "input": "pointer",
+              "homeSpeech": "mixed",
+              "pinyin": "learning"
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "itemId": "rime-07",
+              "response": 2,
+              "completedPlays": 1,
+              "interrupted": false,
+              "audible": true,
+              "responseMs": 500,
+              "input": "pointer",
+              "homeSpeech": "mixed",
+              "pinyin": "learning"
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "itemId": "tone-09",
+              "response": 1,
+              "completedPlays": 1,
+              "interrupted": false,
+              "audible": true,
+              "responseMs": 500,
+              "input": "pointer",
+              "homeSpeech": "mixed",
+              "pinyin": "learning"
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "itemId": "onset-09",
+              "response": 2,
+              "completedPlays": 1,
+              "interrupted": false,
+              "audible": true,
+              "responseMs": 500,
+              "input": "pointer",
+              "homeSpeech": "mixed",
+              "pinyin": "learning"
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "itemId": "onset-01",
+              "response": 3,
+              "completedPlays": 1,
+              "interrupted": false,
+              "audible": true,
+              "responseMs": 500,
+              "input": "pointer",
+              "homeSpeech": "mixed",
+              "pinyin": "learning"
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "itemId": "tone-02",
+              "response": 3,
+              "completedPlays": 1,
+              "interrupted": false,
+              "audible": true,
+              "responseMs": 500,
+              "input": "pointer",
+              "homeSpeech": "mixed",
+              "pinyin": "learning"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "validCount": 9,
+          "replayCount": 0,
+          "rimeCount": 3,
+          "rimeCorrect": 0,
+          "rimeAccuracy": 0,
+          "toneCount": 3,
+          "toneCorrect": 3,
+          "toneAccuracy": 1,
+          "onsetCount": 3,
+          "onsetCorrect": 3,
+          "onsetAccuracy": 1
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "incomplete": false,
+          "interrupted": false,
+          "unclear": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 9,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "school-phonology-01",
+        "trials": []
+      },
+      "expectedError": "Expected 9 formal records, received 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 9,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "school-phonology-01",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "tone-07",
+              "response": 2,
+              "completedPlays": 1,
+              "interrupted": false,
+              "audible": true,
+              "responseMs": 500,
+              "input": "pointer",
+              "homeSpeech": "mixed",
+              "pinyin": "learning"
+            }
+          }
+        ]
+      },
+      "expectedError": "Expected 9 formal records, received 1"
+    }
+  ]
+}

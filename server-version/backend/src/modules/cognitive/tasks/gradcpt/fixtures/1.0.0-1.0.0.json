@@ -1,0 +1,3275 @@
+{
+ "schemaVersion": 1,
+ "identity": {
+  "testType": "gradcpt",
+  "engineVersion": "1.0.0",
+  "scoringVersion": "1.0.0"
+ },
+ "provenance": "Synthetic compact paint clocks. Each of 100 pictures receives one fresh input exactly 700ms after onset and 87.5% opacity. All 90 city trials hit, all 10 mountains are false alarms, timing SD=0.",
+ "cases": [
+  {
+   "name": "golden",
+   "input": {
+    "config": {
+     "profile": "experience",
+     "totalTrials": 1,
+     "report": {
+      "reportVersion": "3.0.0",
+      "referenceMode": "none"
+     },
+     "imageCount": 100,
+     "transitionMs": 800,
+     "materialVersion": "tmb-apr24-ec09ea0"
+    },
+    "randomSeed": "grad-gold",
+    "trials": [
+     {
+      "trialIndex": 0,
+      "payload": {
+       "phase": "test",
+       "startUs": 0,
+       "endUs": 81600000,
+       "status": "complete",
+       "stopReason": null,
+       "stages": [
+        {
+         "startUs": 0,
+         "endUs": 800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 800000,
+         "endUs": 1600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 1600000,
+         "endUs": 2400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 2400000,
+         "endUs": 3200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 3200000,
+         "endUs": 4000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 4000000,
+         "endUs": 4800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 4800000,
+         "endUs": 5600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 5600000,
+         "endUs": 6400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 6400000,
+         "endUs": 7200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 7200000,
+         "endUs": 8000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 8000000,
+         "endUs": 8800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 8800000,
+         "endUs": 9600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 9600000,
+         "endUs": 10400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 10400000,
+         "endUs": 11200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 11200000,
+         "endUs": 12000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 12000000,
+         "endUs": 12800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 12800000,
+         "endUs": 13600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 13600000,
+         "endUs": 14400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 14400000,
+         "endUs": 15200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 15200000,
+         "endUs": 16000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 16000000,
+         "endUs": 16800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 16800000,
+         "endUs": 17600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 17600000,
+         "endUs": 18400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 18400000,
+         "endUs": 19200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 19200000,
+         "endUs": 20000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 20000000,
+         "endUs": 20800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 20800000,
+         "endUs": 21600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 21600000,
+         "endUs": 22400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 22400000,
+         "endUs": 23200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 23200000,
+         "endUs": 24000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 24000000,
+         "endUs": 24800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 24800000,
+         "endUs": 25600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 25600000,
+         "endUs": 26400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 26400000,
+         "endUs": 27200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 27200000,
+         "endUs": 28000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 28000000,
+         "endUs": 28800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 28800000,
+         "endUs": 29600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 29600000,
+         "endUs": 30400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 30400000,
+         "endUs": 31200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 31200000,
+         "endUs": 32000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 32000000,
+         "endUs": 32800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 32800000,
+         "endUs": 33600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 33600000,
+         "endUs": 34400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 34400000,
+         "endUs": 35200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 35200000,
+         "endUs": 36000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 36000000,
+         "endUs": 36800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 36800000,
+         "endUs": 37600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 37600000,
+         "endUs": 38400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 38400000,
+         "endUs": 39200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 39200000,
+         "endUs": 40000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 40000000,
+         "endUs": 40800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 40800000,
+         "endUs": 41600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 41600000,
+         "endUs": 42400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 42400000,
+         "endUs": 43200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 43200000,
+         "endUs": 44000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 44000000,
+         "endUs": 44800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 44800000,
+         "endUs": 45600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 45600000,
+         "endUs": 46400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 46400000,
+         "endUs": 47200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 47200000,
+         "endUs": 48000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 48000000,
+         "endUs": 48800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 48800000,
+         "endUs": 49600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 49600000,
+         "endUs": 50400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 50400000,
+         "endUs": 51200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 51200000,
+         "endUs": 52000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 52000000,
+         "endUs": 52800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 52800000,
+         "endUs": 53600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 53600000,
+         "endUs": 54400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 54400000,
+         "endUs": 55200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 55200000,
+         "endUs": 56000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 56000000,
+         "endUs": 56800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 56800000,
+         "endUs": 57600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 57600000,
+         "endUs": 58400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 58400000,
+         "endUs": 59200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 59200000,
+         "endUs": 60000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 60000000,
+         "endUs": 60800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 60800000,
+         "endUs": 61600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 61600000,
+         "endUs": 62400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 62400000,
+         "endUs": 63200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 63200000,
+         "endUs": 64000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 64000000,
+         "endUs": 64800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 64800000,
+         "endUs": 65600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 65600000,
+         "endUs": 66400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 66400000,
+         "endUs": 67200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 67200000,
+         "endUs": 68000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 68000000,
+         "endUs": 68800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 68800000,
+         "endUs": 69600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 69600000,
+         "endUs": 70400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 70400000,
+         "endUs": 71200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 71200000,
+         "endUs": 72000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 72000000,
+         "endUs": 72800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 72800000,
+         "endUs": 73600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 73600000,
+         "endUs": 74400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 74400000,
+         "endUs": 75200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 75200000,
+         "endUs": 76000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 76000000,
+         "endUs": 76800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 76800000,
+         "endUs": 77600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 77600000,
+         "endUs": 78400000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 78400000,
+         "endUs": 79200000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 79200000,
+         "endUs": 80000000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 80000000,
+         "endUs": 80800000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000
+         ]
+        },
+        {
+         "startUs": 80800000,
+         "endUs": 81600000,
+         "framesUs": [
+          0,
+          200000,
+          400000,
+          600000,
+          700000,
+          800000
+         ]
+        }
+       ],
+       "events": [
+        {
+         "atMs": 1500,
+         "slotIndex": 1,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 1510,
+         "slotIndex": 1,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 2300,
+         "slotIndex": 2,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 2310,
+         "slotIndex": 2,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 3100,
+         "slotIndex": 3,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 3110,
+         "slotIndex": 3,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 3900,
+         "slotIndex": 4,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 3910,
+         "slotIndex": 4,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 4700,
+         "slotIndex": 5,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 4710,
+         "slotIndex": 5,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 5500,
+         "slotIndex": 6,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 5510,
+         "slotIndex": 6,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 6300,
+         "slotIndex": 7,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 6310,
+         "slotIndex": 7,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 7100,
+         "slotIndex": 8,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 7110,
+         "slotIndex": 8,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 7900,
+         "slotIndex": 9,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 7910,
+         "slotIndex": 9,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 8700,
+         "slotIndex": 10,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 8710,
+         "slotIndex": 10,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 9500,
+         "slotIndex": 11,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 9510,
+         "slotIndex": 11,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 10300,
+         "slotIndex": 12,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 10310,
+         "slotIndex": 12,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 11100,
+         "slotIndex": 13,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 11110,
+         "slotIndex": 13,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 11900,
+         "slotIndex": 14,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 11910,
+         "slotIndex": 14,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 12700,
+         "slotIndex": 15,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 12710,
+         "slotIndex": 15,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 13500,
+         "slotIndex": 16,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 13510,
+         "slotIndex": 16,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 14300,
+         "slotIndex": 17,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 14310,
+         "slotIndex": 17,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 15100,
+         "slotIndex": 18,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 15110,
+         "slotIndex": 18,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 15900,
+         "slotIndex": 19,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 15910,
+         "slotIndex": 19,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 16700,
+         "slotIndex": 20,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 16710,
+         "slotIndex": 20,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 17500,
+         "slotIndex": 21,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 17510,
+         "slotIndex": 21,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 18300,
+         "slotIndex": 22,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 18310,
+         "slotIndex": 22,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 19100,
+         "slotIndex": 23,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 19110,
+         "slotIndex": 23,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 19900,
+         "slotIndex": 24,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 19910,
+         "slotIndex": 24,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 20700,
+         "slotIndex": 25,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 20710,
+         "slotIndex": 25,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 21500,
+         "slotIndex": 26,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 21510,
+         "slotIndex": 26,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 22300,
+         "slotIndex": 27,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 22310,
+         "slotIndex": 27,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 23100,
+         "slotIndex": 28,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 23110,
+         "slotIndex": 28,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 23900,
+         "slotIndex": 29,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 23910,
+         "slotIndex": 29,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 24700,
+         "slotIndex": 30,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 24710,
+         "slotIndex": 30,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 25500,
+         "slotIndex": 31,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 25510,
+         "slotIndex": 31,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 26300,
+         "slotIndex": 32,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 26310,
+         "slotIndex": 32,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 27100,
+         "slotIndex": 33,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 27110,
+         "slotIndex": 33,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 27900,
+         "slotIndex": 34,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 27910,
+         "slotIndex": 34,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 28700,
+         "slotIndex": 35,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 28710,
+         "slotIndex": 35,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 29500,
+         "slotIndex": 36,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 29510,
+         "slotIndex": 36,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 30300,
+         "slotIndex": 37,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 30310,
+         "slotIndex": 37,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 31100,
+         "slotIndex": 38,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 31110,
+         "slotIndex": 38,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 31900,
+         "slotIndex": 39,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 31910,
+         "slotIndex": 39,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 32700,
+         "slotIndex": 40,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 32710,
+         "slotIndex": 40,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 33500,
+         "slotIndex": 41,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 33510,
+         "slotIndex": 41,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 34300,
+         "slotIndex": 42,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 34310,
+         "slotIndex": 42,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 35100,
+         "slotIndex": 43,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 35110,
+         "slotIndex": 43,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 35900,
+         "slotIndex": 44,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 35910,
+         "slotIndex": 44,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 36700,
+         "slotIndex": 45,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 36710,
+         "slotIndex": 45,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 37500,
+         "slotIndex": 46,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 37510,
+         "slotIndex": 46,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 38300,
+         "slotIndex": 47,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 38310,
+         "slotIndex": 47,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 39100,
+         "slotIndex": 48,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 39110,
+         "slotIndex": 48,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 39900,
+         "slotIndex": 49,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 39910,
+         "slotIndex": 49,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 40700,
+         "slotIndex": 50,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 40710,
+         "slotIndex": 50,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 41500,
+         "slotIndex": 51,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 41510,
+         "slotIndex": 51,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 42300,
+         "slotIndex": 52,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 42310,
+         "slotIndex": 52,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 43100,
+         "slotIndex": 53,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 43110,
+         "slotIndex": 53,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 43900,
+         "slotIndex": 54,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 43910,
+         "slotIndex": 54,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 44700,
+         "slotIndex": 55,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 44710,
+         "slotIndex": 55,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 45500,
+         "slotIndex": 56,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 45510,
+         "slotIndex": 56,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 46300,
+         "slotIndex": 57,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 46310,
+         "slotIndex": 57,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 47100,
+         "slotIndex": 58,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 47110,
+         "slotIndex": 58,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 47900,
+         "slotIndex": 59,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 47910,
+         "slotIndex": 59,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 48700,
+         "slotIndex": 60,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 48710,
+         "slotIndex": 60,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 49500,
+         "slotIndex": 61,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 49510,
+         "slotIndex": 61,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 50300,
+         "slotIndex": 62,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 50310,
+         "slotIndex": 62,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 51100,
+         "slotIndex": 63,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 51110,
+         "slotIndex": 63,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 51900,
+         "slotIndex": 64,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 51910,
+         "slotIndex": 64,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 52700,
+         "slotIndex": 65,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 52710,
+         "slotIndex": 65,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 53500,
+         "slotIndex": 66,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 53510,
+         "slotIndex": 66,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 54300,
+         "slotIndex": 67,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 54310,
+         "slotIndex": 67,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 55100,
+         "slotIndex": 68,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 55110,
+         "slotIndex": 68,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 55900,
+         "slotIndex": 69,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 55910,
+         "slotIndex": 69,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 56700,
+         "slotIndex": 70,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 56710,
+         "slotIndex": 70,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 57500,
+         "slotIndex": 71,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 57510,
+         "slotIndex": 71,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 58300,
+         "slotIndex": 72,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 58310,
+         "slotIndex": 72,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 59100,
+         "slotIndex": 73,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 59110,
+         "slotIndex": 73,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 59900,
+         "slotIndex": 74,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 59910,
+         "slotIndex": 74,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 60700,
+         "slotIndex": 75,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 60710,
+         "slotIndex": 75,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 61500,
+         "slotIndex": 76,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 61510,
+         "slotIndex": 76,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 62300,
+         "slotIndex": 77,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 62310,
+         "slotIndex": 77,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 63100,
+         "slotIndex": 78,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 63110,
+         "slotIndex": 78,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 63900,
+         "slotIndex": 79,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 63910,
+         "slotIndex": 79,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 64700,
+         "slotIndex": 80,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 64710,
+         "slotIndex": 80,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 65500,
+         "slotIndex": 81,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 65510,
+         "slotIndex": 81,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 66300,
+         "slotIndex": 82,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 66310,
+         "slotIndex": 82,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 67100,
+         "slotIndex": 83,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 67110,
+         "slotIndex": 83,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 67900,
+         "slotIndex": 84,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 67910,
+         "slotIndex": 84,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 68700,
+         "slotIndex": 85,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 68710,
+         "slotIndex": 85,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 69500,
+         "slotIndex": 86,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 69510,
+         "slotIndex": 86,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 70300,
+         "slotIndex": 87,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 70310,
+         "slotIndex": 87,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 71100,
+         "slotIndex": 88,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 71110,
+         "slotIndex": 88,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 71900,
+         "slotIndex": 89,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 71910,
+         "slotIndex": 89,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 72700,
+         "slotIndex": 90,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 72710,
+         "slotIndex": 90,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 73500,
+         "slotIndex": 91,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 73510,
+         "slotIndex": 91,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 74300,
+         "slotIndex": 92,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 74310,
+         "slotIndex": 92,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 75100,
+         "slotIndex": 93,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 75110,
+         "slotIndex": 93,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 75900,
+         "slotIndex": 94,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 75910,
+         "slotIndex": 94,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 76700,
+         "slotIndex": 95,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 76710,
+         "slotIndex": 95,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 77500,
+         "slotIndex": 96,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 77510,
+         "slotIndex": 96,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 78300,
+         "slotIndex": 97,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 78310,
+         "slotIndex": 97,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 79100,
+         "slotIndex": 98,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 79110,
+         "slotIndex": 98,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 79900,
+         "slotIndex": 99,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 79910,
+         "slotIndex": 99,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 80700,
+         "slotIndex": 100,
+         "opacity": 0.875,
+         "type": "down",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        },
+        {
+         "atMs": 80710,
+         "slotIndex": 100,
+         "opacity": 0.875,
+         "type": "up",
+         "token": "key:Space",
+         "input": "keyboard",
+         "repeat": false,
+         "primary": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "score": 0,
+    "showProductIndex": false,
+    "metrics": {
+     "omissionRate": 0,
+     "falseAlarmRate": 1,
+     "goCount": 90,
+     "noGoCount": 10,
+     "hitCount": 90,
+     "omissionCount": 0,
+     "falseAlarmCount": 10,
+     "medianRtMs": 700,
+     "rtSdMs": 0,
+     "rtCv": 0,
+     "rtCount": 90,
+     "missingCount": 0,
+     "maxFrameGapMs": 200
+    },
+    "qualityFlags": {
+     "interrupted": false,
+     "paintStall": false,
+     "noResponse": false,
+     "insufficientRt": false
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "input": {
+    "config": {
+     "profile": "experience",
+     "totalTrials": 1,
+     "report": {
+      "reportVersion": "3.0.0",
+      "referenceMode": "none"
+     },
+     "imageCount": 100,
+     "transitionMs": 800,
+     "materialVersion": "tmb-apr24-ec09ea0"
+    },
+    "randomSeed": "grad-gold",
+    "trials": []
+   },
+   "expectedError": "渐变持续操作需要一段连续的呈现记录"
+  },
+  {
+   "name": "insufficient",
+   "input": {
+    "config": {
+     "profile": "experience",
+     "totalTrials": 1,
+     "report": {
+      "reportVersion": "3.0.0",
+      "referenceMode": "none"
+     },
+     "imageCount": 100,
+     "transitionMs": 800,
+     "materialVersion": "tmb-apr24-ec09ea0"
+    },
+    "randomSeed": "grad-gold",
+    "trials": [
+     {
+      "trialIndex": 0,
+      "payload": {
+       "phase": "test",
+       "startUs": 0,
+       "endUs": 100000,
+       "status": "interrupted",
+       "stopReason": "window_blur",
+       "stages": [
+        {
+         "startUs": 0,
+         "endUs": null,
+         "framesUs": [
+          0
+         ]
+        }
+       ],
+       "events": []
+      }
+     }
+    ]
+   },
+   "expected": {
+    "score": 0,
+    "showProductIndex": false,
+    "metrics": {
+     "omissionRate": null,
+     "falseAlarmRate": null,
+     "goCount": 0,
+     "noGoCount": 0,
+     "hitCount": 0,
+     "omissionCount": 0,
+     "falseAlarmCount": 0,
+     "medianRtMs": null,
+     "rtSdMs": null,
+     "rtCv": null,
+     "rtCount": 0,
+     "missingCount": 100,
+     "maxFrameGapMs": 100
+    },
+    "qualityFlags": {
+     "interrupted": true,
+     "paintStall": false,
+     "noResponse": true,
+     "insufficientRt": true
+    }
+   }
+  }
+ ]
+}

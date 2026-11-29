@@ -1,3 +1,4 @@
+import { oralTaskKey, isAssignedOralExaminer } from './tasks/hanziwordreading/administration'
 import { assertTrainingChildSelected } from '../composite/training-variant-child-scope'
 import { shouldReconcileTrainingParent } from '../composite/training-variant-markers'
 import { assertCognitiveNewAdmissionEnabled, isCognitiveNewAdmissionEnabled } from './product-eligibility'
@@ -296,6 +297,7 @@ const isEducationResourceParent = (parent: {
   parent?.assignmentRef || parent?.compositeAssessment?.productKind === 'ORGANIZATION_RESOURCE',
 )
 
+
 const submitWithPrincipalImpl = async (input: FinalCognitiveSubmitInput) => {
   const submissionId = validateSubmissionId(input.submissionId)
   const child = await measureRequestPhase('final_submit_admission', () => prisma.cognitiveSession.findUnique({
@@ -303,6 +305,7 @@ const submitWithPrincipalImpl = async (input: FinalCognitiveSubmitInput) => {
     select: UNIFIED_COGNITIVE_CHILD_ADMISSION_SELECT,
   }))
   if (!child) throw new InstrumentFinalSubmitError('STALE_ATTEMPT', '认知测评记录不存在', 404)
+  if (child.testType === oralTaskKey && !(await isAssignedOralExaminer(child.id, input.userId))) throw new InstrumentFinalSubmitError('STALE_ATTEMPT', '此记录须由分配到该学生的教师提交', 403)
   const internalContext = {
     compositeAttemptId: child.compositeAttemptId ?? null,
     attemptEpoch: child.attemptNo,

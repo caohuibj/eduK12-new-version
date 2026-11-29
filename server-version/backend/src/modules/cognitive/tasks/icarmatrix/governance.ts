@@ -2,6 +2,23 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'icarmatrix',
+  taxonomy: {
+    label: "项目图形矩阵推理",
+    primary: "08.01",
+    secondary: [],
+    aliases: ["图形矩阵推理", "项目矩阵推理试测版", "matRiks"],
+    rationale: "根据行列图形的变化选择缺失项，按试题正确率描述对图形规律的归纳。",
+    metrics: ["accuracy"],
+    reviewedVersions: {
+      "1.0.0/1.0.0": null,
+      "2.0.0/1.0.0": null,
+      "2.1.0/1.1.0": {
+        label: "项目矩阵推理试测版（七题范围）",
+        metrics: ["accuracy", "answeredCount"],
+        rationale: "在经审阅的七题范围内选择符合行列规则的缺项，结合有效作答数和正确率描述本次归纳表现。",
+      },
+    },
+  },
   educationalPurpose: '观察 3×3 图形矩阵的行列规律，从六个选项里选出右下角缺的图形。',
   plainAbilityHint: '图形规律归纳与推理',
   interactionFamily: 'multi_option_selection',

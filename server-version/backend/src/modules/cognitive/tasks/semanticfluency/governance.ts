@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'semanticfluency',
+  taxonomy: {
+    label: "类别语义流畅性",
+    primary: "09.04",
+    secondary: ["06.03"],
+    aliases: ["类别流畅性", "语义流畅性", "动物命名", "Semantic Fluency"],
+    rationale: "限时输入指定类别的词，用词库内有效不重复产词数及侵入率描述提取流畅性。",
+    metrics: ["uniqueValidPerTrial", "intrusionRate"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '限时列举同一类别的词语（如动物），看你能想起多少。',
   plainAbilityHint: '从长期记忆中按类别提取词语',
   interactionFamily: 'typed_recall',

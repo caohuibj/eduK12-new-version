@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "choicert",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent Python schedule recreation and arithmetic oracle. Each condition has 16 trials, one wrong and one omission; 14 correct latencies are respectively 400 and 580 ms.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 32,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "choice-rt-independent-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "condition": 2,
+              "target": "D",
+              "foreperiodMs": 675,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 1175
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 100,
+              "targetAtMs": 775,
+              "endAtMs": 1175
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "condition": 2,
+              "target": "D",
+              "foreperiodMs": 556,
+              "answer": null,
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 4100,
+              "targetAtMs": 4656,
+              "endAtMs": 6656
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "condition": 2,
+              "target": "K",
+              "foreperiodMs": 815,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 9315
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 8100,
+              "targetAtMs": 8915,
+              "endAtMs": 9315
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "condition": 2,
+              "target": "D",
+              "foreperiodMs": 575,
+              "answer": {
+                "key": "D",
+                "input": "keyboard",
+                "atMs": 13075
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 12100,
+              "targetAtMs": 12675,
+              "endAtMs": 13075
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "condition": 2,
+              "target": "K",
+              "foreperiodMs": 462,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 16962
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 16100,
+              "targetAtMs": 16562,
+              "endAtMs": 16962
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "condition": 2,
+              "target": "K",
+              "foreperiodMs": 780,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 21280
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 20100,
+              "targetAtMs": 20880,
+              "endAtMs": 21280
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "condition": 2,
+              "target": "D",
+              "foreperiodMs": 790,
+              "answer": {
+                "key": "D",
+                "input": "keyboard",
+                "atMs": 25290
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 24100,
+              "targetAtMs": 24890,
+              "endAtMs": 25290
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "condition": 2,
+              "target": "K",
+              "foreperiodMs": 589,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 29089
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 28100,
+              "targetAtMs": 28689,
+              "endAtMs": 29089
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "condition": 4,
+              "target": "D",
+              "foreperiodMs": 715,
+              "answer": {
+                "key": "F",
+                "input": "keyboard",
+                "atMs": 33395
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 32100,
+              "targetAtMs": 32815,
+              "endAtMs": 33395
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "condition": 4,
+              "target": "F",
+              "foreperiodMs": 628,
+              "answer": null,
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 36100,
+              "targetAtMs": 36728,
+              "endAtMs": 38728
+            }
+          },
+          {
+            "trialIndex": 10,
+            "payload": {
+              "condition": 4,
+              "target": "D",
+              "foreperiodMs": 551,
+              "answer": {
+                "key": "D",
+                "input": "keyboard",
+                "atMs": 41231
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 40100,
+              "targetAtMs": 40651,
+              "endAtMs": 41231
+            }
+          },
+          {
+            "trialIndex": 11,
+            "payload": {
+              "condition": 4,
+              "target": "J",
+              "foreperiodMs": 561,
+              "answer": {
+                "key": "J",
+                "input": "keyboard",
+                "atMs": 45241
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 44100,
+              "targetAtMs": 44661,
+              "endAtMs": 45241
+            }
+          },
+          {
+            "trialIndex": 12,
+            "payload": {
+              "condition": 4,
+              "target": "J",
+              "foreperiodMs": 469,
+              "answer": {
+                "key": "J",
+                "input": "keyboard",
+                "atMs": 49149
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 48100,
+              "targetAtMs": 48569,
+              "endAtMs": 49149
+            }
+          },
+          {
+            "trialIndex": 13,
+            "payload": {
+              "condition": 4,
+              "target": "K",
+              "foreperiodMs": 567,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 53247
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 52100,
+              "targetAtMs": 52667,
+              "endAtMs": 53247
+            }
+          },
+          {
+            "trialIndex": 14,
+            "payload": {
+              "condition": 4,
+              "target": "F",
+              "foreperiodMs": 658,
+              "answer": {
+                "key": "F",
+                "input": "keyboard",
+                "atMs": 57338
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 56100,
+              "targetAtMs": 56758,
+              "endAtMs": 57338
+            }
+          },
+          {
+            "trialIndex": 15,
+            "payload": {
+              "condition": 4,
+              "target": "K",
+              "foreperiodMs": 654,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 61334
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 60100,
+              "targetAtMs": 60754,
+              "endAtMs": 61334
+            }
+          },
+          {
+            "trialIndex": 16,
+            "payload": {
+              "condition": 4,
+              "target": "J",
+              "foreperiodMs": 466,
+              "answer": {
+                "key": "J",
+                "input": "keyboard",
+                "atMs": 65146
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 64100,
+              "targetAtMs": 64566,
+              "endAtMs": 65146
+            }
+          },
+          {
+            "trialIndex": 17,
+            "payload": {
+              "condition": 4,
+              "target": "K",
+              "foreperiodMs": 572,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 69252
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 68100,
+              "targetAtMs": 68672,
+              "endAtMs": 69252
+            }
+          },
+          {
+            "trialIndex": 18,
+            "payload": {
+              "condition": 4,
+              "target": "D",
+              "foreperiodMs": 839,
+              "answer": {
+                "key": "D",
+                "input": "keyboard",
+                "atMs": 73519
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 72100,
+              "targetAtMs": 72939,
+              "endAtMs": 73519
+            }
+          },
+          {
+            "trialIndex": 19,
+            "payload": {
+              "condition": 4,
+              "target": "D",
+              "foreperiodMs": 777,
+              "answer": {
+                "key": "D",
+                "input": "keyboard",
+                "atMs": 77457
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 76100,
+              "targetAtMs": 76877,
+              "endAtMs": 77457
+            }
+          },
+          {
+            "trialIndex": 20,
+            "payload": {
+              "condition": 4,
+              "target": "F",
+              "foreperiodMs": 450,
+              "answer": {
+                "key": "F",
+                "input": "keyboard",
+                "atMs": 81130
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 80100,
+              "targetAtMs": 80550,
+              "endAtMs": 81130
+            }
+          },
+          {
+            "trialIndex": 21,
+            "payload": {
+              "condition": 4,
+              "target": "K",
+              "foreperiodMs": 679,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 85359
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 84100,
+              "targetAtMs": 84779,
+              "endAtMs": 85359
+            }
+          },
+          {
+            "trialIndex": 22,
+            "payload": {
+              "condition": 4,
+              "target": "J",
+              "foreperiodMs": 703,
+              "answer": {
+                "key": "J",
+                "input": "keyboard",
+                "atMs": 89383
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 88100,
+              "targetAtMs": 88803,
+              "endAtMs": 89383
+            }
+          },
+          {
+            "trialIndex": 23,
+            "payload": {
+              "condition": 4,
+              "target": "F",
+              "foreperiodMs": 831,
+              "answer": {
+                "key": "F",
+                "input": "keyboard",
+                "atMs": 93511
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 92100,
+              "targetAtMs": 92931,
+              "endAtMs": 93511
+            }
+          },
+          {
+            "trialIndex": 24,
+            "payload": {
+              "condition": 2,
+              "target": "D",
+              "foreperiodMs": 764,
+              "answer": {
+                "key": "D",
+                "input": "keyboard",
+                "atMs": 97264
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 96100,
+              "targetAtMs": 96864,
+              "endAtMs": 97264
+            }
+          },
+          {
+            "trialIndex": 25,
+            "payload": {
+              "condition": 2,
+              "target": "D",
+              "foreperiodMs": 691,
+              "answer": {
+                "key": "D",
+                "input": "keyboard",
+                "atMs": 101191
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 100100,
+              "targetAtMs": 100791,
+              "endAtMs": 101191
+            }
+          },
+          {
+            "trialIndex": 26,
+            "payload": {
+              "condition": 2,
+              "target": "D",
+              "foreperiodMs": 470,
+              "answer": {
+                "key": "D",
+                "input": "keyboard",
+                "atMs": 104970
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 104100,
+              "targetAtMs": 104570,
+              "endAtMs": 104970
+            }
+          },
+          {
+            "trialIndex": 27,
+            "payload": {
+              "condition": 2,
+              "target": "K",
+              "foreperiodMs": 694,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 109194
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 108100,
+              "targetAtMs": 108794,
+              "endAtMs": 109194
+            }
+          },
+          {
+            "trialIndex": 28,
+            "payload": {
+              "condition": 2,
+              "target": "K",
+              "foreperiodMs": 509,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 113009
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 112100,
+              "targetAtMs": 112609,
+              "endAtMs": 113009
+            }
+          },
+          {
+            "trialIndex": 29,
+            "payload": {
+              "condition": 2,
+              "target": "D",
+              "foreperiodMs": 512,
+              "answer": {
+                "key": "D",
+                "input": "keyboard",
+                "atMs": 117012
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 116100,
+              "targetAtMs": 116612,
+              "endAtMs": 117012
+            }
+          },
+          {
+            "trialIndex": 30,
+            "payload": {
+              "condition": 2,
+              "target": "K",
+              "foreperiodMs": 482,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 120982
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 120100,
+              "targetAtMs": 120582,
+              "endAtMs": 120982
+            }
+          },
+          {
+            "trialIndex": 31,
+            "payload": {
+              "condition": 2,
+              "target": "K",
+              "foreperiodMs": 820,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 125320
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 124100,
+              "targetAtMs": 124920,
+              "endAtMs": 125320
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "prematureCount": 0,
+          "interruptedCount": 0,
+          "timingDeviationCount": 0,
+          "fourMinusTwoMs": 180,
+          "twoScheduled": 16,
+          "twoValid": 16,
+          "twoCorrect": 14,
+          "twoWrong": 1,
+          "twoOmissions": 1,
+          "twoAccuracy": 0.875,
+          "twoMedianRtMs": 400,
+          "fourScheduled": 16,
+          "fourValid": 16,
+          "fourCorrect": 14,
+          "fourWrong": 1,
+          "fourOmissions": 1,
+          "fourAccuracy": 0.875,
+          "fourMedianRtMs": 580
+        },
+        "qualityFlags": {
+          "noUsableTrials": false,
+          "excludedTrials": false,
+          "twoRtUnavailable": false,
+          "fourRtUnavailable": false,
+          "mixedInput": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 32,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "choice-rt-independent-golden",
+        "trials": []
+      },
+      "expectedError": "正式记录数必须等于计划题数"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 32,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "choice-rt-independent-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "condition": 2,
+              "target": "D",
+              "foreperiodMs": 675,
+              "answer": {
+                "key": "K",
+                "input": "keyboard",
+                "atMs": 1175
+              },
+              "premature": false,
+              "interrupted": false,
+              "fixationAtMs": 100,
+              "targetAtMs": 775,
+              "endAtMs": 1175
+            }
+          }
+        ]
+      },
+      "expectedError": "正式记录数必须等于计划题数"
+    }
+  ]
+}

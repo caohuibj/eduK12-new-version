@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "causalcontrols",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Hand-scored comparison and independent evidence. Stirring: comparison only correct; box lid: conclusion only correct; rebound: comparison skipped and conclusion correct; paper strip: both chosen but interrupted. Synthetic trials.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "band": "primary",
+          "bankVersion": "causalcontrols-zh-original-v1",
+          "minimumGrade": 3,
+          "maximumGrade": 6,
+          "totalTrials": 4,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "reasoning-hand-keyed-01",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "c07",
+              "answers": [
+                1,
+                0
+              ],
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "itemId": "c05",
+              "answers": [
+                1,
+                0
+              ],
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "itemId": "c10",
+              "answers": [
+                null,
+                0
+              ],
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "itemId": "c04",
+              "answers": [
+                1,
+                1
+              ],
+              "interrupted": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "scheduledCount": 4,
+          "interruptedCount": 1,
+          "skippedCount": 1,
+          "comparisonCount": 2,
+          "comparisonCorrect": 1,
+          "comparisonAccuracy": 0.5,
+          "conclusionCount": 3,
+          "conclusionCorrect": 2,
+          "conclusionAccuracy": 0.6666666666666666
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "incomplete": true,
+          "interrupted": true
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "band": "primary",
+          "bankVersion": "causalcontrols-zh-original-v1",
+          "minimumGrade": 3,
+          "maximumGrade": 6,
+          "totalTrials": 4,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "reasoning-hand-keyed-01",
+        "trials": []
+      },
+      "expectedError": "Expected 4 formal records, received 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "band": "primary",
+          "bankVersion": "causalcontrols-zh-original-v1",
+          "minimumGrade": 3,
+          "maximumGrade": 6,
+          "totalTrials": 4,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "reasoning-hand-keyed-01",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "c07",
+              "answers": [
+                1,
+                0
+              ],
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expectedError": "Expected 4 formal records, received 1"
+    }
+  ]
+}

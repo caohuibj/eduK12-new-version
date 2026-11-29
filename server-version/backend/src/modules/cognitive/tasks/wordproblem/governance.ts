@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'wordproblem',
+  taxonomy: {
+    label: "数学文字应用题",
+    primary: "11.06",
+    secondary: [],
+    aliases: ["应用题推理", "数学应用题", "文字题"],
+    rationale: "从文字条件建立数量关系并计算，以答案正确率描述数学应用问题解决。",
+    metrics: ["accuracy"],
+    reviewedVersions: {
+      "1.0.0/1.0.0": null,
+      "2.0.0/2.0.0": null,
+    },
+  },
   educationalPurpose: '读懂一道应用题的条件和问题，选出正确答案。',
   plainAbilityHint: '把生活情境转成数学计算',
   interactionFamily: 'multi_option_selection',

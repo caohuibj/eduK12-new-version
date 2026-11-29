@@ -1,0 +1,59 @@
+.prospective-panel {
+  max-width: 38rem;
+  margin: 1rem auto;
+  padding: 1.25rem;
+  text-align: center;
+}
+.prospective-panel h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.prospective-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  padding: 1.25rem;
+  margin: 0.75rem auto;
+  max-width: 20rem;
+  border: 2px solid #94a3b8;
+  border-radius: 1rem;
+  background: white;
+  color: #173b5a;
+}
+.prospective-shape {
+  font-size: 4.2rem;
+  line-height: 1.1;
+}
+.prospective-badge {
+  font-size: 1.45rem;
+  border: 1px solid #586e80;
+  border-radius: 0.65rem;
+  padding: 0.25rem 0.65rem;
+}
+.prospective-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+.prospective-panel button {
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #667787;
+  border-radius: 0.5rem;
+  background: white;
+}
+.prospective-panel button:disabled {
+  opacity: 0.55;
+}
+.prospective-panel kbd {
+  margin-left: 0.45rem;
+  color: #495c6a;
+}
+.prospective-number {
+  display: block;
+  font-size: 2.4rem;
+}
