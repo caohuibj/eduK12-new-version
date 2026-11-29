@@ -62,26 +62,35 @@ import { catalog as task59 } from '../tasks/beliefaccess/governance'
 import { catalog as task60 } from '../tasks/causalcontrols/governance'
 import { catalog as task61 } from '../tasks/choicert/governance'
 import { catalog as task62 } from '../tasks/countingspan/governance'
-import { catalog as task63 } from '../tasks/dotratiocomparison/governance'
-import { catalog as task64 } from '../tasks/enumeration/governance'
-import { catalog as task65 } from '../tasks/eventprospective/governance'
-import { catalog as task66 } from '../tasks/factrecall/governance'
-import { catalog as task67 } from '../tasks/fractionrelations/governance'
-import { catalog as task68 } from '../tasks/fragmentedobjects/governance'
-import { catalog as task69 } from '../tasks/gradcpt/governance'
-import { catalog as task70 } from '../tasks/hanziwordreading/governance'
-import { catalog as task71 } from '../tasks/hierarchicalshift/governance'
-import { catalog as task72 } from '../tasks/mandarinphonology/governance'
-import { catalog as task73 } from '../tasks/mot/governance'
-import { catalog as task74 } from '../tasks/orthographicposition/governance'
-import { catalog as task75 } from '../tasks/perceptual-confidence/governance'
-import { catalog as task76 } from '../tasks/pitchdiscrimination/governance'
-import { catalog as task77 } from '../tasks/repetitionpriming/governance'
-import { catalog as task78 } from '../tasks/sceneperspective/governance'
-import { catalog as task79 } from '../tasks/sentencereadingfluency/governance'
-import { catalog as task80 } from '../tasks/symbolquantity/governance'
-import { catalog as task81 } from '../tasks/timedarithmetic/governance'
-import { catalog as task82 } from '../tasks/tonedelaymatch/governance'
+import { catalog as task63 } from '../tasks/delayedjudgment/governance'
+import { catalog as task64 } from '../tasks/dotratiocomparison/governance'
+import { catalog as task65 } from '../tasks/dynamicworld/governance'
+import { catalog as task66 } from '../tasks/effortdiscount/governance'
+import { catalog as task67 } from '../tasks/enumeration/governance'
+import { catalog as task68 } from '../tasks/errorawareness/governance'
+import { catalog as task69 } from '../tasks/eventprospective/governance'
+import { catalog as task70 } from '../tasks/factrecall/governance'
+import { catalog as task71 } from '../tasks/fractionrelations/governance'
+import { catalog as task72 } from '../tasks/fragmentedobjects/governance'
+import { catalog as task73 } from '../tasks/gradcpt/governance'
+import { catalog as task74 } from '../tasks/hanziwordreading/governance'
+import { catalog as task75 } from '../tasks/hierarchicalshift/governance'
+import { catalog as task76 } from '../tasks/mandarinphonology/governance'
+import { catalog as task77 } from '../tasks/mot/governance'
+import { catalog as task78 } from '../tasks/orthographicposition/governance'
+import { catalog as task79 } from '../tasks/perceptual-confidence/governance'
+import { catalog as task80 } from '../tasks/picturesource/governance'
+import { catalog as task81 } from '../tasks/pitchdiscrimination/governance'
+import { catalog as task82 } from '../tasks/posterroradjustment/governance'
+import { catalog as task83 } from '../tasks/recognitionconfidence/governance'
+import { catalog as task84 } from '../tasks/repetitionpriming/governance'
+import { catalog as task85 } from '../tasks/revealedpreference/governance'
+import { catalog as task86 } from '../tasks/sceneperspective/governance'
+import { catalog as task87 } from '../tasks/selectiverestudy/governance'
+import { catalog as task88 } from '../tasks/sentencereadingfluency/governance'
+import { catalog as task89 } from '../tasks/symbolquantity/governance'
+import { catalog as task90 } from '../tasks/timedarithmetic/governance'
+import { catalog as task91 } from '../tasks/tonedelaymatch/governance'
 export const cognitiveCatalog = {
   'reaction': task0,
   'memory': task1,
@@ -146,24 +155,33 @@ export const cognitiveCatalog = {
   'causalcontrols': task60,
   'choicert': task61,
   'countingspan': task62,
-  'dotratiocomparison': task63,
-  'enumeration': task64,
-  'eventprospective': task65,
-  'factrecall': task66,
-  'fractionrelations': task67,
-  'fragmentedobjects': task68,
-  'gradcpt': task69,
-  'hanziwordreading': task70,
-  'hierarchicalshift': task71,
-  'mandarinphonology': task72,
-  'mot': task73,
-  'orthographicposition': task74,
-  'perceptual-confidence': task75,
-  'pitchdiscrimination': task76,
-  'repetitionpriming': task77,
-  'sceneperspective': task78,
-  'sentencereadingfluency': task79,
-  'symbolquantity': task80,
-  'timedarithmetic': task81,
-  'tonedelaymatch': task82,
+  'delayedjudgment': task63,
+  'dotratiocomparison': task64,
+  'dynamicworld': task65,
+  'effortdiscount': task66,
+  'enumeration': task67,
+  'errorawareness': task68,
+  'eventprospective': task69,
+  'factrecall': task70,
+  'fractionrelations': task71,
+  'fragmentedobjects': task72,
+  'gradcpt': task73,
+  'hanziwordreading': task74,
+  'hierarchicalshift': task75,
+  'mandarinphonology': task76,
+  'mot': task77,
+  'orthographicposition': task78,
+  'perceptual-confidence': task79,
+  'picturesource': task80,
+  'pitchdiscrimination': task81,
+  'posterroradjustment': task82,
+  'recognitionconfidence': task83,
+  'repetitionpriming': task84,
+  'revealedpreference': task85,
+  'sceneperspective': task86,
+  'selectiverestudy': task87,
+  'sentencereadingfluency': task88,
+  'symbolquantity': task89,
+  'timedarithmetic': task90,
+  'tonedelaymatch': task91,
 }

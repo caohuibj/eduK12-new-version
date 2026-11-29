@@ -63,26 +63,35 @@ import { seeds as task60 } from '../tasks/beliefaccess/seeds'
 import { seeds as task61 } from '../tasks/causalcontrols/seeds'
 import { seeds as task62 } from '../tasks/choicert/seeds'
 import { seeds as task63 } from '../tasks/countingspan/seeds'
-import { seeds as task64 } from '../tasks/dotratiocomparison/seeds'
-import { seeds as task65 } from '../tasks/enumeration/seeds'
-import { seeds as task66 } from '../tasks/eventprospective/seeds'
-import { seeds as task67 } from '../tasks/factrecall/seeds'
-import { seeds as task68 } from '../tasks/fractionrelations/seeds'
-import { seeds as task69 } from '../tasks/fragmentedobjects/seeds'
-import { seeds as task70 } from '../tasks/gradcpt/seeds'
-import { seeds as task71 } from '../tasks/hanziwordreading/seeds'
-import { seeds as task72 } from '../tasks/hierarchicalshift/seeds'
-import { seeds as task73 } from '../tasks/mandarinphonology/seeds'
-import { seeds as task74 } from '../tasks/mot/seeds'
-import { seeds as task75 } from '../tasks/orthographicposition/seeds'
-import { seeds as task76 } from '../tasks/perceptual-confidence/seeds'
-import { seeds as task77 } from '../tasks/pitchdiscrimination/seeds'
-import { seeds as task78 } from '../tasks/repetitionpriming/seeds'
-import { seeds as task79 } from '../tasks/sceneperspective/seeds'
-import { seeds as task80 } from '../tasks/sentencereadingfluency/seeds'
-import { seeds as task81 } from '../tasks/symbolquantity/seeds'
-import { seeds as task82 } from '../tasks/timedarithmetic/seeds'
-import { seeds as task83 } from '../tasks/tonedelaymatch/seeds'
+import { seeds as task64 } from '../tasks/delayedjudgment/seeds'
+import { seeds as task65 } from '../tasks/dotratiocomparison/seeds'
+import { seeds as task66 } from '../tasks/dynamicworld/seeds'
+import { seeds as task67 } from '../tasks/effortdiscount/seeds'
+import { seeds as task68 } from '../tasks/enumeration/seeds'
+import { seeds as task69 } from '../tasks/errorawareness/seeds'
+import { seeds as task70 } from '../tasks/eventprospective/seeds'
+import { seeds as task71 } from '../tasks/factrecall/seeds'
+import { seeds as task72 } from '../tasks/fractionrelations/seeds'
+import { seeds as task73 } from '../tasks/fragmentedobjects/seeds'
+import { seeds as task74 } from '../tasks/gradcpt/seeds'
+import { seeds as task75 } from '../tasks/hanziwordreading/seeds'
+import { seeds as task76 } from '../tasks/hierarchicalshift/seeds'
+import { seeds as task77 } from '../tasks/mandarinphonology/seeds'
+import { seeds as task78 } from '../tasks/mot/seeds'
+import { seeds as task79 } from '../tasks/orthographicposition/seeds'
+import { seeds as task80 } from '../tasks/perceptual-confidence/seeds'
+import { seeds as task81 } from '../tasks/picturesource/seeds'
+import { seeds as task82 } from '../tasks/pitchdiscrimination/seeds'
+import { seeds as task83 } from '../tasks/posterroradjustment/seeds'
+import { seeds as task84 } from '../tasks/recognitionconfidence/seeds'
+import { seeds as task85 } from '../tasks/repetitionpriming/seeds'
+import { seeds as task86 } from '../tasks/revealedpreference/seeds'
+import { seeds as task87 } from '../tasks/sceneperspective/seeds'
+import { seeds as task88 } from '../tasks/selectiverestudy/seeds'
+import { seeds as task89 } from '../tasks/sentencereadingfluency/seeds'
+import { seeds as task90 } from '../tasks/symbolquantity/seeds'
+import { seeds as task91 } from '../tasks/timedarithmetic/seeds'
+import { seeds as task92 } from '../tasks/tonedelaymatch/seeds'
 export const cognitiveSeeds = [
   task0[0],
   task1[0],
@@ -247,31 +256,40 @@ export const cognitiveSeeds = [
   task65[0],
   task66[0],
   task67[0],
-  task67[1],
-  task67[2],
   task68[0],
   task69[0],
   task70[0],
   task71[0],
   task71[1],
   task71[2],
-  task71[3],
-  task71[4],
-  task71[5],
   task72[0],
   task73[0],
   task74[0],
   task75[0],
+  task75[1],
+  task75[2],
+  task75[3],
+  task75[4],
+  task75[5],
   task76[0],
   task77[0],
   task78[0],
   task79[0],
   task80[0],
-  task80[1],
-  task80[2],
   task81[0],
   task82[0],
-  task82[1],
-  task82[2],
   task83[0],
+  task84[0],
+  task85[0],
+  task86[0],
+  task87[0],
+  task88[0],
+  task89[0],
+  task89[1],
+  task89[2],
+  task90[0],
+  task91[0],
+  task91[1],
+  task91[2],
+  task92[0],
 ]

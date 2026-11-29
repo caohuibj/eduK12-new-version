@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "selectiverestudy",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent display-based synthetic participant, fixed staged trace and hand-specified expected outcomes, separate from the production scorer.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "selectiverestudy-slots-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "selectiverestudy-audit-1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "set0-begin",
+                  "stimulus": "[\"这一轮按指定顺序重学\",\"先学词对，第一次回忆后再重学，最后再回忆。\",\"\",[[\"go\",\"开始本轮\"]],0]",
+                  "value": "go",
+                  "shown": 100,
+                  "responded": 450,
+                  "ended": 450,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-study0",
+                  "stimulus": "[\"记住这对词\",\"雪山 — 金鱼\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 470,
+                  "responded": null,
+                  "ended": 2270,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-study1",
+                  "stimulus": "[\"记住这对词\",\"信箱 — 桃子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 2290,
+                  "responded": null,
+                  "ended": 4090,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-study2",
+                  "stimulus": "[\"记住这对词\",\"茶壶 — 花生\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 4110,
+                  "responded": null,
+                  "ended": 5910,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-study3",
+                  "stimulus": "[\"记住这对词\",\"风筝 — 叶子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 5930,
+                  "responded": null,
+                  "ended": 7730,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-first0",
+                  "stimulus": "[\"第一次回忆\",\"雪山\",\"\",[],0]",
+                  "value": "",
+                  "shown": 7750,
+                  "responded": 8100,
+                  "ended": 8100,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-first1",
+                  "stimulus": "[\"第一次回忆\",\"信箱\",\"\",[],0]",
+                  "value": "",
+                  "shown": 8120,
+                  "responded": 8470,
+                  "ended": 8470,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-first2",
+                  "stimulus": "[\"第一次回忆\",\"茶壶\",\"\",[],0]",
+                  "value": "",
+                  "shown": 8490,
+                  "responded": 8840,
+                  "ended": 8840,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-first3",
+                  "stimulus": "[\"第一次回忆\",\"风筝\",\"\",[],0]",
+                  "value": "",
+                  "shown": 8860,
+                  "responded": 9210,
+                  "ended": 9210,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-slot0",
+                  "stimulus": "[\"本时段指定项目\",\"信箱\",\"\",[],3000]",
+                  "value": "",
+                  "shown": 9230,
+                  "responded": null,
+                  "ended": 12230,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-review0",
+                  "stimulus": "[\"再次学习\",\"信箱 — 桃子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 12250,
+                  "responded": null,
+                  "ended": 14050,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-slot1",
+                  "stimulus": "[\"本时段指定项目\",\"风筝\",\"\",[],3000]",
+                  "value": "",
+                  "shown": 14070,
+                  "responded": null,
+                  "ended": 17070,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-review1",
+                  "stimulus": "[\"再次学习\",\"风筝 — 叶子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 17090,
+                  "responded": null,
+                  "ended": 18890,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-slot2",
+                  "stimulus": "[\"本时段指定项目\",\"茶壶\",\"\",[],3000]",
+                  "value": "",
+                  "shown": 18910,
+                  "responded": null,
+                  "ended": 21910,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-review2",
+                  "stimulus": "[\"再次学习\",\"茶壶 — 花生\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 21930,
+                  "responded": null,
+                  "ended": 23730,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-last0",
+                  "stimulus": "[\"最后一次回忆\",\"茶壶\",\"\",[],0]",
+                  "value": "花生",
+                  "shown": 23750,
+                  "responded": 24100,
+                  "ended": 24100,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-last1",
+                  "stimulus": "[\"最后一次回忆\",\"风筝\",\"\",[],0]",
+                  "value": "叶子",
+                  "shown": 24120,
+                  "responded": 24470,
+                  "ended": 24470,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-last2",
+                  "stimulus": "[\"最后一次回忆\",\"信箱\",\"\",[],0]",
+                  "value": "桃子",
+                  "shown": 24490,
+                  "responded": 24840,
+                  "ended": 24840,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-last3",
+                  "stimulus": "[\"最后一次回忆\",\"雪山\",\"\",[],0]",
+                  "value": "金鱼",
+                  "shown": 24860,
+                  "responded": 25210,
+                  "ended": 25210,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-begin",
+                  "stimulus": "[\"这一轮自己选重学项目\",\"先学词对，第一次回忆后再重学，最后再回忆。\",\"\",[[\"go\",\"开始本轮\"]],0]",
+                  "value": "go",
+                  "shown": 25230,
+                  "responded": 25580,
+                  "ended": 25580,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-study0",
+                  "stimulus": "[\"记住这对词\",\"白帆 — 锤子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 25600,
+                  "responded": null,
+                  "ended": 27400,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-study1",
+                  "stimulus": "[\"记住这对词\",\"灯塔 — 贝壳\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 27420,
+                  "responded": null,
+                  "ended": 29220,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-study2",
+                  "stimulus": "[\"记住这对词\",\"湖泊 — 水杯\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 29240,
+                  "responded": null,
+                  "ended": 31040,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-study3",
+                  "stimulus": "[\"记住这对词\",\"田野 — 刷子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 31060,
+                  "responded": null,
+                  "ended": 32860,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-first0",
+                  "stimulus": "[\"第一次回忆\",\"白帆\",\"\",[],0]",
+                  "value": "",
+                  "shown": 32880,
+                  "responded": 33230,
+                  "ended": 33230,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-first1",
+                  "stimulus": "[\"第一次回忆\",\"灯塔\",\"\",[],0]",
+                  "value": "",
+                  "shown": 33250,
+                  "responded": 33600,
+                  "ended": 33600,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-first2",
+                  "stimulus": "[\"第一次回忆\",\"湖泊\",\"\",[],0]",
+                  "value": "",
+                  "shown": 33620,
+                  "responded": 33970,
+                  "ended": 33970,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-first3",
+                  "stimulus": "[\"第一次回忆\",\"田野\",\"\",[],0]",
+                  "value": "",
+                  "shown": 33990,
+                  "responded": 34340,
+                  "ended": 34340,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-slot0",
+                  "stimulus": "[\"选一对重学\",\"在本时段选一项，倒计时结束后显示。\",\"\",[[\"0\",\"白帆\"],[\"1\",\"灯塔\"],[\"2\",\"湖泊\"],[\"3\",\"田野\"]],3000]",
+                  "value": "0",
+                  "shown": 34360,
+                  "responded": 34710,
+                  "ended": 37360,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-review0",
+                  "stimulus": "[\"再次学习\",\"白帆 — 锤子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 37380,
+                  "responded": null,
+                  "ended": 39180,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-slot1",
+                  "stimulus": "[\"选一对重学\",\"在本时段选一项，倒计时结束后显示。\",\"\",[[\"0\",\"白帆\"],[\"1\",\"灯塔\"],[\"2\",\"湖泊\"],[\"3\",\"田野\"]],3000]",
+                  "value": "0",
+                  "shown": 39200,
+                  "responded": 39550,
+                  "ended": 42200,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-review1",
+                  "stimulus": "[\"再次学习\",\"白帆 — 锤子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 42220,
+                  "responded": null,
+                  "ended": 44020,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-slot2",
+                  "stimulus": "[\"选一对重学\",\"在本时段选一项，倒计时结束后显示。\",\"\",[[\"0\",\"白帆\"],[\"1\",\"灯塔\"],[\"2\",\"湖泊\"],[\"3\",\"田野\"]],3000]",
+                  "value": "0",
+                  "shown": 44040,
+                  "responded": 44390,
+                  "ended": 47040,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-review2",
+                  "stimulus": "[\"再次学习\",\"白帆 — 锤子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 47060,
+                  "responded": null,
+                  "ended": 48860,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-last0",
+                  "stimulus": "[\"最后一次回忆\",\"白帆\",\"\",[],0]",
+                  "value": "锤子",
+                  "shown": 48880,
+                  "responded": 49230,
+                  "ended": 49230,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-last1",
+                  "stimulus": "[\"最后一次回忆\",\"湖泊\",\"\",[],0]",
+                  "value": "水杯",
+                  "shown": 49250,
+                  "responded": 49600,
+                  "ended": 49600,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-last2",
+                  "stimulus": "[\"最后一次回忆\",\"灯塔\",\"\",[],0]",
+                  "value": "贝壳",
+                  "shown": 49620,
+                  "responded": 49970,
+                  "ended": 49970,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-last3",
+                  "stimulus": "[\"最后一次回忆\",\"田野\",\"\",[],0]",
+                  "value": "刷子",
+                  "shown": 49990,
+                  "responded": 50340,
+                  "ended": 50340,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "itemsPerArm": 4,
+          "selfInitial": 0,
+          "fixedInitial": 0,
+          "selfFinal": 4,
+          "fixedFinal": 4,
+          "opportunities": 3,
+          "picks": 3,
+          "repeatedPicks": 2,
+          "weakPicks": 3,
+          "selfGain": 1,
+          "fixedGain": 1,
+          "gainDifference": 0,
+          "validBlocks": 1,
+          "excludedBlocks": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "sparse": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "selectiverestudy-slots-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "selectiverestudy-audit-1",
+        "trials": []
+      },
+      "expectedError": "区组数、版本或种子不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "selectiverestudy-slots-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "selectiverestudy-audit-1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "set0-begin",
+                  "stimulus": "[\"这一轮按指定顺序重学\",\"先学词对，第一次回忆后再重学，最后再回忆。\",\"\",[[\"go\",\"开始本轮\"]],0]",
+                  "value": "go",
+                  "shown": 100,
+                  "responded": 450,
+                  "ended": 450,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-study0",
+                  "stimulus": "[\"记住这对词\",\"雪山 — 金鱼\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 470,
+                  "responded": null,
+                  "ended": 2270,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-study1",
+                  "stimulus": "[\"记住这对词\",\"信箱 — 桃子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 2290,
+                  "responded": null,
+                  "ended": 4090,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-study2",
+                  "stimulus": "[\"记住这对词\",\"茶壶 — 花生\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 4110,
+                  "responded": null,
+                  "ended": 5910,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-study3",
+                  "stimulus": "[\"记住这对词\",\"风筝 — 叶子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 5930,
+                  "responded": null,
+                  "ended": 7730,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-first0",
+                  "stimulus": "[\"第一次回忆\",\"雪山\",\"\",[],0]",
+                  "value": "",
+                  "shown": 7750,
+                  "responded": 8100,
+                  "ended": 8100,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-first1",
+                  "stimulus": "[\"第一次回忆\",\"信箱\",\"\",[],0]",
+                  "value": "",
+                  "shown": 8120,
+                  "responded": 8470,
+                  "ended": 8470,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-first2",
+                  "stimulus": "[\"第一次回忆\",\"茶壶\",\"\",[],0]",
+                  "value": "",
+                  "shown": 8490,
+                  "responded": 8840,
+                  "ended": 8840,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-first3",
+                  "stimulus": "[\"第一次回忆\",\"风筝\",\"\",[],0]",
+                  "value": "",
+                  "shown": 8860,
+                  "responded": 9210,
+                  "ended": 9210,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-slot0",
+                  "stimulus": "[\"本时段指定项目\",\"信箱\",\"\",[],3000]",
+                  "value": "",
+                  "shown": 9230,
+                  "responded": null,
+                  "ended": 12230,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-review0",
+                  "stimulus": "[\"再次学习\",\"信箱 — 桃子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 12250,
+                  "responded": null,
+                  "ended": 14050,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-slot1",
+                  "stimulus": "[\"本时段指定项目\",\"风筝\",\"\",[],3000]",
+                  "value": "",
+                  "shown": 14070,
+                  "responded": null,
+                  "ended": 17070,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-review1",
+                  "stimulus": "[\"再次学习\",\"风筝 — 叶子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 17090,
+                  "responded": null,
+                  "ended": 18890,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-slot2",
+                  "stimulus": "[\"本时段指定项目\",\"茶壶\",\"\",[],3000]",
+                  "value": "",
+                  "shown": 18910,
+                  "responded": null,
+                  "ended": 21910,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-review2",
+                  "stimulus": "[\"再次学习\",\"茶壶 — 花生\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 21930,
+                  "responded": null,
+                  "ended": 23730,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-last0",
+                  "stimulus": "[\"最后一次回忆\",\"茶壶\",\"\",[],0]",
+                  "value": "花生",
+                  "shown": 23750,
+                  "responded": 24100,
+                  "ended": 24100,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-last1",
+                  "stimulus": "[\"最后一次回忆\",\"风筝\",\"\",[],0]",
+                  "value": "叶子",
+                  "shown": 24120,
+                  "responded": 24470,
+                  "ended": 24470,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-last2",
+                  "stimulus": "[\"最后一次回忆\",\"信箱\",\"\",[],0]",
+                  "value": "桃子",
+                  "shown": 24490,
+                  "responded": 24840,
+                  "ended": 24840,
+                  "interrupted": false
+                },
+                {
+                  "id": "set0-last3",
+                  "stimulus": "[\"最后一次回忆\",\"雪山\",\"\",[],0]",
+                  "value": "金鱼",
+                  "shown": 24860,
+                  "responded": 25210,
+                  "ended": 25210,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-begin",
+                  "stimulus": "[\"这一轮自己选重学项目\",\"先学词对，第一次回忆后再重学，最后再回忆。\",\"\",[[\"go\",\"开始本轮\"]],0]",
+                  "value": "go",
+                  "shown": 25230,
+                  "responded": 25580,
+                  "ended": 25580,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-study0",
+                  "stimulus": "[\"记住这对词\",\"白帆 — 锤子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 25600,
+                  "responded": null,
+                  "ended": 27400,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-study1",
+                  "stimulus": "[\"记住这对词\",\"灯塔 — 贝壳\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 27420,
+                  "responded": null,
+                  "ended": 29220,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-study2",
+                  "stimulus": "[\"记住这对词\",\"湖泊 — 水杯\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 29240,
+                  "responded": null,
+                  "ended": 31040,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-study3",
+                  "stimulus": "[\"记住这对词\",\"田野 — 刷子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 31060,
+                  "responded": null,
+                  "ended": 32860,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-first0",
+                  "stimulus": "[\"第一次回忆\",\"白帆\",\"\",[],0]",
+                  "value": "",
+                  "shown": 32880,
+                  "responded": 33230,
+                  "ended": 33230,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-first1",
+                  "stimulus": "[\"第一次回忆\",\"灯塔\",\"\",[],0]",
+                  "value": "",
+                  "shown": 33250,
+                  "responded": 33600,
+                  "ended": 33600,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-first2",
+                  "stimulus": "[\"第一次回忆\",\"湖泊\",\"\",[],0]",
+                  "value": "",
+                  "shown": 33620,
+                  "responded": 33970,
+                  "ended": 33970,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-first3",
+                  "stimulus": "[\"第一次回忆\",\"田野\",\"\",[],0]",
+                  "value": "",
+                  "shown": 33990,
+                  "responded": 34340,
+                  "ended": 34340,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-slot0",
+                  "stimulus": "[\"选一对重学\",\"在本时段选一项，倒计时结束后显示。\",\"\",[[\"0\",\"白帆\"],[\"1\",\"灯塔\"],[\"2\",\"湖泊\"],[\"3\",\"田野\"]],3000]",
+                  "value": "0",
+                  "shown": 34360,
+                  "responded": 34710,
+                  "ended": 37360,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-review0",
+                  "stimulus": "[\"再次学习\",\"白帆 — 锤子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 37380,
+                  "responded": null,
+                  "ended": 39180,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-slot1",
+                  "stimulus": "[\"选一对重学\",\"在本时段选一项，倒计时结束后显示。\",\"\",[[\"0\",\"白帆\"],[\"1\",\"灯塔\"],[\"2\",\"湖泊\"],[\"3\",\"田野\"]],3000]",
+                  "value": "0",
+                  "shown": 39200,
+                  "responded": 39550,
+                  "ended": 42200,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-review1",
+                  "stimulus": "[\"再次学习\",\"白帆 — 锤子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 42220,
+                  "responded": null,
+                  "ended": 44020,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-slot2",
+                  "stimulus": "[\"选一对重学\",\"在本时段选一项，倒计时结束后显示。\",\"\",[[\"0\",\"白帆\"],[\"1\",\"灯塔\"],[\"2\",\"湖泊\"],[\"3\",\"田野\"]],3000]",
+                  "value": "0",
+                  "shown": 44040,
+                  "responded": 44390,
+                  "ended": 47040,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-review2",
+                  "stimulus": "[\"再次学习\",\"白帆 — 锤子\",\"\",[],1800]",
+                  "value": "",
+                  "shown": 47060,
+                  "responded": null,
+                  "ended": 48860,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-last0",
+                  "stimulus": "[\"最后一次回忆\",\"白帆\",\"\",[],0]",
+                  "value": "锤子",
+                  "shown": 48880,
+                  "responded": 49230,
+                  "ended": 49230,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-last1",
+                  "stimulus": "[\"最后一次回忆\",\"湖泊\",\"\",[],0]",
+                  "value": "水杯",
+                  "shown": 49250,
+                  "responded": 49600,
+                  "ended": 49600,
+                  "interrupted": false
+                },
+                {
+                  "id": "set1-last2",
+                  "stimulus": "[\"最后一次回忆\",\"灯塔\",\"\",[],0]",
+                  "value": "贝壳",
+                  "shown": 49620,
+                  "responded": 49970,
+                  "ended": 49970,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "区组尚未完成"
+    }
+  ]
+}

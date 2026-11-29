@@ -104,9 +104,10 @@ suite('mixed Scale+Form whole submission closure (X-04A)', () => {
     // Sharded CI shares this disposable database with unrelated outbox fixtures.
     // Make this fixture's accepted job first in the REAL global claim queue;
     // do not alter another fixture's status, lease, or budget.
+    const fixtureDueAt = new Date('1970-01-01T00:00:00.000Z')
     await prisma.compositeReportJob.update({
       where: { attemptId_attemptEpoch: { attemptId: f.parent.id, attemptEpoch: definition.attemptEpoch } },
-      data: { nextAttemptAt: new Date('1970-01-01T00:00:00.000Z') },
+      data: { nextAttemptAt: fixtureDueAt },
     })
 
     // Worker: claim then process through the real composite report worker.
@@ -165,8 +166,9 @@ suite('mixed Scale+Form whole submission closure (X-04A)', () => {
     // Replay 2: an expired worker's lease is preempted by a fresh claim —
     // the derived section identities hit the committed-replay guard and the
     // settled report stays READY without any duplicate materialization.
+    // Settling READY resets next_attempt_at. Restore this fixture's queue position for the second real claim.
     await prisma.$executeRaw`
-      UPDATE "composite_report_jobs" SET "status" = 'PROCESSING',
+      UPDATE "composite_report_jobs" SET "status" = 'PROCESSING', "next_attempt_at" = ${fixtureDueAt},
         "lease_token" = 'expired-worker-token',
         "lease_expires_at" = (CURRENT_TIMESTAMP AT TIME ZONE 'UTC') - INTERVAL '1 second'
       WHERE "id" = ${job.id}`

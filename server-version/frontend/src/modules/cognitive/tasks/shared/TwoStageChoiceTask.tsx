@@ -27,15 +27,15 @@ export interface TwoStageTiming {
   gapMs: number
   windowMs: number
 }
-interface TrialProps {
+export interface TwoStageTrialProps {
   timing: TwoStageTiming
   cue: ReactNode
   target: ReactNode
   labels: readonly [string, string]
   keyboardOnly: boolean
-  onDone: (o: TwoStageObservation) => void
+  onDone: (o: TwoStageObservation, startMs: number, extra?: Record<string, unknown>) => void
 }
-export function TwoStageTrial({ timing, cue, target, labels, keyboardOnly, onDone }: TrialProps) {
+export function TwoStageTrial({ timing, cue, target, labels, keyboardOnly, onDone }: TwoStageTrialProps) {
   const board = useRef<HTMLDivElement>(null)
   const callback = useRef(onDone)
   callback.current = onDone
@@ -84,7 +84,7 @@ export function TwoStageTrial({ timing, cue, target, labels, keyboardOnly, onDon
       }
       show('finished')
       row.targetOffMs = now - start
-      callback.current(row)
+      callback.current(row, start)
     }
     function targetOn(now: number) {
       const result = captureFrameTimingOnset(now)
@@ -200,7 +200,10 @@ interface Props<Q> extends CognitiveTaskProps {
   labels: readonly [string, string]
   answer: (q: Q) => 0 | 1
   feedback: (q: Q) => string
-  payload: (q: Q, o: TwoStageObservation) => Record<string, unknown>
+  payload: (q: Q, o: TwoStageObservation, startMs: number, extra?: Record<string, unknown>) => Record<string, unknown>
+  introReady?: boolean
+  trialComponent?: React.ComponentType<TwoStageTrialProps>
+  practiceCheck?: (extra?: Record<string, unknown>) => boolean
   breakEvery: number
 }
 export function TwoStageChoiceTask<Q>(p: Props<Q>) {
@@ -208,6 +211,7 @@ export function TwoStageChoiceTask<Q>(p: Props<Q>) {
   const [round, setRound] = useState(0),
     [index, setIndex] = useState(0),
     [passed, setPassed] = useState(0)
+  const [practiceCheckPassed, setPracticeCheckPassed] = useState(true)
   const [feedback, setFeedback] = useState<TwoStageObservation | null>(null)
   const [openedBlock, setOpenedBlock] = useState(0)
   const [status, setStatus] = useState<'idle' | 'saving' | 'error' | 'final-error' | 'done'>('idle')
@@ -250,6 +254,7 @@ export function TwoStageChoiceTask<Q>(p: Props<Q>) {
     return (
       <CognitiveTaskIntro
         title={p.title}
+        disabled={p.introReady === false}
         description={p.description}
         example={p.example}
         hint={
@@ -325,7 +330,7 @@ export function TwoStageChoiceTask<Q>(p: Props<Q>) {
           </div>
         }
         feedback={{
-          correct: correct(feedback),
+          correct: correct(feedback) && practiceCheckPassed,
           expected: p.labels[p.answer(q)],
           actual: feedback.choice === null ? '未及时作答' : p.labels[feedback.choice],
           explanation:
@@ -333,7 +338,7 @@ export function TwoStageChoiceTask<Q>(p: Props<Q>) {
               ? '中途切窗或计时中断。'
               : feedback.premature || (feedback.rtMs !== null && feedback.rtMs < 150)
                 ? '请等目标出现，再作答。'
-                : '') + p.feedback(q),
+                : '') + p.feedback(q) + (!practiceCheckPassed ? ' 请在看到反馈前判断刚才的选择。' : ''),
         }}
         continueLabel={
           !last ? '继续练习' : passed === practice.length ? '开始正式测验' : round < 2 ? '重新练习' : '结束练习'
@@ -351,27 +356,30 @@ export function TwoStageChoiceTask<Q>(p: Props<Q>) {
       />
     )
   }
+  const Trial = p.trialComponent ?? TwoStageTrial
   return (
     <CognitiveFocusStage
       ariaLabel={p.title + (formal ? '正式测验' : '练习')}
       progress={{ completed: formal ? p.trialIndex : index, total: formal ? total : practice.length }}
     >
-      <TwoStageTrial
+      <Trial
         key={mode + '/' + (formal ? p.trialIndex : index)}
         cue={p.cue(q)}
         target={p.target(q)}
         labels={p.labels}
         timing={p.timing(q, !formal)}
         keyboardOnly={p.taskContext.requiredInput === 'KEYBOARD'}
-        onDone={(o) => {
+        onDone={(o, startMs, extra) => {
           if (!formal) {
-            if (correct(o)) setPassed((v) => v + 1)
+            const checkPassed = p.practiceCheck?.(extra) ?? true
+            setPracticeCheckPassed(checkPassed)
+            if (correct(o) && checkPassed) setPassed((v) => v + 1)
             setFeedback(o)
             setMode('review')
             return
           }
           if (busy.current || pending.current || accepted.current === p.trialIndex) return
-          pending.current = { index: p.trialIndex, raw: p.payload(q, o) }
+          pending.current = { index: p.trialIndex, raw: p.payload(q, o, startMs, extra) }
           void save()
         }}
       />

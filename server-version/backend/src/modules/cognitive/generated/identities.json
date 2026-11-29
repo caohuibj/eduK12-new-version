@@ -443,12 +443,32 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "delayedjudgment",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "dotratiocomparison",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "dynamicworld",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "effortdiscount",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "enumeration",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "errorawareness",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -508,7 +528,22 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "picturesource",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "pitchdiscrimination",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "posterroradjustment",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "recognitionconfidence",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -518,7 +553,17 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "revealedpreference",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "sceneperspective",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "selectiverestudy",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -881,11 +926,27 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "delayedjudgment",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "dotratiocomparison",
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "dynamicworld",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "effortdiscount",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "enumeration",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "errorawareness",
       "engineVersion": "1.0.0"
     },
     {
@@ -933,7 +994,19 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "picturesource",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "pitchdiscrimination",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "posterroradjustment",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "recognitionconfidence",
       "engineVersion": "1.0.0"
     },
     {
@@ -941,7 +1014,15 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "revealedpreference",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "sceneperspective",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "selectiverestudy",
       "engineVersion": "1.0.0"
     },
     {
