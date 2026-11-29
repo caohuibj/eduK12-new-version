@@ -1,4 +1,5 @@
-import {oralTaskKey,reviewedOralIdentity} from '../cognitive/tasks/hanziwordreading/administration'
+import { isExaminerTask } from '../cognitive/school-performance/config'
+import { reviewedOralIdentity } from '../cognitive/tasks/hanziwordreading/administration'
 import {validateContextFormItems} from '../assessment-context/context'
 import {isExpertComposition,supportsExpertSource} from './expert-observation.contract'
 import {requiredScaleContextKeys} from '../scale/policy/context-preflight'
@@ -69,7 +70,7 @@ export async function compilePrivateComposition(tx:Prisma.TransactionClient,c:Pr
  const cognitive=await readEducationCognitiveSources(tx,c,cognitiveSources)
  for(const source of cognitiveSources){
   const native=cognitive.get(educationCognitiveLeafKey(source))!
-  const oral = native.config.testType === oralTaskKey
+  const oral = isExaminerTask(native.config.testType)
   const teacherObserver = c.entry==='SCHOOL' && definition.administration.responseMode==='TEACHER_REPORT'
   if (oral ? !(teacherObserver && native.artifact && reviewedOralIdentity(native.config)) : definition.administration.responseMode!=='SELF')
    privateToolFail('EDUCATION_COGNITIVE_ADMINISTRATION_MISMATCH',400)

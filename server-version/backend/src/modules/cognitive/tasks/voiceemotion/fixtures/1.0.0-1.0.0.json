@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "voiceemotion",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Hand-counted constant response on an independently balanced design. Synthetic fixtures only.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "mandarin-synthetic-prosody-r1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "nonverbal-hand-example",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "listen0",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"cc7820da9247\",2581]",
+                  "value": "heard",
+                  "shown": 50,
+                  "responded": 2931,
+                  "ended": 2932,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge0",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 2951,
+                  "responded": 3351,
+                  "ended": 3352,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen1",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"aed398445f81\",2196]",
+                  "value": "heard",
+                  "shown": 3371,
+                  "responded": 5867,
+                  "ended": 5868,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge1",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 5887,
+                  "responded": 6287,
+                  "ended": 6288,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen2",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"07d83d4835c3\",2331]",
+                  "value": "heard",
+                  "shown": 6307,
+                  "responded": 8938,
+                  "ended": 8939,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge2",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 8958,
+                  "responded": 9358,
+                  "ended": 9359,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen3",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"0e6ca9791e24\",2432]",
+                  "value": "heard",
+                  "shown": 9378,
+                  "responded": 12110,
+                  "ended": 12111,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge3",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 12130,
+                  "responded": 12530,
+                  "ended": 12531,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen4",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"b333346d30e4\",2202]",
+                  "value": "heard",
+                  "shown": 12550,
+                  "responded": 15052,
+                  "ended": 15053,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge4",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 15072,
+                  "responded": 15472,
+                  "ended": 15473,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen5",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"0b4ac1a87e15\",3045]",
+                  "value": "heard",
+                  "shown": 15492,
+                  "responded": 18837,
+                  "ended": 18838,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge5",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 18857,
+                  "responded": 19257,
+                  "ended": 19258,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen6",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"0a0a9b78bd74\",2757]",
+                  "value": "heard",
+                  "shown": 19277,
+                  "responded": 22334,
+                  "ended": 22335,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge6",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 22354,
+                  "responded": 22754,
+                  "ended": 22755,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen7",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"9af825765d63\",2286]",
+                  "value": "heard",
+                  "shown": 22774,
+                  "responded": 25360,
+                  "ended": 25361,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge7",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 25380,
+                  "responded": 25780,
+                  "ended": 25781,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "offered": 8,
+          "unheard": 0,
+          "skipped": 0,
+          "calmRate": 1,
+          "calmCorrect": 2,
+          "calmCount": 2,
+          "joyRate": 0,
+          "joyCorrect": 0,
+          "joyCount": 2,
+          "sadRate": 0,
+          "sadCorrect": 0,
+          "sadCount": 2,
+          "angerRate": 0,
+          "angerCorrect": 0,
+          "angerCount": 2,
+          "validBlocks": 1,
+          "excludedBlocks": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "sparse": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "mandarin-synthetic-prosody-r1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "nonverbal-hand-example",
+        "trials": []
+      },
+      "expectedError": "区组数、版本或种子不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "mandarin-synthetic-prosody-r1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "nonverbal-hand-example",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "listen0",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"cc7820da9247\",2581]",
+                  "value": "heard",
+                  "shown": 50,
+                  "responded": 2931,
+                  "ended": 2932,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge0",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 2951,
+                  "responded": 3351,
+                  "ended": 3352,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen1",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"aed398445f81\",2196]",
+                  "value": "heard",
+                  "shown": 3371,
+                  "responded": 5867,
+                  "ended": 5868,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge1",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 5887,
+                  "responded": 6287,
+                  "ended": 6288,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen2",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"07d83d4835c3\",2331]",
+                  "value": "heard",
+                  "shown": 6307,
+                  "responded": 8938,
+                  "ended": 8939,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge2",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 8958,
+                  "responded": 9358,
+                  "ended": 9359,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen3",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"0e6ca9791e24\",2432]",
+                  "value": "heard",
+                  "shown": 9378,
+                  "responded": 12110,
+                  "ended": 12111,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge3",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 12130,
+                  "responded": 12530,
+                  "ended": 12531,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen4",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"b333346d30e4\",2202]",
+                  "value": "heard",
+                  "shown": 12550,
+                  "responded": 15052,
+                  "ended": 15053,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge4",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 15072,
+                  "responded": 15472,
+                  "ended": 15473,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen5",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"0b4ac1a87e15\",3045]",
+                  "value": "heard",
+                  "shown": 15492,
+                  "responded": 18837,
+                  "ended": 18838,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge5",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 18857,
+                  "responded": 19257,
+                  "ended": 19258,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen6",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"0a0a9b78bd74\",2757]",
+                  "value": "heard",
+                  "shown": 19277,
+                  "responded": 22334,
+                  "ended": 22335,
+                  "interrupted": false
+                },
+                {
+                  "id": "judge6",
+                  "stimulus": "[\"这句话听起来是什么语气？\",\"\",\"\",[[\"calm\",\"平静\"],[\"joy\",\"愉快\"],[\"sad\",\"难过\"],[\"anger\",\"生气\"],[\"skip\",\"跳过本题\"]],0]",
+                  "value": "calm",
+                  "shown": 22354,
+                  "responded": 22754,
+                  "ended": 22755,
+                  "interrupted": false
+                },
+                {
+                  "id": "listen7",
+                  "stimulus": "[\"听这句话的语气\",\"\",\"\",[[\"heard\",\"已完整播放\"],[\"unheard\",\"声音不清或未播完\"]],0,\"9af825765d63\",2286]",
+                  "value": "heard",
+                  "shown": 22774,
+                  "responded": 25360,
+                  "ended": 25361,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "区组尚未完成"
+    }
+  ]
+}

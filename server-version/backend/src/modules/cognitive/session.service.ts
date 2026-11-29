@@ -1,4 +1,5 @@
-import { oralTaskKey, examinerAdministration, isAssignedOralExaminer } from './tasks/hanziwordreading/administration'
+import { isExaminerTask } from './school-performance/config'
+import { examinerAdministration, isAssignedOralExaminer } from './tasks/hanziwordreading/administration'
 import { isLoadedCompositeParticipantFeedbackDeferred } from '../assessment-policy/participant-feedback'
 import { trainingFeedbackAttemptSelect, trainingFeedbackParentSelect } from '../composite/training-feedback-binding'
 import { trainingPersistenceMetadata } from '../composite/training-persistence.policy'
@@ -326,7 +327,7 @@ const buildRunnerPayload = async (session: {
   assignment?: { resolvedReportSnapshotEncrypted?: string | null } | null
   compositeAttempt?: { contextSnapshotHash?: string | null } | null
 }, nextTrialIndex?: number, exposeAnonymousCode = false, frozenReport?: FrozenReportSnapshot | null, authenticatedActor?: string) => {
-  const oral = session.testType === oralTaskKey
+  const oral = isExaminerTask(session.testType)
   if (oral && !(await isAssignedOralExaminer(session.id, authenticatedActor))) throw FORBIDDEN('请从已分配的学校教师观察任务进入')
   const selectedParent = await assertTrainingChildSelected(session as any)
   const { ensureCognitiveAdmissionAtDelivery, loadStoredCognitiveAdmission } = await import('./cognitive-admission.service')
@@ -401,7 +402,7 @@ export const createSession = async (userId: string, assignmentId: string) => {
 
   // 无 existing → 这是"新 attempt"，才走完整资格链。
   const ctx = await loadStartableAssignment(assignmentId, userId)
-  if (ctx.config.testType === oralTaskKey) throw FORBIDDEN('口头认读须通过学校教师观察任务施测')
+  if (isExaminerTask(ctx.config.testType)) throw FORBIDDEN('主试观察任务须通过学校教师观察任务施测')
 
   // 已用次数（COMPLETED/ABANDONED/INVALID 均计入；IN_PROGRESS 已在上方返回）。
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { nickname: true } })
@@ -654,7 +655,7 @@ export const restartSession = async (userId: string, sessionId: string) => {
   const session = await prisma.cognitiveSession.findUnique({ where: { id: sessionId } })
   if (!session) throw NOT_FOUND('CognitiveSession not found')
   if (session.userId !== userId) throw FORBIDDEN('Not the owner of this session')
-  if (session.testType === oralTaskKey) throw CONFLICT('请从学校教师观察任务重新安排认读')
+  if (isExaminerTask(session.testType)) throw CONFLICT('请从学校教师观察任务重新安排现场施测')
   if (session.compositeAttemptId) {
     throw CONFLICT('综合测评中的认知任务必须重启整个综合测评')
   }

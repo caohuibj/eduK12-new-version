@@ -10,7 +10,9 @@ import { atStep, stimulusOf, type Activity, type Prompt, type Recorded } from '.
 import { ink } from './block-activities/object-drawings'
 import './block-task.css'
 
-function ActionPage({ prompt, onRecord }: { prompt: Prompt; onRecord: (event: Recorded) => void }) {
+type PictureComponent = React.ComponentType<{id:string}>
+type ChoicesComponent = React.ComponentType<{ prompt: Prompt; options: NonNullable<Prompt['options']>; disabled: boolean; choose: (value: string) => void }>
+function ActionPage({ prompt, onRecord, Choices, Picture }: { prompt: Prompt; onRecord: (event: Recorded) => void; Choices?: ChoicesComponent; Picture?: PictureComponent }) {
   const [typed, setTyped] = useState(''),
     [locked, setLocked] = useState(false)
   const callback = useRef(onRecord)
@@ -77,7 +79,8 @@ function ActionPage({ prompt, onRecord }: { prompt: Prompt; onRecord: (event: Re
     >
       <h2>{prompt.title}</h2>
       {prompt.text && <p className="block-task__stimulus">{prompt.text}</p>}
-      {prompt.picture && (
+      {prompt.picture && Picture && <Picture id={prompt.picture}/>}
+      {prompt.picture && !Picture && (
         <svg className="block-task__image" role="img" aria-label="物品线图" viewBox="0 0 120 100">
           <g fill="none" stroke="currentColor" strokeWidth="2.1">
             {ink[prompt.picture].map((d, i) => (
@@ -105,7 +108,8 @@ function ActionPage({ prompt, onRecord }: { prompt: Prompt; onRecord: (event: Re
           </button>
         </form>
       )}
-      {prompt.options && (
+      {prompt.options && Choices && <Choices prompt={prompt} options={prompt.options} disabled={locked} choose={value=>select.current(value)}/>}
+      {prompt.options && !Choices && (
         <div className="block-task__options">
           {prompt.options.map((o) => (
             <button
@@ -134,6 +138,8 @@ function ActionPage({ prompt, onRecord }: { prompt: Prompt; onRecord: (event: Re
 }
 
 interface Props<T> extends CognitiveTaskProps {
+  Choices?: ChoicesComponent
+  Picture?: PictureComponent
   kind: string
   material: string
   title: string
@@ -304,6 +310,8 @@ export function BlockTask<T>(p: Props<T>) {
       <ActionPage
         key={(practice ? 'p' + round : 'f' + block) + '/' + events.length}
         prompt={prompt}
+        Choices={p.Choices}
+        Picture={p.Picture}
         onRecord={(e) => {
           setEvents((items) => [...items, e])
           if (practice && (prompt.expected !== undefined || e.interrupted)) {

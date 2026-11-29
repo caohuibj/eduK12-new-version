@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "referentialcommunication",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent response to global extrema on speaker trials and visible extrema on non-social trials; balanced hand-counted expectations.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "shelf-perspective-original-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "shelf-hand-example",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "shelf0",
+                  "stimulus": "[\"按规则选最小的时钟\",\"这一轮没有同伴。规则规定只能在没有背板的格子里选。\",\"\",[[\"0\",\"1｜通格｜4｜雨伞\"],[\"1\",\"2｜背板｜5｜台灯\"],[\"2\",\"3｜通格｜2｜时钟\"],[\"3\",\"4｜通格｜5｜时钟\"],[\"4\",\"5｜通格｜2｜台灯\"],[\"5\",\"6｜背板｜4｜时钟\"]],0]",
+                  "value": "2",
+                  "shown": 100,
+                  "responded": 340,
+                  "ended": 341,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf1",
+                  "stimulus": "[\"按规则选最大的雨伞\",\"这一轮没有同伴。规则规定只能在没有背板的格子里选。\",\"\",[[\"0\",\"1｜通格｜4｜台灯\"],[\"1\",\"2｜背板｜5｜雨伞\"],[\"2\",\"3｜通格｜5｜手表\"],[\"3\",\"4｜通格｜4｜雨伞\"],[\"4\",\"5｜通格｜2｜雨伞\"],[\"5\",\"6｜背板｜2｜台灯\"]],0]",
+                  "value": "3",
+                  "shown": 550,
+                  "responded": 790,
+                  "ended": 791,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf2",
+                  "stimulus": "[\"同伴说：请选最大的雨伞\",\"同伴在架子对面。背板挡住的格子只有你看得到。请按同伴能看到的物品选。\",\"\",[[\"0\",\"1｜背板｜1｜时钟\"],[\"1\",\"2｜通格｜1｜雨伞\"],[\"2\",\"3｜背板｜2｜雨伞\"],[\"3\",\"4｜通格｜4｜时钟\"],[\"4\",\"5｜通格｜4｜雨伞\"],[\"5\",\"6｜通格｜2｜椅子\"]],0]",
+                  "value": "4",
+                  "shown": 1000,
+                  "responded": 1240,
+                  "ended": 1241,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf3",
+                  "stimulus": "[\"同伴说：请选最小的手表\",\"同伴在架子对面。背板挡住的格子只有你看得到。请按同伴能看到的物品选。\",\"\",[[\"0\",\"1｜通格｜3｜手表\"],[\"1\",\"2｜背板｜1｜手表\"],[\"2\",\"3｜通格｜4｜手表\"],[\"3\",\"4｜通格｜1｜时钟\"],[\"4\",\"5｜通格｜3｜扫帚\"],[\"5\",\"6｜背板｜4｜扫帚\"]],0]",
+                  "value": "1",
+                  "shown": 1450,
+                  "responded": 1690,
+                  "ended": 1691,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf4",
+                  "stimulus": "[\"按规则选最大的椅子\",\"这一轮没有同伴。规则规定只能在没有背板的格子里选。\",\"\",[[\"0\",\"1｜背板｜1｜台灯\"],[\"1\",\"2｜背板｜3｜椅子\"],[\"2\",\"3｜通格｜5｜台灯\"],[\"3\",\"4｜通格｜1｜椅子\"],[\"4\",\"5｜通格｜3｜时钟\"],[\"5\",\"6｜通格｜5｜椅子\"]],0]",
+                  "value": "5",
+                  "shown": 1900,
+                  "responded": 2140,
+                  "ended": 2141,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf5",
+                  "stimulus": "[\"同伴说：请选最小的扫帚\",\"同伴在架子对面。背板挡住的格子只有你看得到。请按同伴能看到的物品选。\",\"\",[[\"0\",\"1｜通格｜4｜雨伞\"],[\"1\",\"2｜背板｜4｜扫帚\"],[\"2\",\"3｜通格｜1｜扫帚\"],[\"3\",\"4｜通格｜5｜扫帚\"],[\"4\",\"5｜通格｜1｜手表\"],[\"5\",\"6｜背板｜5｜手表\"]],0]",
+                  "value": "2",
+                  "shown": 2350,
+                  "responded": 2590,
+                  "ended": 2591,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf6",
+                  "stimulus": "[\"同伴说：请选最大的扫帚\",\"同伴在架子对面。背板挡住的格子只有你看得到。请按同伴能看到的物品选。\",\"\",[[\"0\",\"1｜通格｜1｜扫帚\"],[\"1\",\"2｜通格｜3｜台灯\"],[\"2\",\"3｜通格｜4｜椅子\"],[\"3\",\"4｜背板｜4｜扫帚\"],[\"4\",\"5｜通格｜3｜扫帚\"],[\"5\",\"6｜背板｜1｜台灯\"]],0]",
+                  "value": "3",
+                  "shown": 2800,
+                  "responded": 3040,
+                  "ended": 3041,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf7",
+                  "stimulus": "[\"按规则选最小的台灯\",\"这一轮没有同伴。规则规定只能在没有背板的格子里选。\",\"\",[[\"0\",\"1｜通格｜2｜时钟\"],[\"1\",\"2｜通格｜5｜台灯\"],[\"2\",\"3｜背板｜5｜雨伞\"],[\"3\",\"4｜背板｜2｜台灯\"],[\"4\",\"5｜通格｜4｜台灯\"],[\"5\",\"6｜通格｜4｜雨伞\"]],0]",
+                  "value": "4",
+                  "shown": 3250,
+                  "responded": 3490,
+                  "ended": 3491,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "speakerConflicts": 2,
+          "speakerIntrusions": 2,
+          "speakerIntrusionRate": 1,
+          "speakerBaselineCorrect": 2,
+          "speakerBaselineCount": 2,
+          "speakerConflictCorrect": 0,
+          "ruleConflicts": 2,
+          "ruleIntrusions": 0,
+          "ruleIntrusionRate": 0,
+          "ruleBaselineCorrect": 2,
+          "ruleBaselineCount": 2,
+          "ruleConflictCorrect": 2,
+          "validBlocks": 1,
+          "excludedBlocks": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "sparse": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "shelf-perspective-original-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "shelf-hand-example",
+        "trials": []
+      },
+      "expectedError": "区组数、版本或种子不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "shelf-perspective-original-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "shelf-hand-example",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "shelf0",
+                  "stimulus": "[\"按规则选最小的时钟\",\"这一轮没有同伴。规则规定只能在没有背板的格子里选。\",\"\",[[\"0\",\"1｜通格｜4｜雨伞\"],[\"1\",\"2｜背板｜5｜台灯\"],[\"2\",\"3｜通格｜2｜时钟\"],[\"3\",\"4｜通格｜5｜时钟\"],[\"4\",\"5｜通格｜2｜台灯\"],[\"5\",\"6｜背板｜4｜时钟\"]],0]",
+                  "value": "2",
+                  "shown": 100,
+                  "responded": 340,
+                  "ended": 341,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf1",
+                  "stimulus": "[\"按规则选最大的雨伞\",\"这一轮没有同伴。规则规定只能在没有背板的格子里选。\",\"\",[[\"0\",\"1｜通格｜4｜台灯\"],[\"1\",\"2｜背板｜5｜雨伞\"],[\"2\",\"3｜通格｜5｜手表\"],[\"3\",\"4｜通格｜4｜雨伞\"],[\"4\",\"5｜通格｜2｜雨伞\"],[\"5\",\"6｜背板｜2｜台灯\"]],0]",
+                  "value": "3",
+                  "shown": 550,
+                  "responded": 790,
+                  "ended": 791,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf2",
+                  "stimulus": "[\"同伴说：请选最大的雨伞\",\"同伴在架子对面。背板挡住的格子只有你看得到。请按同伴能看到的物品选。\",\"\",[[\"0\",\"1｜背板｜1｜时钟\"],[\"1\",\"2｜通格｜1｜雨伞\"],[\"2\",\"3｜背板｜2｜雨伞\"],[\"3\",\"4｜通格｜4｜时钟\"],[\"4\",\"5｜通格｜4｜雨伞\"],[\"5\",\"6｜通格｜2｜椅子\"]],0]",
+                  "value": "4",
+                  "shown": 1000,
+                  "responded": 1240,
+                  "ended": 1241,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf3",
+                  "stimulus": "[\"同伴说：请选最小的手表\",\"同伴在架子对面。背板挡住的格子只有你看得到。请按同伴能看到的物品选。\",\"\",[[\"0\",\"1｜通格｜3｜手表\"],[\"1\",\"2｜背板｜1｜手表\"],[\"2\",\"3｜通格｜4｜手表\"],[\"3\",\"4｜通格｜1｜时钟\"],[\"4\",\"5｜通格｜3｜扫帚\"],[\"5\",\"6｜背板｜4｜扫帚\"]],0]",
+                  "value": "1",
+                  "shown": 1450,
+                  "responded": 1690,
+                  "ended": 1691,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf4",
+                  "stimulus": "[\"按规则选最大的椅子\",\"这一轮没有同伴。规则规定只能在没有背板的格子里选。\",\"\",[[\"0\",\"1｜背板｜1｜台灯\"],[\"1\",\"2｜背板｜3｜椅子\"],[\"2\",\"3｜通格｜5｜台灯\"],[\"3\",\"4｜通格｜1｜椅子\"],[\"4\",\"5｜通格｜3｜时钟\"],[\"5\",\"6｜通格｜5｜椅子\"]],0]",
+                  "value": "5",
+                  "shown": 1900,
+                  "responded": 2140,
+                  "ended": 2141,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf5",
+                  "stimulus": "[\"同伴说：请选最小的扫帚\",\"同伴在架子对面。背板挡住的格子只有你看得到。请按同伴能看到的物品选。\",\"\",[[\"0\",\"1｜通格｜4｜雨伞\"],[\"1\",\"2｜背板｜4｜扫帚\"],[\"2\",\"3｜通格｜1｜扫帚\"],[\"3\",\"4｜通格｜5｜扫帚\"],[\"4\",\"5｜通格｜1｜手表\"],[\"5\",\"6｜背板｜5｜手表\"]],0]",
+                  "value": "2",
+                  "shown": 2350,
+                  "responded": 2590,
+                  "ended": 2591,
+                  "interrupted": false
+                },
+                {
+                  "id": "shelf6",
+                  "stimulus": "[\"同伴说：请选最大的扫帚\",\"同伴在架子对面。背板挡住的格子只有你看得到。请按同伴能看到的物品选。\",\"\",[[\"0\",\"1｜通格｜1｜扫帚\"],[\"1\",\"2｜通格｜3｜台灯\"],[\"2\",\"3｜通格｜4｜椅子\"],[\"3\",\"4｜背板｜4｜扫帚\"],[\"4\",\"5｜通格｜3｜扫帚\"],[\"5\",\"6｜背板｜1｜台灯\"]],0]",
+                  "value": "3",
+                  "shown": 2800,
+                  "responded": 3040,
+                  "ended": 3041,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "区组尚未完成"
+    }
+  ]
+}
