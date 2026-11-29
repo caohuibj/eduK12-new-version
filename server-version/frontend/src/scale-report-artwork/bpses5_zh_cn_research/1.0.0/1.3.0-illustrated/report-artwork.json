@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "bpses5_zh_cn_research/1.0.0/1.3.0-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "alt": "一名孩子在门口练习自己系鞋带，家长蹲在旁边陪着。",
+    "width": 768,
+    "height": 512
+  },
+  "bands": []
+}

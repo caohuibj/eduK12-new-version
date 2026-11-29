@@ -1,0 +1,1449 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "ippa25_peer_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "青少年依恋问卷（IPPA修订25题，同伴简体研究译稿）",
+      "abbreviation": "IPPA·同伴",
+      "instrumentFamily": "Inventory of Parent and Peer Attachment"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "青少年本人对与亲近的朋友的信任、沟通及距离感等相处体验。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "self_report",
+        "ippa25_peer_zh_cn_research"
+      ]
+    },
+    "population": {
+      "minAge": 12,
+      "maxAge": 18,
+      "populationNotes": "12–18岁是本项目拟用青少年范围。作者开发样本包括较年长青少年，大陆初中已有版本研究。大陆556名初中生研究删同伴第9题后拟合较好。当前保留作者第9题的25题稿，只作版本对照，不能借用24题验证。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 25,
+      "estimatedMinutes": 8,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "目前的相处状况，无固定回顾窗口",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "按作者英文修订同伴册逐题简译，保留25题和原序。大陆556名初中生研究删同伴第9题后拟合较好。当前保留作者第9题的25题稿，只作版本对照，不能借用24题验证。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "中文稿可作内部研究研发和合成验证。真实研究须以精确中文稿另行验证。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ippa25_peer_zh_cn_research-evidence-1",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "张迎黎等。修订版青少年依恋问卷中文版在初中生中应用的信效度。2011。",
+        "url": "https://opaj.napstic.cn/periodicalArticle/0120111008014674",
+        "population": "中国大陆556名初中学生",
+        "notes": "大陆556名初中生研究删同伴第9题后拟合较好。当前保留作者第9题的25题稿，只作版本对照，不能借用24题验证。",
+        "studyDesign": "三对象青少年自评，验证性因素分析与55人重测",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "rating": "MIXED",
+        "sampleSize": 556
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "Armsden & Greenberg。作者2023手册，修订独立同伴分册25题。题本印刷第iii页，计分第6页。 https://prevention.psu.edu/wp-content/uploads/2017/05/IPPA-Manual-OCT-2023.pdf（来源文件 SHA-256 42393ce0e24dac3295ff53984a30f78b5bc2c904f0be698f516d33574bda5997）",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "按作者英文修订同伴册逐题简译，保留25题和原序。大陆556名初中生研究删同伴第9题后拟合较好。当前保留作者第9题的25题稿，只作版本对照，不能借用24题验证。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请想想你和亲近朋友现在的相处。他们可以来自不同班级、学校或其他活动，不限同班同学。每道题只选一项，按你自己的感受作答。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "作者2023手册修订同伴分册指导语，整理为数字施测。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 144,
+        "maxExclusive": 228
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring",
+      "translation"
+    ],
+    "notes": [
+      "作者明确原 IPPA 仍有版权，但一般使用无需另行索取许可。拟用新译文及平台再发布、商业用途的范围待确认。https://armsden.com/"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全选首档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "attachment_total": 57
+          },
+          "totalScoreKeys": [
+            "attachment_total"
+          ]
+        }
+      },
+      {
+        "name": "全选末档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "attachment_total": 93
+          },
+          "totalScoreKeys": [
+            "attachment_total"
+          ]
+        }
+      },
+      {
+        "name": "反向后量尺全域下界",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "attachment_total": 25
+          },
+          "totalScoreKeys": [
+            "attachment_total"
+          ]
+        }
+      },
+      {
+        "name": "反向后量尺全域上界",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "attachment_total": 125
+          },
+          "totalScoreKeys": [
+            "attachment_total"
+          ]
+        }
+      },
+      {
+        "name": "交错作答检验各维度",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "attachment_total": 66
+          },
+          "totalScoreKeys": [
+            "attachment_total"
+          ]
+        }
+      },
+      {
+        "name": "首题缺答不折算",
+        "answers": [
+          {
+            "itemCode": "q02",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "attachment_total": null
+          },
+          "totalScoreKeys": [
+            "attachment_total"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "ippa25_peer_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "青少年依恋问卷（IPPA修订25题，同伴简体研究译稿）",
+        "citation": "Armsden & Greenberg。作者2023手册，修订独立同伴分册25题。题本印刷第iii页，计分第6页。",
+        "url": "https://prevention.psu.edu/wp-content/uploads/2017/05/IPPA-Manual-OCT-2023.pdf",
+        "publicationYear": 2023
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "作者明确原 IPPA 仍有版权，但一般使用无需另行索取许可。拟用新译文及平台再发布、商业用途的范围待确认。https://armsden.com/"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "frequency",
+          "options": [
+            {
+              "value": 1,
+              "label": "从不或几乎从不符合",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "不太常符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "有时符合",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "经常符合",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "总是或几乎总是符合",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q01",
+          "content": "遇到我在意的事情，我想听听朋友们的看法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q02",
+          "content": "朋友们看得出我什么时候心烦。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q03",
+          "content": "讨论事情时，朋友们在意我的看法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q04",
+          "content": "和朋友谈自己的问题，会让我觉得难为情或觉得自己有点傻。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q05",
+          "content": "我希望自己有另外一些朋友。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q06",
+          "content": "朋友们理解我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q07",
+          "content": "朋友们鼓励我把自己的困难说出来。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q08",
+          "content": "朋友们接受我本来的样子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q09",
+          "content": "我觉得需要更常和朋友们保持联系。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "朋友们不了解我最近在经历什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "即使和朋友们在一起，我也感到孤单或和他们有距离。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "朋友们会听我说话。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "我觉得我的朋友们是好朋友。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "我觉得和朋友们聊天比较容易。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "我为一件事生气时，朋友们会尽力理解我的感受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "朋友们帮助我更了解自己。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "朋友们在意我的感受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "我对我的朋友们感到生气。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "我心里有话想说出来时，可以找朋友们倾诉。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "我信任我的朋友们。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "朋友们尊重我的感受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "我心烦的次数比朋友们知道的多得多。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "我觉得朋友们好像无缘无故就对我不耐烦。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "我可以把自己的问题和烦恼告诉朋友们。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "如果朋友们知道我有烦恼，他们就会问我怎么了。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q04",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q05",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q09",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "attachment_total",
+            "type": "total",
+            "label": "同伴相处体验总分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "ippa25_peer_zh_cn_research/1.0.0/1.0.0-student-illustrated",
+        "primaryScoreKeys": [
+          "attachment_total"
+        ],
+        "scoreOrder": [
+          "attachment_total"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "attachment_total",
+            "headline": "同伴相处体验总分",
+            "summary": "这个分数记下你这次怎样感受到和亲近的朋友的相处。分数越高，表示你这次报告的信任、被理解或易于沟通的整体感受较多。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "同伴相处体验总分（25–125）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一次你愿意同亲近的朋友说心里话的情形。也可以想一次不太容易开口的时候。如果想找支持，可以先挑一件愿意说的事，和你信任的人聊聊。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "只根据你自己对和亲近的朋友相处的感受理解这份报告。不同人、不同情形的关系感受可以不同。",
+          "答完所有题才显示总分。一次回答不能说明关系会一直这样，也不能为你或别人贴上类型标签。",
+          "如果相处让你感到不安全，可以先找一位能帮你的可信成年人，不需要先去和对方解释。"
+        ],
+        "disclaimer": "这是根据这一次自评生成的研究试算结果。它可帮助回顾经历，不能用于诊断、排名或选拔。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

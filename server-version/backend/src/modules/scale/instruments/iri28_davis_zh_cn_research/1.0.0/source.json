@@ -1,0 +1,1688 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "iri28_davis_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "人际反应指针（IRI‑28，Davis四维成人简体研究译稿）",
+      "abbreviation": "IRI-28",
+      "instrumentFamily": "Interpersonal Reactivity Index"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "本人报告的理解他人观点、对他人的同理关怀、投入虚构情境、自身情绪困扰四类反应。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "self_report",
+        "iri28_davis_zh_cn_research"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "本轮拟用成年自评，接续原始大学生研究。香港中文青少年有邻近研究，但不代表眼下28项简体译稿可直接在中小学使用。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 28,
+      "estimatedMinutes": 8,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "一般感受和反应倾向，未限定回顾期",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "独立简体直译，保持作者英文28项及次序，只在答案端点给原义的描述。与常见22项IRI‑C、香港验证分析中的结构不同。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "中文稿可作内部研究研发和合成验证。真实研究须以精确中文稿另行验证。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "iri28_davis_zh_cn_research-evidence-1",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Davis MH. Measuring individual differences in empathy: Evidence for a multidimensional approach. 1983.",
+        "url": "https://doi.org/10.1037/0022-3514.44.1.113",
+        "population": "英语大学生",
+        "notes": "报告原四个七项量表的验证。作者不建议总体同理心合计。",
+        "studyDesign": "多维结构与效度检验",
+        "locale": "en",
+        "territory": "US",
+        "rating": "MIXED"
+      },
+      {
+        "evidenceId": "iri28_davis_zh_cn_research-evidence-2",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Siu AMH, Shek DTL. Validation of the Interpersonal Reactivity Index in a Chinese Context. 2005.",
+        "url": "https://doi.org/10.1177/1049731504270384",
+        "population": "香港中文青少年",
+        "notes": "提供中文情境证据。项目新译稿与该研究文字、适用人群及结构需分别验证。",
+        "studyDesign": "中文心理测量检验",
+        "locale": "zh-HK",
+        "territory": "HK",
+        "rating": "MIXED"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "Mark H. Davis (1980, 1983)。Eckerd College 作者页面下载的原28项及四/七题计分键。 https://docs.google.com/document/d/1YCKkyg-OVpT0Qz36qFdHM7yeSGj0DsUYgyyx9u7ubnc/edit?usp=sharing（来源文件 SHA-256 24d54fbbfb41dfe44ee1a65eec6070040c2c40cf635b8d5c6fc74b8c2fd2d92b）",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "独立简体直译，保持作者英文28项及次序，只在答案端点给原义的描述。与常见22项IRI‑C、香港验证分析中的结构不同。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "以下说法描述在不同情形里的想法和感受。请想想平常的自己，为每道题选一个符合程度。选项从A不太能描述我到E非常能描述我，没有正确答案。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "Eckerd College 作者原版指导语。保留A–E及两个有文字的端点。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring",
+      "translation"
+    ],
+    "notes": [
+      "Davis的许可说明明确所有非商业用途免费，商业项目需申请。该许可不替代本地译文校对与拟用分发核对。https://drive.google.com/file/d/1Qr_eSgSqdYAix-ofI_MHZfxSxMtxQrv9/view?usp=sharing"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全选首档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "perspective_taking": 8,
+            "empathic_concern": 12,
+            "fantasy": 8,
+            "personal_distress": 8
+          },
+          "totalScoreKeys": []
+        }
+      },
+      {
+        "name": "全选末档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "perspective_taking": 20,
+            "empathic_concern": 16,
+            "fantasy": 20,
+            "personal_distress": 20
+          },
+          "totalScoreKeys": []
+        }
+      },
+      {
+        "name": "反向后量尺全域下界",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "perspective_taking": 0,
+            "empathic_concern": 0,
+            "fantasy": 0,
+            "personal_distress": 0
+          },
+          "totalScoreKeys": []
+        }
+      },
+      {
+        "name": "反向后量尺全域上界",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "perspective_taking": 28,
+            "empathic_concern": 28,
+            "fantasy": 28,
+            "personal_distress": 28
+          },
+          "totalScoreKeys": []
+        }
+      },
+      {
+        "name": "交错作答检验各维度",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "perspective_taking": 7,
+            "empathic_concern": 13,
+            "fantasy": 12,
+            "personal_distress": 12
+          },
+          "totalScoreKeys": []
+        }
+      },
+      {
+        "name": "首题缺答不折算",
+        "answers": [
+          {
+            "itemCode": "q02",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "perspective_taking": 8,
+            "empathic_concern": 12,
+            "fantasy": null,
+            "personal_distress": 8
+          },
+          "totalScoreKeys": []
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "iri28_davis_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "人际反应指针（IRI‑28，Davis四维成人简体研究译稿）",
+        "citation": "Mark H. Davis (1980, 1983)。Eckerd College 作者页面下载的原28项及四/七题计分键。",
+        "url": "https://docs.google.com/document/d/1YCKkyg-OVpT0Qz36qFdHM7yeSGj0DsUYgyyx9u7ubnc/edit?usp=sharing",
+        "publicationYear": 1983
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "Davis的许可说明明确所有非商业用途免费，商业项目需申请。该许可不替代本地译文校对与拟用分发核对。https://drive.google.com/file/d/1Qr_eSgSqdYAix-ofI_MHZfxSxMtxQrv9/view?usp=sharing"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agree",
+          "options": [
+            {
+              "value": 0,
+              "label": "A 不太能描述我",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "B",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "C",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "D",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "E 非常能描述我",
+              "score": 4
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q01",
+          "content": "我常常会做白日梦，想象可能发生在自己身上的事情。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q02",
+          "content": "看到境遇不如自己的人，我常会感到心疼和关切。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q03",
+          "content": "有时我觉得很难站在对方的角度看事情。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q04",
+          "content": "有时别人遇到困难，我并不太为他们难过。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q05",
+          "content": "读小说时，我会深深投入到人物的感受当中。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q06",
+          "content": "遇到紧急情况时，我会感到紧张不安。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q07",
+          "content": "看电影或戏剧时，我通常比较客观，很少完全投入其中。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q08",
+          "content": "遇到分歧时，我会先试着了解各方的看法，再作决定。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q09",
+          "content": "看到有人被别人利用时，我会有些想保护那个人。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "身处情绪很激烈的场合时，我有时觉得自己无能为力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "有时我会想象事情从朋友的角度看是什么样的，以便更理解他们。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "我很少会特别投入到一本好书或一部好电影中。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "看见有人受伤时，我往往能保持冷静。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "别人的不幸通常不会让我很难受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "如果我确信自己是对的，就不会花太多时间听别人的理由。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "看完一出戏或一部电影，我有过仿佛自己就是其中一个角色的感觉。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "身处情绪紧张的场合会让我害怕。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "看到有人受到不公平对待时，我有时并不太同情他们。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "遇到紧急情况时，我通常能有效处理。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "看到身边发生的事情，我常常会相当感动。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "我相信每件事都有两面，并会尽量从这两面去看。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "我觉得自己是个挺心软的人。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "看一部好电影时，我很容易把自己想象成其中一位主角。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "遇到紧急情况时，我往往控制不住自己的反应。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "对某人生气时，我通常会试着设身处地为对方想一会儿。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q26",
+          "content": "读到有意思的故事或小说时，我会想象如果故事里的事发生在我身上，我会有什么感受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 26,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q27",
+          "content": "在紧急情况下，看到有人迫切需要帮助，我会慌得不知所措。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 27,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q28",
+          "content": "批评一个人之前，我会先想想如果自己处在对方的位置，会有什么感受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 28,
+          "responseSetKey": "agree",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q03",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q04",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q07",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q26",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q28",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "perspective_taking",
+            "type": "dimension",
+            "label": "观点采择",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "empathic_concern",
+            "type": "dimension",
+            "label": "同理关怀",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "fantasy",
+            "type": "dimension",
+            "label": "投入虚构情境",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "personal_distress",
+            "type": "dimension",
+            "label": "自身情绪困扰",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "iri28_davis_zh_cn_research/1.0.0/1.0.0-adult-illustrated",
+        "primaryScoreKeys": [
+          "perspective_taking",
+          "empathic_concern",
+          "fantasy",
+          "personal_distress"
+        ],
+        "scoreOrder": [
+          "perspective_taking",
+          "empathic_concern",
+          "fantasy",
+          "personal_distress"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "perspective_taking",
+            "headline": "观点采择",
+            "summary": "分数描述你报告的站在别人的角度理解情境的倾向。它反映自评习惯，与读心或准确判断他人感受不同。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "观点采择（0–28）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回想一次有分歧的谈话。先试着用自己的话复述对方的观点，再问对方你听得是否准确。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "empathic_concern",
+            "headline": "同理关怀",
+            "summary": "分数描述你看到别人遇到难处时报告的牵挂与保护倾向。它与实际能提供的帮助需要分开看。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "同理关怀（0–28）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "遇到别人有难处，可以从一句询问开始，例如问对方希望有人陪、被倾听，还是需要具体帮助。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "fantasy",
+            "headline": "投入虚构情境",
+            "summary": "分数描述你读小说、看戏或看电影时，报告的把自己放进情境或跟随角色感受的倾向。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "投入虚构情境（0–28）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一段你印象深刻的故事。试着区分角色的感受、你推测其他角色的看法，以及你自己的感受。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "personal_distress",
+            "headline": "自身情绪困扰",
+            "summary": "分数描述你在紧张、情绪强烈或突发情境里报告的自身不安。它与对他人的关怀是不同的感受。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "自身情绪困扰（0–28）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "有强烈紧张时，可以先停一下、确认眼前最需要处理的事，再选择是否需要他人接手或帮助。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "四项分数反映不同情境里的自我感受。可以分别结合一个生活例子来读，没有用于评价你的总分。",
+          "每项使用对应七题，答全才显示。这份报告只帮助回顾自己的反应和经验。"
+        ],
+        "disclaimer": "这是根据这一次自评生成的研究试算结果。它可帮助回顾经历，不能用于诊断、排名或选拔。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

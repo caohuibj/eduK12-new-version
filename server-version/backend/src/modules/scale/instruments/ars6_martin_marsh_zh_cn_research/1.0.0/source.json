@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "ars6_martin_marsh_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "学业韧性量表（Martin与Marsh，6题简体研究译本）",
+      "abbreviation": "ARS-6",
+      "instrumentFamily": "Academic Resilience Scale (Martin & Marsh, 2006)"
+    },
+    "construct": {
+      "primaryDomain": "RESILIENCE",
+      "secondaryDomains": [],
+      "constructDefinition": "记录学生对自己应付学业压力和受挫后恢复能力的判断。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "ars6"
+      ]
+    },
+    "population": {
+      "minAge": 12,
+      "maxAge": 18,
+      "populationNotes": "项目用于12–18岁中学生。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 6,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "本次自评",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "由可核的六条英文原题按序翻译，采用七档作答和研究均分。中国文化改编版另行对照。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ars6_martin_marsh_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Martin & Marsh (2006), Psychology in the Schools. Six-item wording cross-checked against Durham University thesis.",
+        "url": "https://doi.org/10.1002/pits.20149",
+        "locale": "en",
+        "territory": "AU",
+        "population": "Martin与Marsh原研究中的澳大利亚高中阶段学生。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "由可核的六条英文原题按序翻译，采用七档作答和研究均分。中国文化改编版另行对照。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://doi.org/10.1002/pits.20149",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "由可核的六条英文原题按序翻译，采用七档作答和研究均分。中国文化改编版另行对照。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请按平时面对功课和考试的实际感受，选择你对每句话的同意程度。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 144,
+        "maxExclusive": 228
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "resilience": 1.0
+          },
+          "totalScoreKeys": [
+            "resilience"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 7
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "resilience": 7.0
+          },
+          "totalScoreKeys": [
+            "resilience"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "resilience": 3.0
+          },
+          "totalScoreKeys": [
+            "resilience"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "resilience": null
+          },
+          "totalScoreKeys": [
+            "resilience"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "ars6_martin_marsh_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Academic Resilience Scale (Martin & Marsh, 2006)",
+        "citation": "Martin & Marsh (2006), Psychology in the Schools. Six-item wording cross-checked against Durham University thesis.",
+        "url": "https://doi.org/10.1002/pits.20149",
+        "publicationYear": 2006
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 1,
+              "label": "非常不同意",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "不同意",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "有点不同意",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "既不同意也不反对",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "有点同意",
+              "score": 5
+            },
+            {
+              "value": 6,
+              "label": "同意",
+              "score": 6
+            },
+            {
+              "value": 7,
+              "label": "非常同意",
+              "score": 7
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "面对考试，我觉得自己的心理承受力很强。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "我能应对学习压力，不会让它压得自己喘不过气。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "功课成绩不理想时，我能较快调整过来。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "我觉得自己善于应对学业压力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "一次不理想的成绩不会动摇我的信心。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "遇到学业上的挫折，例如成绩不好或作业受到批评时，我能妥善应对。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "resilience",
+            "type": "total",
+            "label": "学业韧性均分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "ars6_martin_marsh_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "resilience"
+        ],
+        "scoreOrder": [
+          "resilience"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "resilience",
+            "scoreLabel": "学业韧性均分",
+            "headline": "学业韧性均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "六题平均分为1–7分。分数越高，你越觉得自己在考试压力或学习受挫时能够调整过来。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "写下下一次愿意尝试的小步骤。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "得分反映当时对自己应对方式的判断。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "toolKey": "sdq_s11_17_zh_hant",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "none-v1",
+  "version": "1.0.0-zh-hant-descriptive",
+  "title": "我最近的感受與經歷",
+  "report": {
+    "reportVersion": "1.0.0-zh-hant-descriptive",
+    "primaryScoreKeys": [
+      "emotional",
+      "conduct",
+      "hyperactivity",
+      "peer",
+      "prosocial",
+      "total_difficulties",
+      "impact"
+    ],
+    "scoreOrder": [
+      "emotional",
+      "conduct",
+      "hyperactivity",
+      "peer",
+      "prosocial",
+      "total_difficulties",
+      "impact"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "emotional",
+        "headline": "情緒症狀",
+        "scoreLabel": "情緒症狀",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映你所報告的擔憂、害怕或低落等感受。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "conduct",
+        "headline": "品行困難",
+        "scoreLabel": "品行困難",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映你所報告的規則遵守與衝突等表現。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "hyperactivity",
+        "headline": "過動與注意",
+        "scoreLabel": "過動與注意",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "涉及你平常的活動量、專注與行動前思考的情況。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "peer",
+        "headline": "同儕關係困難",
+        "scoreLabel": "同儕關係困難",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映你與同齡人相處時的經歷。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "prosocial",
+        "headline": "親社會行為",
+        "scoreLabel": "親社會行為",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "描述關心與幫助別人的行為。分數愈高，表示你報告這些行為愈常出現。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "total_difficulties",
+        "headline": "總困難分",
+        "scoreLabel": "總困難分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "情緒、品行、過動與注意、同儕四個分量相加。親社會行為另列。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "impact",
+        "headline": "影響分",
+        "scoreLabel": "影響分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映這些困難令你多困擾，以及對家庭、朋友、學習與休閒活動的影響。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "核心分量須完整作答，沒有以平均值推算漏答。各分量0至10，總困難分0至40。",
+      "若表示沒有困難，後續影響題依原表跳過，影響分為0。如表示有困難，須完成困擾程度和四個生活領域才計算影響分；持續時間及給他人的負擔不納入。"
+    ],
+    "disclaimer": "這份自評只反映這次回答中的經歷。報告沒有使用本地常模或診斷界值。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-Hant"
+    },
+    "artworkKey": "sdq_s11_17_zh_hant/1.0.0/1.0.0-zh-hant-descriptive"
+  },
+  "template": {
+    "title": "我最近的感受與經歷",
+    "artworkKey": "sdq_s11_17_zh_hant/1.0.0/1.0.0-zh-hant-descriptive",
+    "limitations": [
+      "核心分量須完整作答，沒有以平均值推算漏答。各分量0至10，總困難分0至40。",
+      "若表示沒有困難，後續影響題依原表跳過，影響分為0。如表示有困難，須完成困擾程度和四個生活領域才計算影響分；持續時間及給他人的負擔不納入。"
+    ],
+    "disclaimer": "這份自評只反映這次回答中的經歷。報告沒有使用本地常模或診斷界值。",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "這些分數整理了你回顧過去六個月的回答。各個分量可分開閱讀。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "emotional",
+        "label": "情緒症狀",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映你所報告的擔憂、害怕或低落等感受。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "conduct",
+        "label": "品行困難",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映你所報告的規則遵守與衝突等表現。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "hyperactivity",
+        "label": "過動與注意",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "涉及你平常的活動量、專注與行動前思考的情況。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "peer",
+        "label": "同儕關係困難",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映你與同齡人相處時的經歷。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "prosocial",
+        "label": "親社會行為",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "描述關心與幫助別人的行為。分數愈高，表示你報告這些行為愈常出現。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "total_difficulties",
+        "label": "總困難分",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "情緒、品行、過動與注意、同儕四個分量相加。親社會行為另列。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "impact",
+        "label": "影響分",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映這些困難令你多困擾，以及對家庭、朋友、學習與休閒活動的影響。"
+      }
+    ]
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-zh-hant-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

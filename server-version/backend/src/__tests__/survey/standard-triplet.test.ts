@@ -27,6 +27,19 @@ describe('three independent versions and real synthetic scoring/report computati
   expect(current.combinationHash).not.toBe(historical.combinationHash)
   expect(canonicalHash(previous.payload)).toBe(original)
  })
+ it('uses one title when the report title repeats the source title',()=>{
+  const source=ready[0],key=source.identity.instrumentKey,p=parts(key,source.identity.instrumentVersion)
+  const definition=p.REPORT.payload
+  const title=source.catalog.identity.canonicalName
+  function withTitle(reportTitle:string){
+   const payload={definition,title:reportTitle}
+   return composeTriplet(key,{...p,REPORT:{...p.REPORT,payload,hash:canonicalHash(payload)}})
+  }
+  const matching=withTitle(title),distinct=withTitle('阅读自己的结果')
+  expect(matching.title).toBe(title)
+  expect(matching.template?.title).toBe(title)
+  expect(distinct.title).toBe(title+' · 阅读自己的结果')
+ })
  it('a report-only change leaves content and parameters fixed, but creates a new combination',()=>{const s=ready[0],p=parts(s.identity.instrumentKey,s.identity.instrumentVersion),old=composeTriplet(s.identity.instrumentKey,p);const report=structuredClone(p.REPORT.payload) as any;report.reportVersion='new-report';report.interpretations[0].summary='Brief useful explanation.';p.REPORT={...p.REPORT,version:'new-report',payload:report,hash:canonicalHash(report)};const next=composeTriplet(s.identity.instrumentKey,p);expect(next.parts.CONTENT.hash).toBe(old.parts.CONTENT.hash);expect(next.parts.PARAMETERS.hash).toBe(old.parts.PARAMETERS.hash);expect(next.combinationHash).not.toBe(old.combinationHash);expect(next.blockers).toEqual([])})
  it('permits explicit empty parameters and no report while still scoring',()=>{const source=ready[0],p=parts(source.identity.instrumentKey,source.identity.instrumentVersion),empty=registeredParts(source.identity.instrumentKey).filter(p=>p.payload===null);p.PARAMETERS=empty.find(p=>p.axis==='PARAMETERS')!;p.REPORT=empty.find(p=>p.axis==='REPORT')!;const t=composeTriplet(source.identity.instrumentKey,p);expect(t.blockers).toEqual([]);expect(t.template).toBeNull();expect(t.references).toEqual([]);expect(computeStandardTrial(t,'no-report').every(c=>c.report===null&&c.scores.units.length===1)).toBe(true)})
  it('rejects altered hashes and mismatched parameters instead of silently authorizing',()=>{const s=ready[0],p=parts(s.identity.instrumentKey,s.identity.instrumentVersion);p.CONTENT.hash='0'.repeat(64);expect(composeTriplet(s.identity.instrumentKey,p).blockers.join()).toContain('摘要不匹配');const q=parts(s.identity.instrumentKey,s.identity.instrumentVersion);const data=q.PARAMETERS.payload as any;data.references[0].entries[0].scoringVersion='wrong';q.PARAMETERS.hash=canonicalHash(data);expect(composeTriplet(s.identity.instrumentKey,q).blockers.join()).toContain('评分版本')})

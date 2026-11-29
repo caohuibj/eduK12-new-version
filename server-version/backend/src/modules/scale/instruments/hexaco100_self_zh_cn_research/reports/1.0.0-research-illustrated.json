@@ -1,0 +1,475 @@
+{
+  "toolKey": "hexaco100_self_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "读懂六个方面的倾向",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "hexaco100_self_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "domain_1",
+      "domain_2",
+      "domain_3",
+      "domain_4",
+      "domain_5",
+      "domain_6"
+    ],
+    "scoreOrder": [
+      "domain_1",
+      "domain_2",
+      "domain_3",
+      "domain_4",
+      "domain_5",
+      "domain_6",
+      "facet_1",
+      "facet_2",
+      "facet_3",
+      "facet_4",
+      "facet_5",
+      "facet_6",
+      "facet_7",
+      "facet_8",
+      "facet_9",
+      "facet_10",
+      "facet_11",
+      "facet_12",
+      "facet_13",
+      "facet_14",
+      "facet_15",
+      "facet_16",
+      "facet_17",
+      "facet_18",
+      "facet_19",
+      "facet_20",
+      "facet_21",
+      "facet_22",
+      "facet_23",
+      "facet_24",
+      "facet_25"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "domain_1",
+        "scoreLabel": "诚实与谦逊",
+        "headline": "诚实与谦逊",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "是否倾向于真诚、公平地与人来往，以及怎样看待物质和地位。 由16项求均分，范围1–5。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次分配机会或资源的经历，你当时优先考虑了什么？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "domain_2",
+        "scoreLabel": "情绪性",
+        "headline": "情绪性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "遇到威胁或压力时的感受，以及对支持和情感联系的需要。 由16项求均分，范围1–5。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "遇到有压力的事情时，想一想你通常怎样表达感受、寻求支持。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "domain_3",
+        "scoreLabel": "外向性",
+        "headline": "外向性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "在社交场合的自信、交谈意愿和活力。 由16项求均分，范围1–5。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "比较熟人聚会和陌生场合，看看自己在哪种情境里更愿意开口。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "domain_4",
+        "scoreLabel": "宜人性",
+        "headline": "宜人性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "发生分歧时的宽容、耐心和处理方式。 由16项求均分，范围1–5。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次意见不合，你是怎样回应对方的？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "domain_5",
+        "scoreLabel": "尽责性",
+        "headline": "尽责性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "做事时的条理、投入、细致和审慎程度。 由16项求均分，范围1–5。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一项近期任务，看看自己怎样安排步骤、检查细节。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "domain_6",
+        "scoreLabel": "经验开放性",
+        "headline": "经验开放性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对审美、知识、新想法和不同做法的兴趣。 由16项求均分，范围1–5。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想最近一次主动了解新知识或尝试新做法的经历。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "facet_1",
+        "scoreLabel": "真诚",
+        "headline": "真诚",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“真诚”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_2",
+        "scoreLabel": "公平",
+        "headline": "公平",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“公平”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_3",
+        "scoreLabel": "淡泊物质",
+        "headline": "淡泊物质",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“淡泊物质”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_4",
+        "scoreLabel": "谦逊",
+        "headline": "谦逊",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“谦逊”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_5",
+        "scoreLabel": "胆怯",
+        "headline": "胆怯",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“胆怯”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_6",
+        "scoreLabel": "焦虑",
+        "headline": "焦虑",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“焦虑”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_7",
+        "scoreLabel": "依赖",
+        "headline": "依赖",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“依赖”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_8",
+        "scoreLabel": "多愁善感",
+        "headline": "多愁善感",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“多愁善感”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_9",
+        "scoreLabel": "社交自尊",
+        "headline": "社交自尊",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“社交自尊”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_10",
+        "scoreLabel": "社交胆量",
+        "headline": "社交胆量",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“社交胆量”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_11",
+        "scoreLabel": "乐群",
+        "headline": "乐群",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“乐群”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_12",
+        "scoreLabel": "活力",
+        "headline": "活力",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“活力”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_13",
+        "scoreLabel": "宽恕",
+        "headline": "宽恕",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“宽恕”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_14",
+        "scoreLabel": "温和",
+        "headline": "温和",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“温和”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_15",
+        "scoreLabel": "灵活",
+        "headline": "灵活",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“灵活”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_16",
+        "scoreLabel": "耐心",
+        "headline": "耐心",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“耐心”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_17",
+        "scoreLabel": "条理",
+        "headline": "条理",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“条理”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_18",
+        "scoreLabel": "勤奋",
+        "headline": "勤奋",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“勤奋”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_19",
+        "scoreLabel": "完美倾向",
+        "headline": "完美倾向",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“完美倾向”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_20",
+        "scoreLabel": "审慎",
+        "headline": "审慎",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“审慎”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_21",
+        "scoreLabel": "审美鉴赏",
+        "headline": "审美鉴赏",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“审美鉴赏”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_22",
+        "scoreLabel": "求知",
+        "headline": "求知",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“求知”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_23",
+        "scoreLabel": "创造性",
+        "headline": "创造性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“创造性”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_24",
+        "scoreLabel": "不循常规",
+        "headline": "不循常规",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“不循常规”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "facet_25",
+        "scoreLabel": "利他",
+        "headline": "利他",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项反映与“利他”相关的日常倾向。均分为1–5分，单个短分量表容易受具体情境影响。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "六领域和各侧面取题均分。利他为独立侧面，整份题本没有人格总分。",
+      "分数表示倾向，需结合不同生活场合及本人举例理解。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

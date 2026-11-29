@@ -1,0 +1,1429 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "bat23_2020_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 2,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "工作倦怠评估量表 · BAT 工作核心23（简中研究稿）",
+      "abbreviation": "BAT-23-2020-EN",
+      "instrumentFamily": "Burnout Assessment Tool, work-related Core Symptoms 23 (2020 Appendix B Table A2 English)"
+    },
+    "construct": {
+      "primaryDomain": "WELL_BEING",
+      "secondaryDomains": [
+        "SELF_REGULATION"
+      ],
+      "constructDefinition": "成人在职自评耗竭、心理疏离、认知受损体验和情绪控制困难的频率。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "domain:occupational_well_being",
+        "domain:work_experience",
+        "domain:mental_health",
+        "construct:burnout_core_symptoms",
+        "construct:exhaustion",
+        "construct:mental_distance",
+        "construct:cognitive_impairment",
+        "construct:emotional_impairment",
+        "construct:second_order_burnout",
+        "orientation:symptom_frequency",
+        "orientation:not_therapy_specific",
+        "orientation:four_interdependent_dimensions",
+        "population:working_adults",
+        "population:adult_18_plus_project_boundary",
+        "population:source_flemish_employees",
+        "population:employment_context_required",
+        "population:not_student_form",
+        "population:not_k12_validated",
+        "response:23_items",
+        "response:five_point_frequency",
+        "response:no_reverse_items",
+        "response:fixed_order",
+        "response:paper",
+        "response:digital_compatible",
+        "response:four_subscale_means",
+        "response:23_item_mean_total",
+        "response:complete_required_project_rule",
+        "use:research",
+        "use:individual_reflection",
+        "use:not_diagnostic",
+        "use:not_high_stakes_selection",
+        "use:not_employee_ranking",
+        "use:no_foreign_cutoffs_transferred",
+        "license:cc_by_4_0_paper_appendix",
+        "license:attribution_required",
+        "license:public_redistribution_allowed_for_paper_text",
+        "license:commercial_use_allowed_for_paper_text",
+        "license:no_manual_republication",
+        "language_validation:published_english_appendix_2020",
+        "language_validation:no_item_retranslation",
+        "language_validation:source_flemish_study",
+        "language_validation:not_chinese_validated_package",
+        "language_validation:chinese_report_independent",
+        "language_validation:platform_review_pending",
+        "工作体验",
+        "工作情境",
+        "核心症状二十三题",
+        "耗竭体验",
+        "与工作的距离",
+        "工作中注意与思路",
+        "工作中情绪体验",
+        "成人自评",
+        "原文英文题干",
+        "全部题目均分",
+        "中文原创报告",
+        "不用于诊断",
+        "不套用外国常模",
+        "use:english_primary_chinese_parallel_feedback",
+        "language_validation:feedback_not_questionnaire_translation"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN",
+      "populationNotes": "成人在职本人研究。原始样本为弗兰德斯在职员工，简中工作译文待专家复核和本地验证。教师或医疗等职业需另核适用性。"
+    },
+    "administration": {
+      "itemCount": 23,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "当前工作情境，原题未设固定回顾期",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保留本次简中研究稿的原版题序、响应档位与计分结构。",
+        "此版本用于内部研究试算，译审和拟用权利按确切项目核对。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "原开发证据来自佛兰德斯员工，英文附录原样保存；平台电子呈现/中文报告尚待复核。"
+        },
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "经场景和权限核准后仅用于描述性回顾。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "bat-schaufeli2020-structure",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "佛兰德斯在职员工代表性在线面板；非中国样本，非英文题本独立语言验证",
+        "ageRange": "均值41岁SD12，未报告完整年龄范围",
+        "locale": "nl",
+        "territory": "BE",
+        "sampleSize": 1500,
+        "studyDesign": "1500员工随机分750/750进行EFA/CFA，支持四个相关核心维度及二阶因子；不是独立英语/中文施测研究。",
+        "rating": "MIXED",
+        "citation": "Schaufeli, W. B., Desart, S., & De Witte, H. (2020). Burnout Assessment Tool (BAT)—Development, Validity, and Reliability. International Journal of Environmental Research and Public Health, 17(24), 9495. doi:10.3390/ijerph17249495.",
+        "doi": "10.3390/ijerph17249495",
+        "url": "https://www.wilmarschaufeli.nl/publications/Schaufeli/551.pdf",
+        "notes": "科学手册描述开发来自比利时荷兰语工作人群；英文为作者论文正式题表，不能据此迁移常模或声称独立英语/中文验证。"
+      },
+      {
+        "evidenceId": "bat-schaufeli2020-reliability",
+        "evidenceType": "INTERNAL_CONSISTENCY",
+        "population": "佛兰德斯在职员工代表性在线面板；非中国样本，非英文题本独立语言验证",
+        "ageRange": "均值41岁SD12，未报告完整年龄范围",
+        "locale": "nl",
+        "territory": "BE",
+        "sampleSize": 1500,
+        "studyDesign": "同一1500名员工：核心总分alpha=.95，耗竭.92、精神疏离.91、认知.92、情绪.90；不是重测、临床准确性或中国参数。",
+        "rating": "MIXED",
+        "citation": "Schaufeli, W. B., Desart, S., & De Witte, H. (2020). Burnout Assessment Tool (BAT)—Development, Validity, and Reliability. International Journal of Environmental Research and Public Health, 17(24), 9495. doi:10.3390/ijerph17249495.",
+        "doi": "10.3390/ijerph17249495",
+        "url": "https://www.wilmarschaufeli.nl/publications/Schaufeli/551.pdf",
+        "notes": "科学手册描述开发来自比利时荷兰语工作人群；英文为作者论文正式题表，不能据此迁移常模或声称独立英语/中文验证。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "依 Schaufeli、Desart 与 De Witte（2020）附录 B 表 A2 的英文工作核心 23 题逐题翻译。作者网站所载中文工作表在第 9 题存在语义方向差异，两版单独保留。",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "工作译稿尚未接受独立中文专家审校和正式人群验证。原版研究作为构念和计分依据，不转移常模。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "bat23_2020_zh_cn_research-adult-v1",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "bat23_2020_zh_cn_research-research-rights-v1",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "translation",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "原论文附录为 CC BY 4.0，工作译文明确署名并标记语言改编。作者站所列独立中文表不随本稿一起使用。内部研究、版权及部署范围仍按实际审批。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "ADULT_SELF",
+      "source": {
+        "title": "工作倦怠评估量表 · BAT 工作核心23（简中研究稿）",
+        "citation": "Schaufeli, W. B., Desart, S., & De Witte, H. (2020). Burnout Assessment Tool (BAT)—Development, Validity, and Reliability. International Journal of Environmental Research and Public Health, 17(24), 9495. doi:10.3390/ijerph17249495.",
+        "url": "https://www.wilmarschaufeli.nl/publications/Schaufeli/551.pdf",
+        "publicationYear": 2020
+      },
+      "license": {
+        "status": "verified",
+        "redistribution": "allowed",
+        "note": "原论文附录为 CC BY 4.0，工作译文明确署名并标记语言改编。作者站所列独立中文表不随本稿一起使用。内部研究、版权及部署范围仍按实际审批。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "bat_frequency_1_5",
+          "options": [
+            {
+              "value": "1",
+              "label": "从不",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "很少",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "有时",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "经常",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "总是",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "BAT_01",
+          "content": "我工作时感到精神疲惫。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_02",
+          "content": "在工作中，我做每件事都要耗费很大力气。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_03",
+          "content": "工作了一天后，我很难恢复精力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_04",
+          "content": "我工作时感到身体疲惫。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_05",
+          "content": "早晨起床时，我没有精力开始新一天的工作。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_06",
+          "content": "我想在工作中保持活力，但不知为什么做不到。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_07",
+          "content": "我在工作中一用力，很快就会累。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_08",
+          "content": "一天的工作结束时，我感到精神疲惫、精力耗尽。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_09",
+          "content": "我很难对自己的工作产生热情。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_10",
+          "content": "工作时，我不太去想自己在做什么，只是机械地做下去。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_11",
+          "content": "我对自己的工作感到强烈的厌恶。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_12",
+          "content": "我对自己的工作漠不关心。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_13",
+          "content": "我不太相信自己的工作对别人有多少意义。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_14",
+          "content": "工作时，我很难保持专注。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_15",
+          "content": "工作时，我很难清楚地思考。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_16",
+          "content": "工作时，我容易忘事，也容易分心。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_17",
+          "content": "工作时，我很难集中注意力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_18",
+          "content": "我在工作中因为想着别的事情而出错。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_19",
+          "content": "工作时，我觉得自己控制不住情绪。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_20",
+          "content": "工作时，我的情绪反应让我觉得不像平时的自己。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_21",
+          "content": "工作中遇到不顺心的事时，我容易烦躁。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_22",
+          "content": "工作时，我会说不清原因地感到心烦或难过。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "BAT_23",
+          "content": "工作时，我可能会不由自主地反应过度。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "bat_frequency_1_5",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "BAT_01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "BAT_23",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "exhaustion",
+            "type": "dimension",
+            "label": "耗竭",
+            "description": "回顾在工作中消耗精力的情境，以及工作结束后恢复精力的感受。",
+            "direction": "higher_is_more",
+            "canonical": false,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "BAT_01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_08",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "mental_distance",
+            "type": "dimension",
+            "label": "心理疏离",
+            "description": "关注对工作失去兴趣、感到排斥或只是机械地完成工作的体验。",
+            "direction": "higher_is_more",
+            "canonical": false,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "BAT_09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_13",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "cognitive_impairment",
+            "type": "dimension",
+            "label": "认知受损体验",
+            "description": "关注工作中注意、记忆和清晰思考方面遇到的困难。",
+            "direction": "higher_is_more",
+            "canonical": false,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "BAT_14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_18",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "emotional_impairment",
+            "type": "dimension",
+            "label": "情绪控制困难",
+            "description": "关注工作中控制情绪的困难或比预期更强烈的情绪反应。",
+            "direction": "higher_is_more",
+            "canonical": false,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "BAT_19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_23",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "burnout_core",
+            "type": "total",
+            "label": "工作倦怠核心均分",
+            "description": "汇总 23 题的频率。分数越高，表示本次自评中工作倦怠相关体验出现得越频繁。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "BAT_01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "BAT_23",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        },
+        "primaryScoreKeys": [
+          "burnout_core"
+        ],
+        "scoreOrder": [
+          "exhaustion",
+          "mental_distance",
+          "cognitive_impairment",
+          "emotional_impairment",
+          "burnout_core"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "exhaustion",
+            "headline": "耗竭",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "回顾在工作中消耗精力的情境，以及工作结束后恢复精力的感受。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "mental_distance",
+            "headline": "心理疏离",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "关注对工作失去兴趣、感到排斥或只是机械地完成工作的体验。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "cognitive_impairment",
+            "headline": "认知受损体验",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "关注工作中注意、记忆和清晰思考方面遇到的困难。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "emotional_impairment",
+            "headline": "情绪控制困难",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "关注工作中控制情绪的困难或比预期更强烈的情绪反应。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "burnout_core",
+            "headline": "工作倦怠核心均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "汇总 23 题的频率。分数越高，表示本次自评中工作倦怠相关体验出现得越频繁。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回想最近一个具体工作日，哪些时候最耗费精力？如果需要与同事或主管讨论，可以先记下当时的工作安排和可以调整的地方。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "四个核心维度由原题组分别取均分，总分对全部 23 题等权取均分。各分均为 1–5，得分不套用作者网站中文表或其他 BAT 版本的参照。",
+          "简中工作译本限成人在职研究。量表分数不用于临床诊断或个人绩效评价。"
+        ],
+        "disclaimer": "这是描述性研究报告。结果需要结合实际情境，不作诊断、人群排名或高风险决策。"
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "第一档完整作答",
+        "answers": [
+          {
+            "itemCode": "BAT_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_12",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_13",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_14",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_15",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_16",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_17",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_18",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_19",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_20",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_21",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_22",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_23",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "exhaustion": 1.0,
+            "mental_distance": 1.0,
+            "cognitive_impairment": 1.0,
+            "emotional_impairment": 1.0,
+            "burnout_core": 1.0
+          },
+          "totalScoreKeys": [
+            "exhaustion",
+            "mental_distance",
+            "cognitive_impairment",
+            "emotional_impairment",
+            "burnout_core"
+          ]
+        }
+      },
+      {
+        "name": "最后一档完整作答",
+        "answers": [
+          {
+            "itemCode": "BAT_01",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_03",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_04",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_06",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_07",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_08",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_09",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_10",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_11",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_12",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_13",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_14",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_15",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_16",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_17",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_18",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_19",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_20",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_21",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_22",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_23",
+            "responseValue": "5"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "exhaustion": 5.0,
+            "mental_distance": 5.0,
+            "cognitive_impairment": 5.0,
+            "emotional_impairment": 5.0,
+            "burnout_core": 5.0
+          },
+          "totalScoreKeys": [
+            "exhaustion",
+            "mental_distance",
+            "cognitive_impairment",
+            "emotional_impairment",
+            "burnout_core"
+          ]
+        }
+      },
+      {
+        "name": "混合档位及维度区分",
+        "answers": [
+          {
+            "itemCode": "BAT_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_02",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "BAT_03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "BAT_04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "BAT_05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_07",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "BAT_08",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "BAT_09",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "BAT_10",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_12",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "BAT_13",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "BAT_14",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "BAT_15",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_16",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_17",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "BAT_18",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "BAT_19",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "BAT_20",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "BAT_21",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_22",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "BAT_23",
+            "responseValue": "3"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "exhaustion": 2.625,
+            "mental_distance": 3.0,
+            "cognitive_impairment": 3.0,
+            "emotional_impairment": 3.0,
+            "burnout_core": 2.869565217391304
+          },
+          "totalScoreKeys": [
+            "exhaustion",
+            "mental_distance",
+            "cognitive_impairment",
+            "emotional_impairment",
+            "burnout_core"
+          ]
+        }
+      },
+      {
+        "name": "缺少最后一题",
+        "answers": [
+          {
+            "itemCode": "BAT_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_12",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_13",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_14",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_15",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_16",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_17",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_18",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_19",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_20",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_21",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "BAT_22",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "exhaustion": 1.0,
+            "mental_distance": 1.0,
+            "cognitive_impairment": 1.0,
+            "emotional_impairment": null,
+            "burnout_core": null
+          },
+          "totalScoreKeys": [
+            "exhaustion",
+            "mental_distance",
+            "cognitive_impairment",
+            "emotional_impairment",
+            "burnout_core"
+          ]
+        }
+      }
+    ]
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "以下说法与您的工作以及您对工作的感受有关。请选择每种情况在您身上出现的频率。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "依 Schaufeli、Desart 与 De Witte（2020）附录 B 表 A2 的英文工作核心 23 题逐题翻译。作者网站所载中文工作表在第 9 题存在语义方向差异，两版单独保留。"
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "bat23_2020_zh_cn_research-research-data-v1",
+    "audiences": {},
+    "unknownAudience": "DENY"
+  }
+}

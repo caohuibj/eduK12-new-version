@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "jrmai12_a_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "学习前、中、后做了什么。开始前：确定要学会什么；进行中：看看哪一步还没懂；完成后：回想方法是否奏效。"
+  },
+  "bands": []
+}

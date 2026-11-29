@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "jcq_zh_cn_research/1.0.0/1.0.0-descriptive",
+  "hero": {
+    "file": "hero.webp",
+    "alt": "桌面上的计划卡、笔记和连接不同方案的线条",
+    "width": 1120,
+    "height": 400
+  },
+  "bands": []
+}

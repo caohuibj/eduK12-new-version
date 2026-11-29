@@ -1,0 +1,207 @@
+{
+  "toolKey": "srq_a32_en",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "1.0.0-no-reference",
+  "version": "1.0.0-descriptive-en",
+  "title": "What draws me to my schoolwork?",
+  "report": {
+    "reportVersion": "1.0.0-descriptive-en",
+    "primaryScoreKeys": [
+      "external",
+      "introjected",
+      "identified",
+      "intrinsic"
+    ],
+    "scoreOrder": [
+      "external",
+      "introjected",
+      "identified",
+      "intrinsic",
+      "rai"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "external",
+        "headline": "External regulation",
+        "scoreLabel": "External regulation",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "Rules, instructions and the consequences of doing a task can influence whether you do it.",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "introjected",
+        "headline": "Introjected regulation",
+        "scoreLabel": "Introjected regulation",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "Sometimes the push comes from inside. You may want to feel proud of yourself or avoid feeling guilty.",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "identified",
+        "headline": "Identified regulation",
+        "scoreLabel": "Identified regulation",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "You may choose to work on something because you see why it matters, even when it feels hard or dull.",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "intrinsic",
+        "headline": "Intrinsic motivation",
+        "scoreLabel": "Intrinsic motivation",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "Curiosity or enjoyment of the activity itself can draw you into learning.",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "rai",
+        "headline": "Relative Autonomy Index (range -9 to 9)",
+        "scoreLabel": "Relative Autonomy Index (range -9 to 9)",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "This index weighs the four averages together. Higher values mean reasons based on interest or personal value stand out more relative to pressure or outside demands. Different sets of reasons can give the same index. Think of one recent task. Which reasons helped you start?",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "This project-written report accompanies the standard English 32-item self-report for students in late elementary and middle school.",
+      "An average needs every answer in its group. The index needs all four averages. The report uses only your answers and includes no comparison with other students."
+    ],
+    "disclaimer": "Use these results to talk about your reasons for learning. They cannot tell you how able you are, how hard you try or what grades you will get.",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "en"
+    },
+    "artworkKey": "srq_a32_en/1.0.0/1.0.0-descriptive-en"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-descriptive-en",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "template": {
+    "title": "What draws me to my schoolwork?",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "The same school activity can matter to you for several reasons. The four averages below show how closely each kind of reason fit your answers. Each average ranges from 1 to 4. A higher number means that reason felt more true for you."
+      },
+      {
+        "type": "CHART",
+        "metricKeys": [
+          "external",
+          "introjected",
+          "identified",
+          "intrinsic"
+        ],
+        "style": "BAR",
+        "caption": "Your average for each type of reason, on a scale from 1 to 4. Several reasons can score high together."
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "external",
+        "label": "External regulation",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "Rules, instructions and the consequences of doing a task can influence whether you do it."
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "introjected",
+        "label": "Introjected regulation",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "Sometimes the push comes from inside. You may want to feel proud of yourself or avoid feeling guilty."
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "identified",
+        "label": "Identified regulation",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "You may choose to work on something because you see why it matters, even when it feels hard or dull."
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "intrinsic",
+        "label": "Intrinsic motivation",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "Curiosity or enjoyment of the activity itself can draw you into learning."
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "rai",
+        "label": "Relative Autonomy Index (range -9 to 9)",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "This index weighs the four averages together. Higher values mean reasons based on interest or personal value stand out more relative to pressure or outside demands. Different sets of reasons can give the same index. Think of one recent task. Which reasons helped you start?"
+      }
+    ],
+    "limitations": [
+      "This project-written report accompanies the standard English 32-item self-report for students in late elementary and middle school.",
+      "An average needs every answer in its group. The index needs all four averages. The report uses only your answers and includes no comparison with other students."
+    ],
+    "disclaimer": "Use these results to talk about your reasons for learning. They cannot tell you how able you are, how hard you try or what grades you will get.",
+    "artworkKey": "srq_a32_en/1.0.0/1.0.0-descriptive-en"
+  }
+}

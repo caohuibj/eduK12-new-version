@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "ydsi25_short_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "看看自己能独立完成哪些事。从四类技能中选一项；想一想你最近实际做过的操作；区分做过、了解和仍想学习的事。"
+  },
+  "bands": []
+}

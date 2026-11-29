@@ -1,0 +1,1384 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "nasa_tlx_raw6_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "NASA任务负荷指数（Raw TLX，6项等权版，简体研究译本）",
+      "abbreviation": "RTLX",
+      "instrumentFamily": "NASA Task Load Index"
+    },
+    "construct": {
+      "primaryDomain": "WELL_BEING",
+      "secondaryDomains": [],
+      "constructDefinition": "衡量完成一项具体任务时的主观工作负荷。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "nasa"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "成人任务或系统体验研究，本项目暂用18岁及以上。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 6,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "刚完成的指定任务",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "依据NASA官方六维说明和表现方向译写。固定配对展示次序、步长5为本项目数字版设置。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "nasa_tlx_raw6_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Hart & Staveland (1988). NASA Task Load Index. NASA Task Load Index Instruction Manual.",
+        "url": "https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/",
+        "locale": "en",
+        "territory": "US",
+        "population": "NASA任务后主观负荷评定及配对权重方法。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "依据NASA官方六维说明和表现方向译写。固定配对展示次序、步长5为本项目数字版设置。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "依据NASA官方六维说明和表现方向译写。固定配对展示次序、步长5为本项目数字版设置。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请在完成指定任务后立即填写。六项感受分别从0到100选择，每5分一档。任务表现一题，0表示很成功，100表示很不成功。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "raw": 0.0,
+            "mental": 0.0,
+            "physical": 0.0,
+            "temporal": 0.0,
+            "performance": 0.0,
+            "effort": 0.0,
+            "frustration": 0.0
+          },
+          "totalScoreKeys": [
+            "raw"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 100
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "raw": 100.0,
+            "mental": 100.0,
+            "physical": 100.0,
+            "temporal": 100.0,
+            "performance": 100.0,
+            "effort": 100.0,
+            "frustration": 100.0
+          },
+          "totalScoreKeys": [
+            "raw"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 40
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 80
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 10
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 50
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 85
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "raw": 45.0,
+            "mental": 5.0,
+            "physical": 40.0,
+            "temporal": 80.0,
+            "performance": 10.0,
+            "effort": 50.0,
+            "frustration": 85.0
+          },
+          "totalScoreKeys": [
+            "raw"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 40
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 80
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 10
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 50
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 85
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "raw": null,
+            "mental": null,
+            "physical": 40.0,
+            "temporal": 80.0,
+            "performance": 10.0,
+            "effort": 50.0,
+            "frustration": 85.0
+          },
+          "totalScoreKeys": [
+            "raw"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "nasa_tlx_raw6_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "NASA Task Load Index",
+        "citation": "Hart & Staveland (1988). NASA Task Load Index. NASA Task Load Index Instruction Manual.",
+        "url": "https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/",
+        "publicationYear": 1988
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "rating1",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（很低）",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 15,
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 25,
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 35,
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 45,
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 55,
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 65,
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 75,
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 85,
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 95,
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": 100,
+              "label": "100（很高）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "rating2",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（很低）",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 15,
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 25,
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 35,
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 45,
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 55,
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 65,
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 75,
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 85,
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 95,
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": 100,
+              "label": "100（很高）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "rating3",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（很低）",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 15,
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 25,
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 35,
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 45,
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 55,
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 65,
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 75,
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 85,
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 95,
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": 100,
+              "label": "100（很高）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "rating4",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（很成功）",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 15,
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 25,
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 35,
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 45,
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 55,
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 65,
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 75,
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 85,
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 95,
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": 100,
+              "label": "100（很不成功）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "rating5",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（很低）",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 15,
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 25,
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 35,
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 45,
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 55,
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 65,
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 75,
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 85,
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 95,
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": 100,
+              "label": "100（很高）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "rating6",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（很低）",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 15,
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 25,
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 35,
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 45,
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 55,
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 65,
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 75,
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 85,
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 95,
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": 100,
+              "label": "100（很高）",
+              "score": 100
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "完成这项任务需要多少思考、记忆、判断或查找信息？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "rating1",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "完成这项任务需要多少体力活动？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "rating2",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "任务的节奏让你感到多匆忙或多有时间压力？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "rating3",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "对于本次任务的目标，你觉得自己完成得怎样？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "rating4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "为了达到现在的表现，你付出了多少脑力和体力上的努力？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "rating5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "完成任务时，你有多烦躁、紧张、受挫或气馁？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "rating6",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "raw",
+            "type": "total",
+            "label": "未加权任务负荷",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "mental",
+            "type": "dimension",
+            "label": "脑力需求",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "physical",
+            "type": "dimension",
+            "label": "体力需求",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "temporal",
+            "type": "dimension",
+            "label": "时间压力",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "performance",
+            "type": "dimension",
+            "label": "任务表现",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "effort",
+            "type": "dimension",
+            "label": "付出的努力",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "frustration",
+            "type": "dimension",
+            "label": "挫败感",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "nasa_tlx_raw6_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "raw"
+        ],
+        "scoreOrder": [
+          "raw",
+          "mental",
+          "physical",
+          "temporal",
+          "performance",
+          "effort",
+          "frustration"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "raw",
+            "scoreLabel": "未加权任务负荷",
+            "headline": "未加权任务负荷",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "六个维度以相同权重求均分，结果为0–100。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "再做一次时你会调整什么。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "mental",
+            "scoreLabel": "脑力需求",
+            "headline": "脑力需求",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示你报告的脑力需求越强。 本项0–100分。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "physical",
+            "scoreLabel": "体力需求",
+            "headline": "体力需求",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示你报告的体力需求越强。 本项0–100分。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "temporal",
+            "scoreLabel": "时间压力",
+            "headline": "时间压力",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示你报告的时间压力越强。 本项0–100分。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "performance",
+            "scoreLabel": "任务表现",
+            "headline": "任务表现",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示越觉得自己的完成情况与期望有差距。 本项0–100分。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "effort",
+            "scoreLabel": "付出的努力",
+            "headline": "付出的努力",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示你报告的付出的努力越强。 本项0–100分。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "frustration",
+            "scoreLabel": "挫败感",
+            "headline": "挫败感",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示你报告的挫败感越强。 本项0–100分。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "任务、用时和设备环境会影响作答，跨人或跨任务比较需保留这些条件。",
+          "加权与等权结果的算法不同，请在导出时保留版本。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

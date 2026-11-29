@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "tipi_zh_cn/1.1.0/1.0.0-research-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "回顾五种人格倾向。留意自己在不同场合的做法；找一个与平时很像的例子；也想一想什么时候会表现不同。"
+  },
+  "bands": []
+}

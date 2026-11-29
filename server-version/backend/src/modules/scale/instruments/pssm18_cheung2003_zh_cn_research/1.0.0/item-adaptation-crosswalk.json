@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "purpose": "对照留存。计分只读取 source.json 正式研发题本。",
+  "source": "Cheung & Hui 2003，论文印刷第74页附录1；https://files.eric.ed.gov/fulltext/EJ776353.pdf",
+  "conversion": "OpenCC 0.1.7 t2s, 保留原标点、词汇、句法。逐条适配后版本按相同题码在 source.json 查找。",
+  "positions": [
+    {
+      "itemCode": "q01",
+      "literalSimplified": "我感觉自己好像这间学校的一份子。",
+      "adaptationNote": "把‘这间’改为常用量词，保留本人属于学校。"
+    },
+    {
+      "itemCode": "q02",
+      "literalSimplified": "这学校的人留意到我善于做某一方面事情。",
+      "adaptationNote": "保留能力被注意到，省去生硬语序。"
+    },
+    {
+      "itemCode": "q03",
+      "literalSimplified": "这学校较难接受我这种学生。",
+      "adaptationNote": "保留负向的被接纳困难。"
+    },
+    {
+      "itemCode": "q04",
+      "literalSimplified": "这学校的学生认真地采纳我的意见。",
+      "adaptationNote": "原英文是认真对待意见，不预设采纳。"
+    },
+    {
+      "itemCode": "q05",
+      "literalSimplified": "这学校大部份老师对我感兴趣。",
+      "adaptationNote": "保留多数老师关注本人。"
+    },
+    {
+      "itemCode": "q06",
+      "literalSimplified": "有时我感觉我好像不属于这学校。",
+      "adaptationNote": "保留有时出现的感受和负向表达。"
+    },
+    {
+      "itemCode": "q07",
+      "literalSimplified": "若我有困难时，在学校里至少有一个老师或成年人是我能向他倾诉的。",
+      "adaptationNote": "保留至少一人、老师或其他成年人、遇到困难时可谈话。"
+    },
+    {
+      "itemCode": "q08",
+      "literalSimplified": "这学校的人对我很友善。",
+      "adaptationNote": "采用常用地点表述，保留友善。"
+    },
+    {
+      "itemCode": "q09",
+      "literalSimplified": "这学校的老师对我这种人不感兴趣。",
+      "adaptationNote": "保留老师对同类学生缺少关注和负向方向。"
+    },
+    {
+      "itemCode": "q10",
+      "literalSimplified": "我在学校里参与了很多活动。",
+      "adaptationNote": "保留学校活动中有我参与，不限定活动类型。"
+    },
+    {
+      "itemCode": "q11",
+      "literalSimplified": "我与其他学生得到同样的尊重。",
+      "adaptationNote": "保留相比同龄同学的同等对待。"
+    },
+    {
+      "itemCode": "q12",
+      "literalSimplified": "在这学校，我感觉与大部份学生很不同。",
+      "adaptationNote": "保留与多数同学不同的主观感受和负向方向。"
+    },
+    {
+      "itemCode": "q13",
+      "literalSimplified": "在这学校，我能真正地做回自己。",
+      "adaptationNote": "保留可以自在地做自己，不引入过去状态。"
+    },
+    {
+      "itemCode": "q14",
+      "literalSimplified": "这学校的老师尊重我。",
+      "adaptationNote": "整理用字，保留老师对本人的尊重。"
+    },
+    {
+      "itemCode": "q15",
+      "literalSimplified": "这学校的人知道我能将工作做好。",
+      "adaptationNote": "保留他人认可做事能力，不缩为学业或职业。"
+    },
+    {
+      "itemCode": "q16",
+      "literalSimplified": "我希望我是在另一间学校就读。",
+      "adaptationNote": "保留希望换校和负向方向。"
+    },
+    {
+      "itemCode": "q17",
+      "literalSimplified": "我以属于这所学校而自豪。",
+      "adaptationNote": "保留以所属学校为荣，调整语序。"
+    },
+    {
+      "itemCode": "q18",
+      "literalSimplified": "这学校的学生喜欢我的方式。",
+      "adaptationNote": "表达接纳真实的本人，避免被理解为喜欢某种做事方式。"
+    }
+  ]
+}

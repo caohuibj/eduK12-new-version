@@ -1,0 +1,760 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "evc10_math_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "预期、价值与成本量表（数学课，10题简体研究译本）",
+      "abbreviation": "EVC-10",
+      "instrumentFamily": "Expectancy–Value–Cost Scale, math"
+    },
+    "construct": {
+      "primaryDomain": "MOTIVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "了解学生对这门课程的成功预期、价值及代价。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "evc10"
+      ]
+    },
+    "population": {
+      "minAge": 11,
+      "maxAge": 15,
+      "populationNotes": "项目用于正在学习本课程的初中生，约11–15岁。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 10,
+      "estimatedMinutes": 3,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "本次自评",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "依据原文附录逐项翻译，保留六档及课程情境，三个维度各取均分。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "evc10_math_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Kosovich, Hulleman, Barron & Getty (2015), Appendix E1–E3, V1–V3, C1–C4.",
+        "url": "https://doi.org/10.1177/0272431614556890",
+        "locale": "en",
+        "territory": "US",
+        "population": "美国初中数学课、科学课学生。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "依据原文附录逐项翻译，保留六档及课程情境，三个维度各取均分。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://doi.org/10.1177/0272431614556890",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "依据原文附录逐项翻译，保留六档及课程情境，三个维度各取均分。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请只想数学这门课，根据你目前的实际感受，选择你对每句话的同意程度。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 132,
+        "maxExclusive": 192
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "expectancy": 1.0,
+            "value": 1.0,
+            "cost": 1.0
+          },
+          "totalScoreKeys": []
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "expectancy": 6.0,
+            "value": 6.0,
+            "cost": 6.0
+          },
+          "totalScoreKeys": []
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "expectancy": 3.3333333333333335,
+            "value": 3.6666666666666665,
+            "cost": 4.0
+          },
+          "totalScoreKeys": []
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "expectancy": null,
+            "value": 3.6666666666666665,
+            "cost": 4.0
+          },
+          "totalScoreKeys": []
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "evc10_math_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Expectancy–Value–Cost Scale, math",
+        "citation": "Kosovich, Hulleman, Barron & Getty (2015), Appendix E1–E3, V1–V3, C1–C4.",
+        "url": "https://doi.org/10.1177/0272431614556890",
+        "publicationYear": 2015
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 1,
+              "label": "非常不同意",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "不同意",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "有点不同意",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "有点同意",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "同意",
+              "score": 5
+            },
+            {
+              "value": 6,
+              "label": "非常同意",
+              "score": 6
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "我知道自己能学会数学课的内容。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "我相信自己能学好数学课。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "我有信心理解数学课所教的内容。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "我觉得数学课很重要。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "我看重数学课。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "我觉得数学课很有用。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "数学课的课业需要我花太多时间。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "我还有别的事要做，没时间投入数学课。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "我腾不出足够的时间把数学课学好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "为了把数学课学好，我不得不放弃太多其他事情。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "expectancy",
+            "type": "dimension",
+            "label": "成功预期",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "value",
+            "type": "dimension",
+            "label": "课程价值",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "cost",
+            "type": "dimension",
+            "label": "感受到的代价",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "evc10_math_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "expectancy",
+          "value",
+          "cost"
+        ],
+        "scoreOrder": [
+          "expectancy",
+          "value",
+          "cost"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "expectancy",
+            "scoreLabel": "成功预期",
+            "headline": "成功预期",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "1–6分。分数越高，越相信自己能掌握本课程的内容。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "挑一项本周学过的内容，说说自己有把握做到哪一步。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "value",
+            "scoreLabel": "课程价值",
+            "headline": "课程价值",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "1–6分。分数越高，表示自己越看重这门课，越认为它有用。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "举一个这门课对你有用，或者对你很重要的具体例子。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "cost",
+            "scoreLabel": "感受到的代价",
+            "headline": "感受到的代价",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "1–6分。分数越高，越觉得学习这门课会占用时间或使自己放弃其他活动。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回想有时间冲突的一天，为这门课你推迟了什么？"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "作答针对一门课。同一学生对另一门课的看法可能不同。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

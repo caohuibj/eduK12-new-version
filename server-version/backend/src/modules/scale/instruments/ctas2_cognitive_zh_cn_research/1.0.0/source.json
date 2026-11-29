@@ -1,0 +1,1186 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "ctas2_cognitive_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 2,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "认知测验焦虑量表 · CTAS-2 成人大学生24题（简中研究稿）",
+      "abbreviation": "CTAS-2",
+      "instrumentFamily": "Cognitive Test Anxiety Scale (Cassady)"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [
+        "MOTIVATION"
+      ],
+      "constructDefinition": "大学生自评在备考、考试中及考后反复出现的担忧、自我评判和思考受干扰等认知焦虑体验。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "cognitive_test_anxiety",
+        "exam_worry",
+        "self_report",
+        "university_population_validated"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "年满 18 岁、已有课程考试经历的大学生本人研究。现有评分研究来自大学生，简中工作译本及中国样本可比性待核。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 24,
+      "estimatedMinutes": 7,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "平时备考、考试及考后体验，原量表未设固定天数",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保留本次简中研究稿的原版题序、响应档位与计分结构。",
+        "此版本用于内部研究试算，译审和拟用权利按确切项目核对。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "SUPPORTED",
+          "notes": "限已有证据的人群与作者明确授权的研究/专业范围。"
+        },
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "经场景和权限核准后仅用于描述性回顾。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ctas2-cassady-author-form",
+        "evidenceType": "CONTENT_VALIDITY",
+        "population": "原作者英文研究工具；已公开面向研究人员与专业使用",
+        "locale": "en",
+        "territory": "US",
+        "studyDesign": "作者提供CTAS-2 24题题本、统一响应选项与总分求和说明；本条是原文来源证据，不构成独立内容效度研究",
+        "rating": "UNKNOWN",
+        "citation": "Cassady, J. C. Cognitive Test Anxiety Scale – 2nd Edition. Academic Anxiety Resource Center, Ball State University.",
+        "url": "https://sites.bsu.edu/aarc/research/cognitive-test-anxiety-scale-2nd-edition/",
+        "notes": "作者明确许可科研及专业在线复制分享，须恰当引用；本记录不替代部署场景的InstrumentAuthorization。"
+      },
+      {
+        "evidenceId": "ctas2-thomas-cassady-finch-2018",
+        "evidenceType": "CRITERION",
+        "population": "美国大学生验证样本",
+        "locale": "en",
+        "territory": "US",
+        "studyDesign": "潜在类别与聚类分析推导严重程度区间",
+        "rating": "SUFFICIENT",
+        "citation": "Thomas, C. L., Cassady, J. C., & Finch, W. H. (2018). Identifying Severity Standards on the Cognitive Test Anxiety Scale. Journal of Psychoeducational Assessment, 36(5).",
+        "doi": "10.1177/0734282916686004",
+        "url": "https://doi.org/10.1177/0734282916686004",
+        "notes": "24–43/44–66/67+为大学生的研究切点；不转移至K12，当前运行版本referencePolicy=none。"
+      },
+      {
+        "evidenceId": "ctas2-university-reliability-2024",
+        "evidenceType": "INTERNAL_CONSISTENCY",
+        "population": "大学生/高等教育学习者研究",
+        "locale": "en",
+        "territory": "US",
+        "studyDesign": "研究文献报告CTAS-2较高内部一致性",
+        "rating": "SUFFICIENT",
+        "citation": "The Collective Influence of Intolerance of Uncertainty, Cognitive Test Anxiety, and Academic Self-Handicapping on Learner Outcomes: Evidence for a Process Model. (2024).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10886387/",
+        "notes": "文献综述报告Cronbach α≈0.96及McDonald's ω≈0.96；非中国K12常模。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "逐题依据 Cassady 作者站发布的 Cognitive Test Anxiety Scale – 2nd Edition 24 题。采用成人及大学生研究用语；不承接儿童 CTAS-12 或 CTAS 第一版条目。",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "工作译稿尚未接受独立中文专家审校和正式人群验证。原版研究作为构念和计分依据，不转移常模。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "以下描述涉及您备考、考试中和考后的体验。请按四个选项选择每句话对您的符合程度。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "逐题依据 Cassady 作者站发布的 Cognitive Test Anxiety Scale – 2nd Edition 24 题。采用成人及大学生研究用语；不承接儿童 CTAS-12 或 CTAS 第一版条目。"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "ctas2_cognitive_zh_cn_research-research-rights-v1",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "translation",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "Cassady 作者页明确原版可署名用于专业研究、展示或线上使用。项目自译、公开部署、再分发及商业范围单独核查。"
+    ]
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "ctas2_cognitive_zh_cn_research-adult-v1",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "ADULT_SELF",
+      "source": {
+        "title": "认知测验焦虑量表 · CTAS-2 成人大学生24题（简中研究稿）",
+        "citation": "Cassady, J. C. Cognitive Test Anxiety Scale – 2nd Edition; Thomas, C. L., Cassady, J. C., & Finch, W. H. (2018). Journal of Psychoeducational Assessment.",
+        "url": "https://sites.bsu.edu/aarc/research/cognitive-test-anxiety-scale-2nd-edition/"
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "Cassady 作者页明确原版可署名用于专业研究、展示或线上使用。项目自译、公开部署、再分发及商业范围单独核查。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "ctas2_1_4_original",
+          "options": [
+            {
+              "value": "1",
+              "label": "完全不符合",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "有些符合",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "相当符合",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "非常符合",
+              "score": 4
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "CTAS2-01",
+          "content": "我会因为担心考试而睡不着。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-02",
+          "content": "我过分担心自己在考试中能不能考好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-03",
+          "content": "备考时，担心考不及格的念头会让我分心。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-04",
+          "content": "我很难想起为考试复习过的内容。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-05",
+          "content": "备考时，我常觉得自己很可能考不及格。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-06",
+          "content": "我不擅长考试。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-07",
+          "content": "刚拿到试卷时，我需要过一会儿才能平静下来，清楚地思考。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-08",
+          "content": "考试刚开始时，我常紧张得没法清楚地思考。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-09",
+          "content": "遇到很难的考试时，我还没开始作答就觉得自己已经被难倒了。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-10",
+          "content": "参加重要考试时，我会想别的同学是不是考得比我好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-11",
+          "content": "遇到智力测验或期末考试之类的情况，我容易紧张得僵住。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-12",
+          "content": "考试时，我会想到考不及格的后果。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-13",
+          "content": "考试时，紧张会让我犯粗心的错误。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-14",
+          "content": "考试时，一感到必须赶快作答的压力，我的脑子就会一片空白。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-15",
+          "content": "考试时，我经常想到自己可能不太聪明。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-16",
+          "content": "参加课程考试时，我会紧张得忘记原本明明知道的内容。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-17",
+          "content": "我在考试中表现不好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-18",
+          "content": "考试时，我觉得自己考得不好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-19",
+          "content": "我不擅长应试，因为我的考试表现没有体现我实际上了解多少。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-20",
+          "content": "考完后，我觉得自己本应该比实际表现得更好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-21",
+          "content": "我的考试表现让我觉得自己不是个好学生。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-22",
+          "content": "我常常刚交卷就意识到自己答错了。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-23",
+          "content": "考完一场很难的考试后，我不敢看成绩。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "CTAS2-24",
+          "content": "我觉得自己不太能掌控自己的考试成绩。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "ctas2_1_4_original",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "CTAS2-01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "CTAS2-24",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "cognitive_test_anxiety",
+            "type": "total",
+            "label": "认知测验焦虑原始总分（24–96）",
+            "description": "这份问卷汇总了备考、作答和考试结束时与担忧、记忆和自我判断有关的感受。得分越高，表示本次自评报告的认知测验焦虑体验越突出。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "CTAS2-01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "CTAS2-24",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        },
+        "primaryScoreKeys": [
+          "cognitive_test_anxiety"
+        ],
+        "scoreOrder": [
+          "cognitive_test_anxiety"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "cognitive_test_anxiety",
+            "headline": "认知测验焦虑原始总分（24–96）",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这份问卷汇总了备考、作答和考试结束时与担忧、记忆和自我判断有关的感受。得分越高，表示本次自评报告的认知测验焦虑体验越突出。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "试着回想一次考试的三个时点。担心主要发生在复习时、刚拿到试卷时，还是交卷以后？记录具体情境，便于与信任的同学或专业人员讨论。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "24 题各计 1–4 分，答全后求总分。该简中工作译本保留原题序，英语大学生分档未转用。",
+          "适用于成年大学生研究，分数描述自评的考试体验。具体结果不得用于诊断、升学或能力推断。"
+        ],
+        "disclaimer": "这是描述性研究报告。结果需要结合实际情境，不作诊断、人群排名或高风险决策。"
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "第一档完整作答",
+        "answers": [
+          {
+            "itemCode": "CTAS2-01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-12",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-13",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-14",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-15",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-16",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-17",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-18",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-19",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-20",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-21",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-22",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-23",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-24",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "cognitive_test_anxiety": 24
+          },
+          "totalScoreKeys": [
+            "cognitive_test_anxiety"
+          ]
+        }
+      },
+      {
+        "name": "最后一档完整作答",
+        "answers": [
+          {
+            "itemCode": "CTAS2-01",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-02",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-03",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-05",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-06",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-07",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-08",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-09",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-10",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-11",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-12",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-13",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-14",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-15",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-16",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-17",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-18",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-19",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-20",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-21",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-22",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-23",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-24",
+            "responseValue": "4"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "cognitive_test_anxiety": 96
+          },
+          "totalScoreKeys": [
+            "cognitive_test_anxiety"
+          ]
+        }
+      },
+      {
+        "name": "混合档位及维度区分",
+        "answers": [
+          {
+            "itemCode": "CTAS2-01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-02",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "CTAS2-03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "CTAS2-04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-06",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "CTAS2-07",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "CTAS2-08",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-10",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "CTAS2-11",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "CTAS2-12",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-13",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-14",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "CTAS2-15",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "CTAS2-16",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-17",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-18",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "CTAS2-19",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "CTAS2-20",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "CTAS2-21",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-22",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "CTAS2-23",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "CTAS2-24",
+            "responseValue": "4"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "cognitive_test_anxiety": 60
+          },
+          "totalScoreKeys": [
+            "cognitive_test_anxiety"
+          ]
+        }
+      },
+      {
+        "name": "缺少最后一题",
+        "answers": [
+          {
+            "itemCode": "CTAS2-01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-12",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-13",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-14",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-15",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-16",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-17",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-18",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-19",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-20",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-21",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-22",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "CTAS2-23",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "cognitive_test_anxiety": null
+          },
+          "totalScoreKeys": [
+            "cognitive_test_anxiety"
+          ]
+        }
+      }
+    ]
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "ctas2_cognitive_zh_cn_research-research-data-v1",
+    "audiences": {},
+    "unknownAudience": "DENY"
+  }
+}

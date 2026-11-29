@@ -1,0 +1,246 @@
+{
+  "scoringVersion": "1.0.0",
+  "itemRules": [
+    {
+      "itemCode": "MSPSS_01",
+      "transform": {
+        "type": "identity"
+      }
+    },
+    {
+      "itemCode": "MSPSS_02",
+      "transform": {
+        "type": "identity"
+      }
+    },
+    {
+      "itemCode": "MSPSS_03",
+      "transform": {
+        "type": "identity"
+      }
+    },
+    {
+      "itemCode": "MSPSS_04",
+      "transform": {
+        "type": "identity"
+      }
+    },
+    {
+      "itemCode": "MSPSS_05",
+      "transform": {
+        "type": "identity"
+      }
+    },
+    {
+      "itemCode": "MSPSS_06",
+      "transform": {
+        "type": "identity"
+      }
+    },
+    {
+      "itemCode": "MSPSS_07",
+      "transform": {
+        "type": "identity"
+      }
+    },
+    {
+      "itemCode": "MSPSS_08",
+      "transform": {
+        "type": "identity"
+      }
+    },
+    {
+      "itemCode": "MSPSS_09",
+      "transform": {
+        "type": "identity"
+      }
+    },
+    {
+      "itemCode": "MSPSS_10",
+      "transform": {
+        "type": "identity"
+      }
+    },
+    {
+      "itemCode": "MSPSS_11",
+      "transform": {
+        "type": "identity"
+      }
+    },
+    {
+      "itemCode": "MSPSS_12",
+      "transform": {
+        "type": "identity"
+      }
+    }
+  ],
+  "defaultMissingPolicy": {
+    "type": "complete_required"
+  },
+  "scores": [
+    {
+      "key": "support_total",
+      "type": "total",
+      "label": "Overall support you feel",
+      "direction": "higher_is_more",
+      "canonical": true,
+      "displayPrecision": 2,
+      "missingPolicy": {
+        "type": "complete_required"
+      },
+      "source": {
+        "type": "items",
+        "items": [
+          {
+            "itemCode": "MSPSS_01",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_02",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_03",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_04",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_05",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_06",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_07",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_08",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_09",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_10",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_11",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_12",
+            "weight": 1
+          }
+        ],
+        "aggregation": "mean"
+      }
+    },
+    {
+      "key": "family_support",
+      "type": "dimension",
+      "label": "Support from family",
+      "direction": "higher_is_more",
+      "canonical": true,
+      "displayPrecision": 2,
+      "missingPolicy": {
+        "type": "complete_required"
+      },
+      "source": {
+        "type": "items",
+        "items": [
+          {
+            "itemCode": "MSPSS_03",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_04",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_08",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_11",
+            "weight": 1
+          }
+        ],
+        "aggregation": "mean"
+      }
+    },
+    {
+      "key": "friends_support",
+      "type": "dimension",
+      "label": "Support from friends",
+      "direction": "higher_is_more",
+      "canonical": true,
+      "displayPrecision": 2,
+      "missingPolicy": {
+        "type": "complete_required"
+      },
+      "source": {
+        "type": "items",
+        "items": [
+          {
+            "itemCode": "MSPSS_06",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_07",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_09",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_12",
+            "weight": 1
+          }
+        ],
+        "aggregation": "mean"
+      }
+    },
+    {
+      "key": "significant_other_support",
+      "type": "dimension",
+      "label": "Support from someone important to you",
+      "direction": "higher_is_more",
+      "canonical": true,
+      "displayPrecision": 2,
+      "missingPolicy": {
+        "type": "complete_required"
+      },
+      "source": {
+        "type": "items",
+        "items": [
+          {
+            "itemCode": "MSPSS_01",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_02",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_05",
+            "weight": 1
+          },
+          {
+            "itemCode": "MSPSS_10",
+            "weight": 1
+          }
+        ],
+        "aggregation": "mean"
+      }
+    }
+  ]
+}

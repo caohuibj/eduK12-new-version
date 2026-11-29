@@ -51,9 +51,10 @@ type ScaleCatalogAssignment = {
   context?: readonly string[]
   contentLocale?: string
   targetLocale?: string
-  sourcePath: string
-  registerRange: string
-  taxonomyReviewRange: string
+  sourcePath?: string
+  sourceUrl?: string
+  registerRange?: string
+  taxonomyReviewRange?: string
 }
 
 export type ScaleCatalogAssignments = {
@@ -92,8 +93,8 @@ export function scaleCatalogRecordId(key: string, version: string): string {
   return JSON.stringify([key, version])
 }
 
-function workbookRangeUrl(workbookUrl: string | null, sheetId: number, range: string): string | undefined {
-  return workbookUrl ? workbookUrl + '#gid=' + sheetId + '&range=' + range : undefined
+function workbookRangeUrl(workbookUrl: string | null, sheetId: number, range?: string): string | undefined {
+  return workbookUrl && range ? workbookUrl + '#gid=' + sheetId + '&range=' + range : undefined
 }
 
 export function readScaleCatalogRecords(payload: ScaleCatalogAssignments): readonly ScaleCatalogRecord[] {
@@ -117,7 +118,9 @@ export function readScaleCatalogRecords(payload: ScaleCatalogAssignments): reado
       contentLocale: row.contentLocale ?? null,
       targetLocale: row.targetLocale ?? null,
       sourceKind: row.contentLocale ? 'EXECUTABLE' : 'CATALOG_ONLY',
-      sourceUrl: `https://github.com/caohuibj/eduK12-new-version/blob/${payload.sourceRevision}/${row.sourcePath}`,
+      sourceUrl: row.sourceUrl ?? (row.sourcePath
+        ? `https://github.com/caohuibj/eduK12-new-version/blob/${payload.sourceRevision}/${row.sourcePath}`
+        : undefined),
       registerUrl: workbookRangeUrl(payload.reviewWorkbookUrl, payload.registerSheetId, row.registerRange),
       taxonomyReviewUrl: workbookRangeUrl(payload.reviewWorkbookUrl, payload.taxonomyReviewSheetId, row.taxonomyReviewRange),
     }

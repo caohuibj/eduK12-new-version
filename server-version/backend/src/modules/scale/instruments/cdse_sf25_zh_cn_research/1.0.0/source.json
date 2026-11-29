@@ -1,0 +1,1490 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "cdse_sf25_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "职业决策自我效能量表（CDSE-SF，25题简体研究译本）",
+      "abbreviation": "CDSE-SF",
+      "instrumentFamily": "Career Decision Self-Efficacy Scale, Short Form"
+    },
+    "construct": {
+      "primaryDomain": "SELF_EFFICACY",
+      "secondaryDomains": [],
+      "constructDefinition": "衡量完成教育与职业决策任务的信心。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "cdse"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "本研究选用保留大学专业及求职措辞的成年学生版，18岁及以上。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 25,
+      "estimatedMinutes": 6,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "本次自评",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "以大学存档的25项、0–4分英文形式为底本，逐项译写。保留第1项图书馆情境；出版社中文和高中施测版本待核。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "cdse_sf25_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Betz, Klein & Taylor (1996), short form. University of Maryland Appendix C (0–4); subscale key https://openscholar.uga.edu/record/3647/files/JohnsonLaurenEDD.pdf. Rights holder: https://www.mindgarden.com/79-career-decision-self-efficacy-scale",
+        "url": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/bff924b8-497b-4c30-aa4b-4f188c7b9cef/content",
+        "locale": "en",
+        "territory": "US",
+        "population": "原短版开发及大学生样本的英语用本，25项。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "以大学存档的25项、0–4分英文形式为底本，逐项译写。保留第1项图书馆情境；出版社中文和高中施测版本待核。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/bff924b8-497b-4c30-aa4b-4f188c7b9cef/content",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "以大学存档的25项、0–4分英文形式为底本，逐项译写。保留第1项图书馆情境；出版社中文和高中施测版本待核。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "对以下每一件事，请判断你目前有多大把握能做到。请评价自己的信心，即使还没有真正做过，也可以作答。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "decision": 0.0,
+            "appraisal": 0.0,
+            "information": 0.0,
+            "selection": 0.0,
+            "planning": 0.0,
+            "solving": 0.0
+          },
+          "totalScoreKeys": [
+            "decision"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "decision": 4.0,
+            "appraisal": 4.0,
+            "information": 4.0,
+            "selection": 4.0,
+            "planning": 4.0,
+            "solving": 4.0
+          },
+          "totalScoreKeys": [
+            "decision"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "decision": 1.96,
+            "appraisal": 2.2,
+            "information": 1.4,
+            "selection": 2.6,
+            "planning": 1.8,
+            "solving": 1.8
+          },
+          "totalScoreKeys": [
+            "decision"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "decision": null,
+            "appraisal": 2.2,
+            "information": null,
+            "selection": 2.6,
+            "planning": 1.8,
+            "solving": 1.8
+          },
+          "totalScoreKeys": [
+            "decision"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "cdse_sf25_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Career Decision Self-Efficacy Scale, Short Form",
+        "citation": "Betz, Klein & Taylor (1996), short form. University of Maryland Appendix C (0–4); subscale key https://openscholar.uga.edu/record/3647/files/JohnsonLaurenEDD.pdf. Rights holder: https://www.mindgarden.com/79-career-decision-self-efficacy-scale",
+        "url": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/bff924b8-497b-4c30-aa4b-4f188c7b9cef/content",
+        "publicationYear": 1996
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 0,
+              "label": "完全没把握",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "把握很小",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "有中等把握",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "很有把握",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "完全有把握",
+              "score": 4
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "去图书馆查找自己感兴趣职业的资料。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "从正在考虑的几个专业中选定一个。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "为自己未来五年想达到的目标制定计划。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "在所选专业的某方面遇到学习困难时，确定接下来该采取哪些步骤。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "准确评估自己的能力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "从正在考虑的几个职业中选定一个。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "确定顺利完成所选专业的学业需要哪些步骤。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "即使感到受挫，也继续为学业或职业目标努力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "弄清什么样的工作对自己来说最理想。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "查明某个职业未来十年的就业趋势。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "选择一个符合自己所向往生活方式的职业。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "准备一份好的简历。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "如果不喜欢最初选择的专业，能够改选其他专业。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "弄清自己选择职业时最看重什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "查明从事某种职业的人平均每年挣多少钱。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "作出职业决定后，不再反复担心选得对不对。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "如果不满意已经从事的职业，能够换一个职业。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "弄清为了实现职业目标，自己愿意作出哪些牺牲，又有哪些不愿意。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "和已经在自己感兴趣的领域工作的人交谈。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "选择一个符合自己兴趣的专业或职业。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "找出哪些雇主、企业或机构与自己考虑的职业方向有关。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "说明自己想过怎样的生活。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "查找有关研究生院或专业学院的信息。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "顺利完成求职面试的各个环节。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "如果不能实现第一志愿，找出其他可行的专业或职业选择。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "decision",
+            "type": "total",
+            "label": "职业决策自我效能均分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "appraisal",
+            "type": "dimension",
+            "label": "自我评估",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "information",
+            "type": "dimension",
+            "label": "职业信息收集",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "selection",
+            "type": "dimension",
+            "label": "目标选择",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "planning",
+            "type": "dimension",
+            "label": "制定计划",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "solving",
+            "type": "dimension",
+            "label": "解决问题",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "cdse_sf25_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "decision"
+        ],
+        "scoreOrder": [
+          "decision",
+          "appraisal",
+          "information",
+          "selection",
+          "planning",
+          "solving"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "decision",
+            "scoreLabel": "职业决策自我效能均分",
+            "headline": "职业决策自我效能均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "25项平均为0–4分。分数越高，表示自己越有把握完成这些生涯决策任务。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "挑一项想完成的生涯任务，先定一个能在本周完成的步骤。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "appraisal",
+            "scoreLabel": "自我评估",
+            "headline": "自我评估",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这五项针对自我评估，均分范围为0–4分。可以结合某个近期要完成的具体任务理解。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回想一次让你感到得心应手的经历，找出其中用到的能力。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "information",
+            "scoreLabel": "职业信息收集",
+            "headline": "职业信息收集",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这五项针对职业信息收集，均分范围为0–4分。可以结合某个近期要完成的具体任务理解。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "列出关于一个职业仍想弄清的一个问题。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "selection",
+            "scoreLabel": "目标选择",
+            "headline": "目标选择",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这五项针对目标选择，均分范围为0–4分。可以结合某个近期要完成的具体任务理解。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "把你考虑的两个方向放在一起，写下你最重视的选择条件。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "planning",
+            "scoreLabel": "制定计划",
+            "headline": "制定计划",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这五项针对制定计划，均分范围为0–4分。可以结合某个近期要完成的具体任务理解。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "为最想尝试的方向排出接下来两步。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "solving",
+            "scoreLabel": "解决问题",
+            "headline": "解决问题",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这五项针对解决问题，均分范围为0–4分。可以结合某个近期要完成的具体任务理解。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想第一选择暂时走不通时，还有哪些现实的备选路径。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "各领域采用题均分。0–4与1–5、原十档本须区分记录。",
+          "部分中国研究把图书馆改为网络检索；两种表述需单独保留。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

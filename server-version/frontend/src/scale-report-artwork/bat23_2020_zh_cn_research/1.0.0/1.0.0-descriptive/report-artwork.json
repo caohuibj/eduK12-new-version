@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "bat23_2020_zh_cn_research/1.0.0/1.0.0-descriptive",
+  "hero": {
+    "file": "hero.webp",
+    "alt": "桌灯照着一本摊开的工作笔记和一杯水",
+    "width": 1120,
+    "height": 400
+  },
+  "bands": []
+}

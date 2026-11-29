@@ -1,4 +1,5 @@
 import type { CompositeReportAudience, TrainingContentReport } from './types'
+import { formatDeclaredMetricValue } from '../reporting/declaredMetricValue'
 import { ReportDetails, ReportSection } from '../reporting/ReportPrimitives'
 import { ScaleReportArtworkHero, ScaleReportBandArtwork } from '../reporting/ScaleReportArtwork'
 
@@ -6,8 +7,10 @@ const text=(value:unknown)=>typeof value==='string'?value:''
 const object=(value:unknown):Record<string,unknown>|null=>value!==null&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:null
 const statuses:Record<string,string>={READY:'可读取',REVOKED:'已撤销',NOT_SELECTED:'未选择报告版本',UNAVAILABLE:'暂不可用',RETIRED:'已退役',PUBLISHED:'已发布'}
 function Metric({value}:{value:Record<string,unknown>}){
-  const available=value.status==='INTERPRETABLE'&&value.display!=='REFERENCE_RESULT'&&typeof value.value==='number'&&Number.isFinite(value.value)
-  return <><span>{available?String(value.value):'不可用'}</span>{text(value.unit)&&<span> {text(value.unit)}</span>}{value.status==='INVALID'&&<span>（质量无效）</span>}</>
+  const scoreText = value.status === 'INTERPRETABLE' && value.display !== 'REFERENCE_RESULT'
+    ? formatDeclaredMetricValue(value.value, value.displayPrecision)
+    : null
+  return <><span>{scoreText ?? '不可用'}</span>{text(value.unit)&&<span> {text(value.unit)}</span>}{value.status==='INVALID'&&<span>（质量无效）</span>}</>
 }
 function DeclaredBlock({value,showMetricKeys=true}:{value:unknown;showMetricKeys?:boolean}){
   const block=object(value)

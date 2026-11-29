@@ -1,0 +1,90 @@
+{
+  "toolKey": "gse_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-student",
+  "title": "遇到困难可以怎么办",
+  "report": {
+    "reportVersion": "1.1.0-student",
+    "artworkKey": "gse_zh_cn/1.1.0/1.1.0-student",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "Codex 内容初审",
+        "reviewedAt": "2026-11-29T00:00:00Z",
+        "basis": "核对出版中文题本、题序和原选项。采用理论分值的描述性解释。学生反馈和配图为项目原创。"
+      }
+    },
+    "primaryScoreKeys": [
+      "general_self_efficacy"
+    ],
+    "scoreOrder": [
+      "general_self_efficacy"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "general_self_efficacy",
+        "scoreLabel": "一般自我效能自评总分（10–40）",
+        "headline": "遇到难题时，你相信自己能想出办法吗？",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这个分数来自十道题的回答。分数越高，表示你在这次填写时越相信自己可以想办法应对困难或变化。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "想起一件卡住的小事，先列出两种应对方式，再选一个现在最容易试的。也可以先请别人帮忙想。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这十题了解你对自己应对困难的看法。",
+      "只有十题都回答才算总分。报告没有常模或能力等级。"
+    ],
+    "disclaimer": "相信自己与眼前做成一件事是两种体验。可以给自己时间试一试，也可向信任的人寻求支持。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-student",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

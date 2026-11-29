@@ -1,0 +1,1062 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "jcq_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "工作重塑问卷 · JCQ 15 题（简中研究稿）",
+      "abbreviation": "JCQ",
+      "instrumentFamily": "Job Crafting Questionnaire"
+    },
+    "construct": {
+      "primaryDomain": "ENGAGEMENT",
+      "secondaryDomains": [
+        "SELF_REGULATION"
+      ],
+      "constructDefinition": "在职人员自评主动改变任务、对工作的理解和工作关系的频率。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "job_crafting",
+        "proactive_work_behavior",
+        "task_crafting",
+        "cognitive_crafting",
+        "relational_crafting",
+        "teacher_work"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "成人在职本人研究，以目前岗位为参照。原版来自澳大利亚跨职业样本；简中工作译稿尚未取得同版或教师专门样本验证。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 15,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "以目前岗位为参照，原题未设固定回顾期",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保留本次简中研究稿的原版题序、响应档位与计分结构。",
+        "此版本用于内部研究试算，译审和拟用权利按确切项目核对。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "SUPPORTED"
+        },
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "经场景和权限核准后仅用于描述性回顾。"
+        },
+        {
+          "use": "PROGRESS_MONITORING",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "重复测量须保留同题本与情境，暂未建立变化阈值。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "jcq-slemp-2013",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "Working adults from multiple Australian organisations",
+        "locale": "en",
+        "territory": "AU",
+        "sampleSize": 334,
+        "studyDesign": "Scale development with exploratory and confirmatory factor analyses, internal consistency and convergent validity analyses.",
+        "rating": "SUFFICIENT",
+        "citation": "Slemp GR, Vella-Brodrick DA. (2013). The Job Crafting Questionnaire: A new scale to measure the extent to which employees engage in job crafting. International Journal of Wellbeing, 3(2), 126–146.",
+        "doi": "10.5502/ijw.v3i2.1",
+        "url": "https://doi.org/10.5502/ijw.v3i2.1",
+        "notes": "Supports three correlated dimensions—task, cognitive and relational crafting—and the 15-item final form."
+      },
+      {
+        "evidenceId": "jcq-teacher-context-zheng-2024",
+        "evidenceType": "CRITERION",
+        "population": "Chinese English-as-a-Foreign-Language teachers",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "sampleSize": 456,
+        "studyDesign": "Cross-sectional teacher study relating job crafting to teacher-student relationships and psychological well-being.",
+        "rating": "MIXED",
+        "citation": "Zheng X, Huang H, Yu Q. (2024). The associations among gratitude, job crafting, teacher-student relationships, and teacher psychological well-being. Frontiers in Psychology, 15, 1329782.",
+        "doi": "10.3389/fpsyg.2024.1329782",
+        "url": "https://doi.org/10.3389/fpsyg.2024.1329782",
+        "notes": "Supports teacher-context relevance. The study reports a 15-item job-crafting measure with a 1–5 response format; it is not treated as exact-form validation of this canonical 1–6 English JCQ package."
+      },
+      {
+        "evidenceId": "jcq-chinese-australian-workforce-6pt",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "population": "中国与澳大利亚成人雇员",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "studyDesign": "双地区雇员研究，原15题及6点频率响应的构念比较",
+        "rating": "MIXED",
+        "citation": "Slemp, Zhao et al. Job crafting, leader autonomy support, and passion for work: Testing a model in Australia and China. Journal of Business and Psychology.",
+        "url": "https://selfdeterminationtheory.org/wp-content/uploads/2024/02/2021_SlempZhaoEtAl_JobCrafting.pdf",
+        "notes": "研究明确采用15题1–6响应，但未取得同一套完整的中文题文。中国样本总分和部分维度的内部一致性不同，不能赋予本工作译本同版验证。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "依 Slemp 与 Vella-Brodrick（2013）Job Crafting Questionnaire 英文末版15题逐项翻译，保留1–6频率。中国教师论文15题另采用1–5；其用本和实施地域单列。",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "工作译稿尚未接受独立中文专家审校和正式人群验证。原版研究作为构念和计分依据，不转移常模。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "jcq_zh_cn_research-adult-v1",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "jcq_zh_cn_research-research-rights-v1",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "translation",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "期刊明确原作者工具可署名用于研究。翻译、平台电子施测、再分发及商业场景按确切范围另行核实。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "ADULT_SELF",
+      "source": {
+        "title": "工作重塑问卷 · JCQ 15 题（简中研究稿）",
+        "citation": "Slemp GR, Vella-Brodrick DA. (2013). The Job Crafting Questionnaire: A new scale to measure the extent to which employees engage in job crafting.",
+        "url": "https://internationaljournalofwellbeing.org/index.php/ijow/article/view/217",
+        "publicationYear": 2013
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "期刊明确原作者工具可署名用于研究。翻译、平台电子施测、再分发及商业场景按确切范围另行核实。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "jcq_1_6",
+          "options": [
+            {
+              "value": "1",
+              "label": "几乎从不",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "2",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "3",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "4",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "非常经常",
+              "score": 6
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "JCQ-01",
+          "content": "采用新方法来改进自己的工作。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-02",
+          "content": "改变自己在工作中完成的任务范围或任务类型。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-03",
+          "content": "增加自己认为更符合自身技能或兴趣的新工作任务。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-04",
+          "content": "主动选择承担额外的工作任务。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-05",
+          "content": "优先选择符合自己技能或兴趣的工作任务。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-06",
+          "content": "思考这份工作如何让自己的生活更有目标感。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-07",
+          "content": "提醒自己，自己的工作对组织取得成功有多重要。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-08",
+          "content": "提醒自己，自己的工作对更广泛的社会群体有多重要。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-09",
+          "content": "思考工作如何给自己的生活带来积极影响。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-10",
+          "content": "反思这份工作对自己整体幸福感所起的作用。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-11",
+          "content": "努力去了解工作中接触的人。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-12",
+          "content": "组织或参加与工作有关的社交活动。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-13",
+          "content": "在工作场所组织特别活动（例如为同事庆祝生日）。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-14",
+          "content": "主动选择指导新员工（正式或非正式都可以）。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "JCQ-15",
+          "content": "和工作中技能或兴趣相近的人交朋友。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "jcq_1_6",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "JCQ-01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "JCQ-15",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "task_crafting",
+            "type": "dimension",
+            "label": "任务重塑",
+            "description": "关注您主动调整任务做法、范围或承担内容的频率。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "JCQ-01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-05",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "cognitive_crafting",
+            "type": "dimension",
+            "label": "认知重塑",
+            "description": "关注您如何重新思考工作的意义，以及工作对个人和他人的影响。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "JCQ-06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-10",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "relational_crafting",
+            "type": "dimension",
+            "label": "关系重塑",
+            "description": "关注您主动建立、发展或更新工作关系的频率。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "JCQ-11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-15",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "total_job_crafting",
+            "type": "total",
+            "label": "工作重塑总均分",
+            "description": "总均分汇总 15 题。高分表示本次报告中主动调整工作的做法更常见；合适的频率取决于岗位与机会。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "JCQ-01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "JCQ-15",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        },
+        "primaryScoreKeys": [
+          "total_job_crafting"
+        ],
+        "scoreOrder": [
+          "task_crafting",
+          "cognitive_crafting",
+          "relational_crafting",
+          "total_job_crafting"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "task_crafting",
+            "headline": "任务重塑",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "关注您主动调整任务做法、范围或承担内容的频率。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "cognitive_crafting",
+            "headline": "认知重塑",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "关注您如何重新思考工作的意义，以及工作对个人和他人的影响。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "relational_crafting",
+            "headline": "关系重塑",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "关注您主动建立、发展或更新工作关系的频率。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "total_job_crafting",
+            "headline": "工作重塑总均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "总均分汇总 15 题。高分表示本次报告中主动调整工作的做法更常见；合适的频率取决于岗位与机会。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回想一件目前能调整的工作，请区分可尝试的新做法、你对这项工作的理解，和可以一起讨论的人。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "三维各 5 题，及全 15 题总均分，均使用 1–6 频率刻度。简中研究稿需要同版验证；采用 1–5 的研究结果不能直接换算。",
+          "用于了解本人在当前岗位的工作重塑行为，不作绩效判断、优劣分档或职业适配判定。"
+        ],
+        "disclaimer": "这是描述性研究报告。结果需要结合实际情境，不作诊断、人群排名或高风险决策。"
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "第一档完整作答",
+        "answers": [
+          {
+            "itemCode": "JCQ-01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-12",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-13",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-14",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-15",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "task_crafting": 1.0,
+            "cognitive_crafting": 1.0,
+            "relational_crafting": 1.0,
+            "total_job_crafting": 1.0
+          },
+          "totalScoreKeys": [
+            "task_crafting",
+            "cognitive_crafting",
+            "relational_crafting",
+            "total_job_crafting"
+          ]
+        }
+      },
+      {
+        "name": "最后一档完整作答",
+        "answers": [
+          {
+            "itemCode": "JCQ-01",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-02",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-03",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-04",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-05",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-06",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-07",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-08",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-09",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-10",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-11",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-12",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-13",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-14",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-15",
+            "responseValue": "6"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "task_crafting": 6.0,
+            "cognitive_crafting": 6.0,
+            "relational_crafting": 6.0,
+            "total_job_crafting": 6.0
+          },
+          "totalScoreKeys": [
+            "task_crafting",
+            "cognitive_crafting",
+            "relational_crafting",
+            "total_job_crafting"
+          ]
+        }
+      },
+      {
+        "name": "混合档位及维度区分",
+        "answers": [
+          {
+            "itemCode": "JCQ-01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-02",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "JCQ-03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "JCQ-04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "JCQ-05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "JCQ-06",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-08",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "JCQ-09",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "JCQ-10",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "JCQ-11",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "JCQ-12",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "JCQ-13",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-14",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "JCQ-15",
+            "responseValue": "3"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "task_crafting": 3.0,
+            "cognitive_crafting": 3.2,
+            "relational_crafting": 3.4,
+            "total_job_crafting": 3.2
+          },
+          "totalScoreKeys": [
+            "task_crafting",
+            "cognitive_crafting",
+            "relational_crafting",
+            "total_job_crafting"
+          ]
+        }
+      },
+      {
+        "name": "缺少最后一题",
+        "answers": [
+          {
+            "itemCode": "JCQ-01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-12",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-13",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "JCQ-14",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "task_crafting": 1.0,
+            "cognitive_crafting": 1.0,
+            "relational_crafting": null,
+            "total_job_crafting": null
+          },
+          "totalScoreKeys": [
+            "task_crafting",
+            "cognitive_crafting",
+            "relational_crafting",
+            "total_job_crafting"
+          ]
+        }
+      }
+    ]
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "jcq_zh_cn_research-research-data-v1",
+    "audiences": {},
+    "unknownAudience": "DENY"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请考虑您在目前工作中做下列事情的频率。1 表示几乎从不，6 表示非常经常，也就是在您的工作环境允许的情况下尽可能经常这样做。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "依 Slemp 与 Vella-Brodrick（2013）Job Crafting Questionnaire 英文末版15题逐项翻译，保留1–6频率。中国教师论文15题另采用1–5；其用本和实施地域单列。"
+  }
+}

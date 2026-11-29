@@ -1,0 +1,149 @@
+{
+  "toolKey": "visa26_song_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "从职业想法看到下一步",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "visa26_song_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "breadth",
+      "depth",
+      "commitment",
+      "identification",
+      "doubt",
+      "flexibility"
+    ],
+    "scoreOrder": [
+      "breadth",
+      "depth",
+      "commitment",
+      "identification",
+      "doubt",
+      "flexibility"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "breadth",
+        "scoreLabel": "广度探索",
+        "headline": "广度探索",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，越倾向于考察多种职业可能。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "还有哪些疑问值得进一步了解。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "depth",
+        "scoreLabel": "深度探索",
+        "headline": "深度探索",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，越倾向于深入了解自己重点考虑的方向。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "commitment",
+        "scoreLabel": "作出职业承诺",
+        "headline": "作出职业承诺",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，越觉得已有比较确定的方向并为之投入。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "identification",
+        "scoreLabel": "对职业选择的认同",
+        "headline": "对职业选择的认同",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，越觉得自己的选择与重视的生活目标一致。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "doubt",
+        "scoreLabel": "职业选择疑虑",
+        "headline": "职业选择疑虑",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，越倾向于在职业选择上感到不确定。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "flexibility",
+        "scoreLabel": "职业选择灵活性",
+        "headline": "职业选择灵活性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，越认为今后的选择和重视的条件可能改变。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "六个维度各为1–5分。个人作答不推断身份类型，也不用于职业分流。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

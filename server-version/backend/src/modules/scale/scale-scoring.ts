@@ -14,6 +14,9 @@ import {
 } from './scale-definition'
 import { hasImmutableCanonicalValue, retainImmutableCanonicalValue } from '../assessment-runtime/canonical'
 import { SPANE_SCORER_KEY, spane12BalanceScorer } from './packages/spane12-balance-scorer'
+import { piq12TeacherScorerPlugin } from './packages/piq12-teacher-scorer'
+import { sdqExtendedPaperResultPlugin, sdqPaperResultPlugin, sdqStudentImpactPlugin } from './packages/sdq-paper-student-scorers'
+import { srqA32ScorerPlugin } from './packages/srq-a32-scorer'
 
 /** A persisted answer. The response value is deliberately not a score. */
 export interface ScaleAnswer {
@@ -100,7 +103,14 @@ export interface ScaleCustomScorerOutput {
 
 export type ScaleCustomScorer = (input: ScaleCustomScorerInput) => ScaleCustomScorerOutput
 
-const customScorerRegistry = new Map<string, ScaleCustomScorer>([[SPANE_SCORER_KEY, spane12BalanceScorer]])
+const customScorerRegistry = new Map<string, ScaleCustomScorer>([
+  [SPANE_SCORER_KEY, spane12BalanceScorer],
+  [piq12TeacherScorerPlugin.key, piq12TeacherScorerPlugin.scorer],
+  [srqA32ScorerPlugin.key, srqA32ScorerPlugin.scorer],
+  [sdqExtendedPaperResultPlugin.key, sdqExtendedPaperResultPlugin.scorer],
+  [sdqPaperResultPlugin.key, sdqPaperResultPlugin.scorer],
+  [sdqStudentImpactPlugin.key, sdqStudentImpactPlugin.scorer],
+])
 
 export const registerScaleCustomScorer = (key: string, scorer: ScaleCustomScorer): void => {
   if (customScorerRegistry.has(key)) throw new Error(`Scale custom scorer already registered: ${key}`)
@@ -604,12 +614,38 @@ export const calculateScoreRanges = (definition: ScaleDefinitionV2): Map<string,
   return cloned
 }
 
+// Only reviewed implementations may run with optional, unscored supplemental fields.
+const supplementalScorers = new Set<ScaleCustomScorer>([sdqStudentImpactPlugin.scorer, sdqExtendedPaperResultPlugin.scorer])
+
 const assertNoScoredQualityItems = (parsed: ScaleDefinitionV2): void => {
-  // Fail closed even if a caller bypasses authoring validation. Non-scoring answers
-  // stay in raw storage, never in a scoring denominator or a custom scorer.
-  const qualityCodes = new Set(parsed.items.filter(item => !isScaleContentItem(item)).map(item => item.itemCode))
-  if (qualityCodes.size && (parsed.scoring.scorerKey || parsed.scoring.scores.some(score => score.source.type === 'items' && score.source.items.some(item => qualityCodes.has(item.itemCode))))) {
-    throw new Error(parsed.items.some(item => item.purpose === 'UNSCORED' && qualityCodes.has(item.itemCode)) ? '不计分附加题不能纳入计分' : '质量题不能纳入计分')
+  const supplemental = parsed.items.filter(item => !isScaleContentItem(item))
+  if (!supplemental.length) return
+  const excluded = new Set(supplemental.map(item => item.itemCode))
+  const hasExcludedSource = parsed.scoring.scores.some(score =>
+    score.source.type === 'items' && score.source.items.some(item => excluded.has(item.itemCode)))
+  const scorerKey = parsed.scoring.scorerKey
+  const scorer = scorerKey ? customScorerRegistry.get(scorerKey) : undefined
+  const permitsSupplement = scorer && supplementalScorers.has(scorer)
+    && supplemental.every(item => item.purpose === 'UNSCORED')
+  if (hasExcludedSource || (scorerKey && !permitsSupplement)) {
+    throw new Error(supplemental.some(item => item.purpose === 'UNSCORED') ? '不计分附加题不能纳入计分' : '质量题不能纳入计分')
+  }
+}
+
+function scorerInputWithoutSupplement(input: ScaleCustomScorerInput): ScaleCustomScorerInput {
+  const { definition, answers, itemScores } = input
+  const items = definition.items.filter(isScaleContentItem)
+  if (items.length === definition.items.length) return input
+  const codes = new Set(items.map(item => item.itemCode))
+  const sets = new Set(items.map(item => item.responseSetKey))
+  return {
+    definition: {
+      ...definition, items,
+      responseSets: definition.responseSets.filter(set => sets.has(set.key)),
+      scoring: { ...definition.scoring, itemRules: definition.scoring.itemRules.filter(rule => codes.has(rule.itemCode)) },
+    },
+    answers: answers.filter(row => codes.has(row.itemCode)),
+    itemScores,
   }
 }
 
@@ -696,7 +732,8 @@ export const scoreScale = (
   if (parsed.scoring.scorerKey) {
     const scorer = customScorerRegistry.get(parsed.scoring.scorerKey)
     if (!scorer) throw new Error(`未注册的 scorerKey：${parsed.scoring.scorerKey}`)
-    const custom = scorer({ definition: parsed, answers, itemScores: scoredItems })
+    const input = { definition: parsed, answers, itemScores: scoredItems }
+    const custom = scorer(supplementalScorers.has(scorer) ? scorerInputWithoutSupplement(input) : input)
     const validated = validateCustomScorerOutput(parsed, custom, { status: qualityStatus, flags }, expectedItemsByScoreKey)
     return { ...validated, itemScores: scoredItems }
   }

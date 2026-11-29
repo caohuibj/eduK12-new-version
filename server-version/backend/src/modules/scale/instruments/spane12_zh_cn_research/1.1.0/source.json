@@ -1,0 +1,1168 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "spane12_zh_cn_research",
+    "instrumentVersion": "1.1.0"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "language": "zh-CN",
+    "version": "1.1.0",
+    "text": "请回想过去四周你经历过的事情和情绪。下面每一项是一个感受词，请分别选出这种感受在过去四周出现的频率。1表示几乎没有或从未出现，5表示非常经常或一直出现。积极和消极感受都可以真实存在，不需要刻意让答案看起来更好。",
+    "source": "SPANE English original (Diener & Biswas-Diener 2009), independent Chinese working translation"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "积极与消极体验量表（SPANE，12项中文研究稿）",
+      "abbreviation": "SPANE-12",
+      "instrumentFamily": "Scale of Positive and Negative Experience"
+    },
+    "construct": {
+      "primaryDomain": "WELL_BEING",
+      "secondaryDomains": [],
+      "constructDefinition": "回顾过去四周的正负感受频率，并分别报告两类感受和两者差值。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "scale"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "respondentTypes": [
+        "SELF"
+      ],
+      "populationNotes": "沿用 PR #379 已有独立中文工作稿，当前限定18岁以上成人。中国在职员工研究不确证此稿的逐字等值性。",
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 12,
+      "estimatedMinutes": 3,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED"
+      ],
+      "timeFrame": "过去四周",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "请回想过去四周你经历过的事情和情绪。下面每一项是一个感受词，请分别选出这种感受在过去四周出现的频率。1表示几乎没有或从未出现，5表示非常经常或一直出现。积极和消极感受都可以真实存在，不需要刻意让答案看起来更好。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "spane-diener2010-original",
+        "evidenceType": "CONTENT_VALIDITY",
+        "population": "原英语版多地大学生等成人参与者；本条不推断平台中国样本",
+        "locale": "en",
+        "territory": "ZZ",
+        "studyDesign": "原始研究介绍12个情感体验词和积极/消极/平衡三种分数组合，具体效度不能自动归于平台未经审校中文稿。",
+        "rating": "UNKNOWN",
+        "citation": "Diener, E., Wirtz, D., Tov, W., Kim-Prieto, C., Choi, D. W., Oishi, S., & Biswas-Diener, R. (2010). New Well-being Measures: Short Scales to Assess Flourishing and Positive and Negative Feelings. Social Indicators Research, 97, 143–156. https://doi.org/10.1007/s11205-009-9493-y.",
+        "doi": "10.1007/s11205-009-9493-y",
+        "url": "https://doi.org/10.1007/s11205-009-9493-y"
+      },
+      {
+        "evidenceId": "li-bai-wang-2013",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "中国电力行业21,322名在职员工，论文未核为此项目中文逐字译本。",
+        "territory": "CN",
+        "locale": "zh-CN",
+        "studyDesign": "来源研究所用版本与本地登记的适用边界单独记录。",
+        "rating": "MIXED",
+        "citation": "Li, Bai & Wang (2013). SPANE in a large Chinese sample.",
+        "url": "https://doi.org/10.1371/journal.pone.0061137",
+        "doi": "10.1371/journal.pone.0061137"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "官网2009正式英文12感受词及1–5频率、四周指导语：https://eddiener.com/wp-content/uploads/2024/10/SPANE-Scale.pdf；EDUK12.TOP独立中文工作稿，官网没有在SPANE页面列出确切中文官方版本。",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "未取得确认的官方中文版；本译稿未经专家译审和中国人群验证，不借用其他量表的效度或常模。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "spane12_zh_cn_research-1.1.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "spane12_zh_cn_research-1.1.0",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": true
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "spane12_zh_cn_research-1.1.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "© Ed Diener 与 Robert Biswas-Diener（2009）SPANE原版；官网许可：https://eddiener.com/scale-of-positive-and-negative-experience-spane/ 明确非商业研究使用、署名且不需逐项申请；官方英文12词和计分文件：https://eddiener.com/wp-content/uploads/2024/10/SPANE-Scale.pdf。并非CC BY或公共领域；独立中文翻译、商业使用、公开GitHub全文题本/译稿再分发及下游授权尚无可核实的统一许可，记录author_contact_required及redistribution_review_pending，交管理员决定。本包中文词汇、引导语及报告是EDUK12.TOP基于英语词义独立制作的未验证研究工作稿；不是官方中文版，也未获作者认可。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "spane12_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "SPANE English original (Diener & Biswas-Diener 2009), independent Chinese working translation",
+        "citation": "Diener, E., Wirtz, D., Tov, W., Kim-Prieto, C., Choi, D. W., Oishi, S., & Biswas-Diener, R. (2010). New Well-being Measures: Short Scales to Assess Flourishing and Positive and Negative Feelings. Social Indicators Research, 97, 143–156. https://doi.org/10.1007/s11205-009-9493-y.",
+        "url": "https://eddiener.com/wp-content/uploads/2024/10/SPANE-Scale.pdf",
+        "publicationYear": 2010
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "© Ed Diener 与 Robert Biswas-Diener（2009）SPANE原版；官网许可：https://eddiener.com/scale-of-positive-and-negative-experience-spane/ 明确非商业研究使用、署名且不需逐项申请；官方英文12词和计分文件：https://eddiener.com/wp-content/uploads/2024/10/SPANE-Scale.pdf。并非CC BY或公共领域；独立中文翻译、商业使用、公开GitHub全文题本/译稿再分发及下游授权尚无可核实的统一许可，记录author_contact_required及redistribution_review_pending，交管理员决定。本包中文词汇、引导语及报告是EDUK12.TOP基于英语词义独立制作的未验证研究工作稿；不是官方中文版，也未获作者认可。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "spane_frequency_1_5",
+          "options": [
+            {
+              "value": "1",
+              "label": "极少或从未出现",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "很少出现",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "有时出现",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "经常出现",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "非常经常或一直出现",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "SPANE12_01",
+          "content": "积极的",
+          "type": "single",
+          "required": false,
+          "sortOrder": 0,
+          "responseSetKey": "spane_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SPANE12_02",
+          "content": "消极的",
+          "type": "single",
+          "required": false,
+          "sortOrder": 1,
+          "responseSetKey": "spane_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SPANE12_03",
+          "content": "感觉良好的",
+          "type": "single",
+          "required": false,
+          "sortOrder": 2,
+          "responseSetKey": "spane_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SPANE12_04",
+          "content": "感觉不好的",
+          "type": "single",
+          "required": false,
+          "sortOrder": 3,
+          "responseSetKey": "spane_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SPANE12_05",
+          "content": "愉快的",
+          "type": "single",
+          "required": false,
+          "sortOrder": 4,
+          "responseSetKey": "spane_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SPANE12_06",
+          "content": "不愉快的",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "spane_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SPANE12_07",
+          "content": "开心的",
+          "type": "single",
+          "required": false,
+          "sortOrder": 6,
+          "responseSetKey": "spane_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SPANE12_08",
+          "content": "悲伤的",
+          "type": "single",
+          "required": false,
+          "sortOrder": 7,
+          "responseSetKey": "spane_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SPANE12_09",
+          "content": "害怕的",
+          "type": "single",
+          "required": false,
+          "sortOrder": 8,
+          "responseSetKey": "spane_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SPANE12_10",
+          "content": "欣喜的",
+          "type": "single",
+          "required": false,
+          "sortOrder": 9,
+          "responseSetKey": "spane_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SPANE12_11",
+          "content": "生气的",
+          "type": "single",
+          "required": false,
+          "sortOrder": 10,
+          "responseSetKey": "spane_frequency_1_5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SPANE12_12",
+          "content": "满足的",
+          "type": "single",
+          "required": false,
+          "sortOrder": 11,
+          "responseSetKey": "spane_frequency_1_5",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "SPANE12_01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SPANE12_02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SPANE12_03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SPANE12_04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SPANE12_05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SPANE12_06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SPANE12_07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SPANE12_08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SPANE12_09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SPANE12_10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SPANE12_11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SPANE12_12",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "spane_p",
+            "type": "dimension",
+            "label": "积极体验",
+            "description": "过去四周里，你多常有积极、愉快等感受。六项合计6至30分，较高表示出现得更频繁。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "range": {
+              "min": 6,
+              "max": 30
+            },
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "SPANE12_01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SPANE12_03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SPANE12_05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SPANE12_07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SPANE12_10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SPANE12_12",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "spane_n",
+            "type": "dimension",
+            "label": "消极体验",
+            "description": "过去四周里，你多常有不愉快、悲伤等感受。六项合计6至30分，较高表示出现得更频繁。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "range": {
+              "min": 6,
+              "max": 30
+            },
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "SPANE12_02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SPANE12_04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SPANE12_06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SPANE12_08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SPANE12_09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SPANE12_11",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "spane_b",
+            "type": "total",
+            "label": "积极与消极体验平衡",
+            "description": "积极体验分减去消极体验分，范围为−24至24。差值相同的人，两个分量的实际得分可能不同。",
+            "direction": "bipolar",
+            "canonical": true,
+            "displayPrecision": 0,
+            "range": {
+              "min": -24,
+              "max": 24
+            },
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "scores",
+              "scores": [
+                {
+                  "scoreKey": "spane_p",
+                  "weight": 1
+                },
+                {
+                  "scoreKey": "spane_n",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          }
+        ],
+        "scorerKey": "spane12.balance.v1"
+      },
+      "referencePolicy": {
+        "type": "none"
+      },
+      "report": {
+        "reportVersion": "1.1.0-base",
+        "primaryScoreKeys": [
+          "spane_p",
+          "spane_n",
+          "spane_b"
+        ],
+        "scoreOrder": [
+          "spane_p",
+          "spane_n",
+          "spane_b"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "spane_p",
+            "headline": "积极体验",
+            "scoreLabel": "积极体验",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "过去四周里，你多常有积极、愉快等感受。六项合计6至30分，较高表示出现得更频繁。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "spane_n",
+            "headline": "消极体验",
+            "scoreLabel": "消极体验",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "过去四周里，你多常有不愉快、悲伤等感受。六项合计6至30分，较高表示出现得更频繁。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "spane_b",
+            "headline": "积极与消极体验平衡",
+            "scoreLabel": "积极与消极体验平衡",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "积极体验分减去消极体验分，范围为−24至24。差值相同的人，两个分量的实际得分可能不同。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "项目中文工作稿限定18岁以上成人研究试用。过去四周是固定回顾期。",
+          "每个六项分量需完整回答。任一分量缺答时，平衡分也留空。"
+        ],
+        "disclaimer": "本报告用于回顾你的体验。它不提供诊断或人群排名。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        },
+        "artworkKey": "spane12_zh_cn_research/1.1.0/1.0.0-zh-cn-descriptive"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "all_rare",
+        "answers": [
+          {
+            "itemCode": "SPANE12_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_12",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "spane_p": 6,
+            "spane_n": 6,
+            "spane_b": 0
+          },
+          "totalScoreKeys": [
+            "spane_p",
+            "spane_n",
+            "spane_b"
+          ]
+        }
+      },
+      {
+        "name": "all_often",
+        "answers": [
+          {
+            "itemCode": "SPANE12_01",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_03",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_04",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_06",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_07",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_08",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_09",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_10",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_11",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_12",
+            "responseValue": "5"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "spane_p": 30,
+            "spane_n": 30,
+            "spane_b": 0
+          },
+          "totalScoreKeys": [
+            "spane_p",
+            "spane_n",
+            "spane_b"
+          ]
+        }
+      },
+      {
+        "name": "all_sometimes",
+        "answers": [
+          {
+            "itemCode": "SPANE12_01",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_02",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_04",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_05",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_06",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_07",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_08",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_09",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_10",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_11",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_12",
+            "responseValue": "3"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "spane_p": 18,
+            "spane_n": 18,
+            "spane_b": 0
+          },
+          "totalScoreKeys": [
+            "spane_p",
+            "spane_n",
+            "spane_b"
+          ]
+        }
+      },
+      {
+        "name": "highest_balance",
+        "answers": [
+          {
+            "itemCode": "SPANE12_01",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_03",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_07",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_10",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_12",
+            "responseValue": "5"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "spane_p": 30,
+            "spane_n": 6,
+            "spane_b": 24
+          },
+          "totalScoreKeys": [
+            "spane_p",
+            "spane_n",
+            "spane_b"
+          ]
+        }
+      },
+      {
+        "name": "lowest_balance",
+        "answers": [
+          {
+            "itemCode": "SPANE12_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_04",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_06",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_08",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_09",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_11",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_12",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "spane_p": 6,
+            "spane_n": 30,
+            "spane_b": -24
+          },
+          "totalScoreKeys": [
+            "spane_p",
+            "spane_n",
+            "spane_b"
+          ]
+        }
+      },
+      {
+        "name": "mixed",
+        "answers": [
+          {
+            "itemCode": "SPANE12_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_02",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "SPANE12_03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SPANE12_05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_07",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "SPANE12_08",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_09",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SPANE12_10",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "SPANE12_11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SPANE12_12",
+            "responseValue": "2"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "spane_p": 18,
+            "spane_n": 15,
+            "spane_b": 3
+          },
+          "totalScoreKeys": [
+            "spane_p",
+            "spane_n",
+            "spane_b"
+          ]
+        }
+      },
+      {
+        "name": "one_positive_missing",
+        "answers": [
+          {
+            "itemCode": "SPANE12_02",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_04",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_05",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_06",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_07",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_08",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_09",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_10",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_11",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_12",
+            "responseValue": "3"
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "spane_p": null,
+            "spane_n": 18,
+            "spane_b": null
+          },
+          "totalScoreKeys": [
+            "spane_p",
+            "spane_n",
+            "spane_b"
+          ]
+        }
+      },
+      {
+        "name": "one_negative_missing",
+        "answers": [
+          {
+            "itemCode": "SPANE12_01",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_04",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_05",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_06",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_07",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_08",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_09",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_10",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_11",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SPANE12_12",
+            "responseValue": "3"
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "spane_p": 18,
+            "spane_n": null,
+            "spane_b": null
+          },
+          "totalScoreKeys": [
+            "spane_p",
+            "spane_n",
+            "spane_b"
+          ]
+        }
+      },
+      {
+        "name": "all_missing",
+        "answers": [],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "spane_p": null,
+            "spane_n": null,
+            "spane_b": null
+          },
+          "totalScoreKeys": [
+            "spane_p",
+            "spane_n",
+            "spane_b"
+          ]
+        }
+      }
+    ]
+  }
+}

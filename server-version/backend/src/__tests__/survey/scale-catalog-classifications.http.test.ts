@@ -87,7 +87,7 @@ describe('standard scale classifications HTTP boundary', () => {
     expect(result.status).toBe(200)
     expect(result.cacheControl).toBe('no-store')
     expect(result.body.data).toEqual({ ...assignments, reviewWorkbookUrl: null })
-    expect(result.body.data.assignments).toHaveLength(365)
+    expect(result.body.data.assignments).toHaveLength(460)
   })
 
   it('adds only the validated runtime workbook address', async () => {

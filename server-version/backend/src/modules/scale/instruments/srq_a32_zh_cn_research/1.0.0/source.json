@@ -1,0 +1,1624 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "srq_a32_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "学业自我调节问卷（SRQ-A，32题简体中文研究译稿）",
+      "abbreviation": "SRQ-A 32",
+      "instrumentFamily": "Academic Self-Regulation Questionnaire"
+    },
+    "construct": {
+      "primaryDomain": "MOTIVATION",
+      "secondaryDomains": [
+        "SELF_REGULATION"
+      ],
+      "constructDefinition": "学生陈述开展学业活动的理由，涉及外在调节、内摄调节、认同调节和内在动机。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "academic_motivation",
+        "autonomous_controlled_motivation"
+      ]
+    },
+    "population": {
+      "populationNotes": "小学高年级及初中学生本人。英文原版据以界定使用场景，项目中文研究稿尚待本地审校。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 32,
+      "estimatedMinutes": 10,
+      "administrationModes": [
+        "PAPER"
+      ],
+      "timeFrame": "平时参与四类学校任务的理由，无固定回顾天数。",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "按原表A至D顺序施测，每组8项。每题保留相应活动提示，分页或逐题显示时也能看懂。",
+        "4至1依次为非常符合我、有点符合我、不太符合我、完全不符合我，均为符合程度。预计用时10分钟属项目估计。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ryan-connell-1989",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "School children reporting reasons for academic behaviour",
+        "locale": "en",
+        "territory": "US",
+        "studyDesign": "Original research on perceived locus of causality and the ordering of different reasons for acting.",
+        "rating": "SUFFICIENT",
+        "citation": "Ryan RM, Connell JP. Perceived locus of causality and internalization: examining reasons for acting in two domains. J Pers Soc Psychol. 1989;57(5):749–761.",
+        "doi": "10.1037/0022-3514.57.5.749",
+        "url": "https://doi.org/10.1037/0022-3514.57.5.749",
+        "notes": "用于英文学校动机测量来源。不能由此确定简中学生常模或学校比较阈值。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "srq-a32-zh-research-1",
+    "requiredRightsActions": [
+      "translation",
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "限定团队内部非营利研究开发与模拟试算。官方第1条限制向第三方分发，网上发布或商业使用须先取得书面许可。本版本未取得平台对外部署书面凭证。",
+      "许可原文 https://selfdeterminationtheory.org/terms-and-conditions/ 。项目的中文研究稿不属于经权利人认可或已在本地验证的译本。"
+    ]
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "项目依据 CSDT 英文32题标准定本的A–D四组和原题序独立编写简体中文研究译稿，原PDF第2至5页。",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "原版链接与题号作为逐题核对索引。国内已有周颖、季晓琴、刘俊升（2014）的上海4至8年级525人研究，其公开摘要没有可与本题本逐字对应的中文定本；其样本结果不作为本译稿本地信效度。其他存在5级锚点或题数不同的改本。项目仍需独立人工审校、认知访谈和本地验证。https://www.ablesci.com/scholar/paper?id=8BkDdqB6r"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "srq-a32-zh-research-1",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "grades": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    }
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "下面分四组，分别问你为什么做某些学习活动。请逐条读一读给出的理由，再选一个最符合自己真实想法的选项。同一个活动可以有几个理由，每个理由都请单独判断。这里没有对错。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "项目中文施测说明。活动分组和选项依据 CSDT SRQ-A 英文标准32题。"
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "srq-a32-zh-research-1",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": true
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "srq_a32",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Academic Self-Regulation Questionnaire, standard 32-item form. 项目简体中文研究译稿",
+        "citation": "Ryan & Connell (1989), DOI 10.1037/0022-3514.57.5.749. CSDT 标准版英文题组A–D，第2至5页。表内 SRQA_01 到 SRQA_32 对应官方原题1至32。",
+        "url": "https://selfdeterminationtheory.org/wp-content/uploads/2022/02/SRQ-A_17item.pdf",
+        "publicationYear": 1989
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "仅供内部非营利研究开发，平台上线及第三方再分发许可待核。见 https://selfdeterminationtheory.org/terms-and-conditions/ 第1条。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "truth",
+          "options": [
+            {
+              "value": "4",
+              "label": "非常符合我",
+              "score": 4
+            },
+            {
+              "value": "3",
+              "label": "有点符合我",
+              "score": 3
+            },
+            {
+              "value": "2",
+              "label": "不太符合我",
+              "score": 2
+            },
+            {
+              "value": "1",
+              "label": "完全不符合我",
+              "score": 1
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "SRQA_01",
+          "content": "我为什么做家庭作业？\n因为我希望老师觉得我是个好学生。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_02",
+          "content": "我为什么做家庭作业？\n因为不做作业，我会惹上麻烦。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_03",
+          "content": "我为什么做家庭作业？\n因为做作业挺有意思。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_04",
+          "content": "我为什么做家庭作业？\n因为如果我不做作业，我会对自己感到失望。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_05",
+          "content": "我为什么做家庭作业？\n因为我想把这门课的内容弄明白。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_06",
+          "content": "我为什么做家庭作业？\n因为这是我该做的事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_07",
+          "content": "我为什么做家庭作业？\n因为我喜欢做家庭作业。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_08",
+          "content": "我为什么做家庭作业？\n因为做家庭作业这件事对我很重要。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_09",
+          "content": "我为什么做课堂上的学习任务？\n这样老师就不会冲我大声嚷了。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_10",
+          "content": "我为什么做课堂上的学习任务？\n因为我希望老师觉得我是个好学生。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_11",
+          "content": "我为什么做课堂上的学习任务？\n因为我想学到新东西。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_12",
+          "content": "我为什么做课堂上的学习任务？\n因为如果没做完，我会觉得很惭愧。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_13",
+          "content": "我为什么做课堂上的学习任务？\n因为做这些任务挺有意思。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_14",
+          "content": "我为什么做课堂上的学习任务？\n因为这是规定。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_15",
+          "content": "我为什么做课堂上的学习任务？\n因为我喜欢做这些课堂学习任务。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_16",
+          "content": "我为什么做课堂上的学习任务？\n因为做课堂学习任务这件事对我很重要。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_17",
+          "content": "我为什么会试着回答课堂上的难题？\n因为我希望其他同学觉得我聪明。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_18",
+          "content": "我为什么会试着回答课堂上的难题？\n因为如果试都不试，我会觉得很惭愧。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_19",
+          "content": "我为什么会试着回答课堂上的难题？\n因为我喜欢回答难题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_20",
+          "content": "我为什么会试着回答课堂上的难题？\n因为这是我该做的事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_21",
+          "content": "我为什么会试着回答课堂上的难题？\n因为我想知道自己答得对不对。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_22",
+          "content": "我为什么会试着回答课堂上的难题？\n因为回答难题挺有意思。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_23",
+          "content": "我为什么会试着回答课堂上的难题？\n因为我觉得，在课上试着回答难题很重要。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_24",
+          "content": "我为什么会试着回答课堂上的难题？\n因为我希望老师夸我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_25",
+          "content": "我为什么要努力在学校里表现好？\n因为这是我该做的事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_26",
+          "content": "我为什么要努力在学校里表现好？\n因为我希望老师们觉得我是个好学生。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_27",
+          "content": "我为什么要努力在学校里表现好？\n因为我喜欢把学校里的学习任务做好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 26,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_28",
+          "content": "我为什么要努力在学校里表现好？\n因为如果表现不好，我会惹上麻烦。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 27,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_29",
+          "content": "我为什么要努力在学校里表现好？\n因为如果表现不好，我会对自己特别失望。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 28,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_30",
+          "content": "我为什么要努力在学校里表现好？\n因为我觉得，努力在学校里表现好很重要。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 29,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_31",
+          "content": "我为什么要努力在学校里表现好？\n因为如果表现好，我会为自己感到很自豪。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 30,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SRQA_32",
+          "content": "我为什么要努力在学校里表现好？\n因为如果表现好，我可能会得到奖励。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 31,
+          "responseSetKey": "truth",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "scorerKey": "srq_a32_en.academic_standard.1",
+        "itemRules": [
+          {
+            "itemCode": "SRQA_01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_26",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_28",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_30",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_31",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SRQA_32",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "external",
+            "label": "外在调节",
+            "type": "dimension",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "range": {
+              "min": 1,
+              "max": 4
+            },
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "SRQA_02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_32",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "introjected",
+            "label": "内摄调节",
+            "type": "dimension",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "range": {
+              "min": 1,
+              "max": 4
+            },
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "SRQA_01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_31",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "identified",
+            "label": "认同调节",
+            "type": "dimension",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "range": {
+              "min": 1,
+              "max": 4
+            },
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "SRQA_05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_30",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "intrinsic",
+            "label": "内在动机",
+            "type": "dimension",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "range": {
+              "min": 1,
+              "max": 4
+            },
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "SRQA_03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_27",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "rai",
+            "label": "相对自主指数",
+            "type": "dimension",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "range": {
+              "min": -9,
+              "max": 9
+            },
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "SRQA_01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_31",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SRQA_32",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "referencePolicy": {
+        "type": "none"
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "primaryScoreKeys": [
+          "external",
+          "introjected",
+          "identified",
+          "intrinsic"
+        ],
+        "scoreOrder": [
+          "external",
+          "introjected",
+          "identified",
+          "intrinsic",
+          "rai"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "external",
+            "headline": "外在调节",
+            "scoreLabel": "外在调节",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "你会注意任务的要求，也会考虑完成或未完成任务可能带来的外部结果。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "introjected",
+            "headline": "内摄调节",
+            "scoreLabel": "内摄调节",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "内心的压力或维护自我评价的愿望，也可能成为你行动的理由。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "identified",
+            "headline": "认同调节",
+            "scoreLabel": "认同调节",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "有些任务即使不总是有趣，你仍可能认同它的意义。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "intrinsic",
+            "headline": "内在动机",
+            "scoreLabel": "内在动机",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "学习的过程本身也可能令人感兴趣，促使你继续探索。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "rai",
+            "headline": "相对自主指数（理论范围 −9 至 9）",
+            "scoreLabel": "相对自主指数（理论范围 −9 至 9）",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这个指数把四类理由按原作者权重汇总。较高的值表示自主理由相对于受控理由更突出。即使指数相同，四类理由也可能很不同。可以想想最近哪次学习最能体现你自己认为重要的事。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "本报告对应标准32题的项目简体中文研究译稿。原版面向小学高年级及初中学生，本译稿尚在核对与试用阶段。",
+          "各维度完整作答才展示均分；任何维度缺失时，相对自主指数留空。未采用本地常模、分档或诊断阈值。"
+        ],
+        "disclaimer": "本报告用于讨论学习动机。相对自主指数不代表学习能力、努力程度或学业成绩。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        },
+        "artworkKey": "srq_a32_zh_cn_research/1.0.0/1.0.0-zh-cn-descriptive"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "相对自主指数最高",
+        "answers": [
+          {
+            "itemCode": "SRQA_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_03",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_05",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_07",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_08",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_11",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_12",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_13",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_14",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_15",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_16",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_17",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_18",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_19",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_20",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_21",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_22",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_23",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_24",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_25",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_26",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_27",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_28",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_29",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_30",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_31",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_32",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "external": 1,
+            "introjected": 1,
+            "identified": 4,
+            "intrinsic": 4,
+            "rai": 9
+          },
+          "totalScoreKeys": [
+            "external",
+            "introjected",
+            "identified",
+            "intrinsic",
+            "rai"
+          ]
+        }
+      },
+      {
+        "name": "相对自主指数最低",
+        "answers": [
+          {
+            "itemCode": "SRQA_01",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_02",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_06",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_09",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_10",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_12",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_13",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_14",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_15",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_16",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_17",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_18",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_19",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_20",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_21",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_22",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_23",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_24",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_25",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_26",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_27",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_28",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_29",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_30",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SRQA_31",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SRQA_32",
+            "responseValue": "4"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "external": 4,
+            "introjected": 4,
+            "identified": 1,
+            "intrinsic": 1,
+            "rai": -9
+          },
+          "totalScoreKeys": [
+            "external",
+            "introjected",
+            "identified",
+            "intrinsic",
+            "rai"
+          ]
+        }
+      },
+      {
+        "name": "所有理由的符合程度相同",
+        "answers": [
+          {
+            "itemCode": "SRQA_01",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_02",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_03",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_04",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_05",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_06",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_07",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_08",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_09",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_10",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_11",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_12",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_13",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_14",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_15",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_16",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_17",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_18",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_19",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_20",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_21",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_22",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_23",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_24",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_25",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_26",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_27",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_28",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_29",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_30",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_31",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SRQA_32",
+            "responseValue": "3"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "external": 3,
+            "introjected": 3,
+            "identified": 3,
+            "intrinsic": 3,
+            "rai": 0
+          },
+          "totalScoreKeys": [
+            "external",
+            "introjected",
+            "identified",
+            "intrinsic",
+            "rai"
+          ]
+        }
+      }
+    ]
+  }
+}

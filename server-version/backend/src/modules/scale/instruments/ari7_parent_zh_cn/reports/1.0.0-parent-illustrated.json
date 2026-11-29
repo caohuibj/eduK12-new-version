@@ -1,0 +1,102 @@
+{
+  "toolKey": "ari7_parent_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-parent-illustrated",
+  "title": "ARI-P｜从家里的观察说起",
+  "report": {
+    "reportVersion": "1.0.0-parent-illustrated",
+    "artworkKey": "ari7_parent_zh_cn/1.0.0/1.0.0-parent-illustrated",
+    "primaryScoreKeys": [
+      "irritability"
+    ],
+    "scoreOrder": [
+      "irritability",
+      "impact"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "irritability",
+        "scoreLabel": "易激惹表现总分（0–12）",
+        "headline": "您观察到的易怒表现",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "前六项合计，范围为0–12分。分数越高，表示在您这次观察中，孩子易怒、发脾气或生气后难以平静的表现更多。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "挑一次印象深的经历，回想发生了什么、情绪持续多久，以及怎样才平静下来。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "impact",
+        "scoreLabel": "对日常生活的影响（0–2）",
+        "headline": "易怒给生活带来的困扰",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "第七题单独记录您觉得这种情绪给孩子带来了多少困扰。它与前六项的总分分开显示。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "可以从一件受影响的小事说起，再商量下次愿意尝试的一种帮助。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本报告回顾最近六个月，以这一次作答为依据。",
+      "家长观察和青少年本人的感受可能不同，请分别阅读。只在相同版本、报告人和回顾期下比较记录。"
+    ],
+    "disclaimer": "这份记录帮助了解近况。具体的困扰和所需支持可以与专业人员讨论。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-parent-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "toolKey": "pss10_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-descriptive",
+  "report": {
+    "reportVersion": "1.1.0-descriptive",
+    "artworkKey": "pss10_zh_cn/1.1.0/1.1.0-descriptive",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "primaryScoreKeys": [
+      "raw_total"
+    ],
+    "scoreOrder": [
+      "raw_total"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "raw_total",
+        "headline": "过去一个月，我感受到多少压力？",
+        "scoreLabel": "感知压力原始分（0–40）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这次总分记录你在过去一个月对生活中的变化、安排和负担的感受。分数越高，表示这次自评报告的感知压力越多。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想这一个月，挑一件让你感到应接不暇的事。哪些部分眼下可以调整？哪些部分需要和同学、老师或其他信任的人商量？"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "量表的理论分值是 0–40；这一区间只表示计分范围。",
+      "本批适用于成年大学新生本人研究。理解个人总分时，请同时考虑作答时段与生活处境。"
+    ],
+    "disclaimer": "报告用于了解近期的主观感受。结果不提供风险等级、百分位或诊断意见。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "template": {
+    "title": "过去一个月的感知压力",
+    "artworkKey": "pss10_zh_cn/1.1.0/1.1.0-descriptive",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "raw_total",
+        "display": "RAW",
+        "label": "感知压力原始分（0–40）"
+      },
+      {
+        "type": "TEXT",
+        "text": "这次总分记录你在过去一个月对生活中的变化、安排和负担的感受。分数越高，表示这次自评报告的感知压力越多。"
+      },
+      {
+        "type": "TEXT",
+        "text": "回想这一个月，挑一件让你感到应接不暇的事。哪些部分眼下可以调整？哪些部分需要和同学、老师或其他信任的人商量？"
+      }
+    ],
+    "limitations": [
+      "量表的理论分值是 0–40；这一区间只表示计分范围。",
+      "本批适用于成年大学新生本人研究。理解个人总分时，请同时考虑作答时段与生活处境。"
+    ],
+    "disclaimer": "报告用于了解近期的主观感受。结果不提供风险等级、百分位或诊断意见。"
+  }
+}

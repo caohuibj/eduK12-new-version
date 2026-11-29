@@ -1,0 +1,157 @@
+{
+  "toolKey": "tam23_tencent_english_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "回顾一次英语直播课",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "tam23_tencent_english_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "cse",
+      "peu",
+      "pu",
+      "att",
+      "bi"
+    ],
+    "scoreOrder": [
+      "cse",
+      "peu",
+      "pu",
+      "att",
+      "bi"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "cse",
+        "scoreLabel": "计算机使用自我效能",
+        "headline": "计算机使用自我效能",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "3–15分。三题涉及平台提供的支持、求助以及对自己操作能力的信心。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想最近遇到技术问题时，你借助了谁或什么功能。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "peu",
+        "scoreLabel": "感知易用性",
+        "headline": "感知易用性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "4–20分。分数越高，越认同腾讯会议容易上手和操作。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "记下进入课堂、找到资料、离开会议时哪一步最费力。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "pu",
+        "scoreLabel": "感知有用性",
+        "headline": "感知有用性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "7–35分。这个分数反映你觉得平台对英语学习有多大帮助。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一个平台功能具体帮助你完成了哪项英语任务。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "att",
+        "scoreLabel": "使用态度",
+        "headline": "使用态度",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "4–20分。这个分数反映你对这种学习方式的兴趣和喜好。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "找出一次让你愿意继续用这种方式上课的经历。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "bi",
+        "scoreLabel": "使用意向",
+        "headline": "使用意向",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "5–25分。结合有用性、使用感受及未来上课的意愿来理解。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "下次英语课有哪些环节你愿意继续用腾讯会议？"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "不同平台、课程或设备可能改变作答含义。",
+      "五个维度分别阅读，使用体验与实际学习成绩需分别记录。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

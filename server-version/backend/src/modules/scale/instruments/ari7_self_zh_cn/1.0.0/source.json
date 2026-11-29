@@ -1,0 +1,716 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "ari7_self_zh_cn",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "情感反应性指数（ARI-S，青少年自评）",
+      "abbreviation": "ARI-S",
+      "instrumentFamily": "Affective Reactivity Index"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [
+        "WELL_BEING"
+      ],
+      "constructDefinition": "记录过去六个月和同龄人相比持续易怒的表现，以及易怒带来的日常影响。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "irritability",
+        "anger",
+        "self_report"
+      ]
+    },
+    "population": {
+      "minAge": 9,
+      "maxAge": 17,
+      "populationNotes": "当前9–17岁研究用本，青少年本人报告。Lu等中国社区样本的研究不能证明每一个译句与本次文件完全相同。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 7,
+      "estimatedMinutes": 3,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "过去六个月，与同龄人相比",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保留作者库简体六个月版的题文、说明与七项原序。前六项合计，第七项单列。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "内部研究。保留两种报告人各自的原始分，报告用于回顾感受并支持沟通。"
+        },
+        {
+          "use": "SCREENING",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "未在该精确中文版本冻结可用原始分阈值。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ari7_self_zh_cn-original",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Stringaris et al. (2012). The Affective Reactivity Index. J Child Psychol Psychiatry.",
+        "url": "https://doi.org/10.1111/j.1469-7610.2012.02561.x",
+        "population": "英国及美国青少年样本",
+        "locale": "en",
+        "territory": "GB",
+        "studyDesign": "量表开发与验证",
+        "rating": "MIXED",
+        "notes": "支持六个易激惹项目合计、功能影响单独记录。"
+      },
+      {
+        "evidenceId": "ari7_self_zh_cn-cn",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "citation": "Lu B, Fang Y, Cai J, Chen Z. Psychometric Evaluation of the Affective Reactivity Index Among Children and Adolescents in China. Assessment.",
+        "url": "https://doi.org/10.1177/10731911231199424",
+        "population": "中国社区9–17岁儿童青少年及其照护者",
+        "sampleSize": 395,
+        "locale": "zh-CN",
+        "territory": "CN",
+        "studyDesign": "多方法评估；家庭双报告人",
+        "rating": "MIXED",
+        "notes": "逐项核对作者仓库的简体六个月版，保留原措辞、响应次序、视角和时间；同库另有其他汉语用本，当前未证明与大陆验证样本逐字相同。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://github.com/transatlantic-comppsych/Affective-Reactivity-Index/blob/e19610232dc9c782b2f7188829588f10105be942/ari-s-simplified%20Chinese.pdf SHA-256 74a79473216e36c616e03df2771b5cbabea87a6533142fc3d49ed0ec6a932d3a",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "逐项核对作者仓库的简体六个月版，保留原措辞、响应次序、视角和时间；同库另有其他汉语用本，当前未证明与大陆验证样本逐字相同。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "针对每一个项目在“不符合”、“有点符合”和“完全符合”的方框内打勾。在最近的6个月内，和其他同龄人相比，以下每句话在多大程度上符合你的行为和情绪。请回答所有问题。 在本页面，每句话点选一个答案即可。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "作者简体ARI-S 六个月版 PDF；整理换行、数字间距，最后一句为本项目的点选操作提示。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 108,
+        "maxExclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "作者仓库允许按原样使用，简体附件页脚另列电子用途事先书面许可。保留原题与署名，内部研究加工；实际电子施测和向机构发放须核对书面授权。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "首档",
+        "answers": [
+          {
+            "itemCode": "ari_1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_6",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_7",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "irritability": 0,
+            "impact": 0
+          },
+          "totalScoreKeys": [
+            "irritability"
+          ]
+        }
+      },
+      {
+        "name": "末档",
+        "answers": [
+          {
+            "itemCode": "ari_1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "ari_2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "ari_3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "ari_4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "ari_5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "ari_6",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "ari_7",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "irritability": 12,
+            "impact": 2
+          },
+          "totalScoreKeys": [
+            "irritability"
+          ]
+        }
+      },
+      {
+        "name": "混合",
+        "answers": [
+          {
+            "itemCode": "ari_1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "ari_3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "ari_4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "ari_5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "ari_6",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_7",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "irritability": 6,
+            "impact": 1
+          },
+          "totalScoreKeys": [
+            "irritability"
+          ]
+        }
+      },
+      {
+        "name": "仅影响改变",
+        "answers": [
+          {
+            "itemCode": "ari_1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_6",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "ari_7",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "irritability": 0,
+            "impact": 2
+          },
+          "totalScoreKeys": [
+            "irritability"
+          ]
+        }
+      },
+      {
+        "name": "缺少一个症状",
+        "answers": [
+          {
+            "itemCode": "ari_2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "ari_3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "ari_4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "ari_5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "ari_6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "ari_7",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "irritability": null,
+            "impact": 2
+          },
+          "totalScoreKeys": [
+            "irritability"
+          ]
+        }
+      },
+      {
+        "name": "只漏影响",
+        "answers": [
+          {
+            "itemCode": "ari_1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "ari_2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "ari_3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "ari_4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "ari_5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "ari_6",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "irritability": 6,
+            "impact": null
+          },
+          "totalScoreKeys": [
+            "irritability"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "ari7_self_zh_cn",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "情感反应性指数（ARI-S，青少年自评）",
+        "citation": "© 2012 Stringaris A, Goodman R, Ferdinando S, Razdan V, Muhrer E, Leibenluft E, Brotman MA. Stringaris et al. (2012). The Affective Reactivity Index. https://doi.org/10.1111/j.1469-7610.2012.02561.x",
+        "url": "https://github.com/transatlantic-comppsych/Affective-Reactivity-Index/blob/e19610232dc9c782b2f7188829588f10105be942/ari-s-simplified%20Chinese.pdf",
+        "publicationYear": 2012
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "作者仓库允许按原样使用，简体附件页脚另列电子用途事先书面许可。保留原题与署名，内部研究加工；实际电子施测和向机构发放须核对书面授权。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 0,
+              "label": "不符合",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "有点符合",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "完全符合",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "ari_1",
+          "content": "别人容易把我惹生气",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ari_2",
+          "content": "我经常发脾气",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ari_3",
+          "content": "我一生气就会持续很久",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ari_4",
+          "content": "大部分时间我都在生气",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ari_5",
+          "content": "我经常生气",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ari_6",
+          "content": "我容易发脾气",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "ari_7",
+          "content": "总的来说，容易生气给我带来了问题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "ari_1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ari_2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ari_3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ari_4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ari_5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ari_6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "ari_7",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "irritability",
+            "type": "total",
+            "label": "易激惹表现总分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "ari_1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ari_2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ari_3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ari_4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ari_5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "ari_6",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "impact",
+            "type": "dimension",
+            "label": "对日常生活的影响",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "ari_7",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "ari7_self_zh_cn/1.0.0/1.0.0-student-illustrated",
+        "primaryScoreKeys": [
+          "irritability"
+        ],
+        "scoreOrder": [
+          "irritability",
+          "impact"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "irritability",
+            "scoreLabel": "易激惹表现总分（0–12）",
+            "headline": "你这半年生气的感受",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "前六项合计，范围为0–12分。分数越高，表示在你这次的回答中，容易生气、发脾气或生气后难以平静的感受更多。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "挑一次印象深的经历，回想发生了什么、情绪持续多久，以及怎样才平静下来。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "impact",
+            "scoreLabel": "对日常生活的影响（0–2）",
+            "headline": "易怒给生活带来的困扰",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "第七题单独记录你觉得容易生气给自己带来了多少困扰。它与前六项的总分分开显示。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "如果这种感受影响了同学相处、学习或家庭生活，可以和信任的大人聊一聊。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "本报告回顾最近六个月，以这一次作答为依据。",
+          "家长观察和青少年本人的感受可能不同，请分别阅读。只在相同版本、报告人和回顾期下比较记录。"
+        ],
+        "disclaimer": "这份记录帮助了解近况。具体的困扰和所需支持可以与专业人员讨论。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

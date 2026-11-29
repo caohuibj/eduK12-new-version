@@ -1,0 +1,176 @@
+{
+  "toolKey": "bat23_2020_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-descriptive",
+  "report": {
+    "reportVersion": "1.0.0-descriptive",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "primaryScoreKeys": [
+      "burnout_core"
+    ],
+    "scoreOrder": [
+      "exhaustion",
+      "mental_distance",
+      "cognitive_impairment",
+      "emotional_impairment",
+      "burnout_core"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "exhaustion",
+        "headline": "耗竭",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "回顾在工作中消耗精力的情境，以及工作结束后恢复精力的感受。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "mental_distance",
+        "headline": "心理疏离",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "关注对工作失去兴趣、感到排斥或只是机械地完成工作的体验。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "cognitive_impairment",
+        "headline": "认知受损体验",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "关注工作中注意、记忆和清晰思考方面遇到的困难。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "emotional_impairment",
+        "headline": "情绪控制困难",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "关注工作中控制情绪的困难或比预期更强烈的情绪反应。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "burnout_core",
+        "headline": "工作倦怠核心均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "汇总 23 题的频率。分数越高，表示本次自评中工作倦怠相关体验出现得越频繁。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想最近一个具体工作日，哪些时候最耗费精力？如果需要与同事或主管讨论，可以先记下当时的工作安排和可以调整的地方。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "四个核心维度由原题组分别取均分，总分对全部 23 题等权取均分。各分均为 1–5，得分不套用作者网站中文表或其他 BAT 版本的参照。",
+      "简中工作译本限成人在职研究。量表分数不用于临床诊断或个人绩效评价。"
+    ],
+    "disclaimer": "这是描述性研究报告。结果需要结合实际情境，不作诊断、人群排名或高风险决策。",
+    "artworkKey": "bat23_2020_zh_cn_research/1.0.0/1.0.0-descriptive"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "template": {
+    "title": "工作倦怠评估量表 · BAT 工作核心23（简中研究稿）",
+    "artworkKey": "bat23_2020_zh_cn_research/1.0.0/1.0.0-descriptive",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "exhaustion",
+        "label": "耗竭",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "mental_distance",
+        "label": "心理疏离",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "cognitive_impairment",
+        "label": "认知受损体验",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "emotional_impairment",
+        "label": "情绪控制困难",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "burnout_core",
+        "label": "工作倦怠核心均分",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "汇总 23 题的频率。分数越高，表示本次自评中工作倦怠相关体验出现得越频繁。"
+      },
+      {
+        "type": "TEXT",
+        "text": "回想最近一个具体工作日，哪些时候最耗费精力？如果需要与同事或主管讨论，可以先记下当时的工作安排和可以调整的地方。"
+      }
+    ],
+    "limitations": [
+      "四个核心维度由原题组分别取均分，总分对全部 23 题等权取均分。各分均为 1–5，得分不套用作者网站中文表或其他 BAT 版本的参照。",
+      "简中工作译本限成人在职研究。量表分数不用于临床诊断或个人绩效评价。"
+    ],
+    "disclaimer": "这是描述性研究报告。结果需要结合实际情境，不作诊断、人群排名或高风险决策。"
+  }
+}

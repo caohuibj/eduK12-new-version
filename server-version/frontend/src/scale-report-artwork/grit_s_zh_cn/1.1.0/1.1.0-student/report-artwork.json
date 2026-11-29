@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "grit_s_zh_cn/1.1.0/1.1.0-student",
+  "hero": {
+    "file": "scene.webp",
+    "alt": "一位学生给桌上几盆长势不同的小苗浇水。",
+    "width": 480,
+    "height": 480
+  },
+  "bands": []
+}

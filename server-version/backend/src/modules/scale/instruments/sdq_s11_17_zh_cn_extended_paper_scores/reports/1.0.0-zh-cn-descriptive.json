@@ -1,0 +1,245 @@
+{
+  "toolKey": "sdq_s11_17_zh_cn_extended_paper_scores",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "none-v1",
+  "version": "1.0.0-zh-cn-descriptive",
+  "title": "我这半年里的感受和经历",
+  "report": {
+    "reportVersion": "1.0.0-zh-cn-descriptive",
+    "primaryScoreKeys": [
+      "emotional",
+      "conduct",
+      "hyperactivity",
+      "peer",
+      "prosocial",
+      "total_difficulties",
+      "impact"
+    ],
+    "scoreOrder": [
+      "emotional",
+      "conduct",
+      "hyperactivity",
+      "peer",
+      "prosocial",
+      "total_difficulties",
+      "impact"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "emotional",
+        "headline": "情绪症状",
+        "scoreLabel": "情绪症状",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映所报告的担心、低落、害怕等情绪体验。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "conduct",
+        "headline": "品行问题",
+        "scoreLabel": "品行问题",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映所报告的规则遵守、冲突等行为表现。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "hyperactivity",
+        "headline": "多动与注意",
+        "scoreLabel": "多动与注意",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映所报告的活动水平、注意和做事前思考的情况。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "peer",
+        "headline": "同伴关系困难",
+        "scoreLabel": "同伴关系困难",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映所报告的同伴交往情况与相处困难。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "prosocial",
+        "headline": "亲社会行为",
+        "scoreLabel": "亲社会行为",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "描述关心和帮助他人的表现，分数越高表示报告的这类行为越多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "total_difficulties",
+        "headline": "总困难分",
+        "scoreLabel": "总困难分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "合计情绪、品行、多动与注意、同伴四个分量。亲社会行为单独报告。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "impact",
+        "headline": "影响分",
+        "scoreLabel": "影响分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "记录这些困难让你有多困扰，以及对家庭生活、朋友相处、课堂学习和课外休闲的影响。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "官方简体学生双面纸本适用于11至17岁。核心分量和总困难分抄录自已有的正式评分记录。",
+      "附页影响分为0至10分。正式记录确认没有困难并按说明跳答时，记为0；报告有困难但没有正式影响分，或总体栏没有记录时，留空。",
+      "困难的持续时间和对身边人的负担单独保存，不计入影响分。没有采用本地常模或临床分档。"
+    ],
+    "disclaimer": "这份记录可以帮助你回顾具体经历。如有事情持续令你困扰，可以和信任的大人谈谈。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "sdq_s11_17_zh_cn_extended_paper_scores/1.0.0/1.0.0-zh-cn-descriptive"
+  },
+  "template": {
+    "title": "我这半年里的感受和经历",
+    "artworkKey": "sdq_s11_17_zh_cn_extended_paper_scores/1.0.0/1.0.0-zh-cn-descriptive",
+    "limitations": [
+      "官方简体学生双面纸本适用于11至17岁。核心分量和总困难分抄录自已有的正式评分记录。",
+      "附页影响分为0至10分。正式记录确认没有困难并按说明跳答时，记为0；报告有困难但没有正式影响分，或总体栏没有记录时，留空。",
+      "困难的持续时间和对身边人的负担单独保存，不计入影响分。没有采用本地常模或临床分档。"
+    ],
+    "disclaimer": "这份记录可以帮助你回顾具体经历。如有事情持续令你困扰，可以和信任的大人谈谈。",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "这份记录整理了你过去六个月的纸笔自评。困难出现的情况和它对生活的影响，是两个分开观察的方面。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "emotional",
+        "label": "情绪症状",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映所报告的担心、低落、害怕等情绪体验。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "conduct",
+        "label": "品行问题",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映所报告的规则遵守、冲突等行为表现。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "hyperactivity",
+        "label": "多动与注意",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映所报告的活动水平、注意和做事前思考的情况。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "peer",
+        "label": "同伴关系困难",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映所报告的同伴交往情况与相处困难。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "prosocial",
+        "label": "亲社会行为",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "描述关心和帮助他人的表现，分数越高表示报告的这类行为越多。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "total_difficulties",
+        "label": "总困难分",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "合计情绪、品行、多动与注意、同伴四个分量。亲社会行为单独报告。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "impact",
+        "label": "影响分",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "记录这些困难让你有多困扰，以及对家庭生活、朋友相处、课堂学习和课外休闲的影响。"
+      }
+    ]
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-zh-cn-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

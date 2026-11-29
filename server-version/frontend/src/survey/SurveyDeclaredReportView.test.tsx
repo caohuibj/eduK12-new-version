@@ -13,6 +13,34 @@ describe('SurveyDeclaredReportView', () => {
     expect(isSurveyDeclaredReport(null)).toBe(false)
   })
 
+  it('uses the visible raw-score label for unlabeled chart rows', () => {
+    render(<SurveyDeclaredReportView report={{generatorVersion: 'DECLARATIVE_REPORT_V1', blocks: [
+      {type: 'CHART', metrics: [{metricKey: 'external', value: 2, unit: 'points', status: 'INTERPRETABLE'}]},
+      {type: 'METRIC', metricKey: 'external', display: 'RAW', label: '外在调节'},
+      {type: 'METRIC', metricKey: 'external', display: 'REFERENCE_RESULT', label: '参考位置'},
+    ]}} />)
+    expect(screen.getByRole('rowheader', {name: '外在调节'})).toBeInTheDocument()
+    expect(screen.getByRole('cell')).toHaveTextContent('2 分')
+  })
+
+  it('formats raw and chart values without changing the selected reference band', () => {
+    const metrics = [
+      { metricKey: 'mean', value: 1.4444444444444444, unit: 'points', status: 'INTERPRETABLE' },
+      { metricKey: 'count', value: 12, unit: 'points', status: 'INTERPRETABLE' },
+      { metricKey: 'precise', value: 1.2363, displayPrecision: 3, unit: 'points', status: 'INTERPRETABLE' },
+    ]
+    render(<SurveyDeclaredReportView report={{ generatorVersion: 'DECLARATIVE_REPORT_V1', blocks: [
+      ...metrics.map(metric => ({ ...metric, type: 'METRIC', label: metric.metricKey, display: 'RAW' })),
+      { type: 'CHART', metrics },
+      { type: 'REFERENCE_BAND', text: '已匹配原始分所属参考分档' },
+    ] }} />)
+    expect(screen.getAllByText('1.44')).toHaveLength(2)
+    expect(screen.getAllByText('12')).toHaveLength(2)
+    expect(screen.getAllByText('1.236')).toHaveLength(2)
+    expect(screen.getByText('已匹配原始分所属参考分档')).toBeVisible()
+    expect(metrics[0].value).toBe(1.4444444444444444)
+  })
+
   it('renders narrative prose, threshold bands with guidance, chart metrics, and securely loads ASSET images', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(new Blob(['png'], { type: 'image/png' }), {

@@ -17,8 +17,8 @@ const findRecord = (key: string, version: string) => catalogRecords.find(record 
 
 describe('standard scale catalog classification', () => {
   it('registers each reviewed version at exactly one valid primary path', () => {
-    expect(catalogRecords).toHaveLength(365)
-    expect(new Set(catalogRecords.map(record => scaleCatalogRecordId(record.key, record.version))).size).toBe(365)
+    expect(catalogRecords).toHaveLength(460)
+    expect(new Set(catalogRecords.map(record => scaleCatalogRecordId(record.key, record.version))).size).toBe(460)
     expect(SCALE_CATALOG_TAXONOMY).toHaveLength(18)
     expect(SCALE_CATALOG_TAXONOMY.flatMap(group => group.children)).toHaveLength(178)
 
@@ -27,7 +27,7 @@ describe('standard scale catalog classification', () => {
       expect(record.relatedLeafIds).not.toContain(record.leafId)
       expect(record.relatedLeafIds.every(related => Boolean(getScaleCatalogLeaf(related)))).toBe(true)
       const source = assignmentFixture.assignments.find(row => row.key === record.key && row.version === record.version)!
-      expect(record.sourceUrl).toBe(`https://github.com/caohuibj/eduK12-new-version/blob/${fixture.sourceRevision}/${source.sourcePath}`)
+      expect(record.sourceUrl).toBe(source.sourceUrl ?? `https://github.com/caohuibj/eduK12-new-version/blob/${fixture.sourceRevision}/${source.sourcePath}`)
       expect(record.registerUrl).toBeUndefined()
       expect(record.taxonomyReviewUrl).toBeUndefined()
     }
@@ -41,6 +41,62 @@ describe('standard scale catalog classification', () => {
     expect(record.registerUrl).toBe(reviewWorkbookUrl + '#gid=' + fixture.registerSheetId + '&range=' + row.registerRange)
     expect(record.taxonomyReviewUrl).toBe(reviewWorkbookUrl + '#gid=' + fixture.taxonomyReviewSheetId + '&range=' + row.taxonomyReviewRange)
     expect(catalogRecords[0].registerUrl).toBeUndefined()
+  })
+
+  it('finds the four first-wave candidates by their reviewed categories and aliases', () => {
+    const configured = readScaleCatalogRecords({...fixture, reviewWorkbookUrl: 'https://docs.google.com/spreadsheets/d/test/edit'})
+    for (const [query, leafId, key] of [
+      ['MSPSS-12', 'social.sup', 'mspss12_en'],
+      ['PSSM-18', 'school.bel', 'pssm18_shanghai2004_zh_cn'],
+      ['SRQ-A', 'learn.mot', 'srq_a32_en'],
+      ['PSS-10', 'emotion.stress', 'pss10_zh_cn'],
+    ]) {
+      const row = filterScaleCatalog(configured, {query, leafId}).find(record => record.key === key)
+      expect(row).toMatchObject({sourceKind: 'CATALOG_ONLY', contentLocale: null})
+      expect(row?.sourceUrl).toMatch(/^https:\/\//)
+      if (key !== 'pss10_zh_cn') expect(row?.registerUrl).toBeUndefined()
+    }
+  })
+
+  it('locates the Chinese first-wave research editions by alias, content and language', () => {
+    for (const [query, leafId, key, version] of [
+      ['MSPSS-12', 'social.sup', 'mspss12_zh_cn_research', '1.0.0'],
+      ['PSSM-18', 'school.bel', 'pssm18_cheung2003_zh_cn_research', '1.0.0'],
+      ['SRQ-A', 'learn.mot', 'srq_a32_zh_cn_research', '1.0.0'],
+      ['PSS-10', 'emotion.stress', 'pss10_zh_cn', '1.1.0'],
+    ]) {
+      const found = filterScaleCatalog(catalogRecords, {query, leafId, locale: ['zh-Hans']})
+      expect(found.find(row => row.key === key && row.version === version)).toMatchObject({
+        sourceKind: 'EXECUTABLE', contentLocale: 'zh-CN',
+      })
+    }
+  })
+
+  it('finds the second-wave editions by language, reporter and administration method', () => {
+    const selected = (query: string, leafId: string, locale: string, respondent: string) =>
+      filterScaleCatalog(catalogRecords, { query, leafId, locale: [locale], respondent: [respondent] })
+        .filter(record => record.sourceKind === 'EXECUTABLE').map(record => record.key)
+
+    expect(selected('SDQ', 'mh.beh', 'zh-Hant', '本人自评')).toContain('sdq_s11_17_zh_hant')
+    expect(selected('SDQ', 'mh.beh', 'zh-Hans', '教师代评')).toContain('sdq_teacher_core25_zh_cn_age4_10')
+    expect(selected('SDQ', 'mh.beh', 'zh-Hans', '研究人员录入')).toEqual([
+      'sdq_s11_17_zh_cn_extended_paper_scores', 'sdq_s11_17_zh_cn_paper_scores', 'sdq_t4_17_zh_cn_paper_scores_age4_10',
+    ])
+    expect(selected('TEXI', 'cog.ef', 'zh-Hans', '家长代评')).toContain('texi_parent_zh_cn_research')
+    expect(selected('TEXI', 'cog.ef', 'zh-Hans', '本人自评')).toContain('texi_self_zh_cn_research')
+    expect(selected('TEXI', 'cog.ef', 'zh-Hans', '教师代评')).toContain('texi_teacher_zh_cn_research')
+    expect(filterScaleCatalog(catalogRecords, { query: 'CTAS-2', population: ['小学'] })
+      .some(record => record.key === 'ctas2_cognitive_zh_cn_research')).toBe(false)
+  })
+
+  it('separates a peer attachment edition from parent attachment and already-scored records', () => {
+    const matches = (query: string, leafId: string, respondent: string) =>
+      filterScaleCatalog(catalogRecords, { query, leafId, respondent: [respondent], locale: ['zh-Hans'] })
+        .filter(row => row.sourceKind === 'EXECUTABLE').map(row => row.key)
+    expect(matches('IPPA', 'school.peer', '本人自评')).toEqual(['ippa25_peer_zh_cn_research'])
+    expect(matches('IPPA', 'family.rel', '本人自评')).toEqual(['ippa25_father_zh_cn_research', 'ippa25_mother_zh_cn_research'])
+    expect(matches('CSHQ-CH-R', 'health.sleep', '研究人员录入')).toContain('cshq_ch_r2025_caregiver_zh_cn_paper_scores')
+    expect(matches('ARI-P', 'emotion.anger', '家长代评')).toEqual(['ari7_parent_zh_cn'])
   })
 
   it('keeps each response independent and handles documents from a different catalog version', () => {
@@ -81,13 +137,13 @@ describe('standard scale catalog classification', () => {
     const who = findRecord('who5', '1.0.0')!
     const chineseConcept = findRecord('academic_self_concept_chinese_zh_cn', '1.0.0')!
 
-    expect(filterScaleCatalog(catalogRecords, { query: 'ＷＨＯ-５ 幸福感' })).toEqual([who])
+    expect(filterScaleCatalog(catalogRecords, { query: 'ＷＨＯ-５ 幸福感' })).toEqual([who, findRecord('who5', '1.1.0')])
     expect(filterScaleCatalog(catalogRecords, {
       query: 'academic self-concept',
       population: ['初中', '高中'],
       respondent: ['本人自评'],
       subject: ['语文'],
-    })).toEqual([chineseConcept])
+    })).toEqual([chineseConcept, findRecord('academic_self_concept_chinese_zh_cn', '1.1.0')])
     expect(filterScaleCatalog([chineseConcept], { population: ['初中'], subject: ['数学'] })).toEqual([])
   })
 

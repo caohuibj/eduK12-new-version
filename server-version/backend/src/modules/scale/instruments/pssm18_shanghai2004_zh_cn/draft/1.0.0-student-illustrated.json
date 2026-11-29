@@ -1,0 +1,136 @@
+{
+  "toolKey": "pssm18_shanghai2004_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "1.0.0-no-reference",
+  "version": "1.0.0-student-illustrated",
+  "title": "PSSM-18｜在学校感到被接纳",
+  "report": {
+    "reportVersion": "1.0.0-student-illustrated",
+    "primaryScoreKeys": [
+      "school_belonging_mean"
+    ],
+    "scoreOrder": [
+      "school_belonging_mean"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "school_belonging_mean",
+        "headline": "想想最近一次感到被接纳的时刻",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这组问题关注你在学校是否感到被接纳、被尊重和得到支持。这个分数概括你这次回答中的感受。分数越高，表示你报告的学校归属感越强。换了班级、加入新的活动或认识新同学，都可能改变你的感受。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一个最近感到自己是集体一员的时刻。那时在做什么？有没有人做了什么，让你更容易参与？"
+          },
+          {
+            "category": "strategy",
+            "text": "挑一件你想参加、却不太知道怎么开始的学校活动。你可以请熟悉的同学一起去，或者请你信任的老师帮你了解第一步。"
+          },
+          {
+            "category": "support",
+            "text": "如果你常感到被排斥，或者在学校不安全，可以把一件具体的事告诉你信任的成年人。能不能得到支持，不取决于这次得分。"
+          }
+        ],
+        "scoreLabel": "学校归属感（1–6 平均）"
+      }
+    ],
+    "limitations": [
+      "本稿面向上海六年级初中入学阶段的学生，使用上海研究简体版六级计分。答完整18题后计算一次均分；有缺题时不出分。",
+      "1与6是理论量尺端点。本版没有分档、百分位和参照常模。不同题本、地区、年级或施测时间的分数不能直接比较。",
+      "学生个人分数与逐题作答不用于班级、学校排名或教师评价。"
+    ],
+    "disclaimer": "这份报告供你回顾在校感受。结果反映一次自评，不能用来诊断心理问题。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "pssm18_shanghai2004_zh_cn/1.0.0/1.0.0-student-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-student-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  },
+  "template": {
+    "title": "PSSM-18｜在学校感到被接纳",
+    "artworkKey": "pssm18_shanghai2004_zh_cn/1.0.0/1.0.0-student-illustrated",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "这组问题关注你在学校是否感到被接纳、被尊重和得到支持。这个分数概括你这次回答中的感受。分数越高，表示你报告的学校归属感越强。换了班级、加入新的活动或认识新同学，都可能改变你的感受。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "school_belonging_mean",
+        "label": "学校归属感（1–6 平均）",
+        "display": "RAW"
+      },
+      {
+        "type": "CHART",
+        "metricKeys": [
+          "school_belonging_mean"
+        ],
+        "style": "BAR",
+        "caption": "本次18题均分（理论范围1–6）"
+      },
+      {
+        "type": "TEXT",
+        "text": "想一个最近感到自己是集体一员的时刻。那时在做什么？有没有人做了什么，让你更容易参与？"
+      },
+      {
+        "type": "TEXT",
+        "text": "挑一件你想参加、却不太知道怎么开始的学校活动。你可以请熟悉的同学一起去，或者请你信任的老师帮你了解第一步。"
+      },
+      {
+        "type": "TEXT",
+        "text": "如果你常感到被排斥，或者在学校不安全，可以把一件具体的事告诉你信任的成年人。能不能得到支持，不取决于这次得分。"
+      }
+    ],
+    "limitations": [
+      "本稿面向上海六年级初中入学阶段的学生，使用上海研究简体版六级计分。答完整18题后计算一次均分；有缺题时不出分。",
+      "1与6是理论量尺端点。本版没有分档、百分位和参照常模。不同题本、地区、年级或施测时间的分数不能直接比较。",
+      "学生个人分数与逐题作答不用于班级、学校排名或教师评价。"
+    ],
+    "disclaimer": "这份报告供你回顾在校感受。结果反映一次自评，不能用来诊断心理问题。"
+  }
+}

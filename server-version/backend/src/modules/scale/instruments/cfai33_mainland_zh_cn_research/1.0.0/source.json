@@ -1,0 +1,2109 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "cfai33_mainland_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "中国家庭评估量表（C‑FAI‑33，大陆证据简体科研对照稿）",
+      "abbreviation": "C-FAI-33",
+      "instrumentFamily": "Chinese Family Assessment Instrument"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "家庭成员相互关心和支持、沟通、冲突、父母关心及控制的学生本人感受。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "self_report",
+        "cfai33_mainland_zh_cn_research"
+      ]
+    },
+    "population": {
+      "minAge": 10,
+      "maxAge": 15,
+      "populationNotes": "10–15岁为本项目初步拟用范围。成都2023论文基线小学组平均10.7岁、初中组平均12.8岁，10岁及以上匹配样本3732人。本稿数字形式与原研究实卷尚待逐项复核。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 33,
+      "estimatedMinutes": 10,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "目前家里的相处状态，无固定回顾窗口",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "当前逐项简体题按33条已出版英文释义整理，原始工具是中文建构，尚未取得成都研究实际施测原件逐字核对。题8按政府及独立完整表保留‘安排家庭活动’，题9为成员凝聚。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "中文稿可作内部研究研发和合成验证。真实研究须以精确中文稿另行验证。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "cfai33_mainland_zh_cn_research-evidence-1",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Shek DTL, Leung KH, Li X, Dou D. Psychometric properties of the Chinese Family Assessment Instrument: evidence from mainland China. 2023.",
+        "url": "https://doi.org/10.3389/fpsyg.2023.1290224",
+        "population": "成都五所学校的10岁及以上学生",
+        "notes": "三波验证五域和组间/时间等值。源量表取向为高分对应较积极家庭功能。本项目简体整理稿仍待实际等值验证。",
+        "studyDesign": "匹配样本三波纵向研究，五因素CFA和等值检验",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "rating": "MIXED",
+        "sampleSize": 3732
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "Shek 2002 原始家庭评估工具。编号与五域对照 Siu & Shek 2005 表1、香港家庭议会2017表6.1.1，并沿用 Shek 等2023 成都样本的计分方向。 https://www.familycouncil.gov.hk/en/files/research/family_survey_2017.pdf（来源文件 SHA-256 4ef57e2ffe6b4e7bc8a590fb4207f136064d98c7465cd0bbf1df22894bf74232）",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "当前逐项简体题按33条已出版英文释义整理，原始工具是中文建构，尚未取得成都研究实际施测原件逐字核对。题8按政府及独立完整表保留‘安排家庭活动’，题9为成员凝聚。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请想想你现在家里的情况，选出每句话和你家的情况有多相似。没有标准答案，按自己的体验作答。如果有题不适合你的家庭情况，可以先停下来向调查负责人询问，不用猜测。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据成都研究使用的1=最相似至5=最不相似的量尺及家庭青少年自评语义编写数字指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 120,
+        "maxExclusive": 192
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring",
+      "translation"
+    ],
+    "notes": [
+      "2023 证据论文采用 CC BY，原33题本授权另核。保留作者、原章、释义和研究来源，内部合成核验阶段不发放。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全选首档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "family_function_total": 129,
+            "mutuality": 60,
+            "communication": 45,
+            "conflict": 10,
+            "parental_concern": 11,
+            "parental_control": 3
+          },
+          "totalScoreKeys": [
+            "family_function_total"
+          ]
+        }
+      },
+      {
+        "name": "全选末档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "family_function_total": 69,
+            "mutuality": 12,
+            "communication": 9,
+            "conflict": 26,
+            "parental_concern": 7,
+            "parental_control": 15
+          },
+          "totalScoreKeys": [
+            "family_function_total"
+          ]
+        }
+      },
+      {
+        "name": "反向后量尺全域下界",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "family_function_total": 33,
+            "mutuality": 12,
+            "communication": 9,
+            "conflict": 6,
+            "parental_concern": 3,
+            "parental_control": 3
+          },
+          "totalScoreKeys": [
+            "family_function_total"
+          ]
+        }
+      },
+      {
+        "name": "反向后量尺全域上界",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "family_function_total": 165,
+            "mutuality": 60,
+            "communication": 45,
+            "conflict": 30,
+            "parental_concern": 15,
+            "parental_control": 15
+          },
+          "totalScoreKeys": [
+            "family_function_total"
+          ]
+        }
+      },
+      {
+        "name": "交错作答检验各维度",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "family_function_total": 108,
+            "mutuality": 44,
+            "communication": 30,
+            "conflict": 13,
+            "parental_concern": 12,
+            "parental_control": 9
+          },
+          "totalScoreKeys": [
+            "family_function_total"
+          ]
+        }
+      },
+      {
+        "name": "首题缺答不折算",
+        "answers": [
+          {
+            "itemCode": "q02",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "family_function_total": null,
+            "mutuality": null,
+            "communication": 45,
+            "conflict": 10,
+            "parental_concern": 11,
+            "parental_control": 3
+          },
+          "totalScoreKeys": [
+            "family_function_total"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "cfai33_mainland_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "中国家庭评估量表（C‑FAI‑33，大陆证据简体科研对照稿）",
+        "citation": "Shek 2002 原始家庭评估工具。编号与五域对照 Siu & Shek 2005 表1、香港家庭议会2017表6.1.1，并沿用 Shek 等2023 成都样本的计分方向。",
+        "url": "https://doi.org/10.1016/S1874-5911(02)80013-6",
+        "publicationYear": 2002
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "2023 证据论文采用 CC BY，原33题本授权另核。保留作者、原章、释义和研究来源，内部合成核验阶段不发放。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "similarity",
+          "options": [
+            {
+              "value": 1,
+              "label": "很相似",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "比较相似",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "说不上相似或不相似",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "比较不相似",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "很不相似",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q01",
+          "content": "家人互相支持。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q02",
+          "content": "家人彼此相爱。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q03",
+          "content": "家人彼此不关心。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q04",
+          "content": "家人互相关心。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q05",
+          "content": "家人互相体谅。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q06",
+          "content": "家人彼此理解。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q07",
+          "content": "家人会彼此交谈。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q08",
+          "content": "家里会安排一些家庭活动。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q09",
+          "content": "家人的关系很紧密。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "家人喜欢聚在一起。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "家人之间没有太多隔阂。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "家人之间有很多摩擦。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "家人常起争执。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "家人之间不太吵架。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "家人相处得好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "家人之间相处得不和睦。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "家人的关系很好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "家人能够互相包容。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "家人能耐心对待彼此。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "家人会为彼此调整自己的做法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "家人互相信任。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "父母爱自己的孩子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "父母不关心自己的孩子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "父母会照顾自己的孩子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "父母知道孩子需要什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q26",
+          "content": "父母理解孩子的想法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 26,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q27",
+          "content": "父母经常和孩子交谈。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 27,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q28",
+          "content": "孩子担心的事情，父母也会关心。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 28,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q29",
+          "content": "父母会打骂孩子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 29,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q30",
+          "content": "父母会强迫孩子做一些事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 30,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q31",
+          "content": "父母管得太严。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 31,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q32",
+          "content": "孩子孝顺父母。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 32,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q33",
+          "content": "父母的婚姻关系不好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 33,
+          "responseSetKey": "similarity",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q01",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q02",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q04",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q05",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q06",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q07",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q08",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q09",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q26",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q27",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q28",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q30",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q31",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q32",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q33",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "family_function_total",
+            "type": "total",
+            "label": "家庭相处体验总分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q31",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q33",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "mutuality",
+            "type": "dimension",
+            "label": "相互关心和支持",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "communication",
+            "type": "dimension",
+            "label": "家里的沟通",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "conflict",
+            "type": "dimension",
+            "label": "相处时的平和感",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q33",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "parental_concern",
+            "type": "dimension",
+            "label": "感受到父母的关心",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "parental_control",
+            "type": "dimension",
+            "label": "较少感到被强迫",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q31",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "cfai33_mainland_zh_cn_research/1.0.0/1.0.0-student-illustrated",
+        "primaryScoreKeys": [
+          "family_function_total"
+        ],
+        "scoreOrder": [
+          "family_function_total",
+          "mutuality",
+          "communication",
+          "conflict",
+          "parental_concern",
+          "parental_control"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "family_function_total",
+            "headline": "家庭相处体验总分",
+            "summary": "分数汇总你对家人相处、沟通及父母回应方式的感受。分数越高，表示你在这次回答里感受到的支持、理解或平和相处较多。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "家庭相处体验总分（33–165）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一件最近感觉家人站在你这边的事，也想一件你愿意找别人帮忙的事。两种经历可以同时存在。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "mutuality",
+            "headline": "相互关心和支持",
+            "summary": "这组回答涉及你看到的家人互相理解、信任及支持。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "相互关心和支持（12–60）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回想一次家里有人留心到你的需要。你可以记下当时什么做法让你觉得被支持。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "communication",
+            "headline": "家里的沟通",
+            "summary": "这组回答涉及家人是否愿意一起活动、聊想法和听彼此的需要。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "家里的沟通（9–45）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "如果有你愿意谈的事情，选一个平静的时刻，从一件事实或一种感受说起。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "conflict",
+            "headline": "相处时的平和感",
+            "summary": "这一项是从相处平和的方向计分。分数较高表示你这次回答里报告的争执、摩擦或不和较少。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "相处时的平和感（6–30）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "家人之间的争执不由你负责解决。如果你被卷入或感到不安全，可以找一位可信任的成年人。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "parental_concern",
+            "headline": "感受到父母的关心",
+            "summary": "这组回答描述你感受到父母关心和照顾的情况。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "感受到父母的关心（3–15）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一件你希望家人知道的需要。你可以选择向愿意听你的人说，不必独自承担。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "parental_control",
+            "headline": "较少感到被强迫",
+            "summary": "这一项分数较高，表示你在这次回答里较少感到受到严厉控制、强迫或打骂。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "较少感到被强迫（3–15）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "如果你正受到伤害或担心自己不安全，尽快找一位能提供帮助的成年人。任何分数都不影响你求助。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "分数只记录你看到的家庭情况，不替你或家人下判断。你可以结合一次真实的相处体验来读。",
+          "各组题数不同，分开看它们对应的经历。答完一组才显示那组分数，留空不会被当成一种答案。"
+        ],
+        "disclaimer": "这是根据这一次自评生成的研究试算结果。它可帮助回顾经历，不能用于诊断、排名或选拔。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "toolKey": "cshq_ch_r2025_caregiver_zh_cn_paper_scores",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "none-v1",
+  "version": "1.0.0-researcher-descriptive",
+  "title": "CSHQ-CH-R 2025 照护者版｜已评分记录转录",
+  "report": {
+    "reportVersion": "1.0.0-researcher-descriptive",
+    "artworkKey": "cshq_ch_r2025_caregiver_zh_cn_paper_scores/1.0.0/1.0.0-researcher-descriptive",
+    "primaryScoreKeys": [
+      "sleep_total"
+    ],
+    "scoreOrder": [
+      "sleep_total",
+      "bedtime_resistance",
+      "sleep_onset_delay",
+      "sleep_duration",
+      "sleep_anxiety",
+      "night_wakings",
+      "parasomnias",
+      "sleep_disordered_breathing",
+      "daytime_sleepiness"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "sleep_total",
+        "headline": "睡眠习惯总原始分",
+        "scoreLabel": "睡眠习惯总原始分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "正式评分记录汇总了原观察期内的睡眠相关行为。分数越高表示照护者报告的睡眠相关问题越多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "bedtime_resistance",
+        "headline": "就寝抗拒",
+        "scoreLabel": "就寝抗拒",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于回顾到了就寝时间以后，孩子开始睡觉时遇到的困难。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "sleep_onset_delay",
+        "headline": "入睡延迟",
+        "scoreLabel": "入睡延迟",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于回顾孩子入睡所需的时间。该分项来自一个计分题位。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "sleep_duration",
+        "headline": "睡眠时长",
+        "scoreLabel": "睡眠时长",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于回顾孩子的睡眠时长是否合适。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "sleep_anxiety",
+        "headline": "睡眠焦虑",
+        "scoreLabel": "睡眠焦虑",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于回顾孩子在独处、黑暗或离开熟悉环境入睡时的不安。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "night_wakings",
+        "headline": "夜间觉醒",
+        "scoreLabel": "夜间觉醒",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于回顾半夜醒来或换床等睡眠中断。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "parasomnias",
+        "headline": "异态睡眠",
+        "scoreLabel": "异态睡眠",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于回顾照护者观察到的睡眠中异常行为。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "sleep_disordered_breathing",
+        "headline": "睡眠呼吸异常",
+        "scoreLabel": "睡眠呼吸异常",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于回顾睡眠中打鼾、喘息或呼吸间断相关表现。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "daytime_sleepiness",
+        "headline": "白天嗜睡",
+        "scoreLabel": "白天嗜睡",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "用于回顾起床时的精神状态和白天异常困倦。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "原2025修订版包含30项，本页只有九个已评分结果字段。旧33题版本、原英语版和各类短版分别登记。",
+      "数值来自原评分记录。部分分项共享项目，禁止用八个分项相加代替正式总分。",
+      "缺少分数保留空白。本页只提供分数及描述，不启用论文样本界值或个体诊断标签。"
+    ],
+    "disclaimer": "给获准研究人员用于复核照护者原始记录。睡眠问题持续时，原报告可供儿科或睡眠专业人员参考。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "template": {
+    "title": "CSHQ-CH-R 2025 照护者版｜已评分记录转录",
+    "artworkKey": "cshq_ch_r2025_caregiver_zh_cn_paper_scores/1.0.0/1.0.0-researcher-descriptive",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "由研究人员转录照护者的正式评分结果。结合评定日期、观察者与具体睡眠记录理解这些分数。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "sleep_total",
+        "display": "RAW",
+        "label": "睡眠习惯总原始分"
+      },
+      {
+        "type": "TEXT",
+        "text": "正式评分记录汇总了原观察期内的睡眠相关行为。分数越高表示照护者报告的睡眠相关问题越多。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "bedtime_resistance",
+        "display": "RAW",
+        "label": "就寝抗拒"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于回顾到了就寝时间以后，孩子开始睡觉时遇到的困难。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "sleep_onset_delay",
+        "display": "RAW",
+        "label": "入睡延迟"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于回顾孩子入睡所需的时间。该分项来自一个计分题位。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "sleep_duration",
+        "display": "RAW",
+        "label": "睡眠时长"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于回顾孩子的睡眠时长是否合适。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "sleep_anxiety",
+        "display": "RAW",
+        "label": "睡眠焦虑"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于回顾孩子在独处、黑暗或离开熟悉环境入睡时的不安。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "night_wakings",
+        "display": "RAW",
+        "label": "夜间觉醒"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于回顾半夜醒来或换床等睡眠中断。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "parasomnias",
+        "display": "RAW",
+        "label": "异态睡眠"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于回顾照护者观察到的睡眠中异常行为。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "sleep_disordered_breathing",
+        "display": "RAW",
+        "label": "睡眠呼吸异常"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于回顾睡眠中打鼾、喘息或呼吸间断相关表现。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "daytime_sleepiness",
+        "display": "RAW",
+        "label": "白天嗜睡"
+      },
+      {
+        "type": "TEXT",
+        "text": "用于回顾起床时的精神状态和白天异常困倦。"
+      }
+    ],
+    "limitations": [
+      "原2025修订版包含30项，本页只有九个已评分结果字段。旧33题版本、原英语版和各类短版分别登记。",
+      "数值来自原评分记录。部分分项共享项目，禁止用八个分项相加代替正式总分。",
+      "缺少分数保留空白。本页只提供分数及描述，不启用论文样本界值或个体诊断标签。"
+    ],
+    "disclaimer": "给获准研究人员用于复核照护者原始记录。睡眠问题持续时，原报告可供儿科或睡眠专业人员参考。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-researcher-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

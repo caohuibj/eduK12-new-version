@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "instrumentKey": "cfai33_mainland_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "source": {
+    "url": "https://www.familycouncil.gov.hk/en/files/research/family_survey_2017.pdf",
+    "referenceUrl": "https://doi.org/10.1016/S1874-5911(02)80013-6",
+    "sha256": "4ef57e2ffe6b4e7bc8a590fb4207f136064d98c7465cd0bbf1df22894bf74232",
+    "description": "Shek 2002 原始家庭评估工具。编号与五域对照 Siu & Shek 2005 表1、香港家庭议会2017表6.1.1，并沿用 Shek 等2023 成都样本的计分方向。"
+  },
+  "translationNote": "当前逐项简体题按33条已出版英文释义整理，原始工具是中文建构，尚未取得成都研究实际施测原件逐字核对。题8按政府及独立完整表保留‘安排家庭活动’，题9为成员凝聚。",
+  "responseSets": [
+    {
+      "key": "similarity",
+      "labelsInOrder": [
+        "很相似",
+        "比较相似",
+        "说不上相似或不相似",
+        "比较不相似",
+        "很不相似"
+      ],
+      "pointsInOrder": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "itemCode": "q01",
+      "sourcePosition": "1",
+      "sourceText": "Family members support each other",
+      "zhCN": "家人互相支持。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "mutuality"
+      ]
+    },
+    {
+      "itemCode": "q02",
+      "sourcePosition": "2",
+      "sourceText": "Family members love each other",
+      "zhCN": "家人彼此相爱。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "mutuality"
+      ]
+    },
+    {
+      "itemCode": "q03",
+      "sourcePosition": "3",
+      "sourceText": "No mutual concern",
+      "zhCN": "家人彼此不关心。",
+      "responseSet": "similarity",
+      "reversed": false,
+      "scoreKeys": [
+        "family_function_total",
+        "conflict"
+      ]
+    },
+    {
+      "itemCode": "q04",
+      "sourcePosition": "4",
+      "sourceText": "Family members care for each other",
+      "zhCN": "家人互相关心。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "mutuality"
+      ]
+    },
+    {
+      "itemCode": "q05",
+      "sourcePosition": "5",
+      "sourceText": "Mutual consideration",
+      "zhCN": "家人互相体谅。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "mutuality"
+      ]
+    },
+    {
+      "itemCode": "q06",
+      "sourcePosition": "6",
+      "sourceText": "Family members understand each other",
+      "zhCN": "家人彼此理解。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "mutuality"
+      ]
+    },
+    {
+      "itemCode": "q07",
+      "sourcePosition": "7",
+      "sourceText": "Family members talk to each other",
+      "zhCN": "家人会彼此交谈。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "communication"
+      ]
+    },
+    {
+      "itemCode": "q08",
+      "sourcePosition": "8",
+      "sourceText": "Arranging family activities",
+      "zhCN": "家里会安排一些家庭活动。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "communication"
+      ]
+    },
+    {
+      "itemCode": "q09",
+      "sourcePosition": "9",
+      "sourceText": "Family members are cohesive",
+      "zhCN": "家人的关系很紧密。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "communication"
+      ]
+    },
+    {
+      "itemCode": "q10",
+      "sourcePosition": "10",
+      "sourceText": "Family members enjoy getting together",
+      "zhCN": "家人喜欢聚在一起。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "communication"
+      ]
+    },
+    {
+      "itemCode": "q11",
+      "sourcePosition": "11",
+      "sourceText": "Not much barrier among family members",
+      "zhCN": "家人之间没有太多隔阂。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "communication"
+      ]
+    },
+    {
+      "itemCode": "q12",
+      "sourcePosition": "12",
+      "sourceText": "Much friction among family members",
+      "zhCN": "家人之间有很多摩擦。",
+      "responseSet": "similarity",
+      "reversed": false,
+      "scoreKeys": [
+        "family_function_total",
+        "conflict"
+      ]
+    },
+    {
+      "itemCode": "q13",
+      "sourcePosition": "13",
+      "sourceText": "Frequent fighting among family members",
+      "zhCN": "家人常起争执。",
+      "responseSet": "similarity",
+      "reversed": false,
+      "scoreKeys": [
+        "family_function_total",
+        "conflict"
+      ]
+    },
+    {
+      "itemCode": "q14",
+      "sourcePosition": "14",
+      "sourceText": "Not much quarrel among family members",
+      "zhCN": "家人之间不太吵架。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "conflict"
+      ]
+    },
+    {
+      "itemCode": "q15",
+      "sourcePosition": "15",
+      "sourceText": "Family members get along well",
+      "zhCN": "家人相处得好。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "mutuality"
+      ]
+    },
+    {
+      "itemCode": "q16",
+      "sourcePosition": "16",
+      "sourceText": "Lack of harmony among family members",
+      "zhCN": "家人之间相处得不和睦。",
+      "responseSet": "similarity",
+      "reversed": false,
+      "scoreKeys": [
+        "family_function_total",
+        "conflict"
+      ]
+    },
+    {
+      "itemCode": "q17",
+      "sourcePosition": "17",
+      "sourceText": "Good family relationship",
+      "zhCN": "家人的关系很好。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "mutuality"
+      ]
+    },
+    {
+      "itemCode": "q18",
+      "sourcePosition": "18",
+      "sourceText": "Family members tolerate each other",
+      "zhCN": "家人能够互相包容。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "mutuality"
+      ]
+    },
+    {
+      "itemCode": "q19",
+      "sourcePosition": "19",
+      "sourceText": "Family members forebear each other",
+      "zhCN": "家人能耐心对待彼此。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "mutuality"
+      ]
+    },
+    {
+      "itemCode": "q20",
+      "sourcePosition": "20",
+      "sourceText": "Family members accommodate each other",
+      "zhCN": "家人会为彼此调整自己的做法。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "mutuality"
+      ]
+    },
+    {
+      "itemCode": "q21",
+      "sourcePosition": "21",
+      "sourceText": "Family members trust each other",
+      "zhCN": "家人互相信任。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "mutuality"
+      ]
+    },
+    {
+      "itemCode": "q22",
+      "sourcePosition": "22",
+      "sourceText": "Parents love their children",
+      "zhCN": "父母爱自己的孩子。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "parental_concern"
+      ]
+    },
+    {
+      "itemCode": "q23",
+      "sourcePosition": "23",
+      "sourceText": "Parents do not care about their children",
+      "zhCN": "父母不关心自己的孩子。",
+      "responseSet": "similarity",
+      "reversed": false,
+      "scoreKeys": [
+        "family_function_total",
+        "parental_concern"
+      ]
+    },
+    {
+      "itemCode": "q24",
+      "sourcePosition": "24",
+      "sourceText": "Parents take care of their children",
+      "zhCN": "父母会照顾自己的孩子。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "parental_concern"
+      ]
+    },
+    {
+      "itemCode": "q25",
+      "sourcePosition": "25",
+      "sourceText": "Parents know children's needs",
+      "zhCN": "父母知道孩子需要什么。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "communication"
+      ]
+    },
+    {
+      "itemCode": "q26",
+      "sourcePosition": "26",
+      "sourceText": "Parents understand children's minds",
+      "zhCN": "父母理解孩子的想法。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "communication"
+      ]
+    },
+    {
+      "itemCode": "q27",
+      "sourcePosition": "27",
+      "sourceText": "Parents often talk to their children",
+      "zhCN": "父母经常和孩子交谈。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "communication"
+      ]
+    },
+    {
+      "itemCode": "q28",
+      "sourcePosition": "28",
+      "sourceText": "Parents share children's concerns",
+      "zhCN": "孩子担心的事情，父母也会关心。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "communication"
+      ]
+    },
+    {
+      "itemCode": "q29",
+      "sourcePosition": "29",
+      "sourceText": "Parents scold and beat their children",
+      "zhCN": "父母会打骂孩子。",
+      "responseSet": "similarity",
+      "reversed": false,
+      "scoreKeys": [
+        "family_function_total",
+        "parental_control"
+      ]
+    },
+    {
+      "itemCode": "q30",
+      "sourcePosition": "30",
+      "sourceText": "Parents force children to do things",
+      "zhCN": "父母会强迫孩子做一些事。",
+      "responseSet": "similarity",
+      "reversed": false,
+      "scoreKeys": [
+        "family_function_total",
+        "parental_control"
+      ]
+    },
+    {
+      "itemCode": "q31",
+      "sourcePosition": "31",
+      "sourceText": "Parental control too harsh",
+      "zhCN": "父母管得太严。",
+      "responseSet": "similarity",
+      "reversed": false,
+      "scoreKeys": [
+        "family_function_total",
+        "parental_control"
+      ]
+    },
+    {
+      "itemCode": "q32",
+      "sourcePosition": "32",
+      "sourceText": "Children are filial",
+      "zhCN": "孩子孝顺父母。",
+      "responseSet": "similarity",
+      "reversed": true,
+      "scoreKeys": [
+        "family_function_total",
+        "mutuality"
+      ]
+    },
+    {
+      "itemCode": "q33",
+      "sourcePosition": "33",
+      "sourceText": "Poor marital relationship of parents",
+      "zhCN": "父母的婚姻关系不好。",
+      "responseSet": "similarity",
+      "reversed": false,
+      "scoreKeys": [
+        "family_function_total",
+        "conflict"
+      ]
+    }
+  ]
+}

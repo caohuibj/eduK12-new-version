@@ -1,0 +1,220 @@
+{
+  "toolKey": "sdq_teacher_core25_zh_cn_age4_10",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "none-v1",
+  "version": "1.0.0-zh-cn-descriptive",
+  "title": "教师观察到的长处与困难",
+  "report": {
+    "reportVersion": "1.0.0-zh-cn-descriptive",
+    "primaryScoreKeys": [
+      "emotional",
+      "conduct",
+      "hyperactivity",
+      "peer",
+      "prosocial",
+      "total_difficulties"
+    ],
+    "scoreOrder": [
+      "emotional",
+      "conduct",
+      "hyperactivity",
+      "peer",
+      "prosocial",
+      "total_difficulties"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "emotional",
+        "headline": "情绪症状",
+        "scoreLabel": "情绪症状",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映所报告的担心、低落、害怕等情绪体验。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "conduct",
+        "headline": "品行问题",
+        "scoreLabel": "品行问题",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映所报告的规则遵守、冲突等行为表现。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "hyperactivity",
+        "headline": "多动与注意",
+        "scoreLabel": "多动与注意",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映所报告的活动水平、注意和做事前思考的情况。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "peer",
+        "headline": "同伴关系困难",
+        "scoreLabel": "同伴关系困难",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "反映所报告的同伴交往情况与相处困难。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "prosocial",
+        "headline": "亲社会行为",
+        "scoreLabel": "亲社会行为",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "描述关心和帮助他人的表现，分数越高表示报告的这类行为越多。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "total_difficulties",
+        "headline": "总困难分",
+        "scoreLabel": "总困难分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "合计情绪、品行、多动与注意、同伴四个分量。亲社会行为单独报告。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "每个五题分量须完整作答，本项目不推估缺失答案。教师观察限定在4至10岁儿童。",
+      "这份授权简体单页是25题核心版，没有影响附页。"
+    ],
+    "disclaimer": "结果用于讨论具体情境和可给予的支持。报告没有采用诊断界值或本地常模。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "TEACHER_REPORT",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "sdq_teacher_core25_zh_cn_age4_10/1.0.0/1.0.0-zh-cn-descriptive"
+  },
+  "template": {
+    "title": "教师观察到的长处与困难",
+    "artworkKey": "sdq_teacher_core25_zh_cn_age4_10/1.0.0/1.0.0-zh-cn-descriptive",
+    "limitations": [
+      "每个五题分量须完整作答，本项目不推估缺失答案。教师观察限定在4至10岁儿童。",
+      "这份授权简体单页是25题核心版，没有影响附页。"
+    ],
+    "disclaimer": "结果用于讨论具体情境和可给予的支持。报告没有采用诊断界值或本地常模。",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "本报告整理你在过去六个月或本学年里观察到的表现。每个分量描述行为的一方面。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "emotional",
+        "label": "情绪症状",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映所报告的担心、低落、害怕等情绪体验。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "conduct",
+        "label": "品行问题",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映所报告的规则遵守、冲突等行为表现。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "hyperactivity",
+        "label": "多动与注意",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映所报告的活动水平、注意和做事前思考的情况。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "peer",
+        "label": "同伴关系困难",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "反映所报告的同伴交往情况与相处困难。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "prosocial",
+        "label": "亲社会行为",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "描述关心和帮助他人的表现，分数越高表示报告的这类行为越多。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "total_difficulties",
+        "label": "总困难分",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "合计情绪、品行、多动与注意、同伴四个分量。亲社会行为单独报告。"
+      }
+    ]
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-zh-cn-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

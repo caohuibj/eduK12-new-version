@@ -1,0 +1,159 @@
+{
+  "toolKey": "jcq_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-descriptive",
+  "report": {
+    "reportVersion": "1.0.0-descriptive",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "primaryScoreKeys": [
+      "total_job_crafting"
+    ],
+    "scoreOrder": [
+      "task_crafting",
+      "cognitive_crafting",
+      "relational_crafting",
+      "total_job_crafting"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "task_crafting",
+        "headline": "任务重塑",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "关注您主动调整任务做法、范围或承担内容的频率。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "cognitive_crafting",
+        "headline": "认知重塑",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "关注您如何重新思考工作的意义，以及工作对个人和他人的影响。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "relational_crafting",
+        "headline": "关系重塑",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "关注您主动建立、发展或更新工作关系的频率。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "total_job_crafting",
+        "headline": "工作重塑总均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "总均分汇总 15 题。高分表示本次报告中主动调整工作的做法更常见；合适的频率取决于岗位与机会。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一件目前能调整的工作，请区分可尝试的新做法、你对这项工作的理解，和可以一起讨论的人。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "三维各 5 题，及全 15 题总均分，均使用 1–6 频率刻度。简中研究稿需要同版验证；采用 1–5 的研究结果不能直接换算。",
+      "用于了解本人在当前岗位的工作重塑行为，不作绩效判断、优劣分档或职业适配判定。"
+    ],
+    "disclaimer": "这是描述性研究报告。结果需要结合实际情境，不作诊断、人群排名或高风险决策。",
+    "artworkKey": "jcq_zh_cn_research/1.0.0/1.0.0-descriptive"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "template": {
+    "title": "工作重塑问卷 · JCQ 15 题（简中研究稿）",
+    "artworkKey": "jcq_zh_cn_research/1.0.0/1.0.0-descriptive",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "task_crafting",
+        "label": "任务重塑",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "cognitive_crafting",
+        "label": "认知重塑",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "relational_crafting",
+        "label": "关系重塑",
+        "display": "RAW"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "total_job_crafting",
+        "label": "工作重塑总均分",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "总均分汇总 15 题。高分表示本次报告中主动调整工作的做法更常见；合适的频率取决于岗位与机会。"
+      },
+      {
+        "type": "TEXT",
+        "text": "回想一件目前能调整的工作，请区分可尝试的新做法、你对这项工作的理解，和可以一起讨论的人。"
+      }
+    ],
+    "limitations": [
+      "三维各 5 题，及全 15 题总均分，均使用 1–6 频率刻度。简中研究稿需要同版验证；采用 1–5 的研究结果不能直接换算。",
+      "用于了解本人在当前岗位的工作重塑行为，不作绩效判断、优劣分档或职业适配判定。"
+    ],
+    "disclaimer": "这是描述性研究报告。结果需要结合实际情境，不作诊断、人群排名或高风险决策。"
+  }
+}

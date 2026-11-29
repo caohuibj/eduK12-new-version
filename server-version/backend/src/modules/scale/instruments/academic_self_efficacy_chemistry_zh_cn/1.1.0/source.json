@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "academic_self_efficacy_chemistry_zh_cn",
+    "instrumentVersion": "1.1.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 2,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "学科学习自我效能｜化学",
+      "abbreviation": "ASE-5",
+      "instrumentFamily": "Learning Motivation / Wave1"
+    },
+    "construct": {
+      "primaryDomain": "MOTIVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "学科学习自我效能；学生自评，描述当前信念或感受。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "academic_self_efficacy",
+        "chemistry",
+        "student_self_report"
+      ]
+    },
+    "population": {
+      "gradeRange": {
+        "minGrade": 7,
+        "maxGrade": 12
+      },
+      "populationNotes": "精确历史版本，科研用途限已确认项目范围；非全国常模。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 5,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "当前学科信念／课堂感受；自我效能保留下学期题干",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保持题干、顺序、作答锚点和原计分方向。",
+        "禁止固定心态反向拼成成长总分；Value/Cost 不合成。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "SUPPORTED"
+        },
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "EVIDENCE_UNKNOWN"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "academic_self_efficacy-junior_secondary-exact-audit",
+        "evidenceType": "INTERNAL_CONSISTENCY",
+        "population": "化学 junior_secondary; latest valid compatible canonical observations",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "studyDesign": "Exact historical questionnaire wording, response anchors and scoring audit; stage-specific aggregate calibration.",
+        "rating": "SUFFICIENT",
+        "citation": "Learning Motivation Canonical Data Package FINAL_SYNCED (project historical evidence)",
+        "notes": "N=480; complete-case alpha=0.8681, alpha N=474; source SHA256=473c7b0c7ac4c8778405e388cbad90d4cf13ef223b49c7b22fd78ef29c480dbd; columns={'1': ['d1_effi1', 'd1_effi2', 'd1_effi3', 'd1_effi4', 'd1_effi5']}; min_valid=4. Research readiness is project-scoped, not a norm or invariance claim."
+      },
+      {
+        "evidenceId": "academic_self_efficacy-upper_secondary-exact-audit",
+        "evidenceType": "INTERNAL_CONSISTENCY",
+        "population": "化学 upper_secondary; latest valid compatible canonical observations",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "studyDesign": "Exact historical questionnaire wording, response anchors and scoring audit; stage-specific aggregate calibration.",
+        "rating": "SUFFICIENT",
+        "citation": "Learning Motivation Canonical Data Package FINAL_SYNCED (project historical evidence)",
+        "notes": "N=571; complete-case alpha=0.8889, alpha N=569; source SHA256=473c7b0c7ac4c8778405e388cbad90d4cf13ef223b49c7b22fd78ef29c480dbd; columns={'1': ['d1_effi1', 'd1_effi2', 'd1_effi3', 'd1_effi4', 'd1_effi5']}; min_valid=4. Research readiness is project-scoped, not a norm or invariance claim."
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.1.0",
+    "translationSource": "Verified canonical exact Chinese questionnaire",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "COMPLETED",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [
+      "academic_self_efficacy-junior_secondary-exact-audit",
+      "academic_self_efficacy-upper_secondary-exact-audit"
+    ],
+    "reviewStatus": "APPROVED",
+    "reviewedAt": "2026-10-01T00:00:00Z",
+    "notes": "Content/identity audit approval for deployment; not a claim of new subject psychometric equivalence. Student readability should continue to be piloted."
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "wave1-student-v1",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "subject": {
+      "grades": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    "requiredContextKeys": [
+      "gradeLevel"
+    ]
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "wave1-student-v1",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL",
+      "COMMERCIAL"
+    ],
+    "notes": [
+      "自编来源由受审仓库版本与作者确认记录固定；部署、入口和用户授权各自判断，不生成第三方许可证。"
+    ]
+  },
+  "authorship": {
+    "revision": 1,
+    "confirmedBy": "工具作者本人",
+    "confirmedOn": "2026-10-25",
+    "basis": "作者在本平台对话中明确确认本批36份工具为自编，并要求推动正式入库；该确认是来源事实，不是第三方许可证，也不改变科学成熟度、评分或报告依据。"
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "academic_self_efficacy_chemistry_zh_cn",
+        "locale": "zh-CN",
+        "localizationVersion": "1.1.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "学科学习自我效能／化学／项目中文版本",
+        "citation": "Learning Motivation Canonical Data Package FINAL_SYNCED; Huisurvey confirmed Wave1 scope",
+        "url": "https://app.notion.com/p/3e5d27635a3881e2a904cbc9dcf39bf8"
+      },
+      "license": {
+        "status": "self_authored",
+        "redistribution": "allowed",
+        "note": "作者本人于2026-10-25确认自编并要求在本平台正式入库；原作者与参考文献保留。不以外部许可证、地域或商业性质作为本自编工具的上线门槛。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": "1",
+              "label": "完全不同意",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "不同意",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "一般",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "同意",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "完全同意",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "LM-01",
+          "content": "我肯定能够学会下学期化学课的内容",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "LM-02",
+          "content": "我确信自己能够完成最困难的化学学习任务",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "LM-03",
+          "content": "只要我不放弃，我可以完成几乎全部课堂中的化学问题",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "LM-04",
+          "content": "即使化学课程很难，我也能够学会",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "LM-05",
+          "content": "如果我尝试，我可以完成化学课程中最困难的问题",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "LM-01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "LM-02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "LM-03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "LM-04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "LM-05",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "academic_self_efficacy",
+            "type": "total",
+            "label": "学科学习自我效能",
+            "description": "题目平均分；分数只描述认同程度，没有统一的好坏方向。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "prorate_if_min_answered",
+              "minimumAnswered": 4
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "LM-01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "LM-02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "LM-03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "LM-04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "LM-05",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "academic_self_efficacy_chemistry_zh_cn/1.1.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "academic_self_efficacy"
+        ],
+        "scoreOrder": [
+          "academic_self_efficacy"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "academic_self_efficacy",
+            "scoreLabel": "学科学习自我效能",
+            "headline": "学科学习自我效能",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这些题记录你对学会下学期化学内容、应对困难任务，以及在尝试或不放弃时完成问题的信心。分数越高，表示平均更认同“我能完成”。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "哪些题你更认同，哪些不太认同？均分本身不能说明你是否犹豫，可以看看各题差别。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "分数按原题和原计分键计算，用于描述本次作答。",
+          "跨学科、年龄组或语言版本比较时，请先核对题本、样本和量尺。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    },
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "all-1",
+        "answers": [
+          {
+            "itemCode": "LM-01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "LM-02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "LM-03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "LM-04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "LM-05",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "academic_self_efficacy": 1
+          },
+          "totalScoreKeys": [
+            "academic_self_efficacy"
+          ]
+        }
+      },
+      {
+        "name": "all-5",
+        "answers": [
+          {
+            "itemCode": "LM-01",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "LM-02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "LM-03",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "LM-04",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "LM-05",
+            "responseValue": "5"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "academic_self_efficacy": 5
+          },
+          "totalScoreKeys": [
+            "academic_self_efficacy"
+          ]
+        }
+      },
+      {
+        "name": "minimum-valid-prorated",
+        "answers": [
+          {
+            "itemCode": "LM-01",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "LM-02",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "LM-03",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "LM-04",
+            "responseValue": "2"
+          }
+        ],
+        "expected": {
+          "quality": "limited",
+          "scores": {
+            "academic_self_efficacy": 2
+          },
+          "totalScoreKeys": [
+            "academic_self_efficacy"
+          ]
+        }
+      },
+      {
+        "name": "交错选择核对每个维度",
+        "answers": [
+          {
+            "itemCode": "LM-01",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "LM-02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "LM-03",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "LM-04",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "LM-05",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "academic_self_efficacy": 2.8
+          },
+          "totalScoreKeys": [
+            "academic_self_efficacy"
+          ]
+        }
+      },
+      {
+        "name": "整份漏答",
+        "answers": [],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "academic_self_efficacy": null
+          },
+          "totalScoreKeys": [
+            "academic_self_efficacy"
+          ]
+        }
+      }
+    ]
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "version": "1.1.0",
+    "language": "zh-CN",
+    "text": "请想想学习化学时的真实感受，逐题选择你对这句话的同意程度。请按自己的情况作答。",
+    "source": "项目根据原中文用本补充电子作答说明。"
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  }
+}

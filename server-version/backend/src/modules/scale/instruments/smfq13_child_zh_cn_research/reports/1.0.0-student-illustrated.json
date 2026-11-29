@@ -1,0 +1,114 @@
+{
+  "toolKey": "smfq13_child_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-student-illustrated",
+  "title": "SMFQ-13｜看看这次记录的感受",
+  "report": {
+    "reportVersion": "1.0.0-student-illustrated",
+    "artworkKey": "smfq13_child_zh_cn_research/1.0.0/1.0.0-student-illustrated",
+    "primaryScoreKeys": [
+      "mood_total"
+    ],
+    "scoreOrder": [
+      "mood_total"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "mood_total",
+        "headline": "低落相关感受总分",
+        "summary": "这个分数汇总过去两周你对心情、兴趣、精力和对自己看法的回答。分数越高，表示这次填写时你报告的低落相关感受较多。可以想想，什么时候这些感受更明显，什么时候稍微轻一些。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "低落相关感受总分（0–26）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "可以记下过去两周中一件特别难熬的事，以及一个让你稍微好一点的时刻。如果低落持续、很难完成日常活动，和信任的成年人或专业人员聊聊，不用等到分数变化。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这是你对自己感受的记录。如果有题没读懂，可以请大人帮你读，答案由你自己选。",
+      "分数记下的是你在过去两周里的感受。答完全部题目才会显示总分，留空的题不会被算作‘不符合’。",
+      "可以想想哪些时候最难熬，哪些时候轻松一点。如果想让别人知道你最近的情况，可以从一件愿意说的小事讲起。",
+      "如果你现在担心自己可能受伤或觉得不安全，请马上告诉身边一位能帮你的成年人。"
+    ],
+    "disclaimer": "这份报告帮助你回顾感受和寻找支持，不能作为诊断，也不用于排名、选拔或决定待遇。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-student-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  },
+  "template": {
+    "title": "SMFQ-13｜看看这次记录的感受",
+    "artworkKey": "smfq13_child_zh_cn_research/1.0.0/1.0.0-student-illustrated",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "mood_total",
+        "label": "低落相关感受总分（0–26）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这个分数汇总过去两周你对心情、兴趣、精力和对自己看法的回答。分数越高，表示这次填写时你报告的低落相关感受较多。可以想想，什么时候这些感受更明显，什么时候稍微轻一些。"
+      },
+      {
+        "type": "TEXT",
+        "text": "可以记下过去两周中一件特别难熬的事，以及一个让你稍微好一点的时刻。如果低落持续、很难完成日常活动，和信任的成年人或专业人员聊聊，不用等到分数变化。"
+      }
+    ],
+    "limitations": [
+      "这是你对自己感受的记录。如果有题没读懂，可以请大人帮你读，答案由你自己选。",
+      "分数记下的是你在过去两周里的感受。答完全部题目才会显示总分，留空的题不会被算作‘不符合’。",
+      "可以想想哪些时候最难熬，哪些时候轻松一点。如果想让别人知道你最近的情况，可以从一件愿意说的小事讲起。",
+      "如果你现在担心自己可能受伤或觉得不安全，请马上告诉身边一位能帮你的成年人。"
+    ],
+    "disclaimer": "这份报告帮助你回顾感受和寻找支持，不能作为诊断，也不用于排名、选拔或决定待遇。"
+  }
+}

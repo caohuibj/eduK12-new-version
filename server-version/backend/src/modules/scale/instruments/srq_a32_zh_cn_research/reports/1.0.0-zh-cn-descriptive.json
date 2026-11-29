@@ -1,0 +1,207 @@
+{
+  "toolKey": "srq_a32_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "none-v1",
+  "version": "1.0.0-zh-cn-descriptive",
+  "title": "我为什么做学校里的学习任务",
+  "report": {
+    "reportVersion": "1.0.0-zh-cn-descriptive",
+    "primaryScoreKeys": [
+      "external",
+      "introjected",
+      "identified",
+      "intrinsic"
+    ],
+    "scoreOrder": [
+      "external",
+      "introjected",
+      "identified",
+      "intrinsic",
+      "rai"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "external",
+        "headline": "外在调节",
+        "scoreLabel": "外在调节",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "你会注意任务的要求，也会考虑完成或未完成任务可能带来的外部结果。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "introjected",
+        "headline": "内摄调节",
+        "scoreLabel": "内摄调节",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "内心的压力或维护自我评价的愿望，也可能成为你行动的理由。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "identified",
+        "headline": "认同调节",
+        "scoreLabel": "认同调节",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "有些任务即使不总是有趣，你仍可能认同它的意义。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "intrinsic",
+        "headline": "内在动机",
+        "scoreLabel": "内在动机",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "学习的过程本身也可能令人感兴趣，促使你继续探索。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "rai",
+        "headline": "相对自主指数（理论范围 −9 至 9）",
+        "scoreLabel": "相对自主指数（理论范围 −9 至 9）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这个指数把四类理由按原作者权重汇总。较高的值表示自主理由相对于受控理由更突出。即使指数相同，四类理由也可能很不同。可以想想最近哪次学习最能体现你自己认为重要的事。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "本报告对应标准32题的项目简体中文研究译稿。原版面向小学高年级及初中学生，本译稿尚在核对与试用阶段。",
+      "各维度完整作答才展示均分；任何维度缺失时，相对自主指数留空。未采用本地常模、分档或诊断阈值。"
+    ],
+    "disclaimer": "本报告用于讨论学习动机。相对自主指数不代表学习能力、努力程度或学业成绩。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "srq_a32_zh_cn_research/1.0.0/1.0.0-zh-cn-descriptive"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-zh-cn-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "template": {
+    "title": "我为什么做学校里的学习任务",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "做同一件学习任务，可以同时有好几个理由。下面的四个均分反映这些理由有多符合你这次的回答。每个均分从1到4，分数越高，表示这一类理由越符合你的想法。"
+      },
+      {
+        "type": "CHART",
+        "metricKeys": [
+          "external",
+          "introjected",
+          "identified",
+          "intrinsic"
+        ],
+        "style": "BAR",
+        "caption": "四类学习理由的平均认同程度（均分1–4）。各维度可同时较高。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "external",
+        "label": "外在调节",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "你会注意任务的要求，也会考虑完成或未完成任务可能带来的外部结果。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "introjected",
+        "label": "内摄调节",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "内心的压力或维护自我评价的愿望，也可能成为你行动的理由。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "identified",
+        "label": "认同调节",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "有些任务即使不总是有趣，你仍可能认同它的意义。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "intrinsic",
+        "label": "内在动机",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "学习的过程本身也可能令人感兴趣，促使你继续探索。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "rai",
+        "label": "相对自主指数（理论范围 −9 至 9）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这个指数把四类理由按原作者权重汇总。较高的值表示自主理由相对于受控理由更突出。即使指数相同，四类理由也可能很不同。可以想想最近哪次学习最能体现你自己认为重要的事。"
+      }
+    ],
+    "limitations": [
+      "本报告对应标准32题的项目简体中文研究译稿。原版面向小学高年级及初中学生，本译稿尚在核对与试用阶段。",
+      "各维度完整作答才展示均分；任何维度缺失时，相对自主指数留空。未采用本地常模、分档或诊断阈值。"
+    ],
+    "disclaimer": "本报告用于讨论学习动机。相对自主指数不代表学习能力、努力程度或学业成绩。",
+    "artworkKey": "srq_a32_zh_cn_research/1.0.0/1.0.0-zh-cn-descriptive"
+  }
+}

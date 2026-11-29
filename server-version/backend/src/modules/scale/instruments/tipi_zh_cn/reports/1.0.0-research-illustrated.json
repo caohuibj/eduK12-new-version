@@ -1,0 +1,137 @@
+{
+  "toolKey": "tipi_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "回顾五种人格倾向",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "tipi_zh_cn/1.1.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "extraversion",
+      "agreeableness",
+      "conscientiousness",
+      "emotional_stability",
+      "openness_to_experience"
+    ],
+    "scoreOrder": [
+      "extraversion",
+      "agreeableness",
+      "conscientiousness",
+      "emotional_stability",
+      "openness_to_experience"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "extraversion",
+        "scoreLabel": "外向性",
+        "headline": "外向性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "外向性描述你在社交互动、表达和外显活力方面的一般倾向。分数较高通常表示更倾向于主动表达、热情并从互动中获得能量；分数较低通常表示更内敛、安静或偏好较低强度的社交表达。两端都不是优劣判断。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "也想一想什么时候会表现不同。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "agreeableness",
+        "scoreLabel": "宜人性",
+        "headline": "宜人性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "宜人性描述你在人际互动中表现出的体谅、温暖与合作倾向。分数较高通常表示更重视同理、合作和关系和谐；分数较低可能更多表现为直接、质疑或竞争性的互动方式，并不等同于道德品质高低。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "conscientiousness",
+        "scoreLabel": "尽责性",
+        "headline": "尽责性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "尽责性描述你在可靠、自律、计划和有条理行动方面的一般倾向。分数较高通常表示更偏向计划、坚持和按目标推进；分数较低可能更灵活、随性或较少依赖固定结构。TIPI 只能提供这一广义倾向的简要描述。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "emotional_stability",
+        "scoreLabel": "情绪稳定性",
+        "headline": "情绪稳定性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "情绪稳定性描述你在压力或情绪波动情境中保持平静与稳定的一般倾向。分数较高通常表示更平静、情绪波动较少；分数较低表示更容易体验焦虑、心烦或情绪起伏。这一维度不是心理健康诊断。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "openness_to_experience",
+        "scoreLabel": "经验开放性",
+        "headline": "经验开放性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "经验开放性描述你对新经验、新想法和复杂思考的接受倾向。分数较高通常表示更愿意接触新事物并探索不同观点；分数较低可能更偏好熟悉、传统、具体和稳定的方式。两种倾向在不同任务和环境中各有适用情境。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "分数按原题和原计分键计算，用于描述本次作答。",
+      "跨学科、年龄组或语言版本比较时，请先核对题本、样本和量尺。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

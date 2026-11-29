@@ -27,6 +27,22 @@
       "path": "src/modules/scale/packages/sdq-teacher-impact-scorer.ts",
       "sha256": "1966ada4007cc6383b669dd5797144c7a722109cabc0eb217452889b8c2d982a",
       "exportName": "sdqTeacherT410Scorer"
+    },
+    {
+      "key": "ydsi.short.v1",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/ydsi-short-scorer.ts",
+      "sha256": "52848e71781f81f17b74899b552b0236de1a1f065246c1c12b8e800c3c321acd",
+      "exportName": "ydsiShortScorer",
+      "instrumentSource": "src/modules/scale/instruments/ydsi25_short_zh_cn_research/1.0.0/instrument.ts"
+    },
+    {
+      "key": "nasa.tlx.weighted.v1",
+      "version": "1.0.0",
+      "path": "src/modules/scale/packages/nasa-tlx-weighted-scorer.ts",
+      "sha256": "b4e1cf362cf5068717d84730a2726ed606a5c137b79bd3c45aa08d3901622fc5",
+      "exportName": "nasaTlxWeightedScorer",
+      "instrumentSource": "src/modules/scale/instruments/nasa_tlx_weighted_zh_cn_research/1.0.0/instrument.ts"
     }
   ]
 }
