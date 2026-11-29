@@ -1,3 +1,8 @@
+import { loadCognitiveSessionConfig } from '../../modules/cognitive/session.service'
+import { runAuthoritativeScorer } from '../../modules/cognitive/v2/authoritative-scorer'
+import { getCognitiveV2TaskDefinition } from '../../modules/cognitive/v2/registry'
+import { enterFieldObservations } from './field-observation-browser'
+import { isFieldKey, itemOrder as fieldItemOrder, items as fieldItems } from '../../modules/cognitive/field-observation/protocol'
 import { readFileSync } from 'node:fs'
 import { schoolMaterials, type SchoolTask } from '../../modules/cognitive/school-performance/config'
 import { promptOrder } from '../../modules/cognitive/school-performance/work-bank'
@@ -170,7 +175,7 @@ suite('school teacher-administered hanzi oral reading', () => {
     let finalPath: string
     let finalPayload: unknown
 
-    if (build && key === 'hanziwordreading') {
+    if (build && (key === 'hanziwordreading' || isFieldKey(key))) {
       const schoolOrigin = origin.replace('127.0.0.1', 'school.eduk12.top')
       const browser = await chromium.launch({ executablePath: process.env.COGNITIVE_E2E_BROWSER_EXECUTABLE,
         args: ['--host-resolver-rules=MAP school.eduk12.top 127.0.0.1', '--no-proxy-server'] })
@@ -193,10 +198,11 @@ suite('school teacher-administered hanzi oral reading', () => {
         await page.getByRole('button', { name: '开始/继续认知任务' }).click()
         const loaded = await childRead
         expect(loaded.status()).toBe(200)
-        expect((await loaded.json()).data.examinerAdministration).toBe('TEACHER_OBSERVED_STUDENT')
+        const delivered = (await loaded.json()).data
+        expect(delivered.examinerAdministration).toBe('TEACHER_OBSERVED_STUDENT')
         const [submitted] = await Promise.all([
           page.waitForResponse(r => r.request().method() === 'POST' && /\/cognitive\/[^/]+\/submit$/.test(new URL(r.url()).pathname)),
-          enterCards(page),
+          isFieldKey(key) ? enterFieldObservations(page, key, delivered.randomSeed, golden.input.trials[0].payload) : enterCards(page),
         ])
         expect(submitted.status()).toBe(200)
         expect((await submitted.json()).data).toMatchObject({ completed: true, feedbackDeferred: true, replayed: false })
@@ -205,7 +211,7 @@ suite('school teacher-administered hanzi oral reading', () => {
         await page.getByRole('heading', { name: '校园认知测评已完成' }).waitFor()
         await page.getByRole('button', { name: '返回校园活动', exact: true }).click()
       } catch (cause) {
-        throw new Error('School reading browser stopped at ' + new URL(page.url()).pathname + '. ' +
+        throw new Error('School observer browser stopped at ' + new URL(page.url()).pathname + '. ' +
           failures.join(', ') + '\n' + (await page.locator('body').innerText()).slice(-1200), { cause })
       } finally { await browser.close() }
     } else {
@@ -225,6 +231,19 @@ suite('school teacher-administered hanzi oral reading', () => {
         if (key !== 'hanziwordreading') {
           const payload = structuredClone(golden.input.trials[0].payload)
           const seed = session.data.randomSeed
+          if (isFieldKey(key)) {
+            const item = fieldItemOrder(key, seed)[0]
+            const plan = fieldItems(key, seed, item, payload.setup.hand)
+            const byId = new Map(payload.entries.map((entry: { id: string }) => [entry.id, entry]))
+            payload.item = item
+            payload.entries = plan.map(stimulus => {
+              if (key === 'modelconstruction') {
+                return { id: stimulus.id, status: 'observed', values: stimulus.model!.map(String) }
+              }
+              return byId.get(stimulus.id)
+            })
+            return [createTrialEnvelope({ trialIndex: 0, phase: 'test', startedAtPerfMs: 1, endedAtPerfMs: 21000, payload })]
+          }
           payload.item = key === 'rapidnaming' ? itemOrder(seed)[0] : promptOrder(key, seed)[0]
           if (key === 'rapidnaming') payload.icons = grid(seed, payload.item)
           return [createTrialEnvelope({ trialIndex: 0, phase: 'test', startedAtPerfMs: 1, endedAtPerfMs: 1 + payload.elapsedMs, payload })]
@@ -262,6 +281,14 @@ suite('school teacher-administered hanzi oral reading', () => {
     expect(stored.rawSubmissions[0].trialCount).toBe(golden ? 1 : 6)
     const raw = parseUnifiedCognitiveRawSubmissionPayload(decryptUnifiedRuntimePayload(stored.rawSubmissions[0].payloadEncrypted))
     const result = parseCognitiveResultSnapshot(decryptCognitivePayload(stored.resultSnapshotEncrypted!))
+    if (isFieldKey(key)) {
+      const runtime = await loadCognitiveSessionConfig(stored.configSnapshotEncrypted)
+      const definition = getCognitiveV2TaskDefinition(key, stored.engineVersion, stored.scoringVersion)
+      if (!runtime.snapshot || !definition) throw Error('Missing frozen field-observation identity')
+      const replayedScore = runAuthoritativeScorer({ definition, session: runtime.snapshot, trials: raw.trials, randomSeed: stored.randomSeed! })
+      expect(replayedScore.metrics).toEqual(result.metrics)
+      expect(replayedScore.quality.flags).toEqual(result.quality.flags)
+    }
     if (golden) {
       expect(raw.trials[0].phase).toBe('test')
       expect(raw.trials[0].payload).toMatchObject({ status: golden.input.trials[0].payload.status })

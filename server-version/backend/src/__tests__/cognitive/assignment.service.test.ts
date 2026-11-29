@@ -1,3 +1,4 @@
+import { examinerTaskKeys } from '../../modules/cognitive/school-performance/config'
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest'
 import { UserRole, CognitiveAssignmentStatus } from '@prisma/client'
 
@@ -129,7 +130,7 @@ describe('listPublishedConfigs', () => {
     expect(mockPrisma.cognitiveTestConfig.findMany).toHaveBeenCalledWith(expect.objectContaining({
       where: expect.objectContaining({
         status: 'PUBLISHED',
-        testType: {notIn: ['hanziwordreading','picturenarration','picturewriting','alternativeuses','creativerevision','rapidnaming']},
+        testType: {notIn: examinerTaskKeys},
         OR: [
           { accessPolicy: { not: 'GRANT' } },
           { id: { in: [] } },
@@ -142,7 +143,7 @@ describe('listPublishedConfigs', () => {
     mockPrisma.cognitiveTestConfig.findMany.mockResolvedValue([])
     await listPublishedConfigs('admin-1', ADMIN)
     expect(mockPrisma.cognitiveTestConfig.findMany).toHaveBeenCalledWith(expect.objectContaining({
-      where: { status: 'PUBLISHED', testType: {notIn: ['hanziwordreading','picturenarration','picturewriting','alternativeuses','creativerevision','rapidnaming']} },
+      where: { status: 'PUBLISHED', testType: {notIn: examinerTaskKeys} },
     }))
   })
 

@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "placeorientation",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic onsite records for deterministic software acceptance. No real kit, examiner, student, normative or reliability evidence.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "placeorientation-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 3,
+              "setup": {
+                "kit": "QA-KIT-01",
+                "tasteLot": null,
+                "forceMilliNewton": null,
+                "hand": "右",
+                "purpose": "个别发展评估",
+                "verified": true,
+                "observedAt": "2026-04-05T16:15:00.000Z",
+                "zone": "Asia/Shanghai",
+                "primary": "QA-A",
+                "secondary": null
+              },
+              "status": "observed",
+              "entries": [
+                {
+                  "id": "ref0",
+                  "status": "observed",
+                  "values": [
+                    "独立正确"
+                  ]
+                },
+                {
+                  "id": "ref1",
+                  "status": "observed",
+                  "values": [
+                    "给出选项后正确"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "independent": 1,
+          "cued": 1,
+          "generalCue": 0,
+          "choiceCue": 1,
+          "firstCueLevel": 0,
+          "secondCueLevel": 2,
+          "validItems": 2,
+          "unavailable": 0,
+          "interrupted": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "placeorientation-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": []
+      },
+      "expectedError": "冻结版本、种子或记录数不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "placeorientation-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 3,
+              "setup": {
+                "kit": "QA-KIT-01",
+                "tasteLot": null,
+                "forceMilliNewton": null,
+                "hand": "右",
+                "purpose": "个别发展评估",
+                "verified": true,
+                "observedAt": "2026-04-05T16:15:00.000Z",
+                "zone": "Asia/Shanghai",
+                "primary": "QA-A",
+                "secondary": null
+              },
+              "status": "observed",
+              "entries": [
+                {
+                  "id": "ref0",
+                  "status": "observed",
+                  "values": [
+                    "独立正确"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "缺少或多出逐项观察"
+    },
+    {
+      "name": "unobservable",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "placeorientation-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 3,
+              "setup": {
+                "kit": "QA-KIT-01",
+                "tasteLot": null,
+                "forceMilliNewton": null,
+                "hand": "右",
+                "purpose": "个别发展评估",
+                "verified": true,
+                "observedAt": "2026-04-05T16:15:00.000Z",
+                "zone": "Asia/Shanghai",
+                "primary": "QA-A",
+                "secondary": null
+              },
+              "status": "observed",
+              "entries": [
+                {
+                  "id": "ref0",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "ref1",
+                  "status": "unavailable",
+                  "values": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "independent": 0,
+          "cued": 0,
+          "generalCue": 0,
+          "choiceCue": 0,
+          "firstCueLevel": null,
+          "secondCueLevel": null,
+          "validItems": 0,
+          "unavailable": 2,
+          "interrupted": 0
+        },
+        "qualityFlags": {
+          "noValid": true,
+          "excluded": true
+        }
+      }
+    }
+  ]
+}

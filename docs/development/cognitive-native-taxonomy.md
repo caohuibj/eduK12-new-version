@@ -1,6 +1,6 @@
 # 原生认知测量逐版本分类清单
 
-分类字典 1.0.0。产品源目录包含 105 种任务，合计 129 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
+分类字典 1.0.0。产品源目录包含 114 种任务，合计 138 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
 
 本清单由任务包声明生成。在 `server-version/backend` 执行 `node --import tsx src/scripts/export-cognitive-taxonomy.ts` 可导出当前快照。修订主类、依据或指标时编辑任务的 `governance.ts`。
 
@@ -11,6 +11,8 @@
 | 视觉辨别与物体识别 | [目标图形匹配（历史版）](../../server-version/backend/src/modules/cognitive/tasks/embeddedfigures/governance.ts) · `embeddedfigures` | 1.0.0 / 1.0.0 | — | `accuracy` | 旧版用分离的多边形匹配形状，可凭位置、缩放和轮廓线索作答。正确率仅用于描述本版图形匹配。 |
 | 视觉辨别与物体识别 | [不完整物体辨认](../../server-version/backend/src/modules/cognitive/tasks/fragmentedobjects/governance.ts) · `fragmentedobjects` | 1.0.0 / 1.0.0 | — | `medianFirstLevel`、`recognizedCount`、`wholeAccuracy` | 同一物体的线索分四级逐渐补全，记录第一次独立命名成功的级别，并用首次出现的其他整图观察命名表现。 |
 | 听觉辨别与声音模式识别 | [纯音频率辨别](../../server-version/backend/src/modules/cognitive/tasks/pitchdiscrimination/governance.ts) · `pitchdiscrimination` | 1.0.0 / 1.0.0 | — | `fineAccuracy`、`middleAccuracy`、`wideAccuracy` | 比较两段短纯音的音高，按2%、5%、12%三种频率差分别计分。 |
+| 触觉与身体知觉 | [指腹光栅方向辨别](../../server-version/backend/src/modules/cognitive/tasks/gratingorientation/governance.ts) · `gratingorientation` | 1.0.0 / 1.0.0 | — | `thinAccuracy`、`middleAccuracy`、`wideAccuracy` | 主试遮挡学生视线，用商用标定光栅依次接触同一食指指腹，让学生二选一报告槽向。 |
+| 嗅味觉辨识 | [实体气味与味质辨识](../../server-version/backend/src/modules/cognitive/tasks/smelltasteid/governance.ts) · `smelltasteid` | 1.0.0 / 1.0.0 | — | `odorAccuracy`、`tasteAccuracy` | 分别呈现四种编号气味材料和四种味条，每次从本通道的四个熟悉名称中选择。 |
 | 时间与节律知觉 | [时距复现](../../server-version/backend/src/modules/cognitive/tasks/timecopy/governance.ts) · `timecopy` | 1.0.1 / 1.0.0 | — | `meanAbsErrorRatio`、`withinTwentyRate` | 观察时距后再现相同时长，以复现误差相对于目标时长的比例描述时间知觉。 |
 | 多感觉整合 | [声诱发闪光整合](../../server-version/backend/src/modules/cognitive/tasks/soundflash/governance.ts) · `soundflash` | 1.0.0 / 1.0.0 | — | `fissionDifference`、`fusionDifference` | 在声音与闪光一致、冲突及单通道条件下比较闪光数量报告。 |
 
@@ -21,6 +23,7 @@
 | 空间位置与关系 | [线段方向辨别](../../server-version/backend/src/modules/cognitive/tasks/lineangle/governance.ts) · `lineangle` | 1.0.0 / 1.0.0 | — | `accuracy` | 比较线段的朝向并选择匹配项，以匹配正确率描述空间方向辨别。 |
 | 空间位置与关系 | [线段方向辨别](../../server-version/backend/src/modules/cognitive/tasks/lineangle/governance.ts) · `lineangle` | 2.0.0 / 2.0.0 | — | `accuracy` | 比较线段的朝向并选择匹配项，以匹配正确率描述空间方向辨别。 |
 | 图形分解与空间构造 | [嵌入图形辨认](../../server-version/backend/src/modules/cognitive/tasks/embeddedfigures/governance.ts) · `embeddedfigures` | 1.1.0 / 1.1.0 | 视觉与空间短时保持 | `accuracy` | 记住目标轮廓，在复杂线条背景中找出含该轮廓的图块，按选择正确率描述图形分解表现。 |
+| 图形分解与空间构造 | [按模型进行空间构造](../../server-version/backend/src/modules/cognitive/tasks/modelconstruction/governance.ts) · `modelconstruction` | 1.0.0 / 1.0.0 | — | `positionRate`、`relationRate`、`exactModels` | 主试在带方向标记的三乘三底板上摆出模型。学生用相同方块在另一底板复制，完成后逐格记录层高。 |
 | 心理旋转与空间变换 | [心理旋转](../../server-version/backend/src/modules/cognitive/tasks/mentalrotation/governance.ts) · `mentalrotation` | 1.0.0 / 1.0.0 | — | `accuracy`、`angleCost` | 判断旋转后的图形是否相同，结合正确率和角度代价描述空间变换。 |
 | 空间表象与视角转换 | [场景视角选择](../../server-version/backend/src/modules/cognitive/tasks/sceneperspective/governance.ts) · `sceneperspective` | 1.0.0 / 1.0.0 | — | `zeroAccuracy`、`quarterAccuracy`、`oppositeAccuracy`、`selfChoiceRate` | 同一组物体保持不动，只改变取景位置，按真实观察角度报告正确率；转换题另计算误选自身原视图的比例。 |
 | 寻路与空间导航 | [迷宫寻路](../../server-version/backend/src/modules/cognitive/tasks/maze/governance.ts) · `maze` | 1.0.1 / 1.0.1 | 计划与多步组织 | `pathEfficiency`、`completedCount` | 在迷宫中走到目标位置，以路径效率和完成数描述导航与路线规划。 |
@@ -168,6 +171,9 @@
 
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
+| 动作模仿与习得性动作 | [有意义与无意义手势模仿](../../server-version/backend/src/modules/cognitive/tasks/gestureimitation/governance.ts) · `gestureimitation` | 1.0.0 / 1.0.0 | — | `meaningfulAccuracy`、`novelAccuracy`、`agreement` | 主试按标准脚本示范，学生观察后模仿，两位现场观察者独立记录手形、方向和顺序。 |
+| 动作计划与序列 | [终态舒适性抓握规划](../../server-version/backend/src/modules/cognitive/tasks/endstategrip/governance.ts) · `endstategrip` | 1.0.0 / 1.0.0 | — | `redPlanRate`、`bluePlanRate`、`regrips` | 学生用指定手从水平支架取双色杆，将指定颜色端向下插入底座。主试先记初始拇指朝向，再看最终姿势。 |
+| 精细动作与手部灵巧性 | [九孔插板手部灵巧测验](../../server-version/backend/src/modules/cognitive/tasks/nineholepeg/governance.ts) · `nineholepeg` | 1.0.0 / 1.0.0 | — | `leftSeconds`、`rightSeconds`、`drops` | 在九孔插板上单手逐根插满九孔，再逐根取回容器。左右手分别计时。 |
 | 视觉运动整合与追踪 | [移动目标追踪](../../server-version/backend/src/modules/cognitive/tasks/pursuitrotor/governance.ts) · `pursuitrotor` | 1.0.1 / 1.0.0 | — | `onTargetRate` | 连续移动指针追随目标，用指针位于目标内的时间比例描述协调。 |
 | 动作时序与同步 | [节拍同步与继续敲击](../../server-version/backend/src/modules/cognitive/tasks/rhythmtapping/governance.ts) · `rhythmtapping` | 1.0.0 / 1.0.0 | — | `estimatedAsynchronyMs`、`continuationCv` | 在外部节拍和无声延续两种条件下记录按键时序。 |
 | 感觉运动适应 | [视觉反馈旋转适应](../../server-version/backend/src/modules/cognitive/tasks/rotationadapt/governance.ts) · `rotationadapt` | 1.0.0 / 1.0.0 | — | `adaptationDeg`、`aftereffectDeg` | 比较正常反馈、旋转反馈与撤除旋转时的方向误差。 |
@@ -210,7 +216,11 @@
 
 ## 16 定向功能
 
-当前没有以该领域为主类的原生任务。
+| 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
+| --- | --- | --- | --- | --- | --- |
+| 时间定向 | [现实时间定向分测验](../../server-version/backend/src/modules/cognitive/tasks/timeorientation/governance.ts) · `timeorientation` | 1.0.0 / 1.0.0 | — | `independent`、`cued`、`dateErrorDays` | 在有明确发展评估目的的个别服务中，主试核实当地时间，分别询问日期和星期，登记首次回答及所需提示。 |
+| 地点与环境定向 | [现实场所定向分测验](../../server-version/backend/src/modules/cognitive/tasks/placeorientation/governance.ts) · `placeorientation` | 1.0.0 / 1.0.0 | — | `independent`、`cued` | 在有明确发展评估目的的个别服务中，现场核实所在建筑的用途和所在房间的功能，再询问学生。 |
+| 人物与自我定向 | [人物与自我定向分测验](../../server-version/backend/src/modules/cognitive/tasks/personorientation/governance.ts) · `personorientation` | 1.0.0 / 1.0.0 | — | `independent`、`cued` | 在有明确发展评估目的的个别服务中，核实身份与现场熟悉者的关系，分别记录自我及人物定向。 |
 
 ## 特定配置与模式的分类差异
 
