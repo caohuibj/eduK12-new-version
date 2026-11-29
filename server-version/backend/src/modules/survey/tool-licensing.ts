@@ -5,6 +5,7 @@ import {
 import { toolLicenseKey } from '../tool-licensing/contracts'
 import type { FrozenGovernedPackage, ResearchFrozenUnit } from './publication.service'
 import { SurveyWaveError } from './waves.service'
+import { surveyCognitiveProfileTypes } from './cognitive-profile-types'
 
 type LicensedUnit = Pick<ResearchFrozenUnit, 'kind' | 'sourceProvenance'>
 const text = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0
@@ -89,9 +90,7 @@ export async function authorizeSurveyToolPublication(tx: Prisma.TransactionClien
           || source.kind !== 'COGNITIVE' || source.sourceId !== `cognitive-profile:${configuration.configId}:${configuration.profile}`
           || !text(profile.artifactHash) || profile.artifactHash !== source.sourceVersion)
           fail('冻结认知配置来源不一致')
-        // Match the currently issuable Survey profile tier in the directory.
-        // Span profiles and legacy raw configs retain their compatibility path.
-        if (['reaction', 'gonogo'].includes(configuration.testType)) keys.add('COGNITIVE:' + configuration.testType)
+        if (surveyCognitiveProfileTypes.includes(configuration.testType)) keys.add(toolLicenseKey('COGNITIVE', configuration.testType))
         continue
       }
     }

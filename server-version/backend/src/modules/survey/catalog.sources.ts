@@ -1,4 +1,5 @@
 import {isSurveyCognitiveProfileRef,readSurveyCognitiveProfileSource,SURVEY_PROFILE_ADAPTER} from './cognitive-profile.source'
+import { surveyCognitiveProfileTypes } from './cognitive-profile-types'
 import {resolveFrozenScaleInstructionForScale} from '../scale/onboarding/instrument-registry'
 import {catalogDiscoveryRecords,discoveryPageSql,jsonTagIds,sjtClassificationTags,sjtMetadataTagIds,discoveryFacets,discoveryJoin,discoverySqlFilter,governedDiscoveryIdentity} from './catalog-discovery'
 import {catalogTagFacets,matchesCatalogDiscovery,type CatalogClassificationTag,type CatalogDiscoveryFilters} from '../scale/library/catalog-discovery'
@@ -415,7 +416,7 @@ export async function listCatalogSources(input:{actorUserId:string;kind?:SurveyK
     if(input.includeGoverned!==false){
      const [header]=await db.$queryRaw<Array<{total:number;facetTags:CatalogClassificationTag[];list:Array<{id:string;name:string;profile:string;hash:string;available:boolean;classification_tags:CatalogClassificationTag[]}>}>>(Prisma.sql`WITH profiles AS MATERIALIZED (
       SELECT c.id,c.name,c.test_type,e.metadata#>>'{configuration,profile}' AS profile,p.fingerprint AS hash,(jsonb_agg(discovery.tags)->0) AS classification_tags,(jsonb_agg(discovery.ids)->0) AS ids,max(discovery.terms) AS terms,
-       bool_or(c.status='PUBLISHED' AND m.status='PUBLISHED' AND c.test_type IN ('reaction','gonogo') AND m.content#>'{executable,presentation}'='null'::jsonb AND t.template_hash IS NOT NULL AND e.metadata#>>'{executionRequirements,hasPresentation}'='false' AND e.metadata#>>'{executionRequirements,referenceCount}'='0') AS available
+       bool_or(c.status='PUBLISHED' AND m.status='PUBLISHED' AND c.test_type IN (${Prisma.join(surveyCognitiveProfileTypes)}) AND m.content#>'{executable,presentation}'='null'::jsonb AND t.template_hash IS NOT NULL AND e.metadata#>>'{executionRequirements,hasPresentation}'='false' AND e.metadata#>>'{executionRequirements,referenceCount}'='0') AS available
       FROM survey_tool_policies p JOIN assessment_management_events e ON e.action='COGNITIVE_PROFILE_APPROVED' AND e.metadata->>'artifactFormatVersion'='2' AND e.metadata->>'artifactHash'=p.fingerprint
        JOIN cognitive_test_configs c ON c.id=e.resource_id
        LEFT JOIN measurement_content_releases m ON m.id=c.measurement_release_id AND m.id=e.metadata#>>'{configuration,measurement,releaseId}' AND m.content_hash=e.metadata#>>'{configuration,measurement,contentHash}'
