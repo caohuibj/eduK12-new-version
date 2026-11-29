@@ -3,7 +3,7 @@ import {z} from 'zod'
 import {AdminPermissionError} from '../admin-permissions/service'
 import {eligibleStandards} from '../measurement-content/eligible-standard'
 import {educationCognitiveProfileHeaderJoins} from '../education-tools/public-source.headers'
-import {surveyCognitiveProfileTypes} from '../survey/cognitive-profile-types'
+import {surveyCognitiveProfileReadyHeader} from '../survey/cognitive-profile-readiness'
 import {trainingGovernedDirectoryFilter} from '../questionnaire-product/training-governed-definition'
 import {toolLicenseKeySchema,toolLicenseProductSchema,type ToolLicenseProduct,type ToolLicenseFamily} from './contracts'
 
@@ -89,10 +89,7 @@ function tools(product:ToolLicenseProduct){
  sources.push(Prisma.sql`SELECT 'COGNITIVE:'||c.test_type AS key,c.name AS name,'COGNITIVE'::text AS family
   FROM (SELECT 1) anchor ${educationCognitiveProfileHeaderJoins(product)}
   WHERE ${releaseNotStopped(Prisma.sql`m.id`)}
-   ${product==='SURVEY'?Prisma.sql`AND c.test_type IN (${Prisma.join(surveyCognitiveProfileTypes)})
-    AND m.content#>'{executable,presentation}'='null'::jsonb
-    AND e.metadata#>>'{executionRequirements,hasPresentation}'='false'
-    AND e.metadata#>>'{executionRequirements,referenceCount}'='0'`:Prisma.empty}`)
+   ${product==='SURVEY'?Prisma.sql`AND ${surveyCognitiveProfileReadyHeader}`:Prisma.empty}`)
 
  if(product==='SURVEY')sources.push(Prisma.sql`
   SELECT ${prefixed(Prisma.sql`t.family`,Prisma.sql`t.tool_key`)} AS key,t.title AS name,t.family
