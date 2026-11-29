@@ -1,0 +1,128 @@
+{
+  "toolKey": "urica32_therapy_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "此刻对改变有哪些不同感受",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "urica32_therapy_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "readiness"
+    ],
+    "scoreOrder": [
+      "pre",
+      "contemplation",
+      "action",
+      "maintenance",
+      "readiness"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "pre",
+        "scoreLabel": "前意向",
+        "headline": "前意向",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应7题的均分为1–5分，表示当前对这一组陈述的认同程度。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "contemplation",
+        "scoreLabel": "思考改变",
+        "headline": "思考改变",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应7题的均分为1–5分，表示当前对这一组陈述的认同程度。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "action",
+        "scoreLabel": "采取行动",
+        "headline": "采取行动",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应7题的均分为1–5分，表示当前对这一组陈述的认同程度。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "maintenance",
+        "scoreLabel": "维持改变",
+        "headline": "维持改变",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应7题的均分为1–5分，表示当前对这一组陈述的认同程度。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "readiness",
+        "scoreLabel": "改变准备度",
+        "headline": "改变准备度",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "思考、行动与维持三个均分之和减去前意向均分，范围−2至14。不同阶段的感受可以同时存在。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "保留全部32题，按作者准备度算法计入28题。",
+      "单次得分不能指定治疗阶段或决定是否提供服务。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

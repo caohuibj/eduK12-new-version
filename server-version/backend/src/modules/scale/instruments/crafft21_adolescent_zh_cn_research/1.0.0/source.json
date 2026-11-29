@@ -1,0 +1,2823 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "crafft21_adolescent_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "青少年物质使用筛查（CRAFFT 2.1，简体自填版）",
+      "abbreviation": "CRAFFT 2.1",
+      "instrumentFamily": "CRAFFT 2.1 – Simplified Mandarin, self-administered"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "了解青少年物质使用天数、相关情境和乘车安全。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "crafft21"
+      ]
+    },
+    "population": {
+      "minAge": 12,
+      "maxAge": 21,
+      "populationNotes": "12–21岁本人填写，专业人员审核。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 9,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "过去12个月用量及既往相关经历",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "crafft21_adolescent_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Knight et al. (1999, 2002); Center for Adolescent Behavioral Health Research, Boston Children’s Hospital. CRAFFT 2.1 Simplified Mandarin Self-Administered, 2021; Provider Manual.",
+        "url": "https://crafft.org/wp-content/uploads/2021/07/CRAFFT-2.1-Mandarin-Simplified-Self-Admin-2021-07.pdf",
+        "locale": "zh-CN",
+        "territory": "US",
+        "population": "12–21岁本人填写，专业人员审核。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://crafft.org/wp-content/uploads/2021/07/CRAFFT-2.1-Mandarin-Simplified-Self-Admin-2021-07.pdf",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。 公开译本经项目简体措辞整理，仍须按备案版本核对测量等值性。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "前三题分别填写过去12个月的实际天数，没有则填0。三项均为0时只答第4题，再跳过第5至9题。只要有一项大于0，就回答第4至9题。请在可以保护隐私、提供专业支持的场所使用。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 144,
+        "maxExclusive": 264
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "专业储备，当前仅以合成答卷在隔离管理员环境验收。实际施测及个体解释需要相应服务角色、合适的专业人员与已核实的中文版本。"
+    ],
+    "allowedDeploymentModes": [
+      "STANDALONE"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "scores": {
+            "crafft": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "crafft"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 366
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 366
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 366
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "crafft": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "crafft"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 8
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 16
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "crafft": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "crafft"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 8
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 16
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "crafft": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "crafft"
+          ]
+        }
+      },
+      {
+        "name": "有使用并有两项肯定",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "scores": {
+            "crafft": 2
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "crafft"
+          ]
+        }
+      },
+      {
+        "name": "零天数仅问乘车",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "crafft": 1
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "crafft"
+          ]
+        }
+      },
+      {
+        "name": "零天数完整跳过",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "crafft": 0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "crafft"
+          ]
+        }
+      },
+      {
+        "name": "需追问却误跳一题",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "scores": {
+            "crafft": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "crafft"
+          ]
+        }
+      },
+      {
+        "name": "零天数与追问冲突",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "crafft": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "crafft"
+          ]
+        }
+      },
+      {
+        "name": "六项均肯定",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 366
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "crafft": 6
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "crafft"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "crafft21_adolescent_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "CRAFFT 2.1 – Simplified Mandarin, self-administered",
+        "citation": "Knight et al. (1999, 2002); Center for Adolescent Behavioral Health Research, Boston Children’s Hospital. CRAFFT 2.1 Simplified Mandarin Self-Administered, 2021; Provider Manual.",
+        "url": "https://crafft.org/wp-content/uploads/2021/07/CRAFFT-2.1-Mandarin-Simplified-Self-Admin-2021-07.pdf",
+        "publicationYear": 2021
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "days",
+          "options": [
+            {
+              "value": 0,
+              "label": "0天",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "1天",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "2天",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "3天",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "4天",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "5天",
+              "score": 5
+            },
+            {
+              "value": 6,
+              "label": "6天",
+              "score": 6
+            },
+            {
+              "value": 7,
+              "label": "7天",
+              "score": 7
+            },
+            {
+              "value": 8,
+              "label": "8天",
+              "score": 8
+            },
+            {
+              "value": 9,
+              "label": "9天",
+              "score": 9
+            },
+            {
+              "value": 10,
+              "label": "10天",
+              "score": 10
+            },
+            {
+              "value": 11,
+              "label": "11天",
+              "score": 11
+            },
+            {
+              "value": 12,
+              "label": "12天",
+              "score": 12
+            },
+            {
+              "value": 13,
+              "label": "13天",
+              "score": 13
+            },
+            {
+              "value": 14,
+              "label": "14天",
+              "score": 14
+            },
+            {
+              "value": 15,
+              "label": "15天",
+              "score": 15
+            },
+            {
+              "value": 16,
+              "label": "16天",
+              "score": 16
+            },
+            {
+              "value": 17,
+              "label": "17天",
+              "score": 17
+            },
+            {
+              "value": 18,
+              "label": "18天",
+              "score": 18
+            },
+            {
+              "value": 19,
+              "label": "19天",
+              "score": 19
+            },
+            {
+              "value": 20,
+              "label": "20天",
+              "score": 20
+            },
+            {
+              "value": 21,
+              "label": "21天",
+              "score": 21
+            },
+            {
+              "value": 22,
+              "label": "22天",
+              "score": 22
+            },
+            {
+              "value": 23,
+              "label": "23天",
+              "score": 23
+            },
+            {
+              "value": 24,
+              "label": "24天",
+              "score": 24
+            },
+            {
+              "value": 25,
+              "label": "25天",
+              "score": 25
+            },
+            {
+              "value": 26,
+              "label": "26天",
+              "score": 26
+            },
+            {
+              "value": 27,
+              "label": "27天",
+              "score": 27
+            },
+            {
+              "value": 28,
+              "label": "28天",
+              "score": 28
+            },
+            {
+              "value": 29,
+              "label": "29天",
+              "score": 29
+            },
+            {
+              "value": 30,
+              "label": "30天",
+              "score": 30
+            },
+            {
+              "value": 31,
+              "label": "31天",
+              "score": 31
+            },
+            {
+              "value": 32,
+              "label": "32天",
+              "score": 32
+            },
+            {
+              "value": 33,
+              "label": "33天",
+              "score": 33
+            },
+            {
+              "value": 34,
+              "label": "34天",
+              "score": 34
+            },
+            {
+              "value": 35,
+              "label": "35天",
+              "score": 35
+            },
+            {
+              "value": 36,
+              "label": "36天",
+              "score": 36
+            },
+            {
+              "value": 37,
+              "label": "37天",
+              "score": 37
+            },
+            {
+              "value": 38,
+              "label": "38天",
+              "score": 38
+            },
+            {
+              "value": 39,
+              "label": "39天",
+              "score": 39
+            },
+            {
+              "value": 40,
+              "label": "40天",
+              "score": 40
+            },
+            {
+              "value": 41,
+              "label": "41天",
+              "score": 41
+            },
+            {
+              "value": 42,
+              "label": "42天",
+              "score": 42
+            },
+            {
+              "value": 43,
+              "label": "43天",
+              "score": 43
+            },
+            {
+              "value": 44,
+              "label": "44天",
+              "score": 44
+            },
+            {
+              "value": 45,
+              "label": "45天",
+              "score": 45
+            },
+            {
+              "value": 46,
+              "label": "46天",
+              "score": 46
+            },
+            {
+              "value": 47,
+              "label": "47天",
+              "score": 47
+            },
+            {
+              "value": 48,
+              "label": "48天",
+              "score": 48
+            },
+            {
+              "value": 49,
+              "label": "49天",
+              "score": 49
+            },
+            {
+              "value": 50,
+              "label": "50天",
+              "score": 50
+            },
+            {
+              "value": 51,
+              "label": "51天",
+              "score": 51
+            },
+            {
+              "value": 52,
+              "label": "52天",
+              "score": 52
+            },
+            {
+              "value": 53,
+              "label": "53天",
+              "score": 53
+            },
+            {
+              "value": 54,
+              "label": "54天",
+              "score": 54
+            },
+            {
+              "value": 55,
+              "label": "55天",
+              "score": 55
+            },
+            {
+              "value": 56,
+              "label": "56天",
+              "score": 56
+            },
+            {
+              "value": 57,
+              "label": "57天",
+              "score": 57
+            },
+            {
+              "value": 58,
+              "label": "58天",
+              "score": 58
+            },
+            {
+              "value": 59,
+              "label": "59天",
+              "score": 59
+            },
+            {
+              "value": 60,
+              "label": "60天",
+              "score": 60
+            },
+            {
+              "value": 61,
+              "label": "61天",
+              "score": 61
+            },
+            {
+              "value": 62,
+              "label": "62天",
+              "score": 62
+            },
+            {
+              "value": 63,
+              "label": "63天",
+              "score": 63
+            },
+            {
+              "value": 64,
+              "label": "64天",
+              "score": 64
+            },
+            {
+              "value": 65,
+              "label": "65天",
+              "score": 65
+            },
+            {
+              "value": 66,
+              "label": "66天",
+              "score": 66
+            },
+            {
+              "value": 67,
+              "label": "67天",
+              "score": 67
+            },
+            {
+              "value": 68,
+              "label": "68天",
+              "score": 68
+            },
+            {
+              "value": 69,
+              "label": "69天",
+              "score": 69
+            },
+            {
+              "value": 70,
+              "label": "70天",
+              "score": 70
+            },
+            {
+              "value": 71,
+              "label": "71天",
+              "score": 71
+            },
+            {
+              "value": 72,
+              "label": "72天",
+              "score": 72
+            },
+            {
+              "value": 73,
+              "label": "73天",
+              "score": 73
+            },
+            {
+              "value": 74,
+              "label": "74天",
+              "score": 74
+            },
+            {
+              "value": 75,
+              "label": "75天",
+              "score": 75
+            },
+            {
+              "value": 76,
+              "label": "76天",
+              "score": 76
+            },
+            {
+              "value": 77,
+              "label": "77天",
+              "score": 77
+            },
+            {
+              "value": 78,
+              "label": "78天",
+              "score": 78
+            },
+            {
+              "value": 79,
+              "label": "79天",
+              "score": 79
+            },
+            {
+              "value": 80,
+              "label": "80天",
+              "score": 80
+            },
+            {
+              "value": 81,
+              "label": "81天",
+              "score": 81
+            },
+            {
+              "value": 82,
+              "label": "82天",
+              "score": 82
+            },
+            {
+              "value": 83,
+              "label": "83天",
+              "score": 83
+            },
+            {
+              "value": 84,
+              "label": "84天",
+              "score": 84
+            },
+            {
+              "value": 85,
+              "label": "85天",
+              "score": 85
+            },
+            {
+              "value": 86,
+              "label": "86天",
+              "score": 86
+            },
+            {
+              "value": 87,
+              "label": "87天",
+              "score": 87
+            },
+            {
+              "value": 88,
+              "label": "88天",
+              "score": 88
+            },
+            {
+              "value": 89,
+              "label": "89天",
+              "score": 89
+            },
+            {
+              "value": 90,
+              "label": "90天",
+              "score": 90
+            },
+            {
+              "value": 91,
+              "label": "91天",
+              "score": 91
+            },
+            {
+              "value": 92,
+              "label": "92天",
+              "score": 92
+            },
+            {
+              "value": 93,
+              "label": "93天",
+              "score": 93
+            },
+            {
+              "value": 94,
+              "label": "94天",
+              "score": 94
+            },
+            {
+              "value": 95,
+              "label": "95天",
+              "score": 95
+            },
+            {
+              "value": 96,
+              "label": "96天",
+              "score": 96
+            },
+            {
+              "value": 97,
+              "label": "97天",
+              "score": 97
+            },
+            {
+              "value": 98,
+              "label": "98天",
+              "score": 98
+            },
+            {
+              "value": 99,
+              "label": "99天",
+              "score": 99
+            },
+            {
+              "value": 100,
+              "label": "100天",
+              "score": 100
+            },
+            {
+              "value": 101,
+              "label": "101天",
+              "score": 101
+            },
+            {
+              "value": 102,
+              "label": "102天",
+              "score": 102
+            },
+            {
+              "value": 103,
+              "label": "103天",
+              "score": 103
+            },
+            {
+              "value": 104,
+              "label": "104天",
+              "score": 104
+            },
+            {
+              "value": 105,
+              "label": "105天",
+              "score": 105
+            },
+            {
+              "value": 106,
+              "label": "106天",
+              "score": 106
+            },
+            {
+              "value": 107,
+              "label": "107天",
+              "score": 107
+            },
+            {
+              "value": 108,
+              "label": "108天",
+              "score": 108
+            },
+            {
+              "value": 109,
+              "label": "109天",
+              "score": 109
+            },
+            {
+              "value": 110,
+              "label": "110天",
+              "score": 110
+            },
+            {
+              "value": 111,
+              "label": "111天",
+              "score": 111
+            },
+            {
+              "value": 112,
+              "label": "112天",
+              "score": 112
+            },
+            {
+              "value": 113,
+              "label": "113天",
+              "score": 113
+            },
+            {
+              "value": 114,
+              "label": "114天",
+              "score": 114
+            },
+            {
+              "value": 115,
+              "label": "115天",
+              "score": 115
+            },
+            {
+              "value": 116,
+              "label": "116天",
+              "score": 116
+            },
+            {
+              "value": 117,
+              "label": "117天",
+              "score": 117
+            },
+            {
+              "value": 118,
+              "label": "118天",
+              "score": 118
+            },
+            {
+              "value": 119,
+              "label": "119天",
+              "score": 119
+            },
+            {
+              "value": 120,
+              "label": "120天",
+              "score": 120
+            },
+            {
+              "value": 121,
+              "label": "121天",
+              "score": 121
+            },
+            {
+              "value": 122,
+              "label": "122天",
+              "score": 122
+            },
+            {
+              "value": 123,
+              "label": "123天",
+              "score": 123
+            },
+            {
+              "value": 124,
+              "label": "124天",
+              "score": 124
+            },
+            {
+              "value": 125,
+              "label": "125天",
+              "score": 125
+            },
+            {
+              "value": 126,
+              "label": "126天",
+              "score": 126
+            },
+            {
+              "value": 127,
+              "label": "127天",
+              "score": 127
+            },
+            {
+              "value": 128,
+              "label": "128天",
+              "score": 128
+            },
+            {
+              "value": 129,
+              "label": "129天",
+              "score": 129
+            },
+            {
+              "value": 130,
+              "label": "130天",
+              "score": 130
+            },
+            {
+              "value": 131,
+              "label": "131天",
+              "score": 131
+            },
+            {
+              "value": 132,
+              "label": "132天",
+              "score": 132
+            },
+            {
+              "value": 133,
+              "label": "133天",
+              "score": 133
+            },
+            {
+              "value": 134,
+              "label": "134天",
+              "score": 134
+            },
+            {
+              "value": 135,
+              "label": "135天",
+              "score": 135
+            },
+            {
+              "value": 136,
+              "label": "136天",
+              "score": 136
+            },
+            {
+              "value": 137,
+              "label": "137天",
+              "score": 137
+            },
+            {
+              "value": 138,
+              "label": "138天",
+              "score": 138
+            },
+            {
+              "value": 139,
+              "label": "139天",
+              "score": 139
+            },
+            {
+              "value": 140,
+              "label": "140天",
+              "score": 140
+            },
+            {
+              "value": 141,
+              "label": "141天",
+              "score": 141
+            },
+            {
+              "value": 142,
+              "label": "142天",
+              "score": 142
+            },
+            {
+              "value": 143,
+              "label": "143天",
+              "score": 143
+            },
+            {
+              "value": 144,
+              "label": "144天",
+              "score": 144
+            },
+            {
+              "value": 145,
+              "label": "145天",
+              "score": 145
+            },
+            {
+              "value": 146,
+              "label": "146天",
+              "score": 146
+            },
+            {
+              "value": 147,
+              "label": "147天",
+              "score": 147
+            },
+            {
+              "value": 148,
+              "label": "148天",
+              "score": 148
+            },
+            {
+              "value": 149,
+              "label": "149天",
+              "score": 149
+            },
+            {
+              "value": 150,
+              "label": "150天",
+              "score": 150
+            },
+            {
+              "value": 151,
+              "label": "151天",
+              "score": 151
+            },
+            {
+              "value": 152,
+              "label": "152天",
+              "score": 152
+            },
+            {
+              "value": 153,
+              "label": "153天",
+              "score": 153
+            },
+            {
+              "value": 154,
+              "label": "154天",
+              "score": 154
+            },
+            {
+              "value": 155,
+              "label": "155天",
+              "score": 155
+            },
+            {
+              "value": 156,
+              "label": "156天",
+              "score": 156
+            },
+            {
+              "value": 157,
+              "label": "157天",
+              "score": 157
+            },
+            {
+              "value": 158,
+              "label": "158天",
+              "score": 158
+            },
+            {
+              "value": 159,
+              "label": "159天",
+              "score": 159
+            },
+            {
+              "value": 160,
+              "label": "160天",
+              "score": 160
+            },
+            {
+              "value": 161,
+              "label": "161天",
+              "score": 161
+            },
+            {
+              "value": 162,
+              "label": "162天",
+              "score": 162
+            },
+            {
+              "value": 163,
+              "label": "163天",
+              "score": 163
+            },
+            {
+              "value": 164,
+              "label": "164天",
+              "score": 164
+            },
+            {
+              "value": 165,
+              "label": "165天",
+              "score": 165
+            },
+            {
+              "value": 166,
+              "label": "166天",
+              "score": 166
+            },
+            {
+              "value": 167,
+              "label": "167天",
+              "score": 167
+            },
+            {
+              "value": 168,
+              "label": "168天",
+              "score": 168
+            },
+            {
+              "value": 169,
+              "label": "169天",
+              "score": 169
+            },
+            {
+              "value": 170,
+              "label": "170天",
+              "score": 170
+            },
+            {
+              "value": 171,
+              "label": "171天",
+              "score": 171
+            },
+            {
+              "value": 172,
+              "label": "172天",
+              "score": 172
+            },
+            {
+              "value": 173,
+              "label": "173天",
+              "score": 173
+            },
+            {
+              "value": 174,
+              "label": "174天",
+              "score": 174
+            },
+            {
+              "value": 175,
+              "label": "175天",
+              "score": 175
+            },
+            {
+              "value": 176,
+              "label": "176天",
+              "score": 176
+            },
+            {
+              "value": 177,
+              "label": "177天",
+              "score": 177
+            },
+            {
+              "value": 178,
+              "label": "178天",
+              "score": 178
+            },
+            {
+              "value": 179,
+              "label": "179天",
+              "score": 179
+            },
+            {
+              "value": 180,
+              "label": "180天",
+              "score": 180
+            },
+            {
+              "value": 181,
+              "label": "181天",
+              "score": 181
+            },
+            {
+              "value": 182,
+              "label": "182天",
+              "score": 182
+            },
+            {
+              "value": 183,
+              "label": "183天",
+              "score": 183
+            },
+            {
+              "value": 184,
+              "label": "184天",
+              "score": 184
+            },
+            {
+              "value": 185,
+              "label": "185天",
+              "score": 185
+            },
+            {
+              "value": 186,
+              "label": "186天",
+              "score": 186
+            },
+            {
+              "value": 187,
+              "label": "187天",
+              "score": 187
+            },
+            {
+              "value": 188,
+              "label": "188天",
+              "score": 188
+            },
+            {
+              "value": 189,
+              "label": "189天",
+              "score": 189
+            },
+            {
+              "value": 190,
+              "label": "190天",
+              "score": 190
+            },
+            {
+              "value": 191,
+              "label": "191天",
+              "score": 191
+            },
+            {
+              "value": 192,
+              "label": "192天",
+              "score": 192
+            },
+            {
+              "value": 193,
+              "label": "193天",
+              "score": 193
+            },
+            {
+              "value": 194,
+              "label": "194天",
+              "score": 194
+            },
+            {
+              "value": 195,
+              "label": "195天",
+              "score": 195
+            },
+            {
+              "value": 196,
+              "label": "196天",
+              "score": 196
+            },
+            {
+              "value": 197,
+              "label": "197天",
+              "score": 197
+            },
+            {
+              "value": 198,
+              "label": "198天",
+              "score": 198
+            },
+            {
+              "value": 199,
+              "label": "199天",
+              "score": 199
+            },
+            {
+              "value": 200,
+              "label": "200天",
+              "score": 200
+            },
+            {
+              "value": 201,
+              "label": "201天",
+              "score": 201
+            },
+            {
+              "value": 202,
+              "label": "202天",
+              "score": 202
+            },
+            {
+              "value": 203,
+              "label": "203天",
+              "score": 203
+            },
+            {
+              "value": 204,
+              "label": "204天",
+              "score": 204
+            },
+            {
+              "value": 205,
+              "label": "205天",
+              "score": 205
+            },
+            {
+              "value": 206,
+              "label": "206天",
+              "score": 206
+            },
+            {
+              "value": 207,
+              "label": "207天",
+              "score": 207
+            },
+            {
+              "value": 208,
+              "label": "208天",
+              "score": 208
+            },
+            {
+              "value": 209,
+              "label": "209天",
+              "score": 209
+            },
+            {
+              "value": 210,
+              "label": "210天",
+              "score": 210
+            },
+            {
+              "value": 211,
+              "label": "211天",
+              "score": 211
+            },
+            {
+              "value": 212,
+              "label": "212天",
+              "score": 212
+            },
+            {
+              "value": 213,
+              "label": "213天",
+              "score": 213
+            },
+            {
+              "value": 214,
+              "label": "214天",
+              "score": 214
+            },
+            {
+              "value": 215,
+              "label": "215天",
+              "score": 215
+            },
+            {
+              "value": 216,
+              "label": "216天",
+              "score": 216
+            },
+            {
+              "value": 217,
+              "label": "217天",
+              "score": 217
+            },
+            {
+              "value": 218,
+              "label": "218天",
+              "score": 218
+            },
+            {
+              "value": 219,
+              "label": "219天",
+              "score": 219
+            },
+            {
+              "value": 220,
+              "label": "220天",
+              "score": 220
+            },
+            {
+              "value": 221,
+              "label": "221天",
+              "score": 221
+            },
+            {
+              "value": 222,
+              "label": "222天",
+              "score": 222
+            },
+            {
+              "value": 223,
+              "label": "223天",
+              "score": 223
+            },
+            {
+              "value": 224,
+              "label": "224天",
+              "score": 224
+            },
+            {
+              "value": 225,
+              "label": "225天",
+              "score": 225
+            },
+            {
+              "value": 226,
+              "label": "226天",
+              "score": 226
+            },
+            {
+              "value": 227,
+              "label": "227天",
+              "score": 227
+            },
+            {
+              "value": 228,
+              "label": "228天",
+              "score": 228
+            },
+            {
+              "value": 229,
+              "label": "229天",
+              "score": 229
+            },
+            {
+              "value": 230,
+              "label": "230天",
+              "score": 230
+            },
+            {
+              "value": 231,
+              "label": "231天",
+              "score": 231
+            },
+            {
+              "value": 232,
+              "label": "232天",
+              "score": 232
+            },
+            {
+              "value": 233,
+              "label": "233天",
+              "score": 233
+            },
+            {
+              "value": 234,
+              "label": "234天",
+              "score": 234
+            },
+            {
+              "value": 235,
+              "label": "235天",
+              "score": 235
+            },
+            {
+              "value": 236,
+              "label": "236天",
+              "score": 236
+            },
+            {
+              "value": 237,
+              "label": "237天",
+              "score": 237
+            },
+            {
+              "value": 238,
+              "label": "238天",
+              "score": 238
+            },
+            {
+              "value": 239,
+              "label": "239天",
+              "score": 239
+            },
+            {
+              "value": 240,
+              "label": "240天",
+              "score": 240
+            },
+            {
+              "value": 241,
+              "label": "241天",
+              "score": 241
+            },
+            {
+              "value": 242,
+              "label": "242天",
+              "score": 242
+            },
+            {
+              "value": 243,
+              "label": "243天",
+              "score": 243
+            },
+            {
+              "value": 244,
+              "label": "244天",
+              "score": 244
+            },
+            {
+              "value": 245,
+              "label": "245天",
+              "score": 245
+            },
+            {
+              "value": 246,
+              "label": "246天",
+              "score": 246
+            },
+            {
+              "value": 247,
+              "label": "247天",
+              "score": 247
+            },
+            {
+              "value": 248,
+              "label": "248天",
+              "score": 248
+            },
+            {
+              "value": 249,
+              "label": "249天",
+              "score": 249
+            },
+            {
+              "value": 250,
+              "label": "250天",
+              "score": 250
+            },
+            {
+              "value": 251,
+              "label": "251天",
+              "score": 251
+            },
+            {
+              "value": 252,
+              "label": "252天",
+              "score": 252
+            },
+            {
+              "value": 253,
+              "label": "253天",
+              "score": 253
+            },
+            {
+              "value": 254,
+              "label": "254天",
+              "score": 254
+            },
+            {
+              "value": 255,
+              "label": "255天",
+              "score": 255
+            },
+            {
+              "value": 256,
+              "label": "256天",
+              "score": 256
+            },
+            {
+              "value": 257,
+              "label": "257天",
+              "score": 257
+            },
+            {
+              "value": 258,
+              "label": "258天",
+              "score": 258
+            },
+            {
+              "value": 259,
+              "label": "259天",
+              "score": 259
+            },
+            {
+              "value": 260,
+              "label": "260天",
+              "score": 260
+            },
+            {
+              "value": 261,
+              "label": "261天",
+              "score": 261
+            },
+            {
+              "value": 262,
+              "label": "262天",
+              "score": 262
+            },
+            {
+              "value": 263,
+              "label": "263天",
+              "score": 263
+            },
+            {
+              "value": 264,
+              "label": "264天",
+              "score": 264
+            },
+            {
+              "value": 265,
+              "label": "265天",
+              "score": 265
+            },
+            {
+              "value": 266,
+              "label": "266天",
+              "score": 266
+            },
+            {
+              "value": 267,
+              "label": "267天",
+              "score": 267
+            },
+            {
+              "value": 268,
+              "label": "268天",
+              "score": 268
+            },
+            {
+              "value": 269,
+              "label": "269天",
+              "score": 269
+            },
+            {
+              "value": 270,
+              "label": "270天",
+              "score": 270
+            },
+            {
+              "value": 271,
+              "label": "271天",
+              "score": 271
+            },
+            {
+              "value": 272,
+              "label": "272天",
+              "score": 272
+            },
+            {
+              "value": 273,
+              "label": "273天",
+              "score": 273
+            },
+            {
+              "value": 274,
+              "label": "274天",
+              "score": 274
+            },
+            {
+              "value": 275,
+              "label": "275天",
+              "score": 275
+            },
+            {
+              "value": 276,
+              "label": "276天",
+              "score": 276
+            },
+            {
+              "value": 277,
+              "label": "277天",
+              "score": 277
+            },
+            {
+              "value": 278,
+              "label": "278天",
+              "score": 278
+            },
+            {
+              "value": 279,
+              "label": "279天",
+              "score": 279
+            },
+            {
+              "value": 280,
+              "label": "280天",
+              "score": 280
+            },
+            {
+              "value": 281,
+              "label": "281天",
+              "score": 281
+            },
+            {
+              "value": 282,
+              "label": "282天",
+              "score": 282
+            },
+            {
+              "value": 283,
+              "label": "283天",
+              "score": 283
+            },
+            {
+              "value": 284,
+              "label": "284天",
+              "score": 284
+            },
+            {
+              "value": 285,
+              "label": "285天",
+              "score": 285
+            },
+            {
+              "value": 286,
+              "label": "286天",
+              "score": 286
+            },
+            {
+              "value": 287,
+              "label": "287天",
+              "score": 287
+            },
+            {
+              "value": 288,
+              "label": "288天",
+              "score": 288
+            },
+            {
+              "value": 289,
+              "label": "289天",
+              "score": 289
+            },
+            {
+              "value": 290,
+              "label": "290天",
+              "score": 290
+            },
+            {
+              "value": 291,
+              "label": "291天",
+              "score": 291
+            },
+            {
+              "value": 292,
+              "label": "292天",
+              "score": 292
+            },
+            {
+              "value": 293,
+              "label": "293天",
+              "score": 293
+            },
+            {
+              "value": 294,
+              "label": "294天",
+              "score": 294
+            },
+            {
+              "value": 295,
+              "label": "295天",
+              "score": 295
+            },
+            {
+              "value": 296,
+              "label": "296天",
+              "score": 296
+            },
+            {
+              "value": 297,
+              "label": "297天",
+              "score": 297
+            },
+            {
+              "value": 298,
+              "label": "298天",
+              "score": 298
+            },
+            {
+              "value": 299,
+              "label": "299天",
+              "score": 299
+            },
+            {
+              "value": 300,
+              "label": "300天",
+              "score": 300
+            },
+            {
+              "value": 301,
+              "label": "301天",
+              "score": 301
+            },
+            {
+              "value": 302,
+              "label": "302天",
+              "score": 302
+            },
+            {
+              "value": 303,
+              "label": "303天",
+              "score": 303
+            },
+            {
+              "value": 304,
+              "label": "304天",
+              "score": 304
+            },
+            {
+              "value": 305,
+              "label": "305天",
+              "score": 305
+            },
+            {
+              "value": 306,
+              "label": "306天",
+              "score": 306
+            },
+            {
+              "value": 307,
+              "label": "307天",
+              "score": 307
+            },
+            {
+              "value": 308,
+              "label": "308天",
+              "score": 308
+            },
+            {
+              "value": 309,
+              "label": "309天",
+              "score": 309
+            },
+            {
+              "value": 310,
+              "label": "310天",
+              "score": 310
+            },
+            {
+              "value": 311,
+              "label": "311天",
+              "score": 311
+            },
+            {
+              "value": 312,
+              "label": "312天",
+              "score": 312
+            },
+            {
+              "value": 313,
+              "label": "313天",
+              "score": 313
+            },
+            {
+              "value": 314,
+              "label": "314天",
+              "score": 314
+            },
+            {
+              "value": 315,
+              "label": "315天",
+              "score": 315
+            },
+            {
+              "value": 316,
+              "label": "316天",
+              "score": 316
+            },
+            {
+              "value": 317,
+              "label": "317天",
+              "score": 317
+            },
+            {
+              "value": 318,
+              "label": "318天",
+              "score": 318
+            },
+            {
+              "value": 319,
+              "label": "319天",
+              "score": 319
+            },
+            {
+              "value": 320,
+              "label": "320天",
+              "score": 320
+            },
+            {
+              "value": 321,
+              "label": "321天",
+              "score": 321
+            },
+            {
+              "value": 322,
+              "label": "322天",
+              "score": 322
+            },
+            {
+              "value": 323,
+              "label": "323天",
+              "score": 323
+            },
+            {
+              "value": 324,
+              "label": "324天",
+              "score": 324
+            },
+            {
+              "value": 325,
+              "label": "325天",
+              "score": 325
+            },
+            {
+              "value": 326,
+              "label": "326天",
+              "score": 326
+            },
+            {
+              "value": 327,
+              "label": "327天",
+              "score": 327
+            },
+            {
+              "value": 328,
+              "label": "328天",
+              "score": 328
+            },
+            {
+              "value": 329,
+              "label": "329天",
+              "score": 329
+            },
+            {
+              "value": 330,
+              "label": "330天",
+              "score": 330
+            },
+            {
+              "value": 331,
+              "label": "331天",
+              "score": 331
+            },
+            {
+              "value": 332,
+              "label": "332天",
+              "score": 332
+            },
+            {
+              "value": 333,
+              "label": "333天",
+              "score": 333
+            },
+            {
+              "value": 334,
+              "label": "334天",
+              "score": 334
+            },
+            {
+              "value": 335,
+              "label": "335天",
+              "score": 335
+            },
+            {
+              "value": 336,
+              "label": "336天",
+              "score": 336
+            },
+            {
+              "value": 337,
+              "label": "337天",
+              "score": 337
+            },
+            {
+              "value": 338,
+              "label": "338天",
+              "score": 338
+            },
+            {
+              "value": 339,
+              "label": "339天",
+              "score": 339
+            },
+            {
+              "value": 340,
+              "label": "340天",
+              "score": 340
+            },
+            {
+              "value": 341,
+              "label": "341天",
+              "score": 341
+            },
+            {
+              "value": 342,
+              "label": "342天",
+              "score": 342
+            },
+            {
+              "value": 343,
+              "label": "343天",
+              "score": 343
+            },
+            {
+              "value": 344,
+              "label": "344天",
+              "score": 344
+            },
+            {
+              "value": 345,
+              "label": "345天",
+              "score": 345
+            },
+            {
+              "value": 346,
+              "label": "346天",
+              "score": 346
+            },
+            {
+              "value": 347,
+              "label": "347天",
+              "score": 347
+            },
+            {
+              "value": 348,
+              "label": "348天",
+              "score": 348
+            },
+            {
+              "value": 349,
+              "label": "349天",
+              "score": 349
+            },
+            {
+              "value": 350,
+              "label": "350天",
+              "score": 350
+            },
+            {
+              "value": 351,
+              "label": "351天",
+              "score": 351
+            },
+            {
+              "value": 352,
+              "label": "352天",
+              "score": 352
+            },
+            {
+              "value": 353,
+              "label": "353天",
+              "score": 353
+            },
+            {
+              "value": 354,
+              "label": "354天",
+              "score": 354
+            },
+            {
+              "value": 355,
+              "label": "355天",
+              "score": 355
+            },
+            {
+              "value": 356,
+              "label": "356天",
+              "score": 356
+            },
+            {
+              "value": 357,
+              "label": "357天",
+              "score": 357
+            },
+            {
+              "value": 358,
+              "label": "358天",
+              "score": 358
+            },
+            {
+              "value": 359,
+              "label": "359天",
+              "score": 359
+            },
+            {
+              "value": 360,
+              "label": "360天",
+              "score": 360
+            },
+            {
+              "value": 361,
+              "label": "361天",
+              "score": 361
+            },
+            {
+              "value": 362,
+              "label": "362天",
+              "score": 362
+            },
+            {
+              "value": 363,
+              "label": "363天",
+              "score": 363
+            },
+            {
+              "value": 364,
+              "label": "364天",
+              "score": 364
+            },
+            {
+              "value": 365,
+              "label": "365天",
+              "score": 365
+            },
+            {
+              "value": 366,
+              "label": "366天",
+              "score": 366
+            }
+          ]
+        },
+        {
+          "key": "car",
+          "options": [
+            {
+              "value": 0,
+              "label": "否",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "是",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "follow",
+          "options": [
+            {
+              "value": 0,
+              "label": "否",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "是",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "前三题均为0天，按流程跳过",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "过去12个月里，有多少天你喝过啤酒、葡萄酒或其他含酒精饮料（只尝一两口不算）？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "days",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "过去12个月里，有多少天你使用过大麻或合成大麻（包括电子烟、可食用制品等形式）？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "days",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "过去12个月里，有多少天你服用过没有开给你的处方药，或服用量超过医生为你开的剂量？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "days",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "你有没有坐过这样的车：司机（包括你自己）饮过酒、用过药物或其他物质，或仍受其影响？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "car",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "你有没有为了放松、让自己感觉好些或融入大家而饮酒或使用其他物质？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "follow",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "你有没有独自一人时饮酒或使用其他物质？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 6,
+          "responseSetKey": "follow",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "你有没有因为饮酒或使用其他物质而忘了自己当时做过的事？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 7,
+          "responseSetKey": "follow",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "家人或朋友有没有劝过你少喝酒或少用其他物质？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 8,
+          "responseSetKey": "follow",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "你有没有因为饮酒或使用其他物质而遇到过麻烦？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 9,
+          "responseSetKey": "follow",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "crafft",
+            "type": "total",
+            "label": "CRAFFT 肯定回答数",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 6
+            }
+          }
+        ],
+        "scorerKey": "crafft.v21.branches"
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "crafft21_adolescent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "crafft"
+        ],
+        "scoreOrder": [
+          "crafft"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "crafft",
+            "scoreLabel": "CRAFFT 肯定回答数",
+            "headline": "CRAFFT 肯定回答数",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "前三项是过去12个月的使用天数，不计入总分。有使用时计算后6题肯定回答数，0–6分。12–17岁原研究以2分或以上提示须进一步评估。18岁以上研究的最佳界值有差异。零天数时仅问乘车安全；该题肯定本身也值得与专业人员讨论。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "筛查分数应与填写者的年龄、使用情境、乘车安全及专业访谈一起解释。",
+          "天数与CRAFFT分数是不同信息；按规则跳过的问题不得当作已否认的经历。"
+        ],
+        "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      }
+    }
+  }
+}

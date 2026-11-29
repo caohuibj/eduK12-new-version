@@ -1,0 +1,69 @@
+{
+  "toolKey": "crafft21_adolescent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.0.0-source-research",
+  "referencePolicy": {
+    "type": "declared",
+    "selections": [
+      {
+        "scoreKey": "crafft",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "crafft21_adolescent_zh_cn_research-published-research"
+      }
+    ]
+  },
+  "references": [
+    {
+      "schemaVersion": 1,
+      "instrumentType": "scale",
+      "instrumentKey": "crafft21_adolescent_zh_cn_research",
+      "referenceVersion": "crafft21_adolescent_zh_cn_research-published-research",
+      "status": "ACTIVE",
+      "entries": [
+        {
+          "scoreKey": "crafft",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "美国12–17岁青少年验证研究；CRAFFT提供者手册列明成年样本的界值差异。",
+            "match": {
+              "minAgeMonthsInclusive": 144,
+              "maxAgeMonthsExclusive": 216,
+              "countriesOrRegions": [
+                "US"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Knight et al. (1999, 2002); Center for Adolescent Behavioral Health Research, Boston Children’s Hospital. CRAFFT 2.1 Simplified Mandarin Self-Administered, 2021; Provider Manual.",
+            "url": "https://crafft.org/wp-content/uploads/2021/10/CRAFFT_2.1_Provider-Manual_2021.10.11-Reduced-Size-FINAL.pdf",
+            "publicationYear": 2021
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "below",
+                "label": "低于原研究关注界值",
+                "minInclusive": 0,
+                "maxInclusive": 1
+              },
+              {
+                "key": "review",
+                "label": "达到原研究筛查界值",
+                "minInclusive": 2,
+                "maxInclusive": 6
+              }
+            ]
+          },
+          "limitations": [
+            "仅用于相应研究人群和填答版本。尚无本项目大陆简体版本的本地界值。"
+          ]
+        }
+      ]
+    }
+  ]
+}

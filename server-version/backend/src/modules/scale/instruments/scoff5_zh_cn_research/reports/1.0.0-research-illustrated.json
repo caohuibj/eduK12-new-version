@@ -1,0 +1,95 @@
+{
+  "toolKey": "scoff5_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "1.0.0-source-research",
+  "version": "1.0.0-research-illustrated",
+  "title": "哪些进食困扰值得进一步了解",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "scoff5_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "scoff"
+    ],
+    "scoreOrder": [
+      "scoff"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "scoff",
+        "scoreLabel": "肯定回答数",
+        "headline": "肯定回答数",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "scoff5_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "每个“是”计1分，共0–5分。原研究以2分或以上提示需要进一步专业评估。低于2分仍须结合实际困扰和临床判断。",
+        "bands": [
+          {
+            "key": "below",
+            "label": "低于原研究关注界值",
+            "summary": "结合访谈了解近期实际感受及生活影响。",
+            "guidance": []
+          },
+          {
+            "key": "review",
+            "label": "达到原研究筛查界值",
+            "summary": "由具备资质的专业人员与当事人一起进一步了解。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "原研究的筛查界值不等同于进食障碍诊断。",
+      "应同时考虑访谈、既往变化及当事人自己的关注。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

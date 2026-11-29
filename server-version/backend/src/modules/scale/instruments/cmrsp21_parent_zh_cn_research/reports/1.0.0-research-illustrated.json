@@ -1,0 +1,80 @@
+{
+  "toolKey": "cmrsp21_parent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "这些表现与孩子平时相比有什么变化",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "cmrsp21_parent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "total"
+    ],
+    "scoreOrder": [
+      "total"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "total",
+        "scoreLabel": "躁狂相关表现总分",
+        "headline": "躁狂相关表现总分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "21题合计0–63分。较高表示家长观察到更多超出年龄预期且造成困扰的表现。原始研究使用20分作为专业筛查参考。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "考虑持续时间、相对平时的变化和药物或其他因素。",
+      "原研究分界不能用于自行诊断双相障碍。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

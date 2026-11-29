@@ -1,0 +1,798 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "asq5_youth_clinician_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "青少年自杀风险筛查（ASQ，专业访谈4题及当前状态追问）",
+      "abbreviation": "ASQ",
+      "instrumentFamily": "Ask Suicide-Screening Questions – NIMH Youth Outpatient"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "记录专业面访的筛查回答及对应的下一步安全评估流程。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "asq5"
+      ]
+    },
+    "population": {
+      "minAge": 10,
+      "maxAge": 17,
+      "populationNotes": "本项目采用10–17岁门诊青少年专业访谈流程；记录人是有资质的访谈人员。",
+      "respondentTypes": [
+        "CLINICIAN"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 5,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "前几周、过去一周、既往和此刻",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "asq5_youth_clinician_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Horowitz et al. (2012). ASQ. NIMH youth outpatient screening pathway and published Chinese form. 第3题时间窗按双语原卷英文及作者流程为过去一周。",
+        "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asqtranslations/asq-chinese.pdf",
+        "locale": "en",
+        "territory": "US",
+        "population": "本项目采用10–17岁门诊青少年专业访谈流程；记录人是有资质的访谈人员。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asqtranslations/asq-chinese.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "仅供具备安全评估及转介条件的专业人员面对面询问并记录，尽可能为青少年提供单独交谈的环境。前四题若有“是”或拒答，请继续确认第5题。第4题肯定时，由临床人员当面了解既往经历及时间，并在受控临床记录中登记。此刻有想法时立即按机构安全流程陪同并评估；临床判断可随时启动进一步评估。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "CLINICIAN"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 120,
+        "maxExclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "专业储备，当前仅以合成答卷在隔离管理员环境验收。实际施测及个体解释需要相应服务角色、合适的专业人员与已核实的中文版本。"
+    ],
+    "allowedDeploymentModes": [
+      "STANDALONE"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "scores": {
+            "pathway": 0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "pathway"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "scores": {
+            "pathway": 3
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "pathway"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "scores": {
+            "pathway": 3
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "pathway"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "scores": {
+            "pathway": 3
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "pathway"
+          ]
+        }
+      },
+      {
+        "name": "全否按流程结束",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "scores": {
+            "pathway": 0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "pathway"
+          ]
+        }
+      },
+      {
+        "name": "当前想法明确",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "pathway": 2
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "pathway"
+          ]
+        }
+      },
+      {
+        "name": "非急性阳性",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "scores": {
+            "pathway": 1
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "pathway"
+          ]
+        }
+      },
+      {
+        "name": "首轮拒答并否认当前想法",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "scores": {
+            "pathway": 1
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "pathway"
+          ]
+        }
+      },
+      {
+        "name": "阳性后未问当前状态",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "scores": {
+            "pathway": 3
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "pathway"
+          ]
+        }
+      },
+      {
+        "name": "拒绝当前问题",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "pathway": 3
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "pathway"
+          ]
+        }
+      },
+      {
+        "name": "空答卷",
+        "answers": [],
+        "expected": {
+          "scores": {
+            "pathway": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "pathway"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "asq5_youth_clinician_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "clinician",
+      "source": {
+        "title": "Ask Suicide-Screening Questions – NIMH Youth Outpatient",
+        "citation": "Horowitz et al. (2012). ASQ. NIMH youth outpatient screening pathway and published Chinese form. 第3题时间窗按双语原卷英文及作者流程为过去一周。",
+        "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asqtranslations/asq-chinese.pdf",
+        "publicationYear": 2012
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "initial",
+          "options": [
+            {
+              "value": 0,
+              "label": "否",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "是",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "拒绝回答",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "key": "current",
+          "options": [
+            {
+              "value": 0,
+              "label": "否",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "是",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "拒绝回答或还无法确认",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "前四题均为否，按流程无需问此题",
+              "score": 3
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "过去几周里，你有没有希望自己已经死了？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "initial",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "过去几周里，你有没有觉得，如果自己死了，对你或家人会更好？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "initial",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "过去一周里，你有没有想过自杀？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "initial",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "你过去有没有尝试过自杀？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "initial",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "你此刻有没有自杀的想法？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "current",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "pathway",
+            "type": "total",
+            "label": "访谈后续流程代码",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 3
+            }
+          }
+        ],
+        "scorerKey": "asq.youth.outpatient"
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "asq5_youth_clinician_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "pathway"
+        ],
+        "scoreOrder": [
+          "pathway"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "pathway",
+            "scoreLabel": "访谈后续流程代码",
+            "headline": "访谈后续流程代码",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "0表示按常规完成本次筛查；1表示非急性阳性，须由受训人员进行简短安全评估；2表示此刻有想法，须立即由专业团队确保有人陪同并安排紧急评估；3表示信息待核实，专业人员须当场继续确认安全。流程代码没有加总或风险排序的含义。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "流程代码仅供核对专业处置路径。筛查本身不能预测个体行为。",
+          "不得用于无人值守的在线普筛，实际安全评估和处置由现场专业人员负责。"
+        ],
+        "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "OBSERVER_REPORT",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

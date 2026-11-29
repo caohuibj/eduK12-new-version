@@ -1,0 +1,104 @@
+{
+  "toolKey": "pqbc21_child_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "孩子如何描述这些体验",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "pqbc21_child_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "distress"
+    ],
+    "scoreOrder": [
+      "endorsed",
+      "distress",
+      "salient"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "endorsed",
+        "scoreLabel": "报告过的体验数",
+        "headline": "报告过的体验数",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "每项回答有记1，最多21项。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "distress",
+        "scoreLabel": "困扰加权分",
+        "headline": "困扰加权分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "无体验记0，有体验但无困扰记1，有困扰按1加困扰等级记2–6，总分0–126。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "salient",
+        "scoreLabel": "困扰等级3–5的体验数",
+        "headline": "困扰等级3–5的体验数",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "仅计算困扰程度达到3、4或5的体验，0–21项。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "单个体验在儿童中可有多种解释，没有适用于本项目的诊断界值。",
+      "本项目保留缺答。原研究分析将缺答编码为否，合并数据时需说明差异。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

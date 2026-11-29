@@ -1,0 +1,874 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "tars5_therapist_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "治疗依从性评定量表（TARS，治疗师5题）",
+      "abbreviation": "TARS",
+      "instrumentFamily": "Treatment Adherence Rating Scale – Therapist"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "治疗师分别观察当事人对会谈内容的理解与认同及过去一周的运用。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "tars5"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "maxAge": 99,
+      "populationNotes": "本项目用于成年当事人，由负责该次治疗的治疗师填写。",
+      "respondentTypes": [
+        "CLINICIAN"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 5,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "当前或近期",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "tars5_therapist_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Dong et al. (2017). Therapist and patient ratings of treatment adherence. J Behav Ther Exp Psychiatry. Therapist version, five items.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10013098/",
+        "locale": "en",
+        "territory": "US",
+        "population": "本项目用于成年当事人，由负责该次治疗的治疗师填写。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10013098/",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请在每周会谈结束时，根据当事人本次的理解和接受情况，以及过去一周完成练习、遵循建议和掌握技能的情况评定。没有约定练习或缺少观察依据时，对应项目留空。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "CLINICIAN"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216,
+        "maxExclusive": 1200
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "专业储备，当前仅以合成答卷在隔离管理员环境验收。实际施测及个体解释需要相应服务角色、合适的专业人员与已核实的中文版本。"
+    ],
+    "allowedDeploymentModes": [
+      "STANDALONE"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "receipt": 0.0,
+            "enactment": 0.0
+          },
+          "totalScoreKeys": [
+            "receipt",
+            "enactment"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 100
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "receipt": 100.0,
+            "enactment": 100.0
+          },
+          "totalScoreKeys": [
+            "receipt",
+            "enactment"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 10
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 80
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 50
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 10
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 90
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "receipt": 45.0,
+            "enactment": 50.0
+          },
+          "totalScoreKeys": [
+            "receipt",
+            "enactment"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 80
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 50
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 10
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 90
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "receipt": null,
+            "enactment": 50.0
+          },
+          "totalScoreKeys": [
+            "receipt",
+            "enactment"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "tars5_therapist_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "clinician",
+      "source": {
+        "title": "Treatment Adherence Rating Scale – Therapist",
+        "citation": "Dong et al. (2017). Therapist and patient ratings of treatment adherence. J Behav Ther Exp Psychiatry. Therapist version, five items.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10013098/",
+        "publicationYear": 2017
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "r1",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（完全没理解）",
+              "score": 0
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 100,
+              "label": "100（理解得非常好）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "r2",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（完全不接受）",
+              "score": 0
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 100,
+              "label": "100（完全接受）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "r3",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（完全没完成）",
+              "score": 0
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 100,
+              "label": "100（全部完成）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "r4",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（完全没有遵循）",
+              "score": 0
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 100,
+              "label": "100（完全遵循）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "r5",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（完全没掌握）",
+              "score": 0
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 100,
+              "label": "100（完全掌握）",
+              "score": 100
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "当事人对本次会谈内容的理解程度如何？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 1,
+          "responseSetKey": "r1",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "当事人对本次会谈内容的接受或认同程度如何？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 2,
+          "responseSetKey": "r2",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "过去一周，当事人完成所约定的课后练习的程度如何？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 3,
+          "responseSetKey": "r3",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "总体而言，过去一周当事人按治疗中的说明或建议去做的程度如何？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 4,
+          "responseSetKey": "r4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "总体而言，过去一周当事人掌握治疗中所学技能的程度如何？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "r5",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "receipt",
+            "type": "dimension",
+            "label": "本次会谈的理解和认同",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "enactment",
+            "type": "dimension",
+            "label": "过去一周的实际运用",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "tars5_therapist_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "receipt",
+          "enactment"
+        ],
+        "scoreOrder": [
+          "receipt",
+          "enactment"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "receipt",
+            "scoreLabel": "本次会谈的理解和认同",
+            "headline": "本次会谈的理解和认同",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "前2题均分为0–100。反映治疗师对本次会谈中理解与认同的观察。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "enactment",
+            "scoreLabel": "过去一周的实际运用",
+            "headline": "过去一周的实际运用",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "后3题均分为0–100。需要有上周练习和落实建议的观察依据。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "记录当周约定了哪些练习。",
+          "评定可能受到治疗师观察机会和任务难度影响。"
+        ],
+        "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "OBSERVER_REPORT",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

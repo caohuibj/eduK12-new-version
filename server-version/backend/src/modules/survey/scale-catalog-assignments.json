@@ -839,6 +839,58 @@
       "sourceUrl": "https://doi.org/10.1002/pits.20149"
     },
     {
+      "aliases": [
+        "ASQ",
+        "Ask Suicide-Screening Questions – NIMH Youth Outpatient"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "临床人员评定"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "asq5_youth_clinician_zh_cn_research",
+      "version": "1.0.0",
+      "title": "青少年自杀风险筛查（ASQ，专业访谈4题及当前状态追问）",
+      "leafId": "mh.risk",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/asq5_youth_clinician_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asqtranslations/asq-chinese.pdf"
+    },
+    {
+      "aliases": [
+        "AWSA",
+        "Attitudes Toward Women Scale for Adolescents"
+      ],
+      "population": [
+        "初中",
+        "高中",
+        "未成年人",
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "awsa12_adolescent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "青少年对女性角色的态度量表（AWSA，12题）",
+      "leafId": "social.sex",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/awsa12_adolescent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://doi.org/10.3402/gha.v7.23126"
+    },
+    {
       "key": "bat12_general_en",
       "version": "1.0.0",
       "title": "BAT12 一般短版英文（仅来源目录，不可施测）",
@@ -1245,6 +1297,58 @@
       "sourceUrl": "https://www.marksavickas.com/files/Assessments/CAAS/1.%20CAAS%20master.pdf"
     },
     {
+      "aliases": [
+        "CATS-2",
+        "Child and Adolescent Trauma Screen 2 – Caregiver"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "cats2_care_zh_cn_research",
+      "version": "1.0.0",
+      "title": "儿童青少年创伤筛查量表第二版（CATS-2，7–17岁照顾者评定）",
+      "leafId": "mh.trauma",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/cats2_care_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.uni-bamberg.de/fileadmin/kijupsych/1-Dokumente/Frageboegen/CATS2/Chinese/CATS2-Caregiver-______-final.pdf"
+    },
+    {
+      "aliases": [
+        "CATS-2",
+        "Child and Adolescent Trauma Screen 2 – Self"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "cats2_self_zh_cn_research",
+      "version": "1.0.0",
+      "title": "儿童青少年创伤筛查量表第二版（CATS-2，7–17岁本人自评）",
+      "leafId": "mh.trauma",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/cats2_self_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.uni-bamberg.de/fileadmin/kijupsych/1-Dokumente/Frageboegen/CATS2/Chinese/CATS-2_Selfreport-______-final.pdf"
+    },
+    {
       "key": "cbi_client_zh_cn",
       "version": "1.0.0",
       "title": "哥本哈根服务对象相关倦怠量表（CBI-C，独立中文工作稿）",
@@ -1638,6 +1742,33 @@
       "registerRange": "A321:R321",
       "taxonomyReviewRange": "A321:L321",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/cid_dua3_2026_teacher_self_en/1.0.0/source.json"
+    },
+    {
+      "aliases": [
+        "CMRS-P",
+        "Child Mania Rating Scale, Parent Version"
+      ],
+      "population": [
+        "学龄前",
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "cmrsp21_parent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "儿童躁狂评定量表（CMRS-P，家长21题）",
+      "leafId": "mh.mania",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/cmrsp21_parent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://wicpcp.org/-/media/MCW/WICPCP/Resources/Child-Mania-Rating-Scale-CMRS.pdf"
     },
     {
       "key": "copsoq3_bo_en",
@@ -4309,6 +4440,32 @@
       "sourceUrl": "https://doi.org/10.1016/j.cedpsych.2015.03.002"
     },
     {
+      "aliases": [
+        "CRAFFT 2.1",
+        "CRAFFT 2.1 – Simplified Mandarin, self-administered"
+      ],
+      "population": [
+        "初中",
+        "高中",
+        "未成年人",
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "crafft21_adolescent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "青少年物质使用筛查（CRAFFT 2.1，简体自填版）",
+      "leafId": "mh.add",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/crafft21_adolescent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://crafft.org/wp-content/uploads/2021/07/CRAFFT-2.1-Mandarin-Simplified-Self-Admin-2021-07.pdf"
+    },
+    {
       "key": "cross_domain_talent_beliefs_zh_cn",
       "version": "1.0.0",
       "title": "Cross-Domain Talent Beliefs — Project Chinese 4-item",
@@ -4400,6 +4557,29 @@
       "leafId": "lang.non",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/csbsdp_itc_parent_zh_cn_research/1.0.0/source.json",
       "sourceUrl": "https://firstwords.fsu.edu/pdf/CSBSDPI-TChcklstChina.pdf"
+    },
+    {
+      "aliases": [
+        "C-SD4",
+        "Chinese form Short Dark Tetrad"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "csd4_28_adult_zh_cn_research",
+      "version": "1.0.0",
+      "title": "简式暗黑四分体量表中国版（C-SD4，28题）",
+      "leafId": "person.dark",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/csd4_28_adult_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://osf.io/ezwgf/"
     },
     {
       "key": "cshq_ch_r2025_caregiver_zh_cn_paper_scores",
@@ -5619,6 +5799,29 @@
       "sourceUrl": "https://doi.org/10.3390/ijerph192114196"
     },
     {
+      "aliases": [
+        "ECR-R",
+        "Experiences in Close Relationships–Revised"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "教育研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "ecrr36_adult_zh_cn_research",
+      "version": "1.0.0",
+      "title": "亲密关系经历量表修订版（ECR-R，成人36题）",
+      "leafId": "social.attach",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/ecrr36_adult_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://labs.psychology.illinois.edu/~rcfraley/measures/ecrr.htm"
+    },
+    {
       "key": "erq_ca10_zh_cn_research",
       "version": "1.0.0",
       "title": "儿童青少年情绪调节问卷（ERQ-CA，10题中文研究用本）",
@@ -5664,6 +5867,85 @@
       "registerRange": "A93:R93",
       "taxonomyReviewRange": "A93:L93",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/erss19_zh_cn_research/1.0.0/source.json"
+    },
+    {
+      "aliases": [
+        "ESQ",
+        "Experience of Service Questionnaire – 9–11岁儿童版"
+      ],
+      "population": [
+        "小学",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "esq12_child_zh_cn_research",
+      "version": "1.0.0",
+      "title": "服务体验问卷（ESQ，9–11岁儿童版）",
+      "leafId": "care.service",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/esq12_child_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.corc.uk.net/media/2664/esq_selfreport_9-11.pdf"
+    },
+    {
+      "aliases": [
+        "ESQ",
+        "Experience of Service Questionnaire – 家长或照顾者版"
+      ],
+      "population": [
+        "婴幼儿",
+        "学龄前",
+        "小学",
+        "初中",
+        "高中",
+        "未成年人",
+        "成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "esq12_parent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "服务体验问卷（ESQ，家长或照顾者版）",
+      "leafId": "care.service",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/esq12_parent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.corc.uk.net/media/2614/esq_parentreport.pdf"
+    },
+    {
+      "aliases": [
+        "ESQ",
+        "Experience of Service Questionnaire – 12–18岁青少年版"
+      ],
+      "population": [
+        "初中",
+        "高中",
+        "未成年人",
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "esq12_teen_zh_cn_research",
+      "version": "1.0.0",
+      "title": "服务体验问卷（ESQ，12–18岁青少年版）",
+      "leafId": "care.service",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/esq12_teen_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.corc.uk.net/media/2615/esq_selfreport_12-18.pdf"
     },
     {
       "key": "ets16_en",
@@ -6828,6 +7110,29 @@
       "registerRange": "A123:R123",
       "taxonomyReviewRange": "A123:L123",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/ips9_2021_zh_cn/1.0.0/source.json"
+    },
+    {
+      "aliases": [
+        "IQCODE-S",
+        "Short Informant Questionnaire on Cognitive Decline in the Elderly"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "知情者评定"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "iqcode16_informant_zh_cn_research",
+      "version": "1.0.0",
+      "title": "简式老年认知变化知情者问卷（IQCODE-S，16题）",
+      "leafId": "dev.age",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/iqcode16_informant_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://nceph.anu.edu.au/research/tools-resources/informant-questionnaire-cognitive-decline-elderly"
     },
     {
       "key": "iri28_davis_zh_cn_research",
@@ -8268,6 +8573,32 @@
       "sourceUrl": "https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/"
     },
     {
+      "aliases": [
+        "OCI-CV",
+        "Obsessive-Compulsive Inventory – Child Version"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "ocicv21_child_zh_cn_research",
+      "version": "1.0.0",
+      "title": "儿童强迫症状自评量表（OCI-CV，21题）",
+      "leafId": "mh.oc",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/ocicv21_child_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://kunskapsstodforvardgivare.se/download/18.2c4bd67b17c7e832743394f0/1635150903374/OCI-CV%20child%20version%20Swedish.pdf"
+    },
+    {
       "key": "ofs10_zh_cn_research",
       "version": "1.0.0",
       "title": "面向未来开放性量表（OFS成人10题，平台中文研究工作稿）",
@@ -8490,6 +8821,32 @@
       "sourcePath": "server-version/backend/src/modules/scale/instruments/phq9_zh_cn_research/1.0.0/source.json"
     },
     {
+      "aliases": [
+        "PID-5-BF",
+        "Personality Inventory for DSM-5 – Brief Form, Child Age 11–17"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "pid5bf25_child_zh_cn_research",
+      "version": "1.0.0",
+      "title": "DSM-5 人格量表简版（PID-5-BF，11–17岁自评25题）",
+      "leafId": "person.mal",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/pid5bf25_child_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.psychiatry.org/getmedia/e2112f01-d14a-4503-8440-d4a30c519676/APA-DSM5TR-ThePersonalityInventoryForDSM5BriefFormChildAge11To17.pdf"
+    },
+    {
       "key": "piq12_teacher_zh_cn_research",
       "version": "1.0.0",
       "title": "PIQ 感知融合问卷（简体中文教师版）",
@@ -8510,6 +8867,30 @@
       "contentLocale": "zh-CN",
       "targetLocale": "zh-CN",
       "sourceUrl": "https://piqinfo.ch/wp-content/uploads/2024/02/PIQ-Chinese_2024.pdf"
+    },
+    {
+      "aliases": [
+        "PQ-BC",
+        "Prodromal Questionnaire – Brief Child Version"
+      ],
+      "population": [
+        "小学",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "pqbc21_child_zh_cn_research",
+      "version": "1.0.0",
+      "title": "儿童简式前驱体验问卷（PQ-BC，21题）",
+      "leafId": "mh.psy",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/pqbc21_child_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://www.psychosisscreening.org/uploads/1/2/3/9/123971055/pqbc_questions.pdf"
     },
     {
       "aliases": [
@@ -8712,6 +9093,29 @@
       "leafId": "self.values",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/pvq_rr57_male_zh_cn/1.0.0/source.json",
       "sourceUrl": "https://scholarworks.gvsu.edu/orpc/vol2/iss2/9/"
+    },
+    {
+      "aliases": [
+        "RAS-DS",
+        "Recovery Assessment Scale – Domains and Stages"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "rasds38_adult_zh_cn_research",
+      "version": "1.0.0",
+      "title": "复元评估量表（RAS-DS，研究第3版38题）",
+      "leafId": "care.rec",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/rasds38_adult_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://ras-ds.net.au/wp-content/uploads/2016/03/ras-ds-2016-simplified-chinese.pdf"
     },
     {
       "key": "rcads25_youth_ucla2024_zh_cn",
@@ -9198,6 +9602,55 @@
       "registerRange": "A100:R100",
       "taxonomyReviewRange": "A100:L100",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/sci8_zh_cn_research/1.0.0/source.json"
+    },
+    {
+      "aliases": [
+        "SCOFF",
+        "SCOFF Questionnaire"
+      ],
+      "population": [
+        "初中",
+        "高中",
+        "未成年人",
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "scoff5_zh_cn_research",
+      "version": "1.0.0",
+      "title": "进食问题简短筛查问卷（SCOFF，5题）",
+      "leafId": "mh.eating",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/scoff5_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://doi.org/10.1136/bmj.319.7223.1467"
+    },
+    {
+      "aliases": [
+        "SDO7",
+        "Social Dominance Orientation Scale 7"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "sdo7_long16_zh_cn_research",
+      "version": "1.0.0",
+      "title": "社会支配倾向量表第七版（SDO₇，16题长版）",
+      "leafId": "social.bias",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/sdo7_long16_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://sites.lsa.umich.edu/ho-lab/wp-content/uploads/sites/277/2015/12/Ho-et-al-2015.-The-nature-of-social-dominance-orientation.pdf"
     },
     {
       "key": "sdq_parent_zh_cn",
@@ -10200,6 +10653,58 @@
       "sourceUrl": "https://eadn-wc02-15579226.nxedge.io/wp-content/uploads/2025/04/MFQ-Child-Short.pdf"
     },
     {
+      "aliases": [
+        "SNAP-IV",
+        "SNAP-IV 26-Item Teacher and Parent Rating Scale"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "家长评定"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "snapiv26_parent_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SNAP-IV 26项评定量表（家长版）",
+      "leafId": "dev.neuro",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/snapiv26_parent_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://capp.ucsf.edu/sites/g/files/tkssra5836/f/SNAP-IV-26-item-Teacher-and-Parent-rating-scale.pdf"
+    },
+    {
+      "aliases": [
+        "SNAP-IV",
+        "SNAP-IV 26-Item Teacher and Parent Rating Scale"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "教师评定"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "snapiv26_teacher_zh_cn_research",
+      "version": "1.0.0",
+      "title": "SNAP-IV 26项评定量表（教师版）",
+      "leafId": "dev.neuro",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/snapiv26_teacher_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://capp.ucsf.edu/sites/g/files/tkssra5836/f/SNAP-IV-26-item-Teacher-and-Parent-rating-scale.pdf"
+    },
+    {
       "key": "socs_s20_2023_zh_cn",
       "version": "1.0.1",
       "title": "苏塞克斯—牛津自我关怀量表（SOCS-S，2023中文20题平台勘误稿）",
@@ -11170,6 +11675,29 @@
       "sourceUrl": "https://doi.org/10.3390/bs14070593"
     },
     {
+      "aliases": [
+        "TARS",
+        "Treatment Adherence Rating Scale – Therapist"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "临床人员评定"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "tars5_therapist_zh_cn_research",
+      "version": "1.0.0",
+      "title": "治疗依从性评定量表（TARS，治疗师5题）",
+      "leafId": "care.adh",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/tars5_therapist_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10013098/"
+    },
+    {
       "key": "tas37_sarason_zh_cn",
       "version": "1.0.0",
       "title": "Sarason Test Anxiety Scale — Chinese 37-item Version",
@@ -11191,6 +11719,32 @@
       "registerRange": "A316:R316",
       "taxonomyReviewRange": "A316:L316",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/tas37_sarason_zh_cn/1.0.0/instrument.ts"
+    },
+    {
+      "aliases": [
+        "TASC-r",
+        "Therapeutic Alliance Scale for Children–Revised"
+      ],
+      "population": [
+        "小学",
+        "初中",
+        "高中",
+        "未成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "tascr12_child_zh_cn_research",
+      "version": "1.0.0",
+      "title": "儿童治疗联盟量表（TASC-r，儿童自评12题）",
+      "leafId": "care.ally",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/tascr12_child_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://sphsoutcomes.net/sites/default/files/users/user824/TherapeuticAllianceScaleForChi.pdf"
     },
     {
       "key": "teacher_subject_liking_biology_zh_cn",
@@ -12298,6 +12852,29 @@
       "targetLocale": "zh-CN",
       "sourcePath": "server-version/backend/src/modules/scale/instruments/tutoring_necessity_physics_zh_cn/1.1.0/source.json",
       "sourceUrl": "https://github.com/caohuibj/eduK12-new-version/blob/9df24d2e9fe7f66ad8245e026e3b41bb555a89c0/server-version/backend/src/modules/scale/instruments/tutoring_necessity_physics_zh_cn/1.0.0/source.json"
+    },
+    {
+      "aliases": [
+        "URICA",
+        "University of Rhode Island Change Assessment – Psychotherapy Version"
+      ],
+      "population": [
+        "成年人"
+      ],
+      "respondent": [
+        "本人自评"
+      ],
+      "context": [
+        "专业研究"
+      ],
+      "contentLocale": "zh-CN",
+      "targetLocale": "zh-CN",
+      "key": "urica32_therapy_zh_cn_research",
+      "version": "1.0.0",
+      "title": "罗得岛大学改变评估量表（URICA，心理治疗32题）",
+      "leafId": "care.ready",
+      "sourcePath": "server-version/backend/src/modules/scale/instruments/urica32_therapy_zh_cn_research/1.0.0/source.json",
+      "sourceUrl": "https://habitslab.umbc.edu/wp-content/uploads/sites/228/2014/07/University-of-Rhode-Island-Psychotherapy-Version-for-site.pdf"
     },
     {
       "key": "uwes3_en",
