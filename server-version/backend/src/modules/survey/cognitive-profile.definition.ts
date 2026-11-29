@@ -7,6 +7,7 @@ import {createSessionConfigSnapshot,parseSessionConfigSnapshot} from '../cogniti
 import type {TaskDefinition,SessionConfigSnapshot} from '../cognitive/v2/types'
 import {prepareRelease,type ReleaseInput} from '../measurement-content/release'
 import type {StoredRelease} from '../measurement-content/repository'
+import { surveyCognitiveProfileTypes } from './cognitive-profile-types'
 const hash=z.string().regex(/^[a-f0-9]{64}$/)
 export const SURVEY_COGNITIVE_PROFILE_TEMPLATE='native-profile-v1' as const
 export const surveyCognitiveProfileDraftSchema=z.object({schemaVersion:z.literal(2),templateKey:z.literal(SURVEY_COGNITIVE_PROFILE_TEMPLATE),artifactHash:hash}).strict()
@@ -22,7 +23,7 @@ function fail(message='Survey 精确 profile 冻结定义不一致'):never{throw
  * and span kernels only. Existing span runners and scorers retain stopping rules;
  * no renderer, media authority or norm transfer is introduced. */
 export function assertSurveyCognitiveProfileExecutable(artifact:CognitiveProfileArtifact){
- if(artifact.schemaVersion!==2||!artifact.execution||!['reaction','gonogo','digitbackward','corsi'].includes(artifact.identity.testType)
+ if(artifact.schemaVersion!==2||!artifact.execution||!surveyCognitiveProfileTypes.includes(artifact.identity.testType)
   ||artifact.execution.presentation!==null||artifact.execution.referenceDefinitions.length||artifact.execution.compiledRuntime.referenceBindingDefinition.selections.length)
   fail('此精确 profile 尚无已验证的 Survey 原生/媒体/参考适配，暂不可选')
 }

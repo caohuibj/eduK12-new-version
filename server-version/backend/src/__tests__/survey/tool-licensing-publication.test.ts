@@ -248,18 +248,21 @@ describe('expanded Survey public-source publication licensing', () => {
   it('maps directory-supported exact cognitive profiles across configurations without a source query', async () => {
     await authorizeSurveyStandardPublication(tx(), input([
       cognitiveProfile('reaction', 'experience'), cognitiveProfile('reaction', 'research', 'c'.repeat(64)), cognitiveProfile('gonogo'),
+      cognitiveProfile('digitbackward', 'experience'), cognitiveProfile('corsi', 'experience'),
     ]))
     expect(mocks.tx.$queryRaw).not.toHaveBeenCalled()
-    expect(mocks.authorize).toHaveBeenCalledWith(mocks.tx, expect.objectContaining({ toolKeys: ['COGNITIVE:gonogo', 'COGNITIVE:reaction'] }))
+    expect(mocks.authorize).toHaveBeenCalledOnce()
+    expect(mocks.authorize).toHaveBeenCalledWith(mocks.tx, expect.objectContaining({
+      toolKeys: ['COGNITIVE:corsi', 'COGNITIVE:digitbackward', 'COGNITIVE:gonogo', 'COGNITIVE:reaction'],
+    }))
   })
 
-  it('leaves private forms/scales, raw legacy cognitive/SJT and not-yet-listed span profiles compatible', async () => {
+  it('leaves private forms/scales and raw legacy cognitive/SJT compatible', async () => {
     await authorizeSurveyStandardPublication(tx(), input([
       { kind: 'FORM' }, { kind: 'SCALE' },
       { kind: 'FORM', sourceProvenance: { source: { kind: 'FORM', sourceId: 'questionnaire:private' } } },
       { kind: 'COGNITIVE', sourceProvenance: { source: { kind: 'COGNITIVE', sourceId: 'raw-config' }, cognitiveProfile: { testType: 'reaction' } } },
       { kind: 'SJT', sourceProvenance: { source: { kind: 'SJT', sourceId: 'registry:scenario' } } },
-      cognitiveProfile('digitbackward'), cognitiveProfile('corsi'),
     ]))
     expect(mocks.tx.$queryRaw).not.toHaveBeenCalled()
     expect(mocks.authorize).not.toHaveBeenCalled()

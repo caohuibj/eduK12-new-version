@@ -5,8 +5,16 @@ import { beforeAll,afterAll,describe,expect,it,vi } from 'vitest'
 import { integrationDatabaseUrl,requireIsolatedReleaseDatabase } from '../integration/integration-env'
 import { canonicalHash } from '../../modules/assessment-runtime/canonical'
 import { decryptUnifiedRuntimePayload } from '../../modules/assessment-runtime/security'
-import { compileFrozenResearchUnit,type ResearchFrozenPublication } from '../../modules/survey/publication.service'
+import { compileFrozenResearchUnit,type ResearchFrozenPublication,type ResearchFrozenUnit } from '../../modules/survey/publication.service'
 import { initialCognitiveDefinition } from '../../modules/survey/cognitive.definition'
+import { compileSurveyCognitiveProfile,surveyCognitiveProfilePointer } from '../../modules/survey/cognitive-profile.definition'
+import { syntheticCognitiveTrials } from '../../modules/survey/governed-tool.trial'
+import { buildCognitiveProfileArtifact } from '../../modules/assessment-authorization/cognitive-profile-artifact'
+import { getCognitiveRegistryEntry } from '../../modules/cognitive/cognitive.registry'
+import { seeds as backwardSeeds } from '../../modules/cognitive/tasks/digitbackward/seeds'
+import { seeds as corsiSeeds } from '../../modules/cognitive/tasks/corsi/seeds'
+import { cognitiveMeasurementRelease } from '../../modules/measurement-content/cognitive'
+import { prepareRelease } from '../../modules/measurement-content/release'
 import { compileSurveyFlow } from '../../modules/survey/flow.definition'
 import { startSurveyCognitive,readSurveyCognitive,readSurveyCognitiveProgress,interruptSurveyCognitive,
   readSurveyCognitiveProgressFromVerifiedAttempt,restartSurveyCognitive,submitSurveyCognitiveFinal,type SurveyCognitiveProof } from '../../modules/survey/cognitive.service'
@@ -49,12 +57,12 @@ suite('Survey cognitive PostgreSQL authority, immutability and serialized lifecy
     process.env.SURVEY_PUBLICATION_ENABLED=priorFlags.publication
     await db?.$disconnect()
   })
-  async function fixture(options:{linked?:boolean;conditional?:boolean;consentVersion?:number}={}):Promise<Fixture>{
+  async function fixture(options:{linked?:boolean;conditional?:boolean;consentVersion?:number;cognitiveUnit?:ResearchFrozenUnit}={}):Promise<Fixture>{
     const projectId=randomUUID(),waveId=randomUUID(),publicationId=randomUUID(),publicId=randomUUID(),attemptId=randomUUID()
     const units=[compileFrozenResearchUnit({id:randomUUID(),instrumentKey:'screen',title:'Eligibility',revision:1,kind:'FORM',
       definition:{schemaVersion:1,pages:[{pageKey:'p',title:'Eligibility',questions:[{itemKey:'eligible',type:'SINGLE',
         prompt:'Continue?',required:true,options:[{optionKey:'yes',label:'Yes'},{optionKey:'no',label:'No'}],rows:[]}]}]}}),
-      compileFrozenResearchUnit({id:randomUUID(),instrumentKey:'go',title:'Go/No-Go',revision:1,kind:'COGNITIVE',definition:initialCognitiveDefinition()})]
+      options.cognitiveUnit??compileFrozenResearchUnit({id:randomUUID(),instrumentKey:'go',title:'Go/No-Go',revision:1,kind:'COGNITIVE',definition:initialCognitiveDefinition()})]
     const mode=options.linked?'LINKED_WAVES':'SINGLE_UNLINKED'
     const snapshot:ResearchFrozenPublication={schemaVersion:1,purpose:'RESEARCH_ONLY',projectId,waveId,
       collectionMode:mode,consentVersion:1,linkageNoticeConfirmed:!!options.linked,
@@ -173,6 +181,38 @@ suite('Survey cognitive PostgreSQL authority, immutability and serialized lifecy
     expect(read.result).toBeNull();expect(read.feedbackDeferred).toBe(true);expect(read.resultReference).toEqual(reference)
     await expect(db.$executeRaw`UPDATE survey_cognitive_results SET trial_count=119 WHERE id=${reference.resultId}`).rejects.toThrow()
     await expect(db.$executeRaw`DELETE FROM survey_cognitive_results WHERE id=${reference.resultId}`).rejects.toThrow()
+  })
+  it.each([
+    {seed:backwardSeeds[0],maxSpan:2},
+    {seed:corsiSeeds[0],maxSpan:3},
+  ])('persists a legal early FINAL for $seed.testType at its frozen span budget',async({seed,maxSpan})=>{
+    const {testType,engineVersion,scoringVersion}=seed
+    const entry=getCognitiveRegistryEntry(testType,engineVersion,scoringVersion)
+    if(!entry)throw new Error('Missing native span runner')
+    const measurement={...prepareRelease(cognitiveMeasurementRelease({
+      ...seed,localId:testType,version:seed.configVersion,scope:{kind:'PLATFORM'},
+    })),releaseId:randomUUID(),publishedBy:owner,publishedAt:new Date(),status:'PUBLISHED' as const}
+    if(measurement.layer!=='MEASUREMENT')throw new Error('Expected a frozen measurement release')
+    const frozen=compileSurveyCognitiveProfile(buildCognitiveProfileArtifact({
+      config:{...seed,id:randomUUID()},entry,profile:'experience',
+      measurement:{releaseId:measurement.releaseId,contentHash:measurement.contentHash},
+    }),measurement)
+    const f=await fixture({cognitiveUnit:{draftId:randomUUID(),instrumentKey:testType,title:seed.name,
+      kind:'COGNITIVE',draftRevision:1,sourceDigest:canonicalHash(frozen),scoringDigest:frozen.measurementDigest,
+      compiledDefinition:frozen,displayDefinition:surveyCognitiveProfilePointer(frozen)}})
+    const session=await startSurveyCognitive(f.proof,testType,{priorAnswers,administrationProvenance:provenance})
+    const trials=syntheticCognitiveTrials(session.randomSeed,0,frozen)
+    expect(trials).toHaveLength(4)
+    expect(trials.length).toBeLessThan(frozen.maxTrials)
+    const input={submissionId:randomUUID(),attemptEpoch:session.attemptEpoch,definitionHash:session.definitionHash!,
+      trials,administrationProvenance:provenance}
+    const submitSpan=(candidate:typeof input)=>submitSurveyCognitiveFinal(f.proof,testType,session.sessionId,candidate)
+    await expect(submitSpan({...input,trials:trials.slice(0,2)})).rejects.toMatchObject({statusCode:400})
+    const receipt=await submitSpan(input)
+    const [stored]=await db.$transaction(tx=>loadSurveyCognitiveResults(tx,{projectId:f.projectId,waveId:f.waveId,
+      attemptId:f.proof.attemptId,publicationId:f.publicationId,references:[receipt.resultReference],includeRaw:true}))
+    expect(stored.raw?.trials).toEqual(trials)
+    expect(stored.result.metrics).toMatchObject({maxSpan,totalCorrectTrials:2})
   })
   it('permits one interrupted whole-unit restart, rejects late old FINAL and second restart',async()=>{
     const f=await fixture(),s=await start(f)
