@@ -1,0 +1,450 @@
+{
+  "fb75d879a615": {
+    "sentence": 0,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2292,
+    "sha256": "65a46d4ba32b308c2a117e7d7bf050034ff057883de18be4ab2fc44dd4a89a59"
+  },
+  "9f95261eb4ed": {
+    "sentence": 0,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2136,
+    "sha256": "bb6d09541a438bee7bc788fefc03fd2fdeffd356d6d68fb8349751bc379f447f"
+  },
+  "27d1c292dfaf": {
+    "sentence": 0,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2581,
+    "sha256": "849529504ba9b3b5e51a099c886788790b3bbb83fc246e65b76ea30c8079ed82"
+  },
+  "f683526b04c7": {
+    "sentence": 0,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2069,
+    "sha256": "40f77b78af14c83e955f9df03fa7fd0c9dc7e8ea1bfc3278de0e52f810063b2a"
+  },
+  "dcc024cf23d7": {
+    "sentence": 0,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2292,
+    "sha256": "33742df17b600d66c5513a1ad5be6aca977fcb0ad43d28ccfde25cdb4d6a71b4"
+  },
+  "296bc5548960": {
+    "sentence": 0,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2136,
+    "sha256": "d1c1e13cf12b8a10cfdc988a5e318009227f717b190c3ffe64a70b11d0b8383f"
+  },
+  "ca88a29cef7e": {
+    "sentence": 0,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2581,
+    "sha256": "4b5326062cc35fb9e475b63fd5a6976f35948c35a2b5be1818450656c8e36d82"
+  },
+  "b0d061495c37": {
+    "sentence": 0,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2069,
+    "sha256": "0eadb402bab2a77879ae5dab1185d9a136cc3632ff91a12c9930c8d2f50a2dab"
+  },
+  "122a02323154": {
+    "sentence": 1,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2418,
+    "sha256": "13c950635c47c981b4df0bd8667d99ab9f8ec42c3d9463ecb4eaf26a274fdc69"
+  },
+  "9bb671b81c48": {
+    "sentence": 1,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2254,
+    "sha256": "571cc8a4b9ed760dbd7b3cfcd67f307ba319daf5a08e3e706ffe274e47c821b3"
+  },
+  "bb1c32d0ede7": {
+    "sentence": 1,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2723,
+    "sha256": "60006a4005e1efb881fd434f799293a3821f3f601ef208c0c9ceffd63c99953e"
+  },
+  "f622687c57ce": {
+    "sentence": 1,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2183,
+    "sha256": "635e9a4226cd46b11e91ec60c10af85d532f6ecf5c277052e1cbbfbadac4cdd2"
+  },
+  "bda48b8e6225": {
+    "sentence": 1,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2418,
+    "sha256": "de272b4bc219a990c0f53a6377a62aaad215abac933c19e54b7674e504937b73"
+  },
+  "142534cd8488": {
+    "sentence": 1,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2254,
+    "sha256": "b8ed8d7f4f395cdd4227ca7f0d282bf9ae9eabf7a49ee0957ef13a8885272e8e"
+  },
+  "5aba183abe4c": {
+    "sentence": 1,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2723,
+    "sha256": "0e00ff417a65bc60d1081ac847ae007f61b94aec346a49f3376ea93888288e5b"
+  },
+  "a9a1c1458988": {
+    "sentence": 1,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2183,
+    "sha256": "33c31c2ed4998e54e2fa214290beb23aceb389b68a9b0dd5e12c68f7a331c5e6"
+  },
+  "2dd284e4d4a1": {
+    "sentence": 2,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2581,
+    "sha256": "9a4d380cf809b0d36246ed7871c02e9ef7a2bd868a6dd8323d97a8c947fae5ef"
+  },
+  "7e46b7f3c661": {
+    "sentence": 2,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2406,
+    "sha256": "e0be36a223b47ad5ed24acac10c380e6d44c29ebe61f9569e5fc9251b309c22c"
+  },
+  "a4853cf5292c": {
+    "sentence": 2,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2907,
+    "sha256": "6ba799814d2af991dccd4d0774e0946424b9b000a7303489771d1d5908491c79"
+  },
+  "07d83d4835c3": {
+    "sentence": 2,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2331,
+    "sha256": "0c615879afa95efeeb550392e9cb0e4b1b31af6cb8d843e0b2ac9dda4685034c"
+  },
+  "cc7820da9247": {
+    "sentence": 2,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2581,
+    "sha256": "bf5fb33f240c773dc4f192a6964975b5f95b2b9ab0101391cbaafc8b05a0e002"
+  },
+  "54fb22772920": {
+    "sentence": 2,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2406,
+    "sha256": "84b500909e3136c3f024057c47749480bbdf9c02fc775b517104bccf31e7ef35"
+  },
+  "359d8d008a63": {
+    "sentence": 2,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2907,
+    "sha256": "cdd399b678fabb0d23f8a50d44e9fdc5d8c695260bb1c73a4e0e506d1b7cffea"
+  },
+  "dff309ae9ca8": {
+    "sentence": 2,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2331,
+    "sha256": "ef8f1473e035fe5e3876c8e8593ceac0330d83f96a09e5e00601808c750647ca"
+  },
+  "8f3e17c47207": {
+    "sentence": 3,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2448,
+    "sha256": "1253d08c948e6d3d36eedbf24780d3a30e58bec246cc599a3650daf6e71793ea"
+  },
+  "2164f4d3fb72": {
+    "sentence": 3,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2282,
+    "sha256": "7ae8e0562825973d24e0b692f6b0f074ef89d2e698fcf656278bb7b82844e8b8"
+  },
+  "0a0a9b78bd74": {
+    "sentence": 3,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2757,
+    "sha256": "df2ca776b4cc4e021a9806e9ec82868af3368a98c7cd6a8b226d918e63360e4a"
+  },
+  "8891a614d686": {
+    "sentence": 3,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2210,
+    "sha256": "8aa74a39df3727d84362143a206a7fa4e1966944b9c3a167f49670b7882341e9"
+  },
+  "52b1154ab8dd": {
+    "sentence": 3,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2448,
+    "sha256": "623873fed03e9be017403d1ea4322e05819a5959cb5709fe4d8bdee78e0c37d7"
+  },
+  "3216eb1e65c1": {
+    "sentence": 3,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2282,
+    "sha256": "2a1dc5db34587af53acdfaea6f4bef2100a1ae95ed29408d18855bdc1d8e5894"
+  },
+  "cd9f4486147e": {
+    "sentence": 3,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2757,
+    "sha256": "16ebec659748f913679f23314d61a9b305bc9154c5388a5c11df2b323b6bf389"
+  },
+  "8eb349df783d": {
+    "sentence": 3,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2210,
+    "sha256": "f6a95e80a177108bd3a8db121eb1484a86492bf410dc9be80778445670266cb7"
+  },
+  "8e0d82eea90c": {
+    "sentence": 4,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2453,
+    "sha256": "0e8435af8865e4ffaab29f210e7db11c46030d64599497ad6099141b889c6b4b"
+  },
+  "6e69ac0d279b": {
+    "sentence": 4,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2286,
+    "sha256": "f616390bd7fdc33398e1abfeff2279f18a17c223331b979c0683bedbaa1fea77"
+  },
+  "df30096bacee": {
+    "sentence": 4,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2762,
+    "sha256": "73d509a33ddae5dc04b1426ea51c53accd4fcaa9e427af32f56d45a21a7bc5b6"
+  },
+  "066a096ed5c1": {
+    "sentence": 4,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2215,
+    "sha256": "6dc0de7d2e6d5054d890f748e7134b1dd4969c42d19bb4b6ca3cbc92f29d6cdd"
+  },
+  "ab6701ea5633": {
+    "sentence": 4,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2453,
+    "sha256": "04c4feaf55ed80f3a812814d002278db56debae468be34745d303f62d3f9e4fa"
+  },
+  "9af825765d63": {
+    "sentence": 4,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2286,
+    "sha256": "ec1ff183cb4cebbc87cd714da22125a8546da4c7540897d4c819bd016c94402f"
+  },
+  "6af5182e94ec": {
+    "sentence": 4,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2762,
+    "sha256": "d8391e59d0094288414884cccc9480e1f631c4f72ee48d308ba595a56e8d7420"
+  },
+  "50fe4834aeb0": {
+    "sentence": 4,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2215,
+    "sha256": "1960f62fee15e62b1d95663818759376a3380fea8857a8243a3f8726bbe8314b"
+  },
+  "9a2ebbe91c09": {
+    "sentence": 5,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2363,
+    "sha256": "5305bd6999e46d38695d341653f701166414185ff584d57c9e16e73ccf5b84b2"
+  },
+  "b333346d30e4": {
+    "sentence": 5,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2202,
+    "sha256": "f44da7638ad9965b6634334fa1d1feaa2a3f6d5ee9f2ad4ea5e3b99ac5aba5c2"
+  },
+  "efa9a9ccdf54": {
+    "sentence": 5,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2661,
+    "sha256": "ad3e3728ba310a1b3a564b1e32aaebd66ab354ab6d904c8c85831f6eb6c2575f"
+  },
+  "c0c0b69ee9cb": {
+    "sentence": 5,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2134,
+    "sha256": "8cc759d4a5b84aee0fdbd3b986d89dfa95183f93c3305a5432efc9c5c333cf7a"
+  },
+  "4653d8947501": {
+    "sentence": 5,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2363,
+    "sha256": "28d8916b43a41d9928ec2889cb13eb777aaac4d096d03e3b2b457f598171923f"
+  },
+  "2e9dbbbf2940": {
+    "sentence": 5,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2202,
+    "sha256": "710ec13e47ca25d6a441ef1fb77531056dc5cb6ef485796d1bf5bb8b295c056a"
+  },
+  "d609755f2a54": {
+    "sentence": 5,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2661,
+    "sha256": "52f7c12e66254694ccbbc6b63695ac770505c1df4da54f0386e2c34a42e911f4"
+  },
+  "42d1fd71f808": {
+    "sentence": 5,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2134,
+    "sha256": "fc83c909f3e96a0d71146b048131de0139305b96c21535257fa9044be5a85f94"
+  },
+  "0e6ca9791e24": {
+    "sentence": 6,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2432,
+    "sha256": "50f8c3ffaf543ec3a02ce4add6af6cc96bf448585d461bdc065d62a0e6f7eae9"
+  },
+  "8a7b7890f7e4": {
+    "sentence": 6,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2266,
+    "sha256": "4e5757ae290605c3a7cfd7e00d344f7e50790f273470444e97d764f35c33568c"
+  },
+  "6ab70c1c3c46": {
+    "sentence": 6,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 2739,
+    "sha256": "758fe785c28d886e43a28513077232ffa4d6057b809282bcdfb1d2032fb69830"
+  },
+  "e3cd8508b4c7": {
+    "sentence": 6,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2196,
+    "sha256": "b9d5cca4275944aaab752eafb41aebbe2f509b26e03eed76a95c752991470d5e"
+  },
+  "2e60b7183816": {
+    "sentence": 6,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2432,
+    "sha256": "05ae91e583f9dd75c070b8cbea1a030f00a8a75d53051cfa018bcc73555b8710"
+  },
+  "32fc2f81bb71": {
+    "sentence": 6,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2266,
+    "sha256": "e226658bb8d55f4e7382a7a8e20187a3d8417f4fb8520bf8f0ae0b7e68c8406b"
+  },
+  "806ec779b792": {
+    "sentence": 6,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 2739,
+    "sha256": "30a15357040aeef435b905472dfa22626420ad20d93056bab16b552d17092034"
+  },
+  "aed398445f81": {
+    "sentence": 6,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2196,
+    "sha256": "95afaf7e965f6ed07aebeff96268d2944da3e48cb50d4a6838b35bcb0be80184"
+  },
+  "b657bd10da25": {
+    "sentence": 7,
+    "profile": "A",
+    "intended": "calm",
+    "ms": 2704,
+    "sha256": "7b989353591dbeaf88dc4e6b7d32149935c929bed00d82f73797177cde1824bb"
+  },
+  "157de9520e88": {
+    "sentence": 7,
+    "profile": "A",
+    "intended": "joy",
+    "ms": 2520,
+    "sha256": "203e0c0dc01d6f2a49cc7dec137c747a81938bb376b3610d2aeb04d32c1d725d"
+  },
+  "ce8f698e68f1": {
+    "sentence": 7,
+    "profile": "A",
+    "intended": "sad",
+    "ms": 3045,
+    "sha256": "6460f712a7d88d337765ca738ba468590f0300d1e040d60557b86ae52e2d627e"
+  },
+  "15d6f5446b55": {
+    "sentence": 7,
+    "profile": "A",
+    "intended": "anger",
+    "ms": 2441,
+    "sha256": "1226416d1057880bbc8db9f86cc8638625da678d8b34af5f1bc7f0ebccf34029"
+  },
+  "67d5b909997f": {
+    "sentence": 7,
+    "profile": "B",
+    "intended": "calm",
+    "ms": 2704,
+    "sha256": "823346959e216ee3728fae5c3ca872dcd4c185f63100ee74b25d66650d8e7048"
+  },
+  "9a742267905e": {
+    "sentence": 7,
+    "profile": "B",
+    "intended": "joy",
+    "ms": 2520,
+    "sha256": "0fec08f67cd39385c4cba79d025381f76e53de8278ad81f9ca31455058482bac"
+  },
+  "0b4ac1a87e15": {
+    "sentence": 7,
+    "profile": "B",
+    "intended": "sad",
+    "ms": 3045,
+    "sha256": "d39ebed9e7d997e2bc907f730cec7a04a5bda5cf2cb338781548d07ad7a5a694"
+  },
+  "22ddcd79924c": {
+    "sentence": 7,
+    "profile": "B",
+    "intended": "anger",
+    "ms": 2441,
+    "sha256": "cca957df5fe6bf2e891f96bfc67f28205e4446ef8a11d6d15c5fa9844c310934"
+  }
+}

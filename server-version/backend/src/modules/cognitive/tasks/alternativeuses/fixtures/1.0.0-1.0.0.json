@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "alternativeuses",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "AI-authored synthetic work and scoring sheets for deterministic software QA only. No participant, real rater, norm or reliability estimate.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "alternativeuses-mandarin-work-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-score-sheet",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 2,
+              "mode": "学生书写原文",
+              "status": "rated",
+              "sample": "收集落叶\n用作游戏中的道具\n收集落叶",
+              "elapsedMs": 120000,
+              "ratings": [
+                {
+                  "code": "QA-A",
+                  "ideas": [
+                    {
+                      "decision": "valid",
+                      "category": "甲类",
+                      "novelty": 1
+                    },
+                    {
+                      "decision": "valid",
+                      "category": "乙类",
+                      "novelty": 2
+                    },
+                    {
+                      "decision": "duplicate"
+                    }
+                  ]
+                },
+                {
+                  "code": "QA-B",
+                  "ideas": [
+                    {
+                      "decision": "valid",
+                      "category": "甲类",
+                      "novelty": 1
+                    },
+                    {
+                      "decision": "valid",
+                      "category": "乙类",
+                      "novelty": 2
+                    },
+                    {
+                      "decision": "duplicate"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "rated": 1,
+          "interrupted": 0,
+          "empty": 0,
+          "agreements": 3,
+          "compared": 3,
+          "disputed": 0,
+          "fluency": 2,
+          "fluencyCount": 1,
+          "flexibility": 2,
+          "flexibilityCount": 1,
+          "originality": 1.5,
+          "originalityCount": 1
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "disagreement": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "alternativeuses-mandarin-work-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-score-sheet",
+        "trials": []
+      },
+      "expectedError": "版本、种子或作品数不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "alternativeuses-mandarin-work-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-score-sheet",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 2,
+              "mode": "学生书写原文",
+              "status": "rated",
+              "sample": "收集落叶\n用作游戏中的道具\n收集落叶",
+              "elapsedMs": 120000,
+              "ratings": [
+                {
+                  "code": "QA-A",
+                  "ideas": [
+                    {
+                      "decision": "valid",
+                      "category": "甲类",
+                      "novelty": 1
+                    },
+                    {
+                      "decision": "valid",
+                      "category": "乙类",
+                      "novelty": 2
+                    },
+                    {
+                      "decision": "duplicate"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "完整作品和两份不同盲评记录是计分条件"
+    }
+  ]
+}

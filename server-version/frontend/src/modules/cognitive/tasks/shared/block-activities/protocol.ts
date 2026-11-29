@@ -8,6 +8,7 @@ export interface Prompt {
   title: string
   text?: string
   picture?: string
+  clip?: { id: string; ms: number }
   options?: Option[]
   entry?: boolean
   duration?: number
@@ -54,6 +55,7 @@ export function stimulusOf(p: Prompt) {
     p.picture ?? '',
     p.options?.map((o) => [o.value, o.label]) ?? [],
     p.duration ?? 0,
+    ...(p.clip ? [p.clip.id,p.clip.ms] : []),
   ])
 }
 export function accepted(p: Prompt, value: string) {

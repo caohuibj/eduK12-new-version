@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "rapidnaming",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "AI-authored synthetic work and scoring sheets for deterministic software QA only. No participant, real rater, norm or reliability estimate.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "rapidnaming-familiar-icons-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-score-sheet",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 1,
+              "icons": [
+                "clock",
+                "chair",
+                "comb",
+                "umbrella",
+                "fish",
+                "chair",
+                "clock",
+                "umbrella",
+                "comb",
+                "fish",
+                "chair",
+                "fish",
+                "umbrella",
+                "comb",
+                "clock",
+                "umbrella",
+                "clock",
+                "chair",
+                "comb",
+                "fish",
+                "umbrella",
+                "fish",
+                "clock",
+                "chair",
+                "comb",
+                "clock",
+                "comb",
+                "chair",
+                "umbrella",
+                "fish"
+              ],
+              "status": "observed",
+              "elapsedMs": 28000,
+              "marks": [
+                "corrected",
+                "error",
+                "omitted",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct",
+                "correct"
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "validSheets": 1,
+          "interrupted": 0,
+          "uncertain": 0,
+          "elapsedMs": 28000,
+          "firstCorrect": 27,
+          "selfCorrected": 1,
+          "errors": 1,
+          "omitted": 1,
+          "correctlyNamedPerSecond": 1
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "rapidnaming-familiar-icons-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-score-sheet",
+        "trials": []
+      },
+      "expectedError": "命名页数、配置或种子不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "rapidnaming-familiar-icons-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-score-sheet",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 1,
+              "icons": [
+                "clock",
+                "chair",
+                "comb",
+                "umbrella",
+                "fish",
+                "chair",
+                "clock",
+                "umbrella",
+                "comb",
+                "fish",
+                "chair",
+                "fish",
+                "umbrella",
+                "comb",
+                "clock",
+                "umbrella",
+                "clock",
+                "chair",
+                "comb",
+                "fish",
+                "umbrella",
+                "fish",
+                "clock",
+                "chair",
+                "comb",
+                "clock",
+                "comb",
+                "chair",
+                "umbrella",
+                "fish"
+              ],
+              "status": "observed",
+              "elapsedMs": 28000,
+              "marks": []
+            }
+          }
+        ]
+      },
+      "expectedError": "命名时间和逐格记录不完整"
+    }
+  ]
+}

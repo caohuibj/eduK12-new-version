@@ -1,3 +1,7 @@
+import { readFileSync } from 'node:fs'
+import { schoolMaterials, type SchoolTask } from '../../modules/cognitive/school-performance/config'
+import { promptOrder } from '../../modules/cognitive/school-performance/work-bank'
+import { grid, itemOrder } from '../../modules/cognitive/tasks/rapidnaming/protocol'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import type { Server } from 'node:http'
@@ -48,14 +52,15 @@ async function credentials(id: string) {
     accountDomain: 'SCHOOL', mfaVerifiedAt: Math.floor(Date.now() / 1000) })
 }
 
-async function publishObserverRun() {
+type ObserverKey = 'hanziwordreading' | SchoolTask
+async function publishObserverRun(key: ObserverKey) {
   const f = await setupEducationLibraryRuntimeFixture({ db, product: 'SCHOOL', responseMode: 'TEACHER_REPORT', publisher: 'PSYCHOLOGY', trackCount: 0, publish: false })
   const examiner = await db.user.findUniqueOrThrow({ where: { id: f.participantUserId } })
   await db.campusAccount.upsert({ where: { userId: examiner.id }, update: {},
     create: { userId: examiner.id, loginName: examiner.username, normalizedLogin: examiner.username.toLowerCase() } })
   const system = f.libraryAdminUserId
   const proof = { tokenVersion: 0, adminVerifiedAt: Math.floor(Date.now() / 1000), adminSessionId: randomUUID() }
-  const seed = seeds.find(s => s.configVersion === '1.0.0-g1-2-a')!
+  const seed = key === 'hanziwordreading' ? seeds.find(s => s.configVersion === '1.0.0-g1-2-a')! : { testType: key, configVersion: '1.0.0', engineVersion: '1.0.0', scoringVersion: '1.0.0' }
   const { testType, configVersion, engineVersion, scoringVersion } = seed
   const installation = await installCognitiveConfigs(db, { schemaVersion: 1, items: [{ testType, configVersion, engineVersion, scoringVersion }] }, system)
   expect(installation.hasBlocked).toBe(false)
@@ -76,14 +81,14 @@ async function publishObserverRun() {
       capabilities: ['material.distribute'], delegableCapabilities: [], remainingDelegationDepth: 0, validFrom, expiresAt } })
   const use = await grantEducationCognitiveProfileUse(manager.id, scope, configId, 'experience', {
     requestId: randomUUID(), userId: f.managerUserId, authorityGrantId: root.grantId, expectedAuthorityVersion: 1,
-    artifactHash: selected.artifactHash, configurationName: '一二年级 A 卷教师现场认读', validFrom, expiresAt })
+    artifactHash: selected.artifactHash, configurationName: '教师现场施测 · '+key, validFrom, expiresAt })
   const author = { entry: scope.product, organizationId: f.organizationId, principal: { userId: f.managerUserId, accountDomain: 'SCHOOL' as const } }
   const catalog = await listEducationPublicSources(author, { kind: 'COGNITIVE' })
   const choice = catalog.list.find(s => s.sourceId === configId && s.artifactHash === selected.artifactHash)!
   expect(choice.selectedBinding?.authorizationId).toBe(use.id)
-  const draft = await createPrivateTool(author, { kind: 'COMPOSITION', title: '现场朗读' })
+  const draft = await createPrivateTool(author, { kind: 'COMPOSITION', title: '现场施测 · '+key })
   const definition = { schemaVersion: 1, adapterVersion: '1.0.0', administration: { population: 'STUDENT', responseMode: 'TEACHER_REPORT' },
-    instruction: '教师出示字卡，学生朗读。', blocks: [{ blockId: randomUUID(), instruction: '', source: { provider: 'COGNITIVE_CONFIG', kind: 'COGNITIVE',
+    instruction: '教师按当前测验的说明施测并记录。', blocks: [{ blockId: randomUUID(), instruction: '', source: { provider: 'COGNITIVE_CONFIG', kind: 'COGNITIVE',
       versionId: configId, contentHash: choice.contentHash, profile: 'experience', artifactHash: selected.artifactHash, selectedBinding: choice.selectedBinding } }] }
   const saved = await updatePrivateTool(author, draft.id, { expectedRevision: 1, title: draft.title, definition })
   const fixed = await freezePrivateTool(author, draft.id, { expectedRevision: saved.revision, expectedContentHash: saved.contentHash })
@@ -144,8 +149,9 @@ suite('school teacher-administered hanzi oral reading', () => {
     if (server) { server.closeAllConnections(); await new Promise<void>(done => server.close(() => done())) }
     await db.$disconnect()
   })
-  it('binds a distinct student and homeroom teacher, accepts six securely recorded ratings and withholds observer results', async () => {
-    const { f, executionId, run } = await publishObserverRun()
+  it.each<ObserverKey>(['hanziwordreading', ...Object.keys(schoolMaterials) as SchoolTask[]])('binds %s to the assigned student and teacher, stores scored observations and withholds observer results', async (key) => {
+    const golden = key === 'hanziwordreading' ? null : JSON.parse(readFileSync(resolve('src/modules/cognitive/tasks', key, 'fixtures/1.0.0-1.0.0.json'), 'utf8')).cases[0]
+    const { f, executionId, run } = await publishObserverRun(key)
     const actor = f.participantUserId
     async function request(id: string, path: string, body?: unknown) {
       const token = await credentials(id)
@@ -164,7 +170,7 @@ suite('school teacher-administered hanzi oral reading', () => {
     let finalPath: string
     let finalPayload: unknown
 
-    if (build) {
+    if (build && key === 'hanziwordreading') {
       const schoolOrigin = origin.replace('127.0.0.1', 'school.eduk12.top')
       const browser = await chromium.launch({ executablePath: process.env.COGNITIVE_E2E_BROWSER_EXECUTABLE,
         args: ['--host-resolver-rules=MAP school.eduk12.top 127.0.0.1', '--no-proxy-server'] })
@@ -215,15 +221,24 @@ suite('school teacher-administered hanzi oral reading', () => {
       const session = await request(actor, childPath)
       expect(session.status, session.message).toBe(200)
       expect(session.data.examinerAdministration).toBe('TEACHER_OBSERVED_STUDENT')
-      const frozen = makeConfig('g1-2', 'A', 'experience')
-      const cards = formalOrder(frozen, session.data.randomSeed)
-      const trials = cards.map((card, trialIndex) => {
-        const outcome = outcomes[trialIndex]
-        return createTrialEnvelope({ trialIndex, phase: 'test', startedAtPerfMs: trialIndex * 2000, endedAtPerfMs: trialIndex * 2000 + 1000,
-          payload: { phase: 'test', itemId: card.id, gradeBand: 'g1-2', form: 'A', bankVersion, outcome,
-            acceptedReading: outcome === 'correct' || outcome === 'self_corrected' ? 0 : null,
-            errorKind: outcome === 'error' ? 'syllable_or_word' : null, background: { mandarinExposure: 'regular', priorForm: 'first' } } })
-      })
+      const trials = (() => {
+        if (key !== 'hanziwordreading') {
+          const payload = structuredClone(golden.input.trials[0].payload)
+          const seed = session.data.randomSeed
+          payload.item = key === 'rapidnaming' ? itemOrder(seed)[0] : promptOrder(key, seed)[0]
+          if (key === 'rapidnaming') payload.icons = grid(seed, payload.item)
+          return [createTrialEnvelope({ trialIndex: 0, phase: 'test', startedAtPerfMs: 1, endedAtPerfMs: 1 + payload.elapsedMs, payload })]
+        }
+        const frozen = makeConfig('g1-2', 'A', 'experience')
+        const cards = formalOrder(frozen, session.data.randomSeed)
+        return cards.map((card, trialIndex) => {
+          const outcome = outcomes[trialIndex]
+          return createTrialEnvelope({ trialIndex, phase: 'test', startedAtPerfMs: trialIndex * 2000, endedAtPerfMs: trialIndex * 2000 + 1000,
+            payload: { phase: 'test', itemId: card.id, gradeBand: 'g1-2', form: 'A', bankVersion, outcome,
+              acceptedReading: outcome === 'correct' || outcome === 'self_corrected' ? 0 : null,
+              errorKind: outcome === 'error' ? 'syllable_or_word' : null, background: { mandarinExposure: 'regular', priorForm: 'first' } } })
+        })
+      })()
       const body = { submissionId: randomUUID(), attemptEpoch: state.data.attemptEpoch, definitionHash: child.definitionHash, contextSnapshotHash: state.data.contextSnapshotHash, trials }
       expect([403, 404]).toContain((await request(f.subjectUserId, childPath + '/submit', body)).status)
       const final = await request(actor, childPath + '/submit', body)
@@ -241,18 +256,24 @@ suite('school teacher-administered hanzi oral reading', () => {
       SELECT p.id AS "parentId",p.subject_user_id AS student,p.respondent_user_id AS teacher,r.perspective FROM assessment_run_executions e
       JOIN relational_assessment_assignments r ON r.id=e.relational_assignment_id JOIN composite_assessment_attempts p ON p.assignment_ref=r.id WHERE e.id=${executionId}`
     expect(assignment).toMatchObject({ student: f.subjectUserId, teacher: actor, perspective: 'OBSERVER_REPORT' })
-    const stored = await db.cognitiveSession.findFirstOrThrow({ where: { compositeAttemptId: assignment.parentId, testType: 'hanziwordreading' }, include: { rawSubmissions: true } })
-    expect(stored).toMatchObject({ userId: actor, status: 'COMPLETED', configVersion: '1.0.0-g1-2-a' })
+    const stored = await db.cognitiveSession.findFirstOrThrow({ where: { compositeAttemptId: assignment.parentId, testType: key }, include: { rawSubmissions: true } })
+    expect(stored).toMatchObject({ userId: actor, status: 'COMPLETED', configVersion: key === 'hanziwordreading' ? '1.0.0-g1-2-a' : '1.0.0' })
     expect(stored.rawSubmissions).toHaveLength(1)
-    expect(stored.rawSubmissions[0].trialCount).toBe(6)
+    expect(stored.rawSubmissions[0].trialCount).toBe(golden ? 1 : 6)
     const raw = parseUnifiedCognitiveRawSubmissionPayload(decryptUnifiedRuntimePayload(stored.rawSubmissions[0].payloadEncrypted))
-    expect(raw.trials.map(trial => ({ phase: trial.phase, outcome: (trial.payload as { outcome: string }).outcome })))
-      .toEqual(outcomes.map(outcome => ({ phase: 'test', outcome })))
     const result = parseCognitiveResultSnapshot(decryptCognitivePayload(stored.resultSnapshotEncrypted!))
-    expect(result).toMatchObject({ testType: 'hanziwordreading', configVersion: '1.0.0-g1-2-a', profile: 'experience',
-      quality: { flags: { uncertainRatings: true } }, report: { reading: { reportVersion: '3.0.0' } } })
-    expect(result.metrics).toMatchObject({ acceptedCount: 3, countableCount: 5, acceptedRate: 0.6,
-      firstCorrectCount: 2, selfCorrectedCount: 1, errorCount: 1, noResponseCount: 1, uncertainCount: 1 })
+    if (golden) {
+      expect(raw.trials[0].phase).toBe('test')
+      expect(raw.trials[0].payload).toMatchObject({ status: golden.input.trials[0].payload.status })
+      expect(result).toMatchObject({testType:key,profile:'experience',metrics:golden.expected.metrics,quality:{flags:golden.expected.qualityFlags}})
+    } else {
+      expect(raw.trials.map(trial => ({ phase: trial.phase, outcome: (trial.payload as { outcome: string }).outcome })))
+        .toEqual(outcomes.map(outcome => ({ phase: 'test', outcome })))
+      expect(result).toMatchObject({ testType: 'hanziwordreading', configVersion: '1.0.0-g1-2-a', profile: 'experience',
+        quality: { flags: { uncertainRatings: true } }, report: { reading: { reportVersion: '3.0.0' } } })
+      expect(result.metrics).toMatchObject({ acceptedCount: 3, countableCount: 5, acceptedRate: 0.6,
+        firstCorrectCount: 2, selfCorrectedCount: 1, errorCount: 1, noResponseCount: 1, uncertainCount: 1 })
+    }
     const state = await request(actor, '/composite-attempts/' + assignment.parentId + '?view=current-unit')
     expect(state.data.status).toBe('COMPLETED')
     const feedback = '/run-executions/' + executionId + '/feedback'
