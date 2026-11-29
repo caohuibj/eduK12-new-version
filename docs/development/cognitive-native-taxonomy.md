@@ -1,6 +1,6 @@
 # 原生认知测量逐版本分类清单
 
-分类字典 1.0.0。产品源目录包含 63 种任务，合计 87 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
+分类字典 1.0.0。产品源目录包含 72 种任务，合计 96 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
 
 本清单由任务包声明生成。在 `server-version/backend` 执行 `node --import tsx src/scripts/export-cognitive-taxonomy.ts` 可导出当前快照。修订主类、依据或指标时编辑任务的 `governance.ts`。
 
@@ -19,6 +19,7 @@
 | 空间位置与关系 | [线段方向辨别](../../server-version/backend/src/modules/cognitive/tasks/lineangle/governance.ts) · `lineangle` | 2.0.0 / 2.0.0 | — | `accuracy` | 比较线段的朝向并选择匹配项，以匹配正确率描述空间方向辨别。 |
 | 图形分解与空间构造 | [嵌入图形辨认](../../server-version/backend/src/modules/cognitive/tasks/embeddedfigures/governance.ts) · `embeddedfigures` | 1.1.0 / 1.1.0 | 视觉与空间短时保持 | `accuracy` | 记住目标轮廓，在复杂线条背景中找出含该轮廓的图块，按选择正确率描述图形分解表现。 |
 | 心理旋转与空间变换 | [心理旋转](../../server-version/backend/src/modules/cognitive/tasks/mentalrotation/governance.ts) · `mentalrotation` | 1.0.0 / 1.0.0 | — | `accuracy`、`angleCost` | 判断旋转后的图形是否相同，结合正确率和角度代价描述空间变换。 |
+| 空间表象与视角转换 | [场景视角选择](../../server-version/backend/src/modules/cognitive/tasks/sceneperspective/governance.ts) · `sceneperspective` | 1.0.0 / 1.0.0 | — | `zeroAccuracy`、`quarterAccuracy`、`oppositeAccuracy`、`selfChoiceRate` | 同一组物体保持不动，只改变取景位置，按真实观察角度报告正确率；转换题另计算误选自身原视图的比例。 |
 | 寻路与空间导航 | [迷宫寻路](../../server-version/backend/src/modules/cognitive/tasks/maze/governance.ts) · `maze` | 1.0.1 / 1.0.1 | 计划与多步组织 | `pathEfficiency`、`completedCount` | 在迷宫中走到目标位置，以路径效率和完成数描述导航与路线规划。 |
 | 寻路与空间导航 | [迷宫寻路](../../server-version/backend/src/modules/cognitive/tasks/maze/governance.ts) · `maze` | 1.1.0 / 1.0.1 | 计划与多步组织 | `pathEfficiency`、`completedCount` | 在迷宫中走到目标位置，以路径效率和完成数描述导航与路线规划。 |
 
@@ -67,6 +68,7 @@
 | 情景与来源记忆 | [图片事件顺序记忆](../../server-version/backend/src/modules/cognitive/tasks/picturesequence/governance.ts) · `picturesequence` | 1.0.0 / 1.0.0 | — | `adjacentPairScore`、`learningGain` | 学习并恢复图像事件的顺序，按正确相邻对及多次学习增益描述事件记忆。 |
 | 情景与来源记忆 | [中文词表自由回忆](../../server-version/backend/src/modules/cognitive/tasks/wordlist/governance.ts) · `wordlist` | 1.0.0 / 1.0.0 | — | `immediateAccuracy`、`learningGain`、`delayedRecallAccuracy` | 学习词表并回忆本次呈现的词，按即时回忆、学习增益与延迟回忆指标描述事件记忆。 |
 | 联结学习 | [图形位置配对学习](../../server-version/backend/src/modules/cognitive/tasks/pairedassociate/governance.ts) · `pairedassociate` | 1.0.0 / 1.0.0 | — | `learningSlope`、`trialsToCriterion` | 通过重复呈现学习图形与位置的对应，以学习曲线和达标所需轮次描述联结学习。 |
+| 前瞻记忆 | [事件线索前瞻记忆](../../server-version/backend/src/modules/cognitive/tasks/eventprospective/governance.ts) · `eventprospective` | 1.0.0 / 1.0.0 | — | `hitRate`、`falseAlarmRate`、`costMs` | 先建立形状分类基线，再编码意图，间隔后在持续分类时自行发现线索并执行特别行动。 |
 | 内隐与统计学习 | [序列反应学习](../../server-version/backend/src/modules/cognitive/tasks/seqlearn/governance.ts) · `seqlearn` | 1.0.1 / 1.0.0 | — | `srtPatternAdvantageMs`、`accuracy` | 比较重复规律与对照序列中的反应时并结合准确率，观察学习到的位置规律。 |
 
 ## 07 执行控制
@@ -98,6 +100,7 @@
 | 演绎推理 | [多条件逻辑推断](../../server-version/backend/src/modules/cognitive/tasks/logicdeduce/governance.ts) · `logicdeduce` | 2.0.0 / 2.0.0 | — | `accuracy` | 根据题面给定的条件推出满足约束的选项，以正确率描述推断。 |
 | 类比与关系推理 | [词语类比推理](../../server-version/backend/src/modules/cognitive/tasks/wordanalogy/governance.ts) · `wordanalogy` | 1.0.0 / 1.0.0 | 词义与概念知识 | `accuracy` | 理解第一对词的关系并选择结构对应项，以正确率描述关系类比。 |
 | 类比与关系推理 | [词语类比推理](../../server-version/backend/src/modules/cognitive/tasks/wordanalogy/governance.ts) · `wordanalogy` | 1.1.0 / 1.1.0 | 词义与概念知识 | `accuracy` | 理解第一对词的关系并选择结构对应项，以正确率描述关系类比。 |
+| 因果与假设推理 | [控制变量与因果证据判断](../../server-version/backend/src/modules/cognitive/tasks/causalcontrols/governance.ts) · `causalcontrols` | 1.0.0 / 1.0.0 | — | `comparisonAccuracy`、`conclusionAccuracy` | 控制变量策略与对实验性因果证据的有界解释。 |
 
 ## 09 语言与语义知识
 
@@ -115,9 +118,11 @@
 
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
+| 字词解码与识字 | [分年级汉字字词认读](../../server-version/backend/src/modules/cognitive/tasks/hanziwordreading/governance.ts) · `hanziwordreading` | 1.0.0 / 1.0.0 | — | `acceptedRate`、`firstCorrectCount`、`selfCorrectedCount` | 学生现场朗读单字与双字词，教师依冻结读音规则独立编码，可分开统计首次正确、自我纠正、错误和未答。 |
 | 阅读流畅性 | [分龄中文限时句子默读](../../server-version/backend/src/modules/cognitive/tasks/sentencereadingfluency/governance.ts) · `sentencereadingfluency` | 1.0.0 / 1.0.0 | — | `netCharactersPerMinute`、`netSentencesPerMinute`、`errorRate` | 在连续时限内默读分龄中文句并判定真伪，以扣除错判后的每分钟字数和句数计量速度，同时保留准确性。 |
 | 篇章阅读理解 | [短文阅读理解](../../server-version/backend/src/modules/cognitive/tasks/readingcomp/governance.ts) · `readingcomp` | 1.0.0 / 1.0.0 | — | `accuracy` | 阅读短文并回答有关内容的问题，按回答正确率描述篇章理解。 |
 | 篇章阅读理解 | [短文阅读理解](../../server-version/backend/src/modules/cognitive/tasks/readingcomp/governance.ts) · `readingcomp` | 1.1.0 / 1.1.0 | — | `accuracy` | 阅读短文并回答有关内容的问题，按回答正确率描述篇章理解。 |
+| 字形拼写与正字法 | [汉字部件位置判断](../../server-version/backend/src/modules/cognitive/tasks/orthographicposition/governance.ts) · `orthographicposition` | 1.0.0 / 1.0.0 | — | `horizontalAccuracy`、`verticalAccuracy`、`illegalAcceptanceRate` | 用原创拟字判断限定部件的常见位置，按左右、上下结构报告有效正确率，并以实际位置不合适题数为分母计算误接纳。 |
 | 文字校对与修订 | [中文字词校对](../../server-version/backend/src/modules/cognitive/tasks/proofread/governance.ts) · `proofread` | 1.0.0 / 1.0.0 | — | `accuracy` | 找出句子中的用字问题，以校对选择的正确率描述表现。 |
 | 文字校对与修订 | [中文字词校对](../../server-version/backend/src/modules/cognitive/tasks/proofread/governance.ts) · `proofread` | 1.1.0 / 1.1.0 | — | `accuracy` | 找出句子中的用字问题，以校对选择的正确率描述表现。 |
 
@@ -126,11 +131,14 @@
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
 | 非符号数量感 | [短时点数判断](../../server-version/backend/src/modules/cognitive/tasks/enumeration/governance.ts) · `enumeration` | 1.0.0 / 1.0.0 | — | `overallAccuracy`、`meanAbsoluteError`、`signedMeanError` | 短时呈现5–9个无符号圆点并掩蔽，以有效作答的完全相符比例、绝对偏差和方向偏差描述数量估计。 |
+| 数字符号与数量映射 | [数字与点阵双向匹配](../../server-version/backend/src/modules/cognitive/tasks/symbolquantity/governance.ts) · `symbolquantity` | 1.0.0 / 1.0.0 | — | `numberToDotsAccuracy`、`dotsToNumberAccuracy` | 将阿拉伯数字和点阵精确数量在两个方向匹配，分方向计算正确率。 |
 | 数轴与数量估计 | [生活数量级估算](../../server-version/backend/src/modules/cognitive/tasks/cogest/governance.ts) · `cogest` | 1.0.0 / 1.0.0 | 语义记忆与知识提取 | `accuracy` | 结合日常知识选出合理量级，用选中预期答案的比例描述本次估算表现。 |
 | 数轴与数量估计 | [生活数量级估算](../../server-version/backend/src/modules/cognitive/tasks/cogest/governance.ts) · `cogest` | 1.1.0 / 1.1.0 | 语义记忆与知识提取 | `accuracy` | 结合日常知识选出合理量级，用选中预期答案的比例描述本次估算表现。 |
 | 数轴与数量估计 | [数轴定位估计](../../server-version/backend/src/modules/cognitive/tasks/numberline/governance.ts) · `numberline` | 1.0.1 / 1.0.0 | 数字符号与数量映射 | `paePercent`、`withinTenRate` | 将指定数字定位到数轴，按位置误差及落入误差区间的比例描述数量估计。 |
 | 数轴与数量估计 | [数轴定位估计](../../server-version/backend/src/modules/cognitive/tasks/numberline/governance.ts) · `numberline` | 1.1.0 / 1.1.0 | 数字符号与数量映射 | `paePercent`、`withinTenRate` | 将指定数字定位到数轴，按位置误差及落入误差区间的比例描述数量估计。 |
 | 算术事实与计算流畅性 | [基础加法验证](../../server-version/backend/src/modules/cognitive/tasks/arithverify/governance.ts) · `arithverify` | 1.0.1 / 1.0.0 | — | `accuracy`、`medianRtMs` | 判断加法算式正误，按正确率和正确反应用时描述运算流畅性。 |
+| 算术事实与计算流畅性 | [分龄限时算术答案生成](../../server-version/backend/src/modules/cognitive/tasks/timedarithmetic/governance.ts) · `timedarithmetic` | 1.0.0 / 1.0.0 | — | `correctCount`、`correctPerMinute`、`accuracy` | 参与者连续自行计算并输入整数，在冻结时限下依据正确题数、速率和已答分母观察计算流畅性。 |
+| 数学概念与关系 | [分数大小与等值关系](../../server-version/backend/src/modules/cognitive/tasks/fractionrelations/governance.ts) · `fractionrelations` | 1.0.0 / 1.0.0 | — | `magnitudeAccuracy`、`equivalenceAccuracy`、`congruentAccuracy`、`incongruentAccuracy` | 比较同一整体的两个正真分数，区分大小和等值关系，并对不同分子分母结构分项计分。 |
 | 数学建模与应用问题 | [数学文字应用题](../../server-version/backend/src/modules/cognitive/tasks/wordproblem/governance.ts) · `wordproblem` | 1.0.0 / 1.0.0 | — | `accuracy` | 从文字条件建立数量关系并计算，以答案正确率描述数学应用问题解决。 |
 | 数学建模与应用问题 | [数学文字应用题](../../server-version/backend/src/modules/cognitive/tasks/wordproblem/governance.ts) · `wordproblem` | 2.0.0 / 2.0.0 | — | `accuracy` | 从文字条件建立数量关系并计算，以答案正确率描述数学应用问题解决。 |
 
@@ -145,6 +153,7 @@
 | 二级分类 | 测验 | 引擎 / 计分 | 相关构念 | 主要指标依据 | 归类说明 |
 | --- | --- | --- | --- | --- | --- |
 | 情绪线索识别 | [面部表情分类](../../server-version/backend/src/modules/cognitive/tasks/emotionrecognition/governance.ts) · `emotionrecognition` | 1.0.0 / 1.0.0 | — | `accuracy`、`balancedAccuracy` | 对冻结的合成面孔作情绪类别判断，按正确率和类别平衡正确率描述表情分类。 |
+| 心理理论与观点采择 | [错误信念与知识可及性](../../server-version/backend/src/modules/cognitive/tasks/beliefaccess/governance.ts) · `beliefaccess` | 1.0.0 / 1.0.0 | — | `controlledAccuracy`、`falseBeliefAccuracy`、`accessAccuracy` | 在获得或未获得信息时区分事实、人物信念与他人对该信念的推断。 |
 | 社会规范与公平判断 | [分配公平性回应](../../server-version/backend/src/modules/cognitive/tasks/trustgame/governance.ts) · `trustgame` | 1.0.1 / 1.0.0 | — | `unfairAcceptanceRate`、`acceptanceRate` | 对预设点数分配选择接受或拒绝，以不公平提议接受率及总接受率描述本次回应。 |
 | 社会学习与互动决策 | [点数分享决策](../../server-version/backend/src/modules/cognitive/tasks/sharegame/governance.ts) · `sharegame` | 1.0.0 / 1.0.0 | — | `givingRate` | 旧版记录的分配比例把超时计入零分配，仅可描述本版已记录点数。 |
 | 社会学习与互动决策 | [点数分享决策](../../server-version/backend/src/modules/cognitive/tasks/sharegame/governance.ts) · `sharegame` | 2.0.0 / 2.0.0 | — | `givingRate`、`answeredRounds` | 仅在明确作出选择的轮次计算点数分配比例，结合有效选择轮数描述分享决策。 |

@@ -1,3 +1,4 @@
+import {configIds} from '../cognitive/tasks/hanziwordreading/protocol'
 import {standardNativeScaleJoin} from '../scale/component-import/native-source'
 import {requiredScaleContextKeys} from '../scale/policy/context-preflight'
 import {Prisma} from '@prisma/client'
@@ -29,13 +30,13 @@ export const educationFormHeaderColumns=Prisma.sql`'education-source:FORM:'||t.i
  t.snapshot#>'{reference,metadata,annotations,educationExpertApplicability}' AS "expertApplicability",NULL::jsonb AS "educationApplicability",NULL::text AS "nativeRespondentType",ARRAY[]::text[] AS "referenceContextKeys",true AS "nativeAvailable",
  jsonb_build_object('content',t.snapshot#>>'{unit,ref,sourceVersion}','parameters',NULL,'report',NULL) AS versions`
 export const educationCognitiveHeaderColumns=Prisma.sql`'education-source:COGNITIVE_CONFIG:'||c.id||':'||m.content_hash AS key,'COGNITIVE_CONFIG' AS kind,c.id,m.content_hash AS hash,c.name AS title,
- 'und'::text AS language,NULL::jsonb AS applicability,NULL::jsonb AS "expertApplicability",NULL::jsonb AS "educationApplicability",'participant_self_report'::text AS "nativeRespondentType",
+ 'und'::text AS language,NULL::jsonb AS applicability,NULL::jsonb AS "expertApplicability",NULL::jsonb AS "educationApplicability",CASE WHEN c.test_type='hanziwordreading' THEN 'examiner_profile_required' ELSE 'participant_self_report' END AS "nativeRespondentType",
  ARRAY[]::text[] AS "referenceContextKeys",true AS "nativeAvailable",jsonb_build_object('content',c.config_version,'parameters',NULL,'report',NULL,
   'profiles',ARRAY(SELECT jsonb_object_keys(m.content#>'{executable,profiles}'))) AS versions`
 // Approved profile headers only. No artifact decryption or live profile merge.
 export const educationCognitiveProfileHeaderColumns=Prisma.sql`'education-source:COGNITIVE_PROFILE:'||c.id||':'||p.fingerprint AS key,'COGNITIVE_PROFILE' AS kind,c.id,p.fingerprint AS hash,
  c.name||' · '||CASE e.metadata#>>'{configuration,profile}' WHEN 'experience' THEN '体验配置' WHEN 'research' THEN '科研配置' ELSE '正式配置' END AS title,
- 'und'::text AS language,NULL::jsonb AS applicability,NULL::jsonb AS "expertApplicability",NULL::jsonb AS "educationApplicability",'participant_self_report'::text AS "nativeRespondentType",
+ 'und'::text AS language,NULL::jsonb AS applicability,NULL::jsonb AS "expertApplicability",NULL::jsonb AS "educationApplicability",CASE WHEN c.test_type='hanziwordreading' AND c.engine_version='1.0.0' AND c.scoring_version='1.0.0' AND c.config_version IN (${Prisma.join(configIds)}) THEN 'teacher_oral_observation' WHEN c.test_type='hanziwordreading' THEN 'examiner_profile_required' ELSE 'participant_self_report' END AS "nativeRespondentType",
  ARRAY[]::text[] AS "referenceContextKeys",true AS "nativeAvailable",jsonb_build_object('content',c.config_version,'parameters',NULL,'report',e.metadata#>>'{configuration,reportDefinitionVersion}',
  'profile',e.metadata#>>'{configuration,profile}','measurementHash',m.content_hash) AS versions`
 export const educationCognitiveProfileHeaderJoins=(product:string)=>Prisma.sql`JOIN survey_tool_policies p ON p.product=${product} AND p.resource_key LIKE 'cognitive-profile:%' AND p.decision='APPROVED' AND NOT p.paused

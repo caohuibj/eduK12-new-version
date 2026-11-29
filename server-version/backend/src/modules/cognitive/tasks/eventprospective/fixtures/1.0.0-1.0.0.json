@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "eventprospective",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent unsigned integer replay. Manual case: three of four target hits, one false alarm among twelve, six and eleven clean ordinary classifications at 400 and 550 ms. Probe and all four fillers correct.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 25,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "prospective-manual",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "card",
+              "id": "0-0-0",
+              "action": "圆形",
+              "onset": 0,
+              "ended": 400,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "kind": "card",
+              "id": "0-2-1",
+              "action": "方形",
+              "onset": 0,
+              "ended": 400,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "kind": "card",
+              "id": "0-1-1",
+              "action": "方形",
+              "onset": 0,
+              "ended": 400,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "kind": "card",
+              "id": "0-3-0",
+              "action": "圆形",
+              "onset": 0,
+              "ended": 400,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "kind": "card",
+              "id": "0-1-0",
+              "action": "圆形",
+              "onset": 0,
+              "ended": 400,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "kind": "card",
+              "id": "0-0-1",
+              "action": "方形",
+              "onset": 0,
+              "ended": 400,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "kind": "card",
+              "id": "0-2-0",
+              "action": "圆形",
+              "onset": 0,
+              "ended": 400,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "kind": "card",
+              "id": "0-3-1",
+              "action": "方形",
+              "onset": 0,
+              "ended": 400,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "kind": "card",
+              "id": "8-2-1",
+              "action": "特别键",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": {
+                "elapsedMs": 9000,
+                "fillerAnswers": [
+                  "双数",
+                  "单数",
+                  "双数",
+                  "单数"
+                ],
+                "interrupted": false
+              }
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "kind": "card",
+              "id": "8-2-0",
+              "action": "圆形",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 10,
+            "payload": {
+              "kind": "card",
+              "id": "8-1-0",
+              "action": "特别键",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 11,
+            "payload": {
+              "kind": "card",
+              "id": "8-3-0",
+              "action": "圆形",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 12,
+            "payload": {
+              "kind": "card",
+              "id": "8-0-0",
+              "action": "圆形",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 13,
+            "payload": {
+              "kind": "card",
+              "id": "8-1-1",
+              "action": "特别键",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 14,
+            "payload": {
+              "kind": "card",
+              "id": "8-3-1",
+              "action": "方形",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 15,
+            "payload": {
+              "kind": "card",
+              "id": "8-0-1",
+              "action": "方形",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 16,
+            "payload": {
+              "kind": "card",
+              "id": "16-1-1",
+              "action": "特别键",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 17,
+            "payload": {
+              "kind": "card",
+              "id": "16-3-0",
+              "action": "圆形",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 18,
+            "payload": {
+              "kind": "card",
+              "id": "16-0-0",
+              "action": "圆形",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 19,
+            "payload": {
+              "kind": "card",
+              "id": "16-2-1",
+              "action": "方形",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 20,
+            "payload": {
+              "kind": "card",
+              "id": "16-1-0",
+              "action": "圆形",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 21,
+            "payload": {
+              "kind": "card",
+              "id": "16-3-1",
+              "action": "方形",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 22,
+            "payload": {
+              "kind": "card",
+              "id": "16-2-0",
+              "action": "圆形",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 23,
+            "payload": {
+              "kind": "card",
+              "id": "16-0-1",
+              "action": "方形",
+              "onset": 0,
+              "ended": 550,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          },
+          {
+            "trialIndex": 24,
+            "payload": {
+              "kind": "probe",
+              "badge": "月牙",
+              "action": "特别键",
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "hitRate": 0.75,
+          "falseAlarmRate": 0.08333333333333333,
+          "costMs": 150,
+          "hits": 3,
+          "targets": 4,
+          "falseAlarms": 1,
+          "nontargets": 12,
+          "baselineCorrect": 6,
+          "ongoingCorrect": 11,
+          "remembered": 1,
+          "retentionMs": 9000,
+          "fillerCorrect": 4,
+          "interruptions": 0
+        },
+        "qualityFlags": {
+          "noUsable": false,
+          "sparseTargets": false,
+          "interrupted": false,
+          "retentionInterrupted": false,
+          "costUnavailable": false,
+          "instructionNotConfirmed": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 25,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "prospective-manual",
+        "trials": []
+      },
+      "expectedError": "正式记录数或种子与冻结计划不匹配"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 25,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "prospective-manual",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "card",
+              "id": "0-0-0",
+              "action": "圆形",
+              "onset": 0,
+              "ended": 400,
+              "input": "keyboard",
+              "interrupted": false,
+              "retention": null
+            }
+          }
+        ]
+      },
+      "expectedError": "正式记录数或种子与冻结计划不匹配"
+    }
+  ]
+}

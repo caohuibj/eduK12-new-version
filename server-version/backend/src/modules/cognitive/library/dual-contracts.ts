@@ -47,6 +47,60 @@ export interface CognitiveResearchCaptureDeclaration {
 }
 
 const SCORING_DECLARATIONS: Record<string, CognitiveScoringContractDeclaration> = {
+  symbolquantity: {
+    testType: 'symbolquantity',
+    clientObservedFacts: ['数字或点阵的选择、跳过和中断'],
+    runtimeReconstructableFacts: ['刺激方向、点数与正确选项'],
+    serverDerivedFacts: ['两种方向的映射正确率'],
+  },
+  hanziwordreading: {
+    testType: 'hanziwordreading',
+    clientObservedFacts: ['教师编码的口头表现、自纠及语言背景'],
+    runtimeReconstructableFacts: ['分龄字词、A/B卷与允许读音'],
+    serverDerivedFacts: ['各类口读编码计数与计分分母'],
+  },
+  orthographicposition: {
+    testType: 'orthographicposition',
+    clientObservedFacts: ['所选组合、用时、输入方式与中断'],
+    runtimeReconstructableFacts: ['部件与合法相对位置'],
+    serverDerivedFacts: ['各条件选择正确率'],
+  },
+  fractionrelations: {
+    testType: 'fractionrelations',
+    clientObservedFacts: ['左右分数与比较选择、中断'],
+    runtimeReconstructableFacts: ['分数大小、等值条件与正确关系'],
+    serverDerivedFacts: ['大小与等值判断正确率'],
+  },
+  timedarithmetic: {
+    testType: 'timedarithmetic',
+    clientObservedFacts: ['各题键入答案、跳过、作答时刻和结束原因'],
+    runtimeReconstructableFacts: ['分龄算式、固定时窗与顺序'],
+    serverDerivedFacts: ['限时内正确产出与错答'],
+  },
+  eventprospective: {
+    testType: 'eventprospective',
+    clientObservedFacts: ['卡片行动和时刻、间隔活动与结束回顾'],
+    runtimeReconstructableFacts: ['目标徽记、卡片组合及意图机会'],
+    serverDerivedFacts: ['命中、误按和分类耗时差'],
+  },
+  sceneperspective: {
+    testType: 'sceneperspective',
+    clientObservedFacts: ['所选视图、用时、输入方式与中断'],
+    runtimeReconstructableFacts: ['观察点和正确视图'],
+    serverDerivedFacts: ['视角转换各条件正确率'],
+  },
+  causalcontrols: {
+    testType: 'causalcontrols',
+    clientObservedFacts: ['实验情境内的两次选择及中断'],
+    runtimeReconstructableFacts: ['比较条件与证据支持的结论'],
+    serverDerivedFacts: ['控制变量与因果解释各自的正确率'],
+  },
+  beliefaccess: {
+    testType: 'beliefaccess',
+    clientObservedFacts: ['三个问题的选择和中断'],
+    runtimeReconstructableFacts: ['角色所知、事实及记忆检查的答案'],
+    serverDerivedFacts: ['结合控制题统计信念归因正确率'],
+  },
   countingspan: {
     testType: 'countingspan',
     clientObservedFacts: ['各屏报告的目标数', '按原始位置记录的回忆答案、遗漏和组中断'],
@@ -438,6 +492,51 @@ const COMMON_CURRENT_CAPTURE = [
 ]
 
 const RESEARCH_CAPTURE_DECLARATIONS: Record<string, CognitiveResearchCaptureDeclaration> = {
+  symbolquantity: {
+    testType: 'symbolquantity',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '数字或点阵的选择、跳过和中断'],
+    futureCaptureFacts: ['按事件粒度记录口头计数策略'],
+  },
+  hanziwordreading: {
+    testType: 'hanziwordreading',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '教师编码的口头表现、自纠及语言背景'],
+    futureCaptureFacts: ['按事件粒度记录独立双评和语言背景'],
+  },
+  orthographicposition: {
+    testType: 'orthographicposition',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '所选组合、用时、输入方式与中断'],
+    futureCaptureFacts: ['按事件粒度记录部件熟悉度'],
+  },
+  fractionrelations: {
+    testType: 'fractionrelations',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '左右分数与比较选择、中断'],
+    futureCaptureFacts: ['按事件粒度记录口头推理或画图策略'],
+  },
+  timedarithmetic: {
+    testType: 'timedarithmetic',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '各题键入答案、跳过、作答时刻和结束原因'],
+    futureCaptureFacts: ['按事件粒度记录逐字符键入时序'],
+  },
+  eventprospective: {
+    testType: 'eventprospective',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '卡片行动和时刻、间隔活动与结束回顾'],
+    futureCaptureFacts: ['按事件粒度记录独立观察线索扫描或复述'],
+  },
+  sceneperspective: {
+    testType: 'sceneperspective',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '所选视图、用时、输入方式与中断'],
+    futureCaptureFacts: ['按事件粒度记录视线转移过程'],
+  },
+  causalcontrols: {
+    testType: 'causalcontrols',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '实验情境内的两次选择及中断'],
+    futureCaptureFacts: ['按事件粒度记录口头说明控制变量的过程'],
+  },
+  beliefaccess: {
+    testType: 'beliefaccess',
+    currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '三个问题的选择和中断'],
+    futureCaptureFacts: ['按事件粒度记录语言理解与阅读过程'],
+  },
   countingspan: {
     testType: 'countingspan',
     currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '各屏实际目标数、自报数和相同位置的回忆答案'],

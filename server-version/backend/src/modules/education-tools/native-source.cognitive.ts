@@ -1,3 +1,4 @@
+import {reviewedOralIdentity} from '../cognitive/tasks/hanziwordreading/administration'
 import {readApprovedCognitiveProfileArtifact} from '../assessment-authorization/cognitive-profile-approved-source'
 import {cognitiveProfileAssignmentFreeze} from '../assessment-authorization/cognitive-profile-assignment'
 import {cognitiveProfileAssignmentMeasurement} from '../assessment-authorization/cognitive-profile-source'
@@ -99,8 +100,15 @@ export async function admitEducationNativeCognitive(tx:Prisma.TransactionClient,
  const registered=readVerifiedLongitudinalEducationAttempt(input.proof,tx,parent,input.actorUserId)
  const binding=parent.trainingContentBinding as {educationComposition?:unknown;units?:Array<{itemId:string;family:string;source:{kind:string;id:string;assignmentId?:string;educationNative?:unknown}}>}
  const unit=binding?.units?.find(unit=>unit.itemId===input.itemId),descriptor=educationNativeDescriptorSchema.safeParse(unit?.source.educationNative)
- if((!policy&&!registered)||policy&&!['STUDENT:SELF','TEACHER:SELF'].includes(policy.origin.variantKey)||!parent.assignmentRef
-  ||parent.userId!==input.actorUserId||parent.subjectUserId!==input.actorUserId||parent.respondentUserId!==input.actorUserId
+ const teacherObserver=policy?.origin.entry==='SCHOOL' && policy.origin.variantKey==='STUDENT:TEACHER_REPORT'
+ const actorIsSubject=parent.subjectUserId===input.actorUserId
+ if(teacherObserver){
+  const config=await tx.cognitiveTestConfig.findUnique({where:{id:input.configId},select:{testType:true,engineVersion:true,scoringVersion:true,configVersion:true,config:true}})
+  if(!config || !reviewedOralIdentity(config) || !descriptor.success || descriptor.data.provider!=='COGNITIVE_CONFIG' || !descriptor.data.artifactHash || !parent.subjectUserId || actorIsSubject)
+   privateToolFail('EDUCATION_COGNITIVE_START_CONTEXT_REQUIRED',403)
+ }
+ if((!policy&&!registered)||policy&&!teacherObserver&&!['STUDENT:SELF','TEACHER:SELF'].includes(policy.origin.variantKey)||!parent.assignmentRef
+  ||parent.userId!==input.actorUserId||(!teacherObserver&&!actorIsSubject)||parent.respondentUserId!==input.actorUserId
   ||!Number.isSafeInteger(parent.attemptEpoch)||parent.attemptEpoch<1
   ||(policy?canonicalHash(binding?.educationComposition??null)!==canonicalHash({origin:policy.origin,manifestHash:policy.manifestHash}):binding?.educationComposition!=null)
   ||unit?.family!=='COGNITIVE'||unit.source.kind!=='COGNITIVE_CONFIG'

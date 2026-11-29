@@ -413,6 +413,16 @@
       "scoringVersion": "1.1.0"
     },
     {
+      "testType": "beliefaccess",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "causalcontrols",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "choicert",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
@@ -428,7 +438,27 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "eventprospective",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "fractionrelations",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "hanziwordreading",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "mandarinphonology",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "orthographicposition",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -438,7 +468,22 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "sceneperspective",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "sentencereadingfluency",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "symbolquantity",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "timedarithmetic",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     }
@@ -757,6 +802,14 @@
       "engineVersion": "2.0.0"
     },
     {
+      "testType": "beliefaccess",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "causalcontrols",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "choicert",
       "engineVersion": "1.0.0"
     },
@@ -769,7 +822,23 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "eventprospective",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "fractionrelations",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "hanziwordreading",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "mandarinphonology",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "orthographicposition",
       "engineVersion": "1.0.0"
     },
     {
@@ -777,7 +846,19 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "sceneperspective",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "sentencereadingfluency",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "symbolquantity",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "timedarithmetic",
       "engineVersion": "1.0.0"
     }
   ]

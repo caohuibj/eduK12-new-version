@@ -1,0 +1,35 @@
+.scene-task {
+  box-sizing: border-box;
+  width: min(100%, 36rem);
+  margin: auto;
+  text-align: center;
+}
+.scene-task h3 {
+  font-size: 1.1rem;
+  margin: 0.25rem 0;
+}
+.scene-map {
+  display: block;
+  height: clamp(120px, 21vh, 174px);
+  width: auto;
+  max-width: 100%;
+  margin: 0.2rem auto;
+}
+.scene-photo {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  display: block;
+}
+.scene-example {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(95px, 1fr) minmax(120px, 1.5fr);
+  gap: 0.45rem;
+}
+.scene-example .scene-map {
+  height: 126px;
+}
+.scene-example .scene-photo {
+  max-width: 170px;
+}

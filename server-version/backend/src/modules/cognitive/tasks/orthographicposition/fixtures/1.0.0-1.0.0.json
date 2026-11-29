@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "orthographicposition",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Hand-scored all eight as accepted: two true accepts and two false accepts in each structure.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 8,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "frozen-school-form",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "fire-bottom-17",
+              "choice": 0,
+              "responseMs": 600,
+              "input": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "itemId": "roof-bottom-8",
+              "choice": 0,
+              "responseMs": 600,
+              "input": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "itemId": "seal-left-11",
+              "choice": 0,
+              "responseMs": 600,
+              "input": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "itemId": "grass-top-6",
+              "choice": 0,
+              "responseMs": 600,
+              "input": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "itemId": "blade-right-5",
+              "choice": 0,
+              "responseMs": 600,
+              "input": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "itemId": "water-left-13",
+              "choice": 0,
+              "responseMs": 600,
+              "input": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "itemId": "heart-right-3",
+              "choice": 0,
+              "responseMs": 600,
+              "input": "keyboard",
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "itemId": "dish-top-7",
+              "choice": 0,
+              "responseMs": 600,
+              "input": "keyboard",
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "validCount": 8,
+          "illegalCount": 4,
+          "illegalAccepted": 4,
+          "illegalAcceptanceRate": 1,
+          "horizontalCount": 4,
+          "horizontalCorrect": 2,
+          "horizontalAccuracy": 0.5,
+          "verticalCount": 4,
+          "verticalCorrect": 2,
+          "verticalAccuracy": 0.5
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "incomplete": false,
+          "interrupted": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 8,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "frozen-school-form",
+        "trials": []
+      },
+      "expectedError": "Expected 8 formal records, received 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 8,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "frozen-school-form",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "fire-bottom-17",
+              "choice": 0,
+              "responseMs": 600,
+              "input": "keyboard",
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expectedError": "Expected 8 formal records, received 1"
+    }
+  ]
+}

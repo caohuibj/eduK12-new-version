@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "timedarithmetic",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent Python FNV/Mulberry schedule and handwritten clock/answer oracle for two correct, one wrong, one skipped, one unfinished and one rejected entry. No participant data.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "gradeBand": "g1-2",
+          "minimumGrade": 1,
+          "maximumGrade": 2,
+          "profile": "experience",
+          "windowMs": 60000,
+          "bankVersion": "zh-exact-arithmetic-v1",
+          "itemLimit": 96,
+          "totalTrials": 1,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "arith-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "phase": "test",
+              "gradeBand": "g1-2",
+              "bankVersion": "zh-exact-arithmetic-v1",
+              "startedAtPerfMs": 1000,
+              "endedAtPerfMs": 61170,
+              "endReason": "deadline",
+              "rows": [
+                {
+                  "itemId": "3+6",
+                  "onsetMs": 0,
+                  "action": "answer",
+                  "actionMs": 2000,
+                  "digits": "9",
+                  "invalidInputs": 1
+                },
+                {
+                  "itemId": "17−10",
+                  "onsetMs": 2300,
+                  "action": "answer",
+                  "actionMs": 5500,
+                  "digits": "8",
+                  "invalidInputs": 0
+                },
+                {
+                  "itemId": "18−3",
+                  "onsetMs": 5800,
+                  "action": "skip",
+                  "actionMs": 8000,
+                  "digits": null,
+                  "invalidInputs": 0
+                },
+                {
+                  "itemId": "5+14",
+                  "onsetMs": 8500,
+                  "action": "answer",
+                  "actionMs": 12000,
+                  "digits": "19",
+                  "invalidInputs": 0
+                },
+                {
+                  "itemId": "3+7",
+                  "onsetMs": 12200,
+                  "action": "unfinished",
+                  "actionMs": null,
+                  "digits": null,
+                  "invalidInputs": 0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "correctCount": 2,
+          "answeredCount": 3,
+          "errorCount": 1,
+          "skippedCount": 1,
+          "unfinishedCount": 1,
+          "unreachedCount": 91,
+          "invalidInputCount": 1,
+          "effectiveSeconds": 60,
+          "accuracy": 0.6666666666666666,
+          "correctPerMinute": 2,
+          "medianCorrectMs": 2750
+        },
+        "qualityFlags": {
+          "interrupted": false,
+          "noAnswers": false,
+          "bankExhausted": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "gradeBand": "g1-2",
+          "minimumGrade": 1,
+          "maximumGrade": 2,
+          "profile": "experience",
+          "windowMs": 60000,
+          "bankVersion": "zh-exact-arithmetic-v1",
+          "itemLimit": 96,
+          "totalTrials": 1,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "arith-golden",
+        "trials": []
+      },
+      "expectedError": "限时算术须有一个正式计时段"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "gradeBand": "g1-2",
+          "minimumGrade": 1,
+          "maximumGrade": 2,
+          "profile": "experience",
+          "windowMs": 60000,
+          "bankVersion": "zh-exact-arithmetic-v1",
+          "itemLimit": 96,
+          "totalTrials": 1,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "arith-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "phase": "test",
+              "gradeBand": "g1-2",
+              "bankVersion": "zh-exact-arithmetic-v1",
+              "startedAtPerfMs": 1000,
+              "endedAtPerfMs": 61170,
+              "endReason": "deadline",
+              "rows": [
+                {
+                  "itemId": "3+6",
+                  "onsetMs": 0,
+                  "action": "unfinished",
+                  "actionMs": null,
+                  "digits": null,
+                  "invalidInputs": 0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "correctCount": 0,
+          "answeredCount": 0,
+          "errorCount": 0,
+          "skippedCount": 0,
+          "unfinishedCount": 1,
+          "unreachedCount": 95,
+          "invalidInputCount": 0,
+          "effectiveSeconds": 60,
+          "accuracy": null,
+          "correctPerMinute": null,
+          "medianCorrectMs": null
+        },
+        "qualityFlags": {
+          "interrupted": false,
+          "noAnswers": true,
+          "bankExhausted": false
+        }
+      }
+    }
+  ]
+}

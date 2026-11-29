@@ -1,3 +1,4 @@
+import {isAssignedOralExaminer} from '../cognitive/tasks/hanziwordreading/administration'
 import { checkCampusCompositeAccessDetails } from './campus-composite-authority'
 import { readOrdinarySelfWholeAccess, readOrdinarySelfWholeProgress } from '../assessment-run/ordinarySelfWholeAccess'
 import { Router, type Request,type Response,type NextFunction } from 'express'
@@ -114,11 +115,14 @@ async function campusFinalConsent(req:Request,res:Response,next:NextFunction){
  * this guard prevents a different subject, child slot, session or respondent
  * from being substituted, even if the caller learned a valid child ID.
  *
- * PR scope deliberately supports STUDENT self-report only. The policy and
- * data model must be separately reviewed before other informants are allowed.
+ * Self-report and the one admitted examiner protocol use distinct actor and slot checks.
  */
 async function campusCognitiveChildAccess(req:Request,res:Response,next:NextFunction){
   try{
+    if(req.user?.accountDomain==='SCHOOL' && req.user.role==='TEACHER'){
+      const allowed=await isAssignedOralExaminer(req.params.sessionId,req.user.userId,{attemptId:req.params.attemptId,itemId:req.params.itemId})
+      return allowed?next():notFound(res,'当前校园认知测评不可访问')
+    }
     if(req.user?.accountDomain!=='SCHOOL'||req.user.role!=='STUDENT')
       return notFound(res,'当前校园认知测评不可访问')
     const rows=await prisma.$queryRaw<Array<{id:string}>>(Prisma.sql`

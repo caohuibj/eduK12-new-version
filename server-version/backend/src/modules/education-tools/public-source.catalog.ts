@@ -161,7 +161,8 @@ export async function listEducationPublicSources(c:PrivateToolContext,raw:unknow
   return {tagFacets:catalogTagFacets([catalog.facetTags]),list:selected.flatMap<EducationPublicCatalogCard>(header=>{
    const declaration=header.kind==='FORM'?educationApplicabilitySchema.safeParse(header.applicability):null
    const native=['COGNITIVE_CONFIG','COGNITIVE_PROFILE','SJT_RELEASE'].includes(header.kind)
-   const applicable=native?administration.responseMode==='SELF'&&['participant_self_report',c.entry==='SCHOOL'?'student_self_report':'teacher_self_report'].includes(header.nativeRespondentType??''):administration.responseMode==='EXPERT_REPORT'?supportsExpertSource(header.expertApplicability,administration)
+   const oral=header.kind==='COGNITIVE_PROFILE'&&header.nativeRespondentType==='teacher_oral_observation'
+   const applicable=native?oral?c.entry==='SCHOOL'&&administration.responseMode==='TEACHER_REPORT':administration.responseMode==='SELF'&&['participant_self_report',c.entry==='SCHOOL'?'student_self_report':'teacher_self_report'].includes(header.nativeRespondentType??''):administration.responseMode==='EXPERT_REPORT'?supportsExpertSource(header.expertApplicability,administration)
     &&(header.kind==='FORM'||administration.targetKind==='PERSON'&&header.nativeAvailable&&isNativeExpertObserver(header.nativeRespondentType)&&(header.applicability as {respondentTypes?:string[]}|null)?.respondentTypes?.includes('OBSERVER')):
     header.kind==='STANDARD_SCALE'?header.nativeAvailable&&(administration.responseMode==='STUDENT_REPORT'
      ?supportsStudentStandardSource({nativeRespondentType:header.nativeRespondentType,educationApplicability:header.educationApplicability,applicability:header.applicability})
@@ -172,7 +173,7 @@ export async function listEducationPublicSources(c:PrivateToolContext,raw:unknow
    catalogKey:header.key,kind:header.kind==='STANDARD_SCALE'?'SCALE':['COGNITIVE_CONFIG','COGNITIVE_PROFILE'].includes(header.kind)?'COGNITIVE':header.kind==='SJT_RELEASE'?'SJT':'FORM',sourceProvider:header.kind==='COGNITIVE_PROFILE'?'COGNITIVE_CONFIG':header.kind,sourceId:header.id,contentHash:header.kind==='COGNITIVE_PROFILE'?header.versions.measurementHash!:header.hash,...(header.kind==='COGNITIVE_PROFILE'?{artifactHash:header.hash,profile:header.versions.profile}:{}),
    classificationTags:header.classificationTags,title:header.title,language:header.language,versions:header.versions,requiredContextKeys,referenceContextKeys:header.referenceContextKeys,sourceLabel:'获授权公共固定版本',
    allowedActions:applicable&&!contextUnavailable?['REFERENCE_FIXED_VERSION']:[],runtimeStatus:native?'CHECK_EXACT_NATIVE_AT_FREEZE':header.kind==='FORM'?'CHECK_EXACT_FORM_AT_FREEZE':header.nativeAvailable?'CHECK_EXACT_STANDARD_AT_FREEZE':'NATIVE_UNAVAILABLE',canEditOriginal:false,canDistribute:false,
-   ...(native&&!applicable?{unavailableReason:'认知与 SJT 仅支持原生本人作答，不能用于他评。'}:{}),
+   ...(native&&!applicable?{unavailableReason:oral?'此配置仅支持教师观察指定学生朗读。':'该任务不支持当前施测方式。'}:{}),
    ...(header.kind==='STANDARD_SCALE'&&!applicable?{unavailableReason:header.nativeAvailable?'该版本未声明支持当前作答方式。':'原生量表尚未安装或已停止使用；授权不会创建执行程序。'}:{}),
    ...(header.kind==='FORM'&&!applicable?{unavailableReason:'该固定版本未声明适用于当前问卷的施测方式。'}:{}),
    ...(contextUnavailable?{unavailableReason:administration.responseMode==='EXPERT_REPORT'?'该版本需要受评教师的个人背景；当前专家观察不能用专家背景代替，原版内容与参数保持不变。':'该版本需要受评教师的个人背景才能计分，当前学生评教暂不支持。原版内容与参数保持不变。'}:{}),
