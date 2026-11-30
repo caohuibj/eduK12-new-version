@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ecab_digitforward",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "materialSha256": "f248d5e70f4b42a667532e09b6d21eb15edaca424fd77e9feb5b74406fb2d865",
+          "formSha256": "9f1b9c366488ac058968c1f72137a8b9cdb628440a54673b67e8eaabbba9bfa7",
+          "originalFormHash": "5a6b16e8bcc8c899d8becab512d08951da26e7135fb71bc459f31b29528d1c81",
+          "plannedCount": 12,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MEMORY_SPEED_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "5a6b16e8bcc8c899d8becab512d08951da26e7135fb71bc459f31b29528d1c81",
+              "state": {
+                "phase": "finished",
+                "step": "waiting",
+                "startsAt": 0,
+                "lastAt": 235001,
+                "itemIndex": 12,
+                "presentationIndex": 0,
+                "practiceRound": 0,
+                "practiceCorrect": 0,
+                "readyAt": 235001,
+                "presentationIssuedAt": null,
+                "presentedAt": null,
+                "exposureCompletedAt": null,
+                "cancellationResponse": null,
+                "windowOpenedAt": null,
+                "observations": [
+                  {
+                    "itemId": "synthetic-T12-f-1",
+                    "status": "VALID",
+                    "presentedAtMs": 0,
+                    "responseAtMs": 15001,
+                    "exposureCompletedAtMs": 15000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": [
+                        6,
+                        7
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T12-f-2",
+                    "status": "VALID",
+                    "presentedAtMs": 20000,
+                    "responseAtMs": 35001,
+                    "exposureCompletedAtMs": 35000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": [
+                        5,
+                        2
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T12-f-3",
+                    "status": "VALID",
+                    "presentedAtMs": 40000,
+                    "responseAtMs": 55001,
+                    "exposureCompletedAtMs": 55000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": [
+                        6,
+                        1,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T12-f-4",
+                    "status": "VALID",
+                    "presentedAtMs": 60000,
+                    "responseAtMs": 75001,
+                    "exposureCompletedAtMs": 75000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": [
+                        5,
+                        4,
+                        7
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T12-f-5",
+                    "status": "VALID",
+                    "presentedAtMs": 80000,
+                    "responseAtMs": 95001,
+                    "exposureCompletedAtMs": 95000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": [
+                        3,
+                        6,
+                        5,
+                        7
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T12-f-6",
+                    "status": "VALID",
+                    "presentedAtMs": 100000,
+                    "responseAtMs": 115001,
+                    "exposureCompletedAtMs": 115000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": [
+                        6,
+                        6,
+                        0,
+                        7
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T12-f-7",
+                    "status": "VALID",
+                    "presentedAtMs": 120000,
+                    "responseAtMs": 135001,
+                    "exposureCompletedAtMs": 135000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": [
+                        4,
+                        7,
+                        9,
+                        3,
+                        9
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T12-f-8",
+                    "status": "VALID",
+                    "presentedAtMs": 140000,
+                    "responseAtMs": 155001,
+                    "exposureCompletedAtMs": 155000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": [
+                        5,
+                        8,
+                        5,
+                        9,
+                        3
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T12-f-9",
+                    "status": "VALID",
+                    "presentedAtMs": 160000,
+                    "responseAtMs": 175001,
+                    "exposureCompletedAtMs": 175000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": [
+                        2,
+                        4,
+                        1,
+                        8,
+                        1,
+                        1
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T12-f-10",
+                    "status": "VALID",
+                    "presentedAtMs": 180000,
+                    "responseAtMs": 195001,
+                    "exposureCompletedAtMs": 195000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": [
+                        7,
+                        3,
+                        9,
+                        4,
+                        6,
+                        6
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T12-f-11",
+                    "status": "VALID",
+                    "presentedAtMs": 200000,
+                    "responseAtMs": 215001,
+                    "exposureCompletedAtMs": 215000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": [
+                        5,
+                        2,
+                        7,
+                        3,
+                        2,
+                        5,
+                        0
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T12-f-12",
+                    "status": "VALID",
+                    "presentedAtMs": 220000,
+                    "responseAtMs": 235001,
+                    "exposureCompletedAtMs": 235000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": []
+                    }
+                  }
+                ],
+                "windows": [],
+                "endReason": "COMPLETED"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": 11,
+          "denominator": 12,
+          "totalPositions": 54,
+          "positionCorrect": 47,
+          "maxSpan": 7,
+          "validItems": 12,
+          "plannedItems": 12,
+          "pendingItems": 0
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "materialSha256": "f248d5e70f4b42a667532e09b6d21eb15edaca424fd77e9feb5b74406fb2d865",
+          "formSha256": "9f1b9c366488ac058968c1f72137a8b9cdb628440a54673b67e8eaabbba9bfa7",
+          "originalFormHash": "5a6b16e8bcc8c899d8becab512d08951da26e7135fb71bc459f31b29528d1c81",
+          "plannedCount": 12,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": []
+      },
+      "expectedError": "PROTOCOL_DEVIATION"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "materialSha256": "f248d5e70f4b42a667532e09b6d21eb15edaca424fd77e9feb5b74406fb2d865",
+          "formSha256": "9f1b9c366488ac058968c1f72137a8b9cdb628440a54673b67e8eaabbba9bfa7",
+          "originalFormHash": "5a6b16e8bcc8c899d8becab512d08951da26e7135fb71bc459f31b29528d1c81",
+          "plannedCount": 12,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MEMORY_SPEED_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "5a6b16e8bcc8c899d8becab512d08951da26e7135fb71bc459f31b29528d1c81",
+              "state": {
+                "phase": "finished",
+                "step": "waiting",
+                "startsAt": 0,
+                "lastAt": 15001,
+                "itemIndex": 1,
+                "presentationIndex": 0,
+                "practiceRound": 0,
+                "practiceCorrect": 0,
+                "readyAt": 15001,
+                "presentationIssuedAt": null,
+                "presentedAt": null,
+                "exposureCompletedAt": null,
+                "cancellationResponse": null,
+                "windowOpenedAt": null,
+                "observations": [
+                  {
+                    "itemId": "synthetic-T12-f-1",
+                    "status": "VALID",
+                    "presentedAtMs": 0,
+                    "responseAtMs": 15001,
+                    "exposureCompletedAtMs": 15000,
+                    "response": {
+                      "kind": "digit-sequence",
+                      "values": [
+                        6,
+                        7
+                      ]
+                    }
+                  }
+                ],
+                "windows": [],
+                "endReason": "WITHDRAWN"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": 1,
+          "denominator": 1,
+          "totalPositions": 2,
+          "positionCorrect": 2,
+          "maxSpan": 2,
+          "validItems": 1,
+          "plannedItems": 12,
+          "pendingItems": 0
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": false
+        }
+      }
+    }
+  ]
+}

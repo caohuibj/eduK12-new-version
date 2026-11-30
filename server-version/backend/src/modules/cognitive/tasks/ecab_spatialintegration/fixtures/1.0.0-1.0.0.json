@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ecab_spatialintegration",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "materialSha256": "7bd35adb9acfb1263e9fda10cbb827a4a63a20bba4fbae24129f95c3363d6f23",
+          "formSha256": "7337ea04ed2468e79420a2eb69be29121c4b140f30e987c56e59cf037d077003",
+          "originalFormHash": "abb1aa034fcf29b4b7c01cbfd7ceb67bf539a50e58945a823a11c5360c19a87a",
+          "plannedCount": 16,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MEMORY_SPEED_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "abb1aa034fcf29b4b7c01cbfd7ceb67bf539a50e58945a823a11c5360c19a87a",
+              "state": {
+                "phase": "finished",
+                "step": "waiting",
+                "startsAt": 0,
+                "lastAt": 315001,
+                "itemIndex": 16,
+                "presentationIndex": 0,
+                "practiceRound": 0,
+                "practiceCorrect": 0,
+                "readyAt": 315001,
+                "presentationIssuedAt": null,
+                "presentedAt": null,
+                "exposureCompletedAt": null,
+                "cancellationResponse": null,
+                "windowOpenedAt": null,
+                "observations": [
+                  {
+                    "itemId": "synthetic-T18-f-0",
+                    "status": "VALID",
+                    "presentedAtMs": 0,
+                    "responseAtMs": 15001,
+                    "exposureCompletedAtMs": 15000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        4,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-1",
+                    "status": "VALID",
+                    "presentedAtMs": 20000,
+                    "responseAtMs": 35001,
+                    "exposureCompletedAtMs": 35000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        4,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-2",
+                    "status": "VALID",
+                    "presentedAtMs": 40000,
+                    "responseAtMs": 55001,
+                    "exposureCompletedAtMs": 55000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        4,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-3",
+                    "status": "VALID",
+                    "presentedAtMs": 60000,
+                    "responseAtMs": 75001,
+                    "exposureCompletedAtMs": 75000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        4,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-4",
+                    "status": "VALID",
+                    "presentedAtMs": 80000,
+                    "responseAtMs": 95001,
+                    "exposureCompletedAtMs": 95000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        4,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-5",
+                    "status": "VALID",
+                    "presentedAtMs": 100000,
+                    "responseAtMs": 115001,
+                    "exposureCompletedAtMs": 115000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        4,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-6",
+                    "status": "VALID",
+                    "presentedAtMs": 120000,
+                    "responseAtMs": 135001,
+                    "exposureCompletedAtMs": 135000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        4,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-7",
+                    "status": "VALID",
+                    "presentedAtMs": 140000,
+                    "responseAtMs": 155001,
+                    "exposureCompletedAtMs": 155000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        4,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-8",
+                    "status": "VALID",
+                    "presentedAtMs": 160000,
+                    "responseAtMs": 175001,
+                    "exposureCompletedAtMs": 175000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        0,
+                        4,
+                        5,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-9",
+                    "status": "VALID",
+                    "presentedAtMs": 180000,
+                    "responseAtMs": 195001,
+                    "exposureCompletedAtMs": 195000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        0,
+                        4,
+                        5,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-10",
+                    "status": "VALID",
+                    "presentedAtMs": 200000,
+                    "responseAtMs": 215001,
+                    "exposureCompletedAtMs": 215000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        0,
+                        4,
+                        5,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-11",
+                    "status": "VALID",
+                    "presentedAtMs": 220000,
+                    "responseAtMs": 235001,
+                    "exposureCompletedAtMs": 235000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        0,
+                        4,
+                        5,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-12",
+                    "status": "VALID",
+                    "presentedAtMs": 240000,
+                    "responseAtMs": 255001,
+                    "exposureCompletedAtMs": 255000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        0,
+                        4,
+                        5,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-13",
+                    "status": "VALID",
+                    "presentedAtMs": 260000,
+                    "responseAtMs": 275001,
+                    "exposureCompletedAtMs": 275000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        0,
+                        4,
+                        5,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-14",
+                    "status": "VALID",
+                    "presentedAtMs": 280000,
+                    "responseAtMs": 295001,
+                    "exposureCompletedAtMs": 295000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        0,
+                        4,
+                        5,
+                        8
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T18-f-15",
+                    "status": "VALID",
+                    "presentedAtMs": 300000,
+                    "responseAtMs": 315001,
+                    "exposureCompletedAtMs": 315000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": []
+                    }
+                  }
+                ],
+                "windows": [],
+                "endReason": "COMPLETED"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": 15,
+          "denominator": 16,
+          "validItems": 16,
+          "plannedItems": 16,
+          "pendingItems": 0
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "materialSha256": "7bd35adb9acfb1263e9fda10cbb827a4a63a20bba4fbae24129f95c3363d6f23",
+          "formSha256": "7337ea04ed2468e79420a2eb69be29121c4b140f30e987c56e59cf037d077003",
+          "originalFormHash": "abb1aa034fcf29b4b7c01cbfd7ceb67bf539a50e58945a823a11c5360c19a87a",
+          "plannedCount": 16,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": []
+      },
+      "expectedError": "PROTOCOL_DEVIATION"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "materialSha256": "7bd35adb9acfb1263e9fda10cbb827a4a63a20bba4fbae24129f95c3363d6f23",
+          "formSha256": "7337ea04ed2468e79420a2eb69be29121c4b140f30e987c56e59cf037d077003",
+          "originalFormHash": "abb1aa034fcf29b4b7c01cbfd7ceb67bf539a50e58945a823a11c5360c19a87a",
+          "plannedCount": 16,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MEMORY_SPEED_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "abb1aa034fcf29b4b7c01cbfd7ceb67bf539a50e58945a823a11c5360c19a87a",
+              "state": {
+                "phase": "finished",
+                "step": "waiting",
+                "startsAt": 0,
+                "lastAt": 15001,
+                "itemIndex": 1,
+                "presentationIndex": 0,
+                "practiceRound": 0,
+                "practiceCorrect": 0,
+                "readyAt": 15001,
+                "presentationIssuedAt": null,
+                "presentedAt": null,
+                "exposureCompletedAt": null,
+                "cancellationResponse": null,
+                "windowOpenedAt": null,
+                "observations": [
+                  {
+                    "itemId": "synthetic-T18-f-0",
+                    "status": "VALID",
+                    "presentedAtMs": 0,
+                    "responseAtMs": 15001,
+                    "exposureCompletedAtMs": 15000,
+                    "response": {
+                      "kind": "spatial-grid",
+                      "positions": [
+                        4,
+                        8
+                      ]
+                    }
+                  }
+                ],
+                "windows": [],
+                "endReason": "WITHDRAWN"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": 1,
+          "denominator": 1,
+          "validItems": 1,
+          "plannedItems": 16,
+          "pendingItems": 0
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": false
+        }
+      }
+    }
+  ]
+}

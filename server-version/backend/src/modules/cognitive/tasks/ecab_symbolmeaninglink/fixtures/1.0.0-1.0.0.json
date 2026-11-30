@@ -1,0 +1,755 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ecab_symbolmeaninglink",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "materialSha256": "d1eb93a434fe600e807dc9669ae0e9215dfcd9dc271ffe01e38344a3bc0f4348",
+          "formSha256": "c3144afcb36790a8dd84a5ab9c4ec37e1c3c33273ae76e102d4d58c633349ec1",
+          "originalFormHash": "096217b27bd2bb419d77e64f00518eae44bba6d563151d19f97ac5ba58539b45",
+          "plannedCount": 8,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_ASSOCIATION_DELIVERY_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "096217b27bd2bb419d77e64f00518eae44bba6d563151d19f97ac5ba58539b45",
+              "state": {
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 1650000,
+                "endReason": "COMPLETED",
+                "lane": "formal",
+                "step": "waiting",
+                "practiceRound": 0,
+                "practiceCorrect": 0,
+                "position": 0,
+                "readyAt": 1650000,
+                "issuedAt": null,
+                "observations": [],
+                "association": {
+                  "phase": "finished",
+                  "startsAt": 0,
+                  "lastAt": 1650000,
+                  "endReason": "COMPLETED",
+                  "schedule": {
+                    "version": 1,
+                    "attemptId": "synthetic-onboarding-association",
+                    "formHash": "096217b27bd2bb419d77e64f00518eae44bba6d563151d19f97ac5ba58539b45",
+                    "phase": "finished",
+                    "phaseStartedAtMs": 1650000,
+                    "immediateCompletedAtMs": 100000,
+                    "delayStartedAtMs": 1600000,
+                    "delayStatus": "VALID",
+                    "completedPhases": [
+                      "training-1",
+                      "training-2",
+                      "training-3",
+                      "immediate",
+                      "delayed",
+                      "recognition"
+                    ],
+                    "enteredPhaseTimesMs": [
+                      0,
+                      25000,
+                      50000,
+                      75000,
+                      100000,
+                      1600000,
+                      1625000,
+                      1650000
+                    ]
+                  },
+                  "observations": [
+                    {
+                      "itemId": "synthetic-T24-f-0",
+                      "status": "VALID",
+                      "presentedAtMs": 0,
+                      "responseAtMs": 1,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-0-meaning"
+                      },
+                      "phase": "training-1"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-1",
+                      "status": "VALID",
+                      "presentedAtMs": 30,
+                      "responseAtMs": 31,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-1-meaning"
+                      },
+                      "phase": "training-1"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-2",
+                      "status": "VALID",
+                      "presentedAtMs": 60,
+                      "responseAtMs": 61,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-2-meaning"
+                      },
+                      "phase": "training-1"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-3",
+                      "status": "VALID",
+                      "presentedAtMs": 90,
+                      "responseAtMs": 91,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-3-meaning"
+                      },
+                      "phase": "training-1"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-4",
+                      "status": "VALID",
+                      "presentedAtMs": 120,
+                      "responseAtMs": 121,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-4-meaning"
+                      },
+                      "phase": "training-1"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-5",
+                      "status": "VALID",
+                      "presentedAtMs": 150,
+                      "responseAtMs": 151,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-5-meaning"
+                      },
+                      "phase": "training-1"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-6",
+                      "status": "VALID",
+                      "presentedAtMs": 180,
+                      "responseAtMs": 181,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-6-meaning"
+                      },
+                      "phase": "training-1"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-7",
+                      "status": "VALID",
+                      "presentedAtMs": 210,
+                      "responseAtMs": 211,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-7-meaning"
+                      },
+                      "phase": "training-1"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-0",
+                      "status": "VALID",
+                      "presentedAtMs": 25000,
+                      "responseAtMs": 25001,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-0-meaning"
+                      },
+                      "phase": "training-2"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-1",
+                      "status": "VALID",
+                      "presentedAtMs": 25030,
+                      "responseAtMs": 25031,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-1-meaning"
+                      },
+                      "phase": "training-2"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-2",
+                      "status": "VALID",
+                      "presentedAtMs": 25060,
+                      "responseAtMs": 25061,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-2-meaning"
+                      },
+                      "phase": "training-2"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-3",
+                      "status": "VALID",
+                      "presentedAtMs": 25090,
+                      "responseAtMs": 25091,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-3-meaning"
+                      },
+                      "phase": "training-2"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-4",
+                      "status": "VALID",
+                      "presentedAtMs": 25120,
+                      "responseAtMs": 25121,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-4-meaning"
+                      },
+                      "phase": "training-2"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-5",
+                      "status": "VALID",
+                      "presentedAtMs": 25150,
+                      "responseAtMs": 25151,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-5-meaning"
+                      },
+                      "phase": "training-2"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-6",
+                      "status": "VALID",
+                      "presentedAtMs": 25180,
+                      "responseAtMs": 25181,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-6-meaning"
+                      },
+                      "phase": "training-2"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-7",
+                      "status": "VALID",
+                      "presentedAtMs": 25210,
+                      "responseAtMs": 25211,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-7-meaning"
+                      },
+                      "phase": "training-2"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-0",
+                      "status": "VALID",
+                      "presentedAtMs": 50000,
+                      "responseAtMs": 50001,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-0-meaning"
+                      },
+                      "phase": "training-3"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-1",
+                      "status": "VALID",
+                      "presentedAtMs": 50030,
+                      "responseAtMs": 50031,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-1-meaning"
+                      },
+                      "phase": "training-3"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-2",
+                      "status": "VALID",
+                      "presentedAtMs": 50060,
+                      "responseAtMs": 50061,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-2-meaning"
+                      },
+                      "phase": "training-3"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-3",
+                      "status": "VALID",
+                      "presentedAtMs": 50090,
+                      "responseAtMs": 50091,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-3-meaning"
+                      },
+                      "phase": "training-3"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-4",
+                      "status": "VALID",
+                      "presentedAtMs": 50120,
+                      "responseAtMs": 50121,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-4-meaning"
+                      },
+                      "phase": "training-3"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-5",
+                      "status": "VALID",
+                      "presentedAtMs": 50150,
+                      "responseAtMs": 50151,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-5-meaning"
+                      },
+                      "phase": "training-3"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-6",
+                      "status": "VALID",
+                      "presentedAtMs": 50180,
+                      "responseAtMs": 50181,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-6-meaning"
+                      },
+                      "phase": "training-3"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-7",
+                      "status": "VALID",
+                      "presentedAtMs": 50210,
+                      "responseAtMs": 50211,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-7-meaning"
+                      },
+                      "phase": "training-3"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-0",
+                      "status": "VALID",
+                      "presentedAtMs": 75000,
+                      "responseAtMs": 75001,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-0-meaning"
+                      },
+                      "phase": "immediate"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-1",
+                      "status": "VALID",
+                      "presentedAtMs": 75030,
+                      "responseAtMs": 75031,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-1-meaning"
+                      },
+                      "phase": "immediate"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-2",
+                      "status": "VALID",
+                      "presentedAtMs": 75060,
+                      "responseAtMs": 75061,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-2-meaning"
+                      },
+                      "phase": "immediate"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-3",
+                      "status": "VALID",
+                      "presentedAtMs": 75090,
+                      "responseAtMs": 75091,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-3-meaning"
+                      },
+                      "phase": "immediate"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-4",
+                      "status": "VALID",
+                      "presentedAtMs": 75120,
+                      "responseAtMs": 75121,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-4-meaning"
+                      },
+                      "phase": "immediate"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-5",
+                      "status": "VALID",
+                      "presentedAtMs": 75150,
+                      "responseAtMs": 75151,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-5-meaning"
+                      },
+                      "phase": "immediate"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-6",
+                      "status": "VALID",
+                      "presentedAtMs": 75180,
+                      "responseAtMs": 75181,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-6-wrong-0"
+                      },
+                      "phase": "immediate"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-7",
+                      "status": "VALID",
+                      "presentedAtMs": 75210,
+                      "responseAtMs": 75211,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-7-wrong-0"
+                      },
+                      "phase": "immediate"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-0",
+                      "status": "VALID",
+                      "presentedAtMs": 1600000,
+                      "responseAtMs": 1600001,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-0-meaning"
+                      },
+                      "phase": "delayed"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-1",
+                      "status": "VALID",
+                      "presentedAtMs": 1600030,
+                      "responseAtMs": 1600031,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-1-meaning"
+                      },
+                      "phase": "delayed"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-2",
+                      "status": "VALID",
+                      "presentedAtMs": 1600060,
+                      "responseAtMs": 1600061,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-2-meaning"
+                      },
+                      "phase": "delayed"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-3",
+                      "status": "VALID",
+                      "presentedAtMs": 1600090,
+                      "responseAtMs": 1600091,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-3-meaning"
+                      },
+                      "phase": "delayed"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-4",
+                      "status": "VALID",
+                      "presentedAtMs": 1600120,
+                      "responseAtMs": 1600121,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-4-wrong-0"
+                      },
+                      "phase": "delayed"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-5",
+                      "status": "VALID",
+                      "presentedAtMs": 1600150,
+                      "responseAtMs": 1600151,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-5-wrong-0"
+                      },
+                      "phase": "delayed"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-6",
+                      "status": "VALID",
+                      "presentedAtMs": 1600180,
+                      "responseAtMs": 1600181,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-6-wrong-0"
+                      },
+                      "phase": "delayed"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-7",
+                      "status": "VALID",
+                      "presentedAtMs": 1600210,
+                      "responseAtMs": 1600211,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-7-wrong-0"
+                      },
+                      "phase": "delayed"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-0",
+                      "status": "VALID",
+                      "presentedAtMs": 1625000,
+                      "responseAtMs": 1625001,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-0-meaning"
+                      },
+                      "phase": "recognition"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-1",
+                      "status": "VALID",
+                      "presentedAtMs": 1625030,
+                      "responseAtMs": 1625031,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-1-meaning"
+                      },
+                      "phase": "recognition"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-2",
+                      "status": "VALID",
+                      "presentedAtMs": 1625060,
+                      "responseAtMs": 1625061,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-2-meaning"
+                      },
+                      "phase": "recognition"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-3",
+                      "status": "VALID",
+                      "presentedAtMs": 1625090,
+                      "responseAtMs": 1625091,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-3-meaning"
+                      },
+                      "phase": "recognition"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-4",
+                      "status": "VALID",
+                      "presentedAtMs": 1625120,
+                      "responseAtMs": 1625121,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-4-meaning"
+                      },
+                      "phase": "recognition"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-5",
+                      "status": "VALID",
+                      "presentedAtMs": 1625150,
+                      "responseAtMs": 1625151,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-5-meaning"
+                      },
+                      "phase": "recognition"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-6",
+                      "status": "VALID",
+                      "presentedAtMs": 1625180,
+                      "responseAtMs": 1625181,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-6-meaning"
+                      },
+                      "phase": "recognition"
+                    },
+                    {
+                      "itemId": "synthetic-T24-f-7",
+                      "status": "VALID",
+                      "presentedAtMs": 1625210,
+                      "responseAtMs": 1625211,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-7-wrong-0"
+                      },
+                      "phase": "recognition"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": 6,
+          "denominator": 8,
+          "validItems": 8,
+          "plannedItems": 8,
+          "pendingItems": 0,
+          "delayedCorrect": 4,
+          "delayedValid": 8,
+          "recognitionCorrect": 7,
+          "recognitionValid": 8
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "materialSha256": "d1eb93a434fe600e807dc9669ae0e9215dfcd9dc271ffe01e38344a3bc0f4348",
+          "formSha256": "c3144afcb36790a8dd84a5ab9c4ec37e1c3c33273ae76e102d4d58c633349ec1",
+          "originalFormHash": "096217b27bd2bb419d77e64f00518eae44bba6d563151d19f97ac5ba58539b45",
+          "plannedCount": 8,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": []
+      },
+      "expectedError": "PROTOCOL_DEVIATION"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "materialSha256": "d1eb93a434fe600e807dc9669ae0e9215dfcd9dc271ffe01e38344a3bc0f4348",
+          "formSha256": "c3144afcb36790a8dd84a5ab9c4ec37e1c3c33273ae76e102d4d58c633349ec1",
+          "originalFormHash": "096217b27bd2bb419d77e64f00518eae44bba6d563151d19f97ac5ba58539b45",
+          "plannedCount": 8,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_ASSOCIATION_DELIVERY_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "096217b27bd2bb419d77e64f00518eae44bba6d563151d19f97ac5ba58539b45",
+              "state": {
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 101000,
+                "endReason": "WITHDRAWN",
+                "lane": "formal",
+                "step": "waiting",
+                "practiceRound": 0,
+                "practiceCorrect": 0,
+                "position": 0,
+                "readyAt": 101000,
+                "issuedAt": null,
+                "observations": [],
+                "association": {
+                  "phase": "finished",
+                  "startsAt": 0,
+                  "lastAt": 101000,
+                  "endReason": "WITHDRAWN",
+                  "schedule": {
+                    "version": 1,
+                    "attemptId": "synthetic-onboarding-association",
+                    "formHash": "096217b27bd2bb419d77e64f00518eae44bba6d563151d19f97ac5ba58539b45",
+                    "phase": "withdrawn",
+                    "phaseStartedAtMs": 101000,
+                    "immediateCompletedAtMs": 100000,
+                    "delayStartedAtMs": null,
+                    "delayStatus": null,
+                    "completedPhases": [
+                      "training-1",
+                      "training-2",
+                      "training-3",
+                      "immediate"
+                    ],
+                    "enteredPhaseTimesMs": [
+                      0,
+                      25000,
+                      50000,
+                      75000,
+                      100000
+                    ]
+                  },
+                  "observations": [
+                    {
+                      "itemId": "synthetic-T24-f-0",
+                      "status": "VALID",
+                      "presentedAtMs": 75000,
+                      "responseAtMs": 75001,
+                      "response": {
+                        "kind": "association",
+                        "responseId": "synthetic-T24-f-0-meaning"
+                      },
+                      "phase": "immediate"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": 1,
+          "denominator": 1,
+          "validItems": 1,
+          "plannedItems": 8,
+          "pendingItems": 0,
+          "delayedCorrect": null,
+          "delayedValid": null,
+          "recognitionCorrect": null,
+          "recognitionValid": null
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": false
+        }
+      }
+    }
+  ]
+}

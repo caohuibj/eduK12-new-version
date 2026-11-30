@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ecab_rapidnaming",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "materialSha256": "b8952775151867a370ea1bf6bb9d788a5d45484fe57d1e6c2e415fa2aba5aa5b",
+          "formSha256": "bac76558abb9fd98bafdfe3f59afc5a1e6c71fe6440d25cc24c55077b5fd8c27",
+          "originalFormHash": "80de0dbc6220943b807266aae700e7d04d93f8e6729807200145f3f3e43b38de",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MEMORY_SPEED_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "80de0dbc6220943b807266aae700e7d04d93f8e6729807200145f3f3e43b38de",
+              "state": {
+                "phase": "finished",
+                "step": "waiting",
+                "startsAt": 0,
+                "lastAt": 50000,
+                "itemIndex": 2,
+                "presentationIndex": 0,
+                "practiceRound": 0,
+                "practiceCorrect": 0,
+                "readyAt": 50000,
+                "presentationIssuedAt": null,
+                "presentedAt": null,
+                "exposureCompletedAt": null,
+                "cancellationResponse": null,
+                "windowOpenedAt": null,
+                "observations": [
+                  {
+                    "itemId": "synthetic-T23-f-0",
+                    "status": "VALID",
+                    "presentedAtMs": 0,
+                    "responseAtMs": 1,
+                    "response": {
+                      "kind": "naming",
+                      "marks": [
+                        "error",
+                        "error",
+                        "error",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct"
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T23-f-1",
+                    "status": "VALID",
+                    "presentedAtMs": 25000,
+                    "responseAtMs": 25001,
+                    "response": {
+                      "kind": "naming",
+                      "marks": [
+                        "error",
+                        "error",
+                        "error",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct"
+                      ]
+                    }
+                  }
+                ],
+                "windows": [
+                  {
+                    "blockId": "synthetic-T23-f-0",
+                    "openedAtMs": 0,
+                    "closedAtMs": 25000,
+                    "disposition": "complete"
+                  },
+                  {
+                    "blockId": "synthetic-T23-f-1",
+                    "openedAtMs": 25000,
+                    "closedAtMs": 50000,
+                    "disposition": "complete"
+                  }
+                ],
+                "endReason": "COMPLETED"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "firstNamingRate": 1.88,
+          "secondNamingRate": 1.88,
+          "validItems": 2,
+          "plannedItems": 2,
+          "pendingItems": 0
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "materialSha256": "b8952775151867a370ea1bf6bb9d788a5d45484fe57d1e6c2e415fa2aba5aa5b",
+          "formSha256": "bac76558abb9fd98bafdfe3f59afc5a1e6c71fe6440d25cc24c55077b5fd8c27",
+          "originalFormHash": "80de0dbc6220943b807266aae700e7d04d93f8e6729807200145f3f3e43b38de",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": []
+      },
+      "expectedError": "PROTOCOL_DEVIATION"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "materialSha256": "b8952775151867a370ea1bf6bb9d788a5d45484fe57d1e6c2e415fa2aba5aa5b",
+          "formSha256": "bac76558abb9fd98bafdfe3f59afc5a1e6c71fe6440d25cc24c55077b5fd8c27",
+          "originalFormHash": "80de0dbc6220943b807266aae700e7d04d93f8e6729807200145f3f3e43b38de",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MEMORY_SPEED_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "80de0dbc6220943b807266aae700e7d04d93f8e6729807200145f3f3e43b38de",
+              "state": {
+                "phase": "finished",
+                "step": "waiting",
+                "startsAt": 0,
+                "lastAt": 25001,
+                "itemIndex": 1,
+                "presentationIndex": 0,
+                "practiceRound": 0,
+                "practiceCorrect": 0,
+                "readyAt": 25001,
+                "presentationIssuedAt": null,
+                "presentedAt": null,
+                "exposureCompletedAt": null,
+                "cancellationResponse": null,
+                "windowOpenedAt": null,
+                "observations": [
+                  {
+                    "itemId": "synthetic-T23-f-0",
+                    "status": "VALID",
+                    "presentedAtMs": 0,
+                    "responseAtMs": 1,
+                    "response": {
+                      "kind": "naming",
+                      "marks": [
+                        "error",
+                        "error",
+                        "error",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct",
+                        "correct"
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T23-f-1",
+                    "status": "INVALID_TECH",
+                    "reason": "synthetic-interruption",
+                    "presentedAtMs": 25001
+                  }
+                ],
+                "windows": [
+                  {
+                    "blockId": "synthetic-T23-f-0",
+                    "openedAtMs": 0,
+                    "closedAtMs": 25000,
+                    "disposition": "interrupted"
+                  }
+                ],
+                "endReason": "WITHDRAWN"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "firstNamingRate": null,
+          "secondNamingRate": null,
+          "validItems": 1,
+          "plannedItems": 2,
+          "pendingItems": 0
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": true
+        }
+      }
+    }
+  ]
+}

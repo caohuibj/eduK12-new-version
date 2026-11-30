@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ecab_auditorydigitpair",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "materialSha256": "6207ac08293f6608d2a2628e36227b4b509b58f16789492d3f38f22cd3577ee9",
+          "formSha256": "6fd79447d378e3d6061d63140499245a7b3e1c5ffdc9a6999c799cbc54a68a76",
+          "originalFormHash": "ecbd97149aa0057e987da54575408516c34a4a6dcd08e79c9087dc45e7ddc5d9",
+          "plannedCount": 22,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_CHILD_DIGITS_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "ecbd97149aa0057e987da54575408516c34a4a6dcd08e79c9087dc45e7ddc5d9",
+              "state": {
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 430002,
+                "endReason": "COMPLETED",
+                "sessionPart": "backward",
+                "forward": {
+                  "phase": "finished",
+                  "step": "waiting",
+                  "startsAt": 0,
+                  "lastAt": 235001,
+                  "itemIndex": 12,
+                  "presentationIndex": 0,
+                  "practiceRound": 0,
+                  "practiceCorrect": 0,
+                  "readyAt": 235001,
+                  "presentationIssuedAt": null,
+                  "presentedAt": null,
+                  "exposureCompletedAt": null,
+                  "cancellationResponse": null,
+                  "windowOpenedAt": null,
+                  "observations": [
+                    {
+                      "itemId": "synthetic-T12-f-1",
+                      "status": "VALID",
+                      "presentedAtMs": 0,
+                      "responseAtMs": 15001,
+                      "exposureCompletedAtMs": 15000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          6,
+                          7
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T12-f-2",
+                      "status": "VALID",
+                      "presentedAtMs": 20000,
+                      "responseAtMs": 35001,
+                      "exposureCompletedAtMs": 35000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          5,
+                          2
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T12-f-3",
+                      "status": "VALID",
+                      "presentedAtMs": 40000,
+                      "responseAtMs": 55001,
+                      "exposureCompletedAtMs": 55000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          6,
+                          1,
+                          8
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T12-f-4",
+                      "status": "VALID",
+                      "presentedAtMs": 60000,
+                      "responseAtMs": 75001,
+                      "exposureCompletedAtMs": 75000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          5,
+                          4,
+                          7
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T12-f-5",
+                      "status": "VALID",
+                      "presentedAtMs": 80000,
+                      "responseAtMs": 95001,
+                      "exposureCompletedAtMs": 95000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          3,
+                          6,
+                          5,
+                          7
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T12-f-6",
+                      "status": "VALID",
+                      "presentedAtMs": 100000,
+                      "responseAtMs": 115001,
+                      "exposureCompletedAtMs": 115000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          6,
+                          6,
+                          0,
+                          7
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T12-f-7",
+                      "status": "VALID",
+                      "presentedAtMs": 120000,
+                      "responseAtMs": 135001,
+                      "exposureCompletedAtMs": 135000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          4,
+                          7,
+                          9,
+                          3,
+                          9
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T12-f-8",
+                      "status": "VALID",
+                      "presentedAtMs": 140000,
+                      "responseAtMs": 155001,
+                      "exposureCompletedAtMs": 155000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          5,
+                          8,
+                          5,
+                          9,
+                          3
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T12-f-9",
+                      "status": "VALID",
+                      "presentedAtMs": 160000,
+                      "responseAtMs": 175001,
+                      "exposureCompletedAtMs": 175000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          2,
+                          4,
+                          1,
+                          8,
+                          1,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T12-f-10",
+                      "status": "VALID",
+                      "presentedAtMs": 180000,
+                      "responseAtMs": 195001,
+                      "exposureCompletedAtMs": 195000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          7,
+                          3,
+                          9,
+                          4,
+                          6,
+                          6
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T12-f-11",
+                      "status": "VALID",
+                      "presentedAtMs": 200000,
+                      "responseAtMs": 215001,
+                      "exposureCompletedAtMs": 215000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          5,
+                          2,
+                          7,
+                          3,
+                          2,
+                          5,
+                          0
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T12-f-12",
+                      "status": "VALID",
+                      "presentedAtMs": 220000,
+                      "responseAtMs": 235001,
+                      "exposureCompletedAtMs": 235000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": []
+                      }
+                    }
+                  ],
+                  "windows": [],
+                  "endReason": "COMPLETED"
+                },
+                "backward": {
+                  "phase": "finished",
+                  "step": "waiting",
+                  "startsAt": 235001,
+                  "lastAt": 430002,
+                  "itemIndex": 10,
+                  "presentationIndex": 0,
+                  "practiceRound": 0,
+                  "practiceCorrect": 0,
+                  "readyAt": 430002,
+                  "presentationIssuedAt": null,
+                  "presentedAt": null,
+                  "exposureCompletedAt": null,
+                  "cancellationResponse": null,
+                  "windowOpenedAt": null,
+                  "observations": [
+                    {
+                      "itemId": "synthetic-T13-f-1",
+                      "status": "VALID",
+                      "presentedAtMs": 235001,
+                      "responseAtMs": 250002,
+                      "exposureCompletedAtMs": 250001,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          6,
+                          0
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T13-f-2",
+                      "status": "VALID",
+                      "presentedAtMs": 255001,
+                      "responseAtMs": 270002,
+                      "exposureCompletedAtMs": 270001,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          8,
+                          2
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T13-f-3",
+                      "status": "VALID",
+                      "presentedAtMs": 275001,
+                      "responseAtMs": 290002,
+                      "exposureCompletedAtMs": 290001,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          1,
+                          1,
+                          3
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T13-f-4",
+                      "status": "VALID",
+                      "presentedAtMs": 295001,
+                      "responseAtMs": 310002,
+                      "exposureCompletedAtMs": 310001,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          2,
+                          3,
+                          0
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T13-f-5",
+                      "status": "VALID",
+                      "presentedAtMs": 315001,
+                      "responseAtMs": 330002,
+                      "exposureCompletedAtMs": 330001,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          0,
+                          8,
+                          8,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T13-f-6",
+                      "status": "VALID",
+                      "presentedAtMs": 335001,
+                      "responseAtMs": 350002,
+                      "exposureCompletedAtMs": 350001,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          6,
+                          3,
+                          1,
+                          9
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T13-f-7",
+                      "status": "VALID",
+                      "presentedAtMs": 355001,
+                      "responseAtMs": 370002,
+                      "exposureCompletedAtMs": 370001,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          9,
+                          5,
+                          7,
+                          2,
+                          8
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T13-f-8",
+                      "status": "VALID",
+                      "presentedAtMs": 375001,
+                      "responseAtMs": 390002,
+                      "exposureCompletedAtMs": 390001,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          1,
+                          1,
+                          6,
+                          5,
+                          0
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T13-f-9",
+                      "status": "VALID",
+                      "presentedAtMs": 395001,
+                      "responseAtMs": 410002,
+                      "exposureCompletedAtMs": 410001,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          3,
+                          1,
+                          8,
+                          0,
+                          5,
+                          2
+                        ]
+                      }
+                    },
+                    {
+                      "itemId": "synthetic-T13-f-10",
+                      "status": "VALID",
+                      "presentedAtMs": 415001,
+                      "responseAtMs": 430002,
+                      "exposureCompletedAtMs": 430001,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": []
+                      }
+                    }
+                  ],
+                  "windows": [],
+                  "endReason": "COMPLETED"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "forwardNumerator": 11,
+          "forwardDenominator": 12,
+          "forwardPlanned": 12,
+          "backwardNumerator": 9,
+          "backwardDenominator": 10,
+          "backwardPlanned": 10,
+          "validItems": 22,
+          "plannedItems": 22,
+          "pendingItems": 0
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "materialSha256": "6207ac08293f6608d2a2628e36227b4b509b58f16789492d3f38f22cd3577ee9",
+          "formSha256": "6fd79447d378e3d6061d63140499245a7b3e1c5ffdc9a6999c799cbc54a68a76",
+          "originalFormHash": "ecbd97149aa0057e987da54575408516c34a4a6dcd08e79c9087dc45e7ddc5d9",
+          "plannedCount": 22,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": []
+      },
+      "expectedError": "PROTOCOL_DEVIATION"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "materialSha256": "6207ac08293f6608d2a2628e36227b4b509b58f16789492d3f38f22cd3577ee9",
+          "formSha256": "6fd79447d378e3d6061d63140499245a7b3e1c5ffdc9a6999c799cbc54a68a76",
+          "originalFormHash": "ecbd97149aa0057e987da54575408516c34a4a6dcd08e79c9087dc45e7ddc5d9",
+          "plannedCount": 22,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_CHILD_DIGITS_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "ecbd97149aa0057e987da54575408516c34a4a6dcd08e79c9087dc45e7ddc5d9",
+              "state": {
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 15001,
+                "endReason": "WITHDRAWN",
+                "sessionPart": "forward",
+                "forward": {
+                  "phase": "finished",
+                  "step": "waiting",
+                  "startsAt": 0,
+                  "lastAt": 15001,
+                  "itemIndex": 1,
+                  "presentationIndex": 0,
+                  "practiceRound": 0,
+                  "practiceCorrect": 0,
+                  "readyAt": 15001,
+                  "presentationIssuedAt": null,
+                  "presentedAt": null,
+                  "exposureCompletedAt": null,
+                  "cancellationResponse": null,
+                  "windowOpenedAt": null,
+                  "observations": [
+                    {
+                      "itemId": "synthetic-T12-f-1",
+                      "status": "VALID",
+                      "presentedAtMs": 0,
+                      "responseAtMs": 15001,
+                      "exposureCompletedAtMs": 15000,
+                      "response": {
+                        "kind": "digit-sequence",
+                        "values": [
+                          6,
+                          7
+                        ]
+                      }
+                    }
+                  ],
+                  "windows": [],
+                  "endReason": "WITHDRAWN"
+                },
+                "backward": null
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "forwardNumerator": 1,
+          "forwardDenominator": 1,
+          "forwardPlanned": 12,
+          "backwardNumerator": null,
+          "backwardDenominator": null,
+          "backwardPlanned": 10,
+          "validItems": 1,
+          "plannedItems": 22,
+          "pendingItems": 0
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": false
+        }
+      }
+    }
+  ]
+}

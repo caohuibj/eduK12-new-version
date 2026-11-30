@@ -42,6 +42,7 @@ const measures = {
   recognitionCorrect: ['再认正确数', descriptiveCount], recognitionValid: ['再认有效数', descriptiveCount],
 } as const
 type Measure = keyof typeof measures
+const fractionalCounts: ReadonlySet<Measure> = new Set(['correctPerMinute', 'firstNamingRate', 'secondNamingRate'])
 const extras: Partial<Record<ControlledMemorySpeedTask, readonly Measure[]>> = {
   'T12-T13': ['forwardNumerator', 'forwardDenominator', 'forwardPlanned', 'backwardNumerator', 'backwardDenominator', 'backwardPlanned'],
   T12: ['positionCorrect', 'totalPositions', 'maxSpan'], T13: ['positionCorrect', 'totalPositions', 'maxSpan'],
@@ -136,7 +137,10 @@ export function buildControlledMemorySpeedExecution(task: ControlledMemorySpeedT
     },
     metricDefinitionVersion: version,
     metricDefinitions: Object.fromEntries(keys.map((key, index) => [key, metric(key, measures[key][0], construct, measures[key][1],
-      'descriptive', index === 0 ? 'primary' : 'secondary', { availableProfiles: [...profiles] })])),
+      'descriptive', index === 0 ? 'primary' : 'secondary', {
+        availableProfiles: [...profiles],
+        ...(fractionalCounts.has(key) ? { valueType: 'number' as const } : {}),
+      })])),
     qualityDefinitionVersion: version,
     qualityDefinitions: {
       missing: { key: 'missing', label: '无有效作答', description: '当前记录中没有可用于计分的题目。' },
