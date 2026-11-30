@@ -6,7 +6,7 @@ import { projectReasoningItem, validateReasoningItem } from '../../modules/cogni
 import { classifySetConclusion, findVisualAssemblies, uniqueBalanceOption } from '../../modules/cognitive-ability/reasoning/material-math'
 import { reasoningReviewArtifact, scoreReasoningItems } from '../../modules/cognitive-ability/reasoning/scoring'
 import { controlledReasoningForm, type ControlledReasoningMaterial } from '../../modules/cognitive-ability/reasoning/material'
-import { advanceControlledReasoningState, scoreControlledReasoningTranscript } from '../../modules/cognitive-ability/reasoning/checkpoint'
+import { advanceControlledReasoningState, scoreControlledReasoningTranscript, type ReasoningStepCommand } from '../../modules/cognitive-ability/reasoning/checkpoint'
 
 const rubric = { rubricVersion: '1.0.0', anchors: ['无共同点', '具体共同点', '抽象共同点'] }
 const abstraction = { itemId: 'fixture-concept', taskId: 'T01', prompt: '这两个事物有哪些共同之处？', category: 'function', rubric } as const
@@ -253,5 +253,92 @@ describe('ECAB reasoning task goldens', () => {
       kind: 'COGNITIVE_ABILITY_REASONING_V1', bindingHash: binding.bindingHash, state: withdrawn.state,
     }, binding.bindingHash)
     expect(result).toMatchObject({ raw: { numerator: 1, denominator: 1 }, quality: { validItems: 1, missingItems: 5 } })
+  })
+
+  it('uses the exact T10 playback receipts and server response clock without a hard timeout', () => {
+    const entry = (itemId: string, use: 'PRACTICE' | 'FORMAL') => ({
+      item: { ...arithmetic, itemId }, approvedAges: ['A1'], use, templateId: 'template-' + itemId,
+    })
+    const practice = ['audio-practice-a', 'audio-practice-b'].map(id => entry(id, 'PRACTICE'))
+    const formal = Array.from({ length: 18 }, (_, i) => entry('audio-formal-' + i, 'FORMAL'))
+    const bank = compileReasoningBank([...formal, ...practice])
+    const ref = { key: 'example', version: '1.0.0', sha256: canonicalHash('example') }
+    const fields = {
+      bankVersion: { ...ref, sha256: bank.bankHash }, itemIds: formal.map(row => row.item.itemId),
+      practiceItemIds: practice.map(row => row.item.itemId), permutation: formal.map((_, i) => i), optionsPermutation: [],
+    }
+    const binding = freezeCognitiveAbilityBinding({
+      ...fields, formVersion: { ...ref, sha256: cognitiveAbilityFormDigest(fields) },
+      productId: 'ECAB', batteryVersion: '1.0.0', taskId: 'T10', ageBand: 'A1', ageMonths: 80,
+      entryType: 'SCHOOL', assessorMode: 'EXAMINER',
+      assignedConfigIdentity: { configId: 'fixture', testType: 'ecab_oralarithmetic', configVersion: '1.0.0',
+        engineVersion: '1.0.0', scoringVersion: '1.0.0', reportVersion: '1.0.0', profile: 'research' },
+      protocolVersion: ref, rightsVersion: ref, reportVersion: ref, rubricVersion: null, calibrationVersion: null,
+      normVersion: null, compositeVersion: null, deviceMode: 'DESKTOP',
+      locale: 'zh-CN', consentVersion: '1.0.0', permissionHash: ref.sha256,
+    })
+    const material: ControlledReasoningMaterial = {
+      config: { materialSha256: ref.sha256, formSha256: binding.formVersion.sha256, plannedCount: 18,
+        report: { reportVersion: '1.0.0', referenceMode: 'none' } },
+      bank, formalItemIds: fields.itemIds, practiceItemIds: fields.practiceItemIds,
+      assets: { 'example-audio': { src: 'fixture-audio', durationMs: 500 } },
+    }
+    const form = controlledReasoningForm('T10', material, binding)
+    expect(() => advanceControlledReasoningState(form, undefined, { type: 'start' }, 100, false)).toThrow()
+    const first = advanceControlledReasoningState(form, undefined, { type: 'start' }, 100, true)
+    expect(first.view.assets['example-audio']).toEqual({ src: 'fixture-audio' })
+    const send = (state: typeof first.state, command: Extract<ReasoningStepCommand, { type: 'commit' }>['command'], now: number) =>
+      advanceControlledReasoningState(form, state, { type: 'commit', command }, now, true)
+    const begin = (state: typeof first.state, itemId: string, now: number) => send(state, { type: 'audio-start', itemId }, now)
+    const complete = (state: typeof first.state, itemId: string, now: number) => send(state, { type: 'audio-end', itemId }, now)
+    const respond = (state: typeof first.state, itemId: string, now: number) => send(state, {
+      type: 'observe', observation: { status: 'ANSWER', itemId, answer: '0.5', durationMs: 15, repeated: false },
+    }, now)
+    const firstId = practice[0].item.itemId
+    expect(() => respond(first.state, firstId, 1000)).toThrow()
+    expect(() => begin(first.state, fields.itemIds[0], 200)).toThrow()
+    const playing = begin(first.state, firstId, 200)
+    expect(() => complete(playing.state, firstId, 699)).toThrow()
+    expect(() => begin(playing.state, firstId, 701)).toThrow()
+    const ended = complete(playing.state, firstId, 700)
+    const second = respond(ended.state, firstId, 710)
+    const secondId = practice[1].item.itemId
+    const secondPlaying = begin(second.state, secondId, 720)
+    const secondEnded = complete(secondPlaying.state, secondId, 1220)
+    const ready = respond(secondEnded.state, secondId, 1230)
+    expect(ready.view).toMatchObject({ phase: 'formal', item: { itemId: fields.itemIds[0] } })
+
+    const formalId = fields.itemIds[0]
+    const normalPlay = begin(ready.state, formalId, 1300)
+    const normalEnd = complete(normalPlay.state, formalId, 1800)
+    const repeat = begin(normalEnd.state, formalId, 1900)
+    const repeatEnd = complete(repeat.state, formalId, 2400)
+    expect(() => begin(repeatEnd.state, formalId, 2500)).toThrow()
+    const response = respond(repeatEnd.state, formalId, 62_400)
+    expect(response.state.observations[0]).toMatchObject({
+      observation: { durationMs: 60_000, repeated: true }, audio: { playCount: 2, startedAt: 1900, endedAt: 2400, clipMs: 500 },
+    })
+    const nextId = fields.itemIds[1]
+    const refresh = advanceControlledReasoningState(form, response.state, { type: 'refresh' }, 64_000, true)
+    expect(refresh.view.assets).toEqual({})
+    expect(() => begin(refresh.state, nextId, 64_100)).toThrow()
+    const unavailable = send(refresh.state, { type: 'observe', observation: {
+      itemId: nextId, status: 'MISSING', reason: 'TECHNICAL_INTERRUPTION',
+    } }, 64_200)
+    const finished = send(unavailable.state, { type: 'withdraw' }, 65_000)
+    const transcript = { kind: 'COGNITIVE_ABILITY_REASONING_V1', bindingHash: binding.bindingHash, state: finished.state }
+    expect(scoreControlledReasoningTranscript('T10', material, transcript)).toMatchObject({
+      raw: { ratio: 1, medianMs: 60_000, repeats: 1 }, quality: { validItems: 1, missingItems: 17 },
+    })
+    const records = finished.state.observations.map((capture, index) => index === 0 ? {
+      ...capture, observation: { ...capture.observation, durationMs: 5 },
+    } : capture)
+    expect(() => scoreControlledReasoningTranscript('T10', material, {
+      ...transcript, state: { ...finished.state, observations: records },
+    })).toThrow()
+    const { audioProtocolFrom: _marker, ...legacyState } = finished.state
+    expect(scoreControlledReasoningTranscript('T10', material, {
+      ...transcript, state: { ...legacyState, observations: records.map(({ audio: _proof, ...capture }) => capture) },
+    })).toMatchObject({ raw: { ratio: 1, medianMs: 5 } })
   })
 })
