@@ -270,7 +270,8 @@ export function prepareSituationalFinalSubmission(input: SituationalFinalSubmitS
   catch (error) { throw new InstrumentFinalSubmitError('SUBMISSION_PAYLOAD_CONFLICT', String(error), 400) }
   const responses = normalized.responses
   const canonical = prepareCanonicalSubmission({ responses, ...(onlineNormalized ? { responseProtocol: 'sjt-online-response-v1', rawResponses: onlineNormalized.rawResponses } : {}), ...(researchCapture ? { researchCapture } : {}) })
-  assertCanonicalSubmissionPayloadSize(canonical, FINAL_SUBMISSION_MAX_BYTES.situational, '情境化测评提交数据')
+  const maxBytes = captureHost === 'TEACHER_B_FIXED_V1' ? FINAL_SUBMISSION_MAX_BYTES.teacherBFixed : FINAL_SUBMISSION_MAX_BYTES.situational
+  assertCanonicalSubmissionPayloadSize(canonical, maxBytes, '情境化测评提交数据')
   const payloadHash = canonical.hash
 
   return { submissionId, row, snapshot, assignedDefinition, normalized, onlineNormalized, researchCapture, responses, payloadHash }

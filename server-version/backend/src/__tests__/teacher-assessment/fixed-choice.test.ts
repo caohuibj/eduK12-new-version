@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { randomBytes, randomUUID } from 'node:crypto'
+import { revisableChoiceFormFinal } from '../../modules/teacher-assessment/revisable-choice-final'
 import { lockedChoiceFormFinal } from '../../modules/teacher-assessment/fixed-form-final'
 import { deriveSituationalFinalFacts, prepareSituationalFinalSubmission } from '../../modules/situational/situational-final-submit.service'
 import { situationalLegacyFinalSubmitSchema } from '../../modules/situational/situational-final-submit.schema'
@@ -85,6 +86,47 @@ describe('teacher fixed choices', () => {
     save({action:'CONTINUE',revision,nodeKey})
     expect(fixedFormalItem(fixed,draft).stem).toBe('本模块有0题形成选择记录，1题未形成选择记录。')
     expect(()=>save({action:'BACK',revision,nodeKey:fixedFormalItem(fixed,draft).itemId})).toThrow()
+  })
+
+  it('prepares a long revisable B journal while other hosts keep their canonical byte limit', () => {
+    const fixed = { ...module, moduleId: 'B-EVID', scenario: 'B' as const, items: [{...item, moduleId: 'B-EVID'}] }
+    const { definition } = compileFixedChoiceModule(fixed), start = new Date()
+    const snapshot = freezeSituationalRuntimeAtAttemptStart({ instrumentKey: fixed.moduleId, instrumentVersion: fixed.contentVersion, definition, frozenAt: start })
+    const id = randomUUID(), nodeKey = item.itemId
+    const draft: TeacherNativeDraft = { version: 1, childId: id, moduleId: fixed.moduleId, definitionHash: snapshot.definitionHash,
+      epoch: 1, acknowledgedAt: start.toISOString(), entryResponse: 'ACKNOWLEDGED', index: 0, history: [], items: {} }
+    const save = (action: Parameters<typeof advanceFixedDraft>[2]) => {
+      const at = new Date(start.getTime() + draft.history.length + 1).toISOString()
+      assertRevisableDraftCapacity(fixed, draft, action.action)
+      advanceFixedDraft(fixed, draft, action, at)
+      const { revision, ...event } = action
+      draft.history.push({ ...event, at })
+    }
+    const revision = 1
+    save({ action: 'PRESENTED', revision, nodeKey })
+    for (let visit = 0; visit <= 900; visit++) {
+      if (visit) save({ action: 'BACK', revision, nodeKey: 'B-EVID-END' })
+      save({ action: 'SELECT', revision, nodeKey, optionId: visit % 2 ? 'DONT_KNOW' : 'a' })
+      save({ action: 'CONFIDENCE', revision, nodeKey, value: 75 })
+      save({ action: 'CONTINUE', revision, nodeKey })
+    }
+    const responses = [{ ...entry, sceneKey: 'B-EVID-ENTRY' }, { ...answer }, { sceneKey: nodeKey, channelKey: 'confidence', responseValue: 'c75' }]
+    const native = revisableChoiceFormFinal(fixed, draft, snapshot, { submissionId: randomUUID(), attemptEpoch: 1, definitionHash: snapshot.definitionHash, responses })
+    expect(Buffer.byteLength(JSON.stringify(native.researchCapture))).toBeGreaterThan(512 * 1024)
+    const row = { id, teacherAttemptId: randomUUID(), teacherModuleId: fixed.moduleId, status: 'IN_PROGRESS', deliveryMode: 'FINAL_ONLY', attemptEpoch: 1,
+      startedAt: start, definitionHash: snapshot.definitionHash, compiledRuntimeHash: snapshot.compiledRuntimeHash, scoringVersion: snapshot.scoringVersion, instrumentVersion: snapshot.instrumentVersion }
+    const runtime = { row, snapshot } as Parameters<typeof prepareSituationalFinalSubmission>[1]
+    const prepared = prepareSituationalFinalSubmission({ ...native, attemptId: id }, runtime)
+    expect(prepared.responses.find(r => r.channelKey === 'confidence')?.responseRevision).toBe(901)
+
+    // A valid large standard capture uses repeat exposures, which need no teacher revision semantics.
+    const events = native.researchCapture.events.slice(0, 5)
+    events.push(...Array(4096 - events.length).fill(events[2]).map(e => ({ ...e, relativeTimeMs: events.at(-1)!.relativeTimeMs })))
+    const original = { ...native, researchCapture: { ...native.researchCapture, events }, responses: native.responses.map(r => ({ ...r, responseRevision: 1 })) }
+    for (const binding of [{ teacherAttemptId: null, teacherModuleId: null }, { teacherAttemptId: randomUUID(), teacherModuleId: 'B-GPK' }]) {
+      expect(() => prepareSituationalFinalSubmission({ ...original, attemptId: id }, { ...runtime, row: { ...runtime.row, ...binding } }))
+        .toThrow(expect.objectContaining({ code: 'SUBMISSION_PAYLOAD_TOO_LARGE' }))
+    }
   })
 
   it('preserves a 35-day pause through teacher native validation, scoring and encrypted raw storage',()=>{
