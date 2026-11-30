@@ -278,14 +278,17 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
         const id=(name:string)=>z.uuid().parse(req.params[name]).toLowerCase()
         const action=operation==='form'?{operation,assignmentId:id('assignmentId')}:
           operation==='create'?{operation,attemptId:id('attemptId')}:{operation,artifactId:id('artifactId')}
-        const result=await assignedEvidenceCommand(prisma,account,
-          action,req.body,deliveryProvider,req.get('Idempotency-Key'),operation==='create'||operation==='seal'?ifMatch(req.get('If-Match')):undefined
-        ).catch(error=>{
-          if (action.operation==='read' && error instanceof StudyCommandError && error.status===403) {
-            return readRaterEvidence(prisma,account,action.artifactId,deliveryProvider)
-          }
-          throw error
-        })
+        const authorCommand=()=>assignedEvidenceCommand(prisma,account,
+          action,req.body,deliveryProvider,req.get('Idempotency-Key'),operation==='create'||operation==='seal'?ifMatch(req.get('If-Match')):undefined)
+        let result
+        if (action.operation==='read') {
+          const view=z.enum(['author','rating']).optional().parse(req.query.view)
+          // A reviewer following a queue source never receives administration notes, even when they also hosted it.
+          result=view==='author' ? await authorCommand() : await readRaterEvidence(prisma,account,action.artifactId,deliveryProvider).catch(error=>{
+            if (view===undefined && error instanceof StudyCommandError && error.status===403) return authorCommand()
+            throw error
+          })
+        } else result=await authorCommand()
         res.status(operation==='create'?201:200).json({...result,requestId:res.locals.teacherRequestId})
       } catch(error) {commandError(error,res,next)}
     }

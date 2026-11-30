@@ -1123,11 +1123,25 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         await expect(db.teacherArtifactRatingAssignment.create({data:{...seat1,sourceHash:'f'.repeat(64)}})).rejects.toThrow()
         if (itemId==='A-I01') {
           const hostFirst={...seat1,id:randomUUID(),actorUserId:author.id}
-          await db.teacherArtifactRatingAssignment.create({data:hostFirst})
+          let assigning:Promise<unknown>|undefined
+          try {
+            await db.$transaction(async tx=>{
+              const [blocker]=await tx.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid FROM survey_participants WHERE id=${person.person.id} FOR UPDATE`
+              assigning=db.teacherArtifactRatingAssignment.create({data:hostFirst}).then(r=>r)
+              await waitForWaiter(tx,blocker.pid)
+              // Withdrawal can still lock the leaf while provisioning is waiting for the teacher.
+              await tx.$queryRaw`SELECT id FROM teacher_evidence_artifacts WHERE id=${id}::uuid FOR UPDATE NOWAIT`
+            })
+          } finally {if(assigning) await assigning}
           const hostWork=await get('/ratings/'+hostFirst.id+'/work',author.headers)
           expect(hostWork.status).toBe(200)
           expect(Object.keys(hostWork.data.sources[0].fields)).not.toContain('administrationNotes')
+          const dual=await get(record,author.headers)
+          expect(dual.data.fields.some((f:{fieldId:string})=>f.fieldId==='administrationNotes')).toBe(false)
+          expect((await get(record+'?view=rating',author.headers)).data).toEqual(dual.data)
+          expect((await get(record+'?view=author',author.headers)).data.fields).toEqual(fields)
           await db.teacherArtifactRatingAssignment.update({where:{id:hostFirst.id},data:{revokedAt:new Date()}})
+          expect((await get(record+'?view=rating',author.headers)).status).toBe(403)
         }
         await db.teacherArtifactRatingAssignment.create({data:seat1})
         await expect(db.teacherArtifactRatingAssignment.create({data:{...seat2,actorUserId:first.id}})).rejects.toThrow()
