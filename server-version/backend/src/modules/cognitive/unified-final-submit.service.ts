@@ -1,4 +1,4 @@
-import { learningTaskFromIdentity } from '../student-development/learning/identity'
+import { isStudentDevelopmentStepIdentity } from '../student-development/step-identity'
 import {assertCurrentStudyPrincipal} from '../anonymous-study/admission-principal'
 import {assertPrivateFormFinalCurrent} from '../assessment-run/educationPrivateFormExecution'
 import { lockTrainingFlowFinalAdmission, requiresTrainingFlowFinalLock } from '../composite/training-variant-child-scope'
@@ -114,7 +114,7 @@ const assertFrozenAdmission = async (
   admission: FrozenUnitAdmissionV1,
   input: UnifiedCognitiveFinalSubmitInput,
 ): Promise<void> => {
-  if (learningTaskFromIdentity(session.testType, session.engineVersion, session.scoringVersion)) {
+  if (isStudentDevelopmentStepIdentity(session.testType, session.engineVersion, session.scoringVersion)) {
     throw new InstrumentFinalSubmitError('INSTRUMENT_NOT_AVAILABLE', '此试测须通过学校整卷统一提交', 409)
   }
   if (session.runtimeGeneration !== 'UNIFIED_V1' || !session.compiledRuntimeHash) {
