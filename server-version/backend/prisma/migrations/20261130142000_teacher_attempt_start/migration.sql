@@ -38,8 +38,8 @@ CREATE TABLE "teacher_attempts" (
     "report_state" TEXT NOT NULL DEFAULT 'NOT_READY',
     "module_order" TEXT[],
     "window_snapshot" JSONB NOT NULL,
-    "started_at" TIMESTAMPTZ(3) NOT NULL,
-    "submitted_at" TIMESTAMPTZ(3),
+    "started_at" TIMESTAMPTZ(6) NOT NULL,
+    "submitted_at" TIMESTAMPTZ(6),
     "snapshot_hash" TEXT,
 
     CONSTRAINT "teacher_attempts_pkey" PRIMARY KEY ("id")

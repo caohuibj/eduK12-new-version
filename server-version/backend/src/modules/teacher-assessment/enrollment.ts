@@ -5,6 +5,7 @@ import { canonicalHash } from '../assessment-runtime/canonical'
 import { hashResearchCredential } from '../survey/identity.service'
 import { assignTeacherForms } from './cohort-allocation'
 import { assertTeacherEnrollmentNotErased } from './withdrawal-index'
+import { participantRuntimeBlocker } from './study-publication'
 import { StudyCommandError } from './study-service'
 
 const teachingStatus = z.enum(['PRE_SERVICE','APPLICANT','NEW_TEACHER','IN_SERVICE'])
@@ -68,6 +69,8 @@ export async function enrollTeacherParticipant(db:PrismaClient, request:z.infer<
     requireConsent(payload,terms)
     const existing = await tx.teacherEnrollment.findUnique({where:{studyId_existingIdentityRef:{studyId,existingIdentityRef:scope.identityId}}})
     if (existing?.withdrawnAt) throw new StudyCommandError(403,'WITHDRAWN','已撤回参加')
+    const unavailable=participantRuntimeBlocker(terms.draft.mode)
+    if (unavailable && !existing) throw new StudyCommandError(409,unavailable.code,unavailable.message)
     const actorId='survey-participant:'+scope.identityId
     const requestHash=canonicalHash({operation:'enroll',studyId,payload})
     const receipt=await tx.teacherStudyCommand.findUnique({where:{actorId_idempotencyKey:{actorId,idempotencyKey:key}}})

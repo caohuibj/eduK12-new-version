@@ -15,7 +15,7 @@ const checkpointDeadline=z.object({resumeUntil:z.string().nullable()})
 const json=(value:unknown):Prisma.InputJsonValue=>JSON.parse(JSON.stringify(value))
 const commandInput=actorProof.extend({key:z.uuid(),enrollmentId:z.uuid()})
 async function databaseTime(tx:Prisma.TransactionClient) {
-  const [row]=await tx.$queryRaw<{at:Date}[]>`SELECT date_trunc('milliseconds',clock_timestamp()) AS at`
+  const [row]=await tx.$queryRaw<{at:string}[]>`SELECT to_char(clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS at`
   return row.at
 }
 
@@ -25,7 +25,7 @@ async function createAttempt(tx:Prisma.TransactionClient,access:Access,wave:Wave
   const frozen=attemptManifest.parse(manifest.payload)
   if ((frozen.scenario==='C') === (wave==='SINGLE')) throw new StudyCommandError(422,'INVALID_WAVE','波次不适用于本研究')
   let layout:ReturnType<typeof singleVisitPlan>|ReturnType<typeof longitudinalVisitPlan>
-  let earlyReason:string|null=null, startedAt:Date
+  let earlyReason:string|null=null, startedAt:string
   if (wave==='SINGLE') {
     const [counter]=await tx.$queryRaw<{starts:number}[]>`INSERT INTO teacher_start_counters(study_id,starts) VALUES (${study.id}::uuid,1)
       ON CONFLICT(study_id) DO UPDATE SET starts=teacher_start_counters.starts+1 RETURNING starts`
@@ -37,16 +37,16 @@ async function createAttempt(tx:Prisma.TransactionClient,access:Access,wave:Wave
       WHERE enrollment_id=${enrollment.id}::uuid AND wave=${wave} AND owner_id=${study.ownerId} AND revoked_at IS NULL
       AND approved_at<=clock_timestamp() AND valid_until>clock_timestamp() FOR SHARE`
     startedAt=await databaseTime(tx)
-    layout=longitudinalVisitPlan(frozen,manifest.publicationTerms,assignment,wave,startedAt.toISOString(),access.firstExposureAt)
-    if (compareTeacherInstants(startedAt.toISOString(),layout.windowSnapshot.windowStart)<0) {
+    layout=longitudinalVisitPlan(frozen,manifest.publicationTerms,assignment,wave,startedAt,access.firstExposureAt)
+    if (compareTeacherInstants(startedAt,layout.windowSnapshot.windowStart)<0) {
       if (!approval) return conflict('WAVE_NOT_OPEN','本波次尚未到建议时间，提前参加需要研究管理员授权')
       earlyReason=approval.reason
     }
   }
   const end='windowEnd' in layout.windowSnapshot ? layout.windowSnapshot.windowEnd : null
-  const deadlines=[end,access.scopeExpiry?.toISOString(),access.profileExpiry?.toISOString()]
+  const deadlines=[end,access.scopeExpiry,access.profileExpiry]
     .filter((v):v is string=>typeof v==='string').sort(compareTeacherInstants)
-  const windowSnapshot={...layout.windowSnapshot,earlyReason,resumeUntil:deadlines[0]??null}
+  const windowSnapshot={...layout.windowSnapshot,startedAt,earlyReason,resumeUntil:deadlines[0]??null}
   const row=await tx.teacherAttempt.create({data:{id:randomUUID(),enrollmentId:enrollment.id,studyId:study.id,manifestId:manifest.id,
     wave,formId:layout.formId,formSequenceRow:layout.formSequenceRow,orderCondition:layout.orderCondition,moduleOrder:layout.moduleOrder,
     windowSnapshot:json(windowSnapshot),startedAt}})
@@ -63,7 +63,7 @@ async function allowResume(tx:Prisma.TransactionClient,access:Access,attempt:Tea
   if (attempt.state==='INVALIDATED') return conflict('ATTEMPT_INVALIDATED','本次作答已被技术作废，请联系研究负责人')
   if (access.study.status==='CLOSED' && !attempt.submittedAt) {
     const {resumeUntil}=checkpointDeadline.parse(attempt.windowSnapshot)
-    if (resumeUntil && compareTeacherInstants((await databaseTime(tx)).toISOString(),resumeUntil)>0)
+    if (resumeUntil && compareTeacherInstants(await databaseTime(tx),resumeUntil)>0)
       return conflict('RESUME_WINDOW_CLOSED','本次作答已超过原恢复期限')
   }
 }

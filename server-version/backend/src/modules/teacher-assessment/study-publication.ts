@@ -19,6 +19,10 @@ export const studyCreateSchema = z.object({
   consentVersion: version, retentionDays: z.number().int().min(1).max(365), selectedModules: unique, optionalScaleBindings: z.array(exactScale),
 }).strict()
 export const activateStudySchema = z.object({ expectedManifestHash: sha, approvalRecordRef: text, participantContactRef: text }).strict()
+// Real participation opens after the native submission and end-to-end research flows are implemented.
+export function participantRuntimeBlocker(mode:'DEMO'|'RESEARCH'|'DEVELOPMENT') {
+  return mode==='DEMO' ? null : {code:'PARTICIPANT_RUNTIME_PENDING',path:'mode',message:'真人研究须在完整作答、交卷与报告流程验收后开放'}
+}
 export type TeacherStudyDraft = z.infer<typeof studyCreateSchema>
 const presets = z.object({ sourceCommit: z.string().regex(/^[0-9a-f]{40}$/), versions: z.object({ spec: version, content: version, scoring: version, report: version }),
   publicationPresets: z.object({ A: z.object({ requiredModules: unique }), B: z.object({ requiredModules: unique }),
@@ -63,6 +67,8 @@ export function previewStudyPublication(rawDraft: unknown, catalog: PublicationC
   const blockingErrors: Issue[] = []
   const issue = (code: string, path: string, message: string) => blockingErrors.push({ code, path, message })
   if (draft.scenario === 'C' && !authority.cohortPlan) issue('COHORT_PLAN_REQUIRED','wavePlanRef','请核验培训队列和时间安排')
+  const runtimeIssue=participantRuntimeBlocker(draft.mode)
+  if (runtimeIssue) blockingErrors.push(runtimeIssue)
   const selected = new Set(draft.selectedModules)
   for (const id of catalog.required) if (!selected.has(id)) issue('REQUIRED_MODULE_MISSING', 'selectedModules', id)
   for (const id of selected) if (!catalog.bindings.some(b => b.moduleId === id)) issue('UNKNOWN_MODULE', 'selectedModules', id)

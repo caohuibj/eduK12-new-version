@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { previewStudyPublication, studyCreateSchema } from '../../modules/teacher-assessment/study-publication'
 import { attemptManifest, singleVisitPlan } from '../../modules/teacher-assessment/attempt-plan'
 import { allocateTeacherGroup } from '../../modules/teacher-assessment/cohort-allocation'
+import { classifyTeacherWave, teacherWaveWindow } from '../../modules/teacher-assessment/wave-window'
 import { cohortPlanSchema } from '../../modules/teacher-assessment/wave-plan'
 import { authority, catalog, cohortCatalog, cohortDraft, digest, draft, schedule } from './publication-fixture'
 
@@ -26,6 +27,19 @@ describe('teacher study publication contract',() => {
       expect(singleVisitPlan(manifest,1).moduleOrder).toEqual(order1)
       expect(singleVisitPlan(manifest,2).moduleOrder).toEqual(order2)
     }
+  })
+  it('compares exact UTC edges and requires independent exposure evidence at the T0 boundary',()=>{
+    const plan=cohortCatalog.wavePlan
+    if (plan.scenario!=='C') throw new Error('Expected C test plan')
+    const start='2030-01-01T00:00:00.123456Z'
+    const window=teacherWaveWindow(plan.rules,{...schedule,actualStart:start},'T0')!
+    expect(window.windowStart).toBe('2029-12-30T00:00:00.123456Z')
+    expect(classifyTeacherWave(window,'2029-12-30T00:00:00.123455Z',null).status).toBe('EARLY')
+    expect(classifyTeacherWave(window,'2029-12-30T00:00:00.123457Z',null).status).toBe('IN_WINDOW')
+    expect(classifyTeacherWave(window,start,null)).toEqual({status:'IN_WINDOW',plannedWindowAnalysisEligible:false})
+    expect(classifyTeacherWave(window,start,'2030-01-01T00:00:00.123457Z').plannedWindowAnalysisEligible).toBe(true)
+    expect(classifyTeacherWave(window,start,start).status).toBe('EXPOSED_LATE_BASELINE')
+    expect(classifyTeacherWave(window,'2030-01-01T00:00:00.123457Z',null).status).toBe('LATE')
   })
   it('breaks ties among only the least populated groups with the first HMAC byte',() => {
     const secret=Buffer.from(Array.from({length:32},(_,n) => n))

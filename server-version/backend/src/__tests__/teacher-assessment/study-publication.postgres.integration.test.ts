@@ -371,6 +371,31 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     expect(await db.teacherAttempt.findUnique({where:{id:first.attemptId}})).toBeNull()
     expect(await db.teacherStartCounter.findUnique({where:{studyId}})).toMatchObject({starts:2})
   })
+  it('keeps real enrollment and attempts closed even for a previously published study with valid adult credentials',async()=>{
+    const actor=await issuedParticipant()
+    await db.teacherParticipantEligibility.create({data:{id:randomUUID(),projectId,participantId:actor.person.id,evidenceRef:'synthetic test of verified eligibility',
+      synthetic:false,adultStatus:'ADULT',teachingStatus:'NEW_TEACHER',teachingMonths:2,readsChinese:true,ordinaryK12:true,
+      currentlyTeaching:true,taughtInLastYear:true,verifiedAt:new Date(),validUntil:new Date(Date.now()+3600000)}})
+    for (const mode of ['RESEARCH','DEVELOPMENT'] as const) {
+      const projectDraft={...draft,mode}
+      const created=await post('/studies',projectDraft), studyId=created.data.studyId
+      const path='/studies/'+studyId, preview=(await post(path+'/validate',{})).data
+      expect(preview.blockingErrors.map((i:{code:string})=>i.code)).toContain('PARTICIPANT_RUNTIME_PENDING')
+      expect((await post(path+'/activate',{expectedManifestHash:preview.manifestHash,approvalRecordRef:'verified',participantContactRef:'approved'})).error.code).toBe('PUBLICATION_NOT_READY')
+      const identity=preview.frozenManifestPreview
+      await db.teacherManifest.create({data:{id:identity.manifestId,studyId,manifestHash:preview.manifestHash,
+        payload:identity,publicationTerms:{draft:projectDraft,allowsDeclaredAdult:false},createdBy:ownerId}})
+      await db.teacherStudy.update({where:{id:studyId},data:{status:'ACTIVE',studyEnabled:true,revision:2,
+        approvalRecordRef:'verified',participantContactRef:'approved',capabilitySnapshotHash:digest}})
+      const consent={consentAccepted:true,consentVersion:'1.0.0',eligibilityDeclarations:{adult:true,teachingStatus:'NEW_TEACHER'}}
+      expect((await post(path+'/enroll',consent,randomUUID(),actor.headers)).error.code).toBe('PARTICIPANT_RUNTIME_PENDING')
+      const prior=await db.teacherEnrollment.create({data:{id:randomUUID(),studyId,projectId,existingIdentityRef:actor.person.id,
+        participantPseudonym:randomUUID(),adultEvidence:'VERIFIED',teachingStatus:'NEW_TEACHER',synthetic:false,eligibilityDigest:digest,consentAt:new Date(),consentVersion:'1.0.0'}})
+      expect((await post('/enrollments/'+prior.id+'/attempts',{wave:'SINGLE',resume:true},randomUUID(),actor.headers)).error.code).toBe('PARTICIPANT_RUNTIME_PENDING')
+      expect(await db.teacherAttempt.count({where:{enrollmentId:prior.id}})).toBe(0)
+      expect((await post('/enrollments/'+prior.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:1},randomUUID(),actor.headers)).status).toBe(202)
+    }
+  })
   it('launches only the assigned C form, requires early approval and closes expired resumes',async()=>{
     const hour=3_600_000, now=Date.now(), at=(hours:number)=>new Date(now+hours*hour).toISOString()
     const planned={...schedule,plannedStart:at(96),plannedEnd:at(120)}
@@ -392,6 +417,10 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     expect(JSON.stringify(ok.data)).not.toContain('Synthetic early visit')
     expect(JSON.stringify(ok.data)).not.toContain('private-item')
     expect(await db.teacherAttempt.findUnique({where:{id:ok.data.attemptId}})).toMatchObject({windowSnapshot:{stateAtStart:'EARLY',source:'PLANNED',earlyReason:'Synthetic early visit'}})
+    const [time]=await db.$queryRaw<{stored:string;at:string}[]>`SELECT to_char(started_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS stored,
+      window_snapshot->>'startedAt' AS at FROM teacher_attempts WHERE id=${ok.data.attemptId}::uuid`
+    expect(time.at).toMatch(/\.\d{6}Z$/)
+    expect(time.stored).toBe(time.at)
     const later='/enrollments/'+past.id+'/attempts', follow={wave:'T2',resume:true}
     const response=await post(later,follow,randomUUID(),past.headers)
     expect(response.status).toBe(200)
