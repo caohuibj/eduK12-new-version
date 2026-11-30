@@ -30,11 +30,11 @@ const native = (responses: typeof entry[]) => factsFromNativeChoices(module, { s
   researchCapture: { captureVersion: 'situational-capture-v1', definitionHash: '0'.repeat(64), assignmentIdentity: '0'.repeat(64), events: [] } })
 
 describe('teacher fixed choices', () => {
-  it.each(['B','C'] as const)('restores a previous choice, clears confidence on edits and applies the %s unknown policy',scenario=>{
+  it('restores previous B choices and clears confidence on edits until module submission',()=>{
     const at='2026-01-01T00:00:00.000Z', nodeKey=item.itemId, revision=1
     const draft:TeacherNativeDraft={version:1,childId:'00000000-0000-4000-8000-000000000001',moduleId:module.moduleId,
       definitionHash:'0'.repeat(64),epoch:1,acknowledgedAt:at,entryResponse:'ACKNOWLEDGED',index:0,history:[],items:{}}
-    const fixed={...module,scenario}
+    const fixed={...module,scenario:'B' as const}
     const save=(input:Parameters<typeof advanceFixedDraft>[2])=>advanceFixedDraft(fixed,draft,input,at)
     save({action:'PRESENTED',revision,nodeKey})
     save({action:'SELECT',revision,nodeKey,optionId:'a'})
@@ -44,7 +44,7 @@ describe('teacher fixed choices', () => {
     expect(draft.items[nodeKey].confidence).toBe(75)
     save({action:'SELECT',revision,nodeKey,optionId:'DONT_KNOW'})
     expect(draft.items[nodeKey].confidence).toBeNull()
-    expect(fixedFormalItem(fixed,draft).confidenceOptions).toEqual(scenario==='B'?[25,50,75,95]:[])
+    expect(fixedFormalItem(fixed,draft).confidenceOptions).toEqual([25,50,75,95])
   })
 
   it('locks a confirmed A judgment and counts explicit uncertainty separately from substantive choices',()=>{

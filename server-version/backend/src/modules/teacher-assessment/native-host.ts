@@ -1,6 +1,7 @@
 import { timingSafeEqual } from 'node:crypto'
 import type { Prisma } from '@prisma/client'
 import { z } from 'zod'
+import { HEX_32_BYTE_KEY } from '../../utils/encryption'
 import { getParticipantKey } from '../assessment-runtime/participant-key'
 import { initialModuleStates, type participantManifest, type AttemptManifest } from './attempt-plan'
 import { StudyCommandError } from './study-service'
@@ -9,7 +10,12 @@ export const nativeIdentitySelect={id:true,teacherAttemptId:true,teacherModuleId
   instrumentKey:true,instrumentVersion:true,definitionHash:true,compiledRuntimeHash:true,teacherDraftRevision:true} as const
 export type TeacherNativeChild=Prisma.SituationalAttemptGetPayload<{select:typeof nativeIdentitySelect}>
 type Binding=AttemptManifest['moduleBindings'][number]
-export const teacherNativeSubject=(pseudonym:string)=>getParticipantKey('teacher-study-subject-v1:'+pseudonym)
+export function teacherNativeDigest(value:string) {
+  if (!HEX_32_BYTE_KEY.test(process.env.DATA_PSEUDONYM_KEY??''))
+    throw new StudyCommandError(503,'NATIVE_RUNTIME_UNAVAILABLE','原生作答服务尚未配置完成')
+  return getParticipantKey(value)
+}
+export const teacherNativeSubject=(pseudonym:string)=>teacherNativeDigest('teacher-study-subject-v1:'+pseudonym)
 export function verifyNativeChild(child:TeacherNativeChild,parent:{id:string;attemptEpoch:number},pseudonym:string,binding:Binding) {
   if (binding.kind!=='PARTICIPANT_RUNTIME'||child.teacherAttemptId!==parent.id||child.teacherModuleId!==binding.moduleId||
       child.attemptEpoch!==parent.attemptEpoch||child.participantKey!==teacherNativeSubject(pseudonym)||
@@ -19,7 +25,7 @@ export function verifyNativeChild(child:TeacherNativeChild,parent:{id:string;att
 }
 
 function signature(child:TeacherNativeChild,expires:number) {
-  return getParticipantKey(JSON.stringify(['teacher-native-launch-v1',child.participantKey,child.teacherAttemptId,child.teacherModuleId,
+  return teacherNativeDigest(JSON.stringify(['teacher-native-launch-v1',child.participantKey,child.teacherAttemptId,child.teacherModuleId,
     child.attemptEpoch,child.id,child.definitionHash,child.compiledRuntimeHash,expires]))
 }
 export function teacherNativeLaunch(child:TeacherNativeChild,expires=Math.floor(Date.now()/1000)+300) {

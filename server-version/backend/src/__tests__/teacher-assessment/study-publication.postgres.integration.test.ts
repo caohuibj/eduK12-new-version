@@ -552,6 +552,21 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
           expect((await post(t0+'/practice',{action:'REPEAT_PRACTICE',pageId:baseline.data.items[0].itemId,revision:baseline.revision},randomUUID(),actor.headers)).status).toBe(200)
           expect((await live(t0)).data.items[0].type).toBe('PRACTICE_CHOICE')
           expect((await live(await open('T2'))).data.items[0].type).toBe('MODULE_INSTRUCTION')
+          const entry=await live(t1)
+          const opened=await post(t1+'/native/start',{revision:entry.revision,pageId:entry.data.items[0].itemId,instructionConfirm:'ACKNOWLEDGED'},randomUUID(),actor.headers)
+          expect(opened.status).toBe(200)
+          const formal=(await live(t1)).data.items[0]
+          const headers={...actor.headers,'X-Teacher-Launch-Context':opened.data.launchContextToken}
+          const save=(action:string,revision:number,more:Record<string,unknown>={})=>post(t1+'/native/draft',{action,revision,nodeKey:formal.itemId,...more},randomUUID(),headers,'PATCH')
+          expect((await save('PRESENTED',1)).status).toBe(200)
+          expect((await save('SELECT',2,{optionId:formal.options[0].optionId})).status).toBe(200)
+          expect((await save('SELECT',3,{optionId:'DONT_KNOW'})).status).toBe(200)
+          expect((await live(t1)).data.items[0].confidenceOptions).toEqual([])
+          const next=await save('CONTINUE',4)
+          expect(next.status).toBe(200)
+          expect(next.data.currentNodeKey).not.toBe(formal.itemId)
+          expect((await save('BACK',5,{nodeKey:next.data.currentNodeKey})).error.code).toBe('STAGE_LOCKED')
+          expect((await save('SELECT',5,{optionId:formal.options[0].optionId})).error.code).toBe('STAGE_LOCKED')
         }
       }
     } finally {release=undefined}
@@ -582,6 +597,14 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(screen.data.items[0].type).toBe('MODULE_INSTRUCTION')
       expect((await launch(screen.revision,randomUUID(),other.headers)).status).toBe(403)
       const key=randomUUID()
+      const originalKey=process.env.DATA_PSEUDONYM_KEY
+      try {
+        delete process.env.DATA_PSEUDONYM_KEY
+        const unavailable=await launch(screen.revision,key)
+        expect(unavailable.status).toBe(503)
+        expect(unavailable.error.code).toBe('NATIVE_RUNTIME_UNAVAILABLE')
+        expect(await db.situationalAttempt.count({where:{teacherAttemptId:id}})).toBe(0)
+      } finally {if (originalKey!==undefined) process.env.DATA_PSEUDONYM_KEY=originalKey}
       const [one,two]=await Promise.all([launch(screen.revision,key),launch(screen.revision,key)])
       expect(one.status).toBe(200)
       expect(one.data).toEqual(two.data)
@@ -643,6 +666,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(nativeRow.teacherDraftCipher).not.toContain(nodeKey)
       expect(nativeRow.runtimeSnapshotEncrypted).not.toContain(nodeKey)
       await expect(db.situationalAttempt.update({where:{id:childId},data:{teacherModuleId:'other'}})).rejects.toThrow()
+      await expect(db.situationalAttempt.update({where:{id:childId},data:{id:randomUUID()}})).rejects.toThrow()
       const commands=await db.teacherStudyCommand.findMany({where:{studyId,actorId:'survey-participant:'+actor.person.id},select:{result:true}})
       expect(JSON.stringify(commands)).not.toContain(token)
       expect(JSON.stringify(commands)).not.toContain('"optionId"')

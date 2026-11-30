@@ -22,9 +22,13 @@ export function fixedFormalItem(module:FixedChoiceModule|undefined,draft:Teacher
   const item=module.items[draft.index]
   const safe=item?projectChoiceItem(item):null
   const record=item?draft.items[item.itemId]:undefined
-  const showConfidence=Boolean(item && confidenceAllowed(module,item,record?.optionId??null) && (module.scenario!=='A' || record?.answerConfirmedAt))
-  const probe=module.scenario==='A' && showConfidence
+  const showConfidence=Boolean(item && confidenceAllowed(module,item,record?.optionId??null) && (module.scenario==='B' || record?.answerConfirmedAt))
+  const probe=module.scenario!=='B' && showConfidence
   let endText='已到本模块末尾，可查看完成情况。'
+  if (!item && module.scenario==='C') {
+    const valid=module.items.filter(i=>{const answer=draft.items[i.itemId]?.optionId;return answer && answer!=='UNABLE_TO_JUDGE'}).length
+    endText=`你已完成${valid}/${module.items.length}个作答单元。未回答部分会保留为空，不按错误计算。`
+  }
   if (!item && module.scenario==='A' && module.items.every(i=>!i.binary)) {
     const choices=module.items.filter(i=>{const answer=draft.items[i.itemId]?.optionId; return answer && answer!=='UNABLE_TO_JUDGE'}).length
     endText=`本模块有${choices}题形成选择记录，${module.items.length-choices}题未形成选择记录。`
@@ -47,7 +51,7 @@ export function advanceFixedDraft(module:FixedChoiceModule,draft:TeacherNativeDr
   const current=fixedFormalItem(module,draft)
   if (input.nodeKey!==current.itemId) return conflict('STAGE_LOCKED','只可操作当前题目')
   if (input.action==='BACK') {
-    if (module.scenario==='A') return conflict('STAGE_LOCKED','本模块已确认的题目不可返回修改')
+    if (module.scenario!=='B') return conflict('STAGE_LOCKED','本模块已确认的题目不可返回修改')
     if (!draft.index) return conflict('STAGE_LOCKED','当前已经是第一道题')
     draft.index--
     return
@@ -65,7 +69,7 @@ export function advanceFixedDraft(module:FixedChoiceModule,draft:TeacherNativeDr
     if (current.currentStage==='CONFIDENCE') return conflict('STAGE_LOCKED','已确认的答案不可修改')
     if (!item.binary && input.optionId==='DONT_KNOW') throw new StudyCommandError(422,'STATUS_NOT_ALLOWED_FOR_ITEM_TYPE','该题型不接受此状态')
     if (!current.options.some(o=>o.optionId===input.optionId)) throw new StudyCommandError(422,'INVALID_OPTION','请选择本题提供的选项')
-    if (record.optionId!==input.optionId) record.confidence=null
+    if (record.optionId!==input.optionId) {record.confidence=null;delete record.answerConfirmedAt}
     record.optionId=input.optionId
     record.skipped=false
   } else if (input.action==='CONFIDENCE') {
@@ -80,7 +84,7 @@ export function advanceFixedDraft(module:FixedChoiceModule,draft:TeacherNativeDr
       if (input.action==='SKIP') {record.skipped=true;record.optionId=null;record.confidence=null}
       if (!record.skipped && !record.optionId) return conflict('ANSWER_OR_SKIP_REQUIRED','请选择答案或明确跳过')
       record.answerConfirmedAt=at
-      if (module.scenario==='A' && confidenceAllowed(module,item,record.optionId)) {record.updatedAt=at;return}
+      if (module.scenario!=='B' && confidenceAllowed(module,item,record.optionId)) {record.updatedAt=at;return}
     }
     draft.index++
   }

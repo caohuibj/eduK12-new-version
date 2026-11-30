@@ -4,13 +4,12 @@ import { z } from 'zod'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { encryptUnifiedRuntimePayload } from '../assessment-runtime/security'
 import { encryptFrozenSituationalRuntimeSnapshot, freezeSituationalRuntimeAtAttemptStart } from '../assessment-runtime/situational-runtime-snapshot'
-import { getParticipantKey } from '../assessment-runtime/participant-key'
 import { getAssessmentOperationalHold } from '../assessment-governance/operational-hold'
 import { deliveryFor, loadAttempt, type DeliveryProvider } from './attempt-delivery'
 import { allowTeacherResume } from './attempt-start'
 import { verifyAttemptExpiry, type ActorProof } from './attempt-access'
 import { advanceFixedDraft, fixedDraftInput, fixedFormalItem } from './native-fixed-draft'
-import { nativeIdentitySelect, teacherNativeLaunch, teacherNativeSubject, verifyLaunchContext, type TeacherNativeDraft } from './native-host'
+import { nativeIdentitySelect, teacherNativeDigest, teacherNativeLaunch, teacherNativeSubject, verifyLaunchContext, type TeacherNativeDraft } from './native-host'
 import { assertTeacherEnrollmentNotErased } from './withdrawal-index'
 import { StudyCommandError } from './study-service'
 
@@ -39,7 +38,7 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
       if (!current.child) return conflict('NATIVE_NOT_STARTED','请先完成模块的开始确认')
       verifyLaunchContext(current.child,request.token)
     }
-    const requestHash=getParticipantKey(canonicalHash({op:'teacher-native-'+op,attempt:attempt.id,moduleId:request.moduleId,input,match:request.matchRevision??null}))
+    const requestHash=teacherNativeDigest(canonicalHash({op:'teacher-native-'+op,attempt:attempt.id,moduleId:request.moduleId,input,match:request.matchRevision??null}))
     const prior=await tx.teacherStudyCommand.findUnique({where:{actorId_idempotencyKey:{actorId,idempotencyKey:key}}})
     if (prior) {
       if (prior.requestHash!==requestHash) return conflict('IDEMPOTENCY_CONFLICT','请求键已用于不同操作')

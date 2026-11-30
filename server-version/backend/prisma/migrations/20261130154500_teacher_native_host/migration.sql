@@ -35,9 +35,9 @@ CREATE FUNCTION guard_teacher_native_host() RETURNS trigger LANGUAGE plpgsql AS 
 BEGIN
   IF TG_OP='UPDATE' THEN
     IF (NEW.teacher_attempt_id,NEW.teacher_module_id) IS DISTINCT FROM (OLD.teacher_attempt_id,OLD.teacher_module_id) OR
-       (OLD.teacher_attempt_id IS NOT NULL AND (NEW.attempt_epoch,NEW.participant_key,NEW.instrument_key,NEW.instrument_version,
+       (OLD.teacher_attempt_id IS NOT NULL AND (NEW.id,NEW.attempt_epoch,NEW.participant_key,NEW.instrument_key,NEW.instrument_version,
         NEW.definition_hash,NEW.compiled_runtime_hash,NEW.scorer_key,NEW.scoring_version,NEW.runtime_snapshot_encrypted,NEW.frozen_at)
-        IS DISTINCT FROM (OLD.attempt_epoch,OLD.participant_key,OLD.instrument_key,OLD.instrument_version,
+        IS DISTINCT FROM (OLD.id,OLD.attempt_epoch,OLD.participant_key,OLD.instrument_key,OLD.instrument_version,
         OLD.definition_hash,OLD.compiled_runtime_hash,OLD.scorer_key,OLD.scoring_version,OLD.runtime_snapshot_encrypted,OLD.frozen_at)) THEN
       RAISE EXCEPTION 'Teacher native attempt identity is immutable' USING ERRCODE='23514';
     END IF;
