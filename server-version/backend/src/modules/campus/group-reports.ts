@@ -59,7 +59,7 @@ export function assertReviewedCampusGroupSpec(input:{
 }
 
 /** Avoid pre-close/time-window differencing and single-person cohorts. */
-async function assertCampusWholeRunSource(input:{
+export async function assertCampusWholeRunSource(input:{
   organizationId:string;runId:string;trackId:string
 }):Promise<number>{
   const rows=await prisma.$queryRaw<Array<{
@@ -141,6 +141,11 @@ export async function assertCampusNoGroupDifferencing(input:{
         AND wave.id=aw.wave_id
       WHERE artifact.organization_id=${input.organizationId}
         AND artifact.analysis_kind IN ('REPEATED_COHORT','MATCHED_LONGITUDINAL')
+      UNION ALL
+      SELECT audit.payload->>'cohortSnapshotId' AS cohort_id, audit.created_at AS generated_at
+      FROM organization_governance_audits audit
+      WHERE audit.organization_id=${input.organizationId} AND audit.action='STUDENT_DEVELOPMENT_GROUP_RELEASED'
+        AND audit.target_type='StudentDevelopmentGroup'
     ),
     previous_distinct_cohorts AS (
       SELECT old.id AS cohort_id, MAX(historic.generated_at) AS last_generated_at
@@ -194,6 +199,11 @@ export async function assertCampusLeafGroupDifferencing(input:{
       JOIN reporting_analysis_artifact_waves aw ON aw.artifact_id=a.id AND aw.organization_id=a.organization_id
       JOIN reporting_series_waves w ON w.id=aw.wave_id AND w.organization_id=aw.organization_id
       WHERE a.organization_id=${input.organizationId} AND a.analysis_kind IN ('REPEATED_COHORT','MATCHED_LONGITUDINAL')
+      UNION ALL
+      SELECT audit.payload->>'cohortSnapshotId', audit.created_at
+      FROM organization_governance_audits audit
+      WHERE audit.organization_id=${input.organizationId} AND audit.action='STUDENT_DEVELOPMENT_GROUP_RELEASED'
+        AND audit.target_type='StudentDevelopmentGroup'
     )
     SELECT jsonb_array_length(cohort.members) AS "priorN",
       (SELECT COUNT(*)::int FROM jsonb_array_elements(cohort.members) member

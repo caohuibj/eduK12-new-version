@@ -5,6 +5,7 @@ import { createRedisRateLimiter } from '../../middleware/redisRateLimit'
 import { success,error } from '../../utils/response'
 import { createSurveyExport,downloadSurveyExport } from './analytics.export.service'
 import { SurveyAnalyticsError } from './analytics.read'
+import { prepareDevelopmentResearch, downloadDevelopmentResearch } from '../student-development/reports/routes'
 
 export const surveyExportsRouter=Router()
 const pid=z.string().guid(), eid=z.string().guid()
@@ -44,6 +45,8 @@ const pageExportLimit=createRedisRateLimiter({
 const downloadLimit=createRedisRateLimiter({
   name:'survey-export-download',limit:40,windowSeconds:900,key:researcherKey,
 })
+surveyExportsRouter.post('/:projectId/exports/student-development', newExportLimit, prepareDevelopmentResearch)
+surveyExportsRouter.post('/:projectId/exports/student-development/download', downloadLimit, downloadDevelopmentResearch)
 surveyExportsRouter.post('/:projectId/exports',
   (req,res,next)=>{
     const limiter=typeof req.body?.cursor==='string'?pageExportLimit:newExportLimit
