@@ -1,7 +1,7 @@
 import { advanceEmotionCheckpoint } from '../student-development/emotion/checkpoint'
 import { emotionConfigSchema, emotionConfigVersion, isEmotionIdentity } from '../student-development/emotion/identity'
 import { boundEmotionBank } from '../student-development/emotion/materials'
-import { assertStudentDevelopmentSupportStart } from '../student-development/support/admission.service'
+import { assertStudentDevelopmentStart } from '../student-development/support/admission.service'
 import { StudentDevelopmentError } from '../student-development/plans'
 import { advanceDynamicCheckpoint } from '../student-development/specialty/dynamic-checkpoint'
 import { bindSchoolDynamic } from '../student-development/specialty/dynamic-school-binding'
@@ -218,7 +218,7 @@ export async function startCompositeWholeV2Attempt(
   unitSeeds: Record<string, string> | null
 }> {
   const attemptEpoch = 1
-  await assertStudentDevelopmentSupportStart(tx, { plan: input.plan, episodeId: input.episodeId,
+  await assertStudentDevelopmentStart(tx, { plan: input.plan, episodeId: input.episodeId,
     subjectId: input.subjectUserId, entry: input.assignmentRef ? 'SCHOOL' : undefined })
   const generatedSeeds = generateCompositeUnitSeeds(input.plan, input.id, attemptEpoch)
   await tx.compositeAssessmentAttempt.create({
