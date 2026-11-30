@@ -1,4 +1,6 @@
 import type { LearningStepRequest, LearningStepResponse } from '../cognitive/tasks/shared/LearningExperimentTask'
+import type { MatrixStepRequest, MatrixStepResponse } from '../cognitive/tasks/shared/cognitive-ability/matrix/MatrixControlledTask'
+import type { ReasoningStepRequest, ReasoningStepResponse } from '../cognitive/tasks/shared/cognitive-ability/reasoning/ReasoningControlledTask'
 import type { ApiResponse } from '../../types'
 import type { AssessmentVideoCapabilitySources } from '../assessment-media/types'
 import type { CognitivePresentationDefinitionV1, CognitiveSession } from '../cognitive/types'
@@ -142,6 +144,7 @@ export interface WholeV2CognitiveTemplateUnit {
   profile: 'experience' | 'standard' | 'research'
   config: Record<string, unknown>
   presentation?: CognitivePresentationDefinitionV1 | null
+  cognitiveAbility?: { taskId: string; assessorMode: 'SELF' | 'EXAMINER' | 'DEMONSTRATION' }
 }
 
 export type WholeV2TemplateUnit =
@@ -238,6 +241,8 @@ export interface WholeV2Client {
   sendDevelopmentContact?: (attemptId: string, requestId: string) => Promise<StudentDevelopmentContactReceipt>
   withdrawDevelopmentContact?: (attemptId: string, requestId: string) => Promise<StudentDevelopmentContactReceipt>
   advanceLearningStep?: (slotKey: string, request: LearningStepRequest) => Promise<LearningStepResponse>
+  advanceMatrixStep?: (slotKey: string, request: MatrixStepRequest) => Promise<MatrixStepResponse>
+  advanceAbilityReasoningStep?: (slotKey: string, request: ReasoningStepRequest) => Promise<ReasoningStepResponse>
   loadMeta: () => Promise<ApiResponse<WholeV2Meta>>
   loadTemplate: (templateHash: string) => Promise<ApiResponse<WholeV2Template>>
   readCheckpoint: () => Promise<ApiResponse<WholeV2CheckpointSnapshot>>
