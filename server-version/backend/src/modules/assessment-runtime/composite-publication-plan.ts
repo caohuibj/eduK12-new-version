@@ -115,6 +115,8 @@ export type StudentDevelopmentPublication = {
   declarationHash: string
 }
 
+export type StudentDevelopmentReportIdentity = { key: string; version: string; digest: string }
+
 export interface CompositePublicationPlanV1 {
   schemaVersion: 1
   compositeId: string
@@ -125,6 +127,7 @@ export interface CompositePublicationPlanV1 {
   publicationHash: string
   flowDefinition?: unknown | null
   studentDevelopment?: StudentDevelopmentPublication
+  studentDevelopmentReport?: StudentDevelopmentReportIdentity
   slots: CompositePublicationSlotV1[]
 }
 
@@ -233,6 +236,7 @@ export function buildCompositePublicationPlan(input: {
   instruction?: string | null
   flowDefinition?: unknown | null
   studentDevelopment?: StudentDevelopmentPublication
+  studentDevelopmentReport?: StudentDevelopmentReportIdentity
   slots: CompositePublicationSlotV1[]
 }): CompositePublicationPlanV1 {
   const ordered = [...input.slots].sort((a, b) => a.position - b.position)
@@ -251,6 +255,7 @@ export function buildCompositePublicationPlan(input: {
     slotSetHash,
     ...(input.flowDefinition !== undefined ? { flowDefinition: input.flowDefinition } : {}),
     ...(input.studentDevelopment ? { studentDevelopment: input.studentDevelopment } : {}),
+    ...(input.studentDevelopmentReport ? { studentDevelopmentReport: input.studentDevelopmentReport } : {}),
     slots: ordered,
   }
   const publicationHash = publicTemplateHash('COMPOSITE_PUBLICATION_PLAN', unsigned)

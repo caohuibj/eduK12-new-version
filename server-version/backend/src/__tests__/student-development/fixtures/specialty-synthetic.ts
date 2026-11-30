@@ -20,4 +20,19 @@ const dynamicMaterial = phases.flatMap(phase => Array.from({ length: counts[phas
       ...(phase === 'FAR' ? { applications: 2 } : {}) }, key: 'A',
     options: [{ id: 'A', value: 1 }, { id: 'B', value: 2 }, { id: 'C', value: 3 }, { id: 'D', value: 4 }] }
 }))
-export const syntheticSpecialtyBank: SpecialtyBank = { G04: dynamicMaterial, G05: mathMaterial, G06: [], G07: [] }
+type ScienceItem = SpecialtyBank['G06'][number]
+const baseScience = (stage: 'DESIGN' | 'EVIDENCE', index: number) => ({
+  ...config, task: 'G06' as const, key: 'A' as const, stem: 'Synthetic science prompt',
+  id: ['G06', 'A', 'G46', stage, String(index + 1).padStart(3, '0')].join('-'),
+})
+const scienceMaterial = Array.from({ length: 18 }, (_, index): ScienceItem[] => [
+  { ...baseScience('DESIGN', index), stage: 'DESIGN', domain: 'design',
+    stimulus: { factors: ['Lighting', 'Humidity', 'Airflow'], levels: ['Low', 'High'], outcome: 'Synthetic observation' },
+    options: [{ id: 'A', value: [[0, 0, 0], [1, 0, 0]] }, { id: 'B', value: [[0, 0, 0], [1, 1, 0]] },
+      { id: 'C', value: [[0, 0, 0], [0, 0, 1]] }, { id: 'D', value: [[0, 0, 0], [0, 0, 0]] }] },
+  { ...baseScience('EVIDENCE', index), stage: 'EVIDENCE', domain: 'evidence',
+    stimulus: { factor: 'Lighting', means: [2, 4], n: [10, 10] },
+    options: [{ id: 'A', value: 'The larger mean is in the second group' }, { id: 'B', value: 'The means are equal' },
+      { id: 'C', value: 'The larger mean is in the first group' }, { id: 'D', value: 'Frequency is the same in all groups' }] },
+]).flat()
+export const syntheticSpecialtyBank: SpecialtyBank = { G04: dynamicMaterial, G05: mathMaterial, G06: scienceMaterial, G07: [] }
