@@ -1,0 +1,170 @@
+// Usage: tsx scripts/check-teacher-assessment.ts /private/path/to/teacher_assessment_devkit
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { loadTeacherBank } from '../src/modules/teacher-assessment/release.manifest'
+import { compileFixedChoiceModule, projectChoiceItem } from '../src/modules/teacher-assessment/bank.compiler'
+import { aggregateGroup } from '../src/modules/teacher-assessment/derived-scoring'
+import { confidenceFacts } from '../src/modules/teacher-assessment/confidence'
+import { factsFromNativeChoices } from '../src/modules/teacher-assessment/native-choice-facts'
+import { projectDynamicCase, scoreDynamicCase } from '../src/modules/teacher-assessment/dynamic-case'
+import type { SituationalRawSubmissionPayloadV1 } from '../src/modules/situational/situational-raw-submission'
+
+const root = process.argv[2]
+if (!root) throw new Error('Pass the extracted private teacher_assessment_devkit directory.')
+const manifestBytes = readFileSync(join(root, 'manifest.json'))
+const hash = (v: Buffer) => createHash('sha256').update(v).digest('hex')
+assert.equal(hash(manifestBytes), '7561ed4ccea5b8dfe01276bb07f8735663932a6b5125cd4ee7fd6755274879f0')
+const manifest: { files: { path: string; sha256: string }[] } = JSON.parse(manifestBytes.toString())
+function cases(name: string) {
+  const file = 'fixtures/' + name + '_scoring_examples.json'
+  const bytes = readFileSync(join(root, file))
+  assert.equal(hash(bytes), manifest.files.find(f => f.path === file)?.sha256, file)
+  const doc = JSON.parse(bytes.toString())
+  return doc.cases ?? doc.fixtures
+}
+
+const verified: string[] = []
+function checkFields(id: string, actual: Record<string, unknown>, expected: Record<string, unknown>) {
+  for (const [key, value] of Object.entries(expected)) {
+    if (typeof value === 'number') {
+      const n = actual[key]
+      assert.ok(typeof n === 'number' && Math.abs(n - value) <= 1e-9, id + '.' + key)
+    } else assert.deepEqual(actual[key], value, id + '.' + key)
+  }
+  if (!verified.includes(id)) verified.push(id)
+}
+const digests: Record<string, string> = {}
+let branchPaths = 0
+let frameCount = 0
+for (const scenario of ['A', 'B', 'C'] as const) {
+  const bank = loadTeacherBank(root, scenario)
+  assert.equal(bank.studyEnabled, false)
+  for (const module of bank.fixedModules) {
+    digests[module.moduleId] = compileFixedChoiceModule(module).runtime.compiledRuntimeHash
+    for (const item of module.items) {
+      const delivery = projectChoiceItem(item)
+      assert.equal(delivery.options.length, 5)
+      for (const opt of delivery.options) assert.deepEqual(Object.keys(opt).sort(), ['optionId', 'text'])
+      assert.doesNotMatch(JSON.stringify(delivery), /"(?:key|score|rationale|feedback|rubric|anchorRationale|expertKey)":/)
+    }
+  }
+  for (const storyboard of bank.storyboards) {
+    assert.ok(storyboard.stimulus.altText.trim())
+    assert.doesNotMatch(JSON.stringify(storyboard), /"(?:rubric|score|rationale|feedback|key)":/)
+    for (const frame of storyboard.stimulus.frames) {
+      assert.equal(hash(readFileSync(join(root, frame.asset))), manifest.files.find(f => f.path === frame.asset)?.sha256, frame.asset)
+      frameCount++
+    }
+  }
+  for (const item of bank.dynamicCases) {
+    type History = Parameters<typeof projectDynamicCase>[1]
+    function walk(history: History) {
+      const state = projectDynamicCase(item, history)
+      assert.doesNotMatch(JSON.stringify(state), /"(?:score|rounds|actions|nextNodeId|roundScores)":/)
+      if (!state.current) { branchPaths++; return }
+      const node = item.stimulus.rounds[history.length]
+      assert.equal(state.current.commonEvidence, node.commonEvidence)
+      const stop = [...history, { nodeId: node.nodeId, status: 'STOPPED' as const }]
+      assert.equal(projectDynamicCase(item, stop).current, null)
+      assert.ok(scoreDynamicCase(item, stop).roundScores.slice(history.length).every(v => v === null))
+      for (const action of node.actions) {
+        const next: History = [...history, { nodeId: node.nodeId, status: 'ANSWERED', optionId: action.optionId }]
+        assert.equal(projectDynamicCase(item, next).consequence, action.consequence)
+        walk(next)
+      }
+      const skip: History = [...history, { nodeId: node.nodeId, status: 'SKIPPED' }]
+      assert.equal(projectDynamicCase(item, skip).consequence, null)
+      walk(skip)
+    }
+    walk([])
+  }
+  const samples = cases(scenario)
+  if (scenario === 'B') {
+    for (const id of ['B-FX-16', 'B-FX-17']) {
+      const fixture = samples.find((f: { fixtureId: string }) => f.fixtureId === id)
+      const task = bank.dynamicCases.find(c => c.itemId === fixture.raw.itemId)!
+      const rounds = fixture.raw.rounds.filter((r: { status: string }) => r.status !== 'NOT_REACHED')
+      const facts = scoreDynamicCase(task, rounds)
+      checkFields(id, facts, { roundScores: fixture.expected.roundScores })
+      if (fixture.expected.terminalNodeId) checkFields(id, facts, { terminalNodeId: fixture.expected.terminalNodeId })
+    }
+  }
+  // Explicit list of this tranche's facts. Report prose, downstream cards and APIs have separate acceptance.
+  const checks: Record<string, Record<string, string[]>> = {
+    A: { '01': [], '02': [], '11': ['earned', 'validMax', 'brier', 'calibrationDisplayable'], '18': ['earned', 'validMax', 'validCount'] },
+    B: {
+      '01': ['assignedCount', 'validCount', 'earned', 'validMax', 'observedPercent', 'coverage'],
+      '02': ['assignedCount', 'validCount', 'earned', 'validMax', 'observedPercent', 'coverage'],
+      '03': ['assignedCount', 'validCount', 'earned', 'validMax', 'observedPercent', 'reason'],
+      '04': ['assignedCount', 'validCount', 'earned', 'validMax', 'observedPercent', 'dontKnowCount', 'technicalInvalidCount'],
+      '05': ['assignedCount', 'validCount', 'earned', 'validMax', 'observedPercent', 'dontKnowMissingCount'],
+    },
+    C: {
+      '01': ['validCount', 'earned', 'validMaximum', 'observedPercent', 'completionPercent', 'reportable'],
+      '06': ['validCount', 'itemScores', 'internalEarned', 'internalMaximum', 'displayPercent', 'summaryReportable'],
+      '26': ['binaryEarned', 'binaryValidMaximum', 'binaryPercent', 'confidencePairedCount', 'brier', 'signedBias', 'discriminationEligible', 'sjtItemScores', 'sjtSummary'],
+      '27': ['validCount', 'earned', 'validMaximum', 'observedPercent', 'displayPercent', 'reportable', 'reason'],
+      '28': ['itemScores', 'validCount', 'validMaximum', 'sjtSummary'],
+      '30': ['validCount', 'earned', 'confidencePairedCount', 'displayPercent'],
+    },
+  }
+  for (const [number, fieldNames] of Object.entries(checks[scenario])) {
+    const prefix = scenario + '-FX-' + number
+    const sample = samples.find((v: { caseId?: string; fixtureId?: string }) => (v.caseId ?? v.fixtureId)?.split('-').slice(0, 3).join('-') === prefix)
+    assert.ok(sample, prefix)
+    const input = sample.input ?? sample.raw, expected = sample.expected
+    const rows = input.responses ?? input.answers ?? [input]
+    const module = bank.fixedModules.find(m => m.items.some(i => i.itemId === rows[0].itemId))!
+    const responses: SituationalRawSubmissionPayloadV1['responses'] = [{ sceneKey: module.moduleId + '-ENTRY', channelKey: 'instruction_confirm', responseValue: 'ACKNOWLEDGED' }]
+    const reasons: NonNullable<SituationalRawSubmissionPayloadV1['researchCapture']>['unansweredReasons'] = []
+    for (const row of rows) {
+      const item = module.items.find(i => i.itemId === row.itemId)!
+      const add = (channelKey: string, responseValue: string) => responses.push({ sceneKey: row.itemId, channelKey, responseValue })
+      if (row.status === 'ANSWERED') add('answer', row.optionId ?? row.selectedOptionId)
+      else if (row.status === 'DONT_KNOW' || row.reason === 'UNCERTAIN') add('answer', item.binary ? 'DONT_KNOW' : 'UNABLE_TO_JUDGE')
+      else if (row.status === 'SKIPPED' || row.status === 'TECHNICAL_INVALID') reasons.push({
+        nodeKey: row.itemId, channelKey: 'answer', reason: row.status === 'SKIPPED' ? 'PARTICIPANT_SKIPPED' : 'TECHNICAL_FAILURE' })
+      else assert.equal(row.status, 'NOT_REACHED')
+      if (row.confidence != null) add('confidence', 'c' + row.confidence)
+    }
+    const facts = factsFromNativeChoices(module, { schemaVersion: 1, attemptEpoch: 1, responses,
+      researchCapture: { captureVersion: 'situational-capture-v1', definitionHash: '0'.repeat(64), assignmentIdentity: '0'.repeat(64),
+        events: [], unansweredReasons: reasons } })
+    const group = facts.groups.find(g => g.kind === (rows.every((r: { itemId: string }) => module.items.find(i => i.itemId === r.itemId)?.binary === false) ? 'SJT_PARTIAL' : 'OBJECTIVE_BINARY'))!
+    if (expected.reasoning) checkFields(prefix, group, expected.reasoning)
+    if (expected.calibration) checkFields(prefix, { ...facts.confidence, outcomeClasses: Number(facts.confidence.correctCount > 0) + Number(facts.confidence.incorrectCount > 0) }, expected.calibration)
+    // Scenario fixtures distinguish internal ratios from percentages allowed on an individual report.
+    const partial = facts.groups.find(g => g.kind === 'SJT_PARTIAL')
+    const partialScores = facts.results.filter(r => r.maximum === 3 && rows.some((row: { itemId: string }) => row.itemId === r.itemId)).map(r => r.score)
+    const fields = { ...group, brier: facts.confidence.brier, signedBias: facts.confidence.signedBias, confidencePairedCount: facts.confidence.pairedCount,
+      calibrationDisplayable: facts.confidence.brierDisplayable, discriminationEligible: facts.confidence.discriminationDisplayable,
+      observedPercent: scenario === 'B' ? group.displayPercent : group.percent, completionPercent: (group.coverage ?? 0) * 100,
+      validMaximum: group.validMax, internalEarned: group.earned, internalMaximum: group.validMax,
+      binaryEarned: group.earned, binaryValidMaximum: group.validMax, binaryPercent: group.percent,
+      reportable: group.displayable, summaryReportable: group.displayable, sjtSummary: partial?.displayPercent,
+      dontKnowCount: facts.results.filter(r => r.status === 'DONT_KNOW').length,
+      technicalInvalidCount: facts.results.filter(r => r.status === 'TECHNICAL_INVALID').length,
+      dontKnowMissingCount: facts.results.filter(r => r.status === 'DONT_KNOW' && r.score === null).length, itemScores: partialScores, sjtItemScores: partialScores }
+    const selected = Object.fromEntries(fieldNames.map(key => {
+      assert.ok(Object.hasOwn(expected, key), prefix + '.' + key)
+      return [key, expected[key]]
+    }))
+    if (fieldNames.length) checkFields(prefix, fields, selected)
+    assert.ok(verified.includes(prefix), 'No assertion for ' + prefix)
+  }
+}
+for (const test of cases('common')) {
+  if (test.operation === 'aggregate') {
+    const observations = test.input.observations as [number | null, 1 | 3][]
+    assert.equal(observations.length, test.input.assignedCount)
+    checkFields(test.id, aggregateGroup(observations.map(([score]) => score), observations[0][1]), test.expected)
+  } else if (test.operation === 'confidence') {
+    checkFields(test.id, confidenceFacts(test.input.pairs.map(([probability, outcome]: [number, number]) => ({ probability, outcome }))), test.expected)
+  }
+}
+assert.equal(Object.keys(digests).length, 9)
+assert.equal(branchPaths, 128)
+assert.equal(frameCount, 24)
+console.log(JSON.stringify({ compiledRuntimeHashes: digests, checkedFixtureIds: verified, completeDynamicPaths: branchPaths, storyboardFrames: frameCount }, null, 2))

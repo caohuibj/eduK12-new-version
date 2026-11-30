@@ -1,0 +1,44 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { projectStoryboard } from './storyboard'
+import { compileDynamicCase } from './dynamic-case'
+import { bankEnvelope, parseChoiceItem } from './bank.schema'
+
+// Source files live in the private development kit, outside the public application tree.
+export const teacherBankReleases = {
+  A: { bankId: 'TPCL-A-NEW-TEACHER', count: 59, sha256: '9d39041617ddfff7d7027dfe7aa5bae242d7595c07f9eefbe369654010e9ce25',
+    fixedModules: ['A-REASONING', 'A-SJT'] },
+  B: { bankId: 'B_TEACHER_PROFESSIONAL_COMPETENCE', count: 60, sha256: '3eaa3b407f41b6e901a277e32e487eefe04a8f568a0fe5ec1c09167bc32b8a02',
+    fixedModules: ['B-EVID', 'B-GPK', 'B-SJT'] },
+  C: { bankId: 'C-PROFESSIONAL-DEVELOPMENT', count: 80, sha256: '9c6f5e8d352cd33d7b937c8956d2f664f75d14567a8ccac2900cae251a1e9e4d',
+    fixedModules: ['C-FORM-A', 'C-FORM-B', 'C-FORM-C', 'C-FORM-D'] },
+} as const
+export type TeacherScenario = keyof typeof teacherBankReleases
+
+export function loadTeacherBank(root: string, scenario: TeacherScenario) {
+  const release = teacherBankReleases[scenario]
+  if (!release) throw new Error('Unknown teacher bank')
+  const bytes = readFileSync(join(root, 'seeds', scenario + '_bank.json'))
+  if (createHash('sha256').update(bytes).digest('hex') !== release.sha256) throw new Error(`Teacher bank digest mismatch: ${scenario}`)
+  const bank = bankEnvelope.parse(JSON.parse(bytes.toString('utf8')))
+  const items = new Map(bank.items.map(item => [item.itemId, item]))
+  const memberships = bank.modules.flatMap(m => m.itemIds)
+  if (bank.bankId !== release.bankId || items.size !== release.count || items.size !== bank.items.length ||
+      new Set(bank.modules.map(m => m.moduleId)).size !== bank.modules.length ||
+      memberships.length !== items.size || new Set(memberships).size !== items.size ||
+      bank.modules.some(m => m.assignedCount !== m.itemIds.length || m.itemIds.some(id => items.get(id)?.moduleId !== m.moduleId))) {
+    throw new Error(`Invalid teacher bank membership: ${scenario}`)
+  }
+  const fixedModules = release.fixedModules.map(moduleId => {
+    const module = bank.modules.find(m => m.moduleId === moduleId)
+    if (!module) throw new Error(`Missing teacher module: ${moduleId}`)
+    return { scenario, moduleId, title: module.title, contentVersion: bank.contentVersion,
+      scoringVersion: bank.scoringVersion, reportVersion: bank.reportVersion,
+      items: module.itemIds.map(id => parseChoiceItem(items.get(id))) }
+  })
+  const dynamicCases = bank.items.filter(item => item.type === 'DYNAMIC_THREE_ROUND').map(compileDynamicCase)
+  const storyboards = bank.items.filter(item => item.type === 'FRAME_SEQUENCE_OPEN').map(projectStoryboard)
+  return { storyboards, dynamicCases, bankId: bank.bankId, bankHash: release.sha256, studyEnabled: bank.studyEnabled, itemCount: items.size, fixedModules }
+}
+export type FixedChoiceModule = ReturnType<typeof loadTeacherBank>['fixedModules'][number]
