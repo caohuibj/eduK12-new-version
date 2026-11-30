@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ecab_figuralconcept",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "materialSha256": "9fca2d8f1da20a151020e90e7af08c3702f061cf21053ad4427bb20f1597e598",
+          "formSha256": "a0686e1101534b77f4cb6421a9c64d98ff6b1f25e3697620a0b1b41d3f00a202",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_REASONING_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "state": {
+                "formHash": "a0686e1101534b77f4cb6421a9c64d98ff6b1f25e3697620a0b1b41d3f00a202",
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 2500,
+                "presentedAt": null,
+                "position": 2,
+                "practiceRound": 0,
+                "passed": 2,
+                "observations": [
+                  {
+                    "presentedAt": 0,
+                    "answeredAt": 1000,
+                    "observation": {
+                      "itemId": "fixture-t09-formal-1",
+                      "status": "ANSWER",
+                      "answer": [
+                        "a",
+                        "d"
+                      ],
+                      "durationMs": 800,
+                      "repeated": false
+                    }
+                  },
+                  {
+                    "presentedAt": 1000,
+                    "answeredAt": 2000,
+                    "observation": {
+                      "itemId": "fixture-t09-formal-2",
+                      "status": "ANSWER",
+                      "answer": [
+                        "a",
+                        "d"
+                      ],
+                      "durationMs": 800,
+                      "repeated": false
+                    }
+                  }
+                ],
+                "endReason": "COMPLETED"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": 2,
+          "denominator": 2,
+          "validItems": 2,
+          "pendingItems": 0,
+          "missingItems": 0,
+          "medianMs": 800
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "materialSha256": "9fca2d8f1da20a151020e90e7af08c3702f061cf21053ad4427bb20f1597e598",
+          "formSha256": "a0686e1101534b77f4cb6421a9c64d98ff6b1f25e3697620a0b1b41d3f00a202",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": []
+      },
+      "expectedError": "PROTOCOL_DEVIATION"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "materialSha256": "9fca2d8f1da20a151020e90e7af08c3702f061cf21053ad4427bb20f1597e598",
+          "formSha256": "a0686e1101534b77f4cb6421a9c64d98ff6b1f25e3697620a0b1b41d3f00a202",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_REASONING_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "state": {
+                "formHash": "a0686e1101534b77f4cb6421a9c64d98ff6b1f25e3697620a0b1b41d3f00a202",
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 2500,
+                "presentedAt": null,
+                "position": 1,
+                "practiceRound": 0,
+                "passed": 2,
+                "observations": [
+                  {
+                    "presentedAt": 0,
+                    "answeredAt": 1000,
+                    "observation": {
+                      "itemId": "fixture-t09-formal-1",
+                      "status": "MISSING",
+                      "reason": "TECHNICAL_INTERRUPTION",
+                      "repeated": false
+                    }
+                  }
+                ],
+                "endReason": "WITHDRAWN"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": null,
+          "denominator": null,
+          "validItems": 0,
+          "pendingItems": 0,
+          "missingItems": 2,
+          "medianMs": null
+        },
+        "qualityFlags": {
+          "missing": true,
+          "pending": false
+        }
+      }
+    }
+  ]
+}
