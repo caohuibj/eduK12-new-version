@@ -11,3 +11,8 @@ test('invalid whole batches are rejected',()=>{for(const tasks of ['',',','react
 test('JSON empty wrong shape duplicates and unknown reject the whole batch',()=>{for(const value of [null,[],{}, {tasks:[]},{tasks:['reaction','unknown']},{tasks:['reaction','reaction']},{tasks:'reaction'}])assert.throws(()=>selectOnboarding(['--tasks-json',JSON.stringify(value)],packages));});
 test('mixed selection sources and unknown flags reject',()=>{for(const args of [['reaction','--all'],['--all','--tasks','reaction'],['--tasks','reaction','--tasks-json','{"tasks":["reaction"]}'],['--task','reaction'],['--json','--json','reaction']])assert.throws(()=>selectOnboarding(args,packages));});
 test('legacy content-only needs full base and does not accept orphan base',()=>{assert.equal(selectOnboarding(['reaction','--content-only','--base','a'.repeat(40)],packages).base,'a'.repeat(40));for(const args of [['reaction','--content-only'],['reaction','--base','a'.repeat(40)],['reaction','--content-only','--base','main']])assert.throws(()=>selectOnboarding(args,packages));});
+test('engineering merge requires the complete registry and cannot qualify content intake',()=>{
+  assert.equal(selectOnboarding(['--all','--json','--engineering-merge'],packages).engineeringMerge,true);
+  for(const args of [['reaction'],['--tasks','reaction'],['--all','--content-only','--base','a'.repeat(40)],['--all','--engineering-merge']])
+    assert.throws(()=>selectOnboarding([...args,'--engineering-merge'],packages));
+});
