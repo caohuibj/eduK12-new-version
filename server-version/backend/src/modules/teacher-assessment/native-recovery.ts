@@ -1,5 +1,6 @@
 import type { SituationalResponse } from '../situational/situation-scoring'
 import type { deliveryFor } from './attempt-delivery'
+import { reflectionEvidence } from './reflection-draft'
 import { learningProgress } from './learning-draft'
 import { dynamicProgress } from './dynamic-draft'
 import { lockedChoiceEvidence } from './fixed-form-final'
@@ -11,8 +12,16 @@ const values = (rows: SituationalResponse[]) => rows.map(({sceneKey,channelKey,r
 
 // The authenticated participant can finish after losing browser state. Only confirmed raw responses are recoverable.
 export function teacherDraftForRecovery(current:Awaited<ReturnType<typeof deliveryFor>>,child:TeacherNativeChild) {
-  const {draft,boardDraft,pathDraft,lessonDraft,item,currentNodeKey,slot}=current
+  const {draft,boardDraft,pathDraft,lessonDraft,reflectionDraft,item,currentNodeKey,slot}=current
   const base={nativeAttemptId:child.id,nativeDraftRevision:child.teacherDraftRevision,currentNodeKey,currentStage:item.currentStage}
+  if (reflectionDraft && slot.reflection) {
+    const saved=reflectionDraft.items[item.itemId]
+    const ended=item.currentStage==='END'
+    const evidence=ended?reflectionEvidence(slot.reflection,reflectionDraft,{definitionHash:child.definitionHash,attemptEpoch:child.attemptEpoch}):null
+    return {...base,presented:item.currentStage==='TOPICS'?Boolean(reflectionDraft.topicsPresentedAt):Boolean(saved),optionId:saved?.optionId??null,
+      ...(item.currentStage==='TOPICS' || ended?{selectedTopics:[...reflectionDraft.selectedTopics]}:{}),
+      ...(evidence?{confirmedResponses:values(evidence.responses)}:{})}
+  }
   if (lessonDraft && slot.learning) {
     const {stage,evidence,review,field}=learningProgress(slot.learning,lessonDraft)
     const pending=lessonDraft.pending, saved=field?pending?.fields[field.fieldId]:undefined

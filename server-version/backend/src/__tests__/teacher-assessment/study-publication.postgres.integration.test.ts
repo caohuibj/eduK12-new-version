@@ -17,6 +17,7 @@ import { createLinkedResearchIdentity, hashResearchCredential } from '../../modu
 import { generateToken } from '../../utils/jwt'
 import { deriveSituationalAssignment } from '../../modules/situational/situation-assignment'
 import { validateSituationalResearchCapture } from '../../modules/situational/situation-research-capture'
+import { advanceReflectionDraft, readReflectionDraft, reflectionEvidence, reflectionFacts } from '../../modules/teacher-assessment/reflection-draft'
 import { compileStoryboardAssets } from '../../modules/teacher-assessment/storyboard-asset'
 import type { StoryboardDraft } from '../../modules/teacher-assessment/storyboard-native'
 import { loadTeacherBank } from '../../modules/teacher-assessment/release.manifest'
@@ -863,11 +864,11 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     } finally {release=undefined}
   },90000)
 
-  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each(['mixed','allSkipped'] as const)('seals both A fixed modules and both staged learning cases with %s evidence',async mode=>{
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each(['mixed','allSkipped'] as const)('seals both A fixed modules, both staged learning cases and self-selected reflection with %s evidence',async mode=>{
     const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
     try {
       release={publication:loadPublicationCatalog(root,'A'),delivery:loadPracticeCatalog(root,'A')}
-      const {path}=await activeTeacherStudy({...draft,selectedModules:[...release.publication.required]})
+      const {path}=await activeTeacherStudy({...draft,selectedModules:[...new Set([...release.publication.required,'A-REFLECTION'])]})
       const actor=await enrollVisit(path),visit='/enrollments/'+actor.id+'/attempts'
       const open=()=>post(visit,{wave:'SINGLE',resume:true},randomUUID(),actor.headers)
       const {attemptId,attemptEpoch,modules}=(await open()).data
@@ -1081,6 +1082,82 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(decryptUnifiedRuntimePayload<{metrics:unknown[]}>(row.resultEncrypted!).metrics).toEqual([])
       const ref=await read('/attempts/'+attemptId+'/receipts')
       expect(ref.data.receiptRefs).toContainEqual(done.data.receipt)
+      const reflectionSlot=prefix+'A-REFLECTION', reflection=release.delivery.slots.get('A-REFLECTION')!.reflection!
+      const source=JSON.parse(readFileSync(join(root,'fixtures/A_scoring_examples.json'),'utf8')).cases as {
+        caseId:string;input:{values:Record<string,number>;selectedTopics:string[]};expected:{total:null;displayedTopics:string[]}
+      }[]
+      const fixture=source.find(example=>example.caseId==='A-FX-09-REFLECTION-NO-TOTAL')!
+      const entryPage=await read(reflectionSlot+'/delivery')
+      expect(entryPage.data.items[0].type).toBe('MODULE_INSTRUCTION')
+      const launch=await post(reflectionSlot+'/native/start',{revision:entryPage.revision,pageId:'A-REFLECTION-ENTRY',instructionConfirm:'ACKNOWLEDGED'},randomUUID(),actor.headers)
+      expect(launch.status).toBe(200)
+      const target=launch.data.nativeAttemptId, proof={...actor.headers,'X-Teacher-Launch-Context':launch.data.launchContextToken}
+      let rev=1
+      const act=async(action:string,nodeKey:string,more:Record<string,unknown>={},expected=200)=>{
+        const r=await post(reflectionSlot+'/native/draft',{action,nodeKey,revision:rev,...more},randomUUID(),proof,'PATCH')
+        expect(r.status).toBe(expected)
+        if (expected===200) rev=r.data.nativeDraftRevision
+      }
+      const restore=async()=>{
+        const res=await fetch(origin+reflectionSlot+'/native/draft',{headers:proof})
+        expect(res.status).toBe(200)
+        return (await res.json()).data
+      }
+      for (const item of reflection.items) {
+        const screen=(await read(reflectionSlot+'/delivery')).data.items[0]
+        expect(screen).toMatchObject({itemId:item.itemId,type:'SELF_RATING'})
+        expect(screen.options).toHaveLength(5)
+        expect(Object.keys(screen.options[0]).sort()).toEqual(['optionId','text'])
+        expect(JSON.stringify(screen)).not.toContain(item.feedback.reflection)
+        await act('SAVE_TOPICS',item.itemId,{selectedTopics:[item.itemId]},409)
+        await act('PRESENTED',item.itemId)
+        if (!mixed) {await act('SKIP',item.itemId);continue}
+        const chosen=item.options.find(o=>o.value===fixture.input.values[item.itemId])!.optionId
+        await act('SELECT',item.itemId,{optionId:chosen})
+        expect((await restore()).optionId).toBe(chosen)
+        await act('CONTINUE',item.itemId)
+      }
+      const topics=(await read(reflectionSlot+'/delivery')).data.items[0]
+      expect(topics.options).toEqual(reflection.items.map(i=>({optionId:i.itemId,text:i.construct})))
+      await act('CONFIRM_TOPICS',topics.itemId,{},409)
+      await act('PRESENTED',topics.itemId)
+      await act('SAVE_TOPICS',topics.itemId,{selectedTopics:['unassigned']},409)
+      const ids=mixed?fixture.input.selectedTopics:fixture.input.selectedTopics.slice(0,1)
+      const invalid=await post(reflectionSlot+'/native/draft',{action:'SAVE_TOPICS',nodeKey:topics.itemId,revision:rev,
+        selectedTopics:reflection.items.slice(0,3).map(i=>i.itemId)},randomUUID(),proof,'PATCH')
+      expect(invalid.status).toBe(422)
+      const duplicate=await post(reflectionSlot+'/native/draft',{action:'SAVE_TOPICS',nodeKey:topics.itemId,revision:rev,selectedTopics:[ids[0],ids[0]]},randomUUID(),proof,'PATCH')
+      expect(duplicate.status).toBe(422)
+      const draftRow=await db.situationalAttempt.findUniqueOrThrow({where:{id:target}})
+      const empty=readReflectionDraft(draftRow)
+      advanceReflectionDraft(reflection,empty,{action:'CONFIRM_TOPICS',revision:rev,nodeKey:topics.itemId},new Date().toISOString())
+      expect(reflectionEvidence(reflection,empty,{definitionHash:draftRow.definitionHash,attemptEpoch}).responses.length).toBe(mixed?9:1)
+      expect(empty.selectedTopics).toEqual([])
+      await act('SAVE_TOPICS',topics.itemId,{selectedTopics:ids})
+      const resume=await open()
+      proof['X-Teacher-Launch-Context']=resume.data.modules.find((m:{moduleId:string})=>m.moduleId==='A-REFLECTION').launchContextToken
+      expect((await restore()).selectedTopics).toEqual(ids)
+      await act('CONFIRM_TOPICS',topics.itemId)
+      const restoredReflection=await restore()
+      const finalReflection={expectedModuleRevision:restoredReflection.nativeDraftRevision,nativeFinal:{attemptEpoch,
+        definitionHash:entryPage.data.definitionHash,submissionId:randomUUID(),responses:restoredReflection.confirmedResponses}}
+      const receipt=await post(reflectionSlot+'/submit',finalReflection,randomUUID(),actor.headers)
+      expect(receipt.status).toBe(200)
+      const completed=await db.situationalAttempt.findUniqueOrThrow({where:{id:target}})
+      const reportInput=reflectionFacts(reflection,completed)
+      expect(reportInput.total).toBeNull()
+      expect(reportInput.values).toEqual(mixed?fixture.input.values:Object.fromEntries(reflection.items.map(i=>[i.itemId,null])))
+      expect(reportInput.selectedTopics).toEqual(ids)
+      expect(reportInput.displayedTopics).toEqual(fixture.expected.displayedTopics.slice(0,ids.length))
+      expect(reportInput.selectedActions).toEqual(ids.map(id=>reflection.items.find(i=>i.itemId===id)!.feedback.reflection))
+      const reflectionRaw=await db.situationalRawSubmission.findUniqueOrThrow({where:{attemptId:target}})
+      const capture=decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(reflectionRaw.payloadEncrypted)
+      expect(capture.researchCapture!.unansweredReasons).toHaveLength(mixed?0:8)
+      expect(decryptUnifiedRuntimePayload<{metrics:unknown[]}>(completed.resultEncrypted!).metrics).toEqual([])
+      const refs=await read('/attempts/'+attemptId+'/receipts')
+      expect(refs.data.receiptRefs).toHaveLength(4)
+      const finalVisit=await post('/attempts/'+attemptId+'/finalize',{expectedRevision:refs.revision,receiptRefs:refs.data.receiptRefs,finalizeIncomplete:false},randomUUID(),actor.headers)
+      expect(finalVisit.status).toBe(202)
 
     } finally {release=undefined}
   },90000)

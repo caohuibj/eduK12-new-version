@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { Prisma, type PrismaClient } from '@prisma/client'
 import { z } from 'zod'
 import { canonicalHash } from '../assessment-runtime/canonical'
+import { reflectionItem, readReflectionDraft } from './reflection-draft'
 import { learningItem, readLearningDraft } from './learning-draft'
 import { dynamicItem, readDynamicDraft } from './dynamic-draft'
 import { fixedFormalItem, readFixedDraft } from './native-fixed-draft'
@@ -67,9 +68,11 @@ export async function deliveryFor(tx:Tx,context:Awaited<ReturnType<typeof loadAt
   const pathDraft=child && current.slot.dynamic?readDynamicDraft(child):null
   const draft=child && current.slot.fixed?readFixedDraft(child):null
   const lessonDraft=child && current.slot.learning?readLearningDraft(child):null
-  const item=lessonDraft && current.slot.learning?learningItem(current.slot.learning,lessonDraft):pathDraft && current.slot.dynamic?dynamicItem(current.slot.dynamic,pathDraft):boardDraft && current.slot.storyboard?storyboardItem(current.slot.storyboard,boardDraft,attempt.id):
+  const reflectionDraft=child && current.slot.reflection?readReflectionDraft(child):null
+  const item=reflectionDraft && current.slot.reflection?reflectionItem(current.slot.reflection,reflectionDraft):lessonDraft && current.slot.learning?learningItem(current.slot.learning,lessonDraft):pathDraft && current.slot.dynamic?dynamicItem(current.slot.dynamic,pathDraft):boardDraft && current.slot.storyboard?storyboardItem(current.slot.storyboard,boardDraft,attempt.id):
     draft?fixedFormalItem(current.slot.fixed?.source,draft):publicPracticeItem(moduleId,current.page)
-  return {...current,session,state,practice:catalog.practice,item,child,draft,boardDraft,pathDraft,lessonDraft,currentNodeKey:pathDraft && item.currentStage!=='END'?item.currentStage:item.itemId}
+  const nativeDraft=reflectionDraft??lessonDraft??pathDraft??boardDraft??draft
+  return {...current,session,state,practice:catalog.practice,item,child,draft,boardDraft,pathDraft,lessonDraft,reflectionDraft,nativeDraft,currentNodeKey:pathDraft && item.currentStage!=='END'?item.currentStage:item.itemId}
 }
 
 export async function readTeacherDelivery(db:PrismaClient,request:ParticipantRequest,provider:DeliveryProvider) {

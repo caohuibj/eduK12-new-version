@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { bindTeacherModules, verifyAuthoredScoringMaterial } from './release-bindings'
+import { compileReflection } from './reflection'
 import { compilePractice } from './practice'
 import { compileHumanMaterial } from './human-material'
 import { compileEvidenceModule, evidenceModuleIds } from './evidence-module'
@@ -60,6 +61,8 @@ export function loadTeacherBank(root: string, scenario: TeacherScenario) {
   const storyboards = observation?.itemIds.map(id => projectStoryboard(items.get(id))) ?? []
   const evidenceModules = bank.modules.filter(m => evidenceModuleIds.some(id => id === m.moduleId)).map(m =>
     compileEvidenceModule({ ...m, items: m.itemIds.map(id => items.get(id)) }, release.sha256))
+  const reflection = evidenceModules.find(m=>m.moduleId==='A-REFLECTION')
+  const reflectionModule = reflection ? compileReflection(reflection, bank.modules.find(m=>m.moduleId===reflection.moduleId)!.itemIds.map(id=>items.get(id))) : null
   const learning = bank.modules.find(m => m.moduleId === 'A-LEARNING')
   const newTeacherLearning = scenario === 'A' && learning ? compileNewTeacherLearning(source,
     { ...learning, items: learning.itemIds.map(id => items.get(id)) }, release.sha256) : null
@@ -77,6 +80,6 @@ export function loadTeacherBank(root: string, scenario: TeacherScenario) {
   participant.push(...developmentLessons.map(l => l.caseId))
   const bindings = bindTeacherModules(bank, release.sha256, participant, humanMaterials.map(m => m.moduleId))
   const longitudinal = scenario === 'C' ? (source as {longitudinal:unknown}).longitudinal : null
-  return { longitudinal, bindings, storyboardAssets, dynamicModule, practice, humanMaterials, developmentLessons, newTeacherLearning, evidenceModules, storyboards, dynamicCases, bankId: bank.bankId, bankHash: release.sha256, studyEnabled: bank.studyEnabled, itemCount: items.size, fixedModules }
+  return { longitudinal, reflectionModule, bindings, storyboardAssets, dynamicModule, practice, humanMaterials, developmentLessons, newTeacherLearning, evidenceModules, storyboards, dynamicCases, bankId: bank.bankId, bankHash: release.sha256, studyEnabled: bank.studyEnabled, itemCount: items.size, fixedModules }
 }
 export type FixedChoiceModule = ReturnType<typeof loadTeacherBank>['fixedModules'][number]
