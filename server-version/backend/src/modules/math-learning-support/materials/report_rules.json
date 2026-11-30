@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "reportIdentity": {
+    "key": "math_learning_support_report",
+    "version": "1.0.0"
+  },
+  "evaluation": "fixed predicate dispatch; no eval, dynamic code or LLM inference",
+  "sourceAccess": "intersect live authorization, relationship and exact source dataCeiling before any rule evaluation",
+  "sort": [
+    "priority ASC",
+    "id ASC"
+  ],
+  "maximumPrimaryActions": 2,
+  "duplicateActionPolicy": "first eligible rule wins; merge permitted evidence references",
+  "defaultActionWhenNoUsableEvidence": "math_collect_example",
+  "shortTextLimit": 70,
+  "rules": [
+    {
+      "id": "RF01",
+      "priority": 90,
+      "predicate": "DIMENSION_UNAVAILABLE",
+      "audiences": [
+        "STUDENT",
+        "PARENT",
+        "TEACHER_CASE"
+      ],
+      "shortText": "这部分回答还不足。可以先说一个愿意分享的具体例子。",
+      "longText": "本维度没有足够有效回答，不补0，也不推断表现较低。可以先记录一个近期学习情境。",
+      "actionIds": [
+        "math_collect_example"
+      ]
+    },
+    {
+      "id": "RF02",
+      "priority": 20,
+      "predicate": "REPEATED_TASK_ERROR_ON_TAUGHT_TAG",
+      "parameters": {
+        "minValidTagItems": 4,
+        "minIncorrectTagItems": 2,
+        "allUsedItemsTaught": true
+      },
+      "audiences": [
+        "STUDENT",
+        "PARENT",
+        "TEACHER_CASE"
+      ],
+      "shortText": "这组已学材料中有几道题值得再看。一起把数量关系表示出来。",
+      "longText": "在这个标签的至少4道适用有效题中，有至少2道回答不正确。这是本次题目证据，不能单独证明稳定误概念或整体能力。",
+      "actionIds": [
+        "math_task_representation"
+      ]
+    },
+    {
+      "id": "RF03",
+      "priority": 10,
+      "predicate": "LEARNER_GOAL_SELECTED",
+      "parameters": {
+        "goal": "confidence"
+      },
+      "audiences": [
+        "STUDENT",
+        "PARENT",
+        "TEACHER_CASE"
+      ],
+      "shortText": "你想更有把握。先选一道已学过的题，把一步做法核对清楚。",
+      "longText": "响应学习者主动选择的目标，不要求先达到低分门槛。把一题拆为能够自己说明和核对的步骤。",
+      "actionIds": [
+        "math_student_efficacy"
+      ]
+    },
+    {
+      "id": "RF04",
+      "priority": 30,
+      "predicate": "ORIGINAL_STUDENT_DIMENSION_AT_LEAST",
+      "parameters": {
+        "dimension": "burden",
+        "mean": 2
+      },
+      "audiences": [
+        "STUDENT",
+        "PARENT",
+        "TEACHER_CASE"
+      ],
+      "shortText": "你较认同这些负担描述。可以一起调整一周中的一个安排。",
+      "longText": "本次对时间与精力负担描述的平均认同较多。分数没有说明原因；先讨论实际任务和安排，再决定一项可执行调整。",
+      "actionIds": [
+        "math_student_burden"
+      ]
+    },
+    {
+      "id": "RF05",
+      "priority": 30,
+      "predicate": "ORIGINAL_STUDENT_DIMENSION_AT_LEAST",
+      "parameters": {
+        "dimension": "tension",
+        "mean": 2
+      },
+      "audiences": [
+        "STUDENT",
+        "PARENT",
+        "TEACHER_CASE"
+      ],
+      "shortText": "先选一个熟悉的小步骤，在不计时的练习中约定求助或暂停办法。",
+      "longText": "本次较认同数学学习情境中的紧张描述。这不是诊断。先尝试熟悉内容、清楚的求助办法和可暂停的活动。",
+      "actionIds": [
+        "math_student_tension"
+      ]
+    },
+    {
+      "id": "RF06",
+      "priority": 40,
+      "predicate": "ADULT_SELF_TAKEOVER_AT_LEAST",
+      "parameters": {
+        "dimension": "takeover_pressure",
+        "mean": 2
+      },
+      "audiences": [
+        "PARENT"
+      ],
+      "shortText": "先听孩子说完，再给一个提示，把下一步交回给孩子。",
+      "longText": "您报告的接管或比较做法较常出现。这描述本次作答，不评价家长质量；可以试一次先追问、再提示、再交回。",
+      "actionIds": [
+        "math_pt01"
+      ]
+    },
+    {
+      "id": "RF07",
+      "priority": 50,
+      "predicate": "OBSERVERS_DIFFER_ON_VISIBLE_BEHAVIOR",
+      "parameters": {
+        "absoluteMeanDifference": 1,
+        "dimensions": [
+          "attempt",
+          "help",
+          "strategy"
+        ],
+        "bothSourcesAvailable": true
+      },
+      "audiences": [
+        "PARENT",
+        "TEACHER_CASE"
+      ],
+      "shortText": "家庭和课堂记录不同。请双方各举一个具体例子。",
+      "longText": "活动、帮助方式和观察机会可能不同。并列记录两个来源，不平均、不判谁正确；授权不足时不透露另一方的数值。",
+      "actionIds": [
+        "math_collect_example"
+      ]
+    },
+    {
+      "id": "RF08",
+      "priority": 60,
+      "predicate": "EXPLICIT_DISCUSSION_SELF_EFFICACY_AND_TASK",
+      "defaultEnabled": false,
+      "parameters": {
+        "newEfficacyMeanBelow": 1,
+        "existingASEMeanBelow": 3,
+        "requiresDeclaredMeanMetric": true,
+        "sourceAllowsIndividualInterpretation": true
+      },
+      "audiences": [
+        "STUDENT",
+        "TEACHER_CASE"
+      ],
+      "shortText": "可以对照一道已完成的题，谈谈把握来自哪一步。",
+      "longText": "本次作答与本人把握描述是不同证据。只讨论实际已完成的题，不将一次表现定义为能力优秀，也不从来源总分擅自推算均分。",
+      "actionIds": [
+        "math_student_efficacy"
+      ]
+    },
+    {
+      "id": "RF09",
+      "priority": 80,
+      "predicate": "NO_REAL_ERROR_OPPORTUNITY",
+      "audiences": [
+        "STUDENT",
+        "TEACHER_CASE"
+      ],
+      "shortText": "这次没有足够的错误后选择机会，因此不解释继续尝试的比例。",
+      "longText": "没有真实错误机会时再投入率为null，不能补0或补1，也不能给坚持性等级。",
+      "actionIds": []
+    },
+    {
+      "id": "RF10",
+      "priority": 100,
+      "predicate": "ADULT_SOURCE_PENDING",
+      "audiences": [
+        "STUDENT",
+        "PARENT",
+        "TEACHER_CASE",
+        "ADMIN_STATUS"
+      ],
+      "shortText": "这是当前已完成来源的记录。其他来源尚未完成。",
+      "longText": "当前报告可先用于讨论和行动。后续来源到达后生成新修订，不修改原始答卷，也不把未到答卷当低分。",
+      "actionIds": []
+    }
+  ],
+  "audienceProjection": {
+    "STUDENT": [
+      "own_permitted_task",
+      "own_permitted_self_report",
+      "accepted_support_actions"
+    ],
+    "PARENT": [
+      "own_permitted_support",
+      "own_permitted_observer",
+      "child_source_explicitly_allowed",
+      "permitted_actions"
+    ],
+    "TEACHER_CASE": [
+      "current_student_permitted_evidence",
+      "permitted_observer_sources",
+      "actions"
+    ],
+    "TEACHER_CLASS": [
+      "same_identity_aggregate_n_ge_10",
+      "category_min_count_5_with_complementary_suppression"
+    ],
+    "ADMIN_STATUS": [
+      "completion",
+      "source_identity",
+      "quality_metadata_no_scores"
+    ]
+  },
+  "comparisonPolicy": {
+    "differentBand": "NO_DELTA",
+    "differentUnEquatedForm": "DESCRIPTIVE_ONLY",
+    "differentAccommodations": "PARALLEL_ONLY",
+    "differentRespondent": "PARALLEL_ONLY",
+    "existingVsOriginal": "NEVER_MERGE"
+  },
+  "templateFields": [
+    "sourceTimeframeLabel",
+    "construct",
+    "mean",
+    "max",
+    "valid",
+    "planned",
+    "anchorText",
+    "sourceLabel",
+    "sourceFinalId",
+    "sourceQuality",
+    "materialBand",
+    "actualGrade",
+    "taskLabel",
+    "correct",
+    "notTaught",
+    "informantLabel",
+    "contextLabel",
+    "behaviorLabel",
+    "opportunityText",
+    "sameOrDifferentForm",
+    "descriptiveDelta"
+  ]
+}

@@ -1,0 +1,4910 @@
+{
+  "schema_version": "1.0.0",
+  "toolkit_id": "math_learning_support",
+  "package_version": "1.0.0",
+  "locale": "zh-CN",
+  "content_statement": "本文件题目、指导语和反馈为本工具包新编内容；不是任何具名量表的翻译版或短版。",
+  "engineering_status": "SPECIFICATION_COMPLETE",
+  "publication_status": "DRAFT",
+  "scientific_maturity": "PILOT",
+  "empirical_validity": "NOT_ESTABLISHED",
+  "bands": {
+    "K": {
+      "label": "学前",
+      "grades": [],
+      "age_guidance_years": [
+        4,
+        6
+      ],
+      "self_report": false
+    },
+    "P1": {
+      "label": "小学一至二年级",
+      "grades": [
+        1,
+        2
+      ],
+      "age_guidance_years": [
+        6,
+        8
+      ],
+      "self_report": true
+    },
+    "P2": {
+      "label": "小学三至四年级",
+      "grades": [
+        3,
+        4
+      ],
+      "age_guidance_years": [
+        8,
+        10
+      ],
+      "self_report": true
+    },
+    "P3": {
+      "label": "小学五至六年级",
+      "grades": [
+        5,
+        6
+      ],
+      "age_guidance_years": [
+        10,
+        12
+      ],
+      "self_report": true
+    },
+    "J": {
+      "label": "初中七至九年级",
+      "grades": [
+        7,
+        8,
+        9
+      ],
+      "age_guidance_years": [
+        12,
+        15
+      ],
+      "self_report": true
+    },
+    "H": {
+      "label": "高中十至十二年级",
+      "grades": [
+        10,
+        11,
+        12
+      ],
+      "age_guidance_years": [
+        15,
+        18
+      ],
+      "self_report": true
+    }
+  },
+  "response_sets": {
+    "experience_4": {
+      "options": [
+        {
+          "value": 0,
+          "label": "完全不像我"
+        },
+        {
+          "value": 1,
+          "label": "有一点像我"
+        },
+        {
+          "value": 2,
+          "label": "比较像我"
+        },
+        {
+          "value": 3,
+          "label": "非常像我"
+        }
+      ],
+      "missing_options": [
+        {
+          "value": null,
+          "reason": "unsure",
+          "label": "不知道怎样回答"
+        },
+        {
+          "value": null,
+          "reason": "not_experienced",
+          "label": "这两周没有这种情况"
+        },
+        {
+          "value": null,
+          "reason": "prefer_not_answer",
+          "label": "暂时不想回答"
+        }
+      ]
+    },
+    "frequency_4": {
+      "options": [
+        {
+          "value": 0,
+          "label": "从不或几乎没有"
+        },
+        {
+          "value": 1,
+          "label": "偶尔"
+        },
+        {
+          "value": 2,
+          "label": "经常"
+        },
+        {
+          "value": 3,
+          "label": "几乎每次"
+        }
+      ],
+      "missing_options": [
+        {
+          "value": null,
+          "reason": "unsure",
+          "label": "不知道怎样回答"
+        },
+        {
+          "value": null,
+          "reason": "no_opportunity",
+          "label": "这两周没有这样的机会"
+        },
+        {
+          "value": null,
+          "reason": "prefer_not_answer",
+          "label": "暂时不想回答"
+        }
+      ]
+    }
+  },
+  "rules": {
+    "band_selection": "grade_first; K for preschool; no automatic age-only reassignment; special schooling uses recorded teacher selection of curricular band",
+    "minimum_valid_fraction": 0.75,
+    "minimum_valid_count_formula": "ceil(item_count*0.75)",
+    "valid_numeric_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "transport_numeric_strings": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "reject_boolean": true,
+    "valid_value_rule": "Accept integer 0..3 or an exact transport string 0..3; reject booleans, floats, other strings and duplicate IDs.",
+    "missing_reasons": [
+      "unsure",
+      "not_experienced",
+      "no_opportunity",
+      "prefer_not_answer",
+      "not_taught",
+      "skipped",
+      "not_reached",
+      "technical_interruption",
+      "content_help"
+    ],
+    "missing_rule": "Missing is null with a reason. An unanswered presented item is skipped; an unpresented scheduled item is not_reached. Neither becomes zero.",
+    "score_rule": "For each scheduled dimension, if n_valid>=ceil(.75*n_scheduled), mean=sum(valid)/n_valid; otherwise mean=null. Never change scheduled denominator after observing answers.",
+    "helped_response_rule": "Preserve raw_value; set scoring_value=null and scoring_missing_reason=content_help for each item receiving non-neutral content assistance. Compute n_valid from scoring_value only.",
+    "quality_values": {
+      "complete": "all scheduled dimension items answered validly",
+      "limited": "minimum met with one or more missing",
+      "insufficient": "minimum not met"
+    },
+    "response_bands": [
+      {
+        "id": "less_endorsement",
+        "lower_inclusive": 0,
+        "upper_exclusive": 1
+      },
+      {
+        "id": "middle_response_range",
+        "lower_inclusive": 1,
+        "upper_exclusive": 2
+      },
+      {
+        "id": "more_endorsement",
+        "lower_inclusive": 2,
+        "upper_inclusive": 3
+      }
+    ],
+    "band_meaning": "Fixed response-anchor descriptions only; not empirical cutoffs, norms, symptoms, risk tiers or psychological types.",
+    "display_precision": 2,
+    "compare_before_rounding": true,
+    "total_score": "FORBIDDEN",
+    "value_minus_cost": "FORBIDDEN",
+    "tension_reverse_into_motivation": "FORBIDDEN",
+    "uncertainty": {
+      "reliability_estimate": null,
+      "standard_error": null,
+      "confidence_interval": null,
+      "reason": "No local reliability/measurement precision established for this exact original version."
+    },
+    "cross_rater_merge": "Do not average these self reports with parent/teacher observations.",
+    "cross_band_comparison": "Do not compare raw averages as developmental change across different band versions. Show a version transition marker.",
+    "longitudinal": "Same tool/scoring/report and response mode: describe raw difference and dates only, without significance or reliable-change claims. Mode change is flagged.",
+    "optional_items": "Respondents may decline any item. Missingness is reported; no forced completion or completion bonus."
+  },
+  "response_record_contract": {
+    "required_fields": [
+      "item_id",
+      "raw_value",
+      "scoring_value",
+      "missing_reason",
+      "content_help",
+      "presented",
+      "answered_at"
+    ],
+    "raw_value": "integer 0..3 or null; retain original transport value in raw_transport_value when applicable",
+    "scoring_value": "raw_value unless not independently answered; null otherwise",
+    "missing_reason": "null for valid independent answers; one rules.missing_reasons value when scoring_value is null",
+    "content_help": "boolean; true forces scoring_value null and missing_reason content_help",
+    "presented": "boolean, server validated against frozen progress",
+    "answered_at": "server receipt timestamp or null for unanswered item",
+    "submitted_item_universe": "Exactly frozen scheduled IDs, one record per item; unknown or duplicate IDs rejected; server fills missing unsubmitted scheduled items with a recorded reason."
+  },
+  "instruments": [
+    {
+      "tool_key": "math_student_experience_p1_zh_cn",
+      "tool_version": "1.0.0",
+      "content_version": "1.0.0",
+      "scoring_version": "1.0.0",
+      "report_version": "1.0.0",
+      "band": "P1",
+      "respondent": "STUDENT_SELF",
+      "subject": "STUDENT",
+      "module": "experience",
+      "name": "数学学习体验自评（小学一至二年级）",
+      "locale": "zh-CN",
+      "status": "DRAFT",
+      "scientific_maturity": "PILOT",
+      "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+      "response_set_id": "experience_4",
+      "timeframe": "previous_14_days",
+      "instructions": "请想一想最近两周的数学课、作业和数学活动。这里没有正确答案，也不会影响成绩。听到一句话后，选最像自己的一项。没有遇到过、不知道或不想回答，都可以选下面对应的选项。",
+      "estimated_minutes": [
+        4,
+        5
+      ],
+      "layout": {
+        "items_per_screen": 1,
+        "fixed_item_order": true,
+        "fixed_option_order": true,
+        "back_navigation": true,
+        "resume_same_version": true,
+        "timer_display": false,
+        "show_score_during_answering": false
+      },
+      "administration_modes": [
+        "independent",
+        "neutral_read_aloud"
+      ],
+      "items": [
+        {
+          "item_id": "MSE-P1-INTEREST-01",
+          "position": 1,
+          "dimension_id": "interest",
+          "text": "数学课上，我想看看今天会学什么。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P1-INTEREST-02",
+          "position": 2,
+          "dimension_id": "interest",
+          "text": "遇到和数或图形有关的小问题，我想试一试。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P1-INTEREST-03",
+          "position": 3,
+          "dimension_id": "interest",
+          "text": "做数学活动时，我觉得有意思。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P1-EFFICACY-01",
+          "position": 4,
+          "dimension_id": "efficacy",
+          "text": "用学过的办法，我有把握数清一小组物品有几个。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-P1-EFFICACY-02",
+          "position": 5,
+          "dimension_id": "efficacy",
+          "text": "看一道学过的加减小题，我有把握找到计算的办法。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-P1-EFFICACY-03",
+          "position": 6,
+          "dimension_id": "efficacy",
+          "text": "用物品或画图，我有把握讲清一道学过的小题是怎样做的。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-P1-VALUE-01",
+          "position": 7,
+          "dimension_id": "value",
+          "text": "数一数、算一算，能帮我解决生活中的小事情。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P1-VALUE-02",
+          "position": 8,
+          "dimension_id": "value",
+          "text": "学会新的数学本领，对我有用。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P1-BURDEN-01",
+          "position": 9,
+          "dimension_id": "burden",
+          "text": "做数学作业以后，我没有多少时间做自己想做的事。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P1-BURDEN-02",
+          "position": 10,
+          "dimension_id": "burden",
+          "text": "做完数学任务以后，我觉得很累。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P1-TENSION-01",
+          "position": 11,
+          "dimension_id": "tension",
+          "text": "准备回答数学问题时，我会紧张。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P1-TENSION-02",
+          "position": 12,
+          "dimension_id": "tension",
+          "text": "别人看着我做数学题时，我会担心做错。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "interest",
+          "report_dimension_id": "math.student.interest",
+          "label": "数学兴趣",
+          "definition": "学生对当前数学活动及探索过程的主观兴趣；不等同于学习价值、成绩或实际学习时长。",
+          "items": [
+            "MSE-P1-INTEREST-01",
+            "MSE-P1-INTEREST-02",
+            "MSE-P1-INTEREST-03"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学兴趣",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你对这些兴趣描述的平均认同较少。这可以帮助我们找到哪些数学活动更能吸引你。",
+            "middle_response_range": "你的回答落在这些兴趣描述的中间范围。不同活动可能有不同感受，可以看看具体题目的差别。",
+            "more_endorsement": "你对这些兴趣描述的平均认同较多。可以继续选择一个想弄清的问题，观察兴趣能否支持实际探索。",
+            "insufficient": "数学兴趣的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "选一个你喜欢的数数或图形小游戏，玩完说说哪里有意思。",
+              "从今天学过的内容里选一个小问题，请老师或家长陪你试一试。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "efficacy",
+          "report_dimension_id": "math.student.efficacy",
+          "label": "任务自我效能",
+          "definition": "学生对本层已学具体数学任务的成功把握；不等同于实际能力，不用于预测天赋。四类任务并非同一难度。",
+          "items": [
+            "MSE-P1-EFFICACY-01",
+            "MSE-P1-EFFICACY-02",
+            "MSE-P1-EFFICACY-03"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "任务自我效能",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你对这些已经学过的数学任务把握较少。先确认哪些内容学过，再用一小步独立尝试找到可用的支持。",
+            "middle_response_range": "你对这些任务的把握处在回答范围的中间。不同任务的把握可能不同，需要与对应的实际作答分别对照。",
+            "more_endorsement": "你对这些已学任务的把握较多。可以用独立完成和说明理由来核对这种把握。",
+            "insufficient": "任务自我效能的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "先选一道学过的小题，试着自己做；卡住时指出需要帮助的一步。",
+              "做完后用物品或画图说明一次，看看与开始时的把握是否一致。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "value",
+          "report_dimension_id": "math.student.value",
+          "label": "数学学习价值",
+          "definition": "学生认为理解和运用数学对自己有意义、有用途的程度；不将价值直接解释成兴趣或自主选择。",
+          "items": [
+            "MSE-P1-VALUE-01",
+            "MSE-P1-VALUE-02"
+          ],
+          "minimum_answered": 2,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学学习价值",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些数学用途和意义的平均认同较少。可以从一个与你有关的小问题开始讨论。",
+            "middle_response_range": "你对这些用途和意义的回答处在中间范围。可以分清哪些方面有意义、哪些还没有联系。",
+            "more_endorsement": "你对这些数学用途和意义的平均认同较多。这不直接代表你喜欢所有内容或愿意投入任何时长。",
+            "insufficient": "数学学习价值的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "选一件真实小事，例如分东西或看时间，试试数学能帮什么忙。",
+              "完成后用一句话说：这次数学帮我弄清了什么。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "burden",
+          "report_dimension_id": "math.student.burden",
+          "label": "时间与精力负担",
+          "definition": "当前数学学习在时间、精力及与其他活动取舍上的主观负担；不覆盖全部成本理论，也不与价值相减。",
+          "items": [
+            "MSE-P1-BURDEN-01",
+            "MSE-P1-BURDEN-02"
+          ],
+          "minimum_answered": 2,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "时间与精力负担",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些时间与精力负担描述的平均认同较少。这只描述本次填写的两周体验。",
+            "middle_response_range": "你对这些负担描述有一定认同。可以分别查看时间安排、精力消耗和活动取舍。",
+            "more_endorsement": "你对这些时间与精力负担描述的平均认同较多。建议先具体了解哪项要求最难兼顾，再商量一个可调整的安排。",
+            "insufficient": "时间与精力负担的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "和成人一起看看一次作业花在哪里，只选一个可以减少重复的地方。",
+              "在开始前商量一个小段任务和休息位置，到约定位置就一起查看。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "tension",
+          "report_dimension_id": "math.student.tension",
+          "label": "数学学习情境紧张",
+          "definition": "数学回答、测验、卡住或限时等情境下的自述紧张和担心；教育体验指标，不是焦虑障碍诊断或AMAS替代版本。",
+          "items": [
+            "MSE-P1-TENSION-01",
+            "MSE-P1-TENSION-02"
+          ],
+          "minimum_answered": 2,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学学习情境紧张",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些数学情境中的紧张描述的平均认同较少；这不代表每次都很轻松。",
+            "middle_response_range": "你对这些紧张描述有一定认同。可以找出更容易紧张的具体情境和有帮助的支持。",
+            "more_endorsement": "你对这些数学情境中的紧张描述的平均认同较多。先选择一个较安心、负担较小的方式继续学习，并和信任的成人说明需要。",
+            "insufficient": "数学学习情境紧张的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "紧张时可以先指一指或写下来，再决定是否说给别人听。",
+              "告诉老师或家长哪一小步想先得到提示，从这一步开始。"
+            ]
+          }
+        }
+      ],
+      "dimension_map": {
+        "interest": [
+          "MSE-P1-INTEREST-01",
+          "MSE-P1-INTEREST-02",
+          "MSE-P1-INTEREST-03"
+        ],
+        "efficacy": [
+          "MSE-P1-EFFICACY-01",
+          "MSE-P1-EFFICACY-02",
+          "MSE-P1-EFFICACY-03"
+        ],
+        "value": [
+          "MSE-P1-VALUE-01",
+          "MSE-P1-VALUE-02"
+        ],
+        "burden": [
+          "MSE-P1-BURDEN-01",
+          "MSE-P1-BURDEN-02"
+        ],
+        "tension": [
+          "MSE-P1-TENSION-01",
+          "MSE-P1-TENSION-02"
+        ]
+      },
+      "total_score": null,
+      "construct_equivalence_across_bands": "NOT_ESTABLISHED",
+      "substitution_policy": "whole_exact_instrument_only_no_item_splicing_no_score_equating"
+    },
+    {
+      "tool_key": "math_student_action_p1_zh_cn",
+      "tool_version": "1.0.0",
+      "content_version": "1.0.0",
+      "scoring_version": "1.0.0",
+      "report_version": "1.0.0",
+      "band": "P1",
+      "respondent": "STUDENT_SELF",
+      "subject": "STUDENT",
+      "module": "action",
+      "name": "数学学习行动自评（小学一至二年级）",
+      "locale": "zh-CN",
+      "status": "DRAFT",
+      "scientific_maturity": "PILOT",
+      "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+      "response_set_id": "frequency_4",
+      "timeframe": "previous_14_days",
+      "instructions": "请想一想最近两周，当你有机会做数学活动时，自己是不是这样做。这里问的是做过多少次，不是应该怎样做。没有机会、不知道或不想回答，都可以选下面对应的选项。",
+      "estimated_minutes": [
+        3,
+        4
+      ],
+      "layout": {
+        "items_per_screen": 1,
+        "fixed_item_order": true,
+        "fixed_option_order": true,
+        "back_navigation": true,
+        "resume_same_version": true,
+        "timer_display": false,
+        "show_score_during_answering": false
+      },
+      "administration_modes": [
+        "independent",
+        "neutral_read_aloud"
+      ],
+      "items": [
+        {
+          "item_id": "MSA-P1-STRATEGY-01",
+          "position": 1,
+          "dimension_id": "strategy",
+          "text": "一道数学题不明白时，我会用物品摆一摆或画一画。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P1-STRATEGY-02",
+          "position": 2,
+          "dimension_id": "strategy",
+          "text": "学新的数学做法时，我会想它和以前学的有什么联系。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P1-MONITORING-01",
+          "position": 3,
+          "dimension_id": "monitoring",
+          "text": "做完一道数学题，我会再看看答案和题目是否对得上。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P1-MONITORING-02",
+          "position": 4,
+          "dimension_id": "monitoring",
+          "text": "我会把自己还没弄明白的地方指出来。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P1-ERROR_HELP-01",
+          "position": 5,
+          "dimension_id": "error_help",
+          "text": "知道数学题做错后，我会再看看是哪一步出了问题。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P1-ERROR_HELP-02",
+          "position": 6,
+          "dimension_id": "error_help",
+          "text": "数学题想过还是不会时，我会告诉别人自己卡在哪里。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P1-AUTONOMY-01",
+          "position": 7,
+          "dimension_id": "autonomy",
+          "text": "开始数学任务时，我会自己选定先做哪一小步。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P1-AUTONOMY-02",
+          "position": 8,
+          "dimension_id": "autonomy",
+          "text": "没有人提醒时，我也会接着做自己已经开始的数学任务。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "strategy",
+          "report_dimension_id": "math.student.strategy",
+          "label": "概念联系与表征策略",
+          "definition": "过去两周自述使用联系旧知、转换表征、比较方法、迁移结构的行为频率；不等同于已经掌握这些方法。",
+          "items": [
+            "MSA-P1-STRATEGY-01",
+            "MSA-P1-STRATEGY-02"
+          ],
+          "minimum_answered": 2,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "概念联系与表征策略",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少使用这些学习办法。可以先选一种，在一类已经学过的问题上尝试。",
+            "middle_response_range": "你报告有时使用这些办法。看看哪些情境中好用，再决定何时主动使用。",
+            "more_endorsement": "你报告较常使用这些办法。可以保留一个实际例子，核对它是否帮助自己更好地理解。",
+            "insufficient": "概念联系与表征策略的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "选一道学过的题，用物品摆出来或画一个简单图。",
+              "问自己：这道题和以前做过的哪一道有点像？"
+            ]
+          }
+        },
+        {
+          "dimension_id": "monitoring",
+          "report_dimension_id": "math.student.monitoring",
+          "label": "监控与检查",
+          "definition": "过去两周自述明确条件和目标、检查步骤及依据独立表现判断掌握的行为频率。",
+          "items": [
+            "MSA-P1-MONITORING-01",
+            "MSA-P1-MONITORING-02"
+          ],
+          "minimum_answered": 2,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "监控与检查",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少进行这些检查。可以把检查拆成一个具体、容易完成的小动作。",
+            "middle_response_range": "你报告有时进行这些检查。可以辨认自己常检查什么、容易漏掉什么。",
+            "more_endorsement": "你报告较常进行这些检查。可以用实际作答核对检查是否发现了问题，而不只记录检查次数。",
+            "insufficient": "监控与检查的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "做完题后再看一遍：题目问的和我的答案是一回事吗？",
+              "用两种记号分别标出会做的地方和想请教的地方。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "error_help",
+          "report_dimension_id": "math.student.error_help",
+          "label": "错误修正与求助",
+          "definition": "过去两周自述定位错误、使用反馈、提出具体求助和提示后独立再做的行为频率。",
+          "items": [
+            "MSA-P1-ERROR_HELP-01",
+            "MSA-P1-ERROR_HELP-02"
+          ],
+          "minimum_answered": 2,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "错误修正与求助",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少采取这些修正或求助行动。先选一道题，和支持你的人一起找出需要帮助的具体位置。",
+            "middle_response_range": "你报告有时采用这些修正或求助行动。可以比较什么样的提示更有助于自己继续做。",
+            "more_endorsement": "你报告较常采用这些修正或求助行动。可以关注得到帮助后是否能独立完成新的相关问题。",
+            "insufficient": "错误修正与求助的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "挑一道错题，指给成人看自己从哪一步开始不明白。",
+              "听一个小提示后再自己做一次，不需要立即做很多题。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "autonomy",
+          "report_dimension_id": "math.student.autonomy",
+          "label": "自主投入",
+          "definition": "在实际可选择的范围内，自述确定目标、选择任务和调整行动的行为频率；不等同于不需要支持。",
+          "items": [
+            "MSA-P1-AUTONOMY-01",
+            "MSA-P1-AUTONOMY-02"
+          ],
+          "minimum_answered": 2,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "自主投入",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少自己安排这些行动。先提供一个很小的选择机会，再观察是否方便执行。",
+            "middle_response_range": "你报告有时自主安排这些行动。可以明确哪些选择由自己决定、哪些需要协商。",
+            "more_endorsement": "你报告较常自主安排这些行动。可以继续根据理解情况、任务要求和精力调整，而不追求做得越多越好。",
+            "insufficient": "自主投入的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "从两个合适的小任务中选一个，先说清第一步。",
+              "完成小任务后，自己选一次检查或短暂休息，并告诉成人。"
+            ]
+          }
+        }
+      ],
+      "dimension_map": {
+        "strategy": [
+          "MSA-P1-STRATEGY-01",
+          "MSA-P1-STRATEGY-02"
+        ],
+        "monitoring": [
+          "MSA-P1-MONITORING-01",
+          "MSA-P1-MONITORING-02"
+        ],
+        "error_help": [
+          "MSA-P1-ERROR_HELP-01",
+          "MSA-P1-ERROR_HELP-02"
+        ],
+        "autonomy": [
+          "MSA-P1-AUTONOMY-01",
+          "MSA-P1-AUTONOMY-02"
+        ]
+      },
+      "total_score": null,
+      "construct_equivalence_across_bands": "NOT_ESTABLISHED",
+      "substitution_policy": "whole_exact_instrument_only_no_item_splicing_no_score_equating"
+    },
+    {
+      "tool_key": "math_student_experience_p2_zh_cn",
+      "tool_version": "1.0.0",
+      "content_version": "1.0.0",
+      "scoring_version": "1.0.0",
+      "report_version": "1.0.0",
+      "band": "P2",
+      "respondent": "STUDENT_SELF",
+      "subject": "STUDENT",
+      "module": "experience",
+      "name": "数学学习体验自评（小学三至四年级）",
+      "locale": "zh-CN",
+      "status": "DRAFT",
+      "scientific_maturity": "PILOT",
+      "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+      "response_set_id": "experience_4",
+      "timeframe": "previous_14_days",
+      "instructions": "请只回想最近两周的数学课、数学作业和相关学习活动，判断每句话有多像自己的实际体验。没有标准答案，也不会影响课程成绩。未遇到这种情况、无法判断或暂时不想回答时，请选择对应选项。",
+      "estimated_minutes": [
+        5,
+        6
+      ],
+      "layout": {
+        "items_per_screen": 4,
+        "fixed_item_order": true,
+        "fixed_option_order": true,
+        "back_navigation": true,
+        "resume_same_version": true,
+        "timer_display": false,
+        "show_score_during_answering": false
+      },
+      "administration_modes": [
+        "independent",
+        "neutral_read_aloud"
+      ],
+      "items": [
+        {
+          "item_id": "MSE-P2-INTEREST-01",
+          "position": 1,
+          "dimension_id": "interest",
+          "text": "学数学时，我想知道一个做法为什么能得到答案。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-INTEREST-02",
+          "position": 2,
+          "dimension_id": "interest",
+          "text": "遇到新的数、图形或规律，我愿意看看它们有什么特点。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-INTEREST-03",
+          "position": 3,
+          "dimension_id": "interest",
+          "text": "一道数学题有不同做法时，我觉得探索这些做法有意思。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-INTEREST-04",
+          "position": 4,
+          "dimension_id": "interest",
+          "text": "做和数学有关的活动时，我能找到让我感兴趣的地方。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-EFFICACY-01",
+          "position": 5,
+          "dimension_id": "efficacy",
+          "text": "对于课堂上学过的整数计算，我有把握选出合适的计算办法。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-P2-EFFICACY-02",
+          "position": 6,
+          "dimension_id": "efficacy",
+          "text": "对于学过的应用题，我有把握找出需要用到的数量。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-P2-EFFICACY-03",
+          "position": 7,
+          "dimension_id": "efficacy",
+          "text": "遇到学过的图形问题，我有把握用图或实物说明自己的想法。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-P2-EFFICACY-04",
+          "position": 8,
+          "dimension_id": "efficacy",
+          "text": "用学过的方法，我有把握解释一道基础题为什么这样做。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-P2-VALUE-01",
+          "position": 9,
+          "dimension_id": "value",
+          "text": "学会数学能帮助我把一些生活事情弄清楚。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-VALUE-02",
+          "position": 10,
+          "dimension_id": "value",
+          "text": "用数学解释一个问题，会让我觉得这件事做得有意义。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-VALUE-03",
+          "position": 11,
+          "dimension_id": "value",
+          "text": "我重视自己能不能真正理解数学课的内容。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-VALUE-04",
+          "position": 12,
+          "dimension_id": "value",
+          "text": "现在学的数学，能为我以后想学的内容作准备。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-BURDEN-01",
+          "position": 13,
+          "dimension_id": "burden",
+          "text": "数学任务占去了我想用来做其他事情的时间。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-BURDEN-02",
+          "position": 14,
+          "dimension_id": "burden",
+          "text": "为了完成数学任务，我需要一直用力思考，觉得消耗很大。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-BURDEN-03",
+          "position": 15,
+          "dimension_id": "burden",
+          "text": "数学任务完成后，我常觉得没有精力再做其他学习活动。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-BURDEN-04",
+          "position": 16,
+          "dimension_id": "burden",
+          "text": "完成数学任务和安排休息时，我觉得两边很难兼顾。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-TENSION-01",
+          "position": 17,
+          "dimension_id": "tension",
+          "text": "数学课上快轮到我回答时，我会感到紧张。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-TENSION-02",
+          "position": 18,
+          "dimension_id": "tension",
+          "text": "开始一份数学测验前，我会担心自己做不好。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-TENSION-03",
+          "position": 19,
+          "dimension_id": "tension",
+          "text": "做数学题遇到卡住的地方时，我会担心得难以继续想。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P2-TENSION-04",
+          "position": 20,
+          "dimension_id": "tension",
+          "text": "当别人等着我的数学答案时，我会担心出错。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "interest",
+          "report_dimension_id": "math.student.interest",
+          "label": "数学兴趣",
+          "definition": "学生对当前数学活动及探索过程的主观兴趣；不等同于学习价值、成绩或实际学习时长。",
+          "items": [
+            "MSE-P2-INTEREST-01",
+            "MSE-P2-INTEREST-02",
+            "MSE-P2-INTEREST-03",
+            "MSE-P2-INTEREST-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学兴趣",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你对这些兴趣描述的平均认同较少。这可以帮助我们找到哪些数学活动更能吸引你。",
+            "middle_response_range": "你的回答落在这些兴趣描述的中间范围。不同活动可能有不同感受，可以看看具体题目的差别。",
+            "more_endorsement": "你对这些兴趣描述的平均认同较多。可以继续选择一个想弄清的问题，观察兴趣能否支持实际探索。",
+            "insufficient": "数学兴趣的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "选一种你较喜欢的数学活动，记录其中一个想追问的问题。",
+              "把本周学过的一道题变换一个条件，看看会发生什么。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "efficacy",
+          "report_dimension_id": "math.student.efficacy",
+          "label": "任务自我效能",
+          "definition": "学生对本层已学具体数学任务的成功把握；不等同于实际能力，不用于预测天赋。四类任务并非同一难度。",
+          "items": [
+            "MSE-P2-EFFICACY-01",
+            "MSE-P2-EFFICACY-02",
+            "MSE-P2-EFFICACY-03",
+            "MSE-P2-EFFICACY-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "任务自我效能",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你对这些已经学过的数学任务把握较少。先确认哪些内容学过，再用一小步独立尝试找到可用的支持。",
+            "middle_response_range": "你对这些任务的把握处在回答范围的中间。不同任务的把握可能不同，需要与对应的实际作答分别对照。",
+            "more_endorsement": "你对这些已学任务的把握较多。可以用独立完成和说明理由来核对这种把握。",
+            "insufficient": "任务自我效能的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "先预测自己能完成哪一步，再独立做一题核对。",
+              "把一个没把握的已学问题拆成两步，先完成能做的一步。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "value",
+          "report_dimension_id": "math.student.value",
+          "label": "数学学习价值",
+          "definition": "学生认为理解和运用数学对自己有意义、有用途的程度；不将价值直接解释成兴趣或自主选择。",
+          "items": [
+            "MSE-P2-VALUE-01",
+            "MSE-P2-VALUE-02",
+            "MSE-P2-VALUE-03",
+            "MSE-P2-VALUE-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学学习价值",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些数学用途和意义的平均认同较少。可以从一个与你有关的小问题开始讨论。",
+            "middle_response_range": "你对这些用途和意义的回答处在中间范围。可以分清哪些方面有意义、哪些还没有联系。",
+            "more_endorsement": "你对这些数学用途和意义的平均认同较多。这不直接代表你喜欢所有内容或愿意投入任何时长。",
+            "insufficient": "数学学习价值的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "用最近学的数学解决一件生活小事，例如比较用量或安排时间。",
+              "向同伴说明数学在这件事中提供了什么帮助。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "burden",
+          "report_dimension_id": "math.student.burden",
+          "label": "时间与精力负担",
+          "definition": "当前数学学习在时间、精力及与其他活动取舍上的主观负担；不覆盖全部成本理论，也不与价值相减。",
+          "items": [
+            "MSE-P2-BURDEN-01",
+            "MSE-P2-BURDEN-02",
+            "MSE-P2-BURDEN-03",
+            "MSE-P2-BURDEN-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "时间与精力负担",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些时间与精力负担描述的平均认同较少。这只描述本次填写的两周体验。",
+            "middle_response_range": "你对这些负担描述有一定认同。可以分别查看时间安排、精力消耗和活动取舍。",
+            "more_endorsement": "你对这些时间与精力负担描述的平均认同较多。建议先具体了解哪项要求最难兼顾，再商量一个可调整的安排。",
+            "insufficient": "时间与精力负担的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "记录一次数学任务的开始、结束和卡住位置，与成人商量减少哪种重复。",
+              "先确定一小段学习和休息安排，第二天根据实际体验调整。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "tension",
+          "report_dimension_id": "math.student.tension",
+          "label": "数学学习情境紧张",
+          "definition": "数学回答、测验、卡住或限时等情境下的自述紧张和担心；教育体验指标，不是焦虑障碍诊断或AMAS替代版本。",
+          "items": [
+            "MSE-P2-TENSION-01",
+            "MSE-P2-TENSION-02",
+            "MSE-P2-TENSION-03",
+            "MSE-P2-TENSION-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学学习情境紧张",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些数学情境中的紧张描述的平均认同较少；这不代表每次都很轻松。",
+            "middle_response_range": "你对这些紧张描述有一定认同。可以找出更容易紧张的具体情境和有帮助的支持。",
+            "more_endorsement": "你对这些数学情境中的紧张描述的平均认同较多。先选择一个较安心、负担较小的方式继续学习，并和信任的成人说明需要。",
+            "insufficient": "数学学习情境紧张的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "选一个容易紧张的情境，向老师说明希望多一点思考时间或先写后说。",
+              "从一道熟悉且负担较小的题开始，完成后再决定下一步。"
+            ]
+          }
+        }
+      ],
+      "dimension_map": {
+        "interest": [
+          "MSE-P2-INTEREST-01",
+          "MSE-P2-INTEREST-02",
+          "MSE-P2-INTEREST-03",
+          "MSE-P2-INTEREST-04"
+        ],
+        "efficacy": [
+          "MSE-P2-EFFICACY-01",
+          "MSE-P2-EFFICACY-02",
+          "MSE-P2-EFFICACY-03",
+          "MSE-P2-EFFICACY-04"
+        ],
+        "value": [
+          "MSE-P2-VALUE-01",
+          "MSE-P2-VALUE-02",
+          "MSE-P2-VALUE-03",
+          "MSE-P2-VALUE-04"
+        ],
+        "burden": [
+          "MSE-P2-BURDEN-01",
+          "MSE-P2-BURDEN-02",
+          "MSE-P2-BURDEN-03",
+          "MSE-P2-BURDEN-04"
+        ],
+        "tension": [
+          "MSE-P2-TENSION-01",
+          "MSE-P2-TENSION-02",
+          "MSE-P2-TENSION-03",
+          "MSE-P2-TENSION-04"
+        ]
+      },
+      "total_score": null,
+      "construct_equivalence_across_bands": "NOT_ESTABLISHED",
+      "substitution_policy": "whole_exact_instrument_only_no_item_splicing_no_score_equating"
+    },
+    {
+      "tool_key": "math_student_action_p2_zh_cn",
+      "tool_version": "1.0.0",
+      "content_version": "1.0.0",
+      "scoring_version": "1.0.0",
+      "report_version": "1.0.0",
+      "band": "P2",
+      "respondent": "STUDENT_SELF",
+      "subject": "STUDENT",
+      "module": "action",
+      "name": "数学学习行动自评（小学三至四年级）",
+      "locale": "zh-CN",
+      "status": "DRAFT",
+      "scientific_maturity": "PILOT",
+      "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+      "response_set_id": "frequency_4",
+      "timeframe": "previous_14_days",
+      "instructions": "请回想最近两周，在确实有机会采取某项行动时，你这样做的频率。请报告实际行动，不按理想做法选择；没有这种机会、无法判断或暂时不想回答时，请选择对应选项。",
+      "estimated_minutes": [
+        4,
+        5
+      ],
+      "layout": {
+        "items_per_screen": 4,
+        "fixed_item_order": true,
+        "fixed_option_order": true,
+        "back_navigation": true,
+        "resume_same_version": true,
+        "timer_display": false,
+        "show_score_during_answering": false
+      },
+      "administration_modes": [
+        "independent",
+        "neutral_read_aloud"
+      ],
+      "items": [
+        {
+          "item_id": "MSA-P2-STRATEGY-01",
+          "position": 1,
+          "dimension_id": "strategy",
+          "text": "遇到不容易理解的数学题时，我会用图、物品或举例帮助理解。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-STRATEGY-02",
+          "position": 2,
+          "dimension_id": "strategy",
+          "text": "学习新数学方法时，我会找它和已学内容的联系。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-STRATEGY-03",
+          "position": 3,
+          "dimension_id": "strategy",
+          "text": "一道题有不同做法时，我会比较它们各自在做什么。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-STRATEGY-04",
+          "position": 4,
+          "dimension_id": "strategy",
+          "text": "学过一个数学办法后，我会试着把它用到换了说法的问题中。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-MONITORING-01",
+          "position": 5,
+          "dimension_id": "monitoring",
+          "text": "做题前，我会确认题目到底要我求什么。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-MONITORING-02",
+          "position": 6,
+          "dimension_id": "monitoring",
+          "text": "做题过程中，我会检查自己用到的条件是不是合适。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-MONITORING-03",
+          "position": 7,
+          "dimension_id": "monitoring",
+          "text": "得到答案后，我会看看它是否符合题目的意思。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-MONITORING-04",
+          "position": 8,
+          "dimension_id": "monitoring",
+          "text": "一段学习结束时，我会说出自己已经会了什么、哪里还不清楚。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-ERROR_HELP-01",
+          "position": 9,
+          "dimension_id": "error_help",
+          "text": "发现数学题做错后，我会找到最先出现问题的一步。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-ERROR_HELP-02",
+          "position": 10,
+          "dimension_id": "error_help",
+          "text": "看过讲解后，我会重新自己做一次相关的小题。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-ERROR_HELP-03",
+          "position": 11,
+          "dimension_id": "error_help",
+          "text": "向别人求助时，我会说明已经试过什么、卡在哪里。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-ERROR_HELP-04",
+          "position": 12,
+          "dimension_id": "error_help",
+          "text": "得到提示后，我会自己完成后面的思考或计算。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-AUTONOMY-01",
+          "position": 13,
+          "dimension_id": "autonomy",
+          "text": "开始数学学习时，我会先给自己定一个具体的小目标。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-AUTONOMY-02",
+          "position": 14,
+          "dimension_id": "autonomy",
+          "text": "在允许自己选择时，我会挑一个想弄明白的数学问题。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-AUTONOMY-03",
+          "position": 15,
+          "dimension_id": "autonomy",
+          "text": "数学任务中断后，我会自己找到位置继续做。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P2-AUTONOMY-04",
+          "position": 16,
+          "dimension_id": "autonomy",
+          "text": "一项数学任务做完后，我会自己决定是否还要检查或再练一题。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "strategy",
+          "report_dimension_id": "math.student.strategy",
+          "label": "概念联系与表征策略",
+          "definition": "过去两周自述使用联系旧知、转换表征、比较方法、迁移结构的行为频率；不等同于已经掌握这些方法。",
+          "items": [
+            "MSA-P2-STRATEGY-01",
+            "MSA-P2-STRATEGY-02",
+            "MSA-P2-STRATEGY-03",
+            "MSA-P2-STRATEGY-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "概念联系与表征策略",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少使用这些学习办法。可以先选一种，在一类已经学过的问题上尝试。",
+            "middle_response_range": "你报告有时使用这些办法。看看哪些情境中好用，再决定何时主动使用。",
+            "more_endorsement": "你报告较常使用这些办法。可以保留一个实际例子，核对它是否帮助自己更好地理解。",
+            "insufficient": "概念联系与表征策略的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "把一道应用题画成简单图，再说明图上各部分代表什么。",
+              "比较同一题的两个办法，说出一个相同点和一个不同点。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "monitoring",
+          "report_dimension_id": "math.student.monitoring",
+          "label": "监控与检查",
+          "definition": "过去两周自述明确条件和目标、检查步骤及依据独立表现判断掌握的行为频率。",
+          "items": [
+            "MSA-P2-MONITORING-01",
+            "MSA-P2-MONITORING-02",
+            "MSA-P2-MONITORING-03",
+            "MSA-P2-MONITORING-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "监控与检查",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少进行这些检查。可以把检查拆成一个具体、容易完成的小动作。",
+            "middle_response_range": "你报告有时进行这些检查。可以辨认自己常检查什么、容易漏掉什么。",
+            "more_endorsement": "你报告较常进行这些检查。可以用实际作答核对检查是否发现了问题，而不只记录检查次数。",
+            "insufficient": "监控与检查的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "解题前圈出问题，解题后核对答案是否真正回答它。",
+              "用估一估或重新代入题意的方式检查一题，只记录发现的具体问题。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "error_help",
+          "report_dimension_id": "math.student.error_help",
+          "label": "错误修正与求助",
+          "definition": "过去两周自述定位错误、使用反馈、提出具体求助和提示后独立再做的行为频率。",
+          "items": [
+            "MSA-P2-ERROR_HELP-01",
+            "MSA-P2-ERROR_HELP-02",
+            "MSA-P2-ERROR_HELP-03",
+            "MSA-P2-ERROR_HELP-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "错误修正与求助",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少采取这些修正或求助行动。先选一道题，和支持你的人一起找出需要帮助的具体位置。",
+            "middle_response_range": "你报告有时采用这些修正或求助行动。可以比较什么样的提示更有助于自己继续做。",
+            "more_endorsement": "你报告较常采用这些修正或求助行动。可以关注得到帮助后是否能独立完成新的相关问题。",
+            "insufficient": "错误修正与求助的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "把一次求助写成：我试了什么、哪里卡住、想先知道什么。",
+              "看完一个提示后独立做一题类似题，再说是否仍需要帮助。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "autonomy",
+          "report_dimension_id": "math.student.autonomy",
+          "label": "自主投入",
+          "definition": "在实际可选择的范围内，自述确定目标、选择任务和调整行动的行为频率；不等同于不需要支持。",
+          "items": [
+            "MSA-P2-AUTONOMY-01",
+            "MSA-P2-AUTONOMY-02",
+            "MSA-P2-AUTONOMY-03",
+            "MSA-P2-AUTONOMY-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "自主投入",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少自己安排这些行动。先提供一个很小的选择机会，再观察是否方便执行。",
+            "middle_response_range": "你报告有时自主安排这些行动。可以明确哪些选择由自己决定、哪些需要协商。",
+            "more_endorsement": "你报告较常自主安排这些行动。可以继续根据理解情况、任务要求和精力调整，而不追求做得越多越好。",
+            "insufficient": "自主投入的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "开始前选定一个今天要弄清的小问题。",
+              "结束时自己判断下一步是检查、再试一题还是休息，并说明理由。"
+            ]
+          }
+        }
+      ],
+      "dimension_map": {
+        "strategy": [
+          "MSA-P2-STRATEGY-01",
+          "MSA-P2-STRATEGY-02",
+          "MSA-P2-STRATEGY-03",
+          "MSA-P2-STRATEGY-04"
+        ],
+        "monitoring": [
+          "MSA-P2-MONITORING-01",
+          "MSA-P2-MONITORING-02",
+          "MSA-P2-MONITORING-03",
+          "MSA-P2-MONITORING-04"
+        ],
+        "error_help": [
+          "MSA-P2-ERROR_HELP-01",
+          "MSA-P2-ERROR_HELP-02",
+          "MSA-P2-ERROR_HELP-03",
+          "MSA-P2-ERROR_HELP-04"
+        ],
+        "autonomy": [
+          "MSA-P2-AUTONOMY-01",
+          "MSA-P2-AUTONOMY-02",
+          "MSA-P2-AUTONOMY-03",
+          "MSA-P2-AUTONOMY-04"
+        ]
+      },
+      "total_score": null,
+      "construct_equivalence_across_bands": "NOT_ESTABLISHED",
+      "substitution_policy": "whole_exact_instrument_only_no_item_splicing_no_score_equating"
+    },
+    {
+      "tool_key": "math_student_experience_p3_zh_cn",
+      "tool_version": "1.0.0",
+      "content_version": "1.0.0",
+      "scoring_version": "1.0.0",
+      "report_version": "1.0.0",
+      "band": "P3",
+      "respondent": "STUDENT_SELF",
+      "subject": "STUDENT",
+      "module": "experience",
+      "name": "数学学习体验自评（小学五至六年级）",
+      "locale": "zh-CN",
+      "status": "DRAFT",
+      "scientific_maturity": "PILOT",
+      "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+      "response_set_id": "experience_4",
+      "timeframe": "previous_14_days",
+      "instructions": "请只回想最近两周的数学课、数学作业和相关学习活动，判断每句话有多像自己的实际体验。没有标准答案，也不会影响课程成绩。未遇到这种情况、无法判断或暂时不想回答时，请选择对应选项。",
+      "estimated_minutes": [
+        4,
+        5
+      ],
+      "layout": {
+        "items_per_screen": 4,
+        "fixed_item_order": true,
+        "fixed_option_order": true,
+        "back_navigation": true,
+        "resume_same_version": true,
+        "timer_display": false,
+        "show_score_during_answering": false
+      },
+      "administration_modes": [
+        "independent",
+        "neutral_read_aloud"
+      ],
+      "items": [
+        {
+          "item_id": "MSE-P3-INTEREST-01",
+          "position": 1,
+          "dimension_id": "interest",
+          "text": "数学课出现新的关系或规律时，我想继续弄明白。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-INTEREST-02",
+          "position": 2,
+          "dimension_id": "interest",
+          "text": "比较一道题的不同解法，会让我觉得有意思。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-INTEREST-03",
+          "position": 3,
+          "dimension_id": "interest",
+          "text": "看到数学知识可以解释一个现象时，我会产生继续探索的兴趣。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-INTEREST-04",
+          "position": 4,
+          "dimension_id": "interest",
+          "text": "我能在数学学习中找到自己愿意主动了解的内容。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-EFFICACY-01",
+          "position": 5,
+          "dimension_id": "efficacy",
+          "text": "对于已经学过的数与运算，我有把握选择适合题目的计算方法。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-P3-EFFICACY-02",
+          "position": 6,
+          "dimension_id": "efficacy",
+          "text": "对于已经学过的应用问题，我有把握找出数量之间的关系。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-P3-EFFICACY-03",
+          "position": 7,
+          "dimension_id": "efficacy",
+          "text": "对于已经学过的图形问题，我有把握用图示帮助自己说明理由。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-P3-EFFICACY-04",
+          "position": 8,
+          "dimension_id": "efficacy",
+          "text": "遇到同一知识的不同表达，我有把握用学过的方法解释它们的联系。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-P3-VALUE-01",
+          "position": 9,
+          "dimension_id": "value",
+          "text": "数学能帮助我对生活中的信息作出更清楚的判断。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-VALUE-02",
+          "position": 10,
+          "dimension_id": "value",
+          "text": "学会说明一道数学题的理由，对我来说有意义。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-VALUE-03",
+          "position": 11,
+          "dimension_id": "value",
+          "text": "我重视自己能不能把数学知识理解透。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-VALUE-04",
+          "position": 12,
+          "dimension_id": "value",
+          "text": "现在打好的数学基础，能支持我以后想学的内容。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-BURDEN-01",
+          "position": 13,
+          "dimension_id": "burden",
+          "text": "完成数学学习任务，会挤占我想用于其他活动的时间。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-BURDEN-02",
+          "position": 14,
+          "dimension_id": "burden",
+          "text": "为了跟上数学学习，我觉得需要付出很多精力。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-BURDEN-03",
+          "position": 15,
+          "dimension_id": "burden",
+          "text": "数学学习之后，我觉得剩下的精力不足以处理其他任务。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-BURDEN-04",
+          "position": 16,
+          "dimension_id": "burden",
+          "text": "在数学学习、其他功课和休息之间，我觉得很难安排得合适。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-TENSION-01",
+          "position": 17,
+          "dimension_id": "tension",
+          "text": "需要当众解释数学思路时，我会感到紧张。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-TENSION-02",
+          "position": 18,
+          "dimension_id": "tension",
+          "text": "开始数学测验前，我会担心自己发挥不好。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-TENSION-03",
+          "position": 19,
+          "dimension_id": "tension",
+          "text": "数学题暂时没有思路时，我会担心得难以继续分析。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-P3-TENSION-04",
+          "position": 20,
+          "dimension_id": "tension",
+          "text": "别人催我给出数学答案时，我会明显感到紧张。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "interest",
+          "report_dimension_id": "math.student.interest",
+          "label": "数学兴趣",
+          "definition": "学生对当前数学活动及探索过程的主观兴趣；不等同于学习价值、成绩或实际学习时长。",
+          "items": [
+            "MSE-P3-INTEREST-01",
+            "MSE-P3-INTEREST-02",
+            "MSE-P3-INTEREST-03",
+            "MSE-P3-INTEREST-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学兴趣",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你对这些兴趣描述的平均认同较少。这可以帮助我们找到哪些数学活动更能吸引你。",
+            "middle_response_range": "你的回答落在这些兴趣描述的中间范围。不同活动可能有不同感受，可以看看具体题目的差别。",
+            "more_endorsement": "你对这些兴趣描述的平均认同较多。可以继续选择一个想弄清的问题，观察兴趣能否支持实际探索。",
+            "insufficient": "数学兴趣的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "从课堂内容中选一个关系或规律，写下想继续探索的问题。",
+              "试着改变一道题的表示或条件，和同伴讨论哪些关系没有变。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "efficacy",
+          "report_dimension_id": "math.student.efficacy",
+          "label": "任务自我效能",
+          "definition": "学生对本层已学具体数学任务的成功把握；不等同于实际能力，不用于预测天赋。四类任务并非同一难度。",
+          "items": [
+            "MSE-P3-EFFICACY-01",
+            "MSE-P3-EFFICACY-02",
+            "MSE-P3-EFFICACY-03",
+            "MSE-P3-EFFICACY-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "任务自我效能",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你对这些已经学过的数学任务把握较少。先确认哪些内容学过，再用一小步独立尝试找到可用的支持。",
+            "middle_response_range": "你对这些任务的把握处在回答范围的中间。不同任务的把握可能不同，需要与对应的实际作答分别对照。",
+            "more_endorsement": "你对这些已学任务的把握较多。可以用独立完成和说明理由来核对这种把握。",
+            "insufficient": "任务自我效能的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "挑一类已学任务，在作答前后分别说说把握，比较与实际表现的差别。",
+              "把不熟练的问题拆成条件理解、选方法和运算三部分，先确定需要的支持。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "value",
+          "report_dimension_id": "math.student.value",
+          "label": "数学学习价值",
+          "definition": "学生认为理解和运用数学对自己有意义、有用途的程度；不将价值直接解释成兴趣或自主选择。",
+          "items": [
+            "MSE-P3-VALUE-01",
+            "MSE-P3-VALUE-02",
+            "MSE-P3-VALUE-03",
+            "MSE-P3-VALUE-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学学习价值",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些数学用途和意义的平均认同较少。可以从一个与你有关的小问题开始讨论。",
+            "middle_response_range": "你对这些用途和意义的回答处在中间范围。可以分清哪些方面有意义、哪些还没有联系。",
+            "more_endorsement": "你对这些数学用途和意义的平均认同较多。这不直接代表你喜欢所有内容或愿意投入任何时长。",
+            "insufficient": "数学学习价值的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "选一个与你有关的决策，例如时间或资源安排，用数学帮助判断。",
+              "说明本周一个数学概念与以前知识的联系，并说这有什么用。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "burden",
+          "report_dimension_id": "math.student.burden",
+          "label": "时间与精力负担",
+          "definition": "当前数学学习在时间、精力及与其他活动取舍上的主观负担；不覆盖全部成本理论，也不与价值相减。",
+          "items": [
+            "MSE-P3-BURDEN-01",
+            "MSE-P3-BURDEN-02",
+            "MSE-P3-BURDEN-03",
+            "MSE-P3-BURDEN-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "时间与精力负担",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些时间与精力负担描述的平均认同较少。这只描述本次填写的两周体验。",
+            "middle_response_range": "你对这些负担描述有一定认同。可以分别查看时间安排、精力消耗和活动取舍。",
+            "more_endorsement": "你对这些时间与精力负担描述的平均认同较多。建议先具体了解哪项要求最难兼顾，再商量一个可调整的安排。",
+            "insufficient": "时间与精力负担的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "用一天的任务记录区分必要练习、重复练习和卡住时间，与成人共同调整一项。",
+              "把数学、其他功课与休息排在同一张简表上，先保护可实现的小段学习。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "tension",
+          "report_dimension_id": "math.student.tension",
+          "label": "数学学习情境紧张",
+          "definition": "数学回答、测验、卡住或限时等情境下的自述紧张和担心；教育体验指标，不是焦虑障碍诊断或AMAS替代版本。",
+          "items": [
+            "MSE-P3-TENSION-01",
+            "MSE-P3-TENSION-02",
+            "MSE-P3-TENSION-03",
+            "MSE-P3-TENSION-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学学习情境紧张",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些数学情境中的紧张描述的平均认同较少；这不代表每次都很轻松。",
+            "middle_response_range": "你对这些紧张描述有一定认同。可以找出更容易紧张的具体情境和有帮助的支持。",
+            "more_endorsement": "你对这些数学情境中的紧张描述的平均认同较多。先选择一个较安心、负担较小的方式继续学习，并和信任的成人说明需要。",
+            "insufficient": "数学学习情境紧张的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "明确一个让你紧张的具体课堂情境，和老师商量先写后说或多一点准备时间。",
+              "遇到卡题时先列出已知和需要帮助的一步，暂时把评价结果放到一边。"
+            ]
+          }
+        }
+      ],
+      "dimension_map": {
+        "interest": [
+          "MSE-P3-INTEREST-01",
+          "MSE-P3-INTEREST-02",
+          "MSE-P3-INTEREST-03",
+          "MSE-P3-INTEREST-04"
+        ],
+        "efficacy": [
+          "MSE-P3-EFFICACY-01",
+          "MSE-P3-EFFICACY-02",
+          "MSE-P3-EFFICACY-03",
+          "MSE-P3-EFFICACY-04"
+        ],
+        "value": [
+          "MSE-P3-VALUE-01",
+          "MSE-P3-VALUE-02",
+          "MSE-P3-VALUE-03",
+          "MSE-P3-VALUE-04"
+        ],
+        "burden": [
+          "MSE-P3-BURDEN-01",
+          "MSE-P3-BURDEN-02",
+          "MSE-P3-BURDEN-03",
+          "MSE-P3-BURDEN-04"
+        ],
+        "tension": [
+          "MSE-P3-TENSION-01",
+          "MSE-P3-TENSION-02",
+          "MSE-P3-TENSION-03",
+          "MSE-P3-TENSION-04"
+        ]
+      },
+      "total_score": null,
+      "construct_equivalence_across_bands": "NOT_ESTABLISHED",
+      "substitution_policy": "whole_exact_instrument_only_no_item_splicing_no_score_equating"
+    },
+    {
+      "tool_key": "math_student_action_p3_zh_cn",
+      "tool_version": "1.0.0",
+      "content_version": "1.0.0",
+      "scoring_version": "1.0.0",
+      "report_version": "1.0.0",
+      "band": "P3",
+      "respondent": "STUDENT_SELF",
+      "subject": "STUDENT",
+      "module": "action",
+      "name": "数学学习行动自评（小学五至六年级）",
+      "locale": "zh-CN",
+      "status": "DRAFT",
+      "scientific_maturity": "PILOT",
+      "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+      "response_set_id": "frequency_4",
+      "timeframe": "previous_14_days",
+      "instructions": "请回想最近两周，在确实有机会采取某项行动时，你这样做的频率。请报告实际行动，不按理想做法选择；没有这种机会、无法判断或暂时不想回答时，请选择对应选项。",
+      "estimated_minutes": [
+        4,
+        5
+      ],
+      "layout": {
+        "items_per_screen": 4,
+        "fixed_item_order": true,
+        "fixed_option_order": true,
+        "back_navigation": true,
+        "resume_same_version": true,
+        "timer_display": false,
+        "show_score_during_answering": false
+      },
+      "administration_modes": [
+        "independent",
+        "neutral_read_aloud"
+      ],
+      "items": [
+        {
+          "item_id": "MSA-P3-STRATEGY-01",
+          "position": 1,
+          "dimension_id": "strategy",
+          "text": "数学关系不清楚时，我会把文字、图形或算式换一种方式表示。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-STRATEGY-02",
+          "position": 2,
+          "dimension_id": "strategy",
+          "text": "学习新数学知识时，我会找出它与已有知识的联系。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-STRATEGY-03",
+          "position": 3,
+          "dimension_id": "strategy",
+          "text": "比较不同解法时，我会考虑它们分别适合什么问题。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-STRATEGY-04",
+          "position": 4,
+          "dimension_id": "strategy",
+          "text": "题目表面形式改变时，我会寻找是否仍有学过的数量关系。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-MONITORING-01",
+          "position": 5,
+          "dimension_id": "monitoring",
+          "text": "解题前，我会确认已知条件和要求解决的问题。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-MONITORING-02",
+          "position": 6,
+          "dimension_id": "monitoring",
+          "text": "解题过程中，我会检查每一步是否符合原来的条件。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-MONITORING-03",
+          "position": 7,
+          "dimension_id": "monitoring",
+          "text": "得到答案后，我会用估算、代回或其他合适方式检查。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-MONITORING-04",
+          "position": 8,
+          "dimension_id": "monitoring",
+          "text": "复习时，我会区分哪些内容能独立完成、哪些还需要帮助。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-ERROR_HELP-01",
+          "position": 9,
+          "dimension_id": "error_help",
+          "text": "发现错误后，我会分清是理解、方法还是计算出了问题。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-ERROR_HELP-02",
+          "position": 10,
+          "dimension_id": "error_help",
+          "text": "读懂订正或讲解后，我会独立完成一道类似题检验自己。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-ERROR_HELP-03",
+          "position": 11,
+          "dimension_id": "error_help",
+          "text": "请教别人时，我会说清自己的思路和具体疑问。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-ERROR_HELP-04",
+          "position": 12,
+          "dimension_id": "error_help",
+          "text": "得到提示后，我会继续独立尝试，而不是只等完整答案。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-AUTONOMY-01",
+          "position": 13,
+          "dimension_id": "autonomy",
+          "text": "开始数学学习时，我会确定这次要解决的具体问题。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-AUTONOMY-02",
+          "position": 14,
+          "dimension_id": "autonomy",
+          "text": "有选择余地时，我会挑选对自己理解知识有帮助的任务。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-AUTONOMY-03",
+          "position": 15,
+          "dimension_id": "autonomy",
+          "text": "执行自己的数学学习安排时，我会主动检查是否需要调整。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-P3-AUTONOMY-04",
+          "position": 16,
+          "dimension_id": "autonomy",
+          "text": "完成规定任务后，我会根据自己的需要选择检查、整理或继续探索。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "strategy",
+          "report_dimension_id": "math.student.strategy",
+          "label": "概念联系与表征策略",
+          "definition": "过去两周自述使用联系旧知、转换表征、比较方法、迁移结构的行为频率；不等同于已经掌握这些方法。",
+          "items": [
+            "MSA-P3-STRATEGY-01",
+            "MSA-P3-STRATEGY-02",
+            "MSA-P3-STRATEGY-03",
+            "MSA-P3-STRATEGY-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "概念联系与表征策略",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少使用这些学习办法。可以先选一种，在一类已经学过的问题上尝试。",
+            "middle_response_range": "你报告有时使用这些办法。看看哪些情境中好用，再决定何时主动使用。",
+            "more_endorsement": "你报告较常使用这些办法。可以保留一个实际例子，核对它是否帮助自己更好地理解。",
+            "insufficient": "概念联系与表征策略的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "把同一数量关系分别用文字和图表示，检查两者是否一致。",
+              "选两个解法，说明各自使用了什么条件以及哪种情况更方便。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "monitoring",
+          "report_dimension_id": "math.student.monitoring",
+          "label": "监控与检查",
+          "definition": "过去两周自述明确条件和目标、检查步骤及依据独立表现判断掌握的行为频率。",
+          "items": [
+            "MSA-P3-MONITORING-01",
+            "MSA-P3-MONITORING-02",
+            "MSA-P3-MONITORING-03",
+            "MSA-P3-MONITORING-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "监控与检查",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少进行这些检查。可以把检查拆成一个具体、容易完成的小动作。",
+            "middle_response_range": "你报告有时进行这些检查。可以辨认自己常检查什么、容易漏掉什么。",
+            "more_endorsement": "你报告较常进行这些检查。可以用实际作答核对检查是否发现了问题，而不只记录检查次数。",
+            "insufficient": "监控与检查的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "在一次解题中固定检查条件、步骤、结果三个位置。",
+              "复习时先独立做一题，再决定是否需要重学，不只依据看懂解析。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "error_help",
+          "report_dimension_id": "math.student.error_help",
+          "label": "错误修正与求助",
+          "definition": "过去两周自述定位错误、使用反馈、提出具体求助和提示后独立再做的行为频率。",
+          "items": [
+            "MSA-P3-ERROR_HELP-01",
+            "MSA-P3-ERROR_HELP-02",
+            "MSA-P3-ERROR_HELP-03",
+            "MSA-P3-ERROR_HELP-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "错误修正与求助",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少采取这些修正或求助行动。先选一道题，和支持你的人一起找出需要帮助的具体位置。",
+            "middle_response_range": "你报告有时采用这些修正或求助行动。可以比较什么样的提示更有助于自己继续做。",
+            "more_endorsement": "你报告较常采用这些修正或求助行动。可以关注得到帮助后是否能独立完成新的相关问题。",
+            "insufficient": "错误修正与求助的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "对一道错题只写出一个关键错误及如何检查它。",
+              "根据提示订正后，换一题独立完成，检验是否真正会用。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "autonomy",
+          "report_dimension_id": "math.student.autonomy",
+          "label": "自主投入",
+          "definition": "在实际可选择的范围内，自述确定目标、选择任务和调整行动的行为频率；不等同于不需要支持。",
+          "items": [
+            "MSA-P3-AUTONOMY-01",
+            "MSA-P3-AUTONOMY-02",
+            "MSA-P3-AUTONOMY-03",
+            "MSA-P3-AUTONOMY-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "自主投入",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少自己安排这些行动。先提供一个很小的选择机会，再观察是否方便执行。",
+            "middle_response_range": "你报告有时自主安排这些行动。可以明确哪些选择由自己决定、哪些需要协商。",
+            "more_endorsement": "你报告较常自主安排这些行动。可以继续根据理解情况、任务要求和精力调整，而不追求做得越多越好。",
+            "insufficient": "自主投入的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "把一次学习目标写成可完成的动作，例如用图解释一道题。",
+              "在任务结束时根据掌握与精力选择下一项活动，并在下次查看是否合适。"
+            ]
+          }
+        }
+      ],
+      "dimension_map": {
+        "strategy": [
+          "MSA-P3-STRATEGY-01",
+          "MSA-P3-STRATEGY-02",
+          "MSA-P3-STRATEGY-03",
+          "MSA-P3-STRATEGY-04"
+        ],
+        "monitoring": [
+          "MSA-P3-MONITORING-01",
+          "MSA-P3-MONITORING-02",
+          "MSA-P3-MONITORING-03",
+          "MSA-P3-MONITORING-04"
+        ],
+        "error_help": [
+          "MSA-P3-ERROR_HELP-01",
+          "MSA-P3-ERROR_HELP-02",
+          "MSA-P3-ERROR_HELP-03",
+          "MSA-P3-ERROR_HELP-04"
+        ],
+        "autonomy": [
+          "MSA-P3-AUTONOMY-01",
+          "MSA-P3-AUTONOMY-02",
+          "MSA-P3-AUTONOMY-03",
+          "MSA-P3-AUTONOMY-04"
+        ]
+      },
+      "total_score": null,
+      "construct_equivalence_across_bands": "NOT_ESTABLISHED",
+      "substitution_policy": "whole_exact_instrument_only_no_item_splicing_no_score_equating"
+    },
+    {
+      "tool_key": "math_student_experience_j_zh_cn",
+      "tool_version": "1.0.0",
+      "content_version": "1.0.0",
+      "scoring_version": "1.0.0",
+      "report_version": "1.0.0",
+      "band": "J",
+      "respondent": "STUDENT_SELF",
+      "subject": "STUDENT",
+      "module": "experience",
+      "name": "数学学习体验自评（初中七至九年级）",
+      "locale": "zh-CN",
+      "status": "DRAFT",
+      "scientific_maturity": "PILOT",
+      "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+      "response_set_id": "experience_4",
+      "timeframe": "previous_14_days",
+      "instructions": "请只回想最近两周的数学课、数学作业和相关学习活动，判断每句话有多像自己的实际体验。没有标准答案，也不会影响课程成绩。未遇到这种情况、无法判断或暂时不想回答时，请选择对应选项。",
+      "estimated_minutes": [
+        4,
+        5
+      ],
+      "layout": {
+        "items_per_screen": 4,
+        "fixed_item_order": true,
+        "fixed_option_order": true,
+        "back_navigation": true,
+        "resume_same_version": true,
+        "timer_display": false,
+        "show_score_during_answering": false
+      },
+      "administration_modes": [
+        "independent",
+        "neutral_read_aloud"
+      ],
+      "items": [
+        {
+          "item_id": "MSE-J-INTEREST-01",
+          "position": 1,
+          "dimension_id": "interest",
+          "text": "数学学习中出现新的结构或关系时，我想把它弄明白。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-INTEREST-02",
+          "position": 2,
+          "dimension_id": "interest",
+          "text": "比较不同解法为什么成立，会引起我的兴趣。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-INTEREST-03",
+          "position": 3,
+          "dimension_id": "interest",
+          "text": "发现数学能解释一个实际现象时，我愿意继续探索。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-INTEREST-04",
+          "position": 4,
+          "dimension_id": "interest",
+          "text": "即使暂时没有分数奖励，我也能找到想进一步了解的数学内容。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-EFFICACY-01",
+          "position": 5,
+          "dimension_id": "efficacy",
+          "text": "面对本学期已经学过的数与式问题，我有把握选择合适的处理方法。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-J-EFFICACY-02",
+          "position": 6,
+          "dimension_id": "efficacy",
+          "text": "面对已经学过的应用问题，我有把握把文字条件转成数量关系。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-J-EFFICACY-03",
+          "position": 7,
+          "dimension_id": "efficacy",
+          "text": "面对已经学过的几何问题，我有把握区分已知条件和需要说明的结论。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-J-EFFICACY-04",
+          "position": 8,
+          "dimension_id": "efficacy",
+          "text": "面对已经学过的基础题，我有把握给出支持解答的理由。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-J-VALUE-01",
+          "position": 9,
+          "dimension_id": "value",
+          "text": "数学能帮助我判断生活中数字、图表或说法是否合理。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-VALUE-02",
+          "position": 10,
+          "dimension_id": "value",
+          "text": "学会有依据地说明数学结论，对我来说有意义。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-VALUE-03",
+          "position": 11,
+          "dimension_id": "value",
+          "text": "我重视自己是否真正理解数学概念之间的联系。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-VALUE-04",
+          "position": 12,
+          "dimension_id": "value",
+          "text": "数学学习对我今后想掌握的知识或技能有用。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-BURDEN-01",
+          "position": 13,
+          "dimension_id": "burden",
+          "text": "数学学习占用的时间，会使我放弃一些原本想做的事。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-BURDEN-02",
+          "position": 14,
+          "dimension_id": "burden",
+          "text": "为了达到当前数学学习要求，我感到精力消耗很大。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-BURDEN-03",
+          "position": 15,
+          "dimension_id": "burden",
+          "text": "数学任务完成后，我觉得很难再保持其他学习活动所需的精力。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-BURDEN-04",
+          "position": 16,
+          "dimension_id": "burden",
+          "text": "数学学习与其他功课、休息之间的取舍让我感到为难。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-TENSION-01",
+          "position": 17,
+          "dimension_id": "tension",
+          "text": "需要公开解释数学解法时，我会感到紧张。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-TENSION-02",
+          "position": 18,
+          "dimension_id": "tension",
+          "text": "数学测验开始前，我会担心自己不能正常发挥。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-TENSION-03",
+          "position": 19,
+          "dimension_id": "tension",
+          "text": "做数学题暂时卡住时，我的担心会妨碍继续分析。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-J-TENSION-04",
+          "position": 20,
+          "dimension_id": "tension",
+          "text": "别人很快做出数学题而我还没有思路时，我会明显紧张。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "interest",
+          "report_dimension_id": "math.student.interest",
+          "label": "数学兴趣",
+          "definition": "学生对当前数学活动及探索过程的主观兴趣；不等同于学习价值、成绩或实际学习时长。",
+          "items": [
+            "MSE-J-INTEREST-01",
+            "MSE-J-INTEREST-02",
+            "MSE-J-INTEREST-03",
+            "MSE-J-INTEREST-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学兴趣",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你对这些兴趣描述的平均认同较少。这可以帮助我们找到哪些数学活动更能吸引你。",
+            "middle_response_range": "你的回答落在这些兴趣描述的中间范围。不同活动可能有不同感受，可以看看具体题目的差别。",
+            "more_endorsement": "你对这些兴趣描述的平均认同较多。可以继续选择一个想弄清的问题，观察兴趣能否支持实际探索。",
+            "insufficient": "数学兴趣的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "从本周内容中选一个你愿意追问的关系或理由，安排一次短探索。",
+              "尝试为一条结论寻找不同表示或一个适用边界，记录最有意思的发现。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "efficacy",
+          "report_dimension_id": "math.student.efficacy",
+          "label": "任务自我效能",
+          "definition": "学生对本层已学具体数学任务的成功把握；不等同于实际能力，不用于预测天赋。四类任务并非同一难度。",
+          "items": [
+            "MSE-J-EFFICACY-01",
+            "MSE-J-EFFICACY-02",
+            "MSE-J-EFFICACY-03",
+            "MSE-J-EFFICACY-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "任务自我效能",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你对这些已经学过的数学任务把握较少。先确认哪些内容学过，再用一小步独立尝试找到可用的支持。",
+            "middle_response_range": "你对这些任务的把握处在回答范围的中间。不同任务的把握可能不同，需要与对应的实际作答分别对照。",
+            "more_endorsement": "你对这些已学任务的把握较多。可以用独立完成和说明理由来核对这种把握。",
+            "insufficient": "任务自我效能的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "将对一类已学任务的把握与几道独立作答逐一对照，不用一次失误否定整体能力。",
+              "把较没把握的任务拆成建模、方法和执行，针对其中一步寻求反馈。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "value",
+          "report_dimension_id": "math.student.value",
+          "label": "数学学习价值",
+          "definition": "学生认为理解和运用数学对自己有意义、有用途的程度；不将价值直接解释成兴趣或自主选择。",
+          "items": [
+            "MSE-J-VALUE-01",
+            "MSE-J-VALUE-02",
+            "MSE-J-VALUE-03",
+            "MSE-J-VALUE-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学学习价值",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些数学用途和意义的平均认同较少。可以从一个与你有关的小问题开始讨论。",
+            "middle_response_range": "你对这些用途和意义的回答处在中间范围。可以分清哪些方面有意义、哪些还没有联系。",
+            "more_endorsement": "你对这些数学用途和意义的平均认同较多。这不直接代表你喜欢所有内容或愿意投入任何时长。",
+            "insufficient": "数学学习价值的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "用当前数学知识分析一个与你有关的现实问题，写清得到什么帮助及还有什么限制。",
+              "选择一个数学结论，向同伴解释其理由，而不只说明如何得分。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "burden",
+          "report_dimension_id": "math.student.burden",
+          "label": "时间与精力负担",
+          "definition": "当前数学学习在时间、精力及与其他活动取舍上的主观负担；不覆盖全部成本理论，也不与价值相减。",
+          "items": [
+            "MSE-J-BURDEN-01",
+            "MSE-J-BURDEN-02",
+            "MSE-J-BURDEN-03",
+            "MSE-J-BURDEN-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "时间与精力负担",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些时间与精力负担描述的平均认同较少。这只描述本次填写的两周体验。",
+            "middle_response_range": "你对这些负担描述有一定认同。可以分别查看时间安排、精力消耗和活动取舍。",
+            "more_endorsement": "你对这些时间与精力负担描述的平均认同较多。建议先具体了解哪项要求最难兼顾，再商量一个可调整的安排。",
+            "insufficient": "时间与精力负担的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "记录一周中两次典型数学任务的用时、卡点和休息情况，与教师协商一项可调整要求。",
+              "把数学目标缩成一次能够完成的小任务，同时安排其他功课和休息。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "tension",
+          "report_dimension_id": "math.student.tension",
+          "label": "数学学习情境紧张",
+          "definition": "数学回答、测验、卡住或限时等情境下的自述紧张和担心；教育体验指标，不是焦虑障碍诊断或AMAS替代版本。",
+          "items": [
+            "MSE-J-TENSION-01",
+            "MSE-J-TENSION-02",
+            "MSE-J-TENSION-03",
+            "MSE-J-TENSION-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学学习情境紧张",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些数学情境中的紧张描述的平均认同较少；这不代表每次都很轻松。",
+            "middle_response_range": "你对这些紧张描述有一定认同。可以找出更容易紧张的具体情境和有帮助的支持。",
+            "more_endorsement": "你对这些数学情境中的紧张描述的平均认同较多。先选择一个较安心、负担较小的方式继续学习，并和信任的成人说明需要。",
+            "insufficient": "数学学习情境紧张的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "向教师具体说明更容易紧张的情境及希望的支持，例如准备时间或先书面表达。",
+              "卡题时先整理条件并求一个局部提示，完成后再决定是否继续。"
+            ]
+          }
+        }
+      ],
+      "dimension_map": {
+        "interest": [
+          "MSE-J-INTEREST-01",
+          "MSE-J-INTEREST-02",
+          "MSE-J-INTEREST-03",
+          "MSE-J-INTEREST-04"
+        ],
+        "efficacy": [
+          "MSE-J-EFFICACY-01",
+          "MSE-J-EFFICACY-02",
+          "MSE-J-EFFICACY-03",
+          "MSE-J-EFFICACY-04"
+        ],
+        "value": [
+          "MSE-J-VALUE-01",
+          "MSE-J-VALUE-02",
+          "MSE-J-VALUE-03",
+          "MSE-J-VALUE-04"
+        ],
+        "burden": [
+          "MSE-J-BURDEN-01",
+          "MSE-J-BURDEN-02",
+          "MSE-J-BURDEN-03",
+          "MSE-J-BURDEN-04"
+        ],
+        "tension": [
+          "MSE-J-TENSION-01",
+          "MSE-J-TENSION-02",
+          "MSE-J-TENSION-03",
+          "MSE-J-TENSION-04"
+        ]
+      },
+      "total_score": null,
+      "construct_equivalence_across_bands": "NOT_ESTABLISHED",
+      "substitution_policy": "whole_exact_instrument_only_no_item_splicing_no_score_equating",
+      "selection_status": "EXPLICIT_ALTERNATIVE_ONLY"
+    },
+    {
+      "tool_key": "math_student_action_j_zh_cn",
+      "tool_version": "1.0.0",
+      "content_version": "1.0.0",
+      "scoring_version": "1.0.0",
+      "report_version": "1.0.0",
+      "band": "J",
+      "respondent": "STUDENT_SELF",
+      "subject": "STUDENT",
+      "module": "action",
+      "name": "数学学习行动自评（初中七至九年级）",
+      "locale": "zh-CN",
+      "status": "DRAFT",
+      "scientific_maturity": "PILOT",
+      "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+      "response_set_id": "frequency_4",
+      "timeframe": "previous_14_days",
+      "instructions": "请回想最近两周，在确实有机会采取某项行动时，你这样做的频率。请报告实际行动，不按理想做法选择；没有这种机会、无法判断或暂时不想回答时，请选择对应选项。",
+      "estimated_minutes": [
+        4,
+        5
+      ],
+      "layout": {
+        "items_per_screen": 4,
+        "fixed_item_order": true,
+        "fixed_option_order": true,
+        "back_navigation": true,
+        "resume_same_version": true,
+        "timer_display": false,
+        "show_score_during_answering": false
+      },
+      "administration_modes": [
+        "independent",
+        "neutral_read_aloud"
+      ],
+      "items": [
+        {
+          "item_id": "MSA-J-STRATEGY-01",
+          "position": 1,
+          "dimension_id": "strategy",
+          "text": "数学关系难以理解时，我会在文字、图形、表格或符号之间转换。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-STRATEGY-02",
+          "position": 2,
+          "dimension_id": "strategy",
+          "text": "学习新概念或方法时，我会找出它与已有知识的联系。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-STRATEGY-03",
+          "position": 3,
+          "dimension_id": "strategy",
+          "text": "比较解法时，我会判断各方法的适用条件和局限。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-STRATEGY-04",
+          "position": 4,
+          "dimension_id": "strategy",
+          "text": "处理新情境问题时，我会寻找其中与已学模型相同的结构。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-MONITORING-01",
+          "position": 5,
+          "dimension_id": "monitoring",
+          "text": "开始解题前，我会确认条件、目标以及需要作出的假设。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-MONITORING-02",
+          "position": 6,
+          "dimension_id": "monitoring",
+          "text": "推理或计算过程中，我会检查步骤是否仍符合原题条件。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-MONITORING-03",
+          "position": 7,
+          "dimension_id": "monitoring",
+          "text": "得到结果后，我会用代回、估算、特例或反例等合适方式检查。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-MONITORING-04",
+          "position": 8,
+          "dimension_id": "monitoring",
+          "text": "复习时，我会通过独立作答确认哪些内容已掌握、哪些只是看懂。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-ERROR_HELP-01",
+          "position": 9,
+          "dimension_id": "error_help",
+          "text": "出现错误后，我会定位导致结果出错的关键理解或步骤。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-ERROR_HELP-02",
+          "position": 10,
+          "dimension_id": "error_help",
+          "text": "看过解析后，我会换一道相关题独立检验自己是否会做。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-ERROR_HELP-03",
+          "position": 11,
+          "dimension_id": "error_help",
+          "text": "求助时，我会明确说明已经尝试的办法和仍不清楚的地方。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-ERROR_HELP-04",
+          "position": 12,
+          "dimension_id": "error_help",
+          "text": "得到提示后，我会自己补足后续推理，并说明提示为什么有用。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-AUTONOMY-01",
+          "position": 13,
+          "dimension_id": "autonomy",
+          "text": "开始数学学习时，我会确定本次需要解决的具体目标。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-AUTONOMY-02",
+          "position": 14,
+          "dimension_id": "autonomy",
+          "text": "有选择机会时，我会选择有助于填补理解空缺的数学任务。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-AUTONOMY-03",
+          "position": 15,
+          "dimension_id": "autonomy",
+          "text": "我会根据实际进展调整数学学习安排。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-J-AUTONOMY-04",
+          "position": 16,
+          "dimension_id": "autonomy",
+          "text": "完成要求的任务后，我会依据自己的需要决定整理、练习或进一步探索。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "strategy",
+          "report_dimension_id": "math.student.strategy",
+          "label": "概念联系与表征策略",
+          "definition": "过去两周自述使用联系旧知、转换表征、比较方法、迁移结构的行为频率；不等同于已经掌握这些方法。",
+          "items": [
+            "MSA-J-STRATEGY-01",
+            "MSA-J-STRATEGY-02",
+            "MSA-J-STRATEGY-03",
+            "MSA-J-STRATEGY-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "概念联系与表征策略",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少使用这些学习办法。可以先选一种，在一类已经学过的问题上尝试。",
+            "middle_response_range": "你报告有时使用这些办法。看看哪些情境中好用，再决定何时主动使用。",
+            "more_endorsement": "你报告较常使用这些办法。可以保留一个实际例子，核对它是否帮助自己更好地理解。",
+            "insufficient": "概念联系与表征策略的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "把一道问题在图形和符号之间转换，标明各量的对应关系。",
+              "比较两种解法的前提和步骤，选一个变式检验哪一种更合适。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "monitoring",
+          "report_dimension_id": "math.student.monitoring",
+          "label": "监控与检查",
+          "definition": "过去两周自述明确条件和目标、检查步骤及依据独立表现判断掌握的行为频率。",
+          "items": [
+            "MSA-J-MONITORING-01",
+            "MSA-J-MONITORING-02",
+            "MSA-J-MONITORING-03",
+            "MSA-J-MONITORING-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "监控与检查",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少进行这些检查。可以把检查拆成一个具体、容易完成的小动作。",
+            "middle_response_range": "你报告有时进行这些检查。可以辨认自己常检查什么、容易漏掉什么。",
+            "more_endorsement": "你报告较常进行这些检查。可以用实际作答核对检查是否发现了问题，而不只记录检查次数。",
+            "insufficient": "监控与检查的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "在推理中标记条件使用位置，最后检查是否遗漏或增加了条件。",
+              "用一题独立作答判断掌握，再选择复习材料，区分会看和会做。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "error_help",
+          "report_dimension_id": "math.student.error_help",
+          "label": "错误修正与求助",
+          "definition": "过去两周自述定位错误、使用反馈、提出具体求助和提示后独立再做的行为频率。",
+          "items": [
+            "MSA-J-ERROR_HELP-01",
+            "MSA-J-ERROR_HELP-02",
+            "MSA-J-ERROR_HELP-03",
+            "MSA-J-ERROR_HELP-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "错误修正与求助",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少采取这些修正或求助行动。先选一道题，和支持你的人一起找出需要帮助的具体位置。",
+            "middle_response_range": "你报告有时采用这些修正或求助行动。可以比较什么样的提示更有助于自己继续做。",
+            "more_endorsement": "你报告较常采用这些修正或求助行动。可以关注得到帮助后是否能独立完成新的相关问题。",
+            "insufficient": "错误修正与求助的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "用关键步骤写一份简短求助说明，说明已试方案和未解决问题。",
+              "理解反馈后完成一题结构相同但表面不同的题，检验能否迁移。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "autonomy",
+          "report_dimension_id": "math.student.autonomy",
+          "label": "自主投入",
+          "definition": "在实际可选择的范围内，自述确定目标、选择任务和调整行动的行为频率；不等同于不需要支持。",
+          "items": [
+            "MSA-J-AUTONOMY-01",
+            "MSA-J-AUTONOMY-02",
+            "MSA-J-AUTONOMY-03",
+            "MSA-J-AUTONOMY-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "自主投入",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少自己安排这些行动。先提供一个很小的选择机会，再观察是否方便执行。",
+            "middle_response_range": "你报告有时自主安排这些行动。可以明确哪些选择由自己决定、哪些需要协商。",
+            "more_endorsement": "你报告较常自主安排这些行动。可以继续根据理解情况、任务要求和精力调整，而不追求做得越多越好。",
+            "insufficient": "自主投入的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "为一次数学学习设定一个具体目标，并保留任务选择的理由。",
+              "结束时依据进展和精力调整下一次安排，必要时主动协商支持。"
+            ]
+          }
+        }
+      ],
+      "dimension_map": {
+        "strategy": [
+          "MSA-J-STRATEGY-01",
+          "MSA-J-STRATEGY-02",
+          "MSA-J-STRATEGY-03",
+          "MSA-J-STRATEGY-04"
+        ],
+        "monitoring": [
+          "MSA-J-MONITORING-01",
+          "MSA-J-MONITORING-02",
+          "MSA-J-MONITORING-03",
+          "MSA-J-MONITORING-04"
+        ],
+        "error_help": [
+          "MSA-J-ERROR_HELP-01",
+          "MSA-J-ERROR_HELP-02",
+          "MSA-J-ERROR_HELP-03",
+          "MSA-J-ERROR_HELP-04"
+        ],
+        "autonomy": [
+          "MSA-J-AUTONOMY-01",
+          "MSA-J-AUTONOMY-02",
+          "MSA-J-AUTONOMY-03",
+          "MSA-J-AUTONOMY-04"
+        ]
+      },
+      "total_score": null,
+      "construct_equivalence_across_bands": "NOT_ESTABLISHED",
+      "substitution_policy": "whole_exact_instrument_only_no_item_splicing_no_score_equating"
+    },
+    {
+      "tool_key": "math_student_experience_h_zh_cn",
+      "tool_version": "1.0.0",
+      "content_version": "1.0.0",
+      "scoring_version": "1.0.0",
+      "report_version": "1.0.0",
+      "band": "H",
+      "respondent": "STUDENT_SELF",
+      "subject": "STUDENT",
+      "module": "experience",
+      "name": "数学学习体验自评（高中十至十二年级）",
+      "locale": "zh-CN",
+      "status": "DRAFT",
+      "scientific_maturity": "PILOT",
+      "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+      "response_set_id": "experience_4",
+      "timeframe": "previous_14_days",
+      "instructions": "请只回想最近两周的数学课、数学作业和相关学习活动，判断每句话有多像自己的实际体验。没有标准答案，也不会影响课程成绩。未遇到这种情况、无法判断或暂时不想回答时，请选择对应选项。",
+      "estimated_minutes": [
+        4,
+        5
+      ],
+      "layout": {
+        "items_per_screen": 4,
+        "fixed_item_order": true,
+        "fixed_option_order": true,
+        "back_navigation": true,
+        "resume_same_version": true,
+        "timer_display": false,
+        "show_score_during_answering": false
+      },
+      "administration_modes": [
+        "independent",
+        "neutral_read_aloud"
+      ],
+      "items": [
+        {
+          "item_id": "MSE-H-INTEREST-01",
+          "position": 1,
+          "dimension_id": "interest",
+          "text": "理解一个数学结论背后的结构或关系，会引起我的兴趣。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-INTEREST-02",
+          "position": 2,
+          "dimension_id": "interest",
+          "text": "比较几种数学方法各自适用的条件，让我愿意继续思考。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-INTEREST-03",
+          "position": 3,
+          "dimension_id": "interest",
+          "text": "发现数学模型能够解释真实问题时，我想进一步了解。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-INTEREST-04",
+          "position": 4,
+          "dimension_id": "interest",
+          "text": "在规定学习任务之外，我也能找到自己愿意探究的数学问题。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-EFFICACY-01",
+          "position": 5,
+          "dimension_id": "efficacy",
+          "text": "面对已经学过的函数、数与式问题，我有把握选取合适的表示或处理方法。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-H-EFFICACY-02",
+          "position": 6,
+          "dimension_id": "efficacy",
+          "text": "面对已经学过的应用问题，我有把握把条件整理成数学关系。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-H-EFFICACY-03",
+          "position": 7,
+          "dimension_id": "efficacy",
+          "text": "面对已经学过的几何或数据问题，我有把握确定哪些信息支持当前结论。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-H-EFFICACY-04",
+          "position": 8,
+          "dimension_id": "efficacy",
+          "text": "面对已经学过的典型问题，我有把握说明解法成立的条件和理由。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": [
+            {
+              "value": null,
+              "reason": "not_taught",
+              "label": "这个任务还没学过"
+            }
+          ]
+        },
+        {
+          "item_id": "MSE-H-VALUE-01",
+          "position": 9,
+          "dimension_id": "value",
+          "text": "数学能帮助我审视数据、模型和日常论证是否合理。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-VALUE-02",
+          "position": 10,
+          "dimension_id": "value",
+          "text": "形成有依据的数学解释，对我本人有意义。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-VALUE-03",
+          "position": 11,
+          "dimension_id": "value",
+          "text": "我重视自己是否理解数学知识之间的联系及适用条件。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-VALUE-04",
+          "position": 12,
+          "dimension_id": "value",
+          "text": "数学学习对我未来想从事的学习或实践活动有用。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-BURDEN-01",
+          "position": 13,
+          "dimension_id": "burden",
+          "text": "数学学习需要的时间，会让我舍弃其他对我重要的活动。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-BURDEN-02",
+          "position": 14,
+          "dimension_id": "burden",
+          "text": "达到当前数学学习要求所需的精力，对我来说负担较重。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-BURDEN-03",
+          "position": 15,
+          "dimension_id": "burden",
+          "text": "完成数学任务后，我感到剩余精力不足以兼顾其他学习。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-BURDEN-04",
+          "position": 16,
+          "dimension_id": "burden",
+          "text": "在数学学习、其他目标和休息之间作出取舍，让我感到困难。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-TENSION-01",
+          "position": 17,
+          "dimension_id": "tension",
+          "text": "需要公开说明数学推理时，我会感到紧张。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-TENSION-02",
+          "position": 18,
+          "dimension_id": "tension",
+          "text": "开始数学考试前，我会担心自己不能正常发挥。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-TENSION-03",
+          "position": 19,
+          "dimension_id": "tension",
+          "text": "数学问题一时无法推进时，担心会干扰我的进一步思考。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSE-H-TENSION-04",
+          "position": 20,
+          "dimension_id": "tension",
+          "text": "在限时完成数学问题的情境中，我会明显感到紧张。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "interest",
+          "report_dimension_id": "math.student.interest",
+          "label": "数学兴趣",
+          "definition": "学生对当前数学活动及探索过程的主观兴趣；不等同于学习价值、成绩或实际学习时长。",
+          "items": [
+            "MSE-H-INTEREST-01",
+            "MSE-H-INTEREST-02",
+            "MSE-H-INTEREST-03",
+            "MSE-H-INTEREST-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学兴趣",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你对这些兴趣描述的平均认同较少。这可以帮助我们找到哪些数学活动更能吸引你。",
+            "middle_response_range": "你的回答落在这些兴趣描述的中间范围。不同活动可能有不同感受，可以看看具体题目的差别。",
+            "more_endorsement": "你对这些兴趣描述的平均认同较多。可以继续选择一个想弄清的问题，观察兴趣能否支持实际探索。",
+            "insufficient": "数学兴趣的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "选择一个近期数学结论，探究其适用条件或与其他内容的联系。",
+              "从真实数据或问题中提出一个可用数学分析的小问题，记录探索价值。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "efficacy",
+          "report_dimension_id": "math.student.efficacy",
+          "label": "任务自我效能",
+          "definition": "学生对本层已学具体数学任务的成功把握；不等同于实际能力，不用于预测天赋。四类任务并非同一难度。",
+          "items": [
+            "MSE-H-EFFICACY-01",
+            "MSE-H-EFFICACY-02",
+            "MSE-H-EFFICACY-03",
+            "MSE-H-EFFICACY-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "任务自我效能",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你对这些已经学过的数学任务把握较少。先确认哪些内容学过，再用一小步独立尝试找到可用的支持。",
+            "middle_response_range": "你对这些任务的把握处在回答范围的中间。不同任务的把握可能不同，需要与对应的实际作答分别对照。",
+            "more_endorsement": "你对这些已学任务的把握较多。可以用独立完成和说明理由来核对这种把握。",
+            "insufficient": "任务自我效能的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "对一组已学任务逐题预测把握并独立作答，比较判断与表现而不合成能力标签。",
+              "把较没把握的任务分解为表示、建模、论证和执行，先针对一个环节获得支持。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "value",
+          "report_dimension_id": "math.student.value",
+          "label": "数学学习价值",
+          "definition": "学生认为理解和运用数学对自己有意义、有用途的程度；不将价值直接解释成兴趣或自主选择。",
+          "items": [
+            "MSE-H-VALUE-01",
+            "MSE-H-VALUE-02",
+            "MSE-H-VALUE-03",
+            "MSE-H-VALUE-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学学习价值",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些数学用途和意义的平均认同较少。可以从一个与你有关的小问题开始讨论。",
+            "middle_response_range": "你对这些用途和意义的回答处在中间范围。可以分清哪些方面有意义、哪些还没有联系。",
+            "more_endorsement": "你对这些数学用途和意义的平均认同较多。这不直接代表你喜欢所有内容或愿意投入任何时长。",
+            "insufficient": "数学学习价值的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "选择与自己学习方向有关的问题，说明数学提供的判断及模型的限制。",
+              "用一个具体例子区分数学的个人意义、实用用途和外部考试要求。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "burden",
+          "report_dimension_id": "math.student.burden",
+          "label": "时间与精力负担",
+          "definition": "当前数学学习在时间、精力及与其他活动取舍上的主观负担；不覆盖全部成本理论，也不与价值相减。",
+          "items": [
+            "MSE-H-BURDEN-01",
+            "MSE-H-BURDEN-02",
+            "MSE-H-BURDEN-03",
+            "MSE-H-BURDEN-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "时间与精力负担",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些时间与精力负担描述的平均认同较少。这只描述本次填写的两周体验。",
+            "middle_response_range": "你对这些负担描述有一定认同。可以分别查看时间安排、精力消耗和活动取舍。",
+            "more_endorsement": "你对这些时间与精力负担描述的平均认同较多。建议先具体了解哪项要求最难兼顾，再商量一个可调整的安排。",
+            "insufficient": "时间与精力负担的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "依据两次实际学习记录区分必要投入、低效重复与卡点，和教师协商一项调整。",
+              "把数学目标、其他学业和休息共同安排，优先保留能够完成且有反馈的小任务。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "tension",
+          "report_dimension_id": "math.student.tension",
+          "label": "数学学习情境紧张",
+          "definition": "数学回答、测验、卡住或限时等情境下的自述紧张和担心；教育体验指标，不是焦虑障碍诊断或AMAS替代版本。",
+          "items": [
+            "MSE-H-TENSION-01",
+            "MSE-H-TENSION-02",
+            "MSE-H-TENSION-03",
+            "MSE-H-TENSION-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学学习情境紧张",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些数学情境中的紧张描述的平均认同较少；这不代表每次都很轻松。",
+            "middle_response_range": "你对这些紧张描述有一定认同。可以找出更容易紧张的具体情境和有帮助的支持。",
+            "more_endorsement": "你对这些数学情境中的紧张描述的平均认同较多。先选择一个较安心、负担较小的方式继续学习，并和信任的成人说明需要。",
+            "insufficient": "数学学习情境紧张的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "明确紧张主要出现在哪类情境，和可信任的成人商量可调整的准备或表达方式。",
+              "遇到无法推进的问题时先整理条件、边界和局部疑问，再决定求助或短暂停顿。"
+            ]
+          }
+        }
+      ],
+      "dimension_map": {
+        "interest": [
+          "MSE-H-INTEREST-01",
+          "MSE-H-INTEREST-02",
+          "MSE-H-INTEREST-03",
+          "MSE-H-INTEREST-04"
+        ],
+        "efficacy": [
+          "MSE-H-EFFICACY-01",
+          "MSE-H-EFFICACY-02",
+          "MSE-H-EFFICACY-03",
+          "MSE-H-EFFICACY-04"
+        ],
+        "value": [
+          "MSE-H-VALUE-01",
+          "MSE-H-VALUE-02",
+          "MSE-H-VALUE-03",
+          "MSE-H-VALUE-04"
+        ],
+        "burden": [
+          "MSE-H-BURDEN-01",
+          "MSE-H-BURDEN-02",
+          "MSE-H-BURDEN-03",
+          "MSE-H-BURDEN-04"
+        ],
+        "tension": [
+          "MSE-H-TENSION-01",
+          "MSE-H-TENSION-02",
+          "MSE-H-TENSION-03",
+          "MSE-H-TENSION-04"
+        ]
+      },
+      "total_score": null,
+      "construct_equivalence_across_bands": "NOT_ESTABLISHED",
+      "substitution_policy": "whole_exact_instrument_only_no_item_splicing_no_score_equating",
+      "selection_status": "EXPLICIT_ALTERNATIVE_ONLY"
+    },
+    {
+      "tool_key": "math_student_action_h_zh_cn",
+      "tool_version": "1.0.0",
+      "content_version": "1.0.0",
+      "scoring_version": "1.0.0",
+      "report_version": "1.0.0",
+      "band": "H",
+      "respondent": "STUDENT_SELF",
+      "subject": "STUDENT",
+      "module": "action",
+      "name": "数学学习行动自评（高中十至十二年级）",
+      "locale": "zh-CN",
+      "status": "DRAFT",
+      "scientific_maturity": "PILOT",
+      "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+      "response_set_id": "frequency_4",
+      "timeframe": "previous_14_days",
+      "instructions": "请回想最近两周，在确实有机会采取某项行动时，你这样做的频率。请报告实际行动，不按理想做法选择；没有这种机会、无法判断或暂时不想回答时，请选择对应选项。",
+      "estimated_minutes": [
+        4,
+        5
+      ],
+      "layout": {
+        "items_per_screen": 4,
+        "fixed_item_order": true,
+        "fixed_option_order": true,
+        "back_navigation": true,
+        "resume_same_version": true,
+        "timer_display": false,
+        "show_score_during_answering": false
+      },
+      "administration_modes": [
+        "independent",
+        "neutral_read_aloud"
+      ],
+      "items": [
+        {
+          "item_id": "MSA-H-STRATEGY-01",
+          "position": 1,
+          "dimension_id": "strategy",
+          "text": "分析数学问题时，我会选用或转换符号、图形、表格等表示以看清关系。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-STRATEGY-02",
+          "position": 2,
+          "dimension_id": "strategy",
+          "text": "学习新内容时，我会把它放入已有概念和方法的联系中理解。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-STRATEGY-03",
+          "position": 3,
+          "dimension_id": "strategy",
+          "text": "比较多种解法时，我会考察各自的前提、适用范围及效率。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-STRATEGY-04",
+          "position": 4,
+          "dimension_id": "strategy",
+          "text": "遇到陌生情境时，我会辨认是否可以迁移已掌握的结构或模型。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-MONITORING-01",
+          "position": 5,
+          "dimension_id": "monitoring",
+          "text": "着手解决问题前，我会明确条件、目标以及假设是否充分。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-MONITORING-02",
+          "position": 6,
+          "dimension_id": "monitoring",
+          "text": "推导过程中，我会检查每一步变换是否保留原问题的条件。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-MONITORING-03",
+          "position": 7,
+          "dimension_id": "monitoring",
+          "text": "得到结论后，我会用代回、边界情形、特例或反例检验其合理性。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-MONITORING-04",
+          "position": 8,
+          "dimension_id": "monitoring",
+          "text": "判断自己是否掌握知识时，我会依据独立完成任务的表现。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-ERROR_HELP-01",
+          "position": 9,
+          "dimension_id": "error_help",
+          "text": "遇到错误时，我会定位概念、条件、推理或运算中的具体问题。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-ERROR_HELP-02",
+          "position": 10,
+          "dimension_id": "error_help",
+          "text": "理解参考解答后，我会用新的相关问题检验自己能否独立迁移。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-ERROR_HELP-03",
+          "position": 11,
+          "dimension_id": "error_help",
+          "text": "向他人求助时，我会带着已有尝试和明确的疑问。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-ERROR_HELP-04",
+          "position": 12,
+          "dimension_id": "error_help",
+          "text": "接受提示或反馈后，我会独立补全推理并核对适用条件。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-AUTONOMY-01",
+          "position": 13,
+          "dimension_id": "autonomy",
+          "text": "开始数学学习时，我会根据当前需要确定具体目标。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-AUTONOMY-02",
+          "position": 14,
+          "dimension_id": "autonomy",
+          "text": "有自主选择机会时，我会选择对理解或应用有帮助的数学任务。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-AUTONOMY-03",
+          "position": 15,
+          "dimension_id": "autonomy",
+          "text": "我会依据进展和精力情况调整数学学习安排。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSA-H-AUTONOMY-04",
+          "position": 16,
+          "dimension_id": "autonomy",
+          "text": "完成规定任务后，我会主动决定下一步是巩固、整理还是探索。",
+          "response_set_id": "frequency_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "strategy",
+          "report_dimension_id": "math.student.strategy",
+          "label": "概念联系与表征策略",
+          "definition": "过去两周自述使用联系旧知、转换表征、比较方法、迁移结构的行为频率；不等同于已经掌握这些方法。",
+          "items": [
+            "MSA-H-STRATEGY-01",
+            "MSA-H-STRATEGY-02",
+            "MSA-H-STRATEGY-03",
+            "MSA-H-STRATEGY-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "概念联系与表征策略",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少使用这些学习办法。可以先选一种，在一类已经学过的问题上尝试。",
+            "middle_response_range": "你报告有时使用这些办法。看看哪些情境中好用，再决定何时主动使用。",
+            "more_endorsement": "你报告较常使用这些办法。可以保留一个实际例子，核对它是否帮助自己更好地理解。",
+            "insufficient": "概念联系与表征策略的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "为一类问题比较两种表示或方法，明确各自前提和适用范围。",
+              "选一个变式或边界情形，检验已有模型能否直接迁移以及需要怎样修改。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "monitoring",
+          "report_dimension_id": "math.student.monitoring",
+          "label": "监控与检查",
+          "definition": "过去两周自述明确条件和目标、检查步骤及依据独立表现判断掌握的行为频率。",
+          "items": [
+            "MSA-H-MONITORING-01",
+            "MSA-H-MONITORING-02",
+            "MSA-H-MONITORING-03",
+            "MSA-H-MONITORING-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "监控与检查",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少进行这些检查。可以把检查拆成一个具体、容易完成的小动作。",
+            "middle_response_range": "你报告有时进行这些检查。可以辨认自己常检查什么、容易漏掉什么。",
+            "more_endorsement": "你报告较常进行这些检查。可以用实际作答核对检查是否发现了问题，而不只记录检查次数。",
+            "insufficient": "监控与检查的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "逐步核对变形的等价性与条件，最后用特例或边界情形检验结论。",
+              "用独立解释和新题作答评价掌握，再调整复习时间分配。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "error_help",
+          "report_dimension_id": "math.student.error_help",
+          "label": "错误修正与求助",
+          "definition": "过去两周自述定位错误、使用反馈、提出具体求助和提示后独立再做的行为频率。",
+          "items": [
+            "MSA-H-ERROR_HELP-01",
+            "MSA-H-ERROR_HELP-02",
+            "MSA-H-ERROR_HELP-03",
+            "MSA-H-ERROR_HELP-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "错误修正与求助",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少采取这些修正或求助行动。先选一道题，和支持你的人一起找出需要帮助的具体位置。",
+            "middle_response_range": "你报告有时采用这些修正或求助行动。可以比较什么样的提示更有助于自己继续做。",
+            "more_endorsement": "你报告较常采用这些修正或求助行动。可以关注得到帮助后是否能独立完成新的相关问题。",
+            "insufficient": "错误修正与求助的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "把一次错误定位到概念、假设、推理或运算环节，并写出可检验的修正。",
+              "提出带有已做尝试的具体问题；获得反馈后独立完成一个新变式。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "autonomy",
+          "report_dimension_id": "math.student.autonomy",
+          "label": "自主投入",
+          "definition": "在实际可选择的范围内，自述确定目标、选择任务和调整行动的行为频率；不等同于不需要支持。",
+          "items": [
+            "MSA-H-AUTONOMY-01",
+            "MSA-H-AUTONOMY-02",
+            "MSA-H-AUTONOMY-03",
+            "MSA-H-AUTONOMY-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "自主投入",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你报告较少自己安排这些行动。先提供一个很小的选择机会，再观察是否方便执行。",
+            "middle_response_range": "你报告有时自主安排这些行动。可以明确哪些选择由自己决定、哪些需要协商。",
+            "more_endorsement": "你报告较常自主安排这些行动。可以继续根据理解情况、任务要求和精力调整，而不追求做得越多越好。",
+            "insufficient": "自主投入的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "以实际需要制定一次可检验的学习目标，明确为何选择这项任务。",
+              "依据学习结果和精力调整任务结构，及时协商资源，不以增加时长作为唯一改进。"
+            ]
+          }
+        }
+      ],
+      "dimension_map": {
+        "strategy": [
+          "MSA-H-STRATEGY-01",
+          "MSA-H-STRATEGY-02",
+          "MSA-H-STRATEGY-03",
+          "MSA-H-STRATEGY-04"
+        ],
+        "monitoring": [
+          "MSA-H-MONITORING-01",
+          "MSA-H-MONITORING-02",
+          "MSA-H-MONITORING-03",
+          "MSA-H-MONITORING-04"
+        ],
+        "error_help": [
+          "MSA-H-ERROR_HELP-01",
+          "MSA-H-ERROR_HELP-02",
+          "MSA-H-ERROR_HELP-03",
+          "MSA-H-ERROR_HELP-04"
+        ],
+        "autonomy": [
+          "MSA-H-AUTONOMY-01",
+          "MSA-H-AUTONOMY-02",
+          "MSA-H-AUTONOMY-03",
+          "MSA-H-AUTONOMY-04"
+        ]
+      },
+      "total_score": null,
+      "construct_equivalence_across_bands": "NOT_ESTABLISHED",
+      "substitution_policy": "whole_exact_instrument_only_no_item_splicing_no_score_equating"
+    },
+    {
+      "tool_key": "math_student_experience_short_gap_j_zh_cn",
+      "tool_version": "1.0.0",
+      "content_version": "1.0.0",
+      "scoring_version": "1.0.0",
+      "report_version": "1.0.0",
+      "band": "J",
+      "respondent": "STUDENT_SELF",
+      "subject": "STUDENT",
+      "module": "experience_gap",
+      "name": "数学兴趣与情境紧张自评（初中七至九年级补缺版）",
+      "locale": "zh-CN",
+      "status": "DRAFT",
+      "scientific_maturity": "PILOT",
+      "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+      "response_set_id": "experience_4",
+      "timeframe": "previous_14_days",
+      "instructions": "请只回想最近两周的数学课、数学作业和相关学习活动，判断每句话有多像自己的实际体验。没有标准答案，也不会影响课程成绩。未遇到这种情况、无法判断或暂时不想回答时，请选择对应选项。",
+      "estimated_minutes": [
+        2,
+        3
+      ],
+      "layout": {
+        "items_per_screen": 4,
+        "fixed_item_order": true,
+        "fixed_option_order": true,
+        "back_navigation": true,
+        "resume_same_version": true,
+        "timer_display": false,
+        "show_score_during_answering": false
+      },
+      "administration_modes": [
+        "independent",
+        "neutral_read_aloud"
+      ],
+      "items": [
+        {
+          "item_id": "MSG-J-INTEREST-01",
+          "position": 1,
+          "dimension_id": "interest",
+          "text": "数学学习中出现新的结构或关系时，我想把它弄明白。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-J-INTEREST-02",
+          "position": 2,
+          "dimension_id": "interest",
+          "text": "比较不同解法为什么成立，会引起我的兴趣。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-J-INTEREST-03",
+          "position": 3,
+          "dimension_id": "interest",
+          "text": "发现数学能解释一个实际现象时，我愿意继续探索。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-J-INTEREST-04",
+          "position": 4,
+          "dimension_id": "interest",
+          "text": "即使暂时没有分数奖励，我也能找到想进一步了解的数学内容。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-J-TENSION-01",
+          "position": 5,
+          "dimension_id": "tension",
+          "text": "需要公开解释数学解法时，我会感到紧张。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-J-TENSION-02",
+          "position": 6,
+          "dimension_id": "tension",
+          "text": "数学测验开始前，我会担心自己不能正常发挥。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-J-TENSION-03",
+          "position": 7,
+          "dimension_id": "tension",
+          "text": "做数学题暂时卡住时，我的担心会妨碍继续分析。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-J-TENSION-04",
+          "position": 8,
+          "dimension_id": "tension",
+          "text": "别人很快做出数学题而我还没有思路时，我会明显紧张。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "interest",
+          "report_dimension_id": "math.student.interest",
+          "label": "数学兴趣",
+          "definition": "学生对当前数学活动及探索过程的主观兴趣；不等同于学习价值、成绩或实际学习时长。",
+          "items": [
+            "MSG-J-INTEREST-01",
+            "MSG-J-INTEREST-02",
+            "MSG-J-INTEREST-03",
+            "MSG-J-INTEREST-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学兴趣",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你对这些兴趣描述的平均认同较少。这可以帮助我们找到哪些数学活动更能吸引你。",
+            "middle_response_range": "你的回答落在这些兴趣描述的中间范围。不同活动可能有不同感受，可以看看具体题目的差别。",
+            "more_endorsement": "你对这些兴趣描述的平均认同较多。可以继续选择一个想弄清的问题，观察兴趣能否支持实际探索。",
+            "insufficient": "数学兴趣的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "从本周内容中选一个你愿意追问的关系或理由，安排一次短探索。",
+              "尝试为一条结论寻找不同表示或一个适用边界，记录最有意思的发现。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "tension",
+          "report_dimension_id": "math.student.tension",
+          "label": "数学学习情境紧张",
+          "definition": "数学回答、测验、卡住或限时等情境下的自述紧张和担心；教育体验指标，不是焦虑障碍诊断或AMAS替代版本。",
+          "items": [
+            "MSG-J-TENSION-01",
+            "MSG-J-TENSION-02",
+            "MSG-J-TENSION-03",
+            "MSG-J-TENSION-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学学习情境紧张",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些数学情境中的紧张描述的平均认同较少；这不代表每次都很轻松。",
+            "middle_response_range": "你对这些紧张描述有一定认同。可以找出更容易紧张的具体情境和有帮助的支持。",
+            "more_endorsement": "你对这些数学情境中的紧张描述的平均认同较多。先选择一个较安心、负担较小的方式继续学习，并和信任的成人说明需要。",
+            "insufficient": "数学学习情境紧张的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "向教师具体说明更容易紧张的情境及希望的支持，例如准备时间或先书面表达。",
+              "卡题时先整理条件并求一个局部提示，完成后再决定是否继续。"
+            ]
+          }
+        }
+      ],
+      "dimension_map": {
+        "interest": [
+          "MSG-J-INTEREST-01",
+          "MSG-J-INTEREST-02",
+          "MSG-J-INTEREST-03",
+          "MSG-J-INTEREST-04"
+        ],
+        "tension": [
+          "MSG-J-TENSION-01",
+          "MSG-J-TENSION-02",
+          "MSG-J-TENSION-03",
+          "MSG-J-TENSION-04"
+        ]
+      },
+      "total_score": null,
+      "construct_equivalence_across_bands": "NOT_ESTABLISHED",
+      "substitution_policy": "whole_exact_instrument_only_no_item_splicing_no_score_equating",
+      "relationship_to_full_version": "Shares original wording for the same two constructs; independent frozen instrument, no automatic score pooling or equivalence claim.",
+      "selection_status": "DEFAULT_GAP_MODULE"
+    },
+    {
+      "tool_key": "math_student_experience_short_gap_h_zh_cn",
+      "tool_version": "1.0.0",
+      "content_version": "1.0.0",
+      "scoring_version": "1.0.0",
+      "report_version": "1.0.0",
+      "band": "H",
+      "respondent": "STUDENT_SELF",
+      "subject": "STUDENT",
+      "module": "experience_gap",
+      "name": "数学兴趣与情境紧张自评（高中十至十二年级补缺版）",
+      "locale": "zh-CN",
+      "status": "DRAFT",
+      "scientific_maturity": "PILOT",
+      "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+      "response_set_id": "experience_4",
+      "timeframe": "previous_14_days",
+      "instructions": "请只回想最近两周的数学课、数学作业和相关学习活动，判断每句话有多像自己的实际体验。没有标准答案，也不会影响课程成绩。未遇到这种情况、无法判断或暂时不想回答时，请选择对应选项。",
+      "estimated_minutes": [
+        2,
+        3
+      ],
+      "layout": {
+        "items_per_screen": 4,
+        "fixed_item_order": true,
+        "fixed_option_order": true,
+        "back_navigation": true,
+        "resume_same_version": true,
+        "timer_display": false,
+        "show_score_during_answering": false
+      },
+      "administration_modes": [
+        "independent",
+        "neutral_read_aloud"
+      ],
+      "items": [
+        {
+          "item_id": "MSG-H-INTEREST-01",
+          "position": 1,
+          "dimension_id": "interest",
+          "text": "理解一个数学结论背后的结构或关系，会引起我的兴趣。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-H-INTEREST-02",
+          "position": 2,
+          "dimension_id": "interest",
+          "text": "比较几种数学方法各自适用的条件，让我愿意继续思考。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-H-INTEREST-03",
+          "position": 3,
+          "dimension_id": "interest",
+          "text": "发现数学模型能够解释真实问题时，我想进一步了解。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-H-INTEREST-04",
+          "position": 4,
+          "dimension_id": "interest",
+          "text": "在规定学习任务之外，我也能找到自己愿意探究的数学问题。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-H-TENSION-01",
+          "position": 5,
+          "dimension_id": "tension",
+          "text": "需要公开说明数学推理时，我会感到紧张。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-H-TENSION-02",
+          "position": 6,
+          "dimension_id": "tension",
+          "text": "开始数学考试前，我会担心自己不能正常发挥。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-H-TENSION-03",
+          "position": 7,
+          "dimension_id": "tension",
+          "text": "数学问题一时无法推进时，担心会干扰我的进一步思考。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        },
+        {
+          "item_id": "MSG-H-TENSION-04",
+          "position": 8,
+          "dimension_id": "tension",
+          "text": "在限时完成数学问题的情境中，我会明显感到紧张。",
+          "response_set_id": "experience_4",
+          "transform": "identity",
+          "required_to_present": true,
+          "required_to_answer": false,
+          "additional_missing_options": []
+        }
+      ],
+      "dimensions": [
+        {
+          "dimension_id": "interest",
+          "report_dimension_id": "math.student.interest",
+          "label": "数学兴趣",
+          "definition": "学生对当前数学活动及探索过程的主观兴趣；不等同于学习价值、成绩或实际学习时长。",
+          "items": [
+            "MSG-H-INTEREST-01",
+            "MSG-H-INTEREST-02",
+            "MSG-H-INTEREST-03",
+            "MSG-H-INTEREST-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学兴趣",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你对这些兴趣描述的平均认同较少。这可以帮助我们找到哪些数学活动更能吸引你。",
+            "middle_response_range": "你的回答落在这些兴趣描述的中间范围。不同活动可能有不同感受，可以看看具体题目的差别。",
+            "more_endorsement": "你对这些兴趣描述的平均认同较多。可以继续选择一个想弄清的问题，观察兴趣能否支持实际探索。",
+            "insufficient": "数学兴趣的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "选择一个近期数学结论，探究其适用条件或与其他内容的联系。",
+              "从真实数据或问题中提出一个可用数学分析的小问题，记录探索价值。"
+            ]
+          }
+        },
+        {
+          "dimension_id": "tension",
+          "report_dimension_id": "math.student.tension",
+          "label": "数学学习情境紧张",
+          "definition": "数学回答、测验、卡住或限时等情境下的自述紧张和担心；教育体验指标，不是焦虑障碍诊断或AMAS替代版本。",
+          "items": [
+            "MSG-H-TENSION-01",
+            "MSG-H-TENSION-02",
+            "MSG-H-TENSION-03",
+            "MSG-H-TENSION-04"
+          ],
+          "minimum_answered": 3,
+          "aggregation": "available_item_mean",
+          "range": [
+            0,
+            3
+          ],
+          "direction": "higher_is_more",
+          "more_means": "数学学习情境紧张",
+          "desirability": "context_dependent",
+          "reverse_items": [],
+          "feedback": {
+            "less_endorsement": "你目前对这些数学情境中的紧张描述的平均认同较少；这不代表每次都很轻松。",
+            "middle_response_range": "你对这些紧张描述有一定认同。可以找出更容易紧张的具体情境和有帮助的支持。",
+            "more_endorsement": "你对这些数学情境中的紧张描述的平均认同较多。先选择一个较安心、负担较小的方式继续学习，并和信任的成人说明需要。",
+            "insufficient": "数学学习情境紧张的有效作答不足，本次不形成均分或分段。可以保留愿意分享的具体经历。",
+            "actions": [
+              "明确紧张主要出现在哪类情境，和可信任的成人商量可调整的准备或表达方式。",
+              "遇到无法推进的问题时先整理条件、边界和局部疑问，再决定求助或短暂停顿。"
+            ]
+          }
+        }
+      ],
+      "dimension_map": {
+        "interest": [
+          "MSG-H-INTEREST-01",
+          "MSG-H-INTEREST-02",
+          "MSG-H-INTEREST-03",
+          "MSG-H-INTEREST-04"
+        ],
+        "tension": [
+          "MSG-H-TENSION-01",
+          "MSG-H-TENSION-02",
+          "MSG-H-TENSION-03",
+          "MSG-H-TENSION-04"
+        ]
+      },
+      "total_score": null,
+      "construct_equivalence_across_bands": "NOT_ESTABLISHED",
+      "substitution_policy": "whole_exact_instrument_only_no_item_splicing_no_score_equating",
+      "relationship_to_full_version": "Shares original wording for the same two constructs; independent frozen instrument, no automatic score pooling or equivalence claim.",
+      "selection_status": "DEFAULT_GAP_MODULE"
+    }
+  ],
+  "selection_profiles": [
+    {
+      "band": "P1",
+      "default_tools": [
+        {
+          "tool_key": "math_student_experience_p1_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.0.0",
+          "source": "new",
+          "item_count": 12
+        },
+        {
+          "tool_key": "math_student_action_p1_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.0.0",
+          "source": "new",
+          "item_count": 8
+        }
+      ],
+      "default_self_report_item_count": 20,
+      "existing_source_unavailable": "HOLD_AFFECTED_SLOT_AND_SHOW_REASON_NO_SILENT_REPLACEMENT",
+      "explicit_alternative_tools": [],
+      "alternative_rule": "J/H full-original profile replaces BOTH existing ASE/VC and gap experience module together; do not double-administer equivalent constructs by default."
+    },
+    {
+      "band": "P2",
+      "default_tools": [
+        {
+          "tool_key": "math_student_experience_p2_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.0.0",
+          "source": "new",
+          "item_count": 20
+        },
+        {
+          "tool_key": "math_student_action_p2_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.0.0",
+          "source": "new",
+          "item_count": 16
+        }
+      ],
+      "default_self_report_item_count": 36,
+      "existing_source_unavailable": "HOLD_AFFECTED_SLOT_AND_SHOW_REASON_NO_SILENT_REPLACEMENT",
+      "explicit_alternative_tools": [],
+      "alternative_rule": "J/H full-original profile replaces BOTH existing ASE/VC and gap experience module together; do not double-administer equivalent constructs by default."
+    },
+    {
+      "band": "P3",
+      "default_tools": [
+        {
+          "tool_key": "math_student_experience_p3_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.0.0",
+          "source": "new",
+          "item_count": 20
+        },
+        {
+          "tool_key": "math_student_action_p3_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.0.0",
+          "source": "new",
+          "item_count": 16
+        }
+      ],
+      "default_self_report_item_count": 36,
+      "existing_source_unavailable": "HOLD_AFFECTED_SLOT_AND_SHOW_REASON_NO_SILENT_REPLACEMENT",
+      "explicit_alternative_tools": [],
+      "alternative_rule": "J/H full-original profile replaces BOTH existing ASE/VC and gap experience module together; do not double-administer equivalent constructs by default."
+    },
+    {
+      "band": "J",
+      "default_tools": [
+        {
+          "tool_key": "academic_self_efficacy_mathematics_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.1.0",
+          "source": "existing",
+          "item_count": 5
+        },
+        {
+          "tool_key": "value_cost_mathematics_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.1.0",
+          "source": "existing",
+          "item_count": 7
+        },
+        {
+          "tool_key": "math_student_experience_short_gap_j_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.0.0",
+          "source": "new",
+          "item_count": 8
+        },
+        {
+          "tool_key": "math_student_action_j_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.0.0",
+          "source": "new",
+          "item_count": 16
+        }
+      ],
+      "default_self_report_item_count": 36,
+      "existing_source_unavailable": "HOLD_AFFECTED_SLOT_AND_SHOW_REASON_NO_SILENT_REPLACEMENT",
+      "explicit_alternative_tools": [
+        "math_student_experience_j_zh_cn",
+        "math_student_action_j_zh_cn"
+      ],
+      "alternative_rule": "J/H full-original profile replaces BOTH existing ASE/VC and gap experience module together; do not double-administer equivalent constructs by default."
+    },
+    {
+      "band": "H",
+      "default_tools": [
+        {
+          "tool_key": "academic_self_efficacy_mathematics_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.1.0",
+          "source": "existing",
+          "item_count": 5
+        },
+        {
+          "tool_key": "value_cost_mathematics_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.1.0",
+          "source": "existing",
+          "item_count": 7
+        },
+        {
+          "tool_key": "math_student_experience_short_gap_h_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.0.0",
+          "source": "new",
+          "item_count": 8
+        },
+        {
+          "tool_key": "math_student_action_h_zh_cn",
+          "content_version": "1.0.0",
+          "scoring_version": "1.0.0",
+          "report_version": "1.0.0",
+          "source": "new",
+          "item_count": 16
+        }
+      ],
+      "default_self_report_item_count": 36,
+      "existing_source_unavailable": "HOLD_AFFECTED_SLOT_AND_SHOW_REASON_NO_SILENT_REPLACEMENT",
+      "explicit_alternative_tools": [
+        "math_student_experience_h_zh_cn",
+        "math_student_action_h_zh_cn"
+      ],
+      "alternative_rule": "J/H full-original profile replaces BOTH existing ASE/VC and gap experience module together; do not double-administer equivalent constructs by default."
+    }
+  ],
+  "reused_source_contract": {
+    "audit_file": "source-audit/scales_audit.json",
+    "baseline": "c799a589871e47a34af460f7882b79091fe51c92",
+    "scope": "source declarations, not production database admission",
+    "default_existing_tools": [
+      "academic_self_efficacy_mathematics_zh_cn@1.0.0",
+      "value_cost_mathematics_zh_cn@1.0.0"
+    ],
+    "scoring_rule": "Existing scales retain their own item keys, response anchors, missing policies, timeframe, scoring and report version. The original-tool 0..3 rules in this file DO NOT apply to reused scales.",
+    "report_mapping": {
+      "academic_self_efficacy_mathematics_zh_cn/academic_self_efficacy": "math.existing.academic_self_efficacy",
+      "value_cost_mathematics_zh_cn/value": "math.existing.value",
+      "value_cost_mathematics_zh_cn/cost": "math.existing.time_cost"
+    },
+    "do_not_equate": "Do not label legacy course self-efficacy as the new task-specific efficacy; do not relabel legacy time-cost as the new time-and-energy burden. Display their actual constructs."
+  },
+  "global_report_text": {
+    "student_header": "这些新编自评结果记录你最近两周的数学学习体验和做法，帮助选择下一次可以尝试的小改变。复用工具另按各自原指导语中的时间范围解释。",
+    "limitation": "结果来自本次自评，不能单独证明数学能力、努力程度或原因。不同年段版本尚未建立等值关系；当前不提供同龄排名、临界值或诊断。",
+    "partial": "本维度有{n_missing}题未形成有效回答，显示的均分只来自{n_valid}题。请结合具体经历理解。",
+    "no_data": "本次没有足够的自评信息。可以从一件愿意谈的数学学习经历开始，不必补齐所有问题。",
+    "adult_disclosure": "只有满足当前角色、授权和被试关联规则的报告才显示。成人看到的摘要标注为学生自述，不自动显示原始题目答案。",
+    "pilot_label": "原创试用工具，按原作答选项作描述；测量精度与效度尚待本地检验。"
+  }
+}

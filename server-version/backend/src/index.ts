@@ -1,3 +1,4 @@
+import { mathSupportSchoolSettingsRouter } from './modules/math-learning-support/school-settings.routes'
 import trainingAdminRouter from './routes/trainingAdmin'
 import {surveyGovernedToolsRouter,surveyGovernedUseRouter,surveyGovernedResearcherRouter} from './modules/survey/governed-tool.routes'
 import huiteacherPrivateFormRuntimeRoutes from './modules/huiteacher/privateFormRuntime.routes'
@@ -393,6 +394,7 @@ app.use('/api/huiteacher',teacherReportPrivacyRoutes)
 app.use('/api/platform/education',platformEducationRoutes)
 app.use('/api/campus', schoolOriginGuard)
 app.use('/api/campus/auth', campusAuthRoutes)
+app.use('/api/campus/math-support', mathSupportSchoolSettingsRouter)
 app.use('/api/campus', campusAdmissionRoutes)
 app.use('/api/campus', campusStaffRoutes)
 app.use('/api/campus', campusPersonnelRoutes)

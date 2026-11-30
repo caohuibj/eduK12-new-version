@@ -1,0 +1,518 @@
+{
+  "schema_version": "math-toolkit.adult-forms.1",
+  "version": "1.0.0",
+  "forms": [
+    {
+      "form_id": "math_parent_context",
+      "family": "FORM_SECTION",
+      "scope": "caregiver_student",
+      "respondent_type": "PARENT",
+      "band_binding": "all six bands",
+      "fields": [
+        {
+          "id": "caregiver_relationship",
+          "label": "您与孩子的关系",
+          "type": "single_choice",
+          "options": [
+            {
+              "value": "PARENT",
+              "label": "父母"
+            },
+            {
+              "value": "GRANDPARENT",
+              "label": "祖辈"
+            },
+            {
+              "value": "OTHER_CAREGIVER",
+              "label": "其他主要照料者"
+            },
+            {
+              "value": "DECLINED",
+              "label": "暂不回答"
+            }
+          ],
+          "required": true,
+          "scored": false
+        },
+        {
+          "id": "weekly_direct_support",
+          "label": "过去两周，您直接参与孩子数学学习或游戏通常持续多久？",
+          "type": "single_choice",
+          "options": [
+            {
+              "value": "NONE",
+              "label": "未直接参与"
+            },
+            {
+              "value": "UNDER_15",
+              "label": "每次通常少于15分钟"
+            },
+            {
+              "value": "15_TO_30",
+              "label": "每次通常15–30分钟"
+            },
+            {
+              "value": "OVER_30",
+              "label": "每次通常超过30分钟"
+            },
+            {
+              "value": "VARIABLE",
+              "label": "差别较大或记不清"
+            }
+          ],
+          "required": false,
+          "scored": false
+        },
+        {
+          "id": "observed_math_occasions",
+          "label": "过去两周，您亲自参与或观察该孩子数学学习或数学游戏约多少次？",
+          "type": "single_choice",
+          "options": [
+            {
+              "value": "ZERO",
+              "label": "0次"
+            },
+            {
+              "value": "ONE",
+              "label": "1次"
+            },
+            {
+              "value": "TWO_TO_FOUR",
+              "label": "2–4次"
+            },
+            {
+              "value": "FIVE_PLUS",
+              "label": "5次或以上"
+            },
+            {
+              "value": "UNKNOWN",
+              "label": "记不清"
+            }
+          ],
+          "required": true,
+          "scored": false
+        },
+        {
+          "id": "observation_contexts",
+          "label": "您主要在哪些情境中了解孩子？",
+          "type": "multi_choice",
+          "options": [
+            {
+              "value": "GAME",
+              "label": "生活或游戏"
+            },
+            {
+              "value": "HOMEWORK",
+              "label": "学校作业"
+            },
+            {
+              "value": "CLASS",
+              "label": "课堂"
+            },
+            {
+              "value": "EXTRA",
+              "label": "课外活动或辅导"
+            },
+            {
+              "value": "DISCUSSION",
+              "label": "交流或讲解"
+            },
+            {
+              "value": "OTHER",
+              "label": "其他"
+            }
+          ],
+          "required": false,
+          "scored": false
+        },
+        {
+          "id": "support_priority",
+          "label": "本次最希望讨论哪方面的支持？",
+          "type": "single_choice",
+          "options": [
+            {
+              "value": "UNDERSTAND",
+              "label": "理解概念或题意"
+            },
+            {
+              "value": "METHOD",
+              "label": "选择与检查方法"
+            },
+            {
+              "value": "EMOTION",
+              "label": "遇到困难时的体验"
+            },
+            {
+              "value": "ORGANISE",
+              "label": "安排时间和任务"
+            },
+            {
+              "value": "HELP",
+              "label": "怎样给予帮助"
+            },
+            {
+              "value": "NO_SPECIFIC",
+              "label": "暂时没有特别想讨论的方面"
+            }
+          ],
+          "required": false,
+          "scored": false
+        },
+        {
+          "id": "context_note",
+          "label": "如有需要，可补充一个具体情境（不填写其他学生姓名或家庭隐私）。",
+          "type": "text",
+          "max_length": 300,
+          "required": false,
+          "scored": false
+        }
+      ],
+      "routing_rules": [
+        {
+          "if": "observed_math_occasions == ZERO",
+          "then": "Do not administer parent_observer or parent_support for this period; store SKIPPED_NO_OPPORTUNITY, offer unscored action cards."
+        },
+        {
+          "if": "observed_math_occasions == ONE",
+          "then": "Add CONTEXT_LIMITED to reports; retain valid responses."
+        }
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "form_id": "math_teacher_class_context",
+      "family": "FORM_SECTION",
+      "scope": "classroom",
+      "respondent_type": "TEACHER",
+      "fields": [
+        {
+          "id": "teaching_duration",
+          "label": "您教这个班已有多久？",
+          "type": "single_choice",
+          "options": [
+            {
+              "value": "UNDER_2W",
+              "label": "不足2周"
+            },
+            {
+              "value": "2W_TO_TERM",
+              "label": "2周至1学期"
+            },
+            {
+              "value": "OVER_TERM",
+              "label": "超过1学期"
+            }
+          ],
+          "required": true,
+          "scored": false
+        },
+        {
+          "id": "recent_math_lessons",
+          "label": "过去两周，您亲自开展的数学课或数学活动次数",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80,
+          "required": true,
+          "scored": false
+        },
+        {
+          "id": "class_size",
+          "label": "该班当前学生人数",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "required": false,
+          "scored": false
+        },
+        {
+          "id": "delivered_topics",
+          "label": "请选择过去两周实际涉及的内容（按本年段显示选项）。",
+          "type": "multi_choice",
+          "options_by_band": {
+            "K": [
+              {
+                "value": "TOPIC_1",
+                "label": "点数与一一对应"
+              },
+              {
+                "value": "TOPIC_2",
+                "label": "比较多少或大小"
+              },
+              {
+                "value": "TOPIC_3",
+                "label": "形状与搭建"
+              },
+              {
+                "value": "TOPIC_4",
+                "label": "分类与规律"
+              }
+            ],
+            "P1": [
+              {
+                "value": "TOPIC_1",
+                "label": "数与位值"
+              },
+              {
+                "value": "TOPIC_2",
+                "label": "20以内及较大数加减"
+              },
+              {
+                "value": "TOPIC_3",
+                "label": "图形与测量"
+              },
+              {
+                "value": "TOPIC_4",
+                "label": "看图表达数量关系"
+              }
+            ],
+            "P2": [
+              {
+                "value": "TOPIC_1",
+                "label": "整数乘除"
+              },
+              {
+                "value": "TOPIC_2",
+                "label": "分数初步认识"
+              },
+              {
+                "value": "TOPIC_3",
+                "label": "测量与图形"
+              },
+              {
+                "value": "TOPIC_4",
+                "label": "表格及简单数据"
+              }
+            ],
+            "P3": [
+              {
+                "value": "TOPIC_1",
+                "label": "分数小数"
+              },
+              {
+                "value": "TOPIC_2",
+                "label": "比例与百分数"
+              },
+              {
+                "value": "TOPIC_3",
+                "label": "面积体积"
+              },
+              {
+                "value": "TOPIC_4",
+                "label": "数据与可能性"
+              }
+            ],
+            "J": [
+              {
+                "value": "TOPIC_1",
+                "label": "数与式"
+              },
+              {
+                "value": "TOPIC_2",
+                "label": "方程与函数"
+              },
+              {
+                "value": "TOPIC_3",
+                "label": "几何与证明"
+              },
+              {
+                "value": "TOPIC_4",
+                "label": "统计与概率"
+              }
+            ],
+            "H": [
+              {
+                "value": "TOPIC_1",
+                "label": "函数与导数"
+              },
+              {
+                "value": "TOPIC_2",
+                "label": "几何与向量"
+              },
+              {
+                "value": "TOPIC_3",
+                "label": "数列与论证"
+              },
+              {
+                "value": "TOPIC_4",
+                "label": "概率与统计"
+              }
+            ]
+          },
+          "required": false,
+          "scored": false
+        },
+        {
+          "id": "class_support_priority",
+          "label": "本班当前最需要关注的数学学习支持",
+          "type": "single_choice",
+          "options": [
+            {
+              "value": "PREREQUISITES",
+              "label": "先备知识与概念入口"
+            },
+            {
+              "value": "EXPLANATION",
+              "label": "解释与表示"
+            },
+            {
+              "value": "FEEDBACK",
+              "label": "错误反馈与修正"
+            },
+            {
+              "value": "CHOICE",
+              "label": "任务选择与求助"
+            },
+            {
+              "value": "PACING",
+              "label": "节奏和练习安排"
+            },
+            {
+              "value": "UNKNOWN",
+              "label": "暂不确定"
+            }
+          ],
+          "required": false,
+          "scored": false
+        }
+      ],
+      "routing_rules": [
+        {
+          "if": "recent_math_lessons == 0",
+          "then": "Skip classroom self-report for this period; show no observation context."
+        },
+        {
+          "if": "teaching_duration == UNDER_2W",
+          "then": "Add CONTEXT_LIMITED; do not infer stable classroom pattern."
+        }
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "form_id": "math_teacher_student_context",
+      "family": "FORM_SECTION",
+      "scope": "student",
+      "respondent_type": "TEACHER",
+      "fields": [
+        {
+          "id": "observed_math_occasions",
+          "label": "过去两周，您亲自参与或观察该孩子数学学习或数学游戏约多少次？",
+          "type": "single_choice",
+          "options": [
+            {
+              "value": "ZERO",
+              "label": "0次"
+            },
+            {
+              "value": "ONE",
+              "label": "1次"
+            },
+            {
+              "value": "TWO_TO_FOUR",
+              "label": "2–4次"
+            },
+            {
+              "value": "FIVE_PLUS",
+              "label": "5次或以上"
+            },
+            {
+              "value": "UNKNOWN",
+              "label": "记不清"
+            }
+          ],
+          "required": true,
+          "scored": false
+        },
+        {
+          "id": "observation_contexts",
+          "label": "您主要在哪些情境中了解孩子？",
+          "type": "multi_choice",
+          "options": [
+            {
+              "value": "GAME",
+              "label": "生活或游戏"
+            },
+            {
+              "value": "HOMEWORK",
+              "label": "学校作业"
+            },
+            {
+              "value": "CLASS",
+              "label": "课堂"
+            },
+            {
+              "value": "EXTRA",
+              "label": "课外活动或辅导"
+            },
+            {
+              "value": "DISCUSSION",
+              "label": "交流或讲解"
+            },
+            {
+              "value": "OTHER",
+              "label": "其他"
+            }
+          ],
+          "required": false,
+          "scored": false
+        },
+        {
+          "id": "support_priority",
+          "label": "本次最希望讨论哪方面的支持？",
+          "type": "single_choice",
+          "options": [
+            {
+              "value": "UNDERSTAND",
+              "label": "理解概念或题意"
+            },
+            {
+              "value": "METHOD",
+              "label": "选择与检查方法"
+            },
+            {
+              "value": "EMOTION",
+              "label": "遇到困难时的体验"
+            },
+            {
+              "value": "ORGANISE",
+              "label": "安排时间和任务"
+            },
+            {
+              "value": "HELP",
+              "label": "怎样给予帮助"
+            },
+            {
+              "value": "NO_SPECIFIC",
+              "label": "暂时没有特别想讨论的方面"
+            }
+          ],
+          "required": false,
+          "scored": false
+        },
+        {
+          "id": "context_note",
+          "label": "如有需要，可补充一个具体情境（不填写其他学生姓名或家庭隐私）。",
+          "type": "text",
+          "max_length": 300,
+          "required": false,
+          "scored": false
+        }
+      ],
+      "routing_rules": [
+        {
+          "if": "observed_math_occasions == ZERO",
+          "then": "Skip teacher_observer; no numeric output."
+        },
+        {
+          "if": "observed_math_occasions == ONE",
+          "then": "Add CONTEXT_LIMITED."
+        }
+      ],
+      "estimated_minutes": 1
+    }
+  ],
+  "facts_are_not_scales": true,
+  "aggregation": "none",
+  "background_variables_do_not_adjust_scores": true,
+  "free_text_policy": "human-readable only; no LLM inference of diagnoses, personality or teacher/parent quality",
+  "no_external_notifications": true
+}

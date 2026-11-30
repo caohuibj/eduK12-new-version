@@ -208,6 +208,8 @@ model Organization {
   accessDenies     OrganizationAccessDeny[]
   governanceAudits OrganizationGovernanceAudit[]
   commandReceipts  OrganizationCommandReceipt[]
+  mathSupportPeriods MathSupportPeriod[]
+  mathSupportRetentionPolicies MathSupportRetentionPolicy[]
 
   @@map("organizations")
 }
@@ -4789,4 +4791,31 @@ model CognitiveFluencyReview {
 
   @@id([sessionId, revision])
   @@map("cognitive_fluency_reviews")
+}
+
+model MathSupportPeriod {
+  id       String
+  schoolId String   @map("school_id")
+  label    String
+  startsOn DateTime @map("starts_on") @db.Date
+  endsOn   DateTime @map("ends_on") @db.Date
+  school   Organization @relation(fields: [schoolId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@id([schoolId, id])
+  @@map("math_support_periods")
+}
+
+model MathSupportRetentionPolicy {
+  id            String
+  schoolId      String @map("school_id")
+  version       Int
+  label         String
+  retentionDays Int    @map("retention_days")
+  notice        String
+  active        Boolean @default(true)
+  school        Organization @relation(fields: [schoolId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@id([schoolId, id])
+  @@index([schoolId, active])
+  @@map("math_support_retention_policies")
 }

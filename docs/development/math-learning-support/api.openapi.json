@@ -1,0 +1,1421 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "eduK12 Mathematics Support New API Contract",
+    "version": "1.0.0",
+    "description": "Implementation specification only. Existing START/checkpoint/FINAL routes remain authoritative; this file does not create a running service."
+  },
+  "servers": [
+    {
+      "url": "/api/campus/math-support"
+    }
+  ],
+  "paths": {
+    "/catalog": {
+      "get": {
+        "operationId": "get_catalog",
+        "summary": "List exact available tools and unavailable reasons",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "band",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "K",
+                "P1",
+                "P2",
+                "P3",
+                "J",
+                "H"
+              ]
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "COMPREHENSIVE",
+                "TARGETED",
+                "CLASS_SUPPORT"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized result; see 11 API contract"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          }
+        }
+      }
+    },
+    "/episodes": {
+      "post": {
+        "operationId": "post_episodes",
+        "summary": "Create one support episode",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          },
+          "201": {
+            "description": "Created; exact receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutationReceipt"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEpisode"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/episodes/{episodeId}/compile": {
+      "post": {
+        "operationId": "post_episodes_episodeId_compile",
+        "summary": "Freeze all role slots and content",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized result; see 11 API contract"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompileEpisode"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/episodes/{episodeId}/assign": {
+      "post": {
+        "operationId": "post_episodes_episodeId_assign",
+        "summary": "Assign independent respondent plans",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized result; see 11 API contract"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignEpisode"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/episodes/{episodeId}": {
+      "get": {
+        "operationId": "get_episodes_episodeId",
+        "summary": "Read permitted status and metadata",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized result; see 11 API contract"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          }
+        }
+      }
+    },
+    "/episodes/{episodeId}/report": {
+      "get": {
+        "operationId": "get_episodes_episodeId_report",
+        "summary": "Read one audience projection",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "audience",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "STUDENT",
+                "PARENT",
+                "TEACHER_CASE",
+                "ADMIN_STATUS"
+              ]
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized result; see 11 API contract",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "No current relationship, permission or report revision for this audience"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          },
+          "202": {
+            "description": "Pending because the requested audience has no available source yet"
+          }
+        }
+      }
+    },
+    "/episodes/{episodeId}/actions": {
+      "post": {
+        "operationId": "post_episodes_episodeId_actions",
+        "summary": "Propose support action",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          },
+          "201": {
+            "description": "Created; exact receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutationReceipt"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAction"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actions/{actionId}": {
+      "patch": {
+        "operationId": "patch_actions_actionId",
+        "summary": "Move allowed action state with revision",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "actionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized result; see 11 API contract"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAction"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actions/{actionId}/followups": {
+      "post": {
+        "operationId": "post_actions_actionId_followups",
+        "summary": "Record action review",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "actionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          },
+          "201": {
+            "description": "Created; exact receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutationReceipt"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FollowUp"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classes/{classId}/report": {
+      "get": {
+        "operationId": "get_classes_classId_report",
+        "summary": "Read privacy-filtered class aggregation",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "classId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "band",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "K",
+                "P1",
+                "P2",
+                "P3",
+                "J",
+                "H"
+              ]
+            }
+          },
+          {
+            "name": "toolIdentity",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "dateWindow",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}/\\d{4}-\\d{2}-\\d{2}$",
+              "description": "Inclusive ISO calendar dates, start/end. Start must be on or before end."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized result; see 11 API contract"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          }
+        }
+      }
+    },
+    "/episodes/{episodeId}/export": {
+      "post": {
+        "operationId": "post_episodes_episodeId_export",
+        "summary": "Queue authorized export",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          },
+          "202": {
+            "description": "Queued with jobId"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/episodes/{episodeId}/cancel": {
+      "post": {
+        "operationId": "post_episodes_episodeId_cancel",
+        "summary": "Stop new assignment",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized result; see 11 API contract"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelEpisode"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "platformSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "platform-session",
+        "description": "Logical placeholder for existing entry authentication; use actual repository session middleware and cookie name, do not add a second login system."
+      }
+    },
+    "schemas": {
+      "CreateEpisode": {
+        "type": "object",
+        "required": [
+          "subjectStudentId",
+          "classId",
+          "periodId",
+          "band",
+          "purpose",
+          "responsibleActorId",
+          "retentionPolicyId"
+        ],
+        "properties": {
+          "subjectStudentId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "classId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "periodId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "band": {
+            "enum": [
+              "K",
+              "P1",
+              "P2",
+              "P3",
+              "J",
+              "H"
+            ]
+          },
+          "purpose": {
+            "enum": [
+              "COMPREHENSIVE",
+              "TARGETED",
+              "CLASS_SUPPORT"
+            ]
+          },
+          "responsibleActorId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "retentionPolicyId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "CompileEpisode": {
+        "type": "object",
+        "required": [
+          "protocolKey",
+          "form",
+          "knowledgeStates",
+          "accommodations"
+        ],
+        "properties": {
+          "protocolKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "form": {
+            "enum": [
+              "A",
+              "B"
+            ]
+          },
+          "knowledgeStates": {
+            "type": "object",
+            "additionalProperties": {
+              "enum": [
+                "TAUGHT",
+                "NOT_TAUGHT",
+                "UNSURE"
+              ]
+            },
+            "propertyNames": {
+              "pattern": "^task_exposure\\.[a-z0-9_]+$"
+            }
+          },
+          "accommodations": {
+            "type": "object",
+            "required": [
+              "neutralReadAloud",
+              "inputMode"
+            ],
+            "properties": {
+              "neutralReadAloud": {
+                "type": "boolean"
+              },
+              "inputMode": {
+                "enum": [
+                  "SELF",
+                  "POINT_AND_RECORDER"
+                ]
+              },
+              "visualScale": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 3
+              }
+            },
+            "additionalProperties": false
+          },
+          "explicitAlternative": {
+            "enum": [
+              "FULL_ORIGINAL_EXPERIENCE",
+              null
+            ]
+          },
+          "materialBandOverride": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "K",
+              "P1",
+              "P2",
+              "P3",
+              "J",
+              "H",
+              null
+            ]
+          },
+          "overrideReason": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "optionalStudentTools": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "maxItems": 8,
+            "uniqueItems": true
+          },
+          "includeParentSituations": {
+            "type": "boolean",
+            "default": false
+          },
+          "includeTeacherSituations": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "AssignEpisode": {
+        "type": "object",
+        "required": [
+          "snapshotHash",
+          "permittedRespondents"
+        ],
+        "properties": {
+          "snapshotHash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "permittedRespondents": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "respondentId",
+                "purpose",
+                "relationshipId"
+              ],
+              "properties": {
+                "respondentId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "purpose": {
+                  "enum": [
+                    "STUDENT_SELF",
+                    "PARENT_SELF",
+                    "PARENT_OBSERVER",
+                    "TEACHER_CLASS_SELF",
+                    "TEACHER_OBSERVER"
+                  ]
+                },
+                "relationshipId": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateAction": {
+        "type": "object",
+        "required": [
+          "actionKey",
+          "evidenceRefs",
+          "ownerRole",
+          "dueAt"
+        ],
+        "properties": {
+          "actionKey": {
+            "enum": [
+              "math_pa01",
+              "math_pa02",
+              "math_pc01",
+              "math_pc02",
+              "math_pe01",
+              "math_pe02",
+              "math_ps01",
+              "math_ps02",
+              "math_pt01",
+              "math_pt02",
+              "math_tc01",
+              "math_tc02",
+              "math_td01",
+              "math_td02",
+              "math_te01",
+              "math_te02",
+              "math_ta01",
+              "math_ta02",
+              "math_tp01",
+              "math_tp02",
+              "math_oa01",
+              "math_oa02",
+              "math_oh01",
+              "math_oh02",
+              "math_os01",
+              "math_os02",
+              "math_student_interest",
+              "math_student_efficacy",
+              "math_student_value",
+              "math_student_burden",
+              "math_student_tension",
+              "math_student_strategy",
+              "math_student_monitoring",
+              "math_student_error_help",
+              "math_student_autonomy",
+              "math_task_quantity",
+              "math_task_representation",
+              "math_task_reasoning",
+              "math_collect_example"
+            ]
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "ownerRole": {
+            "enum": [
+              "STUDENT",
+              "PARENT",
+              "TEACHER"
+            ]
+          },
+          "dueAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateAction": {
+        "type": "object",
+        "required": [
+          "status",
+          "revision"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "ACCEPTED",
+              "IN_PROGRESS",
+              "REVIEWED",
+              "DECLINED",
+              "CANCELLED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "FollowUp": {
+        "type": "object",
+        "required": [
+          "doneCount",
+          "whatHelped",
+          "whatWasHard",
+          "nextChoice"
+        ],
+        "properties": {
+          "doneCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "whatHelped": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "whatWasHard": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "nextChoice": {
+            "enum": [
+              "continue",
+              "change",
+              "stop"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "ExportRequest": {
+        "type": "object",
+        "required": [
+          "profile",
+          "sourceScope"
+        ],
+        "properties": {
+          "profile": {
+            "enum": [
+              "STATUS_ONLY",
+              "AUTHORIZED_SCORES",
+              "AUTHORIZED_RAW"
+            ]
+          },
+          "sourceScope": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "CancelEpisode": {
+        "type": "object",
+        "required": [
+          "reasonCode"
+        ],
+        "properties": {
+          "reasonCode": {
+            "enum": [
+              "REQUESTED",
+              "DUPLICATE_ASSIGNMENT",
+              "WRONG_SCOPE",
+              "OTHER"
+            ]
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "details": {
+            "type": "object"
+          }
+        }
+      },
+      "Report": {
+        "type": "object",
+        "required": [
+          "reportKey",
+          "reportVersion",
+          "revision",
+          "audience",
+          "sourceRefs",
+          "cards"
+        ],
+        "properties": {
+          "reportKey": {
+            "const": "math_learning_support_report"
+          },
+          "reportVersion": {
+            "const": "1.0.0"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "audience": {
+            "enum": [
+              "STUDENT",
+              "PARENT",
+              "TEACHER_CASE",
+              "TEACHER_CLASS",
+              "ADMIN_STATUS"
+            ]
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "finalId",
+                "toolIdentity",
+                "sourceHash"
+              ],
+              "properties": {
+                "finalId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "toolIdentity": {
+                  "type": "object"
+                },
+                "sourceHash": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type",
+                "text",
+                "sourceRefIndices"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "task",
+                    "self",
+                    "observer",
+                    "missing",
+                    "scope",
+                    "action",
+                    "followup",
+                    "source_status",
+                    "aggregate"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sourceRefIndices": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "metric": {
+                  "type": "object",
+                  "required": [
+                    "value",
+                    "unit",
+                    "validN",
+                    "plannedN",
+                    "quality"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "unit": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "validN": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "plannedN": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "quality": {
+                      "enum": [
+                        "complete",
+                        "limited",
+                        "unavailable"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "primaryActionIds": {
+            "type": "array",
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "rawResponses": false,
+          "title": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "MutationReceipt": {
+        "type": "object",
+        "required": [
+          "id",
+          "revision",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "snapshotHash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assignmentIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

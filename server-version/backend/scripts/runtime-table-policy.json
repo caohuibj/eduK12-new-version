@@ -245,6 +245,8 @@
     "training_public_rounds": "RUNTIME_RW",
     "training_attempt_checkpoints": "RUNTIME_RW",
     "content_capability_grants": "RUNTIME_RW",
+    "math_support_periods": "RUNTIME_RW",
+    "math_support_retention_policies": "RUNTIME_RW",
     "measurement_content_release_events": "RUNTIME_RW",
     "measurement_content_releases": "RUNTIME_RW",
     "measurement_reference_candidates": "RUNTIME_RW",

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "locale": "zh-CN",
+  "bands": [
+    {
+      "key": "K",
+      "gradeMin": null,
+      "gradeMax": null,
+      "referenceAgeYears": [
+        4,
+        6
+      ],
+      "maxSegmentMinutes": 12,
+      "selfReport": false
+    },
+    {
+      "key": "P1",
+      "gradeMin": 1,
+      "gradeMax": 2,
+      "referenceAgeYears": [
+        6,
+        8
+      ],
+      "maxSegmentMinutes": 20,
+      "selfReport": true
+    },
+    {
+      "key": "P2",
+      "gradeMin": 3,
+      "gradeMax": 4,
+      "referenceAgeYears": [
+        8,
+        10
+      ],
+      "maxSegmentMinutes": 25,
+      "selfReport": true
+    },
+    {
+      "key": "P3",
+      "gradeMin": 5,
+      "gradeMax": 6,
+      "referenceAgeYears": [
+        10,
+        12
+      ],
+      "maxSegmentMinutes": 25,
+      "selfReport": true
+    },
+    {
+      "key": "J",
+      "gradeMin": 7,
+      "gradeMax": 9,
+      "referenceAgeYears": [
+        12,
+        15
+      ],
+      "maxSegmentMinutes": 30,
+      "selfReport": true
+    },
+    {
+      "key": "H",
+      "gradeMin": 10,
+      "gradeMax": 12,
+      "referenceAgeYears": [
+        15,
+        18
+      ],
+      "maxSegmentMinutes": 30,
+      "selfReport": true
+    }
+  ],
+  "routing": {
+    "primary": "currentGrade",
+    "preschool": "K only if not enrolled in primary",
+    "unknownGrade": "administrator_confirmation_required",
+    "knowledgeStates": [
+      "TAUGHT",
+      "NOT_TAUGHT",
+      "UNSURE"
+    ],
+    "noAgeEquivalent": true
+  }
+}

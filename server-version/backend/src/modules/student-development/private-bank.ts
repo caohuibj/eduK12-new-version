@@ -11,7 +11,7 @@ export class StudentDevelopmentProtocolError extends Error {
 }
 
 /** The archive stays on the private backend and is parsed only after verifying the complete frozen file. */
-export function readFrozenStudentBank(path: string): unknown {
+export function readFrozenStudentBank(path: string, expectedSha256 = PRIVATE_STUDENT_BANK_SHA256): unknown {
   let bytes: Buffer
   let descriptor: number | undefined
   try {
@@ -32,7 +32,7 @@ export function readFrozenStudentBank(path: string): unknown {
   } finally {
     if (descriptor !== undefined) closeSync(descriptor)
   }
-  if (createHash('sha256').update(bytes).digest('hex') !== PRIVATE_STUDENT_BANK_SHA256)
+  if (createHash('sha256').update(bytes).digest('hex') !== expectedSha256)
     throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
   return JSON.parse(bytes.toString('utf8'))
 }

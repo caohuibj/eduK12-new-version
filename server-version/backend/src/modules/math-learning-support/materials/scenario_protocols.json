@@ -1,0 +1,903 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "profiles": [
+    {
+      "band": "K",
+      "form": "A",
+      "protocolKey": "math_support_k_a_core",
+      "version": "1.0.0",
+      "maxSegmentMinutes": 12,
+      "studentSegments": [
+        [
+          "ml_number_relations_k_a"
+        ],
+        [
+          "ml_representation_model_k_a"
+        ]
+      ],
+      "contextForm": "math_student_context_k_zh_cn",
+      "endForm": "math_student_k_supported_conversation_zh_cn",
+      "selfReportItemCount": 0,
+      "parent": {
+        "contextForm": "math_parent_context",
+        "tools": [
+          "math_parent_support_k",
+          "math_parent_observer_k"
+        ],
+        "optional": [
+          "math_parent_situations_k"
+        ],
+        "keepCaregiversSeparate": true
+      },
+      "teacherClass": {
+        "contextForm": "math_teacher_class_context",
+        "tools": [
+          "math_teacher_classroom_k"
+        ],
+        "optional": [
+          "math_teacher_situations_k"
+        ],
+        "oncePerClass": true
+      },
+      "teacherObserver": {
+        "contextForm": "math_teacher_student_context",
+        "tools": [
+          "math_teacher_observer_k"
+        ],
+        "oncePerAssignedStudent": true
+      },
+      "optionalStudentTools": [
+        "ml_reasoning_evidence_k_a",
+        "existing_symbolquantity"
+      ],
+      "optionalLearningMaxPerSession": 1,
+      "allAssignedNewMaterialsDeliveredNow": true,
+      "explicitAlternatives": []
+    },
+    {
+      "band": "K",
+      "form": "B",
+      "protocolKey": "math_support_k_b_core",
+      "version": "1.0.0",
+      "maxSegmentMinutes": 12,
+      "studentSegments": [
+        [
+          "ml_number_relations_k_b"
+        ],
+        [
+          "ml_representation_model_k_b"
+        ]
+      ],
+      "contextForm": "math_student_context_k_zh_cn",
+      "endForm": "math_student_k_supported_conversation_zh_cn",
+      "selfReportItemCount": 0,
+      "parent": {
+        "contextForm": "math_parent_context",
+        "tools": [
+          "math_parent_support_k",
+          "math_parent_observer_k"
+        ],
+        "optional": [
+          "math_parent_situations_k"
+        ],
+        "keepCaregiversSeparate": true
+      },
+      "teacherClass": {
+        "contextForm": "math_teacher_class_context",
+        "tools": [
+          "math_teacher_classroom_k"
+        ],
+        "optional": [
+          "math_teacher_situations_k"
+        ],
+        "oncePerClass": true
+      },
+      "teacherObserver": {
+        "contextForm": "math_teacher_student_context",
+        "tools": [
+          "math_teacher_observer_k"
+        ],
+        "oncePerAssignedStudent": true
+      },
+      "optionalStudentTools": [
+        "ml_reasoning_evidence_k_b",
+        "existing_symbolquantity"
+      ],
+      "optionalLearningMaxPerSession": 1,
+      "allAssignedNewMaterialsDeliveredNow": true,
+      "explicitAlternatives": []
+    },
+    {
+      "band": "P1",
+      "form": "A",
+      "protocolKey": "math_support_p1_a_core",
+      "version": "1.0.0",
+      "maxSegmentMinutes": 20,
+      "studentSegments": [
+        [
+          "existing_timedarithmetic_p1",
+          "ml_representation_model_p1_a"
+        ],
+        [
+          "existing_numberline_100_a",
+          "math_student_experience_p1_zh_cn",
+          "math_student_action_p1_zh_cn"
+        ]
+      ],
+      "contextForm": "math_student_context_p1_zh_cn",
+      "endForm": "math_student_session_reflection_zh_cn",
+      "selfReportItemCount": 20,
+      "parent": {
+        "contextForm": "math_parent_context",
+        "tools": [
+          "math_parent_support_p1",
+          "math_parent_observer_p1"
+        ],
+        "optional": [
+          "math_parent_situations_p1"
+        ],
+        "keepCaregiversSeparate": true
+      },
+      "teacherClass": {
+        "contextForm": "math_teacher_class_context",
+        "tools": [
+          "math_teacher_classroom_p1"
+        ],
+        "optional": [
+          "math_teacher_situations_p1"
+        ],
+        "oncePerClass": true
+      },
+      "teacherObserver": {
+        "contextForm": "math_teacher_student_context",
+        "tools": [
+          "math_teacher_observer_p1"
+        ],
+        "oncePerAssignedStudent": true
+      },
+      "optionalStudentTools": [
+        "ml_reasoning_evidence_p1_a",
+        "ml_math_p1_a_challenge",
+        "ml_math_p1_a_reengage",
+        "ml_math_p1_a_monitor",
+        "ml_math_p1_a_restudy",
+        "existing_symbolquantity"
+      ],
+      "optionalLearningMaxPerSession": 1,
+      "allAssignedNewMaterialsDeliveredNow": true,
+      "explicitAlternatives": [
+        {
+          "replace": [
+            "existing_numberline_100_a"
+          ],
+          "with": [
+            "ml_number_relations_k_a"
+          ],
+          "when": "PREREQUISITE_NOT_CONFIRMED_AND_LOWER_FIXED_MATERIAL_EXPLICITLY_CHOSEN",
+          "alsoConfirmReplacementPrerequisites": true,
+          "actualStudentBand": "P1",
+          "materialBand": "K",
+          "beforeFreezeOnly": true,
+          "deduplicateAlreadyAssignedTool": true,
+          "ifNoApplicableMaterial": "NOT_ADMINISTERED_WITH_INCOMPLETE_COVERAGE_LABEL"
+        }
+      ]
+    },
+    {
+      "band": "P1",
+      "form": "B",
+      "protocolKey": "math_support_p1_b_core",
+      "version": "1.0.0",
+      "maxSegmentMinutes": 20,
+      "studentSegments": [
+        [
+          "existing_timedarithmetic_p1",
+          "ml_representation_model_p1_b"
+        ],
+        [
+          "existing_numberline_100_b",
+          "math_student_experience_p1_zh_cn",
+          "math_student_action_p1_zh_cn"
+        ]
+      ],
+      "contextForm": "math_student_context_p1_zh_cn",
+      "endForm": "math_student_session_reflection_zh_cn",
+      "selfReportItemCount": 20,
+      "parent": {
+        "contextForm": "math_parent_context",
+        "tools": [
+          "math_parent_support_p1",
+          "math_parent_observer_p1"
+        ],
+        "optional": [
+          "math_parent_situations_p1"
+        ],
+        "keepCaregiversSeparate": true
+      },
+      "teacherClass": {
+        "contextForm": "math_teacher_class_context",
+        "tools": [
+          "math_teacher_classroom_p1"
+        ],
+        "optional": [
+          "math_teacher_situations_p1"
+        ],
+        "oncePerClass": true
+      },
+      "teacherObserver": {
+        "contextForm": "math_teacher_student_context",
+        "tools": [
+          "math_teacher_observer_p1"
+        ],
+        "oncePerAssignedStudent": true
+      },
+      "optionalStudentTools": [
+        "ml_reasoning_evidence_p1_b",
+        "ml_math_p1_b_challenge",
+        "ml_math_p1_b_reengage",
+        "ml_math_p1_b_monitor",
+        "ml_math_p1_b_restudy",
+        "existing_symbolquantity"
+      ],
+      "optionalLearningMaxPerSession": 1,
+      "allAssignedNewMaterialsDeliveredNow": true,
+      "explicitAlternatives": [
+        {
+          "replace": [
+            "existing_numberline_100_b"
+          ],
+          "with": [
+            "ml_number_relations_k_b"
+          ],
+          "when": "PREREQUISITE_NOT_CONFIRMED_AND_LOWER_FIXED_MATERIAL_EXPLICITLY_CHOSEN",
+          "alsoConfirmReplacementPrerequisites": true,
+          "actualStudentBand": "P1",
+          "materialBand": "K",
+          "beforeFreezeOnly": true,
+          "deduplicateAlreadyAssignedTool": true,
+          "ifNoApplicableMaterial": "NOT_ADMINISTERED_WITH_INCOMPLETE_COVERAGE_LABEL"
+        }
+      ]
+    },
+    {
+      "band": "P2",
+      "form": "A",
+      "protocolKey": "math_support_p2_a_core",
+      "version": "1.0.0",
+      "maxSegmentMinutes": 25,
+      "studentSegments": [
+        [
+          "existing_timedarithmetic_p2",
+          "ml_number_relations_p2_a"
+        ],
+        [
+          "existing_numberline_1000_a",
+          "ml_representation_model_p2_a"
+        ],
+        [
+          "math_student_experience_p2_zh_cn",
+          "math_student_action_p2_zh_cn"
+        ]
+      ],
+      "contextForm": "math_student_context_p2_zh_cn",
+      "endForm": "math_student_session_reflection_zh_cn",
+      "selfReportItemCount": 36,
+      "parent": {
+        "contextForm": "math_parent_context",
+        "tools": [
+          "math_parent_support_p2",
+          "math_parent_observer_p2"
+        ],
+        "optional": [
+          "math_parent_situations_p2"
+        ],
+        "keepCaregiversSeparate": true
+      },
+      "teacherClass": {
+        "contextForm": "math_teacher_class_context",
+        "tools": [
+          "math_teacher_classroom_p2"
+        ],
+        "optional": [
+          "math_teacher_situations_p2"
+        ],
+        "oncePerClass": true
+      },
+      "teacherObserver": {
+        "contextForm": "math_teacher_student_context",
+        "tools": [
+          "math_teacher_observer_p2"
+        ],
+        "oncePerAssignedStudent": true
+      },
+      "optionalStudentTools": [
+        "ml_reasoning_evidence_p2_a",
+        "ml_math_p2_a_challenge",
+        "ml_math_p2_a_reengage",
+        "ml_math_p2_a_monitor",
+        "ml_math_p2_a_restudy"
+      ],
+      "optionalLearningMaxPerSession": 1,
+      "allAssignedNewMaterialsDeliveredNow": true,
+      "explicitAlternatives": [
+        {
+          "replace": [
+            "existing_numberline_1000_a"
+          ],
+          "with": [
+            "ml_number_relations_p1_a"
+          ],
+          "when": "PREREQUISITE_NOT_CONFIRMED_AND_LOWER_FIXED_MATERIAL_EXPLICITLY_CHOSEN",
+          "alsoConfirmReplacementPrerequisites": true,
+          "actualStudentBand": "P2",
+          "materialBand": "P1",
+          "beforeFreezeOnly": true,
+          "deduplicateAlreadyAssignedTool": true,
+          "ifNoApplicableMaterial": "NOT_ADMINISTERED_WITH_INCOMPLETE_COVERAGE_LABEL"
+        }
+      ]
+    },
+    {
+      "band": "P2",
+      "form": "B",
+      "protocolKey": "math_support_p2_b_core",
+      "version": "1.0.0",
+      "maxSegmentMinutes": 25,
+      "studentSegments": [
+        [
+          "existing_timedarithmetic_p2",
+          "ml_number_relations_p2_b"
+        ],
+        [
+          "existing_numberline_1000_b",
+          "ml_representation_model_p2_b"
+        ],
+        [
+          "math_student_experience_p2_zh_cn",
+          "math_student_action_p2_zh_cn"
+        ]
+      ],
+      "contextForm": "math_student_context_p2_zh_cn",
+      "endForm": "math_student_session_reflection_zh_cn",
+      "selfReportItemCount": 36,
+      "parent": {
+        "contextForm": "math_parent_context",
+        "tools": [
+          "math_parent_support_p2",
+          "math_parent_observer_p2"
+        ],
+        "optional": [
+          "math_parent_situations_p2"
+        ],
+        "keepCaregiversSeparate": true
+      },
+      "teacherClass": {
+        "contextForm": "math_teacher_class_context",
+        "tools": [
+          "math_teacher_classroom_p2"
+        ],
+        "optional": [
+          "math_teacher_situations_p2"
+        ],
+        "oncePerClass": true
+      },
+      "teacherObserver": {
+        "contextForm": "math_teacher_student_context",
+        "tools": [
+          "math_teacher_observer_p2"
+        ],
+        "oncePerAssignedStudent": true
+      },
+      "optionalStudentTools": [
+        "ml_reasoning_evidence_p2_b",
+        "ml_math_p2_b_challenge",
+        "ml_math_p2_b_reengage",
+        "ml_math_p2_b_monitor",
+        "ml_math_p2_b_restudy"
+      ],
+      "optionalLearningMaxPerSession": 1,
+      "allAssignedNewMaterialsDeliveredNow": true,
+      "explicitAlternatives": [
+        {
+          "replace": [
+            "existing_numberline_1000_b"
+          ],
+          "with": [
+            "ml_number_relations_p1_b"
+          ],
+          "when": "PREREQUISITE_NOT_CONFIRMED_AND_LOWER_FIXED_MATERIAL_EXPLICITLY_CHOSEN",
+          "alsoConfirmReplacementPrerequisites": true,
+          "actualStudentBand": "P2",
+          "materialBand": "P1",
+          "beforeFreezeOnly": true,
+          "deduplicateAlreadyAssignedTool": true,
+          "ifNoApplicableMaterial": "NOT_ADMINISTERED_WITH_INCOMPLETE_COVERAGE_LABEL"
+        }
+      ]
+    },
+    {
+      "band": "P3",
+      "form": "A",
+      "protocolKey": "math_support_p3_a_core",
+      "version": "1.0.0",
+      "maxSegmentMinutes": 25,
+      "studentSegments": [
+        [
+          "existing_timedarithmetic_p3",
+          "existing_fractionrelations"
+        ],
+        [
+          "ml_representation_model_p3_a"
+        ],
+        [
+          "math_student_experience_p3_zh_cn",
+          "math_student_action_p3_zh_cn"
+        ]
+      ],
+      "contextForm": "math_student_context_p3_zh_cn",
+      "endForm": "math_student_session_reflection_zh_cn",
+      "selfReportItemCount": 36,
+      "parent": {
+        "contextForm": "math_parent_context",
+        "tools": [
+          "math_parent_support_p3",
+          "math_parent_observer_p3"
+        ],
+        "optional": [
+          "math_parent_situations_p3"
+        ],
+        "keepCaregiversSeparate": true
+      },
+      "teacherClass": {
+        "contextForm": "math_teacher_class_context",
+        "tools": [
+          "math_teacher_classroom_p3"
+        ],
+        "optional": [
+          "math_teacher_situations_p3"
+        ],
+        "oncePerClass": true
+      },
+      "teacherObserver": {
+        "contextForm": "math_teacher_student_context",
+        "tools": [
+          "math_teacher_observer_p3"
+        ],
+        "oncePerAssignedStudent": true
+      },
+      "optionalStudentTools": [
+        "ml_reasoning_evidence_p3_a",
+        "ml_math_p3_a_challenge",
+        "ml_math_p3_a_reengage",
+        "ml_math_p3_a_monitor",
+        "ml_math_p3_a_restudy"
+      ],
+      "optionalLearningMaxPerSession": 1,
+      "allAssignedNewMaterialsDeliveredNow": true,
+      "explicitAlternatives": [
+        {
+          "replace": [
+            "existing_fractionrelations"
+          ],
+          "with": [
+            "ml_number_relations_p2_a"
+          ],
+          "when": "PREREQUISITE_NOT_CONFIRMED_AND_LOWER_FIXED_MATERIAL_EXPLICITLY_CHOSEN",
+          "alsoConfirmReplacementPrerequisites": true,
+          "actualStudentBand": "P3",
+          "materialBand": "P2",
+          "beforeFreezeOnly": true,
+          "deduplicateAlreadyAssignedTool": true,
+          "ifNoApplicableMaterial": "NOT_ADMINISTERED_WITH_INCOMPLETE_COVERAGE_LABEL"
+        }
+      ]
+    },
+    {
+      "band": "P3",
+      "form": "B",
+      "protocolKey": "math_support_p3_b_core",
+      "version": "1.0.0",
+      "maxSegmentMinutes": 25,
+      "studentSegments": [
+        [
+          "existing_timedarithmetic_p3",
+          "existing_fractionrelations"
+        ],
+        [
+          "ml_representation_model_p3_b"
+        ],
+        [
+          "math_student_experience_p3_zh_cn",
+          "math_student_action_p3_zh_cn"
+        ]
+      ],
+      "contextForm": "math_student_context_p3_zh_cn",
+      "endForm": "math_student_session_reflection_zh_cn",
+      "selfReportItemCount": 36,
+      "parent": {
+        "contextForm": "math_parent_context",
+        "tools": [
+          "math_parent_support_p3",
+          "math_parent_observer_p3"
+        ],
+        "optional": [
+          "math_parent_situations_p3"
+        ],
+        "keepCaregiversSeparate": true
+      },
+      "teacherClass": {
+        "contextForm": "math_teacher_class_context",
+        "tools": [
+          "math_teacher_classroom_p3"
+        ],
+        "optional": [
+          "math_teacher_situations_p3"
+        ],
+        "oncePerClass": true
+      },
+      "teacherObserver": {
+        "contextForm": "math_teacher_student_context",
+        "tools": [
+          "math_teacher_observer_p3"
+        ],
+        "oncePerAssignedStudent": true
+      },
+      "optionalStudentTools": [
+        "ml_reasoning_evidence_p3_b",
+        "ml_math_p3_b_challenge",
+        "ml_math_p3_b_reengage",
+        "ml_math_p3_b_monitor",
+        "ml_math_p3_b_restudy"
+      ],
+      "optionalLearningMaxPerSession": 1,
+      "allAssignedNewMaterialsDeliveredNow": true,
+      "explicitAlternatives": [
+        {
+          "replace": [
+            "existing_fractionrelations"
+          ],
+          "with": [
+            "ml_number_relations_p2_b"
+          ],
+          "when": "PREREQUISITE_NOT_CONFIRMED_AND_LOWER_FIXED_MATERIAL_EXPLICITLY_CHOSEN",
+          "alsoConfirmReplacementPrerequisites": true,
+          "actualStudentBand": "P3",
+          "materialBand": "P2",
+          "beforeFreezeOnly": true,
+          "deduplicateAlreadyAssignedTool": true,
+          "ifNoApplicableMaterial": "NOT_ADMINISTERED_WITH_INCOMPLETE_COVERAGE_LABEL"
+        }
+      ]
+    },
+    {
+      "band": "J",
+      "form": "A",
+      "protocolKey": "math_support_j_a_core",
+      "version": "1.0.0",
+      "maxSegmentMinutes": 30,
+      "studentSegments": [
+        [
+          "ml_number_relations_j_a",
+          "ml_representation_model_j_a"
+        ],
+        [
+          "ml_reasoning_evidence_j_a"
+        ],
+        [
+          "academic_self_efficacy_mathematics_zh_cn@1.0.0",
+          "value_cost_mathematics_zh_cn@1.0.0",
+          "math_student_experience_short_gap_j_zh_cn",
+          "math_student_action_j_zh_cn"
+        ]
+      ],
+      "contextForm": "math_student_context_j_zh_cn",
+      "endForm": "math_student_session_reflection_zh_cn",
+      "selfReportItemCount": 36,
+      "parent": {
+        "contextForm": "math_parent_context",
+        "tools": [
+          "math_parent_support_j",
+          "math_parent_observer_j"
+        ],
+        "optional": [
+          "math_parent_situations_j"
+        ],
+        "keepCaregiversSeparate": true
+      },
+      "teacherClass": {
+        "contextForm": "math_teacher_class_context",
+        "tools": [
+          "math_teacher_classroom_j"
+        ],
+        "optional": [
+          "math_teacher_situations_j"
+        ],
+        "oncePerClass": true
+      },
+      "teacherObserver": {
+        "contextForm": "math_teacher_student_context",
+        "tools": [
+          "math_teacher_observer_j"
+        ],
+        "oncePerAssignedStudent": true
+      },
+      "optionalStudentTools": [
+        "ml_math_j_a_challenge",
+        "ml_math_j_a_reengage",
+        "ml_math_j_a_monitor",
+        "ml_math_j_a_restudy",
+        "existing_fractionrelations",
+        "existing_wordproblem"
+      ],
+      "optionalLearningMaxPerSession": 1,
+      "allAssignedNewMaterialsDeliveredNow": true,
+      "explicitAlternatives": [
+        {
+          "replace": [
+            "academic_self_efficacy_mathematics_zh_cn@1.0.0",
+            "value_cost_mathematics_zh_cn@1.0.0",
+            "math_student_experience_short_gap_j_zh_cn"
+          ],
+          "with": [
+            "math_student_experience_j_zh_cn"
+          ],
+          "when": "EXPLICIT_FULL_ORIGINAL_SELECTION",
+          "beforeFreezeOnly": true,
+          "noSilentFallback": true
+        }
+      ]
+    },
+    {
+      "band": "J",
+      "form": "B",
+      "protocolKey": "math_support_j_b_core",
+      "version": "1.0.0",
+      "maxSegmentMinutes": 30,
+      "studentSegments": [
+        [
+          "ml_number_relations_j_b",
+          "ml_representation_model_j_b"
+        ],
+        [
+          "ml_reasoning_evidence_j_b"
+        ],
+        [
+          "academic_self_efficacy_mathematics_zh_cn@1.0.0",
+          "value_cost_mathematics_zh_cn@1.0.0",
+          "math_student_experience_short_gap_j_zh_cn",
+          "math_student_action_j_zh_cn"
+        ]
+      ],
+      "contextForm": "math_student_context_j_zh_cn",
+      "endForm": "math_student_session_reflection_zh_cn",
+      "selfReportItemCount": 36,
+      "parent": {
+        "contextForm": "math_parent_context",
+        "tools": [
+          "math_parent_support_j",
+          "math_parent_observer_j"
+        ],
+        "optional": [
+          "math_parent_situations_j"
+        ],
+        "keepCaregiversSeparate": true
+      },
+      "teacherClass": {
+        "contextForm": "math_teacher_class_context",
+        "tools": [
+          "math_teacher_classroom_j"
+        ],
+        "optional": [
+          "math_teacher_situations_j"
+        ],
+        "oncePerClass": true
+      },
+      "teacherObserver": {
+        "contextForm": "math_teacher_student_context",
+        "tools": [
+          "math_teacher_observer_j"
+        ],
+        "oncePerAssignedStudent": true
+      },
+      "optionalStudentTools": [
+        "ml_math_j_b_challenge",
+        "ml_math_j_b_reengage",
+        "ml_math_j_b_monitor",
+        "ml_math_j_b_restudy",
+        "existing_fractionrelations",
+        "existing_wordproblem"
+      ],
+      "optionalLearningMaxPerSession": 1,
+      "allAssignedNewMaterialsDeliveredNow": true,
+      "explicitAlternatives": [
+        {
+          "replace": [
+            "academic_self_efficacy_mathematics_zh_cn@1.0.0",
+            "value_cost_mathematics_zh_cn@1.0.0",
+            "math_student_experience_short_gap_j_zh_cn"
+          ],
+          "with": [
+            "math_student_experience_j_zh_cn"
+          ],
+          "when": "EXPLICIT_FULL_ORIGINAL_SELECTION",
+          "beforeFreezeOnly": true,
+          "noSilentFallback": true
+        }
+      ]
+    },
+    {
+      "band": "H",
+      "form": "A",
+      "protocolKey": "math_support_h_a_core",
+      "version": "1.0.0",
+      "maxSegmentMinutes": 30,
+      "studentSegments": [
+        [
+          "ml_number_relations_h_a",
+          "ml_representation_model_h_a"
+        ],
+        [
+          "ml_reasoning_evidence_h_a"
+        ],
+        [
+          "academic_self_efficacy_mathematics_zh_cn@1.0.0",
+          "value_cost_mathematics_zh_cn@1.0.0",
+          "math_student_experience_short_gap_h_zh_cn",
+          "math_student_action_h_zh_cn"
+        ]
+      ],
+      "contextForm": "math_student_context_h_zh_cn",
+      "endForm": "math_student_session_reflection_zh_cn",
+      "selfReportItemCount": 36,
+      "parent": {
+        "contextForm": "math_parent_context",
+        "tools": [
+          "math_parent_support_h",
+          "math_parent_observer_h"
+        ],
+        "optional": [
+          "math_parent_situations_h"
+        ],
+        "keepCaregiversSeparate": true
+      },
+      "teacherClass": {
+        "contextForm": "math_teacher_class_context",
+        "tools": [
+          "math_teacher_classroom_h"
+        ],
+        "optional": [
+          "math_teacher_situations_h"
+        ],
+        "oncePerClass": true
+      },
+      "teacherObserver": {
+        "contextForm": "math_teacher_student_context",
+        "tools": [
+          "math_teacher_observer_h"
+        ],
+        "oncePerAssignedStudent": true
+      },
+      "optionalStudentTools": [
+        "ml_math_h_a_challenge",
+        "ml_math_h_a_reengage",
+        "ml_math_h_a_monitor",
+        "ml_math_h_a_restudy"
+      ],
+      "optionalLearningMaxPerSession": 1,
+      "allAssignedNewMaterialsDeliveredNow": true,
+      "explicitAlternatives": [
+        {
+          "replace": [
+            "academic_self_efficacy_mathematics_zh_cn@1.0.0",
+            "value_cost_mathematics_zh_cn@1.0.0",
+            "math_student_experience_short_gap_h_zh_cn"
+          ],
+          "with": [
+            "math_student_experience_h_zh_cn"
+          ],
+          "when": "EXPLICIT_FULL_ORIGINAL_SELECTION",
+          "beforeFreezeOnly": true,
+          "noSilentFallback": true
+        }
+      ]
+    },
+    {
+      "band": "H",
+      "form": "B",
+      "protocolKey": "math_support_h_b_core",
+      "version": "1.0.0",
+      "maxSegmentMinutes": 30,
+      "studentSegments": [
+        [
+          "ml_number_relations_h_b",
+          "ml_representation_model_h_b"
+        ],
+        [
+          "ml_reasoning_evidence_h_b"
+        ],
+        [
+          "academic_self_efficacy_mathematics_zh_cn@1.0.0",
+          "value_cost_mathematics_zh_cn@1.0.0",
+          "math_student_experience_short_gap_h_zh_cn",
+          "math_student_action_h_zh_cn"
+        ]
+      ],
+      "contextForm": "math_student_context_h_zh_cn",
+      "endForm": "math_student_session_reflection_zh_cn",
+      "selfReportItemCount": 36,
+      "parent": {
+        "contextForm": "math_parent_context",
+        "tools": [
+          "math_parent_support_h",
+          "math_parent_observer_h"
+        ],
+        "optional": [
+          "math_parent_situations_h"
+        ],
+        "keepCaregiversSeparate": true
+      },
+      "teacherClass": {
+        "contextForm": "math_teacher_class_context",
+        "tools": [
+          "math_teacher_classroom_h"
+        ],
+        "optional": [
+          "math_teacher_situations_h"
+        ],
+        "oncePerClass": true
+      },
+      "teacherObserver": {
+        "contextForm": "math_teacher_student_context",
+        "tools": [
+          "math_teacher_observer_h"
+        ],
+        "oncePerAssignedStudent": true
+      },
+      "optionalStudentTools": [
+        "ml_math_h_b_challenge",
+        "ml_math_h_b_reengage",
+        "ml_math_h_b_monitor",
+        "ml_math_h_b_restudy"
+      ],
+      "optionalLearningMaxPerSession": 1,
+      "allAssignedNewMaterialsDeliveredNow": true,
+      "explicitAlternatives": [
+        {
+          "replace": [
+            "academic_self_efficacy_mathematics_zh_cn@1.0.0",
+            "value_cost_mathematics_zh_cn@1.0.0",
+            "math_student_experience_short_gap_h_zh_cn"
+          ],
+          "with": [
+            "math_student_experience_h_zh_cn"
+          ],
+          "when": "EXPLICIT_FULL_ORIGINAL_SELECTION",
+          "beforeFreezeOnly": true,
+          "noSilentFallback": true
+        }
+      ]
+    }
+  ],
+  "routingRules": {
+    "gradeBeforeAge": true,
+    "requiredExposureStates": [
+      "TAUGHT",
+      "NOT_TAUGHT",
+      "UNSURE"
+    ],
+    "unknownDoesNotGrantEligibility": true,
+    "lowerMaterialBandAllowedOnlyBeforeFreeze": true,
+    "lowerBandRequiresReasonAndDualLabels": true,
+    "crossBandComparisonAllowed": false,
+    "silentRuntimeFallback": false,
+    "missingAdultDoesNotBlockStudentReport": true,
+    "newSourceCreatesReportRevision": true
+  },
+  "breakPolicy": {
+    "breakBetweenSegments": true,
+    "maximumIsBudgetNotForcedDuration": true,
+    "m04BetweenLockedRoundsAllowed": true,
+    "noReplayTimedLearningExposure": true
+  }
+}

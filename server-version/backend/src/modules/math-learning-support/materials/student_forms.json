@@ -1,0 +1,1546 @@
+{
+  "schema_version": "1.0.0",
+  "package_version": "1.0.0",
+  "locale": "zh-CN",
+  "content_origin": "ORIGINAL_TOOLKIT_CONTENT",
+  "status": "DRAFT",
+  "forms": [
+    {
+      "form_key": "math_student_context_k_zh_cn",
+      "version": "1.0.0",
+      "band": "K",
+      "name": "数学学习情境事实表（学前）",
+      "respondent": "PARENT_OR_TEACHER_CONFIRM_WITH_STUDENT",
+      "estimated_minutes": [
+        2,
+        3
+      ],
+      "fields": [
+        {
+          "field_id": "learning_goal",
+          "type": "multi_select",
+          "max_selected": 2,
+          "required": false,
+          "label": "这次最想了解哪些方面？",
+          "options": [
+            {
+              "value": "understanding",
+              "label": "怎样理解数学内容"
+            },
+            {
+              "value": "confidence",
+              "label": "做数学时的把握"
+            },
+            {
+              "value": "experience",
+              "label": "兴趣、负担或紧张体验"
+            },
+            {
+              "value": "habits",
+              "label": "学习办法与安排"
+            },
+            {
+              "value": "support",
+              "label": "需要哪些帮助"
+            },
+            {
+              "value": "unsure",
+              "label": "暂时不确定"
+            }
+          ],
+          "exclusive_options": [
+            "unsure"
+          ]
+        },
+        {
+          "field_id": "math_learning_opportunity_14d",
+          "type": "single_select",
+          "required": false,
+          "label": "最近两周有没有参加数学课、数学作业或相关活动？",
+          "options": [
+            {
+              "value": "regular",
+              "label": "有，和平时差不多"
+            },
+            {
+              "value": "less_than_usual",
+              "label": "有，但比平时少"
+            },
+            {
+              "value": "none",
+              "label": "没有"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ]
+        },
+        {
+          "field_id": "preferred_support",
+          "type": "single_select",
+          "required": false,
+          "label": "遇到困难时，你更希望先得到哪种帮助？",
+          "options": [
+            {
+              "value": "thinking_time",
+              "label": "多一点自己想的时间"
+            },
+            {
+              "value": "small_hint",
+              "label": "一个小提示"
+            },
+            {
+              "value": "show_example",
+              "label": "看一个相关例子"
+            },
+            {
+              "value": "explain_question",
+              "label": "再说明问题是什么意思"
+            },
+            {
+              "value": "talk_with_person",
+              "label": "和我信任的人一起讨论"
+            },
+            {
+              "value": "unsure",
+              "label": "暂时不确定"
+            }
+          ]
+        },
+        {
+          "field_id": "exposure.count_objects",
+          "type": "single_select",
+          "required": false,
+          "label": "点数少量实物：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.compare_small_sets",
+          "type": "single_select",
+          "required": false,
+          "label": "比较两组物品多少：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.simple_shapes",
+          "type": "single_select",
+          "required": false,
+          "label": "辨认常见平面图形：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        }
+      ],
+      "scoring": "NONE",
+      "record_provenance": {
+        "field_respondent_required": true,
+        "allowed_values": [
+          "student",
+          "parent",
+          "teacher",
+          "administrator"
+        ],
+        "disagreement_rule": "Retain reports separately; teacher-confirmed curricular exposure controls task eligibility, student report remains available as context."
+      }
+    },
+    {
+      "form_key": "math_student_context_p1_zh_cn",
+      "version": "1.0.0",
+      "band": "P1",
+      "name": "数学学习情境事实表（小学一至二年级）",
+      "respondent": "PARENT_OR_TEACHER_CONFIRM_WITH_STUDENT",
+      "estimated_minutes": [
+        2,
+        3
+      ],
+      "fields": [
+        {
+          "field_id": "learning_goal",
+          "type": "multi_select",
+          "max_selected": 2,
+          "required": false,
+          "label": "这次最想了解哪些方面？",
+          "options": [
+            {
+              "value": "understanding",
+              "label": "怎样理解数学内容"
+            },
+            {
+              "value": "confidence",
+              "label": "做数学时的把握"
+            },
+            {
+              "value": "experience",
+              "label": "兴趣、负担或紧张体验"
+            },
+            {
+              "value": "habits",
+              "label": "学习办法与安排"
+            },
+            {
+              "value": "support",
+              "label": "需要哪些帮助"
+            },
+            {
+              "value": "unsure",
+              "label": "暂时不确定"
+            }
+          ],
+          "exclusive_options": [
+            "unsure"
+          ]
+        },
+        {
+          "field_id": "math_learning_opportunity_14d",
+          "type": "single_select",
+          "required": false,
+          "label": "最近两周有没有参加数学课、数学作业或相关活动？",
+          "options": [
+            {
+              "value": "regular",
+              "label": "有，和平时差不多"
+            },
+            {
+              "value": "less_than_usual",
+              "label": "有，但比平时少"
+            },
+            {
+              "value": "none",
+              "label": "没有"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ]
+        },
+        {
+          "field_id": "preferred_support",
+          "type": "single_select",
+          "required": false,
+          "label": "遇到困难时，你更希望先得到哪种帮助？",
+          "options": [
+            {
+              "value": "thinking_time",
+              "label": "多一点自己想的时间"
+            },
+            {
+              "value": "small_hint",
+              "label": "一个小提示"
+            },
+            {
+              "value": "show_example",
+              "label": "看一个相关例子"
+            },
+            {
+              "value": "explain_question",
+              "label": "再说明问题是什么意思"
+            },
+            {
+              "value": "talk_with_person",
+              "label": "和我信任的人一起讨论"
+            },
+            {
+              "value": "unsure",
+              "label": "暂时不确定"
+            }
+          ]
+        },
+        {
+          "field_id": "exposure.count_objects",
+          "type": "single_select",
+          "required": false,
+          "label": "点数少量实物：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.add_sub_taught",
+          "type": "single_select",
+          "required": false,
+          "label": "本年级已经学习的加减：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.represent_taught",
+          "type": "single_select",
+          "required": false,
+          "label": "用物品或图说明数量：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        }
+      ],
+      "scoring": "NONE",
+      "record_provenance": {
+        "field_respondent_required": true,
+        "allowed_values": [
+          "student",
+          "parent",
+          "teacher",
+          "administrator"
+        ],
+        "disagreement_rule": "Retain reports separately; teacher-confirmed curricular exposure controls task eligibility, student report remains available as context."
+      }
+    },
+    {
+      "form_key": "math_student_context_p2_zh_cn",
+      "version": "1.0.0",
+      "band": "P2",
+      "name": "数学学习情境事实表（小学三至四年级）",
+      "respondent": "STUDENT_WITH_TEACHER_CONFIRM_EXPOSURE",
+      "estimated_minutes": [
+        2,
+        3
+      ],
+      "fields": [
+        {
+          "field_id": "learning_goal",
+          "type": "multi_select",
+          "max_selected": 2,
+          "required": false,
+          "label": "这次最想了解哪些方面？",
+          "options": [
+            {
+              "value": "understanding",
+              "label": "怎样理解数学内容"
+            },
+            {
+              "value": "confidence",
+              "label": "做数学时的把握"
+            },
+            {
+              "value": "experience",
+              "label": "兴趣、负担或紧张体验"
+            },
+            {
+              "value": "habits",
+              "label": "学习办法与安排"
+            },
+            {
+              "value": "support",
+              "label": "需要哪些帮助"
+            },
+            {
+              "value": "unsure",
+              "label": "暂时不确定"
+            }
+          ],
+          "exclusive_options": [
+            "unsure"
+          ]
+        },
+        {
+          "field_id": "math_learning_opportunity_14d",
+          "type": "single_select",
+          "required": false,
+          "label": "最近两周有没有参加数学课、数学作业或相关活动？",
+          "options": [
+            {
+              "value": "regular",
+              "label": "有，和平时差不多"
+            },
+            {
+              "value": "less_than_usual",
+              "label": "有，但比平时少"
+            },
+            {
+              "value": "none",
+              "label": "没有"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ]
+        },
+        {
+          "field_id": "preferred_support",
+          "type": "single_select",
+          "required": false,
+          "label": "遇到困难时，你更希望先得到哪种帮助？",
+          "options": [
+            {
+              "value": "thinking_time",
+              "label": "多一点自己想的时间"
+            },
+            {
+              "value": "small_hint",
+              "label": "一个小提示"
+            },
+            {
+              "value": "show_example",
+              "label": "看一个相关例子"
+            },
+            {
+              "value": "explain_question",
+              "label": "再说明问题是什么意思"
+            },
+            {
+              "value": "talk_with_person",
+              "label": "和我信任的人一起讨论"
+            },
+            {
+              "value": "unsure",
+              "label": "暂时不确定"
+            }
+          ]
+        },
+        {
+          "field_id": "exposure.integer_operations",
+          "type": "single_select",
+          "required": false,
+          "label": "本年级整数运算：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.word_relations",
+          "type": "single_select",
+          "required": false,
+          "label": "已学应用题中的数量关系：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.geometry_taught",
+          "type": "single_select",
+          "required": false,
+          "label": "本年级图形内容：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.fraction_intro",
+          "type": "single_select",
+          "required": false,
+          "label": "分数的初步认识：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        }
+      ],
+      "scoring": "NONE",
+      "record_provenance": {
+        "field_respondent_required": true,
+        "allowed_values": [
+          "student",
+          "parent",
+          "teacher",
+          "administrator"
+        ],
+        "disagreement_rule": "Retain reports separately; teacher-confirmed curricular exposure controls task eligibility, student report remains available as context."
+      }
+    },
+    {
+      "form_key": "math_student_context_p3_zh_cn",
+      "version": "1.0.0",
+      "band": "P3",
+      "name": "数学学习情境事实表（小学五至六年级）",
+      "respondent": "STUDENT_WITH_TEACHER_CONFIRM_EXPOSURE",
+      "estimated_minutes": [
+        2,
+        3
+      ],
+      "fields": [
+        {
+          "field_id": "learning_goal",
+          "type": "multi_select",
+          "max_selected": 2,
+          "required": false,
+          "label": "这次最想了解哪些方面？",
+          "options": [
+            {
+              "value": "understanding",
+              "label": "怎样理解数学内容"
+            },
+            {
+              "value": "confidence",
+              "label": "做数学时的把握"
+            },
+            {
+              "value": "experience",
+              "label": "兴趣、负担或紧张体验"
+            },
+            {
+              "value": "habits",
+              "label": "学习办法与安排"
+            },
+            {
+              "value": "support",
+              "label": "需要哪些帮助"
+            },
+            {
+              "value": "unsure",
+              "label": "暂时不确定"
+            }
+          ],
+          "exclusive_options": [
+            "unsure"
+          ]
+        },
+        {
+          "field_id": "math_learning_opportunity_14d",
+          "type": "single_select",
+          "required": false,
+          "label": "最近两周有没有参加数学课、数学作业或相关活动？",
+          "options": [
+            {
+              "value": "regular",
+              "label": "有，和平时差不多"
+            },
+            {
+              "value": "less_than_usual",
+              "label": "有，但比平时少"
+            },
+            {
+              "value": "none",
+              "label": "没有"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ]
+        },
+        {
+          "field_id": "preferred_support",
+          "type": "single_select",
+          "required": false,
+          "label": "遇到困难时，你更希望先得到哪种帮助？",
+          "options": [
+            {
+              "value": "thinking_time",
+              "label": "多一点自己想的时间"
+            },
+            {
+              "value": "small_hint",
+              "label": "一个小提示"
+            },
+            {
+              "value": "show_example",
+              "label": "看一个相关例子"
+            },
+            {
+              "value": "explain_question",
+              "label": "再说明问题是什么意思"
+            },
+            {
+              "value": "talk_with_person",
+              "label": "和我信任的人一起讨论"
+            },
+            {
+              "value": "unsure",
+              "label": "暂时不确定"
+            }
+          ]
+        },
+        {
+          "field_id": "exposure.number_operations",
+          "type": "single_select",
+          "required": false,
+          "label": "本年级数与运算：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.word_relations",
+          "type": "single_select",
+          "required": false,
+          "label": "应用问题中的数量关系：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.geometry_taught",
+          "type": "single_select",
+          "required": false,
+          "label": "本年级图形内容：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.fraction_decimal",
+          "type": "single_select",
+          "required": false,
+          "label": "分数与小数：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.ratio",
+          "type": "single_select",
+          "required": false,
+          "label": "比与比例：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        }
+      ],
+      "scoring": "NONE",
+      "record_provenance": {
+        "field_respondent_required": true,
+        "allowed_values": [
+          "student",
+          "parent",
+          "teacher",
+          "administrator"
+        ],
+        "disagreement_rule": "Retain reports separately; teacher-confirmed curricular exposure controls task eligibility, student report remains available as context."
+      }
+    },
+    {
+      "form_key": "math_student_context_j_zh_cn",
+      "version": "1.0.0",
+      "band": "J",
+      "name": "数学学习情境事实表（初中七至九年级）",
+      "respondent": "STUDENT_WITH_TEACHER_CONFIRM_EXPOSURE",
+      "estimated_minutes": [
+        2,
+        3
+      ],
+      "fields": [
+        {
+          "field_id": "learning_goal",
+          "type": "multi_select",
+          "max_selected": 2,
+          "required": false,
+          "label": "这次最想了解哪些方面？",
+          "options": [
+            {
+              "value": "understanding",
+              "label": "怎样理解数学内容"
+            },
+            {
+              "value": "confidence",
+              "label": "做数学时的把握"
+            },
+            {
+              "value": "experience",
+              "label": "兴趣、负担或紧张体验"
+            },
+            {
+              "value": "habits",
+              "label": "学习办法与安排"
+            },
+            {
+              "value": "support",
+              "label": "需要哪些帮助"
+            },
+            {
+              "value": "unsure",
+              "label": "暂时不确定"
+            }
+          ],
+          "exclusive_options": [
+            "unsure"
+          ]
+        },
+        {
+          "field_id": "math_learning_opportunity_14d",
+          "type": "single_select",
+          "required": false,
+          "label": "最近两周有没有参加数学课、数学作业或相关活动？",
+          "options": [
+            {
+              "value": "regular",
+              "label": "有，和平时差不多"
+            },
+            {
+              "value": "less_than_usual",
+              "label": "有，但比平时少"
+            },
+            {
+              "value": "none",
+              "label": "没有"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ]
+        },
+        {
+          "field_id": "preferred_support",
+          "type": "single_select",
+          "required": false,
+          "label": "遇到困难时，你更希望先得到哪种帮助？",
+          "options": [
+            {
+              "value": "thinking_time",
+              "label": "多一点自己想的时间"
+            },
+            {
+              "value": "small_hint",
+              "label": "一个小提示"
+            },
+            {
+              "value": "show_example",
+              "label": "看一个相关例子"
+            },
+            {
+              "value": "explain_question",
+              "label": "再说明问题是什么意思"
+            },
+            {
+              "value": "talk_with_person",
+              "label": "和我信任的人一起讨论"
+            },
+            {
+              "value": "unsure",
+              "label": "暂时不确定"
+            }
+          ]
+        },
+        {
+          "field_id": "exposure.number_algebra",
+          "type": "single_select",
+          "required": false,
+          "label": "本学期数与式：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.word_relations",
+          "type": "single_select",
+          "required": false,
+          "label": "应用问题的数量关系：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.geometry_taught",
+          "type": "single_select",
+          "required": false,
+          "label": "本学期几何内容：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.functions",
+          "type": "single_select",
+          "required": false,
+          "label": "函数或对应关系：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.data_probability",
+          "type": "single_select",
+          "required": false,
+          "label": "本学期数据与概率内容：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        }
+      ],
+      "scoring": "NONE",
+      "record_provenance": {
+        "field_respondent_required": true,
+        "allowed_values": [
+          "student",
+          "parent",
+          "teacher",
+          "administrator"
+        ],
+        "disagreement_rule": "Retain reports separately; teacher-confirmed curricular exposure controls task eligibility, student report remains available as context."
+      }
+    },
+    {
+      "form_key": "math_student_context_h_zh_cn",
+      "version": "1.0.0",
+      "band": "H",
+      "name": "数学学习情境事实表（高中十至十二年级）",
+      "respondent": "STUDENT_WITH_TEACHER_CONFIRM_EXPOSURE",
+      "estimated_minutes": [
+        2,
+        3
+      ],
+      "fields": [
+        {
+          "field_id": "learning_goal",
+          "type": "multi_select",
+          "max_selected": 2,
+          "required": false,
+          "label": "这次最想了解哪些方面？",
+          "options": [
+            {
+              "value": "understanding",
+              "label": "怎样理解数学内容"
+            },
+            {
+              "value": "confidence",
+              "label": "做数学时的把握"
+            },
+            {
+              "value": "experience",
+              "label": "兴趣、负担或紧张体验"
+            },
+            {
+              "value": "habits",
+              "label": "学习办法与安排"
+            },
+            {
+              "value": "support",
+              "label": "需要哪些帮助"
+            },
+            {
+              "value": "unsure",
+              "label": "暂时不确定"
+            }
+          ],
+          "exclusive_options": [
+            "unsure"
+          ]
+        },
+        {
+          "field_id": "math_learning_opportunity_14d",
+          "type": "single_select",
+          "required": false,
+          "label": "最近两周有没有参加数学课、数学作业或相关活动？",
+          "options": [
+            {
+              "value": "regular",
+              "label": "有，和平时差不多"
+            },
+            {
+              "value": "less_than_usual",
+              "label": "有，但比平时少"
+            },
+            {
+              "value": "none",
+              "label": "没有"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ]
+        },
+        {
+          "field_id": "preferred_support",
+          "type": "single_select",
+          "required": false,
+          "label": "遇到困难时，你更希望先得到哪种帮助？",
+          "options": [
+            {
+              "value": "thinking_time",
+              "label": "多一点自己想的时间"
+            },
+            {
+              "value": "small_hint",
+              "label": "一个小提示"
+            },
+            {
+              "value": "show_example",
+              "label": "看一个相关例子"
+            },
+            {
+              "value": "explain_question",
+              "label": "再说明问题是什么意思"
+            },
+            {
+              "value": "talk_with_person",
+              "label": "和我信任的人一起讨论"
+            },
+            {
+              "value": "unsure",
+              "label": "暂时不确定"
+            }
+          ]
+        },
+        {
+          "field_id": "exposure.function_algebra",
+          "type": "single_select",
+          "required": false,
+          "label": "本学期函数、数与式：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.word_model",
+          "type": "single_select",
+          "required": false,
+          "label": "应用问题建模：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.geometry_taught",
+          "type": "single_select",
+          "required": false,
+          "label": "本学期几何内容：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        },
+        {
+          "field_id": "exposure.data_probability",
+          "type": "single_select",
+          "required": false,
+          "label": "本学期数据与概率内容：目前学过吗？",
+          "options": [
+            {
+              "value": "taught",
+              "label": "已经学过"
+            },
+            {
+              "value": "not_taught",
+              "label": "还没学过"
+            },
+            {
+              "value": "unsure",
+              "label": "不确定"
+            }
+          ],
+          "scored": false,
+          "purpose": "curricular_exposure_only"
+        }
+      ],
+      "scoring": "NONE",
+      "record_provenance": {
+        "field_respondent_required": true,
+        "allowed_values": [
+          "student",
+          "parent",
+          "teacher",
+          "administrator"
+        ],
+        "disagreement_rule": "Retain reports separately; teacher-confirmed curricular exposure controls task eligibility, student report remains available as context."
+      }
+    }
+  ],
+  "anchor_comprehension": {
+    "procedure_key": "math_student_response_anchor_check_p1",
+    "version": "1.0.0",
+    "required_bands": [
+      "P1"
+    ],
+    "optional_bands": [
+      "P2",
+      "P3",
+      "J",
+      "H"
+    ],
+    "max_attempts": 2,
+    "scoring": "COMPREHENSION_ONLY_NOT_PSYCHOLOGICAL",
+    "checks": [
+      {
+        "check_id": "ANCHOR-01",
+        "prompt": "如果一句话完全不像你，应选哪一项？",
+        "response_set_id": "experience_4",
+        "correct_value": 0
+      },
+      {
+        "check_id": "ANCHOR-02",
+        "prompt": "如果这两周根本没有机会这样做，应选哪一项？",
+        "response_set_id": "frequency_4",
+        "correct_missing_reason": "no_opportunity"
+      }
+    ],
+    "neutral_reexplanation": "前面四项表示这句话有多像自己，或者有机会时这样做有多常见；没有这种情况或机会时，可以选没有情况或没有机会。这些选项没有好坏。",
+    "pass_rule": "Both checks answered correctly. One neutral reexplanation and one repeat of failed checks allowed.",
+    "fail_rule": "Do not begin self-report; record SELF_REPORT_ANCHORS_NOT_UNDERSTOOD. Use independently completed parent/teacher observation modules when available; never turn observations into self-report.",
+    "recording": "Store practice completion state and response-mode metadata; exclude practice answers from psychological scores and report dimensions."
+  },
+  "k_interview": {
+    "form_key": "math_student_k_supported_conversation_zh_cn",
+    "version": "1.0.0",
+    "band": "K",
+    "estimated_minutes": [
+      2,
+      4
+    ],
+    "scoring": "NONE",
+    "instructions": "可以和孩子聊最近玩过的数数、比较或图形游戏。按原问题提问，不提示理想答案，不要求必须回答。孩子可指物、说话或停止；成人只记录原话和行为，不据此填写心理分数。",
+    "questions": [
+      {
+        "field_id": "K-TALK-01",
+        "prompt": "最近玩过哪些数数或图形游戏？你想说一个吗？"
+      },
+      {
+        "field_id": "K-TALK-02",
+        "prompt": "刚才这个活动，你最想再试哪一小部分？也可以说不想再试。"
+      },
+      {
+        "field_id": "K-TALK-03",
+        "prompt": "哪一小步想请人帮忙？可以指给我看。"
+      },
+      {
+        "field_id": "K-TALK-04",
+        "prompt": "你想先自己试、听一个小提示，还是先停一下？"
+      }
+    ],
+    "response": {
+      "type": "verbatim_or_observation",
+      "max_characters": 200,
+      "allow_null": true,
+      "missing_reasons": [
+        "declined",
+        "no_response",
+        "not_administered"
+      ],
+      "separate_fields": [
+        "child_verbatim",
+        "adult_observation"
+      ],
+      "no_inferred_traits": true
+    }
+  },
+  "post_session": {
+    "form_key": "math_student_session_reflection_zh_cn",
+    "version": "1.0.0",
+    "bands": [
+      "P1",
+      "P2",
+      "P3",
+      "J",
+      "H"
+    ],
+    "scoring": "NONE",
+    "estimated_minutes": [
+      1,
+      2
+    ],
+    "fields": [
+      {
+        "field_id": "session_similarity",
+        "type": "single_select",
+        "required": false,
+        "label": "这次填写或作答，和你平时的数学学习情况接近吗？",
+        "options": [
+          {
+            "value": "similar",
+            "label": "比较接近"
+          },
+          {
+            "value": "different",
+            "label": "不太接近"
+          },
+          {
+            "value": "unsure",
+            "label": "不知道"
+          }
+        ]
+      },
+      {
+        "field_id": "context_difference",
+        "type": "multi_select",
+        "required": false,
+        "max_selected": 4,
+        "show_if": {
+          "field": "session_similarity",
+          "equals": "different"
+        },
+        "label": "哪些情况可能不一样？",
+        "options": [
+          {
+            "value": "tired",
+            "label": "今天比较疲惫"
+          },
+          {
+            "value": "unfamiliar_device",
+            "label": "不熟悉设备"
+          },
+          {
+            "value": "interrupted",
+            "label": "中途受到打断"
+          },
+          {
+            "value": "helped",
+            "label": "别人提供了内容帮助"
+          },
+          {
+            "value": "not_learned",
+            "label": "有些内容没有学过"
+          },
+          {
+            "value": "other",
+            "label": "其他"
+          }
+        ],
+        "other_text": {
+          "max_characters": 120,
+          "required": false
+        }
+      },
+      {
+        "field_id": "student_selected_action_dimension",
+        "type": "single_select",
+        "required": false,
+        "label": "如果愿意，下次你最想先尝试哪一方面的小改变？",
+        "options": [
+          {
+            "value": "interest",
+            "label": "数学兴趣"
+          },
+          {
+            "value": "efficacy",
+            "label": "任务自我效能"
+          },
+          {
+            "value": "value",
+            "label": "数学学习价值"
+          },
+          {
+            "value": "burden",
+            "label": "时间与精力负担"
+          },
+          {
+            "value": "tension",
+            "label": "数学学习情境紧张"
+          },
+          {
+            "value": "strategy",
+            "label": "概念联系与表征策略"
+          },
+          {
+            "value": "monitoring",
+            "label": "监控与检查"
+          },
+          {
+            "value": "error_help",
+            "label": "错误修正与求助"
+          },
+          {
+            "value": "autonomy",
+            "label": "自主投入"
+          },
+          {
+            "value": "none",
+            "label": "暂时不选"
+          }
+        ]
+      }
+    ]
+  },
+  "administration_metadata": {
+    "source": "server_and_admin_not_psychological_questionnaire",
+    "fields": [
+      {
+        "field_id": "band",
+        "type": "enum",
+        "values": [
+          "K",
+          "P1",
+          "P2",
+          "P3",
+          "J",
+          "H"
+        ],
+        "required": true
+      },
+      {
+        "field_id": "grade",
+        "type": "integer_or_null",
+        "min": 1,
+        "max": 12,
+        "required": false
+      },
+      {
+        "field_id": "age_months",
+        "type": "integer_or_null",
+        "purpose": "applicability_context_not_birthdate",
+        "required": false
+      },
+      {
+        "field_id": "band_selection_basis",
+        "type": "enum",
+        "values": [
+          "grade",
+          "preschool",
+          "documented_curricular_placement"
+        ],
+        "required": true
+      },
+      {
+        "field_id": "response_mode",
+        "type": "enum",
+        "values": [
+          "independent",
+          "neutral_read_aloud"
+        ],
+        "required": true
+      },
+      {
+        "field_id": "helper_role",
+        "type": "enum_or_null",
+        "values": [
+          "teacher",
+          "parent",
+          "research_staff"
+        ],
+        "required": false
+      },
+      {
+        "field_id": "content_help",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "field_id": "device_class",
+        "type": "enum",
+        "values": [
+          "desktop",
+          "tablet",
+          "phone",
+          "other"
+        ]
+      },
+      {
+        "field_id": "input_mode",
+        "type": "enum",
+        "values": [
+          "touch",
+          "mouse",
+          "keyboard",
+          "assistive"
+        ]
+      },
+      {
+        "field_id": "interruption_count",
+        "type": "integer",
+        "min": 0
+      },
+      {
+        "field_id": "elapsed_active_ms",
+        "type": "integer",
+        "min": 0
+      },
+      {
+        "field_id": "elapsed_wall_ms",
+        "type": "integer",
+        "min": 0
+      }
+    ],
+    "content_help_rule": "If helper suggests an answer or explains a psychological statement beyond verbatim reading, flag affected item IDs; retain raw data; suppress affected dimension interpretation when remaining independently answered items do not meet minimum. Do not silently recode helped responses as independent.",
+    "no_speed_validity_cutoff": true
+  },
+  "eligibility_rules": [
+    "Context exposure must map to the task catalogue's prerequisite IDs through an explicit adapter. These fact questions do not themselves grant an assessment admission.",
+    "If no mathematical learning opportunity occurred in the last 14 days, do not compel self-report. Show no-recent-opportunity outcome and permit a later ordinary session without zero scores.",
+    "Use K supported conversation in preschool. Do not administer P1 questionnaires to a preschool child merely because the child can read.",
+    "If P1 cannot demonstrate understanding of the four response anchors after one neutral explanation, end independent self-report; use adult observations without converting them into self-report scores.",
+    "If a child requests a stop, stop immediately and preserve only permitted draft/checkpoint data under the parent toolkit's withdrawal policy."
+  ]
+}

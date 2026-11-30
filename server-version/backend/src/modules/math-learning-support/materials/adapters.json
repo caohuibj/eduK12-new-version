@@ -1,0 +1,1525 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "preserveSourceFields": true,
+  "canonicalQuality": [
+    "complete",
+    "limited",
+    "unavailable"
+  ],
+  "qualityMappings": {
+    "student": {
+      "complete": "complete",
+      "limited": "limited",
+      "insufficient": "unavailable"
+    },
+    "adult": {
+      "AVAILABLE": "complete",
+      "AVAILABLE_WITH_MISSING": "limited",
+      "UNAVAILABLE": "unavailable"
+    },
+    "newTasks": {
+      "complete": "complete",
+      "limited": "limited",
+      "insufficient": "unavailable"
+    },
+    "existing": "PRESERVE_SOURCE_AND_PROVIDE_EXPLICIT_ADAPTER_PER_METRIC"
+  },
+  "missingMappings": {
+    "student": {
+      "unsure": "UNKNOWN",
+      "not_experienced": "NO_OPPORTUNITY",
+      "no_opportunity": "NO_OPPORTUNITY",
+      "prefer_not_answer": "DECLINED",
+      "not_taught": "NOT_TAUGHT",
+      "skipped": "SKIP",
+      "not_reached": "NOT_REACHED",
+      "technical_interruption": "INTERRUPTED",
+      "content_help": "NON_INDEPENDENT"
+    },
+    "adult": {
+      "NO_OPPORTUNITY": "NO_OPPORTUNITY",
+      "CANNOT_OBSERVE": "NOT_OBSERVED",
+      "NOT_APPLICABLE": "NOT_APPLICABLE",
+      "DECLINED": "DECLINED",
+      "UNANSWERED": "SKIP",
+      "INTERRUPTED": "INTERRUPTED"
+    },
+    "situational": {
+      "NOT_EXPOSED": "NOT_TAUGHT",
+      "DECLINED": "DECLINED",
+      "INTERRUPTED": "INTERRUPTED",
+      "UNANSWERED": "SKIP"
+    }
+  },
+  "numericTransport": {
+    "student": "exact strings 0/1/2/3 may convert; boolean and other strings rejected",
+    "adult": "integer only; strings, boolean and noninteger numbers rejected",
+    "existing": "frozen original scorer and input contract"
+  },
+  "reportVersionMapping": {
+    "newToolR": "1.0.0",
+    "existingASEVCSourceR": "1.1.0",
+    "derivedSceneKey": "math_learning_support_report",
+    "derivedSceneR": "1.0.0",
+    "derivedPolicy": "raw_response_only; no source ceiling expansion"
+  },
+  "exposureMapping": [
+    {
+      "toolId": "ml_number_relations_k_a",
+      "confirmationKey": "task_exposure.ml_number_relations_k_a",
+      "label": "请确认以下先备条件均已学过：能理解“一样多、更多、拿走”等口头指令；会逐一数到10",
+      "contextFieldsForDisplayOnly": [
+        "exposure.count_objects",
+        "exposure.compare_small_sets",
+        "exposure.simple_shapes"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "能理解“一样多、更多、拿走”等口头指令；会逐一数到10"
+      ]
+    },
+    {
+      "toolId": "ml_representation_model_k_a",
+      "confirmationKey": "task_exposure.ml_representation_model_k_a",
+      "label": "请确认以下先备条件均已学过：能逐一计数到10；理解一一对应；无需识字",
+      "contextFieldsForDisplayOnly": [
+        "exposure.count_objects",
+        "exposure.compare_small_sets",
+        "exposure.simple_shapes"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "能逐一计数到10；理解一一对应；无需识字"
+      ]
+    },
+    {
+      "toolId": "ml_reasoning_evidence_k_a",
+      "confirmationKey": "task_exposure.ml_reasoning_evidence_k_a",
+      "label": "请确认以下先备条件均已学过：能理解比较、重复、形状等口头指令；可用非颜色图形作答",
+      "contextFieldsForDisplayOnly": [
+        "exposure.count_objects",
+        "exposure.compare_small_sets",
+        "exposure.simple_shapes"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "能理解比较、重复、形状等口头指令；可用非颜色图形作答"
+      ]
+    },
+    {
+      "toolId": "ml_number_relations_p1_a",
+      "confirmationKey": "task_exposure.ml_number_relations_p1_a",
+      "label": "请确认以下先备条件均已学过：已学100以内数及加减；理解等号",
+      "contextFieldsForDisplayOnly": [
+        "exposure.count_objects",
+        "exposure.add_sub_taught",
+        "exposure.represent_taught"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学100以内数及加减；理解等号"
+      ]
+    },
+    {
+      "toolId": "ml_representation_model_p1_a",
+      "confirmationKey": "task_exposure.ml_representation_model_p1_a",
+      "label": "请确认以下先备条件均已学过：已学100以内加减；理解“相差、每行”等数量词",
+      "contextFieldsForDisplayOnly": [
+        "exposure.count_objects",
+        "exposure.add_sub_taught",
+        "exposure.represent_taught"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学100以内加减；理解“相差、每行”等数量词"
+      ]
+    },
+    {
+      "toolId": "ml_reasoning_evidence_p1_a",
+      "confirmationKey": "task_exposure.ml_reasoning_evidence_p1_a",
+      "label": "请确认以下先备条件均已学过：已学100以内数、加减；认识正方形和长方形",
+      "contextFieldsForDisplayOnly": [
+        "exposure.count_objects",
+        "exposure.add_sub_taught",
+        "exposure.represent_taught"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学100以内数、加减；认识正方形和长方形"
+      ]
+    },
+    {
+      "toolId": "ml_number_relations_p2_a",
+      "confirmationKey": "task_exposure.ml_number_relations_p2_a",
+      "label": "请确认以下先备条件均已学过：已学万以内位值、表内乘除及两步运算；可通过例子理解等式",
+      "contextFieldsForDisplayOnly": [
+        "exposure.integer_operations",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.fraction_intro"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学万以内位值、表内乘除及两步运算；可通过例子理解等式"
+      ]
+    },
+    {
+      "toolId": "ml_representation_model_p2_a",
+      "confirmationKey": "task_exposure.ml_representation_model_p2_a",
+      "label": "请确认以下先备条件均已学过：已学乘除、简单复合应用题、长方形周长和简易统计图",
+      "contextFieldsForDisplayOnly": [
+        "exposure.integer_operations",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.fraction_intro"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学乘除、简单复合应用题、长方形周长和简易统计图"
+      ]
+    },
+    {
+      "toolId": "ml_reasoning_evidence_p2_a",
+      "confirmationKey": "task_exposure.ml_reasoning_evidence_p2_a",
+      "label": "请确认以下先备条件均已学过：已学奇偶、乘除、长方形面积周长、简单规律",
+      "contextFieldsForDisplayOnly": [
+        "exposure.integer_operations",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.fraction_intro"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学奇偶、乘除、长方形面积周长、简单规律"
+      ]
+    },
+    {
+      "toolId": "ml_number_relations_p3_a",
+      "confirmationKey": "task_exposure.ml_number_relations_p3_a",
+      "label": "请确认以下先备条件均已学过：已学小数、分数比较与等值、比、百分数；未学百分数时整个模块不施测",
+      "contextFieldsForDisplayOnly": [
+        "exposure.number_operations",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.fraction_decimal",
+        "exposure.ratio"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学小数、分数比较与等值、比、百分数；未学百分数时整个模块不施测"
+      ]
+    },
+    {
+      "toolId": "ml_representation_model_p3_a",
+      "confirmationKey": "task_exposure.ml_representation_model_p3_a",
+      "label": "请确认以下先备条件均已学过：已学分数、比例、平均数、百分数、长方体体积",
+      "contextFieldsForDisplayOnly": [
+        "exposure.number_operations",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.fraction_decimal",
+        "exposure.ratio"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学分数、比例、平均数、百分数、长方体体积"
+      ]
+    },
+    {
+      "toolId": "ml_reasoning_evidence_p3_a",
+      "confirmationKey": "task_exposure.ml_reasoning_evidence_p3_a",
+      "label": "请确认以下先备条件均已学过：已学分数、小数乘法、面积、三角形与简单数列",
+      "contextFieldsForDisplayOnly": [
+        "exposure.number_operations",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.fraction_decimal",
+        "exposure.ratio"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学分数、小数乘法、面积、三角形与简单数列"
+      ]
+    },
+    {
+      "toolId": "ml_number_relations_j_a",
+      "confirmationKey": "task_exposure.ml_number_relations_j_a",
+      "label": "请确认以下先备条件均已学过：已学有理数、一元一次方程/不等式、代数式和正比例；逐一确认",
+      "contextFieldsForDisplayOnly": [
+        "exposure.number_algebra",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.functions",
+        "exposure.data_probability"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学有理数、一元一次方程/不等式、代数式和正比例；逐一确认"
+      ]
+    },
+    {
+      "toolId": "ml_representation_model_j_a",
+      "confirmationKey": "task_exposure.ml_representation_model_j_a",
+      "label": "请确认以下先备条件均已学过：已学一次关系、平均数/中位数、简单概率、比例尺；未学项阻断模块",
+      "contextFieldsForDisplayOnly": [
+        "exposure.number_algebra",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.functions",
+        "exposure.data_probability"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学一次关系、平均数/中位数、简单概率、比例尺；未学项阻断模块"
+      ]
+    },
+    {
+      "toolId": "ml_reasoning_evidence_j_a",
+      "confirmationKey": "task_exposure.ml_reasoning_evidence_j_a",
+      "label": "请确认以下先备条件均已学过：已学不等式、因式分解/零积、三角形全等、四边形；一般G8后",
+      "contextFieldsForDisplayOnly": [
+        "exposure.number_algebra",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.functions",
+        "exposure.data_probability"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学不等式、因式分解/零积、三角形全等、四边形；一般G8后"
+      ]
+    },
+    {
+      "toolId": "ml_number_relations_h_a",
+      "confirmationKey": "task_exposure.ml_number_relations_h_a",
+      "label": "请确认以下先备条件均已学过：已学函数定义域、二次函数、数列、指数与百分比；一般高中共同基础学完后",
+      "contextFieldsForDisplayOnly": [
+        "exposure.function_algebra",
+        "exposure.word_model",
+        "exposure.geometry_taught",
+        "exposure.data_probability"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学函数定义域、二次函数、数列、指数与百分比；一般高中共同基础学完后"
+      ]
+    },
+    {
+      "toolId": "ml_representation_model_h_a",
+      "confirmationKey": "task_exposure.ml_representation_model_h_a",
+      "label": "请确认以下先备条件均已学过：已学一次函数、加权平均、独立事件概率及数据解释",
+      "contextFieldsForDisplayOnly": [
+        "exposure.function_algebra",
+        "exposure.word_model",
+        "exposure.geometry_taught",
+        "exposure.data_probability"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学一次函数、加权平均、独立事件概率及数据解释"
+      ]
+    },
+    {
+      "toolId": "ml_reasoning_evidence_h_a",
+      "confirmationKey": "task_exposure.ml_reasoning_evidence_h_a",
+      "label": "请确认以下先备条件均已学过：已学命题与证明、根式方程、立体几何、向量；未学模块不施测",
+      "contextFieldsForDisplayOnly": [
+        "exposure.function_algebra",
+        "exposure.word_model",
+        "exposure.geometry_taught",
+        "exposure.data_probability"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学命题与证明、根式方程、立体几何、向量；未学模块不施测"
+      ]
+    },
+    {
+      "toolId": "ml_number_relations_k_b",
+      "confirmationKey": "task_exposure.ml_number_relations_k_b",
+      "label": "请确认以下先备条件均已学过：能理解“一样多、更多、拿走”等口头指令；会逐一数到10",
+      "contextFieldsForDisplayOnly": [
+        "exposure.count_objects",
+        "exposure.compare_small_sets",
+        "exposure.simple_shapes"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "能理解“一样多、更多、拿走”等口头指令；会逐一数到10"
+      ]
+    },
+    {
+      "toolId": "ml_representation_model_k_b",
+      "confirmationKey": "task_exposure.ml_representation_model_k_b",
+      "label": "请确认以下先备条件均已学过：能逐一计数到10；理解一一对应；无需识字",
+      "contextFieldsForDisplayOnly": [
+        "exposure.count_objects",
+        "exposure.compare_small_sets",
+        "exposure.simple_shapes"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "能逐一计数到10；理解一一对应；无需识字"
+      ]
+    },
+    {
+      "toolId": "ml_reasoning_evidence_k_b",
+      "confirmationKey": "task_exposure.ml_reasoning_evidence_k_b",
+      "label": "请确认以下先备条件均已学过：能理解比较、重复、形状等口头指令；可用非颜色图形作答",
+      "contextFieldsForDisplayOnly": [
+        "exposure.count_objects",
+        "exposure.compare_small_sets",
+        "exposure.simple_shapes"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "能理解比较、重复、形状等口头指令；可用非颜色图形作答"
+      ]
+    },
+    {
+      "toolId": "ml_number_relations_p1_b",
+      "confirmationKey": "task_exposure.ml_number_relations_p1_b",
+      "label": "请确认以下先备条件均已学过：已学100以内数及加减；理解等号",
+      "contextFieldsForDisplayOnly": [
+        "exposure.count_objects",
+        "exposure.add_sub_taught",
+        "exposure.represent_taught"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学100以内数及加减；理解等号"
+      ]
+    },
+    {
+      "toolId": "ml_representation_model_p1_b",
+      "confirmationKey": "task_exposure.ml_representation_model_p1_b",
+      "label": "请确认以下先备条件均已学过：已学100以内加减；理解“相差、每行”等数量词",
+      "contextFieldsForDisplayOnly": [
+        "exposure.count_objects",
+        "exposure.add_sub_taught",
+        "exposure.represent_taught"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学100以内加减；理解“相差、每行”等数量词"
+      ]
+    },
+    {
+      "toolId": "ml_reasoning_evidence_p1_b",
+      "confirmationKey": "task_exposure.ml_reasoning_evidence_p1_b",
+      "label": "请确认以下先备条件均已学过：已学100以内数、加减；认识正方形和长方形",
+      "contextFieldsForDisplayOnly": [
+        "exposure.count_objects",
+        "exposure.add_sub_taught",
+        "exposure.represent_taught"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学100以内数、加减；认识正方形和长方形"
+      ]
+    },
+    {
+      "toolId": "ml_number_relations_p2_b",
+      "confirmationKey": "task_exposure.ml_number_relations_p2_b",
+      "label": "请确认以下先备条件均已学过：已学万以内位值、表内乘除及两步运算；可通过例子理解等式",
+      "contextFieldsForDisplayOnly": [
+        "exposure.integer_operations",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.fraction_intro"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学万以内位值、表内乘除及两步运算；可通过例子理解等式"
+      ]
+    },
+    {
+      "toolId": "ml_representation_model_p2_b",
+      "confirmationKey": "task_exposure.ml_representation_model_p2_b",
+      "label": "请确认以下先备条件均已学过：已学乘除、简单复合应用题、长方形周长和简易统计图",
+      "contextFieldsForDisplayOnly": [
+        "exposure.integer_operations",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.fraction_intro"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学乘除、简单复合应用题、长方形周长和简易统计图"
+      ]
+    },
+    {
+      "toolId": "ml_reasoning_evidence_p2_b",
+      "confirmationKey": "task_exposure.ml_reasoning_evidence_p2_b",
+      "label": "请确认以下先备条件均已学过：已学奇偶、乘除、长方形面积周长、简单规律",
+      "contextFieldsForDisplayOnly": [
+        "exposure.integer_operations",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.fraction_intro"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学奇偶、乘除、长方形面积周长、简单规律"
+      ]
+    },
+    {
+      "toolId": "ml_number_relations_p3_b",
+      "confirmationKey": "task_exposure.ml_number_relations_p3_b",
+      "label": "请确认以下先备条件均已学过：已学小数、分数比较与等值、比、百分数；未学百分数时整个模块不施测",
+      "contextFieldsForDisplayOnly": [
+        "exposure.number_operations",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.fraction_decimal",
+        "exposure.ratio"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学小数、分数比较与等值、比、百分数；未学百分数时整个模块不施测"
+      ]
+    },
+    {
+      "toolId": "ml_representation_model_p3_b",
+      "confirmationKey": "task_exposure.ml_representation_model_p3_b",
+      "label": "请确认以下先备条件均已学过：已学分数、比例、平均数、百分数、长方体体积",
+      "contextFieldsForDisplayOnly": [
+        "exposure.number_operations",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.fraction_decimal",
+        "exposure.ratio"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学分数、比例、平均数、百分数、长方体体积"
+      ]
+    },
+    {
+      "toolId": "ml_reasoning_evidence_p3_b",
+      "confirmationKey": "task_exposure.ml_reasoning_evidence_p3_b",
+      "label": "请确认以下先备条件均已学过：已学分数、小数乘法、面积、三角形与简单数列",
+      "contextFieldsForDisplayOnly": [
+        "exposure.number_operations",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.fraction_decimal",
+        "exposure.ratio"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学分数、小数乘法、面积、三角形与简单数列"
+      ]
+    },
+    {
+      "toolId": "ml_number_relations_j_b",
+      "confirmationKey": "task_exposure.ml_number_relations_j_b",
+      "label": "请确认以下先备条件均已学过：已学有理数、一元一次方程/不等式、代数式和正比例；逐一确认",
+      "contextFieldsForDisplayOnly": [
+        "exposure.number_algebra",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.functions",
+        "exposure.data_probability"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学有理数、一元一次方程/不等式、代数式和正比例；逐一确认"
+      ]
+    },
+    {
+      "toolId": "ml_representation_model_j_b",
+      "confirmationKey": "task_exposure.ml_representation_model_j_b",
+      "label": "请确认以下先备条件均已学过：已学一次关系、平均数/中位数、简单概率、比例尺；未学项阻断模块",
+      "contextFieldsForDisplayOnly": [
+        "exposure.number_algebra",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.functions",
+        "exposure.data_probability"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学一次关系、平均数/中位数、简单概率、比例尺；未学项阻断模块"
+      ]
+    },
+    {
+      "toolId": "ml_reasoning_evidence_j_b",
+      "confirmationKey": "task_exposure.ml_reasoning_evidence_j_b",
+      "label": "请确认以下先备条件均已学过：已学不等式、因式分解/零积、三角形全等、四边形；一般G8后",
+      "contextFieldsForDisplayOnly": [
+        "exposure.number_algebra",
+        "exposure.word_relations",
+        "exposure.geometry_taught",
+        "exposure.functions",
+        "exposure.data_probability"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学不等式、因式分解/零积、三角形全等、四边形；一般G8后"
+      ]
+    },
+    {
+      "toolId": "ml_number_relations_h_b",
+      "confirmationKey": "task_exposure.ml_number_relations_h_b",
+      "label": "请确认以下先备条件均已学过：已学函数定义域、二次函数、数列、指数与百分比；一般高中共同基础学完后",
+      "contextFieldsForDisplayOnly": [
+        "exposure.function_algebra",
+        "exposure.word_model",
+        "exposure.geometry_taught",
+        "exposure.data_probability"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学函数定义域、二次函数、数列、指数与百分比；一般高中共同基础学完后"
+      ]
+    },
+    {
+      "toolId": "ml_representation_model_h_b",
+      "confirmationKey": "task_exposure.ml_representation_model_h_b",
+      "label": "请确认以下先备条件均已学过：已学一次函数、加权平均、独立事件概率及数据解释",
+      "contextFieldsForDisplayOnly": [
+        "exposure.function_algebra",
+        "exposure.word_model",
+        "exposure.geometry_taught",
+        "exposure.data_probability"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学一次函数、加权平均、独立事件概率及数据解释"
+      ]
+    },
+    {
+      "toolId": "ml_reasoning_evidence_h_b",
+      "confirmationKey": "task_exposure.ml_reasoning_evidence_h_b",
+      "label": "请确认以下先备条件均已学过：已学命题与证明、根式方程、立体几何、向量；未学模块不施测",
+      "contextFieldsForDisplayOnly": [
+        "exposure.function_algebra",
+        "exposure.word_model",
+        "exposure.geometry_taught",
+        "exposure.data_probability"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all task-specific required conditions confirmed TAUGHT by responsible teacher; generic context fields alone never grant eligibility",
+      "requiredExposure": [
+        "已学命题与证明、根式方程、立体几何、向量；未学模块不施测"
+      ]
+    },
+    {
+      "toolId": "existing_symbolquantity",
+      "confirmationKey": "task_exposure.existing_symbolquantity",
+      "requiredExposure": [
+        "认识2–9的阿拉伯数字并理解相应数量"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all declared conditions TAUGHT; else explicit recompile or not administered"
+    },
+    {
+      "toolId": "existing_numberline_100_a",
+      "confirmationKey": "task_exposure.existing_numberline_100_a",
+      "requiredExposure": [
+        "已学习0–100的数与端点数轴定位"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all declared conditions TAUGHT; else explicit recompile or not administered"
+    },
+    {
+      "toolId": "existing_numberline_100_b",
+      "confirmationKey": "task_exposure.existing_numberline_100_b",
+      "requiredExposure": [
+        "已学习0–100的数与端点数轴定位"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all declared conditions TAUGHT; else explicit recompile or not administered"
+    },
+    {
+      "toolId": "existing_numberline_1000_a",
+      "confirmationKey": "task_exposure.existing_numberline_1000_a",
+      "requiredExposure": [
+        "已学习0–1000的数与端点数轴定位"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all declared conditions TAUGHT; else explicit recompile or not administered"
+    },
+    {
+      "toolId": "existing_numberline_1000_b",
+      "confirmationKey": "task_exposure.existing_numberline_1000_b",
+      "requiredExposure": [
+        "已学习0–1000的数与端点数轴定位"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all declared conditions TAUGHT; else explicit recompile or not administered"
+    },
+    {
+      "toolId": "existing_timedarithmetic_p1",
+      "confirmationKey": "task_exposure.existing_timedarithmetic_p1",
+      "requiredExposure": [
+        "已学该年段配置的整数运算；96为池上限，标准窗120秒"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all declared conditions TAUGHT; else explicit recompile or not administered"
+    },
+    {
+      "toolId": "existing_timedarithmetic_p2",
+      "confirmationKey": "task_exposure.existing_timedarithmetic_p2",
+      "requiredExposure": [
+        "已学该年段配置的整数运算；96为池上限，标准窗120秒"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all declared conditions TAUGHT; else explicit recompile or not administered"
+    },
+    {
+      "toolId": "existing_timedarithmetic_p3",
+      "confirmationKey": "task_exposure.existing_timedarithmetic_p3",
+      "requiredExposure": [
+        "已学该年段配置的整数运算；96为池上限，标准窗120秒"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all declared conditions TAUGHT; else explicit recompile or not administered"
+    },
+    {
+      "toolId": "existing_fractionrelations",
+      "confirmationKey": "task_exposure.existing_fractionrelations",
+      "requiredExposure": [
+        "理解正真分数大小比较与等值关系"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all declared conditions TAUGHT; else explicit recompile or not administered"
+    },
+    {
+      "toolId": "existing_wordproblem",
+      "confirmationKey": "task_exposure.existing_wordproblem",
+      "requiredExposure": [
+        "能独立阅读既有V2标准档应用题并已学题中关系"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "all declared conditions TAUGHT; else explicit recompile or not administered"
+    },
+    {
+      "toolId": "ml_math_p1_a_challenge",
+      "confirmationKey": "task_exposure.ml_math_p1_a_challenge",
+      "requiredExposure": [
+        "100以内加减"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p1_a_reengage",
+      "confirmationKey": "task_exposure.ml_math_p1_a_reengage",
+      "requiredExposure": [
+        "100以内加减"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p1_a_monitor",
+      "confirmationKey": "task_exposure.ml_math_p1_a_monitor",
+      "requiredExposure": [
+        "100以内加减"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p1_a_restudy",
+      "confirmationKey": "task_exposure.ml_math_p1_a_restudy",
+      "requiredExposure": [
+        "100以内加减"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p1_b_challenge",
+      "confirmationKey": "task_exposure.ml_math_p1_b_challenge",
+      "requiredExposure": [
+        "100以内加减"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p1_b_reengage",
+      "confirmationKey": "task_exposure.ml_math_p1_b_reengage",
+      "requiredExposure": [
+        "100以内加减"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p1_b_monitor",
+      "confirmationKey": "task_exposure.ml_math_p1_b_monitor",
+      "requiredExposure": [
+        "100以内加减"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p1_b_restudy",
+      "confirmationKey": "task_exposure.ml_math_p1_b_restudy",
+      "requiredExposure": [
+        "100以内加减"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p2_a_challenge",
+      "confirmationKey": "task_exposure.ml_math_p2_a_challenge",
+      "requiredExposure": [
+        "乘除与两步运算"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p2_a_reengage",
+      "confirmationKey": "task_exposure.ml_math_p2_a_reengage",
+      "requiredExposure": [
+        "乘除与两步运算"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p2_a_monitor",
+      "confirmationKey": "task_exposure.ml_math_p2_a_monitor",
+      "requiredExposure": [
+        "乘除与两步运算"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p2_a_restudy",
+      "confirmationKey": "task_exposure.ml_math_p2_a_restudy",
+      "requiredExposure": [
+        "乘除与两步运算"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p2_b_challenge",
+      "confirmationKey": "task_exposure.ml_math_p2_b_challenge",
+      "requiredExposure": [
+        "乘除与两步运算"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p2_b_reengage",
+      "confirmationKey": "task_exposure.ml_math_p2_b_reengage",
+      "requiredExposure": [
+        "乘除与两步运算"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p2_b_monitor",
+      "confirmationKey": "task_exposure.ml_math_p2_b_monitor",
+      "requiredExposure": [
+        "乘除与两步运算"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p2_b_restudy",
+      "confirmationKey": "task_exposure.ml_math_p2_b_restudy",
+      "requiredExposure": [
+        "乘除与两步运算"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p3_a_challenge",
+      "confirmationKey": "task_exposure.ml_math_p3_a_challenge",
+      "requiredExposure": [
+        "分数的简单求值"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p3_a_reengage",
+      "confirmationKey": "task_exposure.ml_math_p3_a_reengage",
+      "requiredExposure": [
+        "分数的简单求值"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p3_a_monitor",
+      "confirmationKey": "task_exposure.ml_math_p3_a_monitor",
+      "requiredExposure": [
+        "分数的简单求值"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p3_a_restudy",
+      "confirmationKey": "task_exposure.ml_math_p3_a_restudy",
+      "requiredExposure": [
+        "分数的简单求值"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p3_b_challenge",
+      "confirmationKey": "task_exposure.ml_math_p3_b_challenge",
+      "requiredExposure": [
+        "分数的简单求值"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p3_b_reengage",
+      "confirmationKey": "task_exposure.ml_math_p3_b_reengage",
+      "requiredExposure": [
+        "分数的简单求值"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p3_b_monitor",
+      "confirmationKey": "task_exposure.ml_math_p3_b_monitor",
+      "requiredExposure": [
+        "分数的简单求值"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_p3_b_restudy",
+      "confirmationKey": "task_exposure.ml_math_p3_b_restudy",
+      "requiredExposure": [
+        "分数的简单求值"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_j_a_challenge",
+      "confirmationKey": "task_exposure.ml_math_j_a_challenge",
+      "requiredExposure": [
+        "一元一次方程与代数式"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_j_a_reengage",
+      "confirmationKey": "task_exposure.ml_math_j_a_reengage",
+      "requiredExposure": [
+        "一元一次方程与代数式"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_j_a_monitor",
+      "confirmationKey": "task_exposure.ml_math_j_a_monitor",
+      "requiredExposure": [
+        "一元一次方程与代数式"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_j_a_restudy",
+      "confirmationKey": "task_exposure.ml_math_j_a_restudy",
+      "requiredExposure": [
+        "一元一次方程与代数式"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_j_b_challenge",
+      "confirmationKey": "task_exposure.ml_math_j_b_challenge",
+      "requiredExposure": [
+        "一元一次方程与代数式"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_j_b_reengage",
+      "confirmationKey": "task_exposure.ml_math_j_b_reengage",
+      "requiredExposure": [
+        "一元一次方程与代数式"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_j_b_monitor",
+      "confirmationKey": "task_exposure.ml_math_j_b_monitor",
+      "requiredExposure": [
+        "一元一次方程与代数式"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_j_b_restudy",
+      "confirmationKey": "task_exposure.ml_math_j_b_restudy",
+      "requiredExposure": [
+        "一元一次方程与代数式"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_h_a_challenge",
+      "confirmationKey": "task_exposure.ml_math_h_a_challenge",
+      "requiredExposure": [
+        "函数代入、平方与复合规则"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_h_a_reengage",
+      "confirmationKey": "task_exposure.ml_math_h_a_reengage",
+      "requiredExposure": [
+        "函数代入、平方与复合规则"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_h_a_monitor",
+      "confirmationKey": "task_exposure.ml_math_h_a_monitor",
+      "requiredExposure": [
+        "函数代入、平方与复合规则"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_h_a_restudy",
+      "confirmationKey": "task_exposure.ml_math_h_a_restudy",
+      "requiredExposure": [
+        "函数代入、平方与复合规则"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_h_b_challenge",
+      "confirmationKey": "task_exposure.ml_math_h_b_challenge",
+      "requiredExposure": [
+        "函数代入、平方与复合规则"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_h_b_reengage",
+      "confirmationKey": "task_exposure.ml_math_h_b_reengage",
+      "requiredExposure": [
+        "函数代入、平方与复合规则"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_h_b_monitor",
+      "confirmationKey": "task_exposure.ml_math_h_b_monitor",
+      "requiredExposure": [
+        "函数代入、平方与复合规则"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    },
+    {
+      "toolId": "ml_math_h_b_restudy",
+      "confirmationKey": "task_exposure.ml_math_h_b_restudy",
+      "requiredExposure": [
+        "函数代入、平方与复合规则"
+      ],
+      "values": [
+        "TAUGHT",
+        "NOT_TAUGHT",
+        "UNSURE"
+      ],
+      "default": "UNSURE",
+      "grantRule": "prerequisite operations TAUGHT and process/probability practice understood; new within-task rules are intentionally learned during the task, not required beforehand"
+    }
+  ]
+}
