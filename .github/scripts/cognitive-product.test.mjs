@@ -76,6 +76,9 @@ test('shared memory and speed changes require both actual task suites and the ex
    entry('server-version/frontend/src/modules/cognitive/tasks/shared/cognitive-ability/memory-speed/MemorySpeedStep.tsx')];
  const p=cognitiveProductPlan(files,base,head,read,read);
  assert.equal(p.focus,'memory-speed');
+ assert.deepEqual(failedChecks(needs(p),false),[]);
+ assert.ok(failedChecks(needs({...p,required:p.required.filter(k=>k!=='memory-speed-backend')}),false).includes('scope'));
+ assert.ok(failedChecks(needs({...p,focus:'unknown'}),false).includes('scope'));
  assert.deepEqual(requiredChecks(needs(p),false),['scope','cognitive-product','docker','codeql']);
  const commands=productCommands('/candidate',p);
  assert.ok(commands.find(c=>c.name==='memory-speed-backend').args.includes('src/__tests__/cognitive-ability/memory-speed.test.ts'));
