@@ -1,54 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import type { LearningStepRequest, LearningStepResponse } from './LearningExperimentTask'
-import type { MathReengageAction, MathReengageView } from './math-reengage-types'
+import type { LearningStepResponse } from './LearningExperimentTask'
+import type { MathReengageView } from './math-reengage-types'
+import { useMathSupportLearning, type MathSupportLearningProps } from './useMathSupportLearning'
 
-type Props = {
-  initialRevision: number
-  advance: (action: LearningStepRequest['action'], revision: number) => Promise<LearningStepResponse>
-  onLocked: () => Promise<void>
-}
+const accepts = (view: LearningStepResponse['view']): view is MathReengageView =>
+  view?.phase === 'mathReengageItem' || view?.phase === 'mathReengageDecision' || view?.phase === 'mathReengageControl'
 
-export function MathSupportReengageTask({ initialRevision, advance, onLocked }: Props) {
-  const dependencies = useRef({ advance, onLocked })
-  dependencies.current = { advance, onLocked }
-  const revision = useRef(initialRevision)
-  const sending = useRef(false)
-  const [view, setView] = useState<MathReengageView>()
-  const [waiting, setWaiting] = useState(false)
-  const [failed, setFailed] = useState(false)
-  const [choice, setChoice] = useState<'A' | 'B' | 'C' | 'D'>()
-
-  const send = useCallback(async (action: LearningStepRequest['action']) => {
-    if (sending.current) return
-    sending.current = true
-    setWaiting(true)
-    setFailed(false)
-    try {
-      const result = await dependencies.current.advance(action, revision.current)
-      revision.current = result.revision
-      if (result.status === 'LOCKED') {
-        setView(undefined)
-        await dependencies.current.onLocked()
-      } else if (result.view?.phase === 'mathReengageItem' || result.view?.phase === 'mathReengageDecision'
-        || result.view?.phase === 'mathReengageControl') {
-        setView(result.view)
-        if (action.type === 'commit') setChoice(undefined)
-      } else throw new Error('Missing math reengagement step')
-    } catch {
-      setFailed(true)
-    } finally {
-      setWaiting(false)
-      sending.current = false
-    }
-  }, [])
-
-  useEffect(() => {
-    if (view?.phase !== 'mathReengageItem' || view.remainingMs === null) return
-    const timer = window.setTimeout(() => void send({ type: 'refresh' }), view.remainingMs + 100)
-    return () => window.clearTimeout(timer)
-  }, [send, view])
-
-  const commit = (command: MathReengageAction) => void send({ type: 'commit', command })
+export function MathSupportReengageTask(props: MathSupportLearningProps) {
+  const { view, waiting, failed, choice, setChoice, send, commit } = useMathSupportLearning(props, accepts)
   return <fieldset className="space-y-4" disabled={waiting}>
     {failed && <div role="alert" className="space-y-2">
       <p>进度暂未读回。</p>

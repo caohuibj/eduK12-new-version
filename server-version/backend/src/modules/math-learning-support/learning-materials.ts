@@ -66,6 +66,7 @@ const monitor = base.extend({
   maximum_judgment_ms: z.union([z.literal(45_000), z.literal(60_000)]), judgment_before_options: z.literal(true),
   judgment_then_answer_within_item: z.literal(true), practice_retry_limit: z.literal(1), minimum_paired_items: z.literal(6),
 })
+export type MathMonitorMaterial = z.infer<typeof monitor>
 const round = z.object({
   round: z.union([z.literal(1), z.literal(2)]), group: z.enum(['X', 'Y']), condition: z.enum(['self', 'assigned']),
   learning_cards: z.array(card).length(12), pretest: z.array(ruleItem).length(12), posttest: z.array(ruleItem).length(12),
@@ -85,6 +86,7 @@ const restudy = base.extend({
     does_not_invalidate_completed_round: z.literal(true), cross_day_gain_difference: z.null(), on_segment_limit: text,
   }).strict(),
 })
+export type MathRestudyMaterial = z.infer<typeof restudy>
 const moduleSchema = z.discriminatedUnion('test_type', [challenge, reengage, monitor, restudy])
 export type MathLearningMaterial = z.infer<typeof moduleSchema>
 export type MathLearningItem = z.infer<typeof item>

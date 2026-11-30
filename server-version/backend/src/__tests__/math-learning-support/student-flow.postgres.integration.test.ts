@@ -699,6 +699,70 @@ suite('School math support assignment through student report in PostgreSQL', () 
     expect(report.cards.find((card: any) => card.type === 'self' && card.text.startsWith('数学兴趣'))).toMatchObject({
       metric: { value: null, validN: 2, plannedN: 3, quality: 'unavailable' },
     })
-  }, 30_000)
+
+    const challengeEpisode = expectOk(await request(teacher, '/episodes', {
+      subjectStudentId: primary.id, classId: room, periodId, band: 'P1', purpose: 'TARGETED',
+      responsibleActorId: teacher.id, retentionPolicyId,
+    }), 201)
+    const challengePath = '/episodes/' + challengeEpisode.id
+    const challengeProfile = listMathSupportProfiles().find(row => row.band === 'P1' && row.form === challengeEpisode.form)!
+    const challengeKey = challengeProfile.optionalStudentTools.find(id => id.endsWith('_challenge'))!
+    const challengeSource = loadMathLearningBank().get(challengeKey)!
+    if (challengeSource.test_type !== 'ml_math_challenge') throw new Error('Wrong challenge material')
+    const challengeFrozen = expectOk(await request(teacher, challengePath + '/compile', {
+      protocolKey: challengeProfile.protocolKey, form: challengeProfile.form,
+      knowledgeStates: { [getMathSupportExposure(challengeKey)!.confirmationKey]: 'TAUGHT' }, optionalStudentTools: [challengeKey],
+      accommodations: { neutralReadAloud: true, inputMode: 'POINT_AND_RECORDER' },
+    }, 'POST', { 'If-Match': '1' }))
+    const { assignmentIds: [challengeRoleId] } = expectOk(await request(teacher, challengePath + '/assign',
+      { snapshotHash: challengeFrozen.snapshotHash }, 'POST', { 'If-Match': '2' }))
+    const challengeNotice = expectOk(await request(parent, challengePath + '/guardian-notice'))
+    expectOk(await request(parent, challengePath + '/guardian-consent', { disclosureHash: challengeNotice.disclosureHash, accepted: true }))
+    const challengeRolePath = '/roles/' + challengeRoleId
+    const challengeRole = expectOk(await request(primary, challengeRolePath))
+    expectOk(await request(primary, challengeRolePath + '/consent', { disclosureHash: challengeRole.notice.disclosureHash, accepted: true }))
+    const challengeAttempt = expectOk(await request(primary, challengeRolePath + '/start', {}))
+    const challengeRuntime = '/composite-attempts/' + challengeAttempt.attemptId + '/v2'
+    const challengePage = expectOk(await request(primary, challengeRuntime + '/whole'))
+    let challengeRevision = 0
+    const challengeStep = async (command?: object) => {
+      const result = expectOk(await request(primary, challengeRuntime + '/learning/' + challengeKey, {
+        attemptEpoch: 1, expectedRevision: challengeRevision,
+        action: command ? { type: 'commit', command } : { type: 'start' },
+      }))
+      challengeRevision = result.revision
+      return result
+    }
+    await challengeStep()
+    await challengeStep({ kind: 'practice' })
+    for (const item of challengeSource.practice) {
+      await challengeStep({ kind: 'answer', itemId: item.item_id, optionKey: item.answer_key })
+      await challengeStep({ kind: 'next' })
+    }
+    await challengeStep({ kind: 'beginFormal' })
+    for (const [i, item] of challengeSource.calibration.entries()) {
+      const choice = i >= 5 && i <= 7 ? item.options.find(option => option.key !== item.answer_key)!.key : item.answer_key
+      await challengeStep({ kind: 'answer', itemId: item.item_id, optionKey: choice })
+    }
+    let offer = await challengeStep({ kind: 'next' })
+    for (const [i, round] of challengeSource.rounds.slice(0, 8).entries()) {
+      expect(JSON.stringify(offer.view)).not.toMatch(/"(answer_key|itemId|prompt)"/)
+      const side = i < 6 ? round.higher_side : round.higher_side === 'left' ? 'right' : 'left'
+      const formal = await challengeStep({ kind: 'chooseOffer', round: round.round, side })
+      const item = challengeSource.execution_pool[i < 6 ? 2 : 1][round.execution_item_index]
+      expect(formal.view.item.itemId).toBe(item.item_id)
+      const feedback = await challengeStep({ kind: 'answer', itemId: item.item_id, optionKey: item.answer_key })
+      expect(feedback.view.feedback).toMatchObject({ correct: true, points: i < 6 ? round.higher_reward : 1 })
+      if (i < 7) offer = await challengeStep({ kind: 'next' })
+    }
+    expect((await challengeStep({ kind: 'stop' })).status).toBe('LOCKED')
+    expectOk(await request(primary, challengeRuntime + '/whole/submit', { attemptEpoch: 1, submissionId: randomUUID(),
+      publicationHash: challengePage.publicationHash, slotSetHash: challengePage.slotSetHash, units: {},
+    }))
+    const challengeReport = expectOk(await request(primary, challengePath + '/report?audience=STUDENT')).report
+    expect(challengeReport.cards.find((card: any) => card.text.includes('负荷较高'))).toMatchObject({
+      metric: { value: 0.75, validN: 8, plannedN: 12 },
+    })
+  }, 60_000)
 
 })

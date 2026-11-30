@@ -85,6 +85,7 @@ export function buildPrivateStudentReport(input: {
   const cards: MathSupportCard[] = []
   let requestedConfidence: number | null = null
   let reengagementObserved = false
+  let challengeObserved = false
   let hasUsableEvidence = false
   let highBurden: number | null = null
   let highTension: number | null = null
@@ -119,6 +120,24 @@ export function buildPrivateStudentReport(input: {
       continue
     }
     if (fact.unitType !== 'COGNITIVE' || slot.unitType !== 'COGNITIVE') continue
+    if (fact.testType === 'ml_math_challenge') {
+      const validN = count(fact.metrics.validChoices)
+      const higher = count(fact.metrics.higherChoices)
+      const calibrated = count(fact.metrics.calibrated)
+      const calibrationValid = count(fact.metrics.calibrationValid)
+      const value = validN >= 8 ? higher / validN : null
+      if (validN > 12 || higher > validN || calibrated > 1 || calibrationValid > 12
+        || (!calibrated && validN) || fact.metrics.challengeChoiceRate !== value)
+        throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+      challengeObserved = validN > 0
+      hasUsableEvidence ||= challengeObserved
+      const text = calibrated ? '你在本次有效选择的 ' + validN + ' 轮中，有 ' + higher + ' 轮选择了负荷较高的练习。'
+        : calibrationValid < 12 ? '这次的校准记录还不足。' : '这一组校准练习未形成可用的难度对照。'
+      cards.push({ type: 'task', text, sourceRefIndices: [sourceRef()],
+        metric: { value, unit: 'ratio', validN, plannedN: 12, quality: value === null ? 'unavailable' : validN < 12 ? 'limited' : 'complete' },
+      })
+      continue
+    }
     if (fact.testType === 'ml_math_reengage') {
       const { planned, errorOpportunities, reengaged, hintChosen, validRetryResponses, retryCorrect } =
         Object.fromEntries(['planned', 'errorOpportunities', 'reengaged', 'hintChosen', 'validRetryResponses', 'retryCorrect']
@@ -175,7 +194,7 @@ export function buildPrivateStudentReport(input: {
     && ruleEvidence[rule.id] !== null).sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id))
   const primaryActionIds = [...new Set(actionRules.flatMap(rule => rule.actionIds))].slice(0, reportRules.maximumPrimaryActions)
   if (!primaryActionIds.length) primaryActionIds.push(reengagementObserved ? 'math_student_error_help'
-    : hasUsableEvidence ? 'math_task_quantity' : reportRules.defaultActionWhenNoUsableEvidence)
+    : challengeObserved ? 'math_student_autonomy' : hasUsableEvidence ? 'math_task_quantity' : reportRules.defaultActionWhenNoUsableEvidence)
   for (const rule of actionRules) {
     if (rule.actionIds.some(id => primaryActionIds.includes(id))) {
       cards.push({ type: 'action', text: rule.shortText, sourceRefIndices: [ruleEvidence[rule.id]!] })

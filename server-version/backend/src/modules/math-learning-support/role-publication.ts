@@ -23,7 +23,7 @@ import {
 } from './core-identity'
 import { bindMathCoreTask } from './core-materials'
 import {
-  isMathReengageIdentity, mathLearningBand, mathLearningConfigVersion, mathLearningMaterialSha256, mathLearningVersion, type MathLearningConfig,
+  getSchoolMathLearningType, mathLearningBand, mathLearningConfigVersion, mathLearningMaterialSha256, mathLearningVersion, type MathLearningConfig,
 } from './learning-identity'
 import { bindMathLearningMaterial } from './learning-materials'
 import { MathSupportEpisodeError } from './episode.service'
@@ -111,12 +111,14 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
         definition: draft.definition, compiledRuntime: draft.runtime, referenceSets: [], mathSupportScale: mathSupportFrozenScale(draft) })
     } else if (tool.kind === 'SITUATIONAL' && (role === 'PARENT' || role === 'TEACHER_CLASS')) {
       slots.push(buildNativeMathSituationSlot({ toolId: tool.id, slotKey, band: materialBand, position }))
-    } else if (role === 'STUDENT' && (tool.kind === 'COGNITIVE' || tool.testType === 'ml_math_reengage')) {
+    } else if (role === 'STUDENT' && (tool.kind === 'COGNITIVE' || tool.kind === 'COGNITIVE_LEARNING')) {
       const engine = tool.engineVersion
       const scoring = tool.scoringVersion
       const coreType = engine && scoring && getMathCoreType(tool.testType ?? '', engine, scoring)
-      const reengagement = engine && scoring && isMathReengageIdentity(tool.testType ?? '', engine, scoring)
-      const type = coreType || (reengagement ? 'ml_math_reengage' : null)
+      const mathLearning = engine && scoring && getSchoolMathLearningType(tool.testType ?? '', engine, scoring)
+      const type = coreType || mathLearning
+      if (tool.kind === 'COGNITIVE_LEARNING' && !mathLearning)
+        throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_ROLE_RUNTIME_PENDING')
       const profile = 'standard'
       if (!type || !tool.form || !engine || !scoring || tool.form !== definition.form)
         throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
@@ -126,14 +128,14 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
         neutralReadAloud: definition.accommodations.neutralReadAloud,
         report: { reportVersion: mathCoreVersion, referenceMode: 'none' },
       }
-      const reengageConfig: MathLearningConfig | null = coreType ? null : {
+      const learningConfig: MathLearningConfig | null = mathLearning ? {
         band: mathLearningBand.parse(materialBand), form, materialDigest: mathLearningMaterialSha256,
-        report: { reportVersion: mathLearningVersion, referenceMode: 'none' as const },
-      }
-      if (reengageConfig) bindMathLearningMaterial('ml_math_reengage', reengageConfig)
+        report: { reportVersion: mathLearningVersion, referenceMode: 'none' },
+      } : null
+      if (mathLearning && learningConfig) bindMathLearningMaterial(mathLearning, learningConfig)
       else bindMathCoreTask(tool.id, materialBand, form)
-      const config = reengageConfig ?? coreConfig
-      const configVersion = reengageConfig ? mathLearningConfigVersion(reengageConfig) : mathCoreConfigVersion(coreConfig)
+      const config = learningConfig ?? coreConfig
+      const configVersion = learningConfig ? mathLearningConfigVersion(learningConfig) : mathCoreConfigVersion(coreConfig)
       const entry = getCognitiveRegistryEntry(type, engine, scoring)
       const cognitive = getCognitiveV2TaskDefinition(type, engine, scoring)
       if (configVersion !== tool.configVersion || !entry || !cognitive)

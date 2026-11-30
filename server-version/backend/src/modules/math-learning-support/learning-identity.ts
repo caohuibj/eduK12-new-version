@@ -23,6 +23,7 @@ export const mathLearningConfigVersion = (config: Pick<MathLearningConfig, 'band
 export const mathLearningModuleId = (type: MathLearningType, config: Pick<MathLearningConfig, 'band' | 'form'>) =>
   ['ml_math', config.band.toLowerCase(), config.form.toLowerCase(), type.slice('ml_math_'.length)].join('_')
 
-export function isMathReengageIdentity(testType: string, engineVersion: string, scoringVersion: string) {
-  return getMathLearningType(testType, engineVersion, scoringVersion) === 'ml_math_reengage'
+export function getSchoolMathLearningType(testType: string, engineVersion: string, scoringVersion: string) {
+  const type = getMathLearningType(testType, engineVersion, scoringVersion)
+  return type === 'ml_math_reengage' || type === 'ml_math_challenge' ? type : null
 }

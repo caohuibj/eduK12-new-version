@@ -1,3 +1,4 @@
+import { isMathChallengeUnit } from '../modules/cognitive/tasks/shared/math-challenge-types'
 import { isMathReengageUnit } from '../modules/cognitive/tasks/shared/math-reengage-types'
 import { isMathCoreUnit } from '../modules/cognitive/tasks/shared/math-core-types'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -43,6 +44,9 @@ import {
 } from '../modules/scale/item-timing'
 import { TrainingTimingBoundary } from '../modules/scale/TrainingTimingBoundary'
 
+const LazyMathSupportChallengeTask = deferredPage(async () => ({
+  default: (await import('../modules/cognitive/tasks/shared/MathSupportChallengeTask')).MathSupportChallengeTask,
+}))
 const LazyMathSupportReengageTask = deferredPage(async () => ({
   default: (await import('../modules/cognitive/tasks/shared/MathSupportReengageTask')).MathSupportReengageTask,
 }))
@@ -1106,12 +1110,13 @@ export function WholeCompositeV2Runner({
 
   const current = steps[index]
   const mathCore = current?.kind === 'COGNITIVE_UNIT' && isMathCoreUnit(current.unit)
+  const mathChallenge = current?.kind === 'COGNITIVE_UNIT' && isMathChallengeUnit(current.unit)
   const mathReengage = current?.kind === 'COGNITIVE_UNIT' && isMathReengageUnit(current.unit)
   const reasoningTask = current?.kind === 'COGNITIVE_UNIT' ? reasoningTaskForUnit(current.unit) : undefined
   const learningTask = current?.kind === 'COGNITIVE_UNIT' ? learningTaskForUnit(current.unit) : undefined
 
   const activeCognitiveApi = useMemo<CognitiveSessionApi | null>(() => {
-    if (!meta || current?.kind !== 'COGNITIVE_UNIT' || learningTaskForUnit(current.unit) || reasoningTaskForUnit(current.unit) || isMathCoreUnit(current.unit) || isMathReengageUnit(current.unit)) return null
+    if (!meta || current?.kind !== 'COGNITIVE_UNIT' || learningTaskForUnit(current.unit) || reasoningTaskForUnit(current.unit) || isMathCoreUnit(current.unit) || isMathReengageUnit(current.unit) || isMathChallengeUnit(current.unit)) return null
     const seed = meta.unitSeeds?.[current.slotKey]
     if (!seed) return null
     return createWholeCognitiveSessionApi({
@@ -1478,7 +1483,7 @@ export function WholeCompositeV2Runner({
                 )}
               </div>
             </div>
-          ) : (learningTask || reasoningTask || mathCore || mathReengage) && client.advanceLearningStep ? (
+          ) : (learningTask || reasoningTask || mathCore || mathReengage || mathChallenge) && client.advanceLearningStep ? (
             (() => {
               const props = {
                 initialRevision: revision,
@@ -1495,6 +1500,7 @@ export function WholeCompositeV2Runner({
                   advanceAfterUnitComplete()
                 },
               }
+              if (mathChallenge) return <LazyMathSupportChallengeTask key={current.slotKey} {...props} />
               if (mathReengage) return <LazyMathSupportReengageTask key={current.slotKey} {...props} />
               if (mathCore) return <LazyMathSupportCoreTask key={current.slotKey} {...props} />
               return reasoningTask

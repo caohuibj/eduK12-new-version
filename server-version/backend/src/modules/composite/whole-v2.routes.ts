@@ -2,8 +2,9 @@ import { decryptCompactField, encryptCompactField } from '../assessment-runtime/
 import { executeCommand } from '../organization/service'
 import { OrganizationDomainError } from '../organization/types'
 import { advanceMathCoreCheckpoint } from '../math-learning-support/core-checkpoint'
+import { advanceMathChallengeCheckpoint } from '../math-learning-support/challenge-checkpoint'
 import { advanceMathReengageCheckpoint } from '../math-learning-support/reengage-checkpoint'
-import { isMathReengageIdentity, mathLearningConfigSchema } from '../math-learning-support/learning-identity'
+import { getSchoolMathLearningType, mathLearningConfigSchema } from '../math-learning-support/learning-identity'
 import { getMathCoreType, mathCoreConfigSchema } from '../math-learning-support/core-identity'
 import { advanceReasoningCheckpoint } from '../student-development/reasoning/checkpoint'
 import { assertReasoningConfig, boundReasoningMaterials } from '../student-development/reasoning/binding'
@@ -292,11 +293,11 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       const learningTask = learningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
       const reasoningTask = reasoningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
       const mathTask = getMathCoreType(slot.testType, engineVersion, scoringVersion)
-      const reengagement = ctx.schoolMathSupport && isMathReengageIdentity(slot.testType, engineVersion, scoringVersion)
-      if (ctx.schoolMathSupport && !mathTask && !reengagement) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+      const mathLearning = ctx.schoolMathSupport && getSchoolMathLearningType(slot.testType, engineVersion, scoringVersion)
+      if (ctx.schoolMathSupport && !mathTask && !mathLearning) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
       const seeds = ctx.attempt.unitSeedsEncrypted ? decodeCompositeUnitSeeds(ctx.attempt.unitSeedsEncrypted) : null
       const seed = seeds?.seeds[slot.slotKey]
-      if ((!learningTask && !reasoningTask && !mathTask && !reengagement) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch
+      if ((!learningTask && !reasoningTask && !mathTask && !mathLearning) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch
         || (slot.profile !== 'standard' && slot.profile !== 'research')) throw new LearningProtocolError('REFERENCE_MISMATCH')
       const now = new Date()
       const expiresAt = ctx.checkpointExpiresAt?.(now) ?? new Date(ctx.attempt.startedAt.getTime() + 86_400_000)
@@ -309,10 +310,11 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
           const config = mathCoreConfigSchema.parse(slot.sessionSnapshot.config)
           return advanceMathCoreCheckpoint(tx, { type: mathTask, config, configVersion, seed, binding, action, expectedRevision, now })
         }
-        if (reengagement) {
+        if (mathLearning) {
           if (ctx.attempt.userId !== ctx.attempt.subjectUserId) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
           const config = mathLearningConfigSchema.parse(slot.sessionSnapshot.config)
-          return advanceMathReengageCheckpoint(tx, { config, configVersion, seed, binding, action, expectedRevision, now })
+          const input = { config, configVersion, seed, binding, action, expectedRevision, now }
+          return mathLearning === 'ml_math_challenge' ? advanceMathChallengeCheckpoint(tx, input) : advanceMathReengageCheckpoint(tx, input)
         }
         if (learningTask) {
           const config = learningConfigSchema.parse(slot.sessionSnapshot.config)
