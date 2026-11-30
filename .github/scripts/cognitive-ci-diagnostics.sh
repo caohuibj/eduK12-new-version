@@ -8,4 +8,4 @@ export VITE_COGNITIVE_MODULE_ENABLED=true
 cd "$ci_task_repo/server-version/frontend"
 npm ci
 cd "$ci_task_repo/server-version/backend"
-npm run cognitive:onboarding-check -- --all --json
+npm run cognitive:onboarding-check -- --all --json --engineering-merge
