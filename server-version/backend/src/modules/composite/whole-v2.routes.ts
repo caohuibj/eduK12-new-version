@@ -1,8 +1,10 @@
+import { advanceMathCoreCheckpoint } from '../math-learning-support/core-checkpoint'
+import { getMathCoreType, mathCoreConfigSchema } from '../math-learning-support/core-identity'
 import { advanceReasoningCheckpoint } from '../student-development/reasoning/checkpoint'
 import { assertReasoningConfig, boundReasoningMaterials } from '../student-development/reasoning/binding'
 import { reasoningConfigSchema, reasoningTaskFromIdentity } from '../student-development/reasoning/identity'
 import { bindSchoolReasoningPlan } from '../student-development/reasoning/school-binding'
-import { isStudentDevelopmentStepIdentity } from '../student-development/step-identity'
+import { isSchoolControlledStepIdentity } from '../student-development/step-identity'
 import { StudentDevelopmentProtocolError } from '../student-development/private-bank'
 import { advanceLearningCheckpoint } from '../student-development/learning/checkpoint'
 import { learningConfigSchema, learningConfigVersion, learningTaskFromIdentity } from '../student-development/learning/identity'
@@ -232,7 +234,7 @@ export async function startCompositeWholeV2Attempt(
 /** Mounts the unified Phase 2 V2 whole-submit, checkpoint, and slot-media routes
  * onto any entry router (Training authenticated/public, School, Teacher). */
 function controlledStudentDevelopmentSlots(ctx: AuthorizedWholeV2Attempt): ReadonlySet<string> {
-  return new Set(ctx.plan.slots.filter(slot => slot.unitType === 'COGNITIVE' && isStudentDevelopmentStepIdentity(
+  return new Set(ctx.plan.slots.filter(slot => slot.unitType === 'COGNITIVE' && isSchoolControlledStepIdentity(
     slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion,
   )).map(slot => slot.slotKey))
 }
@@ -281,9 +283,10 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       const { engineVersion, scoringVersion, configVersion } = slot.sessionSnapshot
       const learningTask = learningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
       const reasoningTask = reasoningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
+      const mathTask = getMathCoreType(slot.testType, engineVersion, scoringVersion)
       const seeds = ctx.attempt.unitSeedsEncrypted ? decodeCompositeUnitSeeds(ctx.attempt.unitSeedsEncrypted) : null
       const seed = seeds?.seeds[slot.slotKey]
-      if ((!learningTask && !reasoningTask) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch
+      if ((!learningTask && !reasoningTask && !mathTask) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch
         || (slot.profile !== 'standard' && slot.profile !== 'research')) throw new LearningProtocolError('REFERENCE_MISMATCH')
       const now = new Date()
       const expiresAt = ctx.checkpointExpiresAt?.(now) ?? new Date(ctx.attempt.startedAt.getTime() + 86_400_000)
@@ -291,6 +294,11 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
         allowedSlotKeys, slotKey: slot.slotKey, itemId: slot.itemId, expiresAt }
       const result = await prisma.$transaction(async tx => {
         await ctx.verifyAuthorityInTx!(tx)
+        if (mathTask) {
+          if (ctx.attempt.userId !== ctx.attempt.subjectUserId) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+          const config = mathCoreConfigSchema.parse(slot.sessionSnapshot.config)
+          return advanceMathCoreCheckpoint(tx, { type: mathTask, config, configVersion, seed, binding, action, expectedRevision, now })
+        }
         if (learningTask) {
           const config = learningConfigSchema.parse(slot.sessionSnapshot.config)
           if (configVersion !== learningConfigVersion(config.band, config.form)) throw new LearningProtocolError('REFERENCE_MISMATCH')

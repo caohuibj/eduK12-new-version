@@ -1,4 +1,4 @@
-import { isStudentDevelopmentStepIdentity } from '../student-development/step-identity'
+import { isSchoolControlledStepIdentity } from '../student-development/step-identity'
 import {validateMotorPair} from './device-performance/motor-visit-clock'
 import { isExaminerTask } from './school-performance/config'
 import { isAssignedOralExaminer } from './tasks/hanziwordreading/administration'
@@ -300,7 +300,7 @@ const submitWithPrincipalImpl = async (input: FinalCognitiveSubmitInput) => {
     select: UNIFIED_COGNITIVE_CHILD_ADMISSION_SELECT,
   }))
   if (!child) throw new InstrumentFinalSubmitError('STALE_ATTEMPT', '认知测评记录不存在', 404)
-  if (isStudentDevelopmentStepIdentity(child.testType, child.engineVersion, child.scoringVersion)) {
+  if (isSchoolControlledStepIdentity(child.testType, child.engineVersion, child.scoringVersion)) {
     throw new InstrumentFinalSubmitError('INSTRUMENT_NOT_AVAILABLE', '此试测须通过学校整卷统一提交', 409)
   }
   if(child.testType==='motorretention') await validateMotorPair(input,child)

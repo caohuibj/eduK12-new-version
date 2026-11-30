@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ml_representation_model",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic checkpoints without item exposure: empty attempt, a valid voluntary stop, and practice comprehension not established. Formal scoring uses the original protected bank in the PostgreSQL School integration test.",
+  "cases": [
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "band": "K",
+          "form": "A",
+          "materialDigest": "0a38cd50b557a366abe9d21100919031ebedae5b1449aaef74900bba7aca9c95",
+          "neutralReadAloud": true,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic",
+        "trials": []
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "correct": 0,
+          "valid": 0,
+          "planned": 8,
+          "presented": 0,
+          "accuracy": null,
+          "notTaught": 0,
+          "medianCorrectMs": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true
+        }
+      }
+    },
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "band": "K",
+          "form": "A",
+          "materialDigest": "0a38cd50b557a366abe9d21100919031ebedae5b1449aaef74900bba7aca9c95",
+          "neutralReadAloud": true,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "MATH_SUPPORT_CORE_TASK_V1",
+              "taskId": "ml_representation_model_k_a",
+              "state": {
+                "version": 1,
+                "bindingHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "phase": "finished",
+                "resumePhase": null,
+                "startsAt": 0,
+                "lastAt": 1000,
+                "lastInteractionAt": 1000,
+                "visibleAt": null,
+                "elapsedMs": 0,
+                "practiceAttempt": 1,
+                "practiceIndex": 0,
+                "practiceChoice": null,
+                "trials": [],
+                "endReason": "STOPPED"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "correct": 0,
+          "valid": 0,
+          "planned": 8,
+          "presented": 0,
+          "accuracy": null,
+          "notTaught": 0,
+          "medianCorrectMs": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true
+        }
+      }
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "band": "K",
+          "form": "A",
+          "materialDigest": "0a38cd50b557a366abe9d21100919031ebedae5b1449aaef74900bba7aca9c95",
+          "neutralReadAloud": true,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "MATH_SUPPORT_CORE_TASK_V1",
+              "taskId": "ml_representation_model_k_a",
+              "state": {
+                "version": 1,
+                "bindingHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "phase": "finished",
+                "resumePhase": null,
+                "startsAt": 0,
+                "lastAt": 1000,
+                "lastInteractionAt": 1000,
+                "visibleAt": null,
+                "elapsedMs": 0,
+                "practiceAttempt": 2,
+                "practiceIndex": 2,
+                "practiceChoice": null,
+                "trials": [],
+                "endReason": "PRACTICE_NOT_UNDERSTOOD"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "correct": 0,
+          "valid": 0,
+          "planned": 8,
+          "presented": 0,
+          "accuracy": null,
+          "notTaught": 0,
+          "medianCorrectMs": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true
+        }
+      }
+    }
+  ]
+}

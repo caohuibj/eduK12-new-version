@@ -4,8 +4,7 @@ import { canonicalHash, retainImmutableCanonicalValue } from '../assessment-runt
 import { readFrozenStudentBank, StudentDevelopmentProtocolError } from '../student-development/private-bank'
 import { bandSchema, formSchema, getMathSupportTool, type MathSupportBand } from './catalog'
 
-export const mathCoreMaterialSha256 = '0a38cd50b557a366abe9d21100919031ebedae5b1449aaef74900bba7aca9c95'
-export const mathCoreTestType = z.enum(['ml_number_relations', 'ml_representation_model', 'ml_reasoning_evidence'])
+import { mathCoreMaterialSha256, mathCoreTestType } from './core-identity'
 const answerKey = z.enum(['A', 'B', 'C'])
 const itemSchema = z.object({
   item_id: z.string().min(1),

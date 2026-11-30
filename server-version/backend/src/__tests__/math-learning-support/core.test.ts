@@ -1,3 +1,4 @@
+import { advanceMathCore, type MathCoreState } from '../../modules/math-learning-support/core-steps'
 import { expect, it } from 'vitest'
 import { projectMathCoreItem, type MathCoreItem, type MathCoreTask } from '../../modules/math-learning-support/core-materials'
 import { scoreMathCore, type MathCoreTrial } from '../../modules/math-learning-support/core-scoring'
@@ -36,4 +37,37 @@ it('rejects practice rows and duplicated evidence and projects only the current 
     itemId: 'formal-0', prompt: '数一数。', choices: fixture.items[0].options,
   })
   expect(projectMathCoreItem(fixture.items[0], true)).toHaveProperty('readAloud', '请数一数。')
+})
+
+
+it('allows practice despite an incorrect answer, protects formal keys and persists interruptions separately', () => {
+  const hash = 'a'.repeat(64)
+  let state: MathCoreState | undefined
+  let now = 1
+  const step = (action: Parameters<typeof advanceMathCore>[2], increment = 100) => {
+    now += increment
+    const next = advanceMathCore(fixture, hash, action, state, now, false)
+    state = next.state
+    return next.view
+  }
+  const commit = (command: Record<string, unknown>) => step({ type: 'commit', command })
+  expect(step({ type: 'start' })).toMatchObject({ step: 'instructions' })
+  expect(commit({ kind: 'practice' })).toMatchObject({ practice: true, index: 1 })
+  expect(commit({ kind: 'answer', itemId: 'practice-1', choice: 'A' })).toMatchObject({
+    feedback: { choice: 'A', answer: 'B' },
+  })
+  expect(commit({ kind: 'next' })).toMatchObject({ practice: true, index: 2 })
+  commit({ kind: 'answer', itemId: 'practice-2', choice: 'A' })
+  expect(commit({ kind: 'next' })).toMatchObject({ step: 'practiceReview' })
+  const first = commit({ kind: 'beginFormal' })
+  expect(first).toMatchObject({ practice: false, index: 1, item: { itemId: 'formal-0' } })
+  expect(first).not.toHaveProperty('feedback')
+  expect(() => commit({ kind: 'answer', itemId: 'formal-1', choice: 'B' })).toThrow('PROTOCOL_DEVIATION')
+  expect(commit({ kind: 'skip', itemId: 'formal-0' })).toMatchObject({ index: 2 })
+  expect(step({ type: 'refresh' }, 301_000)).toMatchObject({ step: 'paused' })
+  expect(commit({ kind: 'resume' })).toMatchObject({ index: 2, item: { itemId: 'formal-1' } })
+  expect(commit({ kind: 'stop' })).toBeNull()
+  expect(state!.trials.map(row => [row.itemId, row.outcome])).toEqual([
+    ['formal-0', 'SKIPPED'], ['formal-1', 'INTERRUPTED'],
+  ])
 })
