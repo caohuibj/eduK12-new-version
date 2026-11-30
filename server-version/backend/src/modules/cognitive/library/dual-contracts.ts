@@ -1195,6 +1195,40 @@ const RESEARCH_CAPTURE_DECLARATIONS: Record<string, CognitiveResearchCaptureDecl
   },
 }
 
+// Private instruments share a frozen form and separately reviewed material. Each entry declares its actual observations and outputs.
+function declarePrivateTaskContracts(
+  tasks: Record<string, [observed: string, derived: string]>, frozenMaterial: string,
+): void {
+  for (const [testType, [observed, derived]] of Object.entries(tasks)) {
+    SCORING_DECLARATIONS[testType] = {
+      testType, clientObservedFacts: [observed], runtimeReconstructableFacts: [frozenMaterial], serverDerivedFacts: [derived],
+    }
+    RESEARCH_CAPTURE_DECLARATIONS[testType] = {
+      testType, currentlyAvailableFacts: [observed, frozenMaterial],
+      futureCaptureFacts: ['经独立授权后采集设备和 input modality，以检验施测条件差异'],
+    }
+  }
+}
+
+declarePrivateTaskContracts({
+  ecab_conceptabstraction: ['共同点的原话与作答状态', '人工判分后的得分及待评分数'],
+  ecab_expressivevocabulary: ['词义解释原话与作答状态', '依据量规得到的得分及待评分数'],
+  ecab_factrecall: ['事实问题的作答原文', '匹配词键后的得分及待复核数'],
+  ecab_practicalreasoning: ['情境解释原话与作答状态', '人工评分后的得分及有效题数'],
+  ecab_patternconstruction: ['拼块、位置及朝向', '构造匹配得分与有效题数'],
+  ecab_visualassembly: ['所选部件标识', '组合得分与有效题数'],
+  ecab_figuralbalance: ['选定砝码组合', '平衡项作答得分与有效题数'],
+  ecab_figuralconcept: ['各行所选图形标识', '分类选择得分与有效题数'],
+  ecab_oralarithmetic: ['听题后的数值作答与用时', '数值答案得分与有效题数'],
+  ecab_setrelations: ['集合关系判断及所选答案', '前提推理得分与有效题数'],
+}, '绑定的私有材料、固定表单题序、题目及计分键或量规')
+
+declarePrivateTaskContracts({
+  ecab_matrix: ['选项标识、作答状态与反应时', '正式题正确数、有效题数与反应时分位数'],
+  enmr_choice: ['选择项、作答状态与反应时', '矩阵正确数、有效分母及未呈现数'],
+  enmr_construction: ['确认提交的部件集合、位置和方向与用时', '构造完成正确数、有效分母与反应时分位数'],
+}, '固定卷哈希、矩阵规则、选项顺序或目标部件及呈现顺序')
+
 const validateDualContractDeclarations = (): void => {
   const catalogTestTypes = listCatalogTestTypes()
   if (SCORING_DECLARATIONS.fake || RESEARCH_CAPTURE_DECLARATIONS.fake) {
