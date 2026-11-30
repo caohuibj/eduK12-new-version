@@ -134,11 +134,16 @@ const captureReport = situationDefinitionSchema.shape.report.extend({
   interpretations: situationDefinitionSchema.shape.report.shape.interpretations.unwrap().element.array().length(0).default([]),
   narrative: z.never().optional(),
 })
-export const situationDefinitionV2Schema = z.union([
-  situationalV2ContentShape.refine(d => d.scoring.model?.modelKey !== 'RAW_CAPTURE', { path: ['scoring', 'model'] }),
-  situationalV2ContentShape.extend({ scoring: captureScoring, report: captureReport }),
-])
+const scoredBranchingSchema = situationalV2ContentShape.refine(
+  d => d.scoring.model?.modelKey !== 'RAW_CAPTURE', { path: ['scoring', 'model'] },
+)
+const captureBranchingSchema = situationalV2ContentShape.extend({ scoring: captureScoring, report: captureReport })
+export const situationDefinitionV2Schema = z.union([scoredBranchingSchema, captureBranchingSchema])
 export type SituationDefinitionV2 = z.infer<typeof situationDefinitionV2Schema>
+
+const captureDiagnosticDiscriminator = z.object({
+  scoring: z.object({ model: z.object({ modelKey: z.literal('RAW_CAPTURE') }) }),
+})
 
 const asV1Definition = (definition: SituationDefinitionV2): SituationDefinitionV1 => {
   const {
@@ -219,8 +224,14 @@ export const validateBranchingSituationDefinition = (
 ): { definition?: SituationDefinitionV2; issues: DefinitionIssue[] } => {
   const parsed = situationDefinitionV2Schema.safeParse(value)
   if (!parsed.success) {
+    // Keep the union as the acceptance contract. For an invalid definition,
+    // report the applicable branch's field errors rather than the root union error.
+    const diagnosticSchema = captureDiagnosticDiscriminator.safeParse(value).success
+      ? captureBranchingSchema : scoredBranchingSchema
+    const diagnostic = diagnosticSchema.safeParse(value)
+    const diagnosticIssues = diagnostic.success ? parsed.error.issues : diagnostic.error.issues
     return {
-      issues: parsed.error.issues.map((entry) => ({
+      issues: diagnosticIssues.map((entry) => ({
         path: entry.path.join('.') || 'definition',
         message: entry.message,
         severity: 'error',

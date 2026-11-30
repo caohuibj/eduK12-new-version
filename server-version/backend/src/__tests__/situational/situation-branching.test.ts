@@ -86,6 +86,21 @@ describe('Situational V2 branching graph contract', () => {
     expect(errors(invalid)).toContain('sampling.strategy')
   })
 
+  it('reports raw-capture field errors without accepting scored report metadata', () => {
+    const definition = baseBranchingDefinition()
+    const invalid = {
+      ...definition,
+      scoring: {
+        ...definition.scoring,
+        model: { contractVersion: 'situational-model-v1', modelKey: 'RAW_CAPTURE', modelVersion: '1.0.0' },
+      },
+    }
+    const result = validateBranchingSituationDefinition(invalid)
+    expect(result.definition).toBeUndefined()
+    expect(result.issues.map(({ path }) => path)).toContain('scoring.publishedMetrics')
+    expect(result.issues.map(({ path }) => path)).toContain('report.primaryMetricKeys')
+  })
+
   it('binds the hash to graph structure and exposes only runner-safe flow data', () => {
     const definition = baseBranchingDefinition()
     const same = clone(definition)
