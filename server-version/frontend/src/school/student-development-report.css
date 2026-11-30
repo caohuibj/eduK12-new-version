@@ -1,0 +1,29 @@
+.development-report{display:grid;gap:1rem;min-width:0;color:#243449;line-height:1.6}
+.development-report header{border-bottom:1px solid #b8c5d4;padding-bottom:.75rem}
+.development-report h3,.development-report h4{margin:0 0 .35rem}
+.development-report p{margin:.25rem 0}
+.development-report-units{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.development-report-card{border:1px solid #b8c5d4;border-radius:.65rem;padding:.9rem;min-width:0;overflow-wrap:anywhere}
+.development-report-card table{width:100%;table-layout:fixed;border-collapse:collapse;margin:.65rem 0}
+.development-report-card caption{text-align:left;font-weight:600;margin:.4rem 0}
+.development-report-card td,.development-report-card th{text-align:left;vertical-align:top;border-bottom:1px solid #d1dae3;padding:.45rem .25rem}
+.development-report-card td:first-of-type,.development-report-card td:nth-of-type(2){width:23%}
+.development-report-feedback{display:block;font-size:.85rem;font-weight:400}
+.development-report-bar{display:grid;gap:.2rem;margin:.4rem 0;font-size:.9rem}
+.development-report-bar meter{display:block;max-width:100%;width:100%;height:.65rem}
+.development-report-identity{color:#526580;overflow-wrap:anywhere;font-size:.85rem}
+.development-report button{min-height:44px;justify-self:start}
+.development-report dt{font-weight:600}
+.development-report dd{margin-inline-start:.5rem}
+@media(min-width:960px){.development-report-units{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@page student-development{size:A4 portrait;margin:14mm}
+@media print{
+  .development-report{display:none}
+  html.printing-development-report body *{visibility:hidden}
+  html.printing-development-report .development-report--printing,
+  html.printing-development-report .development-report--printing *{visibility:visible}
+  html.printing-development-report .development-report--printing{display:block;position:absolute;inset:0 auto auto 0;width:100%;font-size:10pt;background:#fff;color:#111;page:student-development}
+  .development-report--printing .development-report-card{margin-bottom:.75rem;break-inside:avoid}
+  .development-report--printing .development-report-units{display:block}
+  .development-report .development-no-print{display:none}
+}
