@@ -4,10 +4,10 @@ import { open } from 'node:fs/promises'
 import { join } from 'node:path'
 import { z } from 'zod'
 import { canonicalJsonBytes, retainImmutableCanonicalValue } from '../../assessment-runtime/canonical'
-import { matrixCellHash, matrixGridHash, normalizeMatrixCell } from '../matrix/geometry'
+import { matrixCellHash, normalizeMatrixCell } from '../matrix/geometry'
 import { matrixRuleFamilies, type MatrixCandidate } from '../matrix/generator'
-import { matrixSolverVersion } from '../matrix/solver'
-import { projectMatrixItem, scoreMatrixResponse } from '../matrix/runtime'
+import { archivedMatrixSolverVersions, solveMatrixGrid } from '../matrix/solver'
+import { projectMatrixItem, scoreMatrixResponse, validateMatrixCandidateGeometry } from '../matrix/runtime'
 import { matrixControlledIdentities, matrixControlledVersion } from './matrix-material'
 
 const digest = z.string().regex(/^[a-f0-9]{64}$/)
@@ -61,7 +61,7 @@ const candidateSchema = z.object({
   gridSize: z.union([z.literal(2), z.literal(3)]),
   ruleFamily: z.enum(matrixRuleFamilies),
   sourceRule: z.array(z.string().min(1).max(120)).min(1).max(16),
-  validationTrace: z.object({ solverVersion: z.literal(matrixSolverVersion), solutionCount: z.literal(1), completionHash: digest }).strict(),
+  validationTrace: z.object({ solverVersion: z.enum(archivedMatrixSolverVersions), solutionCount: z.literal(1), completionHash: digest }).strict(),
   designLevel: z.union([z.literal(1), z.literal(2)]),
   grid: z.array(rawCell.nullable()).min(4).max(9), stimulusHash: digest,
   optionIds: z.array(optionId).min(3).max(6),
@@ -91,15 +91,11 @@ function parsePracticeArchive(bytes: Buffer, config: TrainingMatrixDemoConfig): 
   const normalized = items.map(item => {
     const grid = item.grid.map(cell => cell === null ? null : normalizeMatrixCell(cell))
     const options = item.options.map(option => ({ ...option, cell: normalizeMatrixCell(option.cell) }))
-    if (grid.length !== item.gridSize ** 2 || grid.filter(cell => cell === null).length !== 1
-      || matrixGridHash(grid) !== item.stimulusHash
-      || new Set(item.optionIds).size !== item.optionIds.length || item.optionIds.length !== options.length
-      || new Set(options.map(option => option.optionId)).size !== options.length
-      || options.some(option => !item.optionIds.includes(option.optionId))
-      || new Set(options.map(option => matrixCellHash(option.cell))).size !== options.length
-      || !options.some(option => option.optionId === item.key && option.cell.length
-        && matrixCellHash(option.cell) === item.validationTrace.completionHash)) return unavailable()
-    return { ...item, grid, options } satisfies DemoPracticeItem
+    const candidate = { ...item, grid, options } satisfies DemoPracticeItem
+    const target = validateMatrixCandidateGeometry(candidate)
+    const solutions = solveMatrixGrid(grid, candidate.gridSize)
+    if (solutions.length !== 1 || matrixCellHash(solutions[0]) !== matrixCellHash(target)) return unavailable()
+    return candidate
   })
   return retainImmutableCanonicalValue({ items: normalized })
 }

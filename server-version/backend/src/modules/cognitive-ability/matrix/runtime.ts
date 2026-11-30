@@ -1,11 +1,15 @@
 import { z } from 'zod'
-import { matrixConstructionTools, MatrixMaterialError, renderMatrixCell, scoreMatrixConstruction } from './geometry'
+import {
+  matrixCellHash, matrixConstructionTools, matrixGridHash, maxMatrixComponents,
+  MatrixMaterialError, normalizeMatrixCell, renderMatrixCell, scoreMatrixConstruction, type MatrixCell,
+} from './geometry'
+import { archivedMatrixSolverVersions } from './solver'
 import type { MatrixCandidate, MatrixRuleFamily } from './generator'
 
 const itemIdSchema = z.string().min(1).max(96)
 const optionIdSchema = z.string().min(1).max(64)
 const choiceResponse = z.object({ itemId: itemIdSchema, optionId: optionIdSchema }).strict()
-const constructionResponse = z.object({ itemId: itemIdSchema, finalComponents: z.array(z.unknown()) }).strict()
+const constructionResponse = z.object({ itemId: itemIdSchema, finalComponents: z.array(z.unknown()).max(maxMatrixComponents) }).strict()
 
 function frozenOptions(item: Extract<MatrixCandidate, { mode: 'choice' }>, optionIds: readonly string[]) {
   const lookup = new Map(item.options.map(option => [option.optionId, option]))
@@ -14,6 +18,33 @@ function frozenOptions(item: Extract<MatrixCandidate, { mode: 'choice' }>, optio
     throw new MatrixMaterialError('INVALID_MATERIAL')
   }
   return optionIds.map(id => lookup.get(id)!)
+}
+
+/** Validate bounded geometry and a recorded completion when loading an exact archive.
+ * This only reads frozen item fields. It never generates or solves a bank.
+ */
+export function validateMatrixCandidateGeometry(item: MatrixCandidate): MatrixCell {
+  const invalid = () => new MatrixMaterialError('INVALID_MATERIAL')
+  if ((item.gridSize !== 2 && item.gridSize !== 3) || !Array.isArray(item.grid)
+    || item.grid.length !== item.gridSize ** 2 || item.grid.filter(cell => cell === null).length !== 1
+    || matrixGridHash(item.grid) !== item.stimulusHash || item.validationTrace?.solutionCount !== 1
+    || !archivedMatrixSolverVersions.includes(item.validationTrace.solverVersion) || !Array.isArray(item.optionIds)) throw invalid()
+
+  let target: MatrixCell
+  if (item.mode === 'choice') {
+    if (!Array.isArray(item.options) || item.options.length !== item.optionIds.length
+      || new Set(item.options.map(option => option.optionId)).size !== item.options.length) throw invalid()
+    const ordered = frozenOptions(item, item.optionIds)
+    if (new Set(ordered.map(option => matrixCellHash(option.cell))).size !== ordered.length) throw invalid()
+    const correct = ordered.find(option => option.optionId === item.key)
+    if (!correct) throw invalid()
+    target = normalizeMatrixCell(correct.cell)
+  } else {
+    if (item.mode !== 'construction' || item.optionIds.length || item.key !== null) throw invalid()
+    target = normalizeMatrixCell(item.target)
+  }
+  if (!target.length || matrixCellHash(target) !== item.validationTrace.completionHash) throw invalid()
+  return target
 }
 
 /** Project the current item only. Rendered alternatives follow its frozen form order. */
@@ -59,7 +90,7 @@ export type MatrixPilotObservation = {
   itemId: string
   status: 'ANSWERED'
   correct: 0 | 1
-  elapsedMs: number
+  elapsedMs: number | null
 } | {
   itemId: string
   status: 'SKIPPED' | 'TECHNICAL_FAILURE' | 'WITHDRAWN'
@@ -88,6 +119,7 @@ export function summarizeMatrixPilot(
   const times: number[] = []
   const ruleCounts = new Map<MatrixRuleFamily, { valid: number; correct: number }>()
   let correct = 0
+  let valid = 0
   let skipped = 0
   let technicalFailure = 0
   let withdrawn = 0
@@ -99,9 +131,10 @@ export function summarizeMatrixPilot(
     else if (observation.status === 'TECHNICAL_FAILURE') technicalFailure++
     else if (observation.status === 'WITHDRAWN') withdrawn++
     else if (observation.status === 'ANSWERED') {
-      if (!Number.isSafeInteger(observation.elapsedMs) || observation.elapsedMs < 0
+      if ((observation.elapsedMs !== null && (!Number.isSafeInteger(observation.elapsedMs) || observation.elapsedMs < 0))
         || (observation.correct !== 0 && observation.correct !== 1)) throw new MatrixMaterialError('INVALID_RESPONSE')
-      times.push(observation.elapsedMs)
+      if (observation.elapsedMs !== null) times.push(observation.elapsedMs)
+      valid++
       correct += observation.correct
       const counts = ruleCounts.get(item.ruleFamily) ?? { valid: 0, correct: 0 }
       counts.valid++
@@ -114,14 +147,14 @@ export function summarizeMatrixPilot(
     participant: {
       total: formal.length,
       presented: observations.length,
-      answered: times.length,
-      valid: times.length,
+      answered: valid,
+      valid,
       correct,
       skipped,
       notPresented: formal.length - observations.length,
       technicalFailure,
       withdrawn,
-      accuracy: times.length ? correct / times.length : null,
+      accuracy: valid ? correct / valid : null,
       medianRtMs: median(times),
       lowerQuartileRtMs: quantile(times, 0.25),
       upperQuartileRtMs: quantile(times, 0.75),
@@ -129,7 +162,7 @@ export function summarizeMatrixPilot(
     },
     research: {
       qualityFlags: [...new Set(qualityFlags)],
-      meetsValidResponseThreshold: times.length / formal.length >= 0.8 && qualityFlags.length === 0,
+      meetsValidResponseThreshold: valid / formal.length >= 0.8 && qualityFlags.length === 0,
       byRuleFamily: Object.fromEntries([...ruleCounts].filter(([, counts]) => counts.valid >= 6)),
     },
   }

@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { resolveTrainingCognitiveProfileForNewTask } from '../../modules/assessment-authorization/training-cognitive-profile-use'
 import { buildCognitiveProfileArtifact } from '../../modules/assessment-authorization/cognitive-profile-artifact'
+import { matrixCellHash } from '../../modules/cognitive-ability/matrix/geometry'
 import { generateMatrixCandidateBanks } from '../../modules/cognitive-ability/matrix/generator'
 import { buildControlledMatrixExecution } from '../../modules/cognitive-ability/runtime/matrix-definition'
 import { controlledMatrixConfigSchema } from '../../modules/cognitive-ability/runtime/matrix-material'
@@ -33,10 +34,19 @@ afterEach(() => {
   for (const directory of directories.splice(0)) rmSync(directory, { force: true, recursive: true })
 })
 
-function fixture({ formal = false, relabeled = false, expired = false }: { formal?: boolean; relabeled?: boolean; expired?: boolean } = {}) {
-  const items = source.map((item, index) => ({ ...item, reviewStatus: 'APPROVED', rightsStatus: 'ALLOWED',
-    stage: formal && index === 1 ? 'FORMAL' : item.stage,
-    itemId: relabeled && index === 1 ? item.itemId.replace('-PRACTICE-', '-FORMAL-') : item.itemId }))
+function fixture({ formal = false, relabeled = false, expired = false, incorrectKey = false }: {
+  formal?: boolean; relabeled?: boolean; expired?: boolean; incorrectKey?: boolean
+} = {}) {
+  const items = source.map((item, index) => {
+    const alternative = incorrectKey && index === 1 && item.mode === 'choice'
+      ? item.options.find(option => option.optionId !== item.key && option.cell.length) : undefined
+    return { ...item, reviewStatus: 'APPROVED', rightsStatus: 'ALLOWED',
+      stage: formal && index === 1 ? 'FORMAL' : item.stage,
+      itemId: relabeled && index === 1 ? item.itemId.replace('-PRACTICE-', '-FORMAL-') : item.itemId,
+      ...(alternative ? { key: alternative.optionId,
+        validationTrace: { ...item.validationTrace, completionHash: matrixCellHash(alternative.cell) } } : {}),
+    }
+  })
   const archiveBytes = Buffer.from(JSON.stringify({ schemaVersion: 1, purpose: 'TRAINING_DEMO', items }))
   const practiceArchiveSha256 = createHash('sha256').update(archiveBytes).digest('hex')
   const config: TrainingMatrixDemoConfig = { kind: 'TRAINING_MATRIX_DEMO_V1', practiceArchiveSha256, practiceCount: items.length,
@@ -91,6 +101,12 @@ describe('Training R01 approved practice demonstrator', () => {
   it('rejects formal items even when the archive is correctly signed', () => {
     expect(() => requireReviewedTrainingMatrixDemo(fixture({ formal: true }))).toThrow('TRAINING_MATRIX_DEMO_UNAVAILABLE')
     expect(() => requireReviewedTrainingMatrixDemo(fixture({ relabeled: true }))).toThrow('TRAINING_MATRIX_DEMO_UNAVAILABLE')
+  })
+
+  it('rejects a wrongly keyed practice figure even when its hash and signed review agree', () => {
+    const wrong = fixture({ incorrectKey: true })
+    expect(wrong.items[1].key).not.toBe(source[1].key)
+    expect(() => requireReviewedTrainingMatrixDemo(wrong)).toThrow('TRAINING_MATRIX_DEMO_UNAVAILABLE')
   })
 
   it('rejects expired, altered, or cross-artifact approvals and substituted bytes', () => {
