@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { Prisma, type PrismaClient } from '@prisma/client'
 import { z } from 'zod'
 import { canonicalHash } from '../assessment-runtime/canonical'
-import { readWrittenDraft, writtenItem } from './written-draft'
+import { feedbackDeliveryProof, readWrittenDraft, writtenItem } from './written-draft'
 import { reflectionItem, readReflectionDraft } from './reflection-draft'
 import { learningItem, readLearningDraft } from './learning-draft'
 import { dynamicItem, readDynamicDraft } from './dynamic-draft'
@@ -80,10 +80,12 @@ export async function deliveryFor(tx:Tx,context:Awaited<ReturnType<typeof loadAt
 export async function readTeacherDelivery(db:PrismaClient,request:ParticipantRequest,provider:DeliveryProvider) {
   return db.$transaction(async tx=>{
     const ctx=await loadAttempt(tx,request)
-    const {slot,item}=await deliveryFor(tx,ctx,request.moduleId,provider)
+    const {slot,item,child,writtenDraft}=await deliveryFor(tx,ctx,request.moduleId,provider)
     if (ctx.access.study.status==='CLOSED') await allowTeacherResume(tx,ctx.access,ctx.attempt)
     await verifyAttemptExpiry(tx,ctx.access)
-    return {revision:ctx.attempt.revision,data:{attemptId:ctx.attempt.id,moduleId:request.moduleId,
+    const feedbackDelivery=writtenDraft && child && item.currentStage==='FEEDBACK'?
+      feedbackDeliveryProof(writtenDraft,child.teacherDraftRevision!,item.itemId,item.unlockedTeachingText).deliveryRef:undefined
+    return {feedbackDelivery,revision:ctx.attempt.revision,data:{attemptId:ctx.attempt.id,moduleId:request.moduleId,
       definitionHash:slot.definitionHash,compiledRuntimeHash:slot.compiledRuntimeHash,deliveryRevision:ctx.attempt.revision,items:[item]}}
   })
 }

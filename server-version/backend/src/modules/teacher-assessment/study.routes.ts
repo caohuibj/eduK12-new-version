@@ -121,8 +121,12 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
   })
   teacherStudyRouter.get('/attempts/:attemptId/modules/:moduleId/delivery',publicSurveyFeatureGuard,async(req,res,next)=>{
     try {
-      const result=await readTeacherDelivery(prisma,{attemptId:z.uuid().parse(req.params.attemptId).toLowerCase(),
+      const {feedbackDelivery,...result}=await readTeacherDelivery(prisma,{attemptId:z.uuid().parse(req.params.attemptId).toLowerCase(),
         moduleId:z.string().min(1).max(128).parse(req.params.moduleId),...participantIdentity(req)},deliveryProvider)
+      if (feedbackDelivery) {
+        res.set('X-Teacher-Feedback-Delivery',feedbackDelivery)
+        res.append('Access-Control-Expose-Headers','X-Teacher-Feedback-Delivery')
+      }
       res.json({...result,requestId:res.locals.teacherRequestId})
     } catch(error) { commandError(error,res,next) }
   })

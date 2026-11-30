@@ -1545,13 +1545,29 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
               if (stage.stageId==='FEEDBACK') {
                 expect(screen.unlockedTeachingText).toBe(feedback)
                 await save('READ_FEEDBACK',node,{},409)
+                const delivered=async()=>{
+                  const reply=await fetch(origin+slot+'/delivery',{headers:actor.headers})
+                  expect(reply.status).toBe(200)
+                  const text=(await reply.json()).data.items[0].unlockedTeachingText
+                  const deliveryRef=reply.headers.get('X-Teacher-Feedback-Delivery')
+                  expect(deliveryRef).toMatch(/^[a-f0-9]{64}$/)
+                  return {deliveryRef,feedbackHash:createHash('sha256').update(text).digest('hex')}
+                }
+                await save('PRESENTED',node,{},409)
+                const first=await delivered()
+                await save('PRESENTED',node,{...first,feedbackHash:'0'.repeat(64)},409)
+                await save('PRESENTED',node,{...first,deliveryRef:'0'.repeat(64)},409)
+                await save('PRESENTED',node,first)
                 await save('REPORT_DISPLAY_FAILURE',node)
+                await save('PRESENTED',node,first,409)
                 expect(await recover()).toMatchObject({needsRedisplay:true,presented:false})
                 await save('READ_FEEDBACK',node,{},409)
                 const resumed=await post(visit,{wave:'SINGLE',resume:true},randomUUID(),actor.headers)
                 proof['X-Teacher-Launch-Context']=resumed.data.modules.find((m:{moduleId:string})=>m.moduleId===moduleId).launchContextToken
                 expect((await read(slot+'/delivery')).data.items[0].unlockedTeachingText).toBe(feedback)
-                await save('PRESENTED',node)
+                const fresh=await delivered()
+                expect(fresh.deliveryRef).not.toEqual(first.deliveryRef)
+                await save('PRESENTED',node,fresh)
                 await save('READ_FEEDBACK',node)
                 responses.push({sceneKey:node,channelKey:'feedback_confirm',responseValue:'ACKNOWLEDGED'})
                 continue
@@ -1605,6 +1621,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
               const feedback=process.steps.find(s=>s.nodeKey===item.itemId+'-FEEDBACK')!,revision=process.steps.find(s=>s.nodeKey===item.itemId+'-REVISION')!
               expect(feedback.feedbackHash).toBe(createHash('sha256').update(item.stages![1].text!).digest('hex'))
               expect(feedback.displayFailure?.count).toBe(1)
+              expect(feedback.presentedAt>feedback.displayFailure!.lastAt).toBe(true)
               expect(feedback.presentedAt<revision.presentedAt).toBe(true)
             }
           }

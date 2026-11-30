@@ -4,7 +4,7 @@ import { decryptUnifiedRuntimePayload } from '../assessment-runtime/security'
 import { acknowledged } from './bank.compiler'
 import type { compileEvidenceModule } from './evidence-module'
 import { inconsistentFinal, reconcileTeacherFinal, type NativeFinal } from './module-native-evidence'
-import type { TeacherNativeChild } from './native-host'
+import { teacherNativeDigest, type TeacherNativeChild } from './native-host'
 import { confirmedEvidence } from './ordered-evidence'
 import { StudyCommandError } from './study-service'
 
@@ -22,7 +22,8 @@ export type WrittenDraft=z.infer<typeof schema>
 export type NativeWrittenWork=ReturnType<typeof compileEvidenceModule> & {moduleId:z.infer<typeof moduleKey>;itemIds:string[];entryGuidance:string}
 const base=z.object({revision:z.number().int().positive(),nodeKey:key})
 export const writtenInput=z.discriminatedUnion('action',[
-  base.extend({action:z.literal('PRESENTED')}).strict(),base.extend({action:z.literal('REPORT_DISPLAY_FAILURE')}).strict(),
+  base.extend({action:z.literal('PRESENTED'),deliveryRef:z.string().regex(/^[a-f0-9]{64}$/).optional(),
+    feedbackHash:z.string().regex(/^[a-f0-9]{64}$/).optional()}).strict(),base.extend({action:z.literal('REPORT_DISPLAY_FAILURE')}).strict(),
   base.extend({action:z.literal('WRITE_FIELD'),fieldId:key,text:z.string().max(2000)}).strict(),
   base.extend({action:z.literal('CONFIRM_WORK'),skippedFieldIds:z.array(key).max(4).default([])}).strict(),
   base.extend({action:z.literal('SKIP')}).strict(),base.extend({action:z.literal('READ_FEEDBACK')}).strict(),
@@ -67,6 +68,14 @@ export function writtenItem(source:NativeWrittenWork,draft:WrittenDraft) {
     targetSeconds:stage && (stage.stageId==='INITIAL'||stage.stageId==='RESPONSE')?stage.itemTargetSeconds:0,allowSkip:true as const}
 }
 
+// Only the authenticated GET response carries this receipt. No public answer or short task identifier can recreate it.
+export function feedbackDeliveryProof(draft:WrittenDraft,revision:number,nodeKey:string,text:string) {
+  const feedbackHash=createHash('sha256').update(text).digest('hex')
+  const deliveryRef=teacherNativeDigest(JSON.stringify(['teacher-feedback-delivery-v1',draft.childId,draft.moduleId,draft.epoch,
+    draft.definitionHash,nodeKey,revision,feedbackHash]))
+  return {feedbackHash,deliveryRef}
+}
+
 export function advanceWrittenDraft(source:NativeWrittenWork,draft:WrittenDraft,input:z.infer<typeof writtenInput>,at:string) {
   const {stage}=writtenProgress(source,draft)
   if (!stage || input.nodeKey!==stage.nodeKey) return conflict('STAGE_LOCKED','只可操作当前作品阶段')
@@ -75,12 +84,19 @@ export function advanceWrittenDraft(source:NativeWrittenWork,draft:WrittenDraft,
     if (input.action==='REPORT_DISPLAY_FAILURE' && !feedback) return conflict('STAGE_LOCKED','当前不是反馈页')
     const p=draft.pending??={nodeKey:stage.nodeKey,presentedAt:null,fields:{},needsRedisplay:false}
     if (input.action==='PRESENTED') {
+      if (feedback) {
+        const expected=feedbackDeliveryProof(draft,input.revision,stage.nodeKey,stage.stem)
+        if (input.feedbackHash!==expected.feedbackHash || input.deliveryRef!==expected.deliveryRef)
+          return conflict('FEEDBACK_DELIVERY_REQUIRED','请重新获取当前反馈，展示后再确认')
+        p.feedbackHash=expected.feedbackHash
+      } else if (input.feedbackHash || input.deliveryRef) return conflict('STAGE_LOCKED','当前不是反馈页')
       p.presentedAt??=at
       p.needsRedisplay=false
-      if (feedback) p.feedbackHash=createHash('sha256').update(stage.stem).digest('hex')
     }
     else {
       p.displayFailure={firstAt:p.displayFailure?.firstAt??at,lastAt:at,count:(p.displayFailure?.count??0)+1}
+      p.presentedAt=null
+      delete p.feedbackHash
       p.needsRedisplay=true
     }
     return
