@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_PILOT",
+  "forms": [
+    {
+      "toolKey": "stu_context_v1",
+      "title": "施测背景与支持条件",
+      "informant": "student_or_proctor",
+      "fields": [
+        [
+          "grade",
+          "enum",
+          "4|5|6|7|8|9|10|11|12"
+        ],
+        [
+          "subject",
+          "enum",
+          "general|mathematics|chinese|english|physics|chemistry|biology|science|technology"
+        ],
+        [
+          "language",
+          "enum",
+          "普通话|其他|不愿回答"
+        ],
+        [
+          "accommodation",
+          "multi",
+          "无|大字|键盘替代|延时|分段|主试朗读说明|其他"
+        ],
+        [
+          "priorExposure",
+          "enum",
+          "无类似活动|接触过相似活动|不确定|不愿回答"
+        ],
+        [
+          "sleepToday",
+          "enum",
+          "感觉充足|一般|不充足|不愿回答"
+        ],
+        [
+          "device",
+          "enum",
+          "school_desktop|school_laptop|tablet|other"
+        ],
+        [
+          "reasonStop",
+          "enum",
+          "none|fatigue|technical|withdraw|other"
+        ]
+      ]
+    },
+    {
+      "toolKey": "stu_opportunity_v1",
+      "title": "发展机会与领域兴趣",
+      "informant": "student",
+      "fields": [
+        [
+          "interestDomains",
+          "multi",
+          "数学|语言|科学|工程技术|艺术|其他|暂无"
+        ],
+        [
+          "challengeOpportunity",
+          "enum",
+          "过去8周没有|1-2次|3-5次|6次以上|不愿回答"
+        ],
+        [
+          "priorEnrichment",
+          "multi",
+          "校内拓展|社团|校外活动|自学|无|不愿回答"
+        ],
+        [
+          "preferredProject",
+          "text",
+          "max300"
+        ],
+        [
+          "neededSupport",
+          "multi",
+          "材料|时间|同伴|老师指导|无障碍|暂不需要|不愿回答"
+        ]
+      ]
+    },
+    {
+      "toolKey": "stu_evidence_v1",
+      "title": "表现档案与观察记录",
+      "informant": "teacher_or_parent",
+      "fields": [
+        [
+          "domain",
+          "enum",
+          "general|mathematics|language|science|spatial|creativity"
+        ],
+        [
+          "observedAt",
+          "date",
+          "ISO8601"
+        ],
+        [
+          "context",
+          "text",
+          "max200"
+        ],
+        [
+          "behavior",
+          "text",
+          "max500"
+        ],
+        [
+          "opportunity",
+          "enum",
+          "无|有限|充分|不确定"
+        ],
+        [
+          "artifactRef",
+          "opaque",
+          "restricted_asset_or_null"
+        ],
+        [
+          "supportProvided",
+          "text",
+          "max300"
+        ]
+      ]
+    },
+    {
+      "toolKey": "stu_learning_diary_v1",
+      "title": "学习活动日志",
+      "informant": "student",
+      "fields": [
+        [
+          "subject",
+          "enum",
+          "mathematics|chinese|english|physics|chemistry|biology|science|other"
+        ],
+        [
+          "activity",
+          "text",
+          "max120"
+        ],
+        [
+          "plannedMinutes",
+          "int",
+          "0..180"
+        ],
+        [
+          "actualMinutes",
+          "int",
+          "0..180"
+        ],
+        [
+          "strategy",
+          "multi",
+          "自测|重读|例题|解释|求助|休息|其他"
+        ],
+        [
+          "difficulty",
+          "enum",
+          "偏易|合适|偏难|不确定"
+        ],
+        [
+          "nextStep",
+          "text",
+          "max200"
+        ]
+      ]
+    },
+    {
+      "toolKey": "stu_support_request_v1",
+      "title": "支持意愿与学校生活影响",
+      "informant": "student",
+      "fields": [
+        [
+          "contactPreference",
+          "enum",
+          "希望学校心理老师联系我|暂不需要|不确定|不愿回答"
+        ],
+        [
+          "impactLearning",
+          "enum",
+          "没有|有一点|比较多|很多|不愿回答"
+        ],
+        [
+          "impactDaily",
+          "enum",
+          "没有|有一点|比较多|很多|不愿回答"
+        ],
+        [
+          "preferredSupport",
+          "multi",
+          "学习安排|同伴关系|休息|情绪支持|其他|暂不选择"
+        ]
+      ],
+      "note": "仅支持请求和功能描述；不生成诊断或风险级别；希望联系触发受限人工任务，不自动通知家长；现场告知求助渠道。"
+    },
+    {
+      "toolKey": "stu_review_record_v1",
+      "title": "专业研判与支持计划（工作人员）",
+      "informant": "psychologist_or_authorized_reviewer",
+      "fields": [
+        [
+          "evidenceIds",
+          "multi",
+          "opaque validated IDs"
+        ],
+        [
+          "interpretation",
+          "text",
+          "max1000"
+        ],
+        [
+          "action",
+          "enum",
+          "普遍支持|约谈了解|针对性支持|校内会商|建议专业评估|已按应急预案处置|暂无法判断"
+        ],
+        [
+          "owner",
+          "opaque",
+          "staff_id"
+        ],
+        [
+          "dueAt",
+          "date",
+          "ISO8601"
+        ],
+        [
+          "followUp",
+          "text",
+          "max500"
+        ],
+        [
+          "status",
+          "enum",
+          "OPEN|IN_PROGRESS|CLOSED|TRANSFERRED"
+        ]
+      ],
+      "note": "非学生自答，记录单独加密、授权与审计；不写入普通教师或资优报告。"
+    }
+  ]
+}

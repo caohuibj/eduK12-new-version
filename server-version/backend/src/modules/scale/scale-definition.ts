@@ -27,6 +27,7 @@ export const scaleMissingPolicySchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('complete_required') }),
   z.object({ type: z.literal('allow_missing_without_proration') }),
   z.object({ type: z.literal('prorate_if_min_answered'), minimumAnswered: z.number().int().positive() }),
+  z.object({ type: z.literal('mean_of_available_if_min_answered'), minimumAnswered: z.number().int().positive() }),
   z.object({ type: z.literal('source_defined') }),
 ])
 export type ScaleMissingPolicy = z.infer<typeof scaleMissingPolicySchema>
@@ -200,6 +201,25 @@ export const scaleDefinitionSchema = z.object({
 })
 export type ScaleDefinitionV2 = z.infer<typeof scaleDefinitionSchema>
 
+export const INDEPENDENT_DIMENSION_MEAN_VERSION = 'student-development-mean-v1'
+
+export const usesIndependentAvailableMeans = (definition: ScaleDefinitionV2): boolean =>
+  definition.scoring.scoringVersion === INDEPENDENT_DIMENSION_MEAN_VERSION
+  && definition.scoring.scores.length > 0 && definition.scoring.scores.every(score =>
+    score.type === 'dimension' && !score.canonical
+    && (score.missingPolicy ?? definition.scoring.defaultMissingPolicy).type === 'mean_of_available_if_min_answered',
+  )
+
+export function scaleQualityForScores(scoringVersion: string, scores: readonly { canonical: boolean; status: string }[]) {
+  if (scoringVersion === INDEPENDENT_DIMENSION_MEAN_VERSION) {
+    if (scores.every(score => score.status === 'not_calculable')) return 'invalid'
+    return scores.some(score => score.status !== 'calculated') ? 'limited' : 'interpretable'
+  }
+  const canonical = scores.filter(score => score.canonical)
+  if (canonical.some(score => score.status === 'not_calculable')) return 'invalid'
+  return canonical.some(score => score.status === 'limited') ? 'limited' : 'interpretable'
+}
+
 // Authoring may stop between steps. Relax collection completeness only for
 // custom draft writes; native field types, references and product constraints
 // still apply. Runtime, preview, validation and publication use the full schema.
@@ -343,6 +363,11 @@ const validateDefinition = (
     if (scoreKeys.has(score.key)) issues.push({ path: `scoring.scores.${scoreIndex}.key`, message: 'score key 不能重复', severity: 'error' })
     scoreKeys.add(score.key)
     const source = score.source
+    const missingPolicy = score.missingPolicy ?? definition.scoring.defaultMissingPolicy
+    if (missingPolicy.type === 'mean_of_available_if_min_answered' &&
+      (source.type !== 'items' || source.aggregation !== 'mean' || missingPolicy.minimumAnswered > source.items.length)) {
+      issues.push({ path: `scoring.scores.${scoreIndex}.missingPolicy`, message: '有效作答均值需绑定题目、均值算法及合法最小题数', severity: 'error' })
+    }
     if (source.type === 'items') {
       const sourceItems = new Set<string>()
       source.items.forEach((item) => {
@@ -402,7 +427,10 @@ const validateDefinition = (
   definition.scoring.scores.forEach((score) => visit(score.key, new Set<string>(), visited))
 
   const canonicalScores = definition.scoring.scores.filter((score) => score.canonical)
-  if (!allowIncomplete && canonicalScores.length === 0) issues.push({ path: 'scoring.scores', message: '至少需要一个 canonical score', severity: 'error' })
+  if (definition.scoring.scoringVersion === INDEPENDENT_DIMENSION_MEAN_VERSION && !usesIndependentAvailableMeans(definition)) {
+    issues.push({ path: 'scoring.scoringVersion', message: '该计分版本仅用于独立维度的有效作答均值', severity: 'error' })
+  }
+  if (!allowIncomplete && canonicalScores.length === 0 && !usesIndependentAvailableMeans(definition)) issues.push({ path: 'scoring.scores', message: '至少需要一个 canonical score', severity: 'error' })
   const reportScoreKeys = new Set(definition.report.scoreOrder)
   definition.report.scoreOrder.forEach((key, index) => {
     if (!scoreKeys.has(key)) issues.push({ path: `report.scoreOrder.${index}`, message: `报告引用了不存在的 score：${key}`, severity: 'error' })

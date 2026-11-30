@@ -35,7 +35,9 @@ interface Plan {
   blockers: string[]
 }
 interface Preview {
-  slots: Array<{ slotKey: string; logicalTool: string; family: string; requiredForReport: boolean }>
+  slots: Array<{ slotKey: string; logicalTool: string; family: string; requiredForReport: boolean;
+    material?: { identity: { contentVersion: string; parameterVersion?: string; reportVersion: string };
+      releaseState: 'HOLD'; itemCount: number } }>
 }
 
 export default function StudentDevelopmentPlans() {
@@ -109,9 +111,15 @@ export default function StudentDevelopmentPlans() {
           </select></label>
           <ProductButton disabled={busy} onClick={() => void loadPreview()}>查看本角色的测评环节</ProductButton>
           {preview && <table aria-label="本角色测评环节">
-            <thead><tr><th scope="col">工具编号</th><th scope="col">类别</th><th scope="col">报告要求</th></tr></thead>
+            <thead><tr><th scope="col">工具编号</th><th scope="col">类别</th><th scope="col">报告要求</th><th scope="col">已准备的材料</th></tr></thead>
             <tbody>{preview.slots.map(slot => <tr key={slot.slotKey}>
               <td>{slot.logicalTool}</td><td>{familyNames[slot.family]}</td><td>{slot.requiredForReport ? '必需' : '可选'}</td>
+              <td>{slot.material ? <>
+                <span>{slot.material.itemCount} 项 · HOLD</span><br />
+                <span>题本 {slot.material.identity.contentVersion}
+                  {slot.material.identity.parameterVersion && ` · 参数 ${slot.material.identity.parameterVersion}`}
+                  {' · 报告 '}{slot.material.identity.reportVersion}</span>
+              </> : '待接入'}</td>
             </tr>)}</tbody>
           </table>}
         </>}
