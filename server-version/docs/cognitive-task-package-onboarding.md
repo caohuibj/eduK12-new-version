@@ -102,6 +102,10 @@ JSON output is newline-delimited: one strict schema-version-1 decision per exact
 scoring identity. Text uses the same decisions. Exit 1 means technical/Pilot errors
 or a scientific declaration above eligibility; next-tier evidence gaps alone do
 not prohibit Pilot release. A passing diagnostic is not a publication operation.
+Full-registry CI uses `--all --json --engineering-merge` to also admit a seedless
+private task whose exact synthetic fixture passes all execution checks and whose
+sole publication error is missing approved material. Its decision still reports
+`pilotPublish.ready: false`. New seeds or other errors require the usual gate.
 No command publishes a config or promotes scientific maturity.
 
 A new package must supply `scientific.ts` (declared through the descriptor), exact
