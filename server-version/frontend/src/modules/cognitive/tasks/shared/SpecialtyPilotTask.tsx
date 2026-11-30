@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { LearningStepRequest, LearningStepResponse } from './LearningExperimentTask'
 import type { SpecialtyAction, SpecialtyChoice, SpecialtyTask, SpecialtyView } from './specialty-types'
 
-const names = { G04: '新规则习得与结构迁移', G05: '数学结构发现与证明',
+const names = { H01: '校园情绪理解与情境证据', G04: '新规则习得与结构迁移', G05: '数学结构发现与证明',
   G06: '科学假设与证据推理', G07: '创造性问题解决' } as const
 const stageLabels = { PRE: '初始推断', DEMO: '规则讲解', GUIDED: '引导练习', NEAR: '单步应用',
   FAR: '连续两步应用', DELAY: '延迟回访' } as const
@@ -57,10 +57,10 @@ function Timed({ view, busy, send, children }: { view: WithItem; busy: boolean; 
   if (hidden) return <p role="status">已隐藏作答内容，正在记录中断。</p>
   return <section className="space-y-4">
     <div className="flex flex-wrap justify-between gap-2 text-sm text-slate-700">
-      <p>{'stage' in view && 'domain' in view ? stageLabels[view.stage] : '正式作答'} {view.index} / {view.total}</p>
+      <p>{'stage' in view && 'domain' in view ? stageLabels[view.stage] : view.kind === 'emotionItem' && view.practice ? '练习' : '正式作答'} {view.index} / {view.total}</p>
       <p role="timer" aria-label="本题剩余秒数">剩余 {Math.ceil(Math.max(0, view.timeLeftMs - elapsed) / 1000)} 秒</p>
     </div>
-    <h3 className="text-lg font-semibold">{view.item.stem}</h3>
+    <h3 className="text-lg font-semibold">{view.kind === 'emotionItem' ? view.item.question : view.item.stem}</h3>
     {children(busy || elapsed >= view.timeLeftMs, elapsed)}
     <Action disabled={busy} run={() => send({ kind: 'stop' })} secondary>结束本任务</Action>
   </section>
@@ -138,6 +138,19 @@ function ScienceContent({ view, locked, send }: { view: Extract<SpecialtyView, {
   </>
 }
 
+function EmotionContent({ view, locked, send }: { view: Extract<SpecialtyView, { kind: 'emotionItem' }>; locked: boolean; send: Send }) {
+  const { item } = view
+  return <>
+    <p className="rounded-lg border border-slate-300 bg-white p-3">{item.scene}</p>
+    <Choices options={item.options.map(option => ({ id: option.id, label: option.value }))} disabled={locked}
+      submit={choice => send({ kind: 'answer', itemId: item.id, choice })} />
+    <div className="flex flex-wrap gap-2">
+      <Action disabled={locked} run={() => send({ kind: 'skip' })} secondary>不确定，跳过</Action>
+      <Action disabled={locked} run={() => send({ kind: 'ambiguous' })} secondary>情境不清楚，跳过</Action>
+    </div>
+  </>
+}
+
 function WorkContent({ view, locked, send }: { view: Extract<SpecialtyView, { kind: 'workItem' }>; locked: boolean; send: Send }) {
   const [text, setText] = useState('')
   const [ideas, setIdeas] = useState([''])
@@ -165,8 +178,20 @@ function WorkContent({ view, locked, send }: { view: Extract<SpecialtyView, { ki
   </>
 }
 
-type Control = Extract<SpecialtyView, { kind: 'dynamicControl' | 'scienceControl' | 'workControl' }>
+type Control = Extract<SpecialtyView, { kind: 'dynamicControl' | 'scienceControl' | 'workControl' | 'emotionControl' }>
 function ControlScreen({ view, busy, send }: { view: Control; busy: boolean; send: Send }) {
+  if (view.kind === 'emotionControl') {
+    const message = view.phase === 'ready' ? '两道练习都已通过。请根据每个情境里的文字证据选择。'
+      : view.phase === 'retry' ? '请完整再练习一次。' : view.phase === 'paused' ? '已暂停，可以继续。'
+        : view.correct ? '这次选择符合题意。' : '我们只能根据题目给出的信息判断；有时无法知道别人真正的感受。'
+    return <section className="space-y-3">
+      <p role="status">{message}</p>
+      <div className="flex flex-wrap gap-2">
+        <Action disabled={busy} run={() => send({ kind: 'next' })}>{view.phase === 'ready' ? '开始正式作答' : '继续'}</Action>
+        <Action disabled={busy} run={() => send({ kind: 'stop' })} secondary>结束本任务</Action>
+      </div>
+    </section>
+  }
   if (view.kind === 'dynamicControl') {
     const practice = view.screen === 'practice'
     return <section className="space-y-3">
@@ -269,13 +294,17 @@ export function SpecialtyPilotTask({ task, initialRevision, advance, onLocked }:
     ? '当前步骤未确认。若这是回访，请与学校核对原访次和 20–36 小时时间窗。' : '当前步骤未确认，请核对分配并刷新页面。'}</p>
   if (!view) return <section className="space-y-3">
     <h3 className="font-semibold">{names[task]}</h3>
-    <p>按页面说明完成指定环节。你可以跳过题目或随时结束。</p>
+    <p>{task === 'H01'
+      ? '先完成两道练习。读完校园短情境，根据文字选择。你可以跳过或随时结束，无需填写自己的经历。'
+      : '按页面说明完成指定环节。你可以跳过题目或随时结束。'}</p>
     <Action disabled={busy} run={() => void call({ type: 'start' })}>查看本次环节</Action>
   </section>
   const send: Send = command => void call({ type: 'commit', command })
   if (!('item' in view)) return <ControlScreen view={view} busy={busy} send={send} />
   return <Timed key={view.item.id} view={view} busy={busy} send={send}>
-    {(locked, elapsed) => view.kind === 'workItem' ? <WorkContent view={view} locked={locked} send={send} />
+    {(locked, elapsed) => view.kind === 'emotionItem'
+      ? <EmotionContent view={view} locked={locked} send={send} />
+      : view.kind === 'workItem' ? <WorkContent view={view} locked={locked} send={send} />
       : view.kind === 'scienceItem' ? <ScienceContent view={view} locked={locked} send={send} />
         : <DynamicContent view={view} locked={locked} elapsed={elapsed} send={send} />}
   </Timed>

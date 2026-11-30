@@ -47,6 +47,11 @@ export interface CognitiveResearchCaptureDeclaration {
 }
 
 const SCORING_DECLARATIONS: Record<string, CognitiveScoringContractDeclaration> = {
+  stu_emotion_context: {
+    testType: 'stu_emotion_context', clientObservedFacts: ['确认选项、跳过、题意歧义及失焦'],
+    runtimeReconstructableFacts: ['冻结年段、卷型、题单与五个证据维度'],
+    serverDerivedFacts: ['实际有效题数、按域观察数、整套适用正确率'],
+  },
   stu_gifted_dynamic: {
     testType: 'stu_gifted_dynamic', clientObservedFacts: ['确认选项、跳过、逐级提示、每次无提示或有提示的尝试'],
     runtimeReconstructableFacts: ['冻卷、规则域和阶段、已提交首访的哈希及精确回访条件'], serverDerivedFacts: ['阶段正确率、有效分母、阶段差与提示统计'],
@@ -642,6 +647,10 @@ const COMMON_CURRENT_CAPTURE = [
 ]
 
 const RESEARCH_CAPTURE_DECLARATIONS: Record<string, CognitiveResearchCaptureDeclaration> = {
+  stu_emotion_context: {
+    testType: 'stu_emotion_context', currentlyAvailableFacts: ['同一冻结文字题本、作答和省略原因、题意反馈'],
+    futureCaptureFacts: ['经批准的朗读便利条件、输入方式（input modality）和适龄性证据'],
+  },
   stu_gifted_dynamic: {
     testType: 'stu_gifted_dynamic', currentlyAvailableFacts: ['确认选项、跳过、逐级提示、每次无提示或有提示的尝试', '冻卷、规则域和阶段、已提交首访的哈希及精确回访条件'],
     futureCaptureFacts: ['经批准的输入方式（input modality）与适龄性证据'],

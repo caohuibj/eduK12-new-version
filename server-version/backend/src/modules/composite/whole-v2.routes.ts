@@ -1,3 +1,8 @@
+import { advanceEmotionCheckpoint } from '../student-development/emotion/checkpoint'
+import { emotionConfigSchema, emotionConfigVersion, isEmotionIdentity } from '../student-development/emotion/identity'
+import { boundEmotionBank } from '../student-development/emotion/materials'
+import { assertStudentDevelopmentSupportStart } from '../student-development/support/admission.service'
+import { StudentDevelopmentError } from '../student-development/plans'
 import { advanceDynamicCheckpoint } from '../student-development/specialty/dynamic-checkpoint'
 import { bindSchoolDynamic } from '../student-development/specialty/dynamic-school-binding'
 import { assertSpecialtySlot, specialtyConfigSchema, specialtyTaskFromIdentity } from '../student-development/specialty/identity'
@@ -126,6 +131,10 @@ function respondError(res: Response, err: unknown, fallbackMessage: string) {
   if (err instanceof z.ZodError) {
     return error(res, err.issues[0]?.message || '请求参数格式无效', -1, 400)
   }
+  if (err instanceof StudentDevelopmentError) {
+    const status = err.code === 'REPORT_RESTRICTED' || err.code === 'PILOT_ONLY' ? 403 : 409
+    return instrumentError(res, err.code, '当前学校方案或权限不可用。', status)
+  }
   if (err instanceof StudentDevelopmentProtocolError) {
     const messages = {
       PROTOCOL_DEVIATION: '当前任务步骤或选项不可用',
@@ -199,6 +208,8 @@ export async function startCompositeWholeV2Attempt(
   unitSeeds: Record<string, string> | null
 }> {
   const attemptEpoch = 1
+  await assertStudentDevelopmentSupportStart(tx, { plan: input.plan, episodeId: input.episodeId,
+    subjectId: input.subjectUserId, entry: input.assignmentRef ? 'SCHOOL' : undefined })
   const generatedSeeds = generateCompositeUnitSeeds(input.plan, input.id, attemptEpoch)
   await tx.compositeAssessmentAttempt.create({
     data: {
@@ -289,13 +300,14 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       const learningTask = learningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
       const reasoningTask = reasoningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
       const specialtyTask = specialtyTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
+      const emotionTask = isEmotionIdentity(slot.testType, engineVersion, scoringVersion)
       const proctorWork = specialtyTask === 'G05' || specialtyTask === 'G07'
       if (req.user.role !== (proctorWork ? 'TEACHER' : 'STUDENT')) {
         return instrumentError(res, 'STALE_ATTEMPT', '当前账号不是此环节的指定作答角色', 403)
       }
       const seeds = ctx.attempt.unitSeedsEncrypted ? decodeCompositeUnitSeeds(ctx.attempt.unitSeedsEncrypted) : null
       const seed = seeds?.seeds[slot.slotKey]
-      if ((!learningTask && !reasoningTask && !specialtyTask) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch
+      if ((!learningTask && !reasoningTask && !specialtyTask && !emotionTask) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch
         || (slot.profile !== 'standard' && slot.profile !== 'research')) throw new LearningProtocolError('REFERENCE_MISMATCH')
       const now = new Date()
       const expiresAt = ctx.checkpointExpiresAt?.(now) ?? new Date(ctx.attempt.startedAt.getTime() + 86_400_000)
@@ -309,6 +321,14 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
           const materials = boundLearningMaterials()
           const plan = boundLearningPlan(learningTask, config, seed, materials)
           return advanceLearningCheckpoint(tx, { binding, plan, materials, action, expectedRevision, now })
+        }
+        if (emotionTask) {
+          const config = emotionConfigSchema.parse(slot.sessionSnapshot.config)
+          if (emotionConfigVersion(config) !== configVersion || ctx.attempt.userId !== ctx.attempt.subjectUserId
+            || (ctx.plan.studentDevelopment && ctx.plan.studentDevelopment.planKey !== 'H_E'))
+            throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+          const bank = boundEmotionBank()
+          return advanceEmotionCheckpoint(tx, { binding, config, seed, bank, action, expectedRevision, now })
         }
         if (specialtyTask) {
           const config = specialtyConfigSchema.parse(slot.sessionSnapshot.config)

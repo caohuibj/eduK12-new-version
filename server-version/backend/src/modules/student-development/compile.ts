@@ -1,3 +1,4 @@
+import { emotionConfigSchema, emotionConfigVersion, emotionReportVersion, isEmotionIdentity } from './emotion/identity'
 import { specialtyConfigSchema, specialtyConfigVersion, specialtyReportVersion, specialtyTaskFromIdentity } from './specialty/identity'
 import { plannedSpecialtyConfig } from './specialty/slot'
 import { frozenReasoningVisits } from './reasoning/schedule'
@@ -46,6 +47,13 @@ function slotMatches(identity: ContentIdentity, declaration: StudentDevelopmentS
         || slot.sessionSnapshot.scoringVersion !== identity.scoringVersion
         || slot.sessionSnapshot.configVersion !== identity.configVersion
         || slot.profile !== declaration.mode || slot.profile !== identity.profile) return false
+      const emotion = isEmotionIdentity(identity.testType, identity.engineVersion, identity.scoringVersion)
+      if (emotion || declaration.logicalTool === 'H01') {
+        const config = emotionConfigSchema.safeParse(slot.sessionSnapshot.config)
+        return emotion && declaration.logicalTool === 'H01' && config.success && config.data.band === band
+          && config.data.form === form && declaration.administration === 'student'
+          && identity.reportVersion === emotionReportVersion && identity.configVersion === emotionConfigVersion(config.data)
+      }
       const specialty = specialtyTaskFromIdentity(identity.testType, identity.engineVersion, identity.scoringVersion)
       const expectedSpecialty = form !== 'fixed' ? plannedSpecialtyConfig(declaration, band, form) : undefined
       if (specialty || expectedSpecialty) {
@@ -126,6 +134,8 @@ export async function compileStudentDevelopmentDraft(input: {
   }
   const publication = buildCompositePublicationPlan({
     compositeId: input.compositeId, title: plan.title, slots: structuredClone(compositeSlots),
+    studentDevelopment: { ...input.selection, declarationHash: studentDevelopmentManifestHash },
+    ...(plan.planKey === 'H_A' ? { instruction: '这些问题帮助我们了解在学校学习和生活的体验，不是考试，也不会影响你的成绩或参加活动的机会。你可以不回答、随时停止。如果你希望获得帮助，可以告诉学校负责支持的老师。我们会尽量保护你的信息，但如果有紧急安全需要，工作人员可能按规定联系能够提供帮助的人。' } : {}),
     ...(visits ? { instruction: plan.planKey === 'G_A'
       ? '安排两次作答。第一次完成背景、图形矩阵和条件推理后，保存退出。第二次完成空间旋转、兴趣和机会问项。每次安排在 30 分钟内。'
       : '安排三次作答，每次完成一项推理测验。完成一项后保存退出，由学校安排下一次。' } : {}),

@@ -13,6 +13,8 @@ import { freezeAssignmentProfile, hashResolvedConfig, readFrozenReport } from '.
 import { getCognitiveV2TaskDefinition } from '../../modules/cognitive/v2/registry'
 import { createSessionConfigSnapshot } from '../../modules/cognitive/v2/session-snapshot'
 import { mountCompositeWholeV2Routes, startCompositeWholeV2Attempt } from '../../modules/composite/whole-v2.routes'
+import { emotionConfig, emotionConfigVersion, emotionTestType, emotionVersion, type EmotionConfig } from '../../modules/student-development/emotion/identity'
+import { boundEmotionBank } from '../../modules/student-development/emotion/materials'
 import { specialtyConfig, specialtyConfigVersion, specialtyIdentities, specialtyVersion, type SpecialtyConfig } from '../../modules/student-development/specialty/identity'
 import { boundSpecialtyBank } from '../../modules/student-development/specialty/materials'
 import {
@@ -22,6 +24,15 @@ import type { UserRole } from '../../types'
 import { integrationDatabaseUrl, requireIsolatedReleaseDatabase } from '../integration/integration-env'
 import { syntheticSpecialtyBank } from './fixtures/specialty-synthetic'
 
+vi.mock('../../modules/student-development/emotion/materials', async importOriginal => {
+  const actual = await importOriginal<typeof import('../../modules/student-development/emotion/materials')>()
+  return { ...actual, boundEmotionBank: () => process.env.STUDENT_DEVELOPMENT_PRIVATE_BANK_PATH ? actual.boundEmotionBank()
+    : Array.from({ length: 14 }, (_, i) => ({
+      id: 'synthetic-h01-' + i, task: 'H01', band: 'G46', form: 'A', stage: i < 2 ? 'PRACTICE' : 'FORMAL', domain: 'cause',
+      stem: '合成情境问题', stimulus: { scene: '此场景用于自动化验收。' },
+      options: ['A', 'B', 'C', 'D'].map(id => ({ id, value: '合成选项 ' + id })), key: 'A',
+    })) }
+})
 vi.mock('../../modules/student-development/specialty/materials', async importOriginal => {
   const actual = await importOriginal<typeof import('../../modules/student-development/specialty/materials')>()
   return { ...actual, boundSpecialtyBank: () => process.env.STUDENT_DEVELOPMENT_PRIVATE_BANK_PATH
@@ -48,7 +59,7 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
   let server: ReturnType<ReturnType<typeof express>['listen']>
   let base: string
 
-  async function visit(config: SpecialtyConfig) {
+  async function visit(config: SpecialtyConfig | EmotionConfig) {
     const id = randomUUID()
     const compositeId = randomUUID()
     const itemId = randomUUID()
@@ -56,17 +67,20 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
     const assignmentId = randomUUID()
     const executionId = randomUUID()
     const consentId = randomUUID()
-    const { testType, name } = specialtyIdentities[config.task]
-    const proctored = config.task === 'G05' || config.task === 'G07'
+    const { testType, name } = 'task' in config ? specialtyIdentities[config.task]
+      : { testType: emotionTestType, name: '校园情绪理解与情境证据' }
+    const version = 'task' in config ? specialtyVersion : emotionVersion
+    const configVersion = 'task' in config ? specialtyConfigVersion(config) : emotionConfigVersion(config)
+    const proctored = 'task' in config && (config.task === 'G05' || config.task === 'G07')
     const actor = proctored ? proctorId : studentId
     const actorRole = proctored ? 'TEACHER' : 'STUDENT'
     const relation = proctored ? 'CLASS_TEACHER_STUDENT' : 'SELF'
     const roleSnapshot = proctored ? proctorSnapshot : studentSnapshot
-    const definition = getCognitiveV2TaskDefinition(testType, specialtyVersion, specialtyVersion)!
-    const runtime = compileCognitiveRuntime({ definition, instrumentVersion: specialtyVersion })
-    const snapshot = createSessionConfigSnapshot({ definition, config, configVersion: specialtyConfigVersion(config),
+    const definition = getCognitiveV2TaskDefinition(testType, version, version)!
+    const runtime = compileCognitiveRuntime({ definition, instrumentVersion: version })
+    const snapshot = createSessionConfigSnapshot({ definition, config, configVersion,
       runtime: { runtimeGeneration: 'UNIFIED_V1', compiledRuntime: runtime } })
-    const frozen = freezeAssignmentProfile({ entry: getCognitiveRegistryEntry(testType, specialtyVersion, specialtyVersion)!,
+    const frozen = freezeAssignmentProfile({ entry: getCognitiveRegistryEntry(testType, version, version)!,
       profile: 'standard', baseConfig: config })
     const slot: CompositePublicationCognitiveSlot = { slotKey: 'cognitive:' + itemId, itemId, testType, unitType: 'COGNITIVE', title: name,
       required: true, position: 0, profile: 'standard', definitionHash: canonicalHash(snapshot), resolvedConfigHash: hashResolvedConfig(config),
@@ -77,7 +91,7 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
       await tx.compositeAssessment.create({ data: { id: compositeId, code: 's4-' + compositeId, name, createdBy: adminId } })
       await tx.$executeRaw`INSERT INTO assessment_run_tracks (id,organization_id,run_id,resource_family,resource_key,resource_version,
         subject_selector,respondent_selector,requested_policy,frozen_resource_policy,resource_policy_hash)
-        VALUES (${track},${org},${run},'BUNDLE',${compositeId},${specialtyVersion},
+        VALUES (${track},${org},${run},'BUNDLE',${compositeId},${version},
           '{}'::jsonb,'{}'::jsonb,'{}'::jsonb,'{}'::jsonb,${hash})`
       const { assessmentEpisodeId: episodeId } = await getOrCreateOrganizationEpisodeAllocationInTransaction(tx, {
         organizationId: org, runId: run, trackId: track, subjectActorSnapshotId: studentSnapshot, initiatedByUserId: adminId,
@@ -91,7 +105,7 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
         id: assignmentId, episodeId, subjectUserId: studentId, respondentUserId: actor, createdByUserId: adminId,
         subjectRole: 'STUDENT', respondentRole: actorRole, relationshipKind: relation,
         relationshipSnapshotJson: {}, relationshipSnapshotHash: hash, perspective: proctored ? 'OBSERVER_REPORT' : 'SELF_REPORT',
-        resourceKind: 'BUNDLE', resourceKey: compositeId, resourceVersion: specialtyVersion,
+        resourceKind: 'BUNDLE', resourceKey: compositeId, resourceVersion: version,
         visibilityPolicyKey: 'PRIVATE_RESPONDENT', status: 'STARTED', startedAt: new Date(), consentId,
       } })
       await startCompositeWholeV2Attempt(tx, { id, compositeAssessmentId: compositeId, plan, userId: actor,
@@ -105,7 +119,7 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
     return { id, plan, slot, executionId, assignmentId, consentId, actor, actorRole }
   }
   const visits = new Map<string, Awaited<ReturnType<typeof visit>>>()
-  async function add(config: SpecialtyConfig) {
+  async function add(config: SpecialtyConfig | EmotionConfig) {
     const current = await visit(config)
     visits.set(current.id, current)
     return current
@@ -301,4 +315,39 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
     await prisma.assessmentAttemptConsent.update({ where: { id: current.consentId }, data: { revokedAt: new Date() } })
     await expect(inspect(raters[0])).rejects.toMatchObject({ statusCode: 403 })
   }, 45_000)
+
+  it('locks all-wrong H01 as independent education evidence without any support case or event', async () => {
+    const current = await add(emotionConfig('G46', 'A'))
+    const entry = client(current)
+    const bank = new Map(boundEmotionBank().map(item => [item.id, item]))
+    expect((await entry.send(entry.path, entry.request(), { 'x-test-actor': proctorId, 'x-test-role': 'TEACHER' })).status).toBe(403)
+    let reply = await entry.step()
+    for (let i = 0; i < 2; i++) {
+      expect(reply.view).toMatchObject({ kind: 'emotionItem', practice: true })
+      const item = bank.get(reply.view.item.id)!
+      expect((await entry.step({ kind: 'answer', itemId: item.id, choice: item.key })).view).toMatchObject({ phase: 'feedback', correct: true })
+      reply = await entry.step({ kind: 'next' })
+    }
+    expect(reply.view).toMatchObject({ phase: 'ready' })
+    reply = await entry.step({ kind: 'next' })
+    for (let i = 0; i < 12; i++) {
+      expect(reply.view).toMatchObject({ kind: 'emotionItem', practice: false, index: i + 1, total: 12 })
+      expect(reply.view).not.toHaveProperty('correct')
+      const item = bank.get(reply.view.item.id)!
+      reply = await entry.step({ kind: 'answer', itemId: item.id, choice: item.options.find(option => option.id !== item.key)!.id })
+    }
+    expect(reply.status).toBe('LOCKED')
+    expect((await entry.submit()).status).toBe(200)
+    const [final] = await prisma.$queryRaw<{ cipher: string; hash: string }[]>`
+      SELECT facts_cipher AS cipher, facts_hash AS hash FROM composite_attempt_finals WHERE attempt_id = ${current.id}
+    `
+    expect(decodeCompositeFinalFacts(final.cipher, final.hash).units[current.slot.slotKey]).toMatchObject({
+      metrics: { totalValid: 12, totalCorrect: 0, totalAccuracy: 0 },
+    })
+    const attempt = await prisma.compositeAssessmentAttempt.findUniqueOrThrow({ where: { id: current.id } })
+    expect(await prisma.$queryRaw`
+      SELECT (SELECT COUNT(*)::int FROM student_development_support_cases WHERE episode_id = ${attempt.episodeId}) AS cases,
+             (SELECT COUNT(*)::int FROM student_development_support_events WHERE episode_id = ${attempt.episodeId}) AS events
+    `).toEqual([{ cases: 0, events: 0 }])
+  }, 30_000)
 })

@@ -1,3 +1,4 @@
+import { SchoolContactRequest } from '../school/SchoolContactRequest'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { MemoryRouter, useInRouterContext } from 'react-router-dom'
 import { Lock } from 'lucide-react'
@@ -1332,6 +1333,9 @@ export function WholeCompositeV2Runner({
 
       {current?.kind === 'FORM_ITEM' ? (() => {
         const options = parseFormOptions(current.item.formOptions, current.item.formDefinition)
+        const contactOption = template?.studentDevelopmentContact && current.slotKey === 'slot_3'
+          && (current.item.formDefinition as { itemKey?: string } | null | undefined)?.itemKey === 'contact_preference'
+          ? options.find(option => option.label === '希望学校心理老师联系我') : undefined
         const materials = (current.item.formDefinition as { materials?: PublicMaterial[] } | null | undefined)?.materials
         const formPlayer = (
           <FormPlayer
@@ -1385,6 +1389,9 @@ export function WholeCompositeV2Runner({
                 {formPlayer}
               </FormOptionVideoGroupGate>
             </AssessmentImageGate>
+            {contactOption && client.readDevelopmentContact && client.sendDevelopmentContact && client.withdrawDevelopmentContact && <SchoolContactRequest
+              key={meta.attemptId} attemptId={meta.attemptId} optedIn={drafts[current.slotKey]?.[current.item.id] === contactOption.value}
+              read={client.readDevelopmentContact} send={client.sendDevelopmentContact} withdraw={client.withdrawDevelopmentContact} />}
           </div>
         )
       })() : null}
