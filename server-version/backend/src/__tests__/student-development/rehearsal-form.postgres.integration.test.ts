@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { prisma } from '../../config/database'
 import { loadCompositePublicationPlan } from '../../modules/assessment-runtime/composite-publication-plan'
+import { allocateCampusActivityParticipants } from '../../modules/campus/activity.allocation'
 import { createCampusActivity } from '../../modules/campus/activity.service'
 import { createCampusActivityRunDraft } from '../../modules/campus/activity.runs'
 import { seedStudentDevelopmentForm } from '../../modules/student-development/compile'
@@ -47,6 +48,9 @@ suite('School draft linked-visit form selection', () => {
     const originalId = requestForForm(initial, expectedForm, organizationId)
     const followUpId = requestForForm(followUp, expectedForm === 'A' ? 'B' : 'A', organizationId)
 
+    await expect(prepare(initial, originalId, run.version)).rejects.toThrow('REPORT_RESTRICTED')
+    await allocateCampusActivityParticipants({ ...scope, classUnitIds: [seed.classUnitId!],
+      requestKey: randomUUID(), expectedVersion: activity.version })
     await expect(prepare(followUp, followUpId, run.version)).rejects.toThrow('REFERENCE_MISMATCH')
     const prior = await prepare(initial, originalId, run.version)
     await expect(prepare(followUp, followUpId, run.version + 1, 'G46')).rejects.toThrow('REFERENCE_MISMATCH')
