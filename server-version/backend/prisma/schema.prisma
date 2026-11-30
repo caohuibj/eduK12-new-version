@@ -1471,6 +1471,7 @@ model CompositeAssessmentAttempt {
   trainingTimingSnapshot Json? @map("training_timing_snapshot")
   taskSatisfaction String? @map("task_satisfaction")
   frozenControlBindings AssessmentFrozenBinding[]
+  mathSupportRetests   MathSupportEpisode[] @relation("MathSupportPreviousAttempt")
   // Set atomically with the first durable report outbox event; survives disabling new admission.
   asyncReportEpoch Int? @map("async_report_epoch")
   deliveryCourseId String? @map("delivery_course_id")
@@ -4833,6 +4834,8 @@ model MathSupportEpisode {
   classId            String @map("class_id")
   periodId           String @map("period_id")
   retentionPolicyId  String @map("retention_policy_id")
+  previousAttemptId  String? @map("previous_attempt_id")
+  retestUse          String? @map("retest_use")
   classContextId     String? @map("class_context_id")
   responsibleActorId String @map("responsible_actor_id")
   gradeLabel         String @map("grade_label")
@@ -4851,10 +4854,12 @@ model MathSupportEpisode {
   retentionPolicy    MathSupportRetentionPolicy @relation(fields: [schoolId, retentionPolicyId], references: [schoolId, id], onDelete: Restrict, onUpdate: Cascade)
 
   classContext       MathSupportClassContext? @relation(fields: [schoolId, classId, periodId, band, classContextId], references: [schoolId, classId, periodId, band, id], onDelete: Restrict, onUpdate: Cascade)
+  previousAttempt    CompositeAssessmentAttempt? @relation("MathSupportPreviousAttempt", fields: [previousAttemptId], references: [id], onDelete: SetNull)
   roleLinks          MathSupportRoleLink[]
   actions            MathSupportAction[]
 
   @@index([schoolId, classId, status])
+  @@index([previousAttemptId])
   @@index([classContextId], map: "math_support_episodes_class_context_idx")
   @@index([subjectStudentId, status])
   @@map("math_support_episodes")

@@ -1,6 +1,7 @@
 import { prisma } from '../../config/database'
 import type { AuthenticatedPrincipal } from '../../types'
 import reportRules from './materials/report_rules.json'
+import { mathSupportLifecycleCapabilities } from './episode-lifecycle.service'
 import { assertEditor, MathSupportEpisodeError } from './episode.service'
 import { readMathSupportFrozenEpisode } from './role-publication'
 
@@ -34,7 +35,7 @@ export async function readMathSupportAdminStatus(actor: AuthenticatedPrincipal, 
       delivery: {
         episodeStatus: episode.status, band: episode.band, materialForm: episode.form, kitVersion: episode.kitVersion,
         periodLabel: frozen?.period.label ?? null, coverageIncomplete: frozen?.definition.coverageIncomplete ?? null,
-        assignments, statusExportAllowed: access.capabilities.includes('REPORT_EXPORT')
+        assignments, ...mathSupportLifecycleCapabilities(episode.status), statusExportAllowed: access.capabilities.includes('REPORT_EXPORT')
           && !access.explicitDenies.includes('REPORT_EXPORT') && episode.status !== 'CANCELLED',
         materialPlan: frozen ? Object.fromEntries(Object.entries(frozen.materialBindings).map(([role, bindings]) =>
           [role, bindings.map(binding => ({ slotKey: binding.slotKey, materialBand: binding.materialBand, state: binding.admission }))])) : null,

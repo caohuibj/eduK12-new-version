@@ -10,6 +10,7 @@ export type MathSupportActionCard = {
 }
 type OwnerRole = 'STUDENT' | 'PARENT' | 'TEACHER'
 type Status = 'PROPOSED' | 'ACCEPTED' | 'IN_PROGRESS' | 'REVIEWED' | 'DECLINED' | 'CANCELLED'
+type ActionState = { actions: Action[]; episodeRevision: number; canWrite?: boolean }
 type Review = { id: string; doneCount: number; whatHelped: string; whatWasHard: string; nextChoice: 'continue' | 'change' | 'stop'; recordedAt: string }
 type Action = {
   id: string; status: Status; revision: number; dueAt: string; card: MathSupportActionCard
@@ -46,8 +47,9 @@ export function SchoolMathSupportActions({ api, episodeId, suggestions, evidence
   api: SchoolApi; episodeId: string; suggestions: MathSupportActionCard[]; evidenceRefs: string[]; ownerRole: OwnerRole
 }) {
   const endpoint = '/math-support/episodes/' + encodeURIComponent(episodeId) + '/actions'
-  const [state, setState] = useState<{ actions: Action[]; episodeRevision: number }>()
+  const [state, setState] = useState<ActionState>()
   const actions = state?.actions
+  const canWrite = state?.canWrite !== false
   const [selection, setSelection] = useState<MathSupportActionCard>()
   const [adjusting, setAdjusting] = useState<Action>()
   const [reviewing, setReviewing] = useState<Action>()
@@ -57,14 +59,14 @@ export function SchoolMathSupportActions({ api, episodeId, suggestions, evidence
   const keys = useRef(new Map<string, string>())
   useEffect(() => {
     let current = true
-    void api<{ actions: Action[]; episodeRevision: number }>(endpoint).then(data => { if (current) setState(data) }).catch(cause => {
+    void api<ActionState>(endpoint).then(data => { if (current) setState(data) }).catch(cause => {
       if (current) setError(cause instanceof Error ? cause.message : '行动暂时无法读取')
     })
     return () => { current = false }
   }, [api, endpoint])
 
   async function write(path: string, method: 'POST' | 'PATCH', payload: object, revision?: number) {
-    if (busy) return false
+    if (busy || !canWrite) return false
     setBusy(true)
     setError('')
     const key = JSON.stringify([path, method, payload, revision])
@@ -74,7 +76,7 @@ export function SchoolMathSupportActions({ api, episodeId, suggestions, evidence
       await api(path, method, payload, {
         headers: { 'Idempotency-Key': command, ...(revision === undefined ? {} : { 'If-Match': String(revision) }) },
       })
-      setState(await api<{ actions: Action[]; episodeRevision: number }>(endpoint))
+      setState(await api<ActionState>(endpoint))
       keys.current.delete(key)
       return true
     } catch (cause) {
@@ -124,19 +126,20 @@ export function SchoolMathSupportActions({ api, episodeId, suggestions, evidence
     <h3>支持行动</h3>
     {error && <div>
       <p role="alert">{error}</p>
-      <button type="button" disabled={busy} onClick={() => void api<{ actions: Action[]; episodeRevision: number }>(endpoint)
+      <button type="button" disabled={busy} onClick={() => void api<ActionState>(endpoint)
         .then(data => { setState(data); setError('') })
         .catch(cause => setError(cause instanceof Error ? cause.message : '行动暂时无法读取'))}>刷新行动状态</button>
     </div>}
     {busy && <p role="status">正在保存…</p>}
     {!actions && !error && <p role="status">正在读取行动…</p>}
-    {suggestions.filter(card => !actions?.some(action => action.card.key === card.key && ['PROPOSED', 'ACCEPTED', 'IN_PROGRESS'].includes(action.status)))
+    {!canWrite && <p>档案已结束，可回看已保存的行动记录。</p>}
+    {canWrite && suggestions.filter(card => !actions?.some(action => action.card.key === card.key && ['PROPOSED', 'ACCEPTED', 'IN_PROGRESS'].includes(action.status)))
       .map(card => <article key={card.key}>
         <h4>{card.title}</h4>
         <ActionCard card={card} />
         <button type="button" disabled={busy || !state} onClick={() => propose(card)}>设定回看时间</button>
       </article>)}
-    {(selection || adjusting) && <form onSubmit={event => void save(event)}>
+    {canWrite && (selection || adjusting) && <form onSubmit={event => void save(event)}>
       <h4>{selection?.title ?? adjusting?.card.title}</h4>
       <label>回看时间<input type="datetime-local" value={date} onChange={event => setDate(event.target.value)} required /></label>
       <div className="hs-math-action-buttons">
@@ -169,7 +172,7 @@ export function SchoolMathSupportActions({ api, episodeId, suggestions, evidence
         {item.whatHelped && <p>{item.whatHelped}</p>}
         {item.whatWasHard && <p>{item.whatWasHard}</p>}
       </div>)}
-      {reviewing?.id === action.id && <form onSubmit={event => void review(event)}>
+      {canWrite && reviewing?.id === action.id && <form onSubmit={event => void review(event)}>
         <h5>回看这项行动</h5>
         {action.card.followupQuestions.map(question => <p key={question}>{question}</p>)}
         <label>实际尝试次数<input type="number" name="doneCount" min={0} max={100} defaultValue={0} required /></label>

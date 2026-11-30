@@ -25,10 +25,11 @@ const conflict = () => new MathSupportEpisodeError(409, 'MATH_SUPPORT_ACTION_REV
 const openForActions = ['ASSIGNED', 'IN_PROGRESS', 'REPORT_READY', 'FOLLOW_UP']
 const millisecondsPerDay = 86_400_000
 
-async function readEpisode(tx: Tx, id: string, lock = false) {
+async function readEpisode(tx: Tx, id: string, lock = false, historical = false) {
   if (lock) await tx.$queryRaw`SELECT id FROM math_support_episodes WHERE id = ${id} FOR UPDATE`
   const episode = await tx.mathSupportEpisode.findUnique({ where: { id } })
-  if (!episode || !openForActions.includes(episode.status)) throw unavailable()
+  if (!episode || (!openForActions.includes(episode.status)
+    && !(historical && ['CANCELLED', 'CLOSED'].includes(episode.status)))) throw unavailable()
   return episode
 }
 
@@ -264,7 +265,8 @@ export async function recordMathSupportFollowup(input: {
 }
 
 export async function readMathSupportActions(actor: Actor, episodeId: string) {
-  const episode = await readEpisode(prisma, episodeId)
+  const episode = await readEpisode(prisma, episodeId, false, true)
+  const canWrite = openForActions.includes(episode.status)
   await actionParticipant(prisma, episode, actor)
   const rows = await prisma.mathSupportAction.findMany({
     where: { episodeId, OR: [{ proposerId: actor.userId }, { ownerId: actor.userId }, { reviewerId: actor.userId }] },
@@ -279,7 +281,8 @@ export async function readMathSupportActions(actor: Actor, episodeId: string) {
         recordedAt: item.recordedAt.toISOString(), ...notes,
       }] : []
     }) : []
-    return { ...action, followups }
+    return { ...action, followups, canDecide: canWrite && action.canDecide, canRevise: canWrite && action.canRevise,
+      canReview: canWrite && action.canReview }
   })
-  return { episodeRevision: episode.revision, actions }
+  return { episodeRevision: episode.revision, actions, canWrite }
 }

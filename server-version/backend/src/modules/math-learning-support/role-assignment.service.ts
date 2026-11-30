@@ -86,7 +86,8 @@ export async function assertStudentEnrollment(tx: Tx, episode: MathSupportEpisod
 }
 
 async function assertCurrentRespondent(tx: Tx, episode: MathSupportEpisode, link: MathSupportRoleLink, actor: Person, lock: boolean) {
-  if (!openEpisode(episode) || link.respondentId !== actor.userId || actor.accountDomain !== 'SCHOOL'
+  const history = link.status === 'FINAL' && ['CANCELLED', 'CLOSED'].includes(episode.status)
+  if ((!openEpisode(episode) && !history) || link.respondentId !== actor.userId || actor.accountDomain !== 'SCHOOL'
     || !['INVITED', 'STARTED', 'FINAL'].includes(link.status)) throw unavailable()
   const role = independentRole.parse(link.role)
   await assertStudentEnrollment(tx, episode, lock)
@@ -268,18 +269,20 @@ export async function readMathSupportRole(actor: Person, id: string) {
   }
   return { id, episodeId: episode.id, role: link.role, status: link.status, attemptId: link.attemptId,
     canViewImplementation: link.role === 'TEACHER_OBSERVER' && episode.responsibleActorId === actor.userId,
+    episodeStatus: episode.status, ...(link.role === 'STUDENT' && episode.retestUse ? { retestUse: episode.retestUse } : {}),
     subjectLabel: await subjectLabel(episode, link.role), coverage: link.coverage, notice, consentAccepted, waitingForGuardian }
 }
 
-async function guardianScope(tx: Tx, actor: Person, episode: MathSupportEpisode) {
-  if (actor.accountDomain !== 'SCHOOL' || actor.role !== 'PARENT' || !openEpisode(episode)) throw unavailable()
+async function guardianScope(tx: Tx, actor: Person, episode: MathSupportEpisode, forClassSharing = false) {
+  if (actor.accountDomain !== 'SCHOOL' || actor.role !== 'PARENT'
+    || (!openEpisode(episode) && !(forClassSharing && episode.status === 'CLOSED'))) throw unavailable()
   await assertStudentEnrollment(tx, episode)
   await parentRelationship(tx, episode.subjectStudentId, actor.userId)
   return consentNotice(episode, 'GUARDIAN')
 }
 
 export async function authorizeMathSupportGuardianSharing(tx: Tx, actor: Person, episode: MathSupportEpisode) {
-  const notice = await guardianScope(tx, actor, episode)
+  const notice = await guardianScope(tx, actor, episode, true)
   if (!await readCurrentConsent(tx, episode, actor.userId, notice)) {
     throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_GUARDIAN_CONSENT_REQUIRED')
   }
@@ -305,6 +308,7 @@ export async function acceptMathSupportConsent(input: {
     work: async (tx, domainEventId) => {
       const scoped = input.kind === 'ROLE' ? await loadMathSupportRole(tx, { id: input.id, actor: input.actor, lock: true }) : null
       const episode = scoped?.episode ?? await lockEpisode(tx, input.id)
+      if (!openEpisode(episode)) throw unavailable()
       const notice = scoped ? consentNotice(episode, independentRole.parse(scoped.link.role), scoped.link.id)
         : await guardianScope(tx, input.actor, episode)
       if (input.request.disclosureHash !== notice.disclosureHash) throw conflict()
@@ -328,6 +332,7 @@ export async function acceptMathSupportConsent(input: {
 
 export async function startMathSupportRole(actor: Person, id: string, commandKey: string) {
   const scope = await loadMathSupportRole(prisma, { id, actor })
+  if (!openEpisode(scope.episode)) throw unavailable()
   const alreadyStarted = scope.link.attemptId ? await prisma.compositeAssessmentAttempt.findUnique({
     where: { id: scope.link.attemptId }, select: { consentId: true },
   }) : null
@@ -338,6 +343,7 @@ export async function startMathSupportRole(actor: Person, id: string, commandKey
     payload: { operation: 'MATH_SUPPORT_START', assignmentId: id },
     work: async (tx, domainEventId) => {
       const { episode, link, snapshot } = await loadMathSupportRole(tx, { id, actor, lock: true })
+      if (!openEpisode(episode)) throw unavailable()
       if (link.attemptId) {
         const attempt = await tx.compositeAssessmentAttempt.findUnique({ where: { id: link.attemptId } })
         if (!attempt || !attempt.consentId || attempt.userId !== actor.userId || attempt.publicationHash !== link.publicationHash) throw unavailable()

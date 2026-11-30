@@ -82,7 +82,7 @@ async function reportFacts(scope: { schoolId: string; classId: string }, option:
     JOIN composite_attempt_finals final ON final.attempt_id = link.attempt_id
       AND final.attempt_epoch = link.source_final_epoch AND final.organization_id = episode.school_id
     WHERE episode.school_id = ${scope.schoolId} AND episode.class_id = ${scope.classId} AND episode.band = ${option.band}
-      AND episode.status IN ('REPORT_READY', 'FOLLOW_UP') AND link.role = 'STUDENT' AND link.status = 'FINAL'
+      AND episode.status IN ('REPORT_READY', 'FOLLOW_UP', 'CLOSED') AND episode.retest_use IS DISTINCT FROM 'PRACTICE' AND link.role = 'STUDENT' AND link.status = 'FINAL'
       AND final.completed_at >= ${from} AND final.completed_at < ${through}
     ORDER BY final.completed_at DESC, link.id DESC
   `
@@ -92,8 +92,8 @@ async function reportFacts(scope: { schoolId: string; classId: string }, option:
     const link = await prisma.mathSupportRoleLink.findUnique({ where: { id }, include: { episode: true } })
     if (!link?.attemptId || !link.sourceFinalEpoch || !link.sourceHash || link.status !== 'FINAL') continue
     const { episode } = link
-    if (observed.has(episode.subjectStudentId) || link.respondentId !== episode.subjectStudentId
-      || !['REPORT_READY', 'FOLLOW_UP'].includes(episode.status)) continue
+    if (episode.retestUse === 'PRACTICE' || observed.has(episode.subjectStudentId) || link.respondentId !== episode.subjectStudentId
+      || !['REPORT_READY', 'FOLLOW_UP', 'CLOSED'].includes(episode.status)) continue
     const snapshot = readMathSupportFrozenEpisode(episode)
     const binding = snapshot.materialBindings.STUDENT.find(item =>
       item.family === 'COGNITIVE' && item.sourceId === option.toolId && item.materialBand === option.materialBand

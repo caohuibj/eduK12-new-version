@@ -50,7 +50,7 @@ async function authorizeShare(tx: Tx, episode: MathSupportEpisode, actor: Authen
 async function currentEpisode(tx: Tx, id: string, lock = false) {
   if (lock) await tx.$queryRaw`SELECT id FROM math_support_episodes WHERE id = ${id} FOR UPDATE`
   const episode = await tx.mathSupportEpisode.findUnique({ where: { id } })
-  if (!episode) throw new MathSupportEpisodeError(404, 'MATH_SUPPORT_CLASS_SHARING_UNAVAILABLE')
+  if (!episode || episode.status === 'CANCELLED' || episode.retestUse === 'PRACTICE') throw new MathSupportEpisodeError(404, 'MATH_SUPPORT_CLASS_SHARING_UNAVAILABLE')
   return episode
 }
 

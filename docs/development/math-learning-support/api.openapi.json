@@ -877,7 +877,7 @@
     "/episodes/{episodeId}/cancel": {
       "post": {
         "operationId": "post_episodes_episodeId_cancel",
-        "summary": "Stop new assignment",
+        "summary": "Cancel pending episode work",
         "security": [
           {
             "platformSession": []
@@ -941,7 +941,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Revokes invited and started case assignments. Existing authorized FINAL reports remain readable."
       }
     },
     "/episodes/{episodeId}/class-sharing": {
@@ -1556,6 +1557,131 @@
           }
         }
       }
+    },
+    "/episodes/{episodeId}/close": {
+      "post": {
+        "operationId": "post_episodes_episodeId_close",
+        "summary": "Close a ready episode",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized result; see 11 API contract"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "description": "Revokes invited and started case assignments. Existing authorized FINAL reports remain readable."
+      }
+    },
+    "/episodes/{episodeId}/retest": {
+      "get": {
+        "operationId": "get_episodes_episodeId_retest",
+        "summary": "Read the student’s own parallel retest records",
+        "description": "Reads the two frozen A/B results under their current, separate participant consent and retention rules.",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized result; see 11 API contract",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Operation not allowed; no foreign entity details"
+          },
+          "404": {
+            "description": "No current relationship, permission or report revision for this audience"
+          },
+          "409": {
+            "description": "Revision, idempotency or immutable state conflict"
+          },
+          "422": {
+            "description": "Scope, content admission, exposure or input contract not satisfied"
+          },
+          "202": {
+            "description": "Pending because the requested audience has no available source yet"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1616,9 +1742,29 @@
           "retentionPolicyId": {
             "type": "string",
             "minLength": 1
+          },
+          "previousAttemptId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The prior student’s FINAL attempt in the same authorized class, student and age band."
+          },
+          "retestUse": {
+            "enum": [
+              "MEASUREMENT",
+              "PRACTICE"
+            ],
+            "description": "Required with previousAttemptId. A formal retest requires at least 14 days after the prior FINAL."
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "dependentRequired": {
+          "previousAttemptId": [
+            "retestUse"
+          ],
+          "retestUse": [
+            "previousAttemptId"
+          ]
+        }
       },
       "CompileEpisode": {
         "type": "object",
@@ -2015,8 +2161,8 @@
           "reasonCode": {
             "enum": [
               "REQUESTED",
-              "DUPLICATE_ASSIGNMENT",
-              "WRONG_SCOPE",
+              "WRONG_ASSIGNMENT",
+              "SCHEDULE_CHANGED",
               "OTHER"
             ]
           }

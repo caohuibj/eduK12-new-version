@@ -910,6 +910,79 @@ suite('School math support assignment through student report in PostgreSQL', () 
       expect.objectContaining({ text: expect.stringContaining('后测有效 12 题，答对 12 题。正确率 100.0%。') }),
       expect.objectContaining({ text: expect.stringContaining('本轮未达到报告配对变化的条件。') }),
     ]))
+
+    const restudyCurrent = expectOk(await request(teacher, restudyPath))
+    const closingKey = randomUUID()
+    const closeEpisode = () => request(teacher, restudyPath + '/close', {}, 'POST',
+      { 'If-Match': String(restudyCurrent.revision), 'Idempotency-Key': closingKey })
+    const closed = expectOk(await closeEpisode())
+    expect(closed).toMatchObject({ status: 'CLOSED', revision: restudyCurrent.revision + 1 })
+    expect(expectOk(await closeEpisode())).toEqual(closed)
+    const history = expectOk(await request(primary, restudyPath + '/report?audience=STUDENT')).report
+    expect(history).toEqual(restudyReport)
+    expect((await request(primary, restudyRolePath + '/start', {})).code).toBe(404)
+    expect(expectOk(await request(primary, restudyPath + '/actions'))).toMatchObject({ canWrite: false })
+
+    const unstartedEpisode = expectOk(await request(teacher, '/episodes', {
+      subjectStudentId: primary.id, classId: room, periodId, band: 'P1', purpose: 'TARGETED',
+      responsibleActorId: teacher.id, retentionPolicyId,
+    }), 201)
+    const unstartedPath = '/episodes/' + unstartedEpisode.id
+    const unstartedProfile = listMathSupportProfiles().find(row => row.band === 'P1' && row.form === unstartedEpisode.form)!
+    const unstartedFrozen = expectOk(await request(teacher, unstartedPath + '/compile', {
+      protocolKey: unstartedProfile.protocolKey, form: unstartedProfile.form,
+      knowledgeStates: {}, accommodations: { neutralReadAloud: false, inputMode: 'SELF' },
+    }, 'POST', { 'If-Match': '1' }))
+    const unstarted = expectOk(await request(teacher, unstartedPath + '/assign',
+      { snapshotHash: unstartedFrozen.snapshotHash, permittedRespondents: { parentIds: [parent.id] } }, 'POST', { 'If-Match': '2' }))
+    const reason = { reasonCode: 'SCHEDULE_CHANGED' }
+    expect((await request(parent, unstartedPath + '/cancel', reason, 'POST', { 'If-Match': '3' })).code).toBe(404)
+    expect(await request(teacher, unstartedPath + '/cancel', reason, 'POST', { 'If-Match': '2' }))
+      .toMatchObject({ code: 409, json: { code: 'MATH_SUPPORT_REVISION_CONFLICT' } })
+    const cancelled = expectOk(await request(teacher, unstartedPath + '/cancel', reason, 'POST', { 'If-Match': '3' }))
+    expect(cancelled).toMatchObject({ status: 'CANCELLED', revision: 4 })
+    expect((await request(primary, '/roles/' + unstarted.assignmentIds[0] + '/start', {})).code).toBe(404)
+    expect((await request(parent, '/roles/' + unstarted.assignmentIds[1])).code).toBe(404)
+    const cancelledReport = expectOk(await request(teacher, unstartedPath + '/report?audience=ADMIN_STATUS')).report
+    expect(cancelledReport.delivery.assignments).toEqual(expect.arrayContaining([
+      expect.objectContaining({ role: 'STUDENT', status: 'REVOKED' }), expect.objectContaining({ role: 'PARENT', status: 'REVOKED' }),
+    ]))
+
+    const earlier = { subjectStudentId: primary.id, classId: room, periodId, band: 'P1', purpose: 'TARGETED',
+      responsibleActorId: teacher.id, retentionPolicyId, previousAttemptId: restudyAttempt.attemptId }
+    expect(await request(teacher, '/episodes', { ...earlier, retestUse: 'MEASUREMENT' }))
+      .toMatchObject({ code: 422, json: { code: 'MATH_SUPPORT_RETEST_INTERVAL_INSUFFICIENT' } })
+    expect(await request(teacher, '/episodes', { ...earlier, previousAttemptId: randomUUID(), retestUse: 'PRACTICE' }))
+      .toMatchObject({ code: 404, json: { code: 'MATH_SUPPORT_RETEST_UNAVAILABLE' } })
+    const practice = expectOk(await request(teacher, '/episodes', { ...earlier, retestUse: 'PRACTICE' }), 201)
+    expect(practice).toMatchObject({ retestUse: 'PRACTICE', previousAttemptId: earlier.previousAttemptId,
+      form: restudyEpisode.form === 'A' ? 'B' : 'A' })
+    const practicePath = '/episodes/' + practice.id
+    const practiceProfile = listMathSupportProfiles().find(row => row.band === 'P1' && row.form === practice.form)!
+    const practiceFrozen = expectOk(await request(teacher, practicePath + '/compile', {
+      protocolKey: practiceProfile.protocolKey, form: practiceProfile.form,
+      knowledgeStates: {}, accommodations: { neutralReadAloud: false, inputMode: 'SELF' },
+    }, 'POST', { 'If-Match': '1' }))
+    const { assignmentIds: [practiceRoleId] } = expectOk(await request(teacher, practicePath + '/assign',
+      { snapshotHash: practiceFrozen.snapshotHash }, 'POST', { 'If-Match': '2' }))
+    const practiceNotice = expectOk(await request(parent, practicePath + '/guardian-notice'))
+    expectOk(await request(parent, practicePath + '/guardian-consent', { disclosureHash: practiceNotice.disclosureHash, accepted: true }))
+    const practiceRolePath = '/roles/' + practiceRoleId
+    const practiceRole = expectOk(await request(primary, practiceRolePath))
+    expectOk(await request(primary, practiceRolePath + '/consent', { disclosureHash: practiceRole.notice.disclosureHash, accepted: true }))
+    expect(expectOk(await request(primary, practicePath + '/retest'), 202)).toEqual({ status: 'PENDING' })
+    const practiceAttempt = expectOk(await request(primary, practiceRolePath + '/start', {}))
+    const practiceRuntime = '/composite-attempts/' + practiceAttempt.attemptId + '/v2'
+    const practicePage = expectOk(await request(primary, practiceRuntime + '/whole'))
+    expectOk(await request(primary, practiceRuntime + '/whole/submit', {
+      attemptEpoch: 1, submissionId: randomUUID(), publicationHash: practicePage.publicationHash, slotSetHash: practicePage.slotSetHash, units: {},
+    }))
+    expect((await request(parent, practicePath + '/retest')).code).toBe(404)
+    expect(expectOk(await request(primary, practicePath + '/retest'))).toMatchObject({
+      status: 'READY', practice: true,
+      previous: { form: restudyEpisode.form, cards: expect.arrayContaining([expect.stringContaining('后测有效 12 题')]) },
+      current: { form: practice.form },
+    })
   }, 60_000)
 
 })

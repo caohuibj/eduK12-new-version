@@ -3,6 +3,7 @@ import { ArrowLeft, BookOpen, ClipboardList } from 'lucide-react'
 import { deferredPage } from '../components/page-loading/deferredPage'
 import { createEducationWholeV2Client } from '../modules/composite/whole-v2.client'
 import { SchoolMathSupportClassReport, SchoolMathSupportClassSharing } from './SchoolMathSupportClassReport'
+import { SchoolMathSupportRetest } from './SchoolMathSupportRetest'
 import { SchoolMathSupportImplementation } from './SchoolMathSupportImplementation'
 import { SchoolMathSupportActions, type MathSupportActionCard } from './SchoolMathSupportActions'
 import type { SchoolApi } from './SchoolRecovery'
@@ -18,7 +19,7 @@ type Assignment = TaskScope & { status: TaskStatus; band: string; assignedAt: st
 type GuardianCase = { episodeId: string; studentName: string; band: string; accepted: boolean }
 type Notice = { title: string; detail: string; sourceAccess: string; retentionNotice: string; retentionDays: number; disclosureHash: string }
 type Detail = TaskScope & { status: TaskStatus; attemptId: string | null; notice: Notice;
-  waitingForGuardian: boolean; consentAccepted: boolean; canViewImplementation?: boolean; classId?: string; band?: string; period?: { from: string; to: string } }
+  retestUse?: 'MEASUREMENT' | 'PRACTICE'; episodeStatus?: string; waitingForGuardian: boolean; consentAccepted: boolean; canViewImplementation?: boolean; classId?: string; band?: string; period?: { from: string; to: string } }
 type Report = { status: 'PENDING' } | { status: 'READY'; actionCards?: MathSupportActionCard[]; report: {
   title: string; revision: number
   sourceRefs?: Array<{ finalId: string }>
@@ -50,6 +51,7 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
   const [shareEpisodeId, setShareEpisodeId] = useState<string>()
   const [showClassReport, setShowClassReport] = useState(false)
   const [showImplementation, setShowImplementation] = useState(false)
+  const [showRetest, setShowRetest] = useState(false)
   const [attemptId, setAttemptId] = useState<string>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -101,6 +103,7 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
     setReport(undefined)
     setShowClassReport(false)
     setShowImplementation(false)
+    setShowRetest(false)
     setShareEpisodeId(undefined)
     setAttemptId(undefined)
     setWork(await load())
@@ -144,7 +147,13 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
         key={detail.episodeId + ':' + detail.role} api={api} episodeId={detail.episodeId}
         ownerRole={detail.role === 'TEACHER_OBSERVER' ? 'TEACHER' : detail.role} suggestions={report.actionCards}
         evidenceRefs={[...new Set(report.report.sourceRefs?.map(ref => ref.finalId) ?? [])]} />}
-      {detail?.role === 'STUDENT' && Boolean(report.actionCards) &&
+      {detail?.role === 'STUDENT' && detail.retestUse && <>
+        <button type="button" aria-expanded={showRetest} onClick={() => setShowRetest(value => !value)}>
+          {showRetest ? '收起两次记录' : '查看两次施测记录'}
+        </button>
+        {showRetest && <SchoolMathSupportRetest api={api} episodeId={detail.episodeId} />}
+      </>}
+      {detail?.role === 'STUDENT' && detail.episodeStatus !== 'CANCELLED' && detail.retestUse !== 'PRACTICE' && Boolean(report.actionCards) &&
         <button type="button" onClick={() => setShareEpisodeId(detail.episodeId)}>管理班级汇总授权</button>}
     </div> : guardian ? <div>
       <h3>{guardian.name}</h3>

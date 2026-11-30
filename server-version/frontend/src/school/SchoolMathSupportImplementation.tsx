@@ -5,9 +5,11 @@ type Coverage = { status: 'READY' | 'NOT_ADMINISTERED' | 'SOURCE_ADMISSION_PENDI
 type Assignment = { role: string; status: string; coverage: Coverage[] }
 type Implementation = { report: { title: string; revision: number; delivery: {
   episodeStatus: string; band: string; materialForm: string; periodLabel: string | null;
-  coverageIncomplete: boolean | null; assignments: Assignment[]; statusExportAllowed: boolean
+  coverageIncomplete: boolean | null; assignments: Assignment[]; statusExportAllowed: boolean; canCancel?: boolean; canClose?: boolean
 } } }
 type Job = { jobId: string; status: 'PROCESSING' | 'READY' | 'FAILED'; download?: { path: string; token: string } }
+const cancelReasons = { REQUESTED: '收到取消请求', WRONG_ASSIGNMENT: '任务分配有误',
+  SCHEDULE_CHANGED: '时间安排变化', OTHER: '其他原因' } as const
 const roles: Record<string, string> = {
   STUDENT: '学生作答', PARENT: '家庭支持与观察', TEACHER_OBSERVER: '教师个案观察', TEACHER_CLASS: '教师课堂自评',
 }
@@ -23,6 +25,8 @@ export function SchoolMathSupportImplementation({ api, episodeId }: { api: Schoo
   const [job, setJob] = useState<Job>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [reason, setReason] = useState('')
+  const finishKeys = useRef(new Map<string, string>())
   const requestKey = useRef<string | undefined>(undefined)
 
   useEffect(() => {
@@ -99,6 +103,29 @@ export function SchoolMathSupportImplementation({ api, episodeId }: { api: Schoo
     }
   }
 
+  async function finish(mode: 'close' | 'cancel') {
+    if (busy || !implementation || (mode === 'cancel' && !reason)) return
+    const revision = implementation.report.revision
+    const payload = mode === 'cancel' ? { reasonCode: reason } : {}
+    const intent = JSON.stringify([mode, revision, payload])
+    const key = finishKeys.current.get(intent) ?? crypto.randomUUID()
+    finishKeys.current.set(intent, key)
+    setBusy(true)
+    setError('')
+    try {
+      await api(path + '/' + mode, 'POST', payload,
+        { headers: { 'Idempotency-Key': key, 'If-Match': String(revision) } })
+      setImplementation(await api<Implementation>(path + '/report?audience=ADMIN_STATUS'))
+      finishKeys.current.delete(intent)
+      setJob(undefined)
+      setReason('')
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '档案状态暂未更新')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const delivery = implementation?.report.delivery
   return <section className="hs-math-implementation" aria-label="档案进度">
     {error && <p role="alert">{error}</p>}
@@ -116,6 +143,18 @@ export function SchoolMathSupportImplementation({ api, episodeId }: { api: Schoo
         <button type="button" disabled={busy || job?.status === 'PROCESSING'} onClick={() => void requestExport()}>生成进度 ZIP</button>
         {job?.status === 'READY' && <button type="button" disabled={busy} onClick={() => void download()}>下载进度 ZIP</button>}
       </div>}
+      {(delivery.canClose || delivery.canCancel) && <details key={delivery.episodeStatus}>
+        <summary>结束或取消档案</summary>
+        <p>操作会停止未完成的个案任务。已交卷的报告仍按原有权限保留。</p>
+        {delivery.canClose && <button type="button" disabled={busy} onClick={() => void finish('close')}>结束档案</button>}
+        {delivery.canCancel && <form onSubmit={event => { event.preventDefault(); void finish('cancel') }}>
+          <label>取消原因<select required value={reason} onChange={event => setReason(event.target.value)}>
+            <option value="">请选择</option>
+            {Object.entries(cancelReasons).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select></label>
+          <button type="submit" disabled={busy || !reason}>确认取消档案</button>
+        </form>}
+      </details>}
       {job?.status === 'PROCESSING' && <p role="status">正在生成进度文件…</p>}
       {job?.status === 'FAILED' && <p role="alert">进度文件生成失败，请重新生成。</p>}
     </> : !error && <p role="status">正在读取档案进度…</p>}

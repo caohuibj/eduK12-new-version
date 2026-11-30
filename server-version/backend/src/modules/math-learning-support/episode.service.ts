@@ -9,13 +9,15 @@ import { appendAudit, executeCommand } from '../organization/service'
 import { bandSchema, kitVersion, mathSupportBandForGrade } from './catalog'
 import { assignMathSupportForm, freezeMathSupportSelection } from './compile'
 import { compileRequestSchema, curriculumConfirmationSchema, purposeSchema } from './contracts'
+import { minimumMathSupportRetestDays, readMathSupportRetestOrigin } from './retest-origin'
 import { resolveMathSupportSchoolSettings } from './school-settings'
 
 const id = z.string().guid()
 export const createEpisodeSchema = z.object({
   subjectStudentId: id, classId: id, periodId: id, band: bandSchema, purpose: purposeSchema,
   responsibleActorId: id, retentionPolicyId: id,
-}).strict()
+  previousAttemptId: id.optional(), retestUse: z.enum(['MEASUREMENT', 'PRACTICE']).optional(),
+}).strict().refine(request => Boolean(request.previousAttemptId) === Boolean(request.retestUse))
 export const commandKeySchema = z.string().min(16).max(128).regex(/^[a-zA-Z0-9_-]+$/)
 export const episodeRevisionSchema = z.string().regex(/^[1-9]\d{0,9}$/)
   .transform(Number).pipe(z.number().int().max(2_147_483_647))
@@ -87,6 +89,7 @@ async function currentStudentGrade(tx: Tx, scope: Scope) {
 const metadata = (row: MathSupportEpisode) => ({
   id: row.id, revision: row.revision, status: row.status,
   actualBand: row.band, form: row.form, formAlgorithm: row.formAlgorithm, snapshotHash: row.snapshotHash,
+  ...(row.previousAttemptId && row.retestUse ? { previousAttemptId: row.previousAttemptId, retestUse: row.retestUse } : {}),
   ...(row.classContextId ? { classContextId: row.classContextId } : {}),
 })
 
@@ -118,7 +121,13 @@ export async function createMathSupportEpisode(
       if (band && band !== request.band) throw new MathSupportEpisodeError(422, 'MATH_SUPPORT_ROSTER_BAND_MISMATCH')
       await resolveMathSupportSchoolSettings(tx, scope.schoolId, request)
       const id = randomUUID()
-      const selected = assignMathSupportForm(id, randomBytes(32).toString('base64url'))
+      const retest = request.previousAttemptId ? await readMathSupportRetestOrigin(tx, {
+        ...scope, band: request.band, previousAttemptId: request.previousAttemptId,
+      }) : null
+      if (retest && request.retestUse === 'MEASUREMENT'
+        && Date.now() - retest.completedAt.getTime() < minimumMathSupportRetestDays * 86_400_000)
+        throw new MathSupportEpisodeError(422, 'MATH_SUPPORT_RETEST_INTERVAL_INSUFFICIENT')
+      const selected = assignMathSupportForm(id, randomBytes(32).toString('base64url'), retest?.form)
       const episode = await tx.mathSupportEpisode.create({ data: {
         id, ...request, schoolId: scope.schoolId, gradeLabel, kitVersion, form: selected.form, formAlgorithm: selected.algorithm,
       } })

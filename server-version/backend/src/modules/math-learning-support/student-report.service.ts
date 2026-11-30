@@ -287,6 +287,8 @@ export function buildPrivateStudentReport(input: {
   const ruleEvidence: Record<string, number | null> = { RF03: requestedConfidence, RF04: highBurden, RF05: highTension }
   const actionRules = reportRules.rules.filter(rule => Object.prototype.hasOwnProperty.call(ruleEvidence, rule.id)
     && ruleEvidence[rule.id] !== null).sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id))
+  if (episode.retestUse === 'PRACTICE') cards.unshift({ type: 'scope', sourceRefIndices: [],
+    text: '这次是教学复看。记录只描述这一次练习，前后变化不作解释。' })
   const primaryActionIds = [...new Set(actionRules.flatMap(rule => rule.actionIds))].slice(0, reportRules.maximumPrimaryActions)
   if (!primaryActionIds.length) primaryActionIds.push(reengagementObserved ? 'math_student_error_help'
     : monitoringObserved ? 'math_student_monitoring' : challengeObserved || restudyObserved ? 'math_student_autonomy' : hasUsableEvidence ? 'math_task_quantity' : reportRules.defaultActionWhenNoUsableEvidence)

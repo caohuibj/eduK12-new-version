@@ -5,6 +5,7 @@ import { createMathSupportAction, readMathSupportActions, recordMathSupportFollo
 import { createMathSupportActionSchema, mathSupportFollowupSchema, updateMathSupportActionSchema } from './action-materials'
 import { readOwnMathSupportClassReport } from './class-report.service'
 import { acceptMathSupportClassroomConsent, readMathSupportClassroom, startMathSupportClassroom } from './class-context.service'
+import { readOwnMathSupportRetest } from './retest-report.service'
 import { readOwnMathSupportEpisodeReport } from './student-report.service'
 import { success } from '../../utils/response'
 import { readMathSupportExportJob, requestMathSupportExport, resolveMathSupportExportDownload } from './export-delivery.service'
@@ -23,6 +24,7 @@ import {
   acceptMathSupportConsent, assignMathSupportEpisode, assignmentRequestSchema, consentRequestSchema,
   listOwnMathSupportWork, readMathSupportGuardianNotice, readMathSupportRole, startMathSupportRole,
 } from './role-assignment.service'
+import { cancelMathSupportSchema, finishMathSupportEpisode } from './episode-lifecycle.service'
 import { MathSupportPlanError } from './compile'
 import { classReportQuerySchema, compileRequestSchema, episodeReportQuerySchema } from './contracts'
 import {
@@ -48,6 +50,9 @@ const taskMessages: Record<string, string> = {
   MATH_SUPPORT_ACTION_REVIEW_DATE_INVALID: '请选择保留期限内的回看日期。',
   MATH_SUPPORT_ACTION_EVIDENCE_UNAVAILABLE: '这项行动需要使用你可查阅的本档案记录。',
   MATH_SUPPORT_CLASS_CONTEXT_CHANGED: '本周期的课堂材料已经固定，请查看现有课堂任务。',
+  MATH_SUPPORT_RETEST_INTERVAL_INSUFFICIENT: '正式复测至少间隔 14 天。较早使用可选择教学复看。',
+  MATH_SUPPORT_RETEST_UNAVAILABLE: '此前的作答记录不可用于本次复测。',
+  MATH_SUPPORT_EPISODE_TRANSITION_UNAVAILABLE: '档案当前状态无法执行这项操作。',
   MATH_SUPPORT_PERIOD_CLOSED: '本次活动的作答时间已经结束。',
   MATH_SUPPORT_PILOT_ADMISSION_REQUIRED: '该学校暂未获准使用这个试测版本。',
   MATH_SUPPORT_PRESCHOOL_AGE_NOT_ELIGIBLE: '开卷前请核实学前学生的月龄，满 48 个月方可参加。',
@@ -82,6 +87,16 @@ mathSupportSchoolRouter.post('/episodes/:episodeId/compile', authenticateSchool,
 mathSupportSchoolRouter.post('/episodes/:episodeId/assign', authenticateSchool, requireRecentSchoolMfa, handle(req =>
   assignMathSupportEpisode({ actor: req.user!, ...path.parse(req.params), request: assignmentRequestSchema.parse(req.body),
     revision: episodeRevisionSchema.parse(req.get('If-Match')), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) })))
+
+mathSupportSchoolRouter.post('/episodes/:episodeId/cancel', authenticateSchool, requireRecentSchoolMfa, handle(req =>
+  finishMathSupportEpisode({ actor: req.user!, ...path.parse(req.params),
+    transition: { status: 'CANCELLED', ...cancelMathSupportSchema.parse(req.body) },
+    revision: episodeRevisionSchema.parse(req.get('If-Match')), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) })))
+mathSupportSchoolRouter.post('/episodes/:episodeId/close', authenticateSchool, requireRecentSchoolMfa, handle(req => {
+  z.object({}).strict().parse(req.body)
+  return finishMathSupportEpisode({ actor: req.user!, ...path.parse(req.params), transition: { status: 'CLOSED' },
+    revision: episodeRevisionSchema.parse(req.get('If-Match')), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) })
+}))
 
 mathSupportSchoolRouter.get('/my-work', authenticateSchool, handle(req => listOwnMathSupportWork(req.user!)))
 
@@ -123,6 +138,9 @@ mathSupportSchoolRouter.get('/episodes/:episodeId/report', authenticateSchool, h
   if (audience === 'ADMIN_STATUS') return readMathSupportAdminStatus(req.user!, path.parse(req.params).episodeId, revision)
   return readOwnMathSupportEpisodeReport({ actor: req.user!, ...path.parse(req.params), audience, revision })
 }))
+
+mathSupportSchoolRouter.get('/episodes/:episodeId/retest', authenticateSchool, handle(req =>
+  readOwnMathSupportRetest(req.user!, path.parse(req.params).episodeId)))
 
 mathSupportSchoolRouter.get('/episodes/:episodeId/actions', authenticateSchool, handle(req =>
   readMathSupportActions(req.user!, path.parse(req.params).episodeId)))
