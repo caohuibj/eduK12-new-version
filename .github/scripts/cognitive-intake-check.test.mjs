@@ -46,6 +46,9 @@ async function cli(args,{identityFailure=false,discoveryFailure=false,acceptance
     '../modules/cognitive/generated/scientific':{cognitiveGovernance:loaded[0].identities},
     '../modules/cognitive/generated/seeds':{cognitiveSeeds:loaded[0].identities.map(identity=>({...identity,config:{}}))},
     '../modules/cognitive/participant-presentation':{resolveParticipantPresentation:()=>({title:'Task',disclaimer:'Limit',presentationVersion:'1.0.0'})},
+    '../modules/cognitive/library/native-taxonomy':{resolveNativeTaxonomy:()=>undefined,listNativeTaxonomyConfigOverrides:()=>[]},
+    '../modules/cognitive/onboarding/taxonomy':{catalogTaxonomyIssues:()=>[],catalogConfigTaxonomyIssues:()=>[]},
+    '../modules/cognitive/onboarding/synthetic-ability-fixtures':{createSyntheticCognitiveAbilityFixture:()=>undefined,withSyntheticCognitiveAbilityFixture:(_,__,validate)=>validate()},
     '../modules/cognitive/onboarding/fixtures':{validateExecutableFixtures:entry=>{calls.fixtures.push(entry.version);return [];}},
     'node:fs':{readFileSync:()=> '{}'},'node:path':path,'node:child_process':{execFileSync:()=>''},
   };
