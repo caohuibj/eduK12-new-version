@@ -1,0 +1,1318 @@
+{
+  "schemaVersion": 1,
+  "baseline": "a92010b44b8b86dd48647371715435d6d4eaca2d",
+  "defaultState": "DRAFT_PILOT",
+  "noAdmissionOrAutoDiagnosis": true,
+  "plans": [
+    {
+      "planKey": "G_A",
+      "version": "1.0.0",
+      "title": "高水平学习潜能探索",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "G01",
+          "family": "COGNITIVE",
+          "phase": "screen",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 720,
+          "notes": ""
+        },
+        {
+          "logicalTool": "G02",
+          "family": "COGNITIVE",
+          "phase": "screen",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 720,
+          "notes": ""
+        },
+        {
+          "logicalTool": "G03",
+          "family": "COGNITIVE",
+          "phase": "screen",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 720,
+          "notes": ""
+        },
+        {
+          "logicalTool": "stu_gifted_interest_v1",
+          "family": "SCALE",
+          "phase": "interest",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 240,
+          "notes": ""
+        },
+        {
+          "logicalTool": "stu_opportunity_v1",
+          "family": "FORM_SECTION",
+          "phase": "opportunity",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        }
+      ],
+      "phasePolicy": "fixed all; optional participation; split <=30 min sessions"
+    },
+    {
+      "planKey": "G_B",
+      "version": "1.0.0",
+      "title": "高阶推理探索",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "G01",
+          "family": "COGNITIVE",
+          "phase": "deep",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 1440,
+          "notes": ""
+        },
+        {
+          "logicalTool": "G02",
+          "family": "COGNITIVE",
+          "phase": "deep",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 1440,
+          "notes": ""
+        },
+        {
+          "logicalTool": "G03",
+          "family": "COGNITIVE",
+          "phase": "deep",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 1440,
+          "notes": ""
+        }
+      ],
+      "phasePolicy": "same form remaining items; no score-based entry"
+    },
+    {
+      "planKey": "G_C_S_1",
+      "version": "1.0.0",
+      "title": "动态新规则学习·S首访",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "G04",
+          "family": "COGNITIVE",
+          "phase": "initial_S",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 1500,
+          "notes": "PRE DEMO GUIDED NEAR FAR"
+        }
+      ],
+      "visit": 1,
+      "domain": "S"
+    },
+    {
+      "planKey": "G_C_N_1",
+      "version": "1.0.0",
+      "title": "动态新规则学习·N首访",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "G04",
+          "family": "COGNITIVE",
+          "phase": "initial_N",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 1500,
+          "notes": "PRE DEMO GUIDED NEAR FAR"
+        }
+      ],
+      "visit": 1,
+      "domain": "N"
+    },
+    {
+      "planKey": "G_C_S_2",
+      "version": "1.0.0",
+      "title": "动态新规则学习·S延迟访",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "G04",
+          "family": "COGNITIVE",
+          "phase": "delay_S",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 480,
+          "notes": "same participant+initial digest; 20-36h"
+        }
+      ],
+      "visit": 2,
+      "domain": "S",
+      "linkedPlan": "G_C_S_1",
+      "earliestHours": 20,
+      "latestHours": 36
+    },
+    {
+      "planKey": "G_C_N_2",
+      "version": "1.0.0",
+      "title": "动态新规则学习·N延迟访",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "G04",
+          "family": "COGNITIVE",
+          "phase": "delay_N",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 480,
+          "notes": "same participant+initial digest; 20-36h"
+        }
+      ],
+      "visit": 2,
+      "domain": "N",
+      "linkedPlan": "G_C_N_1",
+      "earliestHours": 20,
+      "latestHours": 36
+    },
+    {
+      "planKey": "G_D_MATH",
+      "version": "1.0.0",
+      "title": "数学结构与证明",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "G05",
+          "family": "COGNITIVE",
+          "phase": "domain",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "school_proctor",
+          "maxSec": 2400,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "planKey": "G_D_SCI",
+      "version": "1.0.0",
+      "title": "科学证据",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "G06",
+          "family": "COGNITIVE",
+          "phase": "domain",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 1800,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "planKey": "G_D_CREATIVE",
+      "version": "1.0.0",
+      "title": "创造性问题解决",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "G07",
+          "family": "COGNITIVE",
+          "phase": "domain",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "school_proctor",
+          "maxSec": 1440,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "planKey": "G_E_T",
+      "version": "1.0.0",
+      "title": "教师观察",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_gifted_observe_t_v1",
+          "family": "SCALE",
+          "phase": "observe",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "teacher",
+          "maxSec": 600,
+          "notes": ""
+        },
+        {
+          "logicalTool": "stu_evidence_v1",
+          "family": "FORM_SECTION",
+          "phase": "evidence",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "teacher",
+          "maxSec": 300,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "planKey": "G_E_P",
+      "version": "1.0.0",
+      "title": "家长观察",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_gifted_observe_p_v1",
+          "family": "SCALE",
+          "phase": "observe",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "parent",
+          "maxSec": 600,
+          "notes": ""
+        },
+        {
+          "logicalTool": "stu_evidence_v1",
+          "family": "FORM_SECTION",
+          "phase": "evidence",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "parent",
+          "maxSec": 300,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "planKey": "M_A",
+      "version": "1.0.0",
+      "title": "学科学习动力核心",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "mathematics",
+        "chinese",
+        "english",
+        "physics",
+        "chemistry",
+        "biology",
+        "science",
+        "technology"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "stu_motive_reasons_v1",
+          "family": "SCALE",
+          "phase": "self",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 480,
+          "notes": ""
+        },
+        {
+          "logicalTool": "stu_expect_value_cost_v1",
+          "family": "SCALE",
+          "phase": "self",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 600,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "planKey": "M_B",
+      "version": "1.0.0",
+      "title": "学习环境、目标与调节",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "mathematics",
+        "chinese",
+        "english",
+        "physics",
+        "chemistry",
+        "biology",
+        "science",
+        "technology"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "stu_goal_engagement_v1",
+          "family": "SCALE",
+          "phase": "self",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 420,
+          "notes": ""
+        },
+        {
+          "logicalTool": "stu_school_needs_v1",
+          "family": "SCALE",
+          "phase": "self",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 300,
+          "notes": ""
+        },
+        {
+          "logicalTool": "stu_srl_v1",
+          "family": "SCALE",
+          "phase": "self",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 300,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "planKey": "M_C_M01",
+      "version": "1.0.0",
+      "title": "M01学习行为实验",
+      "purpose": "RESEARCH_OR_DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "M01",
+          "family": "COGNITIVE",
+          "phase": "behavior",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 1200,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "planKey": "M_C_M02",
+      "version": "1.0.0",
+      "title": "M02学习行为实验",
+      "purpose": "RESEARCH_OR_DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "M02",
+          "family": "COGNITIVE",
+          "phase": "behavior",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 1200,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "planKey": "M_C_M03",
+      "version": "1.0.0",
+      "title": "M03学习行为实验",
+      "purpose": "RESEARCH_OR_DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "M03",
+          "family": "COGNITIVE",
+          "phase": "behavior",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 1200,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "planKey": "M_C_M04",
+      "version": "1.0.0",
+      "title": "M04学习行为实验",
+      "purpose": "RESEARCH_OR_DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "M04",
+          "family": "COGNITIVE",
+          "phase": "behavior",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 1200,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "planKey": "M_D",
+      "version": "1.0.0",
+      "title": "学习活动日志",
+      "purpose": "DEVELOPMENT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "mathematics",
+        "chinese",
+        "english",
+        "physics",
+        "chemistry",
+        "biology",
+        "science",
+        "technology"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_learning_diary_v1",
+          "family": "FORM_SECTION",
+          "phase": "follow_up",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 300,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "planKey": "H_A",
+      "version": "1.0.0",
+      "title": "学校积极发展和支持",
+      "purpose": "UNIVERSAL_MENTAL_HEALTH",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_school_wellbeing_v1",
+          "family": "SCALE",
+          "phase": "wellbeing",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 360,
+          "notes": ""
+        },
+        {
+          "logicalTool": "stu_school_context_v1",
+          "family": "SCALE",
+          "phase": "resources",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 420,
+          "notes": ""
+        },
+        {
+          "logicalTool": "stu_support_request_v1",
+          "family": "FORM_SECTION",
+          "phase": "optional_contact",
+          "mode": "standard",
+          "requiredForReport": false,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        }
+      ],
+      "annualLimit": 1,
+      "requiresSupportOwner": true
+    },
+    {
+      "planKey": "H_C_T",
+      "version": "1.0.0",
+      "title": "教师学校功能观察",
+      "purpose": "INDIVIDUAL_SUPPORT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_support_function_t_v1",
+          "family": "SCALE",
+          "phase": "observe",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "teacher",
+          "maxSec": 420,
+          "notes": ""
+        },
+        {
+          "logicalTool": "stu_evidence_v1",
+          "family": "FORM_SECTION",
+          "phase": "evidence",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "teacher",
+          "maxSec": 300,
+          "notes": ""
+        }
+      ],
+      "requiresSupportOwner": true,
+      "requiresProfessionalReason": true
+    },
+    {
+      "planKey": "H_C_P",
+      "version": "1.0.0",
+      "title": "家长家庭功能观察",
+      "purpose": "INDIVIDUAL_SUPPORT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_support_function_p_v1",
+          "family": "SCALE",
+          "phase": "observe",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "parent",
+          "maxSec": 420,
+          "notes": ""
+        }
+      ],
+      "requiresSupportOwner": true,
+      "requiresProfessionalReason": true
+    },
+    {
+      "planKey": "H_C_REVIEW",
+      "version": "1.0.0",
+      "title": "专业支持记录",
+      "purpose": "INDIVIDUAL_SUPPORT",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_review_record_v1",
+          "family": "FORM_SECTION",
+          "phase": "review",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "psychologist_or_authorized_reviewer",
+          "maxSec": 600,
+          "notes": ""
+        }
+      ],
+      "requiresSupportOwner": true,
+      "requiresProfessionalReason": true
+    },
+    {
+      "planKey": "H_E",
+      "version": "1.0.0",
+      "title": "情境情绪理解教育任务",
+      "purpose": "SOCIAL_EMOTIONAL_EDUCATION",
+      "defaultEntry": "SCHOOL",
+      "maturity": "DRAFT_PILOT",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [
+        {
+          "logicalTool": "stu_context_v1",
+          "family": "FORM_SECTION",
+          "phase": "context",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "fixed",
+          "administration": "student",
+          "maxSec": 180,
+          "notes": ""
+        },
+        {
+          "logicalTool": "H01",
+          "family": "COGNITIVE",
+          "phase": "social_emotional_education",
+          "mode": "standard",
+          "requiredForReport": true,
+          "form": "seeded_A_B",
+          "administration": "student",
+          "maxSec": 720,
+          "notes": ""
+        }
+      ],
+      "noHealthLink": true
+    },
+    {
+      "planKey": "H_B",
+      "version": "1.0.0",
+      "title": "标准广谱筛查（暂缓）",
+      "purpose": "UNIVERSAL_MENTAL_HEALTH",
+      "defaultEntry": "SCHOOL",
+      "maturity": "HOLD",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [],
+      "annualLimit": 1,
+      "requiresSupportOwner": true,
+      "blocked": [
+        "WHO5_SCHOOL_NOT_APPROVED",
+        "SDQ_ELECTRONIC_LICENSE_REQUIRED",
+        "AGE_VALIDATION_REQUIRED",
+        "PROFESSIONAL_APPROVAL_REQUIRED"
+      ]
+    },
+    {
+      "planKey": "H_D",
+      "version": "1.0.0",
+      "title": "专业安全评估（不开发自动施测）",
+      "purpose": "PROFESSIONAL_SAFETY_WORKFLOW",
+      "defaultEntry": "SCHOOL",
+      "maturity": "HOLD",
+      "band": [
+        "G46",
+        "G79",
+        "G1012"
+      ],
+      "subjects": [
+        "general"
+      ],
+      "slots": [],
+      "blocked": [
+        "PROFESSIONAL_MANUAL_WORKFLOW_ONLY",
+        "LICENSE_AND_LOCAL_PROTOCOL_REQUIRED"
+      ]
+    }
+  ],
+  "selectors": {
+    "G_A": {
+      "G01": {
+        "stage": "FORMAL",
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          13,
+          14,
+          15,
+          16,
+          25,
+          26,
+          27,
+          28
+        ]
+      },
+      "G02": {
+        "stage": "FORMAL",
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          13,
+          14,
+          15,
+          16,
+          25,
+          26,
+          27,
+          28
+        ]
+      },
+      "G03": {
+        "stage": "FORMAL",
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          13,
+          14,
+          15,
+          16,
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    },
+    "G_B": {
+      "G01": {
+        "stage": "FORMAL",
+        "ids": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ]
+      },
+      "G02": {
+        "stage": "FORMAL",
+        "ids": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ]
+      },
+      "G03": {
+        "stage": "FORMAL",
+        "ids": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ]
+      }
+    },
+    "G_D_SCI": {
+      "G06": {
+        "stages": [
+          "DESIGN",
+          "EVIDENCE"
+        ],
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    "G_D_CREATIVE": {
+      "G07": {
+        "stages": [
+          "DIVERGE",
+          "REVISE",
+          "DESIGN"
+        ],
+        "ids": [
+          1,
+          2
+        ]
+      }
+    },
+    "M_C_M03": {
+      "M03": {
+        "stage": "FORMAL",
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    "M_C_M04": {
+      "M04": {
+        "stage": "FORMAL",
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    }
+  },
+  "preciseBinding": "compile against current approved identity; block if unavailable; do not substitute",
+  "allConsentRequired": true
+}
