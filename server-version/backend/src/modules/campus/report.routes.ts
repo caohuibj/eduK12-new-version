@@ -24,6 +24,10 @@ import {listCampusGeneralGroupV2Catalog,publishCampusGeneralGroupV2,
 import { listCampusProtectedReportCatalog, generateCampusProtectedReport } from './protected-report-studio'
 import { listCampusIndividualLongitudinalCatalog, listCampusIndividualLongitudinalSources, generateCampusIndividualLongitudinal } from './individual-longitudinal-studio'
 import { listCampusGroupLongitudinalCatalog } from './group-longitudinal-studio'
+import { schoolDevelopmentReports } from '../student-development/reports/routes'
+import { tryReadStudentDevelopmentFeedback } from '../student-development/reports/student-feedback'
+import { StudentDevelopmentError } from '../student-development/plans'
+import { studentDevelopmentRehearsalAvailable } from '../student-development/support/admission.service'
 
 /**
  * SCHOOL has its own authenticated reporting surface. The legacy parent/reporting
@@ -50,6 +54,9 @@ const guarded = (operation: (req: Request) => Promise<unknown>) =>
       if (error instanceof ParentPortalError) return res.status(error.status).json({
         code: error.code, message: '当前校园报告不可访问或授权已经变化', data: null,
       })
+      if (error instanceof StudentDevelopmentError) return res.status(404).json({
+        code: 'REPORT_RESTRICTED', message: '当前校园报告不可访问或授权已经变化', data: null,
+      })
       if (error instanceof ZodError) return res.status(400).json({
         code: 'CAMPUS_REPORT_INPUT_INVALID', message: '报告操作参数不正确', data: null,
       })
@@ -63,9 +70,11 @@ const guarded = (operation: (req: Request) => Promise<unknown>) =>
 
 router.use(authenticateSchool)
 router.use((_req, res, next) => { res.setHeader('Cache-Control', 'no-store'); next() })
+router.use('/reports/student-development', schoolDevelopmentReports)
 // Public to any authenticated SCHOOL role; no report, identity or student data.
 router.get('/reports/availability', guarded(async () => ({
   parentReportsEnabled: config.campusParentReportEnabled,
+  ...(studentDevelopmentRehearsalAvailable() ? { studentDevelopmentReportsEnabled: true } : {}),
 })))
 
 // PR3 School general education V2 is a SEPARATE, opt-in reporting surface.
@@ -211,7 +220,8 @@ router.get('/reports/student/executions/:executionId', guarded(async req => {
     || (await readCampusStudentStatus(req.user!)).status !== 'APPROVED') {
     throw new ParentPortalError('CAMPUS_REPORT_NOT_FOUND', 404)
   }
-  return readCampusStudentFeedback(req.user!.userId, id.parse(req.params.executionId))
+  const executionId = id.parse(req.params.executionId)
+  return await tryReadStudentDevelopmentFeedback(req.user!, executionId) ?? readCampusStudentFeedback(req.user!.userId, executionId)
 }))
 
 router.post('/reports/student/executions/:executionId/changes',mutationBudget,guarded(async req=>{
