@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ecab_matrix",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "materialSha256": "b16808f20adf1ac9ad3c42f3e8de037177abaa089da4d38bf7f5cb7f418480ea",
+          "originalFormHash": "b54748f33ed3ecd4ebd655c725a303207c71d755ca0bf6006ef3fe7cddf0cc4a",
+          "plannedCount": 12,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MATRIX_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "state": {
+                "formHash": "b54748f33ed3ecd4ebd655c725a303207c71d755ca0bf6006ef3fe7cddf0cc4a",
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 30000,
+                "position": 12,
+                "practiceRound": 0,
+                "correctPractice": 3,
+                "observations": [
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F04-L1-052",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F04-L1-052",
+                      "optionId": "O-e88a991f8b33f3eabb226b61"
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F01-L1-071",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F01-L1-071",
+                      "optionId": "O-5045f97ebce150c43fab87e1"
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F05-L2-213",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F05-L2-213",
+                      "optionId": "O-3ed6c8f202e8d8947c94c093"
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F08-L3-232",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F08-L3-232",
+                      "optionId": "O-25d8013935fb0f485a383c73"
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F02-L2-202",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F02-L2-202",
+                      "optionId": "O-41b8a574213d669c63989007"
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F06-L3-238",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F06-L3-238",
+                      "optionId": "O-00be9391a9c2b440e3388900"
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F07-L3-287",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F07-L3-287",
+                      "optionId": "O-ceccdd37032b77ec89fdccc9"
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F02-L1-114",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F02-L1-114",
+                      "optionId": "O-a2fcfc551a1424541322f4ab"
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F06-L2-198",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F06-L2-198",
+                      "optionId": "O-9970afad360d3db1daca8027"
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F05-L2-133",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F05-L2-133",
+                      "optionId": "O-9c603f5437b9b8669bf7d3a4"
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F03-L2-131",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F03-L2-131",
+                      "optionId": "O-3d011545ef43eafb969cdf6a"
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F02-L1-098",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F02-L1-098",
+                      "optionId": "O-5cf6dfc2fdf59e1b66e9426e"
+                    },
+                    "elapsedMs": 800
+                  }
+                ],
+                "endReason": "COMPLETED"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "correct": 11,
+          "valid": 12,
+          "presented": 12,
+          "total": 12,
+          "accuracy": 0.9166666666666666,
+          "skipped": 0,
+          "notPresented": 0,
+          "technicalFailure": 0,
+          "withdrawn": 0,
+          "medianRtMs": 800,
+          "lowerQuartileRtMs": 800,
+          "upperQuartileRtMs": 800
+        },
+        "qualityFlags": {
+          "noObservation": false,
+          "limited": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "materialSha256": "b16808f20adf1ac9ad3c42f3e8de037177abaa089da4d38bf7f5cb7f418480ea",
+          "originalFormHash": "b54748f33ed3ecd4ebd655c725a303207c71d755ca0bf6006ef3fe7cddf0cc4a",
+          "plannedCount": 12,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": []
+      },
+      "expectedError": "PROTOCOL_DEVIATION"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "materialSha256": "b16808f20adf1ac9ad3c42f3e8de037177abaa089da4d38bf7f5cb7f418480ea",
+          "originalFormHash": "b54748f33ed3ecd4ebd655c725a303207c71d755ca0bf6006ef3fe7cddf0cc4a",
+          "plannedCount": 12,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MATRIX_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "state": {
+                "formHash": "b54748f33ed3ecd4ebd655c725a303207c71d755ca0bf6006ef3fe7cddf0cc4a",
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 30000,
+                "position": 1,
+                "practiceRound": 0,
+                "correctPractice": 3,
+                "observations": [
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F04-L1-052",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-SEL-FORMAL-F04-L1-052",
+                      "optionId": "O-e88a991f8b33f3eabb226b61"
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-SEL-FORMAL-F01-L1-071",
+                    "status": "WITHDRAWN"
+                  }
+                ],
+                "endReason": "WITHDRAWN"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "correct": 1,
+          "valid": 1,
+          "presented": 2,
+          "total": 12,
+          "accuracy": 1,
+          "skipped": 0,
+          "notPresented": 10,
+          "technicalFailure": 0,
+          "withdrawn": 1,
+          "medianRtMs": 800,
+          "lowerQuartileRtMs": 800,
+          "upperQuartileRtMs": 800
+        },
+        "qualityFlags": {
+          "noObservation": false,
+          "limited": true
+        }
+      }
+    }
+  ]
+}
