@@ -149,6 +149,30 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     await db.surveyParticipant.update({where:{id:person.id},data:{credentialRevokedAt:new Date()}})
     expect((await post(path+'/enroll',input,key,headers)).status).toBe(403)
   })
+  it('takes the Survey project lock before the participant lock on the first withdrawal',async() => {
+    const study=await activeTeacherStudy()
+    const {person,headers}=await issuedParticipant()
+    await db.teacherParticipantEligibility.create({data:{id:randomUUID(),participantId:person.id,projectId,evidenceRef:'lock-order-fixture',
+      synthetic:true,adultStatus:'ADULT',teachingStatus:'APPLICANT',readsChinese:true,ordinaryK12:true,currentlyTeaching:false,taughtInLastYear:false,verifiedAt:new Date()}})
+    const first=await post(study.path+'/enroll',{consentAccepted:true,consentVersion:'1.0.0',eligibilityDeclarations:{adult:true,teachingStatus:'APPLICANT'}},randomUUID(),headers)
+    expect(first.status).toBe(201)
+    expect(await db.teacherWithdrawalKey.findUnique({where:{projectId}})).toBeNull()
+    let pending:ReturnType<typeof post>|undefined
+    try {
+      await db.$transaction(async tx => {
+        const [owner]=await tx.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid FROM survey_projects WHERE id=${projectId} FOR UPDATE`
+        pending=post('/enrollments/'+first.data.enrollmentId+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),headers)
+        let waiting=false
+        for (let n=0;n<100 && !waiting;n++) {
+          const [observed]=await tx.$queryRaw<{waiting:boolean}[]>`SELECT EXISTS(SELECT 1 FROM pg_stat_activity a WHERE ${owner.pid}::int=ANY(pg_blocking_pids(a.pid))) AS waiting`
+          waiting=observed.waiting
+          if (!waiting) await new Promise(resolve=>setTimeout(resolve,10))
+        }
+        expect(waiting).toBe(true)
+        await tx.$queryRaw`SELECT id FROM survey_participants WHERE id=${person.id} FOR UPDATE NOWAIT`
+      })
+    } finally { if (pending) expect((await pending).status).toBe(202) }
+  })
   it('stops future participation and deletes only the requested study, including retries after erasure',async() => {
     const a=await activeTeacherStudy(), b=await activeTeacherStudy()
     const {person,headers}=await issuedParticipant()

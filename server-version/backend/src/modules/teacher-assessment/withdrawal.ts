@@ -32,6 +32,8 @@ export async function withdrawTeacherParticipant(db:PrismaClient, rawContext:z.i
     const studyId=live?.studyId ?? erased?.studyId
     const projectId=live?.study.projectId ?? erased?.projectId
     if (!studyId || !projectId) return denied()
+    // Survey's own withdrawal locks project then identity. The first HMAC key insert also needs the project FK lock.
+    await tx.$queryRaw`SELECT id FROM survey_projects WHERE id=${projectId} FOR KEY SHARE`
     const [actor]=await tx.$queryRaw<{id:string}[]>`
       SELECT id FROM survey_participants WHERE project_id=${projectId} AND research_code=${researchCode}
         AND credential_hash=${hashResearchCredential(accessCredential)} AND status IN ('ACTIVE','REVOKED','WITHDRAWN') FOR UPDATE`
