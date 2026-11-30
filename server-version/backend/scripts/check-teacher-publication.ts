@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { z } from 'zod'
+import { classifyTeacherWave, teacherWaveWindow } from '../src/modules/teacher-assessment/wave-window'
 import { teacherGroupSchedule } from '../src/modules/teacher-assessment/cohort-allocation'
 import { pinnedTeacherText } from '../src/modules/teacher-assessment/release.manifest'
 import { loadPublicationCatalog, previewStudyPublication } from '../src/modules/teacher-assessment/study-publication'
@@ -23,6 +24,21 @@ for (const scenario of ['A','B','C'] as const) {
     const assignment = teacherGroupSchedule(catalog.wavePlan.rules,example.input.groupIndex)
     const {SELF,ASSIGNED,order:caseOrder} = assignment.learningCondition
     assert.deepEqual({...assignment.formsByWave,SELF,ASSIGNED,caseOrder},example.expected)
+    for (const id of ['C-FX-13','C-FX-14','C-FX-25']) {
+      const sample=z.object({input:z.object({wave:z.enum(['T0','T2']),completedAt:z.iso.datetime(),trainingCompletedAt:z.iso.datetime().optional(),
+        trainingStartedAt:z.iso.datetime().optional(),trainingExposureAt:z.iso.datetime().optional()}),expected:z.record(z.string(),z.unknown())})
+        .parse(cases.find((c:{fixtureId:string})=>c.fixtureId===id))
+      const {input,expected}=sample
+      const schedule={...scope.cohortPlan[0],actualStart:input.trainingStartedAt??input.trainingCompletedAt??null,actualEnd:input.trainingCompletedAt??null}
+      const window=teacherWaveWindow(catalog.wavePlan.rules,schedule,input.wave)
+      assert.ok(window)
+      const outcome=classifyTeacherWave(window,input.completedAt,input.trainingExposureAt??null)
+      assert.equal(outcome.status,expected.status??expected.baselineStatus)
+      if (expected.windowStart) assert.equal(window.windowStart,expected.windowStart)
+      if (expected.windowEnd) assert.equal(window.windowEnd,expected.windowEnd)
+      if ('plannedWindowAnalysisEligible' in expected) assert.equal(outcome.plannedWindowAnalysisEligible,expected.plannedWindowAnalysisEligible)
+      if ('baselineEligible' in expected) assert.equal(outcome.plannedWindowAnalysisEligible,expected.baselineEligible)
+    }
     for (const group of catalog.wavePlan.waves) {
       assert.equal(new Set(group.map(w => w.requiredOnline[0])).size,4)
       for (const wave of group) {

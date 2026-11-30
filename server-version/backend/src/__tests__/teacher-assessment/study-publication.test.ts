@@ -1,19 +1,31 @@
 import { describe, expect, it } from 'vitest'
 import { previewStudyPublication, studyCreateSchema } from '../../modules/teacher-assessment/study-publication'
+import { attemptManifest, singleVisitPlan } from '../../modules/teacher-assessment/attempt-plan'
 import { allocateTeacherGroup } from '../../modules/teacher-assessment/cohort-allocation'
 import { cohortPlanSchema } from '../../modules/teacher-assessment/wave-plan'
-import { authority, catalog, cohortCatalog, digest, draft, schedule } from './publication-fixture'
+import { authority, catalog, cohortCatalog, cohortDraft, digest, draft, schedule } from './publication-fixture'
 
 describe('teacher study publication contract',() => {
   it('binds C cohort dates to the approved manifest and rejects duplicate or reversed schedules',() => {
     const preview = (cohortPlan?:typeof schedule[]) =>
-      previewStudyPublication({...draft,scenario:'C'},cohortCatalog,{...authority,cohortPlan})
+      previewStudyPublication(cohortDraft,cohortCatalog,{...authority,cohortPlan})
     expect(preview().blockingErrors.map(x => x.code)).toContain('COHORT_PLAN_REQUIRED')
     expect(preview([schedule]).blockingErrors).toEqual([])
     expect(preview([schedule]).manifestHash).not.toBe(preview([{...schedule,plannedEnd:'2030-01-03T00:00:00Z'}]).manifestHash)
     for (const rows of [[schedule,schedule],[{...schedule,plannedEnd:'2029-12-01T00:00:00Z'}],[{...schedule,actualEnd:schedule.plannedEnd}],
       [{...schedule,plannedStart:'2030-01-01T00:00:00.123456Z',plannedEnd:'2030-01-01T00:00:00.123455Z'}]])
       expect(cohortPlanSchema.safeParse(rows).success).toBe(false)
+  })
+  it('preserves the two prescribed orders for A and B regardless of bank insertion order',()=>{
+    const frozen=attemptManifest.parse(previewStudyPublication(draft,catalog,authority).frozenManifestPreview)
+    for (const [scenario,order1,order2] of [
+      ['A',['A-REASONING','A-SJT','A-LEARNING','A-REFLECTION'],['A-SJT','A-REASONING','A-LEARNING','A-REFLECTION']],
+      ['B',['B-OBS','B-EVID','B-GPK','B-SJT'],['B-OBS','B-SJT','B-GPK','B-EVID']],
+    ] as const) {
+      const manifest={...frozen,scenario,moduleBindings:[...order2].reverse().map(moduleId=>({...frozen.moduleBindings[0],moduleId}))}
+      expect(singleVisitPlan(manifest,1).moduleOrder).toEqual(order1)
+      expect(singleVisitPlan(manifest,2).moduleOrder).toEqual(order2)
+    }
   })
   it('breaks ties among only the least populated groups with the first HMAC byte',() => {
     const secret=Buffer.from(Array.from({length:32},(_,n) => n))

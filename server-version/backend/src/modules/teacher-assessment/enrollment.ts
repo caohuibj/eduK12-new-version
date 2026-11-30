@@ -15,10 +15,10 @@ const inputSchema = z.object({
 const profileSchema = z.object({synthetic:z.boolean(),adultStatus:z.enum(['ADULT','MINOR','UNKNOWN']),
   teachingStatus,readsChinese:z.boolean(),ordinaryK12:z.boolean(),currentlyTeaching:z.boolean(),taughtInLastYear:z.boolean(),
   teachingMonths:z.number().int().nonnegative().nullable()})
-const frozenTerms = z.object({ draft:z.object({mode:z.enum(['DEMO','RESEARCH','DEVELOPMENT']),scenario:z.enum(['A','B','C']),consentVersion:z.literal('1.0.0')}),
+export const teacherConsentTerms = z.object({ draft:z.object({mode:z.enum(['DEMO','RESEARCH','DEVELOPMENT']),scenario:z.enum(['A','B','C']),consentVersion:z.literal('1.0.0')}),
   allowsDeclaredAdult:z.boolean().default(false) })
 export type TeacherEligibilityProfile = z.infer<typeof profileSchema>
-type Terms = z.infer<typeof frozenTerms>
+type Terms = z.infer<typeof teacherConsentTerms>
 const eligible = ():never => {throw new StudyCommandError(403,'INELIGIBLE','当前参加条件未满足')}
 const denied = ():never => {throw new StudyCommandError(403,'SCOPE_DENIED','当前参与凭据不可用于此研究')}
 function requireConsent(body: z.infer<typeof inputSchema>, terms:Terms) {
@@ -63,7 +63,7 @@ export async function enrollTeacherParticipant(db:PrismaClient, request:z.infer<
         AND identity.status='ACTIVE' AND identity.credential_revoked_at IS NULL
       FOR SHARE OF st,s,o,p FOR UPDATE OF identity`
     if (!scope) return denied()
-    const terms = frozenTerms.parse(scope.terms)
+    const terms = teacherConsentTerms.parse(scope.terms)
     await assertTeacherEnrollmentNotErased(tx,scope.projectId,studyId,scope.identityId,key)
     requireConsent(payload,terms)
     const existing = await tx.teacherEnrollment.findUnique({where:{studyId_existingIdentityRef:{studyId,existingIdentityRef:scope.identityId}}})

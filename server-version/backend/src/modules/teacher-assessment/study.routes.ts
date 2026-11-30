@@ -6,6 +6,8 @@ import { authenticateSurvey } from '../../middleware/auth'
 import { publicSurveyFeatureGuard } from '../survey/public-feature-guard'
 import { surveyOriginGuard } from '../survey/originGuard'
 import { loadPublicationCatalog, type PublicationCatalog } from './study-publication'
+import { readTeacherAttemptStatus } from './attempt-status'
+import { startTeacherAttempt } from './attempt-start'
 import { withdrawTeacherParticipant } from './withdrawal'
 import { enrollTeacherParticipant } from './enrollment'
 import { runStudyCommand, StudyCommandError } from './study-service'
@@ -17,6 +19,7 @@ const codes: Record<number,string> = {401:'SESSION_REQUIRED',403:'SCOPE_DENIED',
 // Adapt those responses only within the teacher API's versioned namespace.
 export const teacherRequest: RequestHandler = (req,res,next) => {
   const requestId = randomUUID()
+  res.set('Cache-Control','private, no-store')
   res.locals.teacherRequestId = requestId
   const send = res.json.bind(res)
   res.json = value => {
@@ -57,9 +60,13 @@ function commandError(error: unknown, res: Response, next: NextFunction) {
   next(error)
 }
 
-function participantProof(req:Request) {
+function participantIdentity(req:Request) {
   const credential=/^Bearer ([A-Za-z0-9_-]{43})$/i.exec(req.get('Authorization') ?? '')
-  return {key:z.uuid().parse(req.get('Idempotency-Key')),accessCredential:credential?.[1] ?? '',researchCode:req.get('X-Survey-Research-Code') ?? ''}
+  return {accessCredential:credential?.[1] ?? '',researchCode:req.get('X-Survey-Research-Code') ?? ''}
+}
+
+function participantProof(req:Request) {
+  return {...participantIdentity(req),key:z.uuid().parse(req.get('Idempotency-Key'))}
 }
 
 function ifMatch(match:string|undefined) {
@@ -75,6 +82,21 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor) {
       res.status(201).json({...result,requestId:res.locals.teacherRequestId})
     } catch (error) { commandError(error,res,next) }
   })
+  teacherStudyRouter.post('/enrollments/:enrollmentId/attempts',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result=await startTeacherAttempt(prisma,{enrollmentId:z.uuid().parse(req.params.enrollmentId),...participantProof(req)},req.body)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) { commandError(error,res,next) }
+  })
+  teacherStudyRouter.get('/attempts/:attemptId',(req,res,next)=>{
+    if (!req.get('Authorization') && !req.get('X-Survey-Research-Code')) {next('route'); return}
+    publicSurveyFeatureGuard(req,res,next)
+  },async(req,res,next)=>{
+    try {
+      const result=await readTeacherAttemptStatus(prisma,z.uuid().parse(req.params.attemptId).toLowerCase(),{proof:participantIdentity(req)})
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) { commandError(error,res,next) }
+  })
   // Withdrawal stays available when collection, the study or the participant's admission is closed.
   teacherStudyRouter.post('/enrollments/:enrollmentId/withdraw',async(req,res,next) => {
     try {
@@ -84,6 +106,12 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor) {
     } catch (error) { commandError(error,res,next) }
   })
   teacherStudyRouter.use(authenticateSurvey)
+  teacherStudyRouter.get('/attempts/:attemptId',async(req,res,next)=>{
+    try {
+      const result=await readTeacherAttemptStatus(prisma,z.uuid().parse(req.params.attemptId).toLowerCase(),{coordinatorId:req.user!.userId})
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) { commandError(error,res,next) }
+  })
   for (const [operation,path] of [['create','/studies'],['validate','/studies/:studyId/validate'],['activate','/studies/:studyId/activate']] as const) {
     teacherStudyRouter.post(path,async(req,res,next) => {
       const requestId = res.locals.teacherRequestId

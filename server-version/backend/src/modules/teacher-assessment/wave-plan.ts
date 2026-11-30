@@ -3,17 +3,18 @@ import { canonicalHash } from '../assessment-runtime/canonical'
 
 export const cohortCode = z.string().trim().min(1).max(80)
 const instant = z.iso.datetime()
-function chronological(start:string,end:string) {
-  const ms = Date.parse(end)-Date.parse(start)
-  if (ms !== 0) return ms > 0
+export function compareTeacherInstants(left:string,right:string) {
+  const ms = Date.parse(left)-Date.parse(right)
+  if (ms !== 0) return Math.sign(ms)
   // Date only retains milliseconds. ISO fractions may carry database microseconds.
   const fraction = (value:string) => (value.match(/\.(\d+)Z$/)?.[1] ?? '').replace(/0+$/,'')
-  return fraction(end) >= fraction(start)
+  const a=fraction(left), b=fraction(right)
+  return a === b ? 0 : a < b ? -1 : 1
 }
 const cohortSchedule = z.object({
   cohortCode, plannedStart:instant, plannedEnd:instant, actualStart:instant.nullable(), actualEnd:instant.nullable(),
-}).strict().refine(s => chronological(s.plannedStart,s.plannedEnd) &&
-  (s.actualEnd === null || (s.actualStart !== null && chronological(s.actualStart,s.actualEnd))))
+}).strict().refine(s => compareTeacherInstants(s.plannedStart,s.plannedEnd) <= 0 &&
+  (s.actualEnd === null || (s.actualStart !== null && compareTeacherInstants(s.actualStart,s.actualEnd) <= 0)))
 export const cohortPlanSchema = z.array(cohortSchedule).min(1)
   .refine(rows => new Set(rows.map(row => row.cohortCode)).size === rows.length)
 export type CohortPlan = z.infer<typeof cohortPlanSchema>

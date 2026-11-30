@@ -3160,6 +3160,7 @@ model TeacherStudy {
   manifest          TeacherManifest?
   allocationKeyCipher String? @map("allocation_key_cipher")
   cohorts           TeacherAllocationCohort[]
+  starts            TeacherStartCounter?
   approvals         TeacherStudyApproval[]
   withdrawalReceipts TeacherWithdrawalReceipt[]
   commands          TeacherStudyCommand[]
@@ -3213,9 +3214,56 @@ model TeacherEnrollment {
   study                TeacherStudy @relation(fields:[studyId,projectId],references:[id,projectId],onDelete:Restrict,onUpdate:Restrict)
   identity             SurveyParticipant @relation(fields:[existingIdentityRef,projectId],references:[id,projectId],onDelete:Restrict,onUpdate:Restrict)
   assignment           TeacherFormAssignment?
+  attempts             TeacherAttempt[]
+  earlyApprovals       TeacherEarlyWaveApproval[]
+  firstExposureAt      DateTime? @map("first_exposure_at") @db.Timestamptz(6)
   @@unique([id,studyId])
   @@unique([studyId,existingIdentityRef])
   @@map("teacher_enrollments")
+}
+
+model TeacherStartCounter {
+  studyId  String @id @map("study_id") @db.Uuid
+  starts   Int
+  study    TeacherStudy @relation(fields:[studyId],references:[id],onDelete:Restrict,onUpdate:Restrict)
+  @@map("teacher_start_counters")
+}
+
+model TeacherEarlyWaveApproval {
+  enrollmentId String @map("enrollment_id") @db.Uuid
+  wave         String
+  ownerId      String @map("owner_id")
+  reason       String
+  approvedAt   DateTime @map("approved_at") @db.Timestamptz(6)
+  validUntil   DateTime @map("valid_until") @db.Timestamptz(6)
+  revokedAt    DateTime? @map("revoked_at") @db.Timestamptz(6)
+  enrollment   TeacherEnrollment @relation(fields:[enrollmentId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  @@id([enrollmentId,wave])
+  @@map("teacher_early_wave_approvals")
+}
+
+model TeacherAttempt {
+  id              String @id @db.Uuid
+  enrollmentId    String @map("enrollment_id") @db.Uuid
+  studyId         String @map("study_id") @db.Uuid
+  manifestId      String @map("manifest_id") @db.Uuid
+  wave            String
+  formId          String? @map("form_id")
+  formSequenceRow Int? @map("form_sequence_row")
+  orderCondition  String? @map("order_condition")
+  attemptEpoch    Int @default(1) @map("attempt_epoch")
+  revision        Int @default(1)
+  state           String @default("CREATED")
+  reportState     String @default("NOT_READY") @map("report_state")
+  moduleOrder     String[] @map("module_order")
+  windowSnapshot  Json @map("window_snapshot")
+  startedAt       DateTime @map("started_at") @db.Timestamptz(3)
+  submittedAt     DateTime? @map("submitted_at") @db.Timestamptz(3)
+  snapshotHash    String? @map("snapshot_hash")
+  enrollment      TeacherEnrollment @relation(fields:[enrollmentId,studyId],references:[id,studyId],onDelete:Cascade,onUpdate:Restrict)
+  manifest        TeacherManifest @relation(fields:[studyId,manifestId],references:[studyId,id],onDelete:Restrict,onUpdate:Restrict)
+  @@unique([enrollmentId,wave,attemptEpoch])
+  @@map("teacher_attempts")
 }
 
 model TeacherAllocationCohort {
@@ -3295,6 +3343,7 @@ model TeacherManifest {
   createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt         DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
   study             TeacherStudy @relation(fields: [studyId, id], references: [id, reservedManifestId], onDelete: Restrict, onUpdate: Restrict)
+  attempts          TeacherAttempt[]
   @@unique([studyId, id])
   @@map("teacher_manifests")
 }

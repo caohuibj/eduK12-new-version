@@ -24,7 +24,7 @@ type Command = z.infer<typeof context>
 type Scope = { projectId: string; organizationId: string; audiencePolicyHash: string; wavePlanRef: string; authorityRef: string; collectionMode:string; allowsDeclaredAdult:boolean; cohortPlan:unknown }
 
 // The optional project selector only disambiguates an authenticated owner's current scopes.
-async function projectScope(tx: Tx, actor: string, operation: Operation, projectId?: string): Promise<Scope> {
+export async function studyProjectScope(tx: Tx, actor: string, operation: Operation, projectId?: string): Promise<Scope> {
   const permission = operation === 'activate' ? Prisma.sql`s.can_publish` : Prisma.sql`s.can_administer`
   const rows = await tx.$queryRaw<Scope[]>`
     SELECT p.collection_mode AS "collectionMode", s.project_id AS "projectId", s.organization_id AS "organizationId",
@@ -43,7 +43,7 @@ async function projectScope(tx: Tx, actor: string, operation: Operation, project
 }
 
 // Row locks preserve grants against changes. Natural expiry can still occur while another lock is awaited.
-async function assertUnexpired(tx: Tx, scope: Scope, actorId: string, approvalId: string | null) {
+export async function assertStudyScopeUnexpired(tx: Tx, scope: Scope, actorId: string, approvalId: string | null) {
   const [row] = await tx.$queryRaw<{scopeOk:boolean; approvalOk:boolean}[]>`
     SELECT (s.valid_until IS NULL OR s.valid_until>clock_timestamp()) AND (u.expires_at IS NULL OR u.expires_at>clock_timestamp()) AS "scopeOk",
       (${approvalId}::uuid IS NULL OR EXISTS (SELECT 1 FROM teacher_study_approvals a WHERE a.id=${approvalId}::uuid AND (a.valid_until IS NULL OR a.valid_until>clock_timestamp()))) AS "approvalOk"
@@ -63,7 +63,7 @@ export async function runStudyCommand(db: PrismaClient, rawContext: Command, bod
   const storedIdentity = cmd.studyId ? await db.teacherStudy.findFirst({where:{id:cmd.studyId, ownerId:cmd.actorId},select:{projectId:true}}) : null
   if (cmd.studyId && (!storedIdentity || (cmd.projectId && storedIdentity.projectId !== cmd.projectId))) return deny()
   return db.$transaction(async tx => {
-    const scope = await projectScope(tx,cmd.actorId,cmd.operation,storedIdentity?.projectId ?? cmd.projectId)
+    const scope = await studyProjectScope(tx,cmd.actorId,cmd.operation,storedIdentity?.projectId ?? cmd.projectId)
     // PostgreSQL serializes two workers processing the same actor/key, including the first insert.
     const lock = canonicalHash([cmd.actorId, cmd.key])
     await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtextextended(${lock},0))`
@@ -71,7 +71,7 @@ export async function runStudyCommand(db: PrismaClient, rawContext: Command, bod
     const receipt = await tx.teacherStudyCommand.findUnique({where:{actorId_idempotencyKey:{actorId:cmd.actorId,idempotencyKey:cmd.key}}})
     if (receipt) {
       if (receipt.requestHash !== requestHash) fail(409,'IDEMPOTENCY_CONFLICT','同一请求键已用于不同操作')
-      await assertUnexpired(tx,scope,cmd.actorId,null)
+      await assertStudyScopeUnexpired(tx,scope,cmd.actorId,null)
       return receipt.result as Result
     }
     if (cmd.studyId) await tx.$queryRaw`SELECT id FROM teacher_studies WHERE id=${cmd.studyId}::uuid FOR UPDATE`
@@ -113,7 +113,7 @@ export async function runStudyCommand(db: PrismaClient, rawContext: Command, bod
       result = {revision:existing!.revision,data:json(preview)}
     }
     await tx.teacherStudyCommand.create({data:{id:randomUUID(),actorId:cmd.actorId,idempotencyKey:cmd.key,studyId,requestHash,result:json(result)}})
-    await assertUnexpired(tx,scope,cmd.actorId,approvalId)
+    await assertStudyScopeUnexpired(tx,scope,cmd.actorId,approvalId)
     return result
   })
 }

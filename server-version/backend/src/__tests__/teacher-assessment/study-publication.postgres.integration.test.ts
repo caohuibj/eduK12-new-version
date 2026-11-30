@@ -9,7 +9,7 @@ import { createWave } from '../../modules/survey/waves.service'
 import { prepareWave, openWave } from '../../modules/survey/waves.publish'
 import { createLinkedResearchIdentity, hashResearchCredential } from '../../modules/survey/identity.service'
 import { generateToken } from '../../utils/jwt'
-import { catalog, cohortCatalog, schedule, draft, digest } from './publication-fixture'
+import { catalog, cohortCatalog, cohortDraft, schedule, draft, digest } from './publication-fixture'
 
 const url = process.env.TEACHER_STUDY_TEST_DATABASE_URL
 describe.skipIf(!url)('teacher study publication through Survey HTTP and PostgreSQL',() => {
@@ -81,6 +81,19 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     const person=await db.surveyParticipant.findUniqueOrThrow({where:{projectId_researchCode:{projectId,researchCode}}})
     const headers={Cookie:'huisurvey_research_csrf='+csrf,Authorization:'Bearer '+secret,'X-Survey-Research-Code':researchCode}
     return {person,headers,researchCode}
+  }
+  async function enrollVisit(path:string,cohortCode:string|null=null) {
+    const actor=await issuedParticipant()
+    await db.teacherParticipantEligibility.create({data:{id:randomUUID(),projectId,participantId:actor.person.id,cohortCode,evidenceRef:'synthetic-visit',
+      synthetic:true,adultStatus:'ADULT',teachingStatus:'NEW_TEACHER',teachingMonths:6,readsChinese:true,ordinaryK12:true,
+      currentlyTeaching:true,taughtInLastYear:true,verifiedAt:new Date()}})
+    const result=await post(path+'/enroll',{consentAccepted:true,consentVersion:'1.0.0',eligibilityDeclarations:{adult:true,teachingStatus:'NEW_TEACHER'}},randomUUID(),actor.headers)
+    expect(result.status).toBe(201)
+    return {...actor,id:result.data.enrollmentId as string}
+  }
+  async function statusOf(attemptId:string,headers:Record<string,string>) {
+    const res=await fetch(origin+'/attempts/'+attemptId,{headers})
+    return {status:res.status,...await res.json()}
   }
   it('enforces Survey session, CSRF, project scope, strict body and the one MiB limit',async() => {
     for (const [headers,status] of [[{Cookie:'huisurvey_research_csrf='+csrf},401],[{'X-CSRF-Token':'wrong'},403],
@@ -253,7 +266,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
   })
   it('allocates once in each frozen C cohort and retains counts after erasing a participant',async() => {
     const cohorts = [schedule,{...schedule,cohortCode:'west'}]
-    const cDraft = {...draft,scenario:'C' as const}
+    const cDraft = cohortDraft
     const unconfigured = await post('/studies',cDraft)
     expect(unconfigured.data.preflight.blockingErrors.map((e:{code:string}) => e.code)).toContain('COHORT_PLAN_REQUIRED')
     await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:cohorts}})
@@ -313,6 +326,81 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     await db.teacherFormAssignment.delete({where:{enrollmentId:accepted[1].data.enrollmentId}})
     expect((await enroll(2)).error.code).toBe('ALLOCATION_UNAVAILABLE')
     expect(await counters()).toEqual(totals)
+  })
+  it('starts once, restores the original A order and gives the coordinator metadata-only status',async()=>{
+    const {studyId,path}=await activeTeacherStudy()
+    const [one,two]=await Promise.all([enrollVisit(path),enrollVisit(path)])
+    const start='/enrollments/'+one.id+'/attempts', input={wave:'SINGLE',resume:true}, key=randomUUID()
+    expect((await post(start,input)).status).toBe(403)
+    expect((await post(start,input,randomUUID(),two.headers)).status).toBe(403)
+    expect((await post(start,{...input,wave:'T1'},randomUUID(),one.headers)).error.code).toBe('INVALID_WAVE')
+    const starts=await Promise.all([post(start,input,key,one.headers),post(start,input,key,one.headers),post(start,input,randomUUID(),one.headers)])
+    expect(starts.map(r=>r.status)).toEqual([200,200,200])
+    expect(starts[1].data).toEqual(starts[0].data)
+    expect(starts[2].data).toEqual(starts[0].data)
+    const first=starts[0].data
+    expect(first).toMatchObject({wave:'SINGLE',attemptEpoch:1,formId:null,revision:1})
+    expect(first.manifest.moduleBindings.every((b:{itemIds:string[]})=>b.itemIds.length===0)).toBe(true)
+    expect(first.modules.map((m:{state:string})=>m.state)).toEqual(['NOT_REACHED','HUMAN_PENDING'])
+    expect(first.modules.every((m:{nativeAttemptId:unknown;launchContextToken:unknown})=>m.nativeAttemptId===null&&m.launchContextToken===null)).toBe(true)
+    expect((await statusOf(first.attemptId,one.headers)).data.modules).toEqual(first.modules)
+    expect((await statusOf(first.attemptId,{Cookie:cookie})).data).toEqual({attemptId:first.attemptId,state:'CREATED',revision:1,modules:[],reportState:'NOT_READY'})
+    expect((await statusOf(first.attemptId,two.headers)).status).toBe(403)
+    vi.stubEnv('SURVEY_PUBLICATION_ENABLED','false')
+    try {
+      expect((await statusOf(first.attemptId,one.headers)).status).toBe(404)
+      expect((await statusOf(first.attemptId,{Cookie:cookie})).data.modules).toEqual([])
+    } finally { vi.stubEnv('SURVEY_PUBLICATION_ENABLED','true') }
+    const secondPath='/enrollments/'+two.id+'/attempts'
+    await db.teacherStudy.update({where:{id:studyId},data:{status:'CLOSED'}})
+    expect((await post(start,input,key,one.headers)).data).toEqual(first)
+    await db.teacherAttempt.update({where:{id:first.attemptId},data:{state:'PAUSED',revision:{increment:1}}})
+    expect((await post(start,input,key,one.headers)).data).toEqual(first)
+    expect((await post(start,input,randomUUID(),one.headers)).data).toMatchObject({attemptId:first.attemptId,revision:3})
+    expect((await statusOf(first.attemptId,one.headers)).data.state).toBe('IN_PROGRESS')
+    expect((await post(secondPath,input,randomUUID(),two.headers)).error.code).toBe('STUDY_CLOSED')
+    await db.teacherStudy.update({where:{id:studyId},data:{status:'ACTIVE'}})
+    expect((await post(secondPath,input,randomUUID(),two.headers)).status).toBe(200)
+    const rows=await db.teacherAttempt.findMany({where:{studyId},select:{orderCondition:true}})
+    expect(rows.map(r=>r.orderCondition).sort()).toEqual(['A-ORDER1','A-ORDER2'])
+    expect(await db.teacherStartCounter.findUnique({where:{studyId}})).toMatchObject({starts:2})
+    expect((await post('/enrollments/'+one.id+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),one.headers)).status).toBe(202)
+    expect((await post(start,input,key,one.headers)).error.code).toBe('WITHDRAWN')
+    expect((await statusOf(first.attemptId,{Cookie:cookie})).status).toBe(403)
+    expect((await post('/enrollments/'+one.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),one.headers)).status).toBe(202)
+    expect(await db.teacherAttempt.findUnique({where:{id:first.attemptId}})).toBeNull()
+    expect(await db.teacherStartCounter.findUnique({where:{studyId}})).toMatchObject({starts:2})
+  })
+  it('launches only the assigned C form, requires early approval and closes expired resumes',async()=>{
+    const hour=3_600_000, now=Date.now(), at=(hours:number)=>new Date(now+hours*hour).toISOString()
+    const planned={...schedule,plannedStart:at(96),plannedEnd:at(120)}
+    const finished={...schedule,cohortCode:'finished',plannedStart:at(-200),plannedEnd:at(-100),actualStart:at(-200),actualEnd:at(-100)}
+    await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[planned,finished]}})
+    const {studyId,path}=await activeTeacherStudy(cohortDraft)
+    const first=await enrollVisit(path,'east'), past=await enrollVisit(path,'finished')
+    const start='/enrollments/'+first.id+'/attempts', early={wave:'T0',resume:true}
+    expect((await post(start,early,randomUUID(),first.headers)).error.code).toBe('WAVE_NOT_OPEN')
+    expect((await post(start,{...early,reason:'client'},randomUUID(),first.headers)).status).toBe(422)
+    expect((await post(start,{...early,wave:'T1'},randomUUID(),first.headers)).error.code).toBe('WAVE_ANCHOR_PENDING')
+    expect(await db.teacherAttempt.count({where:{studyId}})).toBe(0)
+    await db.teacherEarlyWaveApproval.create({data:{enrollmentId:first.id,wave:'T0',ownerId,reason:'Synthetic early visit',
+      approvedAt:new Date(now-hour),validUntil:new Date(now+hour)}})
+    const ok=await post(start,early,randomUUID(),first.headers)
+    expect(ok.status).toBe(200)
+    expect(ok.data.modules.map((m:{moduleId:string})=>m.moduleId)).toEqual(['C-FORM-'+ok.data.formId,'C-RESOURCES'])
+    expect(JSON.stringify(ok.data.manifest)).not.toContain('C-REVISION')
+    expect(JSON.stringify(ok.data)).not.toContain('Synthetic early visit')
+    expect(JSON.stringify(ok.data)).not.toContain('private-item')
+    expect(await db.teacherAttempt.findUnique({where:{id:ok.data.attemptId}})).toMatchObject({windowSnapshot:{stateAtStart:'EARLY',source:'PLANNED',earlyReason:'Synthetic early visit'}})
+    const later='/enrollments/'+past.id+'/attempts', follow={wave:'T2',resume:true}
+    const response=await post(later,follow,randomUUID(),past.headers)
+    expect(response.status).toBe(200)
+    expect(response.data.modules.map((m:{moduleId:string})=>m.moduleId)).toEqual(['C-FORM-'+response.data.formId,'C-RESOURCES','C-PRACTICE'])
+    const id=response.data.attemptId
+    expect(await db.teacherAttempt.findUnique({where:{id}})).toMatchObject({windowSnapshot:{stateAtStart:'LATE',source:'ACTUAL'}})
+    await expect(db.teacherAttempt.update({where:{id},data:{formId:'invalid'}})).rejects.toThrow()
+    await db.teacherStudy.update({where:{id:studyId},data:{status:'CLOSED'}})
+    expect((await post(later,follow,randomUUID(),past.headers)).error.code).toBe('RESUME_WINDOW_CLOSED')
   })
   it('rolls activation back when its project scope expires while waiting for approval',async() => {
     const created = await post('/studies',draft)
