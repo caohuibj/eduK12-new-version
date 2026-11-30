@@ -11,7 +11,6 @@ import { decodeRunTaskCursor, encodeRunTaskCursor, listAssignedRunTasks } from '
 import { RunResourceAuthorityRegistry, type RunResourceAuthorityAdapter } from '../../modules/assessment-run/resourceAuthority'
 import { canonicalHash } from '../../modules/assessment-runtime/canonical'
 import { createCampusActivity, changeCampusActivityStatus } from '../../modules/campus/activity.service'
-import { allocateCampusActivityParticipants } from '../../modules/campus/activity.allocation'
 import { createCampusActivityRunDraft } from '../../modules/campus/activity.runs'
 import { listCampusTeacherRunTasks } from '../../modules/campus/teacher-tasks'
 import { listMyAssessments } from '../../modules/assessment-policy/inbox.routes'
@@ -197,13 +196,20 @@ suite('Teacher task slot competition (real PostgreSQL)', () => {
     })
     const participants = students.slice(0, 100)
     const extra = students[100]
-    const allocated = await allocateCampusActivityParticipants({
-      actor: ownerPrincipal, organizationId, courseId: activity.id,
-      classUnitIds: [classroom.id],
-      membershipIds: memberships.map((member) => member.id),
-      requestKey: `slot-alloc-${seed}`, expectedVersion: 1,
-    })
-    expect(allocated.selected).toBe(101)
+    // This suite starts from an already allocated cohort. The allocation
+    // command (including educator scope and replay) is covered separately
+    // in campusActivity.postgres.integration.test.ts. Avoid repeating that
+    // unrelated transaction here while retaining real lifecycle, publish,
+    // permission filtering and pagination against PostgreSQL.
+    const selected = memberships.map((member) => Prisma.sql`(
+      ${activity.id}, ${organizationId}, ${member.id}, ${owner.id}
+    )`)
+    const inserted = await db.$executeRaw(Prisma.sql`
+      INSERT INTO "campus_activity_participants"
+        ("course_id", "organization_id", "membership_id", "selected_by_user_id")
+      VALUES ${Prisma.join(selected)}
+    `)
+    expect(inserted).toBe(101)
 
     const run = await createCampusActivityRunDraft({
       actor: ownerPrincipal, organizationId, courseId: activity.id, name: `Slot run ${seed}`,
