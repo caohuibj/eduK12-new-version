@@ -3,7 +3,7 @@ import express, { Router, type RequestHandler, type Request, type Response, type
 import { z } from 'zod'
 import { prisma } from '../../config/database'
 import { authenticateSurvey } from '../../middleware/auth'
-import { publicSurveyFeatureGuard } from '../survey/public-feature-guard'
+import { publicSurveyFeatureGuard, publicSurveyCollectionEnabled } from '../survey/public-feature-guard'
 import { surveyOriginGuard } from '../survey/originGuard'
 import { finalizeTeacherAttempt, readTeacherReceipts } from './attempt-finalize'
 import { submitTeacherModule } from './module-submit'
@@ -13,6 +13,12 @@ import { readTeacherDelivery, saveTeacherNavigation } from './attempt-delivery'
 import { loadPublicationCatalog } from './study-publication'
 import { readTeacherAttemptStatus } from './attempt-status'
 import { lessonId, readDevelopmentSchedule } from './development-appointment'
+import { listRatingSupervision, reopenArtifactRating } from './artifact-rating-reopen'
+import { writeArtifactRating } from './artifact-rating-command'
+import { listArtifactRatingQueue, readArtifactRatingWork, readRaterEvidence } from './artifact-rating-queue'
+import { assignedEvidenceCommand, listEvidenceAssignments } from './assigned-evidence'
+import { decideMentorObservation, listMentorRequests } from './mentor-observation-consent'
+import { selfObservationCommand } from './self-observation-service'
 import { startTeacherAttempt } from './attempt-start'
 import { withdrawTeacherParticipant } from './withdrawal'
 import { enrollTeacherParticipant } from './enrollment'
@@ -183,6 +189,47 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
       res.json({...result,requestId:res.locals.teacherRequestId})
     } catch(error) {commandError(error,res,next)}
   })
+  function observation(operation:'create'|'read'|'seal'|'form'):RequestHandler {
+    return async(req,res,next)=>{
+      try {
+        const target = operation === 'create' || operation === 'form' ? {attemptId:z.uuid().parse(req.params.attemptId).toLowerCase()} :
+          {artifactId:z.uuid().parse(req.params.artifactId).toLowerCase()}
+        const result = await selfObservationCommand(prisma,target,participantIdentity(req),operation,operation === 'form' ? req.query.cursor : req.body,req.get('Idempotency-Key'),deliveryProvider,
+          operation === 'create' || operation === 'seal' ? ifMatch(req.get('If-Match')) : undefined)
+        res.status(operation === 'create' ? 201 : 200).json({...result,requestId:res.locals.teacherRequestId})
+      } catch(error) { commandError(error,res,next) }
+    }
+  }
+  teacherStudyRouter.get('/attempts/:attemptId/modules/C-PRACTICE/self-observation',publicSurveyFeatureGuard,observation('form'))
+  const mentorRequests = '/attempts/:attemptId/mentor-observation-requests'
+  teacherStudyRouter.get(mentorRequests,async(req,res,next)=>{
+    try {
+      const result = await listMentorRequests(prisma,z.uuid().parse(req.params.attemptId).toLowerCase(),participantIdentity(req),
+        deliveryProvider,publicSurveyCollectionEnabled(),req.query.cursor)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
+  })
+  teacherStudyRouter.put(mentorRequests+'/:assignmentId',(req,res,next)=>{
+    if (req.body?.allowObservation===true) {publicSurveyFeatureGuard(req,res,next);return}
+    next()
+  },async(req,res,next)=>{
+    try {
+      const result = await decideMentorObservation(prisma,z.uuid().parse(req.params.attemptId).toLowerCase(),
+        z.uuid().parse(req.params.assignmentId).toLowerCase(),participantIdentity(req),deliveryProvider,req.body,
+        req.get('Idempotency-Key'),publicSurveyCollectionEnabled(),ifMatch(req.get('If-Match')))
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
+  })
+  // Requests with a participant credential always use participant authorization.
+  const participantEvidence:RequestHandler = (req,_res,next)=>{
+    if (req.get('Authorization') !== undefined || req.get('X-Survey-Research-Code') !== undefined) next()
+    else next('route')
+  }
+  const createEvidencePath='/attempts/:attemptId/evidence-artifacts'
+  const evidencePath='/evidence-artifacts/:artifactId'
+  teacherStudyRouter.post(createEvidencePath,participantEvidence,publicSurveyFeatureGuard,observation('create'))
+  teacherStudyRouter.get(evidencePath,participantEvidence,publicSurveyFeatureGuard,observation('read'))
+  teacherStudyRouter.post(evidencePath+'/seal',participantEvidence,publicSurveyFeatureGuard,observation('seal'))
   const navigation=(operation:'practice'|'checkpoint'):RequestHandler=>async(req,res,next)=>{
     try {
       const result=await saveTeacherNavigation(prisma,{attemptId:z.uuid().parse(req.params.attemptId).toLowerCase(),
@@ -202,6 +249,80 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
     } catch (error) { commandError(error,res,next) }
   })
   teacherStudyRouter.use(authenticateSurvey)
+  function staffPrincipal(req:Request) {
+    if (req.get('Authorization') !== undefined || req.get('X-Survey-Research-Code') !== undefined) {
+      throw new StudyCommandError(403,'SCOPE_DENIED','当前身份不能访问此任务')
+    }
+    return {userId:req.user!.userId,tokenVersion:req.user!.tokenVersion,projectId:req.get('X-Survey-Project-Id')}
+  }
+  teacherStudyRouter.get('/rating-queue',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result = await listArtifactRatingQueue(prisma,staffPrincipal(req),req.query.cursor,deliveryProvider)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
+  })
+  teacherStudyRouter.get('/ratings/:ratingId/work',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result = await readArtifactRatingWork(prisma,staffPrincipal(req),z.uuid().parse(req.params.ratingId).toLowerCase(),deliveryProvider)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
+  })
+  function assignedRating(operation:'draft'|'submit'):RequestHandler {
+    return async(req,res,next)=>{
+      try {
+        const result=await writeArtifactRating(prisma,staffPrincipal(req),z.uuid().parse(req.params.ratingId).toLowerCase(),operation,
+          req.body,req.get('Idempotency-Key'),deliveryProvider,ifMatch(req.get('If-Match')))
+        res.json({...result,requestId:res.locals.teacherRequestId})
+      } catch(error) {commandError(error,res,next)}
+    }
+  }
+  teacherStudyRouter.get('/rating-supervision',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try{
+      const result=await listRatingSupervision(prisma,staffPrincipal(req),req.query.cursor)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    }catch(error){commandError(error,res,next)}
+  })
+  teacherStudyRouter.post('/ratings/:ratingId/reopen',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try{
+      const result=await reopenArtifactRating(prisma,staffPrincipal(req),z.uuid().parse(req.params.ratingId).toLowerCase(),
+        req.body,req.get('Idempotency-Key'),ifMatch(req.get('If-Match')))
+      res.status(201).json({...result,requestId:res.locals.teacherRequestId})
+    }catch(error){commandError(error,res,next)}
+  })
+  teacherStudyRouter.put('/ratings/:ratingId/draft',publicSurveyFeatureGuard,assignedRating('draft'))
+  teacherStudyRouter.post('/ratings/:ratingId/submit',publicSurveyFeatureGuard,assignedRating('submit'))
+  teacherStudyRouter.get('/evidence-assignments',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result=await listEvidenceAssignments(prisma,staffPrincipal(req),req.query.cursor,deliveryProvider)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
+  })
+  function assignedEvidence(operation:'form'|'create'|'read'|'seal'):RequestHandler {
+    return async(req,res,next)=>{
+      try {
+        const account=staffPrincipal(req)
+        const id=(name:string)=>z.uuid().parse(req.params[name]).toLowerCase()
+        const action=operation==='form'?{operation,assignmentId:id('assignmentId')}:
+          operation==='create'?{operation,attemptId:id('attemptId')}:{operation,artifactId:id('artifactId')}
+        const authorCommand=()=>assignedEvidenceCommand(prisma,account,
+          action,req.body,deliveryProvider,req.get('Idempotency-Key'),operation==='create'||operation==='seal'?ifMatch(req.get('If-Match')):undefined)
+        let result
+        if (action.operation==='read') {
+          const view=z.enum(['author','rating']).optional().parse(req.query.view)
+          // A reviewer following a queue source never receives administration notes, even when they also hosted it.
+          result=view==='author' ? await authorCommand() : await readRaterEvidence(prisma,account,action.artifactId,deliveryProvider).catch(error=>{
+            if (view===undefined && error instanceof StudyCommandError && error.status===403) return authorCommand()
+            throw error
+          })
+        } else result=await authorCommand()
+        res.status(operation==='create'?201:200).json({...result,requestId:res.locals.teacherRequestId})
+      } catch(error) {commandError(error,res,next)}
+    }
+  }
+  teacherStudyRouter.get('/evidence-assignments/:assignmentId',publicSurveyFeatureGuard,assignedEvidence('form'))
+  teacherStudyRouter.post(createEvidencePath,publicSurveyFeatureGuard,assignedEvidence('create'))
+  teacherStudyRouter.get(evidencePath,publicSurveyFeatureGuard,assignedEvidence('read'))
+  teacherStudyRouter.post(evidencePath+'/seal',publicSurveyFeatureGuard,assignedEvidence('seal'))
   teacherStudyRouter.get('/attempts/:attemptId',async(req,res,next)=>{
     try {
       const result=await readTeacherAttemptStatus(prisma,z.uuid().parse(req.params.attemptId).toLowerCase(),{coordinatorId:req.user!.userId})

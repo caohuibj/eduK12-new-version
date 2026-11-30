@@ -18,7 +18,7 @@ const conflict=(code:string,message:string):never=>{throw new StudyCommandError(
 const checkpointDeadline=z.object({resumeUntil:z.string().nullable()})
 const json=(value:unknown):Prisma.InputJsonValue=>JSON.parse(JSON.stringify(value))
 const commandInput=actorProof.extend({key:z.uuid(),enrollmentId:z.uuid()})
-async function databaseTime(tx:Prisma.TransactionClient) {
+export async function databaseTime(tx:Prisma.TransactionClient) {
   const [row]=await tx.$queryRaw<{at:string}[]>`SELECT to_char(clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS at`
   return row.at
 }

@@ -80,7 +80,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     vi.unstubAllEnvs()
   })
   it.skipIf(!fixtureOwner)('locks the observed authority version while the runtime cannot provision or rewrite grants',async()=>{
-    for (const table of ['teacher_project_scopes','teacher_study_approvals','teacher_participant_eligibility','teacher_early_wave_approvals']) {
+    for (const table of ['teacher_project_scopes','teacher_study_approvals','teacher_participant_eligibility','teacher_early_wave_approvals','teacher_artifact_rating_assignments','teacher_artifact_rating_supervisors']) {
       const [row]=await runtime.$queryRaw<{readable:boolean;writable:boolean}[]>`SELECT has_table_privilege(${table},'SELECT') AS readable,
         (has_any_column_privilege(${table},'UPDATE') OR has_any_column_privilege(${table},'INSERT')
          OR has_table_privilege(${table},'DELETE,TRUNCATE,TRIGGER')) AS writable`
@@ -100,6 +100,14 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     const [stale]=await runtime.$queryRaw<{ok:boolean}[]>`SELECT public.teacher_lock_authority_row('public.teacher_project_scopes',${previous.tid}::tid,${previous.version}::xid) AS ok`
     expect(stale.ok).toBe(false)
   })
+  async function waitForWaiter(tx:import('@prisma/client').Prisma.TransactionClient,pid:number) {
+    for (let i=0;i<100;i++) {
+      const [state]=await tx.$queryRaw<{waiting:boolean}[]>`SELECT EXISTS(SELECT 1 FROM pg_stat_activity a WHERE ${pid}::int=ANY(pg_blocking_pids(a.pid))) AS waiting`
+      if (state.waiting) return
+      await new Promise(resolve=>setTimeout(resolve,10))
+    }
+    throw new Error('Synthetic staff request did not reach the expected database lock')
+  }
   async function post(path:string,body:unknown,key:string=randomUUID(),headers:Record<string,string>={},method='POST') {
     const result = await fetch(origin+path,{method,headers:{'Content-Type':'application/json',Cookie:cookie,
       'X-CSRF-Token':csrf,'Idempotency-Key':key,'X-Survey-Project-Id':projectId,...headers},body:JSON.stringify(body)})
@@ -946,6 +954,750 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(await db.situationalRawSubmission.findUnique({where:{attemptId:child}})).toBeNull()
     } finally {release=undefined}
   },90000)
+
+  async function staffAuthor() {
+    const user=await db.user.create({data:{username:'synthetic-author-'+randomUUID(),accountDomain:'SURVEY',passwordHash:'synthetic-only'}})
+    const login='r'+randomUUID().replace(/-/g,'').slice(0,18)
+    await db.surveyAccount.create({data:{userId:user.id,loginName:login,normalizedLogin:login}})
+    await db.surveyResearcherGrant.create({data:{userId:user.id,status:'ACTIVE',grantedBy:ownerId}})
+    await db.surveyMfaCredential.create({data:{userId:user.id,enabled:true,secretCipher:'synthetic-only'}})
+    function session(tokenVersion:number) {
+      const token=generateToken({userId:user.id,username:user.username,role:user.role,accountDomain:'SURVEY',tokenVersion,mfaVerifiedAt:Math.floor(Date.now()/1000)})
+      return {Cookie:'huisurvey_research_session='+token+'; huisurvey_research_csrf='+csrf}
+    }
+    return {id:user.id,headers:session(user.tokenVersion),session}
+  }
+
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT || !fixtureOwner).each(['A','C'] as const)(
+    'binds external evidence authors to their own assigned work in scenario %s',async scenario=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,scenario),delivery:loadPracticeCatalog(root,scenario)}
+      const host=scenario==='A',modules=host?['A-INTERVIEW','A-MICROTEACH']:['C-PRACTICE']
+      const date=(days:number)=>new Date(Date.now()-days*86400000).toISOString()
+      if (!host) await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[{...schedule,plannedStart:date(22),plannedEnd:date(21),actualStart:date(22),actualEnd:date(21)}]}})
+      const {path,studyId}=await activeTeacherStudy({...draft,scenario,selectedModules:[...new Set([...release.publication.required,...modules])]})
+      const person=await enrollVisit(path,host?null:'east'),other=await enrollVisit(path,host?null:'east')
+      const begin=(actor:typeof person)=>post('/enrollments/'+actor.id+'/attempts',{wave:host?'SINGLE':'T2',resume:true},randomUUID(),actor.headers)
+      const visit=await begin(person),wrong=await begin(other)
+      expect(visit.status).toBe(200)
+      const attemptId=visit.data.attemptId, endpoint='/attempts/'+attemptId+'/evidence-artifacts'
+      const author=await staffAuthor(),peer=await staffAuthor()
+      const get=async(url:string,headers:Record<string,string>)=>{
+        const result=await fetch(origin+url,{headers})
+        return {status:result.status,...await result.json()}
+      }
+      for (const itemId of host?['A-I01','A-T01']:['C-PRACTICE-OBSERVER']) {
+        const material=release.delivery.humanMaterials!.find(m=>m.itemId===itemId)!
+        const unit=randomUUID()
+        const assignment={id:randomUUID(),teacherAttemptId:attemptId,actorUserId:author.id,itemId,sourceType:material.sourceType,
+          observationUnitId:unit,seat:host?'HOST':'FIRST_OBSERVER',contentHash:material.contentHash,
+          authorityRef:'synthetic independent assignment',validFrom:date(1),validUntil:date(-1)}
+        await expect(runtime.teacherEvidenceAuthorAssignment.create({data:assignment})).rejects.toThrow()
+        await db.teacherEvidenceAuthorAssignment.create({data:assignment})
+        const inbox=await get('/evidence-assignments',author.headers)
+        expect(inbox.data).toEqual({items:[{assignmentId:assignment.id,itemId,sourceType:material.sourceType}],nextCursor:null})
+        expect((await get('/evidence-assignments',peer.headers)).data.items).toEqual([])
+        const form='/evidence-assignments/'+assignment.id
+        expect((await get(form,{Cookie:cookie})).status).toBe(403)
+        expect((await get(form,peer.headers)).status).toBe(403)
+        expect((await get(form,{...author.headers,Authorization:person.headers.Authorization})).status).toBe(403)
+        expect((await get(form,{...author.headers,'X-Survey-Project-Id':randomUUID()})).status).toBe(403)
+        const screen=await get(form,author.headers)
+        expect(screen.status,screen.error?.code).toBe(200)
+        expect(screen.data).toMatchObject({attemptId,assignmentId:assignment.id,itemId,observationUnitId:unit,observation:null})
+        expect(Object.keys(screen.data)).not.toContain('participantPseudonym')
+        if (host) expect(Object.keys(screen.data.material)).not.toContain('rubric')
+        const fields=host ? screen.data.material.fields.map((fieldId:string)=>({fieldId,text:'Synthetic host record'})) :
+          [{fieldId:'lessonPseudonym',text:'Synthetic lesson'},{fieldId:'context',text:'Synthetic classroom'},
+            ...screen.data.dimensions.map((d:{fields:{opportunityStatus:string}})=>({fieldId:d.fields.opportunityStatus,text:'NOT_OBSERVABLE'}))]
+        const body={itemId,sourceType:material.sourceType,observationUnitId:unit,observedAt:date(1),durationMinutes:15,expectedRevision:0,fields}
+        expect((await post(endpoint,body,randomUUID(),person.headers)).status).toBe(403)
+        expect((await post('/attempts/'+wrong.data.attemptId+'/evidence-artifacts',body,randomUUID(),author.headers)).status).toBe(403)
+        expect((await post(endpoint,{...body,observationUnitId:randomUUID()},randomUUID(),author.headers)).status).toBe(403)
+        expect((await post(endpoint,{...body,fields:[{fieldId:'private-extra',text:'synthetic'}]},randomUUID(),author.headers)).status).toBe(422)
+        const key=randomUUID()
+        const [first,retry]=await Promise.all([post(endpoint,body,key,author.headers),post(endpoint,body,key,author.headers)])
+        expect(first.status,first.error?.code).toBe(201)
+        expect(first.data).toEqual(retry.data)
+        if (itemId==='A-I01') {
+          const coordinatorSeat={...assignment,id:randomUUID(),actorUserId:ownerId,observationUnitId:randomUUID()}
+          await db.teacherEvidenceAuthorAssignment.create({data:coordinatorSeat})
+          const existing=await db.teacherStudyCommand.findFirstOrThrow({where:{actorId:ownerId,studyId}})
+          const {canonicalHash}=await import('../../modules/assessment-runtime/canonical')
+          let command:ReturnType<typeof post>|undefined
+          try {
+            await db.$transaction(async tx=>{
+              const digest=canonicalHash([ownerId,existing.idempotencyKey])
+              const [blocker]=await tx.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid FROM pg_advisory_xact_lock(hashtextextended(${digest},0))`
+              command=post(endpoint,{...body,observationUnitId:coordinatorSeat.observationUnitId},existing.idempotencyKey)
+              await waitForWaiter(tx,blocker.pid)
+              await tx.$queryRaw`SELECT id FROM teacher_studies WHERE id=${studyId}::uuid FOR UPDATE NOWAIT`
+            })
+          } finally { if (command) expect((await command).error.code).toBe('IDEMPOTENCY_CONFLICT') }
+        }
+        const record='/evidence-artifacts/'+first.data.artifactId
+        expect((await get(record,person.headers)).status).toBe(403)
+        expect((await get(record,{Cookie:cookie})).status).toBe(403)
+        if (!host) {
+          const otherSeat={...assignment,id:randomUUID(),seat:'SECOND_OBSERVER',actorUserId:peer.id}
+          await expect(db.teacherEvidenceAuthorAssignment.create({data:{...otherSeat,actorUserId:author.id}})).rejects.toThrow()
+          await db.teacherEvidenceAuthorAssignment.create({data:otherSeat})
+          expect((await get('/evidence-assignments/'+otherSeat.id,peer.headers)).data.observation).toBeNull()
+          expect((await get(record,peer.headers)).status).toBe(403)
+          const second=await post(endpoint,{...body,fields:fields.map((f:{fieldId:string;text:string})=>f.fieldId==='context'?{...f,text:'Different synthetic observation'}:f)},randomUUID(),peer.headers)
+          expect(second.status).toBe(201)
+          expect(second.data.artifactId).not.toBe(first.data.artifactId)
+          expect((await get('/evidence-artifacts/'+second.data.artifactId,author.headers)).status).toBe(403)
+        }
+        const ending={expectedRevision:1,faithfulAndDeidentified:true}
+        expect((await post(record+'/seal',ending,randomUUID(),peer.headers)).status).toBe(403)
+        const sealed=await post(record+'/seal',ending,randomUUID(),author.headers)
+        expect(sealed.data).toMatchObject({revision:2,state:'SEALED',sourceHash:first.data.sourceHash})
+        expect((await get(record,author.headers)).data).toEqual(sealed.data)
+        const stored=await db.teacherEvidenceArtifact.findUniqueOrThrow({where:{id:first.data.artifactId}})
+        expect(stored.authorAssignmentId).toBe(assignment.id)
+        expect(stored.payloadCipher).not.toContain('Synthetic')
+        expect(await db.teacherStudyCommand.count({where:{evidenceArtifactId:stored.id}})).toBe(2)
+        if (itemId==='C-PRACTICE-OBSERVER') {
+          let oldSession:ReturnType<typeof get>|undefined
+          try {
+            await db.$transaction(async tx=>{
+              const [blocker]=await tx.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid FROM survey_participants WHERE id=${person.person.id} FOR UPDATE`
+              oldSession=get(record,author.headers)
+              await waitForWaiter(tx,blocker.pid)
+              const rotated=await tx.user.update({where:{id:author.id},data:{tokenVersion:{increment:1}}})
+              author.headers=author.session(rotated.tokenVersion)
+            })
+          } finally { if(oldSession) expect((await oldSession).status).toBe(403) }
+          // A genuinely renewed session can access its record until the underlying assignment is revoked.
+          expect((await get(record,author.headers)).status).toBe(200)
+        }
+        await db.teacherEvidenceAuthorAssignment.update({where:{id:assignment.id},data:{revokedAt:new Date()}})
+        expect((await get(record,author.headers)).status).toBe(403)
+        expect((await post(endpoint,body,key,author.headers)).status).toBe(403)
+        expect((await get(form,author.headers)).status).toBe(403)
+        expect((await get('/evidence-assignments',author.headers)).data.items).toEqual([])
+      }
+      expect(await db.teacherModuleReceipt.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+      const deleted=await post('/enrollments/'+person.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:1},randomUUID(),person.headers)
+      expect(deleted.status,deleted.error?.code).toBe(202)
+      expect(await db.teacherEvidenceAuthorAssignment.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+      expect(await db.teacherEvidenceArtifact.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+      expect(await db.teacherStudyCommand.count({where:{studyId,actorId:{in:[author.id,peer.id]}}})).toBe(0)
+    } finally { release=undefined }
+  },90000)
+
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('shows each assigned reviewer only the blind sealed A work and its scorable fields',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'A'),delivery:loadPracticeCatalog(root,'A')}
+      const date=(days:number)=>new Date(Date.now()-days*86400000).toISOString()
+      const {path}=await activeTeacherStudy({...draft,scenario:'A',selectedModules:[...new Set([...release.publication.required,'A-INTERVIEW','A-MICROTEACH'])]})
+      const person=await enrollVisit(path)
+      const started=await post('/enrollments/'+person.id+'/attempts',{wave:'SINGLE',resume:true},randomUUID(),person.headers)
+      const attemptId=started.data.attemptId,writePath='/attempts/'+attemptId+'/evidence-artifacts'
+      const author=await staffAuthor(),first=await staffAuthor(),second=await staffAuthor(),third=await staffAuthor()
+      const ratingIds:string[]=[],resultIds:string[]=[]
+      const get=async(url:string,headers:Record<string,string>)=>{
+        const res=await fetch(origin+url,{headers})
+        return {status:res.status,...await res.json()}
+      }
+      expect((await get('/rating-queue',{Cookie:cookie})).status).toBe(403)
+      for (const itemId of ['A-I01','A-T01']) {
+        const material=release.delivery.humanMaterials!.find(m=>m.itemId===itemId)!
+        const unit=randomUUID(),authId=randomUUID()
+        await db.teacherEvidenceAuthorAssignment.create({data:{id:authId,teacherAttemptId:attemptId,actorUserId:author.id,itemId,sourceType:material.sourceType,
+          observationUnitId:unit,seat:'HOST',contentHash:material.contentHash,authorityRef:'Synthetic host',validFrom:date(1),validUntil:date(-1)}})
+        const form=await get('/evidence-assignments/'+authId,author.headers)
+        const fields=form.data.material.fields.map((fieldId:string)=>({fieldId,text:fieldId==='administrationNotes'?'PRIVATE ADMIN NOTE':'Synthetic '+fieldId+' 📚'}))
+        const written=await post(writePath,{itemId,sourceType:material.sourceType,observationUnitId:unit,
+          observedAt:date(1),durationMinutes:15,expectedRevision:0,fields},randomUUID(),author.headers)
+        const id=written.data.artifactId,record='/evidence-artifacts/'+id
+        const base={artifactId:id,authorityRef:'Synthetic reviewer',validFrom:date(1),validUntil:date(-1),sourceHash:written.data.sourceHash}
+        const seat1={...base,id:randomUUID(),actorUserId:first.id,seat:'FIRST'},seat2={...base,id:randomUUID(),actorUserId:second.id,seat:'SECOND'}
+        await expect(db.teacherArtifactRatingAssignment.create({data:seat1})).rejects.toThrow()
+        expect((await post(record+'/seal',{expectedRevision:1,faithfulAndDeidentified:true},randomUUID(),author.headers)).status).toBe(200)
+        await expect(runtime.teacherArtifactRatingAssignment.create({data:seat1})).rejects.toThrow()
+        await expect(db.teacherArtifactRatingAssignment.create({data:{...seat2,actorUserId:author.id}})).rejects.toThrow()
+        if(itemId==='A-T01') await expect(db.teacherArtifactRatingAssignment.create({data:{...seat1,actorUserId:author.id}})).rejects.toThrow()
+        await expect(db.teacherArtifactRatingAssignment.create({data:{...seat1,sourceHash:'f'.repeat(64)}})).rejects.toThrow()
+        if (itemId==='A-I01') {
+          const hostFirst={...seat1,id:randomUUID(),actorUserId:author.id}
+          const issuer=new PrismaClient({datasources:{db:{url:fixtureOwner??url}}})
+          try {
+            await issuer.$transaction(async issuing=>{
+              const [writer]=await issuing.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid`
+              let assigning:Promise<unknown>|undefined
+              try {
+                await db.$transaction(async tx=>{
+                  const [blocker]=await tx.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid FROM survey_participants WHERE id=${person.person.id} FOR UPDATE`
+                  assigning=issuing.teacherArtifactRatingAssignment.create({data:hostFirst}).then(r=>r)
+                  // Poll the already-connected provisioning backend directly. A new backend can be absent from a cached pg_stat_activity snapshot.
+                  let waiting=false
+                  for(let i=0;i<100 && !waiting;i++){
+                    const [state]=await tx.$queryRaw<{waiting:boolean}[]>`SELECT ${blocker.pid}::int=ANY(pg_blocking_pids(${writer.pid}::int)) AS waiting`
+                    waiting=state.waiting
+                    if(!waiting) await new Promise(resolve=>setTimeout(resolve,10))
+                  }
+                  expect(waiting).toBe(true)
+                  await tx.$queryRaw`SELECT id FROM teacher_evidence_artifacts WHERE id=${id}::uuid FOR UPDATE NOWAIT`
+                })
+              } finally {if(assigning) await assigning}
+            })
+          } finally {await issuer.$disconnect()}
+          const hostWork=await get('/ratings/'+hostFirst.id+'/work',author.headers)
+          expect(hostWork.status).toBe(200)
+          expect(Object.keys(hostWork.data.sources[0].fields)).not.toContain('administrationNotes')
+          const dual=await get(record,author.headers)
+          expect(dual.data.fields.some((f:{fieldId:string})=>f.fieldId==='administrationNotes')).toBe(false)
+          expect((await get(record+'?view=rating',author.headers)).data).toEqual(dual.data)
+          expect((await get(record+'?view=author',author.headers)).data.fields).toEqual(fields)
+          await db.teacherArtifactRatingAssignment.update({where:{id:hostFirst.id},data:{revokedAt:new Date()}})
+          expect((await get(record+'?view=rating',author.headers)).status).toBe(403)
+        }
+        await db.teacherArtifactRatingAssignment.create({data:seat1})
+        await expect(db.teacherArtifactRatingAssignment.create({data:{...seat2,actorUserId:first.id}})).rejects.toThrow()
+        await db.teacherArtifactRatingAssignment.create({data:seat2})
+        const judge={...base,id:randomUUID(),actorUserId:third.id,seat:'ADJUDICATOR'},judgePath='/ratings/'+judge.id+'/work'
+        await expect(db.teacherArtifactRatingAssignment.create({data:{...judge,actorUserId:first.id}})).rejects.toThrow()
+        await db.teacherArtifactRatingAssignment.create({data:judge})
+        expect((await get(judgePath,third.headers)).status).toBe(403)
+        const inbox=await get('/rating-queue',first.headers)
+        expect(inbox.status,inbox.error?.code).toBe(200)
+        expect(inbox.data.items).toHaveLength(1)
+        const own=inbox.data.items[0]
+        expect(own).toEqual({ratingId:seat1.id,itemId,assignmentRole:'FIRST',evidenceSourceRefs:[id],taskTitle:expect.any(String),rubricVersion:'1.0.0',responseSnapshotHash:expect.stringMatching(/^[0-9a-f]{64}$/)})
+        const work='/ratings/'+seat1.id+'/work'
+        expect((await get(work,second.headers)).status).toBe(403)
+        expect((await get(work,{Cookie:cookie})).status).toBe(403)
+        expect((await get(work,{...first.headers,'X-Survey-Project-Id':randomUUID()})).status).toBe(403)
+        expect((await get(work,person.headers)).status).toBe(401)
+        expect((await get(work,{...first.headers,Authorization:person.headers.Authorization})).status).toBe(403)
+        const detail=await get(work,first.headers)
+        expect(detail.data.material.rubric).toHaveLength(itemId==='A-I01'?3:4)
+        const visible=fields.filter((f:{fieldId:string})=>f.fieldId!=='administrationNotes')
+        expect(detail.data.sources[0].fields).toEqual(Object.fromEntries(visible.map((f:{fieldId:string;text:string})=>[f.fieldId,f.text])))
+        const serialized=JSON.stringify(detail.data)
+        for(const privateValue of [person.person.id,attemptId,authId,seat2.id,unit,author.id,'PRIVATE ADMIN NOTE','administrationNotes','participantPseudonym']) {
+          expect(serialized.includes(privateValue)).toBe(false)
+        }
+        const independent=await get('/ratings/'+seat2.id+'/work',second.headers)
+        expect(independent.data.item.responseSnapshotHash).toBe(own.responseSnapshotHash)
+        expect((await get(record,first.headers)).data.fields).toEqual(visible)
+        expect((await post(record+'/seal',{expectedRevision:2,faithfulAndDeidentified:true},randomUUID(),first.headers)).status).toBe(403)
+        const dimIds:string[]=detail.data.material.rubric.map((d:{dimensionId:string})=>d.dimensionId)
+        const source=detail.data.sources[0],fieldId=visible[0].fieldId,quote=visible[0].text
+        const span={sourceKind:'EVIDENCE_ARTIFACT',sourceRef:source.sourceRef,fieldId,start:0,end:quote.length,quote}
+        const summary='Synthetic reviewer independently recorded literal evidence in the observed work.'
+        const draftFor=(scores:number[],revision=1)=>({dimensionScores:Object.fromEntries(dimIds.map((d,i)=>[d,scores[i]])),
+          evidenceSpans:[span],comment:summary,responseSnapshotHash:own.responseSnapshotHash,revision})
+        const firstScores=dimIds.map((_,i)=>itemId==='A-I01'?2:[3,1,2,2][i])
+        const secondScores=dimIds.map((_,i)=>itemId==='A-I01'?2:[1,3,2,2][i])
+        const save=(seat:string,body:unknown,headers:Record<string,string>,key=randomUUID())=>post('/ratings/'+seat+'/draft',body,key,headers,'PUT')
+        const submit=(seat:string,rev:number,headers:Record<string,string>,key=randomUUID())=>post('/ratings/'+seat+'/submit',{expectedRevision:rev},key,headers)
+        expect((await save(seat1.id,draftFor(firstScores),second.headers)).status).toBe(403)
+        expect((await submit(seat1.id,1,first.headers)).status).toBe(422)
+        expect((await save(seat1.id,{...draftFor(firstScores),responseSnapshotHash:'e'.repeat(64)},first.headers)).error.code).toBe('SNAPSHOT_CONFLICT')
+        expect((await save(seat1.id,{...draftFor(firstScores),evidenceSpans:[{...span,sourceRef:randomUUID()}]},first.headers)).status).toBe(422)
+        expect((await save(seat1.id,{...draftFor(firstScores),evidenceSpans:[{...span,end:span.end-1}]},first.headers)).status).toBe(422)
+        const one={...draftFor(firstScores),dimensionScores:{[dimIds[0]]:firstScores[0]}}
+        const key=randomUUID()
+        const draftPair=await Promise.all([save(seat1.id,one,first.headers,key),save(seat1.id,one,first.headers,key)])
+        expect(draftPair.map(r=>r.status)).toEqual([200,200])
+        expect(draftPair[0].data).toEqual({ratingId:seat1.id,revision:2,state:'DRAFT'})
+        expect(draftPair[1].data).toEqual(draftPair[0].data)
+        expect((await submit(seat1.id,2,first.headers)).status).toBe(422)
+        expect((await save(seat1.id,draftFor(firstScores),first.headers)).error.code).toBe('REVISION_CONFLICT')
+        expect((await save(seat1.id,{...one,comment:'Different synthetic summary'},first.headers,key)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+        expect((await get(work,first.headers)).data.ownRating.dimensions[dimIds[0]].evidenceSpans).toEqual([span])
+        expect((await get('/ratings/'+seat2.id+'/work',second.headers)).data.ownRating.dimensions).toEqual({})
+        const remaining=draftFor(firstScores,2)
+        delete remaining.dimensionScores[dimIds[0]]
+        expect((await save(seat1.id,remaining,first.headers)).data.revision).toBe(3)
+        expect((await submit(seat1.id,3,first.headers)).data).toEqual({ratingId:seat1.id,revision:4,state:'RATING_PENDING'})
+        expect((await save(seat1.id,draftFor(firstScores,4),first.headers)).error.code).toBe('STAGE_LOCKED')
+        const sealed=await db.teacherArtifactRating.findUniqueOrThrow({where:{id:seat1.id}})
+        expect(sealed.marksCipher.includes(summary)).toBe(false)
+        await expect(db.teacherArtifactRating.update({where:{id:sealed.id},data:{revision:{increment:1}}})).rejects.toThrow()
+        expect((await get(judgePath,third.headers)).status).toBe(403)
+        expect((await save(judge.id,draftFor(secondScores),third.headers)).status).toBe(403)
+        expect((await save(seat2.id,draftFor(secondScores),second.headers)).data.revision).toBe(2)
+        const finishKey=randomUUID()
+        const finished=await submit(seat2.id,2,second.headers,finishKey)
+        const phase=itemId==='A-I01'?'FINAL':'ADJUDICATION_PENDING'
+        expect(finished.data).toEqual({ratingId:seat2.id,revision:3,state:phase})
+        expect((await submit(seat2.id,2,second.headers,finishKey)).data).toEqual(finished.data)
+        const results=await db.teacherArtifactRatingResult.findMany({where:{artifactId:id},orderBy:{computedAt:'asc'}})
+        expect(results.map(r=>r.state)).toEqual(['RATING_PENDING',phase])
+        const {decryptField}=await import('../../utils/encryption')
+        const scored=decryptField<{facts:{earned:number|null;meanAbsoluteDifference:number;adjudicationRequired:boolean}}>(results[1].factsCipher)
+        expect(scored.facts.earned).toBe(itemId==='A-I01'?6:null)
+        expect(scored.facts.adjudicationRequired).toBe(itemId==='A-T01')
+        expect(scored.facts.meanAbsoluteDifference).toBe(itemId==='A-I01'?0:1)
+        const arbitration=await get(judgePath,third.headers)
+        if (phase==='ADJUDICATION_PENDING') {
+          expect(arbitration.status).toBe(200)
+          expect((await get('/rating-queue',third.headers)).data.items.map((r:{assignmentRole:string})=>r.assignmentRole)).toEqual(['ADJUDICATOR'])
+          const reasons=arbitration.data.independentReviews
+          expect(reasons).toHaveLength(2)
+          for (const reason of reasons) {
+            expect(Object.keys(reason).sort()).toEqual(['dimensions','evidenceSummary'])
+            expect(reason.evidenceSummary).toBe(summary)
+            for (const id of dimIds) expect(reason.dimensions[id]).toEqual({comment:summary,evidenceSpans:[span],nullReason:null})
+          }
+          for(const ref of [first.id,second.id,seat1.id,seat2.id,author.id,person.person.id,unit]) expect(JSON.stringify(reasons).includes(ref)).toBe(false)
+          expect((await get(work,first.headers)).data.independentReviews).toBeUndefined()
+          expect((await save(judge.id,draftFor(dimIds.map(()=>1)),second.headers)).status).toBe(403)
+          const ruling={...draftFor(dimIds.map(()=>1)),comment:'The independent adjudicator evaluated all dimensions against the sealed evidence.'}
+          expect((await save(judge.id,ruling,third.headers)).data.revision).toBe(2)
+          expect((await submit(judge.id,2,third.headers)).data).toEqual({ratingId:judge.id,revision:3,state:'FINAL'})
+          const final=await db.teacherArtifactRatingResult.findFirstOrThrow({where:{artifactId:id,state:'FINAL'}})
+          const result=decryptField<{inputs:unknown[];facts:{earned:number;final:number[];adjudicated:boolean}}>(final.factsCipher)
+          expect(result.inputs).toHaveLength(3)
+          expect(result.facts).toMatchObject({earned:4,final:[1,1,1,1],adjudicated:true})
+          ratingIds.push(judge.id);resultIds.push(final.id)
+        } else {
+          expect(arbitration.status).toBe(403)
+          expect((await save(judge.id,draftFor(firstScores),third.headers)).status).toBe(403)
+        }
+        ratingIds.push(seat1.id,seat2.id)
+        resultIds.push(...results.map(r=>r.id))
+        if (itemId==='A-T01') {
+          let queued:ReturnType<typeof get>|undefined
+          try {
+            await db.$transaction(async tx=>{
+              const [blocker]=await tx.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid FROM survey_participants WHERE id=${person.person.id} FOR UPDATE`
+              queued=get(work,first.headers)
+              await waitForWaiter(tx,blocker.pid)
+              const rotated=await tx.user.update({where:{id:first.id},data:{tokenVersion:{increment:1}}})
+              first.headers=first.session(rotated.tokenVersion)
+            })
+          } finally {if(queued) expect((await queued).status).toBe(403)}
+          expect((await get(work,first.headers)).status).toBe(200)
+        }
+        await db.teacherArtifactRatingAssignment.update({where:{id:seat1.id},data:{revokedAt:new Date()}})
+        expect((await get(work,first.headers)).status).toBe(403)
+        expect((await get(record,first.headers)).status).toBe(403)
+        expect((await get('/rating-queue?cursor='+seat1.id,first.headers)).status).toBe(403)
+        expect((await get(record,second.headers)).status).toBe(200)
+      }
+      expect((await post('/enrollments/'+person.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:1},randomUUID(),person.headers)).status).toBe(202)
+      expect(await db.teacherArtifactRatingAssignment.count({where:{actorUserId:second.id}})).toBe(0)
+      expect(await db.teacherArtifactRating.count({where:{id:{in:ratingIds}}})).toBe(0)
+      expect(await db.teacherArtifactRatingResult.count({where:{id:{in:resultIds}}})).toBe(0)
+      expect((await get('/rating-queue',second.headers)).status).toBe(403)
+    } finally {release=undefined}
+  },90000)
+
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('serializes simultaneous rating submissions and distinguishes a justified zero from an empty interview',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'A'),delivery:loadPracticeCatalog(root,'A')}
+      const {path}=await activeTeacherStudy({...draft,scenario:'A',selectedModules:[...new Set([...release.publication.required,'A-INTERVIEW'])]})
+      const person=await enrollVisit(path),author=await staffAuthor(),reviewers=[await staffAuthor(),await staffAuthor()]
+      const visit=await post('/enrollments/'+person.id+'/attempts',{wave:'SINGLE',resume:true},randomUUID(),person.headers)
+      const attemptId=visit.data.attemptId
+      const from=new Date(Date.now()-86400000).toISOString(),until=new Date(Date.now()+86400000).toISOString()
+      for (const itemId of ['A-I02','A-I03','A-I04']) {
+        const blank=itemId==='A-I02',dispute=itemId==='A-I04',unit=randomUUID(),material=release.delivery.humanMaterials!.find(m=>m.itemId===itemId)!
+        await db.teacherEvidenceAuthorAssignment.create({data:{id:randomUUID(),teacherAttemptId:attemptId,actorUserId:author.id,itemId,
+          sourceType:material.sourceType,observationUnitId:unit,seat:'HOST',contentHash:material.contentHash,authorityRef:'Synthetic host',validFrom:from,validUntil:until}})
+        const draft=await post('/attempts/'+attemptId+'/evidence-artifacts',{itemId,sourceType:material.sourceType,observationUnitId:unit,
+          observedAt:from,durationMinutes:10,expectedRevision:0,fields:[
+            {fieldId:'answerEvidence',text:blank?'':'Synthetic response lacks the target behavior.'},{fieldId:'probeEvidence',text:''},
+            {fieldId:'administrationNotes',text:'Synthetic note outside the scorable response.'}]},randomUUID(),author.headers)
+        const artifactId=draft.data.artifactId
+        const sealed=await post('/evidence-artifacts/'+artifactId+'/seal',{expectedRevision:1,faithfulAndDeidentified:true},randomUUID(),author.headers)
+        expect(sealed.status).toBe(200)
+        const seats=[randomUUID(),randomUUID()],submitVersions=[2,2]
+        for(const [i,id] of seats.entries()){
+          await db.teacherArtifactRatingAssignment.create({data:{id,artifactId,actorUserId:reviewers[i].id,seat:i===0?'FIRST':'SECOND',
+            authorityRef:'Synthetic rating assignment',sourceHash:sealed.data.sourceHash,validFrom:from,validUntil:until}})
+          const work=(await (await fetch(origin+'/ratings/'+id+'/work',{headers:reviewers[i].headers})).json()).data
+          const dimensions:string[]=work.material.rubric.map((d:{dimensionId:string})=>d.dimensionId)
+          const map=(v:number|string|null)=>Object.fromEntries(dimensions.map(d=>[d,v]))
+          const zero={dimensionScores:map(0),evidenceSpans:[],comment:'ABSENT_EVIDENCE: The synthetic response lacks the specified behavior.',
+            revision:1,responseSnapshotHash:work.item.responseSnapshotHash}
+          const save=(body:unknown)=>post('/ratings/'+id+'/draft',body,randomUUID(),reviewers[i].headers,'PUT')
+          if(blank) {
+            expect((await save(zero)).status).toBe(422)
+            expect((await save({...zero,dimensionScores:map(null),dimensionNullReasons:map('TECHNICAL_FAILURE'),comment:'Synthetic explanation of missing evidence.'})).status).toBe(422)
+            expect((await save({...zero,dimensionScores:map(null),dimensionNullReasons:map('NO_RESPONSE'),comment:'No scorable response was recorded for this interview.'})).status).toBe(200)
+          } else {
+            expect((await save({...zero,comment:'An unsupported numeric zero.'})).status).toBe(422)
+            expect((await save(zero)).status).toBe(200)
+            if(dispute && i===1){
+              const missing=dimensions[dimensions.length-1]
+              expect((await save({...zero,revision:2,dimensionScores:{[missing]:null},dimensionNullReasons:{[missing]:'INSUFFICIENT_EVIDENCE'},
+                comment:'The second reviewer could not judge this dimension from the interview.'})).status).toBe(200)
+              submitVersions[i]=3
+            }
+          }
+        }
+        const completed=await Promise.all(seats.map((id,i)=>post('/ratings/'+id+'/submit',{expectedRevision:submitVersions[i]},randomUUID(),reviewers[i].headers)))
+        expect(completed.map(r=>r.status)).toEqual([200,200])
+        expect(completed.map(r=>r.data.state).sort()).toEqual(blank?['RATING_PENDING','RATING_PENDING']:[dispute?'ADJUDICATION_PENDING':'FINAL','RATING_PENDING'])
+        const snapshots=await db.teacherArtifactRatingResult.findMany({where:{artifactId},orderBy:{computedAt:'asc'}})
+        expect(snapshots).toHaveLength(2)
+        const {decryptField}=await import('../../utils/encryption')
+        const last=decryptField<{inputs:unknown[];facts:{earned:number|null;observedMax:number|null;reason:string|null}}>(snapshots[1].factsCipher)
+        expect(last.inputs).toHaveLength(2)
+        expect(last.facts).toMatchObject(blank?{earned:null,observedMax:null,reason:'INSUFFICIENT_RATING'}:
+          dispute?{earned:null,observedMax:null,reason:'RATER_MISSINGNESS_DISAGREEMENT'}:{earned:0,observedMax:9,reason:null})
+        if(dispute){
+          const judge=await staffAuthor(),id=randomUUID()
+          await db.teacherArtifactRatingAssignment.create({data:{id,artifactId,actorUserId:judge.id,seat:'ADJUDICATOR',
+            authorityRef:'Synthetic adjudicator',sourceHash:sealed.data.sourceHash,validFrom:from,validUntil:until}})
+          const page=await (await fetch(origin+'/ratings/'+id+'/work',{headers:judge.headers})).json()
+          const dims:string[]=page.data.material.rubric.map((d:{dimensionId:string})=>d.dimensionId)
+          const missing=dims[dims.length-1]
+          const save=(data:unknown)=>post('/ratings/'+id+'/draft',data,randomUUID(),judge.headers,'PUT')
+          const zero={revision:1,dimensionScores:Object.fromEntries(dims.map(d=>[d,0])),responseSnapshotHash:page.data.item.responseSnapshotHash,
+            evidenceSpans:[],comment:'ABSENT_EVIDENCE: The required behavior does not appear in the submitted response.'}
+          expect((await save(zero)).status).toBe(200)
+          expect((await save({...zero,revision:2,dimensionScores:{[missing]:null},dimensionNullReasons:{[missing]:'INSUFFICIENT_EVIDENCE'},
+            comment:'The adjudicator has yet to resolve this dimension.'})).status).toBe(200)
+          expect((await post('/ratings/'+id+'/submit',{expectedRevision:3},randomUUID(),judge.headers)).status).toBe(422)
+          expect(await db.teacherArtifactRatingResult.count({where:{artifactId,state:'FINAL'}})).toBe(0)
+          expect((await save({...zero,revision:3,dimensionScores:{[missing]:0}})).status).toBe(200)
+          expect((await post('/ratings/'+id+'/submit',{expectedRevision:4},randomUUID(),judge.headers)).data.state).toBe('FINAL')
+        }
+      }
+    } finally {release=undefined}
+  },90000)
+
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('reopens only assigned frozen ratings and supersedes exactly the results that used them',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'A'),delivery:loadPracticeCatalog(root,'A')}
+      const {path}=await activeTeacherStudy({...draft,scenario:'A',selectedModules:[...new Set([...release.publication.required,'A-INTERVIEW'])]})
+      const person=await enrollVisit(path),host=await staffAuthor(),supervisor=await staffAuthor()
+      const reviewers=[await staffAuthor(),await staffAuthor(),await staffAuthor()]
+      const visit=await post('/enrollments/'+person.id+'/attempts',{wave:'SINGLE',resume:true},randomUUID(),person.headers)
+      const attemptId=visit.data.attemptId,itemId='A-I05',unit=randomUUID()
+      const material=release.delivery.humanMaterials!.find(m=>m.itemId===itemId)!
+      const window={validFrom:new Date(Date.now()-86400000),validUntil:new Date(Date.now()+86400000)}
+      await db.teacherEvidenceAuthorAssignment.create({data:{id:randomUUID(),teacherAttemptId:attemptId,actorUserId:host.id,itemId,
+        sourceType:material.sourceType,observationUnitId:unit,seat:'HOST',contentHash:material.contentHash,authorityRef:'Synthetic host',...window}})
+      const raw='Synthetic teaching evidence.'
+      const hostDraft=await post('/attempts/'+attemptId+'/evidence-artifacts',{itemId,sourceType:material.sourceType,observationUnitId:unit,
+        observedAt:window.validFrom.toISOString(),durationMinutes:15,expectedRevision:0,fields:[
+          {fieldId:'answerEvidence',text:raw},{fieldId:'probeEvidence',text:''},{fieldId:'administrationNotes',text:'Synthetic timing.'}]},randomUUID(),host.headers)
+      const artifactId=hostDraft.data.artifactId
+      const sealed=await post('/evidence-artifacts/'+artifactId+'/seal',{expectedRevision:1,faithfulAndDeidentified:true},randomUUID(),host.headers)
+      const base={artifactId,sourceHash:sealed.data.sourceHash,authorityRef:'Synthetic rating authority',...window}
+      const ids=[randomUUID(),randomUUID(),randomUUID()],roles=['FIRST','SECOND','ADJUDICATOR']
+      for(const [i,id] of ids.entries()) await db.teacherArtifactRatingAssignment.create({data:{...base,id,actorUserId:reviewers[i].id,seat:roles[i]}})
+      const grant={...base,id:randomUUID(),actorUserId:supervisor.id}
+      await expect(runtime.teacherArtifactRatingSupervisor.create({data:grant})).rejects.toThrow()
+      await db.teacherArtifactRatingSupervisor.create({data:grant})
+      const get=async(p:string,headers:Record<string,string>)=>{const r=await fetch(origin+p,{headers});return {status:r.status,...await r.json()}}
+      const work=(i:number,id=ids[i])=>get('/ratings/'+id+'/work',reviewers[i].headers)
+      const supervision=()=>get('/rating-supervision',supervisor.headers)
+      expect((await supervision()).data.items[0]).toEqual({assignmentId:grant.id,itemId,ratings:[]})
+      expect((await get('/rating-supervision',reviewers[0].headers)).status).toBe(403)
+      expect((await get('/ratings/'+ids[0]+'/work',supervisor.headers)).status).toBe(403)
+      const sent=new Map<string,{draftBody:unknown;draftKey:string;submitKey:string;submitRevision:number}>()
+      const grade=async(i:number,score:number,id=ids[i])=>{
+        const page=await work(i,id)
+        expect(page.status,page.error?.code).toBe(200)
+        const values=Object.fromEntries(page.data.material.rubric.map((d:{dimensionId:string})=>[d.dimensionId,score]))
+        const marks={dimensionScores:values,revision:page.revision,responseSnapshotHash:page.data.item.responseSnapshotHash,
+          evidenceSpans:[{sourceKind:'EVIDENCE_ARTIFACT',sourceRef:artifactId,fieldId:'answerEvidence',start:0,end:raw.length,quote:raw}],
+          comment:'The synthetic reviewer checked the original teaching evidence.'}
+        const draftKey=randomUUID(),submitKey=randomUUID()
+        const saved=await post('/ratings/'+id+'/draft',marks,draftKey,reviewers[i].headers,'PUT')
+        expect(saved.status,saved.error?.code).toBe(200)
+        sent.set(id,{draftBody:marks,draftKey,submitKey,submitRevision:saved.revision})
+        return post('/ratings/'+id+'/submit',{expectedRevision:saved.revision},submitKey,reviewers[i].headers)
+      }
+      const reopen=(id:string,revision:number,key=randomUUID(),headers:Record<string,string>=supervisor.headers,reason='Synthetic correction of an evidence interpretation.')=>
+        post('/ratings/'+id+'/reopen',{reason,expectedRevision:revision},key,headers)
+      const one=await grade(0,1),two=await grade(1,3),three=await grade(2,2)
+      expect([one.data.state,two.data.state,three.data.state]).toEqual(['RATING_PENDING','ADJUDICATION_PENDING','FINAL'])
+      const snapshots=await db.teacherArtifactRatingResult.findMany({where:{artifactId},orderBy:{computedAt:'asc'}})
+      const initialThird=await db.teacherArtifactRating.findUniqueOrThrow({where:{id:ids[2]}})
+      expect((await supervision()).data.items[0].ratings).toHaveLength(3)
+      expect((await reopen(ids[2],three.revision,randomUUID(),reviewers[2].headers)).status).toBe(403)
+      expect((await reopen(ids[2],three.revision,randomUUID(),{Cookie:cookie})).status).toBe(403)
+      expect((await reopen(ids[2],three.revision,randomUUID(),{...supervisor.headers,'X-Survey-Project-Id':randomUUID()})).status).toBe(403)
+      expect((await reopen(ids[2],three.revision,randomUUID(),supervisor.headers,'   ')).status).toBe(422)
+      expect((await reopen(ids[2],three.revision-1)).error.code).toBe('REVISION_CONFLICT')
+      const key=randomUUID()
+      const both=await Promise.all([reopen(ids[2],three.revision,key),reopen(ids[2],three.revision,key)])
+      expect(both.map(r=>r.status)).toEqual([201,201])
+      expect(both[0].data).toEqual(both[1].data)
+      const newJudge=both[0].data.ratingId
+      expect(both[0].data).toEqual({ratingId:newJudge,revision:three.revision+1,supersedesId:ids[2],affectedReportState:'SUPERSEDED'})
+      expect((await reopen(ids[2],three.revision,key,supervisor.headers,'A different reason.')).error.code).toBe('IDEMPOTENCY_CONFLICT')
+      expect((await reopen(ids[2],three.revision)).error.code).toBe('RATING_SUPERSEDED')
+      expect((await work(2)).error.code).toBe('RATING_SUPERSEDED')
+      const past=sent.get(ids[2])!
+      const replayThird=()=>post('/ratings/'+ids[2]+'/submit',{expectedRevision:past.submitRevision},past.submitKey,reviewers[2].headers)
+      expect((await replayThird()).data).toEqual(three.data)
+      expect((await post('/ratings/'+ids[2]+'/draft',past.draftBody,past.draftKey,reviewers[2].headers,'PUT')).data).toEqual({
+        ratingId:ids[2],revision:past.submitRevision,state:'DRAFT'})
+      expect((await post('/ratings/'+ids[2]+'/draft',past.draftBody,randomUUID(),reviewers[2].headers,'PUT')).error.code).toBe('RATING_SUPERSEDED')
+      expect((await get('/rating-queue',reviewers[2].headers)).data.items[0].ratingId).toBe(newJudge)
+      expect((await work(2,newJudge)).data.ownRating.state).toBe('DRAFT')
+      const old=await db.teacherArtifactRating.findUniqueOrThrow({where:{id:ids[2]}})
+      expect(old).toEqual(initialThird)
+      const links=()=>db.teacherArtifactResultSupersession.findMany({where:{result:{artifactId}},select:{resultId:true}})
+      expect(await links()).toEqual([{resultId:snapshots[2].id}])
+      const newRuling=await grade(2,1,newJudge)
+      expect(newRuling.data.state).toBe('FINAL')
+      const pendingJudge=await reopen(newJudge,newRuling.revision)
+      expect(pendingJudge.status).toBe(201)
+      const oldDraft=await db.teacherArtifactRating.findUniqueOrThrow({where:{id:pendingJudge.data.ratingId}})
+      expect(oldDraft.state).toBe('DRAFT')
+      const revised=await reopen(ids[1],two.revision)
+      expect(revised.status,revised.error?.code).toBe(201)
+      const newSecond=revised.data.ratingId
+      await expect(runtime.teacherArtifactRating.update({where:{id:oldDraft.id},data:{revision:{increment:1}}})).rejects.toThrow()
+      expect(await db.teacherArtifactRating.findUniqueOrThrow({where:{id:oldDraft.id}})).toEqual(oldDraft)
+      expect((await replayThird()).data).toEqual(three.data)
+      expect((await work(1)).error.code).toBe('RATING_SUPERSEDED')
+      expect((await work(2,newJudge)).error.code).toBe('RATING_SUPERSEDED')
+      expect((await get('/rating-queue',reviewers[2].headers)).status).toBe(403)
+      expect((await links()).map(r=>r.resultId)).not.toContain(snapshots[0].id)
+      expect(await db.teacherArtifactRatingResult.count({where:{artifactId,state:'FINAL',supersessions:{none:{}}}})).toBe(0)
+      const resubmitted=await grade(1,1,newSecond)
+      expect(resubmitted.data.state).toBe('FINAL')
+      expect(await db.teacherArtifactRatingResult.count({where:{artifactId,state:'FINAL',supersessions:{none:{}}}})).toBe(1)
+      expect((await get('/rating-queue',reviewers[2].headers)).status).toBe(403)
+      const audit=await db.teacherArtifactRatingCorrection.findMany({where:{supervisorId:grant.id}})
+      expect(audit).toHaveLength(3)
+      await db.teacherArtifactRatingAssignment.update({where:{id:ids[2]},data:{revokedAt:new Date()}})
+      expect((await replayThird()).status).toBe(403)
+      expect(audit.every(a=>!a.reasonCipher.includes('Synthetic'))).toBe(true)
+      await expect(db.teacherArtifactRatingSupervisor.delete({where:{id:grant.id}})).rejects.toThrow()
+      await expect(db.teacherArtifactRatingAssignment.delete({where:{id:ids[1]}})).rejects.toThrow()
+      await db.teacherArtifactRatingSupervisor.update({where:{id:grant.id},data:{revokedAt:new Date()}})
+      expect((await reopen(ids[2],three.revision,key)).status).toBe(403)
+      const erased=await post('/enrollments/'+person.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:1},randomUUID(),person.headers)
+      expect(erased.status,erased.error?.code).toBe(202)
+      expect(await db.teacherArtifactRatingCorrection.count({where:{id:{in:audit.map(a=>a.id)}}})).toBe(0)
+      expect(await db.teacherArtifactResultSupersession.count({where:{correctionId:{in:audit.map(a=>a.id)}}})).toBe(0)
+      expect(await db.teacherArtifactRating.count({where:{assignmentId:{in:ids}}})).toBe(0)
+      expect(await db.teacherStudyCommand.count({where:{actorId:supervisor.id}})).toBe(0)
+    } finally {release=undefined}
+  },90000)
+
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('requires the named teacher’s current per-observation mentor consent, including on retries',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    const enabled=process.env.SURVEY_PUBLICATION_ENABLED
+    try {
+      release={publication:loadPublicationCatalog(root,'C'),delivery:loadPracticeCatalog(root,'C')}
+      const date=(days:number)=>new Date(Date.now()-days*86400000).toISOString()
+      await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[{...schedule,plannedStart:date(22),plannedEnd:date(21),actualStart:date(22),actualEnd:date(21)}]}})
+      const {path,studyId}=await activeTeacherStudy({...draft,scenario:'C',selectedModules:[...new Set([...release.publication.required,'C-PRACTICE'])]})
+      const teacher=await enrollVisit(path,'east'),other=await enrollVisit(path,'east')
+      const visit=await post('/enrollments/'+teacher.id+'/attempts',{wave:'T2',resume:true},randomUUID(),teacher.headers)
+      expect(visit.status).toBe(200)
+      const attemptId=visit.data.attemptId,base='/attempts/'+attemptId
+      const list=base+'/mentor-observation-requests',records=base+'/evidence-artifacts'
+      const mentor=await staffAuthor(),peer=await staffAuthor()
+      const itemId='C-PRACTICE-MENTOR',sourceType='PRACTICE_MENTOR'
+      const material=release.delivery.humanMaterials!.find(m=>m.itemId===itemId)!
+      const unit=randomUUID(),id=randomUUID()
+      const grant={id,teacherAttemptId:attemptId,actorUserId:mentor.id,observationUnitId:unit,itemId,sourceType,
+        seat:'COACH',mentorLabel:'合成导师甲',contentHash:material.contentHash,authorityRef:'synthetic assignment',validFrom:date(1),validUntil:date(-1)}
+      await db.teacherEvidenceAuthorAssignment.create({data:grant})
+      await expect(db.teacherEvidenceAuthorAssignment.update({where:{id},data:{mentorLabel:'Changed'}})).rejects.toThrow()
+      const get=async(url:string,headers:Record<string,string>)=>{
+        const result=await fetch(origin+url,{headers})
+        return {status:result.status,...await result.json()}
+      }
+      const decide=(allowObservation:boolean,expectedRevision:number,key=randomUUID(),headers:Record<string,string>=teacher.headers)=>
+        post(list+'/'+id,{allowObservation,expectedRevision},key,headers,'PUT')
+      const form='/evidence-assignments/'+id,scope='AUTHOR_MENTOR_OBSERVATION'
+      expect((await get(list,teacher.headers)).data).toEqual({scope,nextCursor:null,items:[
+        {assignmentId:id,observationUnitId:unit,mentorLabel:grant.mentorLabel,allowed:false,revision:0,canAllow:true}]})
+      expect((await get(list,other.headers)).status).toBe(403)
+      expect((await get(list,mentor.headers)).status).toBe(403)
+      expect((await decide(true,0,randomUUID(),other.headers)).status).toBe(403)
+      expect((await decide(true,0,randomUUID(),mentor.headers)).status).toBe(403)
+      expect((await post(list+'/'+id,{allowObservation:true,expectedRevision:0,shareReport:true},randomUUID(),teacher.headers,'PUT')).status).toBe(422)
+      const body={itemId,sourceType,observationUnitId:unit,observedAt:date(1),durationMinutes:20,expectedRevision:0,
+        fields:[{fieldId:'context',text:'Synthetic lesson observation'}]}
+      const staffKey=randomUUID()
+      expect((await get('/evidence-assignments',mentor.headers)).data.items).toEqual([])
+      expect((await get(form,mentor.headers)).status).toBe(403)
+      expect((await post(records,body,staffKey,mentor.headers)).status).toBe(403)
+      const refusal=await decide(false,0)
+      expect(refusal.data).toEqual({assignmentId:id,scope,allowed:false})
+      expect((await get(form,mentor.headers)).status).toBe(403)
+      const firstKey=randomUUID()
+      const both=await Promise.all([decide(true,1,firstKey),decide(true,1,firstKey)])
+      expect(both.map(r=>r.status)).toEqual([200,200])
+      expect(both[0].data).toEqual({assignmentId:id,scope,allowed:true})
+      expect(both[0].revision).toBe(2)
+      expect((await decide(false,2,firstKey)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+      expect((await decide(false,1)).error.code).toBe('REVISION_CONFLICT')
+      expect((await get(form,peer.headers)).status).toBe(403)
+      expect((await get(form,mentor.headers)).data.dimensions).toHaveLength(4)
+      const created=await post(records,body,staffKey,mentor.headers)
+      expect(created.status,created.error?.code).toBe(201)
+      const record='/evidence-artifacts/'+created.data.artifactId
+      expect((await get(record,teacher.headers)).status).toBe(403)
+      const artifact=await db.teacherEvidenceArtifact.findUniqueOrThrow({where:{id:created.data.artifactId}})
+      const decision=await db.teacherMentorObservationDecision.findUniqueOrThrow({where:{assignmentId_revision:{assignmentId:id,revision:2}}})
+      expect(artifact.mentorConsentId).toBe(decision.id)
+      // Hold the same subject lock used by both HTTP endpoints, enqueue the revocation, then request the old record.
+      let revoking:ReturnType<typeof decide>|undefined
+      let reading:ReturnType<typeof get>|undefined
+      try {
+        await db.$transaction(async tx=>{
+          const [blocker]=await tx.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid FROM survey_participants WHERE id=${teacher.person.id} FOR UPDATE`
+          revoking=decide(false,2)
+          await waitForWaiter(tx,blocker.pid)
+          reading=get(record,mentor.headers)
+        })
+      } finally {
+        if (revoking) expect((await revoking).data.allowed).toBe(false)
+        if (reading) expect((await reading).status).toBe(403)
+      }
+      expect((await decide(true,1,firstKey)).error.code).toBe('REVISION_CONFLICT')
+      expect((await get('/evidence-assignments',mentor.headers)).data.items).toEqual([])
+      expect((await get(record,mentor.headers)).status).toBe(403)
+      expect((await post(record+'/seal',{faithfulAndDeidentified:true,expectedRevision:1},randomUUID(),mentor.headers)).status).toBe(403)
+      expect((await post(records,body,staffKey,mentor.headers)).status).toBe(403)
+      expect((await decide(true,3)).revision).toBe(4)
+      expect((await get(record,mentor.headers)).data).toEqual(created.data)
+      expect((await post(records,body,staffKey,mentor.headers)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+      const screen=await get(form,mentor.headers)
+      const fields=[...body.fields,{fieldId:'lessonPseudonym',text:'Synthetic lesson'},
+        ...screen.data.dimensions.map((d:{fields:{opportunityStatus:string}})=>({fieldId:d.fields.opportunityStatus,text:'NOT_OBSERVABLE'}))]
+      const updated=await post(records,{...body,expectedRevision:1,fields},randomUUID(),mentor.headers)
+      expect(updated.data.revision).toBe(2)
+      expect((await post(record+'/seal',{faithfulAndDeidentified:true,expectedRevision:2},randomUUID(),mentor.headers)).data.state).toBe('SEALED')
+      const stopped=await post('/enrollments/'+teacher.id+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),teacher.headers)
+      expect(stopped.status).toBe(202)
+      await db.teacherEvidenceAuthorAssignment.update({where:{id},data:{revokedAt:new Date()}})
+      process.env.SURVEY_PUBLICATION_ENABLED='false'
+      expect((await get(list,teacher.headers)).data.items[0]).toMatchObject({allowed:true,canAllow:false,revision:4})
+      expect((await decide(true,4)).status).toBe(404)
+      // A revoked Survey credential retains withdrawal authority, but no access to mentor names or past decisions.
+      await db.surveyParticipant.update({where:{id:teacher.person.id},data:{credentialRevokedAt:new Date()}})
+      expect((await get(list,teacher.headers)).status).toBe(403)
+      await db.surveyParticipant.update({where:{id:teacher.person.id},data:{status:'REVOKED'}})
+      expect((await get(list,teacher.headers)).status).toBe(403)
+      expect((await decide(false,4)).revision).toBe(5)
+      expect((await get(list,teacher.headers)).status).toBe(403)
+      expect((await post('/enrollments/'+teacher.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),teacher.headers)).status).toBe(202)
+      expect(await db.teacherMentorObservationDecision.count({where:{assignmentId:id}})).toBe(0)
+      expect(await db.teacherEvidenceArtifact.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+      expect(await db.teacherStudyCommand.count({where:{studyId,actorId:{in:[mentor.id,'survey-participant:'+teacher.person.id]}}})).toBe(0)
+      expect((await get(list,teacher.headers)).status).toBe(403)
+    } finally {
+      release=undefined
+      if (enabled===undefined) delete process.env.SURVEY_PUBLICATION_ENABLED
+      else process.env.SURVEY_PUBLICATION_ENABLED=enabled
+    }
+  },90000)
+
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('creates updates and seals only the participant’s own C self observation',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'C'),delivery:loadPracticeCatalog(root,'C')}
+      const date=(days:number)=>new Date(Date.now()-days*86400000).toISOString()
+      await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[{...schedule,plannedStart:date(22),plannedEnd:date(21),actualStart:date(22),actualEnd:date(21)}]}})
+      const {path,studyId}=await activeTeacherStudy({...draft,scenario:'C',selectedModules:[...new Set([...release.publication.required,'C-PRACTICE'])]})
+      const actor=await enrollVisit(path,'east'),other=await enrollVisit(path,'east')
+      const begin=(wave:string)=>post('/enrollments/'+actor.id+'/attempts',{wave,resume:true},randomUUID(),actor.headers)
+      const early=await begin('T1')
+      expect(early.status).toBe(200)
+      expect((await fetch(origin+'/attempts/'+early.data.attemptId+'/modules/C-PRACTICE/self-observation',{headers:actor.headers})).status).toBe(403)
+      const visit=await begin('T2')
+      expect(visit.status).toBe(200)
+      const attemptId=visit.data.attemptId, endpoint='/attempts/'+attemptId+'/evidence-artifacts'
+      const observationUnitId=randomUUID(), key=randomUUID()
+      const payload={itemId:'C-PRACTICE-SELF',sourceType:'PRACTICE_SELF',observationUnitId,observedAt:date(1),durationMinutes:24,
+        expectedRevision:0,fields:[{fieldId:'context',text:'Synthetic\u{1F4DA} observation\r\nContext'}]}
+      expect((await post(endpoint,{...payload,sourceType:'PRACTICE_OBSERVER'},randomUUID(),actor.headers)).status).toBe(403)
+      expect((await post(endpoint,{...payload,authorRef:other.person.id},randomUUID(),actor.headers)).status).toBe(422)
+      expect((await post(endpoint,payload,randomUUID(),other.headers)).status).toBe(403)
+      expect((await post(endpoint,payload)).status).toBe(403)
+      const created=await Promise.all([post(endpoint,payload,key,actor.headers),post(endpoint,payload,key,actor.headers)])
+      expect(created.map(r=>r.status)).toEqual([201,201])
+      const first=created[0].data
+      expect(created[1].data).toEqual(first)
+      expect(first).toMatchObject({fields:payload.fields,state:'DRAFT',revision:1})
+      const artifact='/evidence-artifacts/'+first.artifactId
+      const read=(headers:Record<string,string>)=>fetch(origin+artifact,{headers})
+      const seal=(revision:number,key=randomUUID())=>post(artifact+'/seal',{expectedRevision:revision,faithfulAndDeidentified:true},key,actor.headers)
+      expect((await read(other.headers)).status).toBe(403)
+      expect((await seal(1)).status).toBe(422)
+      expect((await post(endpoint,{...payload,durationMinutes:2},key,actor.headers)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+      const formUrl=origin+'/attempts/'+attemptId+'/modules/C-PRACTICE/self-observation'
+      expect((await fetch(formUrl,{headers:other.headers})).status).toBe(403)
+      const form=(await (await fetch(formUrl,{headers:actor.headers})).json()).data
+      expect(form).toMatchObject({sourceType:'PRACTICE_SELF',nextCursor:null,observations:[{
+        artifactId:first.artifactId,observationUnitId,state:'DRAFT',observedAt:payload.observedAt,durationMinutes:24}]})
+      expect(form.dimensions).toHaveLength(4)
+      expect(JSON.stringify(form)).not.toContain('PRACTICE_MENTOR')
+      const dimensions:string[]=form.dimensions.map((d:{dimensionId:string})=>d.dimensionId)
+      const receipts=await (await fetch(origin+'/attempts/'+attemptId+'/receipts',{headers:actor.headers})).json()
+      const parent=await post('/attempts/'+attemptId+'/finalize',{expectedRevision:receipts.revision,receiptRefs:receipts.data.receiptRefs,finalizeIncomplete:true},randomUUID(),actor.headers)
+      expect(parent.status).toBe(202)
+      const snapshot=await db.teacherReportJob.findUniqueOrThrow({where:{id:parent.data.reportJobId}})
+      const fields=[...payload.fields,{fieldId:'lessonPseudonym',text:'synthetic lesson'},...dimensions.flatMap((d,i)=>[
+        {fieldId:d+'.opportunityStatus',text:i===0?'OBSERVABLE':'NOT_OBSERVABLE'},
+        {fieldId:d+'.proposedAnchor',text:i===0?'0':''},{fieldId:d+'.evidenceText',text:i===0?'Synthetic literal text':''},
+        {fieldId:d+'.nextStep',text:'Synthetic next step'}])]
+      const full={...payload,fields,expectedRevision:1}
+      expect((await post(endpoint,{...full,fields:[...fields,fields[0]]},randomUUID(),actor.headers)).status).toBe(422)
+      expect((await post(endpoint,{...full,fields:fields.map(f=>f.fieldId===dimensions[1]+'.proposedAnchor'?{...f,text:'0'}:f)},randomUUID(),actor.headers)).status).toBe(422)
+      const planned=await post(endpoint,{...full,observationUnitId:randomUUID(),observedAt:date(-1),expectedRevision:0},randomUUID(),actor.headers)
+      expect(planned.status).toBe(201)
+      expect((await post('/evidence-artifacts/'+planned.data.artifactId+'/seal',{expectedRevision:1,faithfulAndDeidentified:true},randomUUID(),actor.headers)).status).toBe(422)
+      const instant='2026-01-01T00:00:00.123456Z'
+      const observed='2026-01-01T08:00:00.1234559+08:00'
+      const precision=await post(endpoint,{...full,observationUnitId:randomUUID(),observedAt:observed,expectedRevision:0},randomUUID(),actor.headers)
+      const {sealTeacherObservation}=await import('../../modules/teacher-assessment/evidence-record')
+      await expect(runtime.$transaction(tx=>sealTeacherObservation(tx,precision.data.artifactId,1,observed,'2026-01-01T00:00:00.123455Z'))).rejects.toMatchObject({code:'INVALID_INPUT'})
+      await runtime.$transaction(tx=>sealTeacherObservation(tx,precision.data.artifactId,1,observed,instant))
+      const [auditClock]=await db.$queryRaw<{at:string}[]>`SELECT to_char(sealed_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS at
+        FROM teacher_evidence_artifacts WHERE id=${precision.data.artifactId}::uuid`
+      expect(auditClock.at).toBe(instant)
+      const updated=await post(endpoint,full,randomUUID(),actor.headers)
+      expect(updated.data).toMatchObject({state:'DRAFT',revision:2,fields})
+      expect(updated.data.sourceHash).not.toBe(first.sourceHash)
+      expect((await seal(1)).error).toMatchObject({code:'REVISION_CONFLICT',fieldErrors:[{currentRevision:2}]})
+      expect((await post(artifact+'/seal',{expectedRevision:2,faithfulAndDeidentified:true},randomUUID(),{...actor.headers,'If-Match':'"1"'})).error)
+        .toMatchObject({code:'REVISION_CONFLICT',fieldErrors:[{currentRevision:2}]})
+      expect((await post(endpoint,{...full,expectedRevision:2},randomUUID(),{...actor.headers,'If-Match':'not-a-revision'})).status).toBe(422)
+      expect((await post(artifact+'/seal',{expectedRevision:2,faithfulAndDeidentified:false},randomUUID(),actor.headers)).status).toBe(422)
+      const sealKey=randomUUID(), confirmed=await seal(2,sealKey)
+      expect(confirmed.data).toMatchObject({state:'SEALED',revision:3,sourceHash:updated.data.sourceHash})
+      expect((await seal(2,sealKey)).data).toEqual(confirmed.data)
+      expect((await (await read(actor.headers)).json()).data).toEqual(confirmed.data)
+      expect((await post(endpoint,{...full,expectedRevision:3},randomUUID(),actor.headers)).error.code).toBe('STAGE_LOCKED')
+      const stored=await db.teacherEvidenceArtifact.findUniqueOrThrow({where:{id:first.artifactId}})
+      expect(stored.payloadCipher).not.toContain('Synthetic')
+      const audit=await db.teacherStudyCommand.findUniqueOrThrow({where:{actorId_idempotencyKey:{actorId:stored.authorRef,idempotencyKey:key}}})
+      expect(JSON.stringify(audit.result)).not.toContain('Synthetic')
+      const {canonicalHash}=await import('../../modules/assessment-runtime/canonical')
+      expect(stored.sourceHash).not.toBe(canonicalHash({artifactId:stored.id,attemptId,itemId:stored.itemId,sourceType:stored.sourceType,
+        observationUnitId,authorRef:stored.authorRef,contentHash:stored.contentHash,payload:{observedAt:full.observedAt,durationMinutes:24,fields}}))
+      const legacyPayloadHash=canonicalHash({operation:'create',target:{attemptId},input:payload})
+      const {fingerprint,withdrawalKey}=await import('../../modules/teacher-assessment/withdrawal-index')
+      const originalFingerprint=await db.$transaction(async tx=>fingerprint(await withdrawalKey(tx,projectId),'teacher-observation-command-v1',legacyPayloadHash))
+      expect(audit.requestHash).not.toBe(legacyPayloadHash)
+      expect(audit.requestHash).toBe(originalFingerprint)
+      expect((await post(endpoint,payload,key,actor.headers)).data).toEqual(first)
+      expect((await post(endpoint,payload,key,{...actor.headers,'If-Match':'"1"'})).error.code).toBe('IDEMPOTENCY_CONFLICT')
+      await expect(db.teacherEvidenceArtifact.update({where:{id:first.artifactId},data:{revision:4}})).rejects.toThrow()
+      expect(await db.teacherModuleReceipt.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+      expect((await db.teacherReportJob.findUniqueOrThrow({where:{id:parent.data.reportJobId}})).snapshotHash).toBe(snapshot.snapshotHash)
+      await post('/enrollments/'+actor.id+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),actor.headers)
+      expect((await read(actor.headers)).status).toBe(403)
+      await post('/enrollments/'+actor.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),actor.headers)
+      expect(await db.teacherEvidenceArtifact.findUnique({where:{id:first.artifactId}})).toBeNull()
+      expect(await db.teacherStudyCommand.count({where:{actorId:stored.authorRef,studyId}})).toBe(0)
+    } finally { release=undefined }
+  },60000)
 
   it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('runs independent T1 lessons and unlocks only actually started cases at T2',async()=>{
     const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!

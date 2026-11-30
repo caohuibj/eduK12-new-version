@@ -3034,6 +3034,9 @@ model CampusMfaResetRequest {
 //// Survey researcher realm — handwritten SQL migrations own FKs and checks.
 //// Kept separate from existing legacy/campus account identities.
 model SurveyAccount {
+  artifactRatingAssignments TeacherArtifactRatingAssignment[]
+  ratingSupervisorGrants TeacherArtifactRatingSupervisor[]
+  evidenceAssignments TeacherEvidenceAuthorAssignment[]
   userId          String   @id @map("user_id")
   loginName       String   @map("login_name")
   normalizedLogin String   @unique @map("normalized_login")
@@ -3275,6 +3278,8 @@ model TeacherAttempt {
   nativeChildren  SituationalAttempt[]
   moduleReceipts  TeacherModuleReceipt[]
   reportJob       TeacherReportJob?
+  evidenceArtifacts TeacherEvidenceArtifact[]
+  evidenceAssignments TeacherEvidenceAuthorAssignment[]
   sessionKey      String @default("CORE") @map("session_key")
   coreAttemptId   String? @map("core_attempt_id") @db.Uuid
   t1NativeId      String? @map("t1_native_id")
@@ -3285,6 +3290,157 @@ model TeacherAttempt {
   @@index([coreAttemptId],map:"teacher_attempt_core_ref")
   @@index([t1NativeId],map:"teacher_attempt_t1_native_ref")
   @@map("teacher_attempts")
+}
+
+model TeacherEvidenceAuthorAssignment {
+  id                String @id @db.Uuid
+  teacherAttemptId  String @map("teacher_attempt_id") @db.Uuid
+  actorUserId       String @map("actor_user_id")
+  itemId            String @map("item_id")
+  sourceType        String @map("source_type")
+  observationUnitId String @map("observation_unit_id") @db.Uuid
+  seat              String
+  contentHash       String @map("content_hash")
+  authorityRef      String @map("authority_ref")
+  validFrom         DateTime @map("valid_from") @db.Timestamptz(6)
+  validUntil        DateTime @map("valid_until") @db.Timestamptz(6)
+  revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(6)
+  attempt           TeacherAttempt @relation(fields:[teacherAttemptId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  account           SurveyAccount @relation(fields:[actorUserId],references:[userId],onDelete:Restrict,onUpdate:Restrict)
+  mentorLabel       String? @map("mentor_label")
+  decisions         TeacherMentorObservationDecision[]
+  artifacts         TeacherEvidenceArtifact[]
+  @@unique([teacherAttemptId,itemId,observationUnitId,actorUserId],map:"teacher_evidence_assignment_author")
+  @@index([actorUserId,id],map:"teacher_evidence_assignment_inbox")
+  @@map("teacher_evidence_author_assignments")
+}
+
+model TeacherMentorObservationDecision {
+  id           String @id @db.Uuid
+  assignmentId String @map("assignment_id") @db.Uuid
+  revision     Int
+  allowed      Boolean
+  decidedAt    DateTime @default(dbgenerated("clock_timestamp()")) @map("decided_at") @db.Timestamptz(6)
+  assignment   TeacherEvidenceAuthorAssignment @relation(fields:[assignmentId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  artifacts    TeacherEvidenceArtifact[]
+  @@unique([assignmentId,revision],map:"teacher_mentor_decision_revision")
+  @@map("teacher_mentor_observation_decisions")
+}
+
+model TeacherArtifactRatingSupervisor {
+  id           String @id @db.Uuid
+  artifactId   String @map("artifact_id") @db.Uuid
+  actorUserId  String @map("actor_user_id")
+  sourceHash   String @map("source_hash")
+  authorityRef String @map("authority_ref")
+  validFrom    DateTime @map("valid_from") @db.Timestamptz(6)
+  validUntil   DateTime @map("valid_until") @db.Timestamptz(6)
+  revokedAt    DateTime? @map("revoked_at") @db.Timestamptz(6)
+  artifact     TeacherEvidenceArtifact @relation(fields:[artifactId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  account      SurveyAccount @relation(fields:[actorUserId],references:[userId],onDelete:Restrict,onUpdate:Restrict)
+  corrections  TeacherArtifactRatingCorrection[]
+  @@unique([artifactId,actorUserId],map:"teacher_rating_supervisor_work")
+  @@map("teacher_artifact_rating_supervisors")
+}
+
+model TeacherArtifactRatingCorrection {
+  id                  String @id @db.Uuid
+  supervisorId        String @map("supervisor_id") @db.Uuid
+  previousRatingId    String @unique @map("previous_rating_id") @db.Uuid
+  replacementRatingId String @unique @map("replacement_rating_id") @db.Uuid
+  reasonCipher        String @map("reason_cipher")
+  createdAt           DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  supervisor          TeacherArtifactRatingSupervisor @relation(fields:[supervisorId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  previous            TeacherArtifactRating @relation("TeacherCorrectionPrevious",fields:[previousRatingId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  replacement         TeacherArtifactRating @relation("TeacherCorrectionReplacement",fields:[replacementRatingId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  results             TeacherArtifactResultSupersession[]
+  @@map("teacher_artifact_rating_corrections")
+}
+
+model TeacherArtifactResultSupersession {
+  resultId     String @map("result_id") @db.Uuid
+  correctionId String @map("correction_id") @db.Uuid
+  result       TeacherArtifactRatingResult @relation(fields:[resultId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  correction   TeacherArtifactRatingCorrection @relation(fields:[correctionId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  @@id([resultId,correctionId])
+  @@map("teacher_artifact_result_supersessions")
+}
+
+model TeacherArtifactRatingResult {
+  supersessions TeacherArtifactResultSupersession[]
+  id          String @id @db.Uuid
+  artifactId  String @map("artifact_id") @db.Uuid
+  inputHash   String @map("input_hash")
+  state       String
+  factsCipher String @map("facts_cipher")
+  computedAt  DateTime @default(dbgenerated("clock_timestamp()")) @map("computed_at") @db.Timestamptz(6)
+  artifact    TeacherEvidenceArtifact @relation(fields:[artifactId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  @@unique([artifactId,inputHash],map:"teacher_rating_result_input")
+  @@map("teacher_artifact_rating_results")
+}
+
+model TeacherArtifactRating {
+  changedBy  TeacherArtifactRatingCorrection? @relation("TeacherCorrectionPrevious")
+  createdBy  TeacherArtifactRatingCorrection? @relation("TeacherCorrectionReplacement")
+  id                   String @id @db.Uuid
+  assignmentId         String @map("assignment_id") @db.Uuid
+  supersedesId         String? @unique @map("supersedes_id") @db.Uuid
+  generation           Int
+  revision             Int
+  state                String
+  responseSnapshotHash String @map("response_snapshot_hash")
+  rubricVersion        String @map("rubric_version")
+  marksCipher          String @map("marks_cipher")
+  submittedAt          DateTime? @map("submitted_at") @db.Timestamptz(6)
+  assignment           TeacherArtifactRatingAssignment @relation(fields:[assignmentId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  previous             TeacherArtifactRating? @relation("TeacherArtifactRatingLineage",fields:[supersedesId],references:[id],onDelete:NoAction,onUpdate:Restrict)
+  successor            TeacherArtifactRating? @relation("TeacherArtifactRatingLineage")
+  @@unique([assignmentId,generation],map:"teacher_artifact_rating_generation")
+  @@map("teacher_artifact_ratings")
+}
+
+model TeacherArtifactRatingAssignment {
+  ratings       TeacherArtifactRating[]
+  id            String @id @db.Uuid
+  artifactId    String @map("artifact_id") @db.Uuid
+  actorUserId   String @map("actor_user_id")
+  seat          String
+  sourceHash    String @map("source_hash")
+  authorityRef  String @map("authority_ref")
+  validFrom     DateTime @map("valid_from") @db.Timestamptz(6)
+  validUntil    DateTime @map("valid_until") @db.Timestamptz(6)
+  revokedAt     DateTime? @map("revoked_at") @db.Timestamptz(6)
+  artifact      TeacherEvidenceArtifact @relation(fields:[artifactId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  account       SurveyAccount @relation(fields:[actorUserId],references:[userId],onDelete:Restrict,onUpdate:Restrict)
+  @@unique([artifactId,actorUserId],map:"teacher_artifact_rating_reviewer")
+  @@index([actorUserId,id],map:"teacher_artifact_rating_inbox")
+  @@map("teacher_artifact_rating_assignments")
+}
+
+model TeacherEvidenceArtifact {
+  ratingAssignments TeacherArtifactRatingAssignment[]
+  ratingResults     TeacherArtifactRatingResult[]
+  ratingSupervisors TeacherArtifactRatingSupervisor[]
+  id                String @id @db.Uuid
+  teacherAttemptId  String @map("teacher_attempt_id") @db.Uuid
+  itemId            String @map("item_id")
+  sourceType        String @map("source_type")
+  authorRef         String @map("author_ref")
+  observationUnitId String @map("observation_unit_id") @db.Uuid
+  contentHash       String @map("content_hash")
+  sourceHash        String @map("source_hash")
+  payloadCipher     String @map("payload_cipher")
+  authorAssignmentId String? @map("author_assignment_id") @db.Uuid
+  authorAssignment  TeacherEvidenceAuthorAssignment? @relation(fields:[authorAssignmentId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  mentorConsentId   String? @map("mentor_consent_id") @db.Uuid
+  mentorConsent     TeacherMentorObservationDecision? @relation(fields:[mentorConsentId],references:[id],onDelete:NoAction,onUpdate:Restrict)
+  commandReceipts   TeacherStudyCommand[]
+  revision          Int
+  state             String
+  sealedAt          DateTime? @map("sealed_at") @db.Timestamptz(6)
+  attempt           TeacherAttempt @relation(fields:[teacherAttemptId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  @@unique([teacherAttemptId,itemId,observationUnitId,authorRef],map:"teacher_evidence_author_unit")
+  @@map("teacher_evidence_artifacts")
 }
 
 model TeacherReportJob {
@@ -3401,6 +3557,9 @@ model TeacherManifest {
 }
 
 model TeacherStudyCommand {
+  evidenceArtifactId String? @map("evidence_artifact_id") @db.Uuid
+  evidenceArtifact   TeacherEvidenceArtifact? @relation(fields:[evidenceArtifactId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  @@index([evidenceArtifactId],map:"teacher_command_evidence_ref")
   id                String @id @db.Uuid
   actorId           String @map("actor_id")
   idempotencyKey    String @map("idempotency_key") @db.Uuid

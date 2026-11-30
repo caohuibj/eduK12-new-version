@@ -20,8 +20,13 @@ export async function participantAttemptAccess(tx:Prisma.TransactionClient,enrol
     AND research_code=${proof.researchCode} AND credential_hash=${hashResearchCredential(proof.accessCredential)}
     AND status='ACTIVE' AND credential_revoked_at IS NULL FOR UPDATE`
   if (!actor) return denyAttempt()
+  return loadLockedTeacherEnrollment(tx,enrollmentId,actor.id)
+}
+
+// The caller has authenticated its principal and locked this Survey participant in the same transaction.
+export async function loadLockedTeacherEnrollment(tx:Prisma.TransactionClient,enrollmentId:string,identityId:string) {
   const enrollment=await tx.teacherEnrollment.findUnique({where:{id:enrollmentId}})
-  if (!enrollment || enrollment.existingIdentityRef!==actor.id) return denyAttempt()
+  if (!enrollment || enrollment.existingIdentityRef!==identityId) return denyAttempt()
   if (enrollment.withdrawnAt) throw new StudyCommandError(403,'WITHDRAWN','已撤回参加')
   const [locked]=await tx.$queryRaw<{profileId:string;scopeExpiry:string|null;profileExpiry:string|null;firstExposureAt:string|null}[]>`
     SELECT e.id AS "profileId", to_char(s.valid_until AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "scopeExpiry",
@@ -49,7 +54,7 @@ export async function participantAttemptAccess(tx:Prisma.TransactionClient,enrol
   const stage=z.enum(['PRE_SERVICE','APPLICANT','NEW_TEACHER','IN_SERVICE']).parse(enrollment.teachingStatus)
   resolveTeacherEligibility({consentAccepted:true,consentVersion:enrollment.consentVersion,
     eligibilityDeclarations:{adult:true,teachingStatus:stage}},terms,profile)
-  return {actorId:'survey-participant:'+actor.id,enrollment,study,manifest,terms,...locked}
+  return {actorId:'survey-participant:'+identityId,enrollment,study,manifest,terms,...locked}
 }
 
 export async function verifyAttemptExpiry(tx:Prisma.TransactionClient,access:Awaited<ReturnType<typeof participantAttemptAccess>>) {
