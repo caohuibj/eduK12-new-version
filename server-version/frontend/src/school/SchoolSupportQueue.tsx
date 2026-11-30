@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { SchoolApi } from './SchoolRecovery'
+import { StudentDevelopmentReport, type StudentDevelopmentReportView } from './StudentDevelopmentReport'
 
 type Status = 'OPEN' | 'ACKNOWLEDGED' | 'IN_PROGRESS'
 type Work = { episodeId: string; status: Status; revision: number; ackDueAt: string | null; contactDueAt: string | null;
@@ -8,7 +9,9 @@ const base = '/student-development/support'
 const labels = { OPEN: '待确认', ACKNOWLEDGED: '已确认', IN_PROGRESS: '进行中' }
 const format = (value: string | null) => value ? new Date(value).toLocaleString('zh-CN') : null
 
-export default function SchoolSupportQueue({ api, organizationId }: { api: SchoolApi; organizationId: string }) {
+export default function SchoolSupportQueue({ api, organizationId, reportEnabled = false }: {
+  api: SchoolApi; organizationId: string; reportEnabled?: boolean
+}) {
   const [rows, setRows] = useState<Work[] | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -16,7 +19,11 @@ export default function SchoolSupportQueue({ api, organizationId }: { api: Schoo
   const [transfer, setTransfer] = useState<string | null>(null)
   const [handoffRef, setHandoffRef] = useState('')
   const [followupEpisode, setFollowupEpisode] = useState('')
-  const refresh = async () => setRows(await api<Work[]>(base + '/queue', 'POST', { organizationId }))
+  const [report, setReport] = useState<{ executionId: string; report: StudentDevelopmentReportView } | null>(null)
+  const refresh = async () => {
+    setReport(null)
+    setRows(await api<Work[]>(base + '/queue', 'POST', { organizationId }))
+  }
   async function run(command: () => Promise<unknown>, refreshAfter = true) {
     if (busy) return
     setBusy(true)
@@ -53,6 +60,11 @@ export default function SchoolSupportQueue({ api, organizationId }: { api: Schoo
         <p className="break-all">个案编号 {row.episodeId}</p>
         <p>确认期限 {format(row.ackDueAt)} · 联系期限 {format(row.contactDueAt)}</p>
         {row.backupNotified && <p>已在备用负责人的工作台列出。</p>}
+        {reportEnabled && <button type="button" disabled={busy} onClick={() => {
+          setReport(null)
+          void run(async () => setReport(await api<{ executionId: string; report: StudentDevelopmentReportView }>('/reports/student-development/' + encodeURIComponent(organizationId)
+            + '/cases/' + encodeURIComponent(row.episodeId) + '/professional')), false)
+        }}>读取本次专业报告</button>}
         {row.withdrawalRequested ? <div>
           <p>学生已申请取消后续联系。</p>
           <button type="button" disabled={busy} onClick={() => setStatus(row, 'CLOSED', 'STUDENT_WITHDREW')}>确认处理取消申请</button>
@@ -70,6 +82,12 @@ export default function SchoolSupportQueue({ api, organizationId }: { api: Schoo
           <button type="button" disabled={busy || !handoffRef.trim()} onClick={() => setStatus(row, 'TRANSFERRED', 'HANDOFF_CONFIRMED')}>确认交接</button>
         </div>}
       </section>)}
+      {report && <section className="hs-panel" aria-label="本次专业报告">
+        <button type="button" onClick={() => setReport(null)}>关闭本次专业报告</button>
+        <StudentDevelopmentReport initial={report.report} reauthorizePrint={() => api<StudentDevelopmentReportView>(
+          '/reports/student-development/' + encodeURIComponent(organizationId) + '/executions/'
+          + encodeURIComponent(report.executionId) + '/professional/print', 'POST')} />
+      </section>}
       {rows && <details>
         <summary>启动已获同意的专业跟进</summary>
         <label>已准备的个案编号<input value={followupEpisode} maxLength={160} onChange={event => setFollowupEpisode(event.target.value)} /></label>
