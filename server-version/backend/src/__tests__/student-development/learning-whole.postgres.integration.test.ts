@@ -61,6 +61,7 @@ suite('School learning WHOLE_V2 in isolated PostgreSQL', () => {
 
   beforeAll(async () => {
     requireIsolatedReleaseDatabase(url!)
+    vi.stubEnv('STUDENT_DEVELOPMENT_SUPPORT_REHEARSAL', 'true')
     await prisma.user.create({ data: { id: actor, username: 's2-' + actor, passwordHash: 'synthetic', role: 'STUDENT', accountDomain: 'SCHOOL' } })
     await prisma.compositeAssessment.create({ data: {
       id: compositeId, code: 's2-' + compositeId, name, createdBy: actor,
@@ -124,6 +125,7 @@ suite('School learning WHOLE_V2 in isolated PostgreSQL', () => {
   }, 15000)
 
   afterAll(async () => {
+    vi.unstubAllEnvs()
     vi.useRealTimers()
     if (server) await new Promise<void>(resolve => server.close(() => resolve()))
     // The FINAL and its owning fixture graph stay until the disposable test DB is removed.
