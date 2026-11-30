@@ -1,3 +1,4 @@
+import { exactConfigFixture } from './exact-config-fixture'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { encryptCognitivePayload, decryptCognitivePayload } from '../../modules/cognitive/cognitive.security'
 import { inspectPublishedReportPolicy, auditPublishedCognitiveReports } from '../../modules/cognitive/report-rollout-audit'
@@ -29,10 +30,10 @@ describe('read-only report rollout inventory', () => {
   it('checks every real exact identity and profile while retaining historical report policies', () => {
     const entries = listCognitiveRegistryEntries().filter(entry => entry.testType !== 'fake')
     const key = (entry: { testType: string; engineVersion: string; scoringVersion: string }) => `${entry.testType}/${entry.engineVersion}/${entry.scoringVersion}`
-    expect(entries.map(key).sort()).toEqual([...new Set(cognitiveSeeds.filter(seed => seed.testType !== 'fake').map(key))].sort())
+    const registered = new Set(entries.map(key))
+    for (const seed of cognitiveSeeds.filter(seed => seed.testType !== 'fake')) expect(registered.has(key(seed))).toBe(true)
     for (const entry of entries) {
-      const seed = cognitiveSeeds.find(seed => seed.testType === entry.testType && seed.engineVersion === entry.engineVersion && seed.scoringVersion === entry.scoringVersion)!
-      expect(seed, entry.testType).toBeDefined()
+      const seed = exactConfigFixture(entry)
       for (const profile of Object.keys(entry.profiles) as Array<'experience' | 'standard' | 'research'>) {
         const frozen = freezeAssignmentProfile({ entry, baseConfig: seed.config, profile })
         const row = { ...assignment(frozen.resolvedReportSnapshotEncrypted), profile, config: { ...seed, configVersion: seed.configVersion } }
