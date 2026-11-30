@@ -1,3 +1,4 @@
+import { MathSupportSelfEntry } from '../../math-learning-support/MathSupportSelfEntry'
 import { situationalBasePath } from '../paths'
 import React, { useEffect, useState } from 'react'
 import { Clock3, History, Sparkles } from 'lucide-react'
@@ -46,6 +47,8 @@ const SituationalHome: React.FC = () => {
           </Link>
         )}
       />
+
+      {situationalBasePath().startsWith('/teacher/') && <MathSupportSelfEntry realm="teacher" className="btn-secondary" />}
 
       {loading ? (
         <ProductStatus kind="pending" title="正在加载情境化测评" announce="polite">正在读取可用的已发布题包。</ProductStatus>

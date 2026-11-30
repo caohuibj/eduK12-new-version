@@ -131,6 +131,7 @@ import scaleLibraryRoutes from './routes/scaleLibrary'
 import situationalRoutes from './routes/situational'
 import sjtAuthoringRoutes from './routes/sjtAuthoring'
 import sjtTeacherParticipationRoutes from './routes/sjtTeacherParticipation'
+import { createMathSupportSelfRouter } from './modules/math-learning-support/self.routes'
 import questionnaireRoutes from './routes/questionnaires'
 import questionnaireProductRoutes from './modules/questionnaire-product/routes'
 import documentRoutes from './routes/documents'
@@ -437,6 +438,8 @@ app.use('/api/scales', scaleRoutes)
 app.use('/api/scale-library', scaleLibraryRoutes)
 app.use('/api/situational/authoring', sjtAuthoringRoutes)
 app.use('/api/teacher/situational', sjtTeacherParticipationRoutes)
+app.use('/api/teacher/math-support/self', createMathSupportSelfRouter('TEACHER'))
+app.use('/api/training/math-support/self', createMathSupportSelfRouter('TRAINING'))
 app.use('/api/situational', situationalRoutes)
 app.use('/api/questionnaires', questionnaireRoutes)
 app.use('/api/questionnaire-products', questionnaireProductRoutes)

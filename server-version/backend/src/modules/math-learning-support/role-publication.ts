@@ -11,9 +11,10 @@ import { getCognitiveRegistryEntry } from '../cognitive/cognitive.registry'
 import { getCognitiveV2TaskDefinition } from '../cognitive/v2/registry'
 import { createSessionConfigSnapshot } from '../cognitive/v2/session-snapshot'
 import { freezeAssignmentProfile, readFrozenReport } from '../cognitive/profile-freeze'
-import { bandSchema, mathSupportManifestHash, type MathSupportRole } from './catalog'
-import type { freezeMathSupportSelection } from './compile'
-import { bindPlannedMathSupportMaterial } from './material-bindings'
+import { bandSchema, listMathSupportProfiles, mathSupportManifestHash, type MathSupportBand, type MathSupportRole } from './catalog'
+import { planMathSupportSlots, type freezeMathSupportSelection } from './compile'
+import { compileRequestSchema } from './contracts'
+import { bindPlannedMathSupportMaterial, type MathSupportMaterialBinding } from './material-bindings'
 import { mathSupportOpportunityBinding } from './adult-opportunity'
 import { getMathSupportScaleDraft, mathSupportFrozenScale } from './scale-materials'
 import { buildNativeMathSituationSlot } from './native-situation'
@@ -85,8 +86,26 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
   const { definition, materialBindings } = snapshot
   if (snapshot.mathSupportManifestHash !== mathSupportManifestHash)
     throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
+  return buildMathSupportRolePublication({ frozenAt: snapshot.frozenAt, definition, role, bindings: materialBindings[role],
+    reusedScales, reusedCognitive })
+}
+
+export function prepareMathSupportSelfPublication(band: MathSupportBand, frozenAt: Date) {
+  const profile = listMathSupportProfiles().find(choice => choice.band === band && choice.form === 'A')
+  if (!profile) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
+  const definition = planMathSupportSlots(band, compileRequestSchema.parse({ protocolKey: profile.protocolKey, form: 'A',
+    knowledgeStates: {}, accommodations: { neutralReadAloud: false, inputMode: 'SELF' }, includeTeacherSituations: true }))
+  const bindings = definition.roles.TEACHER_CLASS.map(bindPlannedMathSupportMaterial)
+  return { ...buildMathSupportRolePublication({ definition, frozenAt: frozenAt.toISOString(), role: 'TEACHER_CLASS', bindings }), bindings }
+}
+
+function buildMathSupportRolePublication(input: {
+  definition: ReturnType<typeof planMathSupportSlots>; role: MathSupportRole; frozenAt: string;
+  bindings: readonly MathSupportMaterialBinding[];
+  reusedScales?: ReadonlyMap<string, EducationStandardLeaf>; reusedCognitive?: ReadonlyMap<string, EducationCognitiveLeaf>
+}) {
+  const { definition, role, bindings, frozenAt, reusedScales, reusedCognitive } = input
   const declared = definition.roles[role]
-  const bindings = materialBindings[role]
   if (declared.length !== bindings.length || declared.some((slot, index) =>
     canonicalHash(bindPlannedMathSupportMaterial(slot, index)) !== canonicalHash(bindings[index]))) {
     throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
@@ -105,13 +124,13 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
       continue
     }
     if (tool.origin === 'REUSE') {
-      const original = reusedScales.get(slotKey)
-      const native = reusedCognitive.get(slotKey)
+      const original = reusedScales?.get(slotKey)
+      const native = reusedCognitive?.get(slotKey)
       if (original && role === 'STUDENT' && tool.kind === 'SCALE') {
         slots.push(buildMathSupportReusedScale(position, slotKey, original))
         coverage.push({ ...metadata, status: 'READY' })
       } else if (native && role === 'STUDENT' && tool.kind === 'COGNITIVE') {
-        slots.push(buildMathSupportReusedCognitive({ position, slotKey, material: native, frozenAt: snapshot.frozenAt }))
+        slots.push(buildMathSupportReusedCognitive({ position, slotKey, material: native, frozenAt }))
         coverage.push({ ...metadata, status: 'READY' })
       } else coverage.push({ ...metadata, status: 'SOURCE_ADMISSION_PENDING' })
       continue
@@ -163,7 +182,7 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
       const compiledRuntime = compileCognitiveRuntime({ definition: cognitive, instrumentVersion: mathCoreVersion })
       const frozen = freezeAssignmentProfile({ entry, profile, baseConfig: config })
       const sessionSnapshot = createSessionConfigSnapshot({ definition: cognitive, configVersion, config: frozen.resolvedConfig,
-        frozenAt: new Date(snapshot.frozenAt), runtime: { runtimeGeneration: 'UNIFIED_V1', compiledRuntime } })
+        frozenAt: new Date(frozenAt), runtime: { runtimeGeneration: 'UNIFIED_V1', compiledRuntime } })
       slots.push({ unitType: 'COGNITIVE', slotKey, itemId: randomUUID(), testType: type, profile, position,
         title: entry.name, required: true, definitionHash: canonicalHash(sessionSnapshot), compiledRuntime,
         sessionSnapshot, resolvedConfigHash: frozen.resolvedConfigHash, frozenReport: readFrozenReport(frozen.resolvedReportSnapshotEncrypted) })

@@ -1,3 +1,4 @@
+import { MathSupportSelfEntry } from '../modules/math-learning-support/MathSupportSelfEntry'
 import { useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, BookOpen, Check, KeyRound, ListChecks, LoaderCircle, Plus } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -44,6 +45,7 @@ export default function TrainingLearnerHome() {
   }
 
   return <div className="training-home training-learner-home">
+    <MathSupportSelfEntry realm="training" className="training-action" />
     {showOnboarding && <header className="training-home-header learner-home-welcome">
       <div className="learner-welcome-copy">
         <p className="training-eyebrow">你好，{user?.nickname || user?.username || '学员'}。</p>

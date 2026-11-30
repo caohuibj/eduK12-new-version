@@ -1,3 +1,4 @@
+import { MathSupportSelfEntry } from '../modules/math-learning-support/MathSupportSelfEntry'
 import TrainingTrainerOverview from './TrainingTrainerOverview'
 import { useAuth } from '../contexts/AuthContext'
 import TrainingCourseCode from './TrainingCourseCode'
@@ -114,6 +115,7 @@ export default function TrainingTrainerHome() {
   }
 
   return <div className="training-home training-trainer-home">
+    <MathSupportSelfEntry realm="training" className="training-action" />
     <TrainingTrainerOverview key={user?.id} refreshKey={overviewRefresh} heading={<div className="trainer-home-title">
       <h1 id="trainer-courses">培训工作台 <span>· 课程管理</span></h1>
       <p>管理课程内容，邀请学员参与学习。</p>

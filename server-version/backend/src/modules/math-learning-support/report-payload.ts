@@ -15,6 +15,8 @@ export type MathSupportMetric = {
 export type MathSupportCard = {
   type: 'task' | 'self' | 'observer' | 'scope' | 'source_status' | 'action'
   text: string
+  shortText?: string
+  dimensionKey?: string
   sourceRefIndices: number[]
   metric?: MathSupportMetric
   observationDimension?: string
@@ -24,6 +26,7 @@ export type MathSupportSource = { finalId: string; toolIdentity: object; sourceH
 export interface StoredMathSupportReport {
   episodeId?: string
   classContextId?: string
+  selfRunId?: string
   assignmentId: string
   factsHash: string
   generatedAt: string
@@ -35,6 +38,13 @@ export interface StoredMathSupportReport {
     revision: number
     audience: string
     title: string
+    context?: {
+      form: 'A' | 'B'
+      neutralReadAloud: boolean
+      inputMode: 'SELF' | 'POINT_AND_RECORDER'
+      modules: Array<{ title: string; state: 'COMPLETED' | 'NOT_COMPLETED' | 'NOT_ADMINISTERED' }>
+    }
+    discussion?: { text: string; prompt: string; sourceRefIndices: number[] }
     primaryActionIds: string[]
     cards: MathSupportCard[]
     sourceRefs: MathSupportSource[]
@@ -42,7 +52,7 @@ export interface StoredMathSupportReport {
 }
 
 export function readMathSupportPrivateReport(input: {
-  target: { episodeId: string } | { classContextId: string }
+  target: { episodeId: string } | { classContextId: string } | { selfRunId: string }
   assignmentId: string
   audience: string
   final: { feedbackCipher: string | null; factsHash: string; completedAt: Date }
@@ -51,8 +61,9 @@ export function readMathSupportPrivateReport(input: {
   if (!final.feedbackCipher) return { status: 'PENDING' as const }
   const stored = decryptCompactField<StoredMathSupportReport>(final.feedbackCipher)
   const { bodyHash, ...body } = stored
-  const targetMatches = 'episodeId' in target ? stored.episodeId === target.episodeId && !stored.classContextId
-    : stored.classContextId === target.classContextId && !stored.episodeId
+  const targetMatches = 'episodeId' in target ? stored.episodeId === target.episodeId && !stored.classContextId && !stored.selfRunId
+    : 'classContextId' in target ? stored.classContextId === target.classContextId && !stored.episodeId && !stored.selfRunId
+      : stored.selfRunId === target.selfRunId && !stored.episodeId && !stored.classContextId
   if (!targetMatches || stored.assignmentId !== assignmentId || stored.factsHash !== final.factsHash
     || stored.report.audience !== audience || stored.report.revision !== 1 || stored.generatedAt !== final.completedAt.toISOString()
     || canonicalHash(body) !== bodyHash) throw new MathSupportEpisodeError(404, 'MATH_SUPPORT_REPORT_UNAVAILABLE')

@@ -11,13 +11,14 @@ import reportRules from './materials/report_rules.json'
 export function buildPrivateAdultReport(input: {
   targetId: string
   assignmentId: string
+  ownSelfRun?: boolean
   role: 'PARENT' | 'TEACHER_OBSERVER' | 'TEACHER_CLASS'
   bindings: readonly MathSupportMaterialBinding[]
   plan: CompositePublicationPlanV1
   facts: CompositeFinalFactsV1
   factsHash: string
 }) {
-  const { targetId, assignmentId, role, bindings, plan, facts, factsHash } = input
+  const { targetId, assignmentId, ownSelfRun, role, bindings, plan, facts, factsHash } = input
   const gate = plan.mathSupportOpportunity
   const context = gate && facts.units[gate.contextSlotKey]
   if (!gate || context?.unitType !== 'FORM_SECTION' || facts.publicationHash !== plan.publicationHash
@@ -95,10 +96,10 @@ export function buildPrivateAdultReport(input: {
   const primaryActionIds = [...new Set([...(rule?.actionIds ?? []), ...proposedActions])].slice(0, reportRules.maximumPrimaryActions)
   if (!primaryActionIds.length) primaryActionIds.push(reportRules.defaultActionWhenNoUsableEvidence)
   const body = {
-    ...(role === 'TEACHER_CLASS' ? { classContextId: targetId } : { episodeId: targetId }), assignmentId, factsHash, generatedAt: facts.completedAt, ruleVersion: reportRules.version,
+    ...(ownSelfRun ? { selfRunId: targetId } : role === 'TEACHER_CLASS' ? { classContextId: targetId } : { episodeId: targetId }), assignmentId, factsHash, generatedAt: facts.completedAt, ruleVersion: reportRules.version,
     report: {
       reportKey: reportRules.reportIdentity.key, reportVersion: reportRules.reportIdentity.version, revision: 1,
-      audience: role === 'PARENT' ? 'PARENT' : role === 'TEACHER_CLASS' ? 'TEACHER_CLASS' : 'TEACHER_CASE',
+      audience: ownSelfRun ? 'TEACHER_SELF' : role === 'PARENT' ? 'PARENT' : role === 'TEACHER_CLASS' ? 'TEACHER_CLASS' : 'TEACHER_CASE',
       title: role === 'PARENT' ? '我的家庭数学学习支持记录' : role === 'TEACHER_CLASS' ? '我的课堂数学支持记录' : '我的学生数学学习观察记录',
       primaryActionIds,
       cards, sourceRefs,

@@ -93,7 +93,7 @@ function wholeAuthority(attempt: CompositeAssessmentAttempt, schoolId: string,
       attemptEpoch: attempt.attemptEpoch, status: attempt.status, receiptOnly: true,
       startedAt: attempt.startedAt, publicationHash: plan.publicationHash, unitSeedsEncrypted: attempt.unitSeedsEncrypted,
     },
-    plan, audience: 'authenticated', schoolMathSupport: true, timingEnabled: false,
+    plan, audience: 'authenticated', mathSupportScoped: true, timingEnabled: false,
     persistencePolicy: { draftCheckpointEnabled: true, draftTtlHours: null, localCognitiveEnabled: false, localCognitiveTtlHours: null },
     checkpointExpiresAt: () => new Date(checkpointCutoff),
   }

@@ -9,6 +9,8 @@ datasource db {
 }
 
 model User {
+  mathSupportSelfRuns MathSupportSelfRun[]
+  mathSupportTrainerDecisions MathSupportTrainerDecision[]
   surveyToolPolicies SurveyToolPolicy[] @relation("SurveyPolicyReviewer")
   surveySystemExportsReceived SurveySystemExportGrant[] @relation("SurveyExportSubject")
   surveySystemExportsIssued SurveySystemExportGrant[] @relation("SurveyExportIssuer")
@@ -343,6 +345,7 @@ model TeacherCode {
 }
 
 model Course {
+  mathSupportSelfRuns MathSupportSelfRun[]
   trainingReportDrafts TrainingReportDraft[]
   questionnaireDeliveries QuestionnaireCourseDelivery[]
   id                   String                @id @default(uuid())
@@ -1279,6 +1282,7 @@ enum CompositeAnalysisSnapshotGenerationReason {
 
 // 综合测评模板。发布后项目配置不可修改，历史测评通过子记录保存各自的结果快照。
 model CompositeAssessment {
+  mathSupportSelfRun MathSupportSelfRun?
   receiptOnly Boolean @default(false) @map("receipt_only")
   personalTrackingBaselineId String? @map("personal_tracking_baseline_id")
   personalTrackingOrdinal Int? @map("personal_tracking_ordinal")
@@ -1447,6 +1451,7 @@ model CompositeFormSection {
 
 // 一次学生/匿名参与记录。recoveryTokenHash 只存哈希，原始恢复凭证只在创建时返回一次。
 model CompositeAssessmentAttempt {
+  mathSupportSelfRun MathSupportSelfRun?
   receiptOnly Boolean @default(false) @map("receipt_only")
   publicationHash String? @map("publication_hash")
   unitSeedsEncrypted String? @map("unit_seeds_encrypted")
@@ -4886,6 +4891,56 @@ model MathSupportRoleLink {
   @@unique([episodeId, role, respondentId], map: "math_support_role_links_scope_key")
   @@index([respondentId, status], map: "math_support_role_links_respondent_status_idx")
   @@map("math_support_role_links")
+}
+
+model MathSupportSelfRun {
+  id                   String   @id
+  realm                String
+  respondentId         String   @map("respondent_id")
+  courseId             String?  @map("course_id")
+  band                 String
+  grantId              String   @map("grant_id")
+  commandKey           String   @map("command_key")
+  grantHash            String   @map("grant_hash")
+  snapshot             Json
+  snapshotHash         String   @map("snapshot_hash")
+  compositeId          String   @unique @map("composite_id")
+  publicationHash      String   @map("publication_hash")
+  attemptId            String   @unique @map("attempt_id")
+  sourceFinalEpoch     Int?     @map("source_final_epoch")
+  sourceHash           String?  @map("source_hash")
+  status               String   @default("STARTED")
+  createdAt            DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
+
+  trainerDecisions MathSupportTrainerDecision[]
+  respondent User                       @relation(fields: [respondentId], references: [id], onDelete: Restrict)
+  course     Course?                    @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  composite  CompositeAssessment        @relation(fields: [compositeId], references: [id], onDelete: Restrict)
+  attempt    CompositeAssessmentAttempt @relation(fields: [attemptId], references: [id], onDelete: Restrict)
+
+  @@unique([realm, respondentId, grantId], map: "math_support_self_runs_scope_key")
+  @@unique([realm, respondentId, commandKey], map: "math_support_self_runs_command_key")
+  @@index([respondentId, status], map: "math_support_self_runs_respondent_idx")
+  @@map("math_support_self_runs")
+}
+
+model MathSupportTrainerDecision {
+  id             String   @id
+  runId          String   @map("run_id")
+  trainerId      String   @map("trainer_id")
+  revision       Int
+  commandKey     String   @map("command_key")
+  disclosureHash String   @map("disclosure_hash")
+  allowed        Boolean
+  createdAt      DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
+
+  run     MathSupportSelfRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  trainer User               @relation(fields: [trainerId], references: [id], onDelete: Restrict)
+
+  @@unique([runId, revision], map: "math_support_trainer_decisions_revision_key")
+  @@unique([runId, commandKey], map: "math_support_trainer_decisions_command_key")
+  @@index([trainerId, runId], map: "math_support_trainer_decisions_scope_idx")
+  @@map("math_support_trainer_decisions")
 }
 
 model MathSupportCaseReportRevision {

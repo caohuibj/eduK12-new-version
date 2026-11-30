@@ -98,7 +98,7 @@ export interface AuthorizedWholeV2Attempt {
   plan: CompositePublicationPlanV1
   audience: AssessmentMediaCapabilityAudience
   educationRun?: CommitCompositeWholeFinalInput['educationRun']
-  schoolMathSupport?: boolean
+  mathSupportScoped?: boolean
   activeSlotKeys?: ReadonlySet<string>
   timingEnabled?: boolean
   persistencePolicy?: WholeV2PersistencePolicyView
@@ -282,7 +282,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
     try {
       const ctx = await adapter.authorizeAttempt(req, res)
       if (req.user?.accountDomain !== 'SCHOOL' || req.user.role !== 'STUDENT'
-        || ctx.attempt.userId !== req.user.userId || !ctx.verifyAuthorityInTx || (!ctx.educationRun && !ctx.schoolMathSupport)) {
+        || ctx.attempt.userId !== req.user.userId || !ctx.verifyAuthorityInTx || (!ctx.educationRun && !ctx.mathSupportScoped)) {
         return instrumentError(res, 'STALE_ATTEMPT', '此试测仅适用于本人的学校任务分配', 403)
       }
       const { attemptEpoch, expectedRevision, action } = learningStepSchema.parse(req.body)
@@ -296,8 +296,8 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       const learningTask = learningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
       const reasoningTask = reasoningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
       const mathTask = getMathCoreType(slot.testType, engineVersion, scoringVersion)
-      const mathLearning = ctx.schoolMathSupport && getSchoolMathLearningType(slot.testType, engineVersion, scoringVersion)
-      if (ctx.schoolMathSupport && !mathTask && !mathLearning) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+      const mathLearning = ctx.mathSupportScoped && getSchoolMathLearningType(slot.testType, engineVersion, scoringVersion)
+      if (ctx.mathSupportScoped && !mathTask && !mathLearning) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
       const seeds = ctx.attempt.unitSeedsEncrypted ? decodeCompositeUnitSeeds(ctx.attempt.unitSeedsEncrypted) : null
       const seed = seeds?.seeds[slot.slotKey]
       if ((!learningTask && !reasoningTask && !mathTask && !mathLearning) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch
@@ -341,7 +341,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
           actorId: userId, organizationId, task: reasoningTask, config, seed, materials })
         return advanceReasoningCheckpoint(tx, { binding, plan, prior, materials, action, expectedRevision, now })
       }
-      if (ctx.schoolMathSupport && ctx.attempt.organizationId) {
+      if (ctx.mathSupportScoped && ctx.attempt.organizationId) {
         const commandKey = z.string().regex(/^[A-Za-z0-9_-]{16,128}$/).parse(req.get('Idempotency-Key'))
         const receipt = await executeCommand({
           organizationId: ctx.attempt.organizationId,
@@ -475,7 +475,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       if (plan.publicationHash !== ctx.plan.publicationHash) {
         return error(res, '模板摘要与当前作答冻结版本不一致', -1, 409)
       }
-      res.setHeader('Cache-Control', ctx.schoolMathSupport ? 'private, no-store' : 'private, max-age=3600, immutable')
+      res.setHeader('Cache-Control', ctx.mathSupportScoped ? 'private, no-store' : 'private, max-age=3600, immutable')
       return success(res, projectWholeV2Template(plan))
     } catch (err) {
       return respondError(res, err, '获取整卷模板失败')
@@ -535,7 +535,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
           ? ctx.checkpointExpiresAt(now)
           : new Date(now.getTime() + ttlHours * 3_600_000)
       const snapshot = await prisma.$transaction(async tx => {
-        if (ctx.schoolMathSupport) await ctx.verifyAuthorityInTx!(tx)
+        if (ctx.mathSupportScoped) await ctx.verifyAuthorityInTx!(tx)
         return saveCompositeCheckpoint(tx, {
           attemptId: ctx.attempt.id,
           attemptEpoch: ctx.attempt.attemptEpoch,
@@ -565,7 +565,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       const rawRev = req.query.expectedRevision
       const expectedRevision = typeof rawRev === 'string' && /^\d+$/.test(rawRev) ? Number(rawRev) : undefined
       const result = await prisma.$transaction(async tx => {
-        if (ctx.schoolMathSupport) await ctx.verifyAuthorityInTx!(tx)
+        if (ctx.mathSupportScoped) await ctx.verifyAuthorityInTx!(tx)
         return deleteUnlockedCompositeCheckpoint(tx, {
           attemptId: ctx.attempt.id,
           attemptEpoch: ctx.attempt.attemptEpoch,

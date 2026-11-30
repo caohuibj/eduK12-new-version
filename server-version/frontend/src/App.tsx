@@ -28,6 +28,7 @@ const StudentRegister = React.lazy(() => import('./pages/student/StudentRegister
 
 // Admin/Teacher Pages
 const CourseList = React.lazy(() => import('./pages/CourseList'))
+const MathSupportSelfPage = React.lazy(() => import('./modules/math-learning-support/MathSupportSelfPage'))
 const TrainingPortal = React.lazy(() => import('./training/TrainingPortal'))
 const TrainingFeaturePage = React.lazy(() => import('./training/TrainingFeaturePage'))
 const TrainingContactPage = React.lazy(() => import('./training/TrainingContactPage'))
@@ -698,6 +699,8 @@ function AppRoutes() {
             }
           />
           <Route path="/sjt-authoring" element={<ProtectedRoute roles={['ADMIN']} allowSystemAdmin><TrainingSjtAuthoringAccess><SjtAuthoring /></TrainingSjtAuthoringAccess></ProtectedRoute>} />
+          <Route path="/teacher/math-support/self" element={<ProtectedRoute roles={['TEACHER']}><MathSupportSelfPage realm="teacher" /></ProtectedRoute>} />
+          <Route path="/training/math-support/self" element={<ProtectedRoute roles={['STUDENT', 'TEACHER']}><MathSupportSelfPage realm="training" /></ProtectedRoute>} />
           <Route path="/teacher/situational" element={<ProtectedRoute roles={['TEACHER']}><SituationalHome /></ProtectedRoute>} />
           <Route path="/teacher/situational/history" element={<ProtectedRoute roles={['TEACHER']}><SituationalHistory /></ProtectedRoute>} />
           <Route path="/teacher/situational/:instrumentKey" element={<ProtectedRoute roles={['TEACHER']}><SituationalRunner /></ProtectedRoute>} />
