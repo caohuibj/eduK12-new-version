@@ -3,6 +3,16 @@ export type TaskGuide = { steps: [string, string, string]; result: string }
 const guide = (see: string, decide: string, act: string, result: string): TaskGuide => ({ steps: [see, decide, act], result })
 
 export const cognitiveTaskGuides: Record<string, TaskGuide> = {
+  ecab_conceptabstraction: guide('听到“船和汽车”', '想想两者共有的用途', '用自己的话说明', '例如，两者都能运送人或货物。'),
+  ecab_expressivevocabulary: guide('听到词语“轮流”', '想一想它是什么意思', '用自己的话解释', '可以说大家按顺序，一个接一个地做。'),
+  ecab_factrecall: guide('听清问题', '回忆相关事实', '说出答案', '例如，问一周有几天，就回答七天。'),
+  ecab_practicalreasoning: guide('设想有人在楼梯上洒了水', '想想接下来该怎么做', '说明做法和理由', '例如，先提醒身边的人，避免有人滑倒。'),
+  ecab_patternconstruction: guide('观察目标图案', '比较拼块的形状和方向', '旋转并放好拼块', '逐格核对拼出的图案与目标是否一致。'),
+  ecab_visualassembly: guide('看目标轮廓', '想象各个小块拼合后的样子', '选出规定数量的小块', '检查这些小块能否正好拼成目标形状。'),
+  ecab_figuralbalance: guide('观察平衡图上的两边', '找出相等的数量关系', '选择能保持平衡的一项', '如果一个方形与两个圆形平衡，就可用两个圆形替换一个方形。'),
+  ecab_figuralconcept: guide('依次看每一行图片', '找出跨行的共同特点', '每行各选一张', '例如，可以从不同行各找一种能装水的物品。'),
+  ecab_oralarithmetic: guide('听完题目中的数量', '记住问题并心算', '给出结果', '例如，有四颗珠子，再添三颗，一共有七颗。'),
+  ecab_setrelations: guide('读清所有前提', '判断哪些结论一定成立', '按题目要求作答', '例如，所有甲都是乙，所有乙都是丙，可以推出所有甲都是丙。'),
   stu_emotion_context: guide('读完一个校园情境', '找出文字中的明确线索', '选择并确认或跳过', '按本次文字证据完成独立教育练习。'),
   stu_gifted_dynamic: guide('先尝试推断', '观看讲解和引导', '分别完成单步、双步和按时回访', '各阶段分别记录有效分母。'),
   stu_math_structure: guide('理解反例与证明', '写出结论和推理过程', '确认提交作品', '由指定评分员依四个评分点独立复核。'),

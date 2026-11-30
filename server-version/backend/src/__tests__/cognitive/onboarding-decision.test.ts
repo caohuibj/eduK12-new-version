@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   cognitiveBlockerV1Schema, cognitiveOnboardingDecisionV1Schema,
   composeCognitiveOnboardingDecision, formatCognitiveOnboardingDecision,
-  cognitiveOnboardingExitCode,
+  cognitiveOnboardingExitCode, cognitiveEngineeringMergeReady,
   normalizeCognitiveBlockers, serializeCognitiveOnboardingDecision,
   type CognitiveBlockerV1, type CognitiveOnboardingFactsV1,
 } from '../../modules/cognitive/onboarding/decision'
@@ -19,6 +19,20 @@ const facts = (): CognitiveOnboardingFactsV1 => ({
   scientific: { declaredMaturity: 'PILOT', maxEligibleMaturity: 'PILOT', blockersToNextTier: [] },
 })
 describe('Cognitive onboarding decision v1 contract', () => {
+  it('admits only seedless private fixtures with one live-material blocker for engineering merge', () => {
+    const input = facts()
+    input.pilotPublishBlockers = [blocker({ gate: 'PILOT_PUBLISH', domain: 'ASSET', code: 'COG_APPROVED_MATERIAL_REQUIRED' })]
+    const decision = composeCognitiveOnboardingDecision(input)
+    expect(cognitiveEngineeringMergeReady(decision, true)).toBe(true)
+    expect(cognitiveEngineeringMergeReady(decision, false)).toBe(false)
+    expect(cognitiveOnboardingExitCode([decision])).toBe(1)
+    expect(decision.pilotPublish.ready).toBe(false)
+    input.technicalBlockers.push(blocker())
+    expect(cognitiveEngineeringMergeReady(composeCognitiveOnboardingDecision(input), true)).toBe(false)
+    input.technicalBlockers = []
+    input.pilotPublishBlockers.push(blocker({ gate: 'PILOT_PUBLISH' }))
+    expect(cognitiveEngineeringMergeReady(composeCognitiveOnboardingDecision(input), true)).toBe(false)
+  })
   it('technical exit preserves unapproved scientific metadata without turning it into an admission gate',()=>{
     const input=facts();input.scientific.declaredMaturity='RESEARCH_GRADE'
     const decision=composeCognitiveOnboardingDecision(input),before=serializeCognitiveOnboardingDecision(decision)
