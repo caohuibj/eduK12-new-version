@@ -33,7 +33,7 @@ export function MatrixControlledTask({ initialRevision, advance, onLocked }: {
   const busyRef = useRef(false)
   const revision = useRef(initialRevision)
   const presentedAt = useRef(0)
-  const constructionTrail = useRef<MatrixConstructionEvent[]>([])
+  const constructionTrail = useRef<MatrixConstructionEvent[] | null>([])
   const [view, setView] = useState<MatrixView | null>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -80,11 +80,13 @@ export function MatrixControlledTask({ initialRevision, advance, onLocked }: {
       <MatrixParticipantStep key={item.itemId} item={item} index={view.position + 1} total={view.count} disabled={busy || confirmStop}
         onSubmit={answer => request({ type: 'commit', command: {
           type: 'answer', answer, elapsedMs: Math.max(0, Math.round(performance.now() - presentedAt.current)),
-          ...(item.stage === 'FORMAL' && constructionTrail.current.length ? { constructionEvents: constructionTrail.current } : {}),
+          ...(item.stage === 'FORMAL' && constructionTrail.current?.length ? { constructionEvents: constructionTrail.current } : {}),
         } })}
         onSkip={() => request({ type: 'commit', command: { type: 'skip', itemId: item.itemId } })}
         onStop={() => setConfirmStop(true)} onConstructionEvent={event => {
-          if (item.stage === 'FORMAL' && constructionTrail.current.length < 256) constructionTrail.current.push(event)
+          if (item.stage !== 'FORMAL' || constructionTrail.current === null) return
+          if (constructionTrail.current.length === 256) constructionTrail.current = null
+          else constructionTrail.current.push(event)
         }} />
       {confirmStop && (
         <div className="flex flex-wrap items-center gap-3">

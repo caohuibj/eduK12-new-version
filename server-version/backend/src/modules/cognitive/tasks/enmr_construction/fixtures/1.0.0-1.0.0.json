@@ -11,8 +11,8 @@
       "name": "golden",
       "input": {
         "config": {
-          "materialSha256": "22e961589d6386a1badbba2943ea5e54a62011be3255f57a1883c17163ba74ef",
-          "originalFormHash": "1b5a529db5cfe228dae052c4a0dd887c29773cc675e77b7e0acb2d71f141503f",
+          "materialSha256": "5f797a9602f22770cfd3db6ea7684c9ac83f1178c483c647881e32ecd4ee528a",
+          "originalFormHash": "aebe6ef96d2effc14e41905c67a9d32cbcf31e54f0068dd41eb1cac2db3223de",
           "plannedCount": 12,
           "report": {
             "reportVersion": "1.0.0",
@@ -27,7 +27,7 @@
               "kind": "COGNITIVE_ABILITY_MATRIX_V1",
               "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
               "state": {
-                "formHash": "1b5a529db5cfe228dae052c4a0dd887c29773cc675e77b7e0acb2d71f141503f",
+                "formHash": "aebe6ef96d2effc14e41905c67a9d32cbcf31e54f0068dd41eb1cac2db3223de",
                 "phase": "finished",
                 "startsAt": 0,
                 "lastAt": 30000,
@@ -42,11 +42,11 @@
                       "itemId": "ENMR-CON-FORMAL-F07-L2-088",
                       "finalComponents": [
                         {
-                          "shapeId": "cross",
+                          "shapeId": "flag",
                           "orientation": 0,
-                          "position": 5,
-                          "size": 2,
-                          "texture": "solid"
+                          "position": 0,
+                          "size": 1,
+                          "texture": "outline"
                         }
                       ]
                     },
@@ -59,11 +59,11 @@
                       "itemId": "ENMR-CON-FORMAL-F04-L1-061",
                       "finalComponents": [
                         {
-                          "shapeId": "flag",
-                          "orientation": 270,
-                          "position": 4,
-                          "size": 3,
-                          "texture": "dotted"
+                          "shapeId": "triangle",
+                          "orientation": 90,
+                          "position": 1,
+                          "size": 1,
+                          "texture": "outline"
                         }
                       ]
                     },
@@ -77,10 +77,10 @@
                       "finalComponents": [
                         {
                           "shapeId": "triangle",
-                          "orientation": 180,
-                          "position": 1,
-                          "size": 1,
-                          "texture": "outline"
+                          "orientation": 0,
+                          "position": 0,
+                          "size": 3,
+                          "texture": "striped"
                         }
                       ]
                     },
@@ -93,25 +93,11 @@
                       "itemId": "ENMR-CON-FORMAL-F02-L1-049",
                       "finalComponents": [
                         {
-                          "shapeId": "circle",
+                          "shapeId": "diamond",
                           "orientation": 0,
-                          "position": 2,
+                          "position": 4,
                           "size": 1,
-                          "texture": "dotted"
-                        },
-                        {
-                          "shapeId": "circle",
-                          "orientation": 0,
-                          "position": 5,
-                          "size": 1,
-                          "texture": "dotted"
-                        },
-                        {
-                          "shapeId": "circle",
-                          "orientation": 0,
-                          "position": 8,
-                          "size": 1,
-                          "texture": "dotted"
+                          "texture": "solid"
                         }
                       ]
                     },
@@ -124,18 +110,18 @@
                       "itemId": "ENMR-CON-FORMAL-F06-L2-101",
                       "finalComponents": [
                         {
-                          "shapeId": "circle",
+                          "shapeId": "chevron",
                           "orientation": 0,
-                          "position": 3,
-                          "size": 2,
+                          "position": 0,
+                          "size": 3,
                           "texture": "striped"
                         },
                         {
-                          "shapeId": "triangle",
+                          "shapeId": "diamond",
                           "orientation": 0,
-                          "position": 4,
-                          "size": 2,
-                          "texture": "dotted"
+                          "position": 3,
+                          "size": 1,
+                          "texture": "striped"
                         }
                       ]
                     },
@@ -148,14 +134,35 @@
                       "itemId": "ENMR-CON-FORMAL-F06-L3-126",
                       "finalComponents": [
                         {
-                          "shapeId": "arrow",
+                          "shapeId": "square",
+                          "orientation": 0,
+                          "position": 0,
+                          "size": 2,
+                          "texture": "outline"
+                        },
+                        {
+                          "shapeId": "chevron",
                           "orientation": 0,
                           "position": 1,
-                          "size": 3,
+                          "size": 2,
                           "texture": "striped"
                         },
                         {
-                          "shapeId": "arrow",
+                          "shapeId": "chevron",
+                          "orientation": 0,
+                          "position": 2,
+                          "size": 3,
+                          "texture": "dotted"
+                        },
+                        {
+                          "shapeId": "triangle",
+                          "orientation": 0,
+                          "position": 3,
+                          "size": 1,
+                          "texture": "outline"
+                        },
+                        {
+                          "shapeId": "chevron",
                           "orientation": 0,
                           "position": 5,
                           "size": 3,
@@ -172,32 +179,18 @@
                       "itemId": "ENMR-CON-FORMAL-F01-L1-063",
                       "finalComponents": [
                         {
-                          "shapeId": "circle",
+                          "shapeId": "diamond",
                           "orientation": 0,
                           "position": 0,
-                          "size": 1,
-                          "texture": "outline"
+                          "size": 3,
+                          "texture": "solid"
                         },
                         {
-                          "shapeId": "circle",
+                          "shapeId": "diamond",
                           "orientation": 0,
-                          "position": 3,
-                          "size": 1,
-                          "texture": "outline"
-                        },
-                        {
-                          "shapeId": "circle",
-                          "orientation": 0,
-                          "position": 6,
-                          "size": 1,
-                          "texture": "outline"
-                        },
-                        {
-                          "shapeId": "circle",
-                          "orientation": 0,
-                          "position": 7,
-                          "size": 1,
-                          "texture": "outline"
+                          "position": 4,
+                          "size": 3,
+                          "texture": "solid"
                         }
                       ]
                     },
@@ -210,8 +203,8 @@
                       "itemId": "ENMR-CON-FORMAL-F08-L2-089",
                       "finalComponents": [
                         {
-                          "shapeId": "arrow",
-                          "orientation": 90,
+                          "shapeId": "chevron",
+                          "orientation": 270,
                           "position": 3,
                           "size": 1,
                           "texture": "dotted"
@@ -227,18 +220,46 @@
                       "itemId": "ENMR-CON-FORMAL-F02-L2-097",
                       "finalComponents": [
                         {
-                          "shapeId": "circle",
+                          "shapeId": "cross",
                           "orientation": 0,
-                          "position": 3,
-                          "size": 1,
-                          "texture": "outline"
+                          "position": 0,
+                          "size": 3,
+                          "texture": "dotted"
                         },
                         {
-                          "shapeId": "circle",
+                          "shapeId": "cross",
+                          "orientation": 0,
+                          "position": 2,
+                          "size": 3,
+                          "texture": "dotted"
+                        },
+                        {
+                          "shapeId": "cross",
+                          "orientation": 0,
+                          "position": 4,
+                          "size": 3,
+                          "texture": "dotted"
+                        },
+                        {
+                          "shapeId": "cross",
                           "orientation": 0,
                           "position": 6,
-                          "size": 1,
-                          "texture": "outline"
+                          "size": 3,
+                          "texture": "dotted"
+                        },
+                        {
+                          "shapeId": "cross",
+                          "orientation": 0,
+                          "position": 7,
+                          "size": 3,
+                          "texture": "dotted"
+                        },
+                        {
+                          "shapeId": "cross",
+                          "orientation": 0,
+                          "position": 8,
+                          "size": 3,
+                          "texture": "dotted"
                         }
                       ]
                     },
@@ -251,37 +272,16 @@
                       "itemId": "ENMR-CON-FORMAL-F02-L1-034",
                       "finalComponents": [
                         {
-                          "shapeId": "chevron",
-                          "orientation": 0,
-                          "position": 1,
-                          "size": 3,
-                          "texture": "outline"
-                        },
-                        {
-                          "shapeId": "chevron",
+                          "shapeId": "circle",
                           "orientation": 0,
                           "position": 2,
                           "size": 3,
                           "texture": "outline"
                         },
                         {
-                          "shapeId": "chevron",
+                          "shapeId": "circle",
                           "orientation": 0,
                           "position": 4,
-                          "size": 3,
-                          "texture": "outline"
-                        },
-                        {
-                          "shapeId": "chevron",
-                          "orientation": 0,
-                          "position": 5,
-                          "size": 3,
-                          "texture": "outline"
-                        },
-                        {
-                          "shapeId": "chevron",
-                          "orientation": 0,
-                          "position": 8,
                           "size": 3,
                           "texture": "outline"
                         }
@@ -296,11 +296,11 @@
                       "itemId": "ENMR-CON-FORMAL-F03-L3-118",
                       "finalComponents": [
                         {
-                          "shapeId": "chevron",
+                          "shapeId": "circle",
                           "orientation": 0,
-                          "position": 2,
-                          "size": 3,
-                          "texture": "outline"
+                          "position": 8,
+                          "size": 1,
+                          "texture": "striped"
                         }
                       ]
                     },
@@ -349,8 +349,8 @@
       "name": "empty",
       "input": {
         "config": {
-          "materialSha256": "22e961589d6386a1badbba2943ea5e54a62011be3255f57a1883c17163ba74ef",
-          "originalFormHash": "1b5a529db5cfe228dae052c4a0dd887c29773cc675e77b7e0acb2d71f141503f",
+          "materialSha256": "5f797a9602f22770cfd3db6ea7684c9ac83f1178c483c647881e32ecd4ee528a",
+          "originalFormHash": "aebe6ef96d2effc14e41905c67a9d32cbcf31e54f0068dd41eb1cac2db3223de",
           "plannedCount": 12,
           "report": {
             "reportVersion": "1.0.0",
@@ -366,8 +366,8 @@
       "name": "insufficient",
       "input": {
         "config": {
-          "materialSha256": "22e961589d6386a1badbba2943ea5e54a62011be3255f57a1883c17163ba74ef",
-          "originalFormHash": "1b5a529db5cfe228dae052c4a0dd887c29773cc675e77b7e0acb2d71f141503f",
+          "materialSha256": "5f797a9602f22770cfd3db6ea7684c9ac83f1178c483c647881e32ecd4ee528a",
+          "originalFormHash": "aebe6ef96d2effc14e41905c67a9d32cbcf31e54f0068dd41eb1cac2db3223de",
           "plannedCount": 12,
           "report": {
             "reportVersion": "1.0.0",
@@ -382,7 +382,7 @@
               "kind": "COGNITIVE_ABILITY_MATRIX_V1",
               "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
               "state": {
-                "formHash": "1b5a529db5cfe228dae052c4a0dd887c29773cc675e77b7e0acb2d71f141503f",
+                "formHash": "aebe6ef96d2effc14e41905c67a9d32cbcf31e54f0068dd41eb1cac2db3223de",
                 "phase": "finished",
                 "startsAt": 0,
                 "lastAt": 30000,
@@ -397,11 +397,11 @@
                       "itemId": "ENMR-CON-FORMAL-F07-L2-088",
                       "finalComponents": [
                         {
-                          "shapeId": "cross",
+                          "shapeId": "flag",
                           "orientation": 0,
-                          "position": 5,
-                          "size": 2,
-                          "texture": "solid"
+                          "position": 0,
+                          "size": 1,
+                          "texture": "outline"
                         }
                       ]
                     },

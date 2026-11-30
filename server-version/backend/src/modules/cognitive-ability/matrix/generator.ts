@@ -6,10 +6,10 @@ import {
   type MatrixPosition, type MatrixShape,
 } from './geometry'
 import {
-  canonicalCellKey, matrixSetOperation, matrixSolverVersion, packOrders, setOperations, solveMatrixGrid, type MatrixSetOperation,
+  archivedMatrixSolverVersions, canonicalCellKey, matrixSetOperation, matrixSolverVersion, packOrders, setOperations, solveMatrixGrid, type MatrixSetOperation,
 } from './solver'
 
-export const matrixGeneratorVersion = 'enmr-generator-1.0.0'
+export const matrixGeneratorVersion = 'enmr-generator-1.1.0'
 export const matrixRuleFamilies = ['F01', 'F02', 'F03', 'F04', 'F05', 'F06', 'F07', 'F08'] as const
 export type MatrixRuleFamily = typeof matrixRuleFamilies[number]
 export type MatrixDesignLevel = 1 | 2 | 3 | 4 | 5
@@ -31,7 +31,7 @@ interface MatrixCandidateBase {
   calibrationId: string | null
   sourceRule: readonly string[]
   validationTrace: {
-    solverVersion: typeof matrixSolverVersion
+    solverVersion: typeof archivedMatrixSolverVersions[number]
     solutionCount: 1
     completionHash: string
   }
@@ -53,7 +53,7 @@ type Draw = () => number
 type Slope = readonly [row: number, column: number]
 
 const orientedShapes = ['triangle', 'arrow', 'chevron', 'flag'] as const
-const draftBankVersions = { choice: 'enmr-choice-1.0.0', construction: 'enmr-construction-1.0.0' }
+const draftBankVersions = { choice: 'enmr-choice-1.1.0', construction: 'enmr-construction-1.1.0' }
 const availableFamilies: Record<MatrixDesignLevel, readonly MatrixRuleFamily[]> = {
   1: ['F01', 'F02', 'F03', 'F04', 'F05'],
   2: ['F02', 'F03', 'F04', 'F05', 'F06', 'F07', 'F08'],
@@ -252,6 +252,9 @@ function tryCandidate(
   const target = trace.cells[trace.blankIndex]
   if (!target.length) return null
   const grid = trace.cells.map((cell, index) => index === trace.blankIndex ? null : cell)
+  const shown = grid.flatMap(cell => cell ?? [])
+  if (target.some(component => !shown.some(known => known.shapeId === component.shapeId)
+    || !shown.some(known => known.texture === component.texture))) return null
   const solutions = solveMatrixGrid(grid, trace.gridSize)
   if (solutions.length !== 1 || canonicalCellKey(solutions[0]) !== canonicalCellKey(target)) return null
   const familyId = 'ENMR-FAMILY-' + familyFingerprint(trace)

@@ -9,7 +9,8 @@ import { compileMatrixFixedForms } from '../../modules/cognitive-ability/matrix/
 import { generateMatrixCandidateBanks } from '../../modules/cognitive-ability/matrix/generator'
 
 const seed = 'matrix-checkpoint-synthetic'
-const bank = generateMatrixCandidateBanks(seed).choice
+const banks = generateMatrixCandidateBanks(seed)
+const bank = banks.choice
 const [form] = compileMatrixFixedForms({
   bankVersion: bank.bankVersion, items: bank.items, protocol: { kind: 'ENMR_FIXED', band: 'A1' },
   seed, use: 'CANDIDATE', generatedAt: '2026-11-30T00:00:00.000Z',
@@ -107,5 +108,73 @@ describe('controlled matrix pure checkpoint', () => {
       materialSha256: 'a'.repeat(64), originalFormHash: form.formHash,
       plannedCount: form.orderedItemIds.length, report: { reportVersion: '1.0.0', referenceMode: 'none' },
     })).toBe(1)
+  })
+
+  it('retains valid untimed answers but excludes refresh and unavailable stopwatches from aggregates', () => {
+    const [first, second, third] = form.orderedItemIds
+    let state = passPractice()
+    state = step(state, { type: 'refresh' }).state
+    state = step(state, choice(first)).state
+    const timed = choice(second)
+    if (timed.type !== 'commit' || timed.command.type !== 'answer') throw new Error('Expected timed answer')
+    state = step(state, { ...timed, command: { ...timed.command, elapsedMs: 400 } }).state
+    const unavailable = choice(third, false)
+    if (unavailable.type !== 'commit' || unavailable.command.type !== 'answer') throw new Error('Expected untimed answer')
+    state = step(state, { ...unavailable, command: { ...unavailable.command, elapsedMs: null } }).state
+    state = step(state, { type: 'commit', command: { type: 'withdraw' } }).state
+    expect(state.observations).toMatchObject([
+      { itemId: first, elapsedMs: null, rtSource: 'UNAVAILABLE_AFTER_REFRESH' },
+      { itemId: second, elapsedMs: 400, rtSource: 'CLIENT_ELAPSED' },
+      { itemId: third, elapsedMs: null, rtSource: 'UNAVAILABLE_TO_CLIENT' },
+      { status: 'WITHDRAWN' },
+    ])
+    expect(score(state).participant).toMatchObject({
+      answered: 3, valid: 3, correct: 2, accuracy: 2 / 3, medianRtMs: 400, lowerQuartileRtMs: 400, upperQuartileRtMs: 400,
+    })
+  })
+
+  it('replays a bounded construction trace and retains only a trace matching the confirmed geometry', () => {
+    const bank = banks.construction
+    const [form] = compileMatrixFixedForms({
+      bankVersion: bank.bankVersion, items: bank.items, protocol: { kind: 'ENMR_CONSTRUCTION', band: 'A1' },
+      seed, use: 'CANDIDATE', generatedAt: '2026-11-30T00:00:00.000Z',
+    })
+    const construction: ControlledMatrixMaterial = {
+      bankVersion: { key: bank.bankVersion, version: '1.0.0', sha256: bank.bankHash },
+      form, items: new Map(bank.items.map(item => [item.itemId, item])),
+    }
+    const advance = (previous: State | undefined, action: MatrixStepCommand) =>
+      advanceControlledMatrixState(construction, previous, action, (previous?.lastAt ?? 0) + 900)
+    let { state } = advance(undefined, { type: 'start' })
+    for (const itemId of form.practiceItemIds) {
+      const practice = construction.items.get(itemId)!
+      if (practice.mode !== 'construction') throw new Error('Expected construction practice')
+      state = advance(state, { type: 'commit', command: {
+        type: 'answer', elapsedMs: 800, answer: { itemId, finalComponents: [...practice.target] },
+      } }).state
+    }
+    const itemId = form.orderedItemIds[0]
+    const component = { shapeId: 'arrow', position: 4, size: 2, orientation: 0, texture: 'outline' }
+    const finalComponents = [{ ...component, orientation: 90 }]
+    const events = [
+      { operation: 'ADD' as const, itemId, sequence: 1, component },
+      { operation: 'ROTATE' as const, itemId, sequence: 2, position: 4 },
+      { operation: 'DELETE' as const, itemId, sequence: 3, position: 4 },
+      { operation: 'UNDO' as const, itemId, sequence: 4 },
+    ]
+    const action = { type: 'commit', command: {
+      type: 'answer', elapsedMs: 800, answer: { itemId, finalComponents }, constructionEvents: events,
+    } } satisfies MatrixStepCommand
+    expect(advance(state, action).state.observations[0]).toMatchObject({ constructionEvents: events })
+    expect(() => advance(state, { ...action, command: { ...action.command, constructionEvents: events.slice(0, 1) } }))
+      .toThrow('PROTOCOL_DEVIATION')
+    expect(() => advance(state, { ...action, command: { ...action.command, constructionEvents: [{ ...events[1], sequence: 1 }] } }))
+      .toThrow('PROTOCOL_DEVIATION')
+    expect(advance(state, { ...action, command: { ...action.command, constructionEvents: undefined } })
+      .state.observations[0]).not.toHaveProperty('constructionEvents')
+    expect(matrixStepCommandSchema.safeParse({ ...action, command: { ...action.command,
+      constructionEvents: Array.from({ length: 257 }, (_, index) => ({ ...events[0], sequence: index + 1 })),
+    } }).success).toBe(false)
+    expect(state.observations).toEqual([])
   })
 })
