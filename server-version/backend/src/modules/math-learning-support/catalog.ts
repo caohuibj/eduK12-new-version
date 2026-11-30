@@ -6,6 +6,10 @@ import scenarioProtocols from './materials/scenario_protocols.json'
 import toolCatalog from './materials/tool_catalog.json'
 import studentForms from './materials/student_forms.json'
 import adultForms from './materials/adult_forms.json'
+import studentScales from './materials/student_scales.json'
+import adultScales from './materials/adult_scales.json'
+import reportRules from './materials/report_rules.json'
+import supportActions from './materials/support_actions.json'
 
 export const bandSchema = z.enum(['K', 'P1', 'P2', 'P3', 'J', 'H'])
 export type MathSupportBand = z.infer<typeof bandSchema>
@@ -59,6 +63,7 @@ const toolSchema = z.object({
   form: formSchema.nullish(),
   itemCount: z.number().int().positive().optional(),
   sourceFile: z.string().optional(),
+  sourceBlobSha: z.string().regex(/^[a-f0-9]{40}$/).optional(),
   sourceId: z.string().optional(),
   sourceIds: z.array(z.string()).optional(),
   toolKey: z.string().optional(),
@@ -125,7 +130,9 @@ for (const row of tools) {
 
 export const kitVersion = toolCatalog.version
 export const reportIdentity = retainImmutableCanonicalValue(toolCatalog.derivedReportIdentity)
-export const mathSupportManifestHash = canonicalHash({ ageBands, scenarioProtocols, toolCatalog, exposure: adapters.exposureMapping })
+export const mathSupportManifestHash = canonicalHash({
+  ageBands, scenarioProtocols, toolCatalog, adapters, studentForms, adultForms, studentScales, adultScales, reportRules, supportActions,
+})
 
 export function getMathSupportProfile(key: string) {
   return profilesById.get(key)

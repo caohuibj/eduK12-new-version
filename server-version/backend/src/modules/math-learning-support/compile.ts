@@ -4,7 +4,8 @@ import {
   getMathSupportExposure, getMathSupportProfile, getMathSupportTool, kitVersion, mathSupportManifestHash, reportIdentity,
   type MathSupportBand, type MathSupportRole, type MathSupportTool,
 } from './catalog'
-import { compileRequestSchema, schoolPeriodSchema, schoolRetentionPolicySchema, type CompileRequest } from './contracts'
+import { bindPlannedMathSupportMaterial } from './material-bindings'
+import { compileRequestSchema, schoolPeriodSchema, schoolRetentionPolicySchema, type CompileRequest, curriculumConfirmationSchema } from './contracts'
 
 export class MathSupportPlanError extends Error {
   constructor(readonly code: 'PROFILE_MISMATCH' | 'INVALID_ALTERNATIVE' | 'INVALID_OPTIONAL_TOOL' | 'SCHOOL_CONFIGURATION_MISMATCH') {
@@ -110,6 +111,7 @@ export function freezeMathSupportSelection(input: {
   retentionPolicy: unknown
   actualBand: MathSupportBand
   selection: CompileRequest
+  curriculumConfirmation?: unknown
 }) {
   const period = schoolPeriodSchema.parse(input.period)
   const retentionPolicy = schoolRetentionPolicySchema.parse(input.retentionPolicy)
@@ -118,10 +120,17 @@ export function freezeMathSupportSelection(input: {
     || !input.schoolId || !input.episodeId || !input.confirmedBy)
     throw new MathSupportPlanError('SCHOOL_CONFIGURATION_MISMATCH')
   const definition = planMathSupportSlots(input.actualBand, input.selection)
+  const curriculumConfirmation = curriculumConfirmationSchema.nullish().parse(input.curriculumConfirmation) ?? null
+  const materialBindings = {
+    STUDENT: definition.roles.STUDENT.map(bindPlannedMathSupportMaterial),
+    PARENT: definition.roles.PARENT.map(bindPlannedMathSupportMaterial),
+    TEACHER_CLASS: definition.roles.TEACHER_CLASS.map(bindPlannedMathSupportMaterial),
+    TEACHER_OBSERVER: definition.roles.TEACHER_OBSERVER.map(bindPlannedMathSupportMaterial),
+  }
   const payload = {
-    schemaVersion: 1 as const, kitVersion, mathSupportManifestHash, reportIdentity,
+    schemaVersion: 2 as const, kitVersion, mathSupportManifestHash, reportIdentity,
     schoolId: input.schoolId, episodeId: input.episodeId, confirmedBy: input.confirmedBy, frozenAt,
-    period, retentionPolicy, definition,
+    period, retentionPolicy, definition, materialBindings, curriculumConfirmation,
   }
   return retainImmutableCanonicalValue({ ...structuredClone(payload), snapshotHash: canonicalHash(payload) })
 }

@@ -9,10 +9,15 @@ const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
 
 export const purposeSchema = z.enum(['COMPREHENSIVE', 'TARGETED', 'CLASS_SUPPORT'])
 
+const knowledgeStatesSchema = z.record(z.string().regex(/^task_exposure\.[a-z0-9_]+$/), knowledgeStateSchema)
+export const curriculumConfirmationSchema = z.object({
+  teacherId: z.string().guid(), knowledgeStates: knowledgeStatesSchema,
+}).strict()
+
 export const compileRequestSchema = z.object({
   protocolKey: key,
   form: formSchema,
-  knowledgeStates: z.record(z.string().regex(/^task_exposure\.[a-z0-9_]+$/), knowledgeStateSchema),
+  knowledgeStates: knowledgeStatesSchema,
   accommodations: z.object({
     neutralReadAloud: z.boolean(),
     inputMode: z.enum(['SELF', 'POINT_AND_RECORDER']),

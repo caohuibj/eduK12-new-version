@@ -8,7 +8,7 @@ import { currentClassDeliverySql } from '../organization/deliveryPolicy'
 import { appendAudit, executeCommand } from '../organization/service'
 import { bandSchema, kitVersion, mathSupportBandForGrade } from './catalog'
 import { assignMathSupportForm, freezeMathSupportSelection } from './compile'
-import { compileRequestSchema, purposeSchema } from './contracts'
+import { compileRequestSchema, curriculumConfirmationSchema, purposeSchema } from './contracts'
 import { resolveMathSupportSchoolSettings } from './school-settings'
 
 const id = z.string().guid()
@@ -134,6 +134,26 @@ export async function readMathSupportEpisode(actor: Person, episodeId: string) {
   return metadata(episode)
 }
 
+
+async function authorizeCurriculumConfirmation(
+  tx: Tx, row: MathSupportEpisode, actor: Person, knowledgeStates: z.infer<typeof compileRequestSchema>['knowledgeStates'],
+) {
+  if (actor.userId === row.responsibleActorId) {
+    await classAuthority(tx, actor, row, true)
+    return { teacherId: actor.userId, knowledgeStates }
+  }
+  const snapshot = row.snapshot
+  const prior = snapshot && typeof snapshot === 'object' && !Array.isArray(snapshot)
+    ? curriculumConfirmationSchema.safeParse(snapshot.curriculumConfirmation) : null
+  const confirmation = prior?.success && prior.data.teacherId === row.responsibleActorId ? prior.data : null
+  const taught = Object.keys(knowledgeStates).filter(key => knowledgeStates[key] === 'TAUGHT')
+  if (taught.some(key => confirmation?.knowledgeStates[key] !== 'TAUGHT')) {
+    throw new MathSupportEpisodeError(422, 'MATH_SUPPORT_RESPONSIBLE_TEACHER_CONFIRMATION_REQUIRED')
+  }
+  if (confirmation) await classAuthority(tx, { userId: confirmation.teacherId, platformRole: 'STANDARD' }, row, true)
+  return confirmation
+}
+
 export async function compileMathSupportEpisode(input: {
   episodeId: string; actor: Person; revision: number; commandKey: string; selection: z.input<typeof compileRequestSchema>
 }) {
@@ -150,10 +170,11 @@ export async function compileMathSupportEpisode(input: {
       await assertEditor(tx, input.actor, row)
       if (row.revision !== input.revision || row.status !== 'DRAFT' || row.kitVersion !== kitVersion) throw conflict()
       if (row.form !== selection.form) throw new MathSupportEpisodeError(422, 'MATH_SUPPORT_FROZEN_FORM_MISMATCH')
+      const curriculumConfirmation = await authorizeCurriculumConfirmation(tx, row, input.actor, selection.knowledgeStates)
       const settings = await resolveMathSupportSchoolSettings(tx, row.schoolId, row)
       const snapshot = freezeMathSupportSelection({
         schoolId: row.schoolId, episodeId: row.id, confirmedBy: input.actor.userId, frozenAt: new Date(),
-        ...settings, actualBand: bandSchema.parse(row.band), selection,
+        ...settings, actualBand: bandSchema.parse(row.band), selection, curriculumConfirmation,
       })
       const updated = await tx.mathSupportEpisode.updateMany({
         where: { id: row.id, revision: input.revision, status: 'DRAFT' },

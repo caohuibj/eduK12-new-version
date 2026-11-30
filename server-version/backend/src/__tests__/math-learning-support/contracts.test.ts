@@ -71,6 +71,15 @@ describe('math support application contract', () => {
       actualBand: 'P1' as const, selection: selection('P1') }
     const frozen = freezeMathSupportSelection(input)
     expect(frozen.snapshotHash).toMatch(/^[a-f0-9]{64}$/)
+    expect(frozen.schemaVersion).toBe(2)
+    expect(frozen.materialBindings.STUDENT.map(slot => slot.slotKey)).toEqual(frozen.definition.roles.STUDENT.map(slot => slot.slotKey))
+    const drafted = frozen.materialBindings.STUDENT.find(slot => slot.family === 'SCALE')!
+    expect(drafted).toMatchObject({ scoringVersion: '1.0.0', definitionHash: expect.stringMatching(/^[a-f0-9]{64}$/), admission: 'UNRESOLVED' })
+    const secondary = freezeMathSupportSelection({ ...input, actualBand: 'J', selection: selection('J') })
+    const reused = secondary.materialBindings.STUDENT.find(slot => slot.toolKey === 'value_cost_mathematics_zh_cn')!
+    expect(reused).toMatchObject({ contentVersion: '1.0.0', scoringVersion: '1.0.0', reportVersion: '1.1.0',
+      sourceCommitment: '8db7d7822006b919e03b33d0543e37f81b79f426', admission: 'UNRESOLVED' })
+
     expect(frozen.snapshotHash).toBe(freezeMathSupportSelection(input).snapshotHash)
     expect(frozen.snapshotHash).not.toBe(freezeMathSupportSelection({ ...input, retentionPolicy: { ...policy, version: 2 } }).snapshotHash)
     expect(() => freezeMathSupportSelection({ ...input, period: { ...period, schoolId: 'other-school' } })).toThrow('SCHOOL_CONFIGURATION_MISMATCH')

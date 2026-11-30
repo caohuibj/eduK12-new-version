@@ -11,6 +11,7 @@ const key = () => randomUUID()
 
 suite('math support school drafts in PostgreSQL', () => {
   const actor = { userId: key(), platformRole: 'STANDARD' as const }
+  const schoolAdmin = { userId: key(), platformRole: 'STANDARD' as const }
   const outsider = { userId: key(), platformRole: 'STANDARD' as const }
   const studentId = key()
   const schoolId = key()
@@ -21,6 +22,7 @@ suite('math support school drafts in PostgreSQL', () => {
   const policyId = key()
   const otherPolicyId = key()
   const membership = key()
+  const adminMembership = key()
   const staffAssignment = key()
   let db: PrismaClient
 
@@ -29,6 +31,7 @@ suite('math support school drafts in PostgreSQL', () => {
     db = new PrismaClient({ datasources: { db: { url } } })
     await db.user.createMany({ data: [
       { id: actor.userId, username: 'math-teacher-' + actor.userId, role: 'TEACHER' as const },
+      { id: schoolAdmin.userId, username: 'math-admin-' + schoolAdmin.userId, role: 'ADMIN' as const },
       { id: outsider.userId, username: 'math-outsider-' + outsider.userId, role: 'TEACHER' as const },
       { id: studentId, username: 'math-student-' + studentId, role: 'STUDENT' as const },
     ].map(user => ({ ...user, passwordHash: 'synthetic', accountDomain: 'SCHOOL' as const })) })
@@ -39,6 +42,9 @@ suite('math support school drafts in PostgreSQL', () => {
       organizationId, product: 'HUISCHOOL', status: 'ACTIVE', grantedByUserId: actor.userId,
     })) })
     await db.organizationMembership.create({ data: { id: membership, organizationId: schoolId, userId: actor.userId } })
+    await db.organizationMembership.create({ data: { id: adminMembership, organizationId: schoolId, userId: schoolAdmin.userId, orgRole: 'ORG_ADMIN' } })
+    await db.educationProductRoleGrant.create({ data: { id: key(), organizationId: schoolId, membershipId: adminMembership,
+      product: 'HUISCHOOL', role: 'PRODUCT_ADMIN', grantedByUserId: actor.userId } })
     await db.organizationPersonaGrant.create({ data: {
       id: key(), membershipId: membership, organizationId: schoolId, persona: 'TEACHER', grantedByUserId: actor.userId,
     } })
@@ -90,6 +96,8 @@ suite('math support school drafts in PostgreSQL', () => {
         return exposure ? [[exposure.confirmationKey, 'TAUGHT' as const]] : []
       })) }
     const draft = { actor, episodeId: episode.id, revision: 1, selection }
+    await expect(compileMathSupportEpisode({ ...draft, actor: schoolAdmin, commandKey: key() }))
+      .rejects.toThrow('MATH_SUPPORT_RESPONSIBLE_TEACHER_CONFIRMATION_REQUIRED')
     const commands = [key(), key()]
     const results = await Promise.allSettled(commands.map(commandKey => compileMathSupportEpisode({ ...draft, commandKey })))
     const success = results.findIndex(result => result.status === 'fulfilled')
@@ -101,6 +109,9 @@ suite('math support school drafts in PostgreSQL', () => {
     expect(await db.mathSupportEpisode.count({ where: { schoolId } })).toBe(1)
     const persisted = await db.mathSupportEpisode.findUniqueOrThrow({ where: { id: episode.id } })
     expect(persisted.snapshot).toMatchObject({ retentionPolicy: { id: policyId, retentionDays: 30 }, period: { id: periodId } })
+    expect(persisted.snapshot).toMatchObject({ curriculumConfirmation: { teacherId: actor.userId, knowledgeStates: selection.knowledgeStates } })
+    const adminUpdate = await compileMathSupportEpisode({ ...draft, actor: schoolAdmin, revision: 2, commandKey: key() })
+    expect(adminUpdate).toMatchObject({ revision: 3, coverageIncomplete: false })
     await expect(readMathSupportEpisode(outsider, episode.id)).rejects.toThrow('MATH_SUPPORT_EPISODE_UNAVAILABLE')
     await db.$executeRaw`UPDATE "organization_staff_class_assignments" SET "valid_until" = clock_timestamp()
       WHERE "id" = ${staffAssignment}`
