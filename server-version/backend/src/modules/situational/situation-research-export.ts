@@ -102,7 +102,7 @@ export function buildSituationalResearchArtifact(input: {
 }
 
 export async function exportSituationalResearchAttempt(attemptId: string, userId: string) {
-  const row = await prisma.situationalAttempt.findUnique({ where: { id: attemptId }, include: { rawSubmission: true } })
+  const row = await prisma.situationalAttempt.findUnique({ where: { id: attemptId, teacherAttemptId: null }, include: { rawSubmission: true } })
   if (!row) throw new InstrumentFinalSubmitError('INSTRUMENT_NOT_AVAILABLE', '研究记录不可用', 403)
   const authority = { userId, attemptId, definitionHash: row.definitionHash, embedded: Boolean(row.compositeAttemptId) }
   const grant = authorizeSituationalResearchExport(authority)

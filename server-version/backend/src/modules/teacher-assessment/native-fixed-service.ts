@@ -1,0 +1,118 @@
+import { randomUUID } from 'node:crypto'
+import type { PrismaClient } from '@prisma/client'
+import { z } from 'zod'
+import { canonicalHash } from '../assessment-runtime/canonical'
+import { encryptUnifiedRuntimePayload } from '../assessment-runtime/security'
+import { encryptFrozenSituationalRuntimeSnapshot, freezeSituationalRuntimeAtAttemptStart } from '../assessment-runtime/situational-runtime-snapshot'
+import { getParticipantKey } from '../assessment-runtime/participant-key'
+import { getAssessmentOperationalHold } from '../assessment-governance/operational-hold'
+import { deliveryFor, loadAttempt, type DeliveryProvider } from './attempt-delivery'
+import { allowTeacherResume } from './attempt-start'
+import { verifyAttemptExpiry, type ActorProof } from './attempt-access'
+import { advanceFixedDraft, fixedDraftInput, fixedFormalItem } from './native-fixed-draft'
+import { nativeIdentitySelect, teacherNativeLaunch, teacherNativeSubject, verifyLaunchContext, type TeacherNativeDraft } from './native-host'
+import { assertTeacherEnrollmentNotErased } from './withdrawal-index'
+import { StudyCommandError } from './study-service'
+
+type Target=ActorProof & {attemptId:string;moduleId:string}
+type Write=Target & {key:string;matchRevision?:number;token?:string}
+const ackInput=z.object({revision:z.number().int().positive(),pageId:z.string().min(1).max(256),instructionConfirm:z.literal('ACKNOWLEDGED')}).strict()
+const conflict=(code:string,message:string):never=>{throw new StudyCommandError(409,code,message)}
+const checkRevision=(supplied:number,expected:number,match?:number)=>{
+  if (supplied!==expected || (match!==undefined && match!==expected))
+    throw new StudyCommandError(409,'REVISION_CONFLICT','当前版本已更新',[{path:'revision',currentRevision:expected}])
+}
+type Progress={revision:number;data:{nativeAttemptId:string;nativeDraftRevision:number;currentNodeKey:string;savedAt:string}}
+const startReceipt=z.object({childId:z.uuid(),expires:z.number().int().positive(),revision:z.number().int().positive()})
+
+export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'start'|'save',body:unknown,provider:DeliveryProvider) {
+  const input=op==='start'?ackInput.parse(body):fixedDraftInput.parse(body)
+  const key=z.uuid().parse(request.key).toLowerCase()
+  return db.$transaction(async tx=>{
+    const ctx=await loadAttempt(tx,request)
+    const {attempt,access}=ctx,{enrollment,actorId}=access
+    await assertTeacherEnrollmentNotErased(tx,enrollment.projectId,enrollment.studyId,enrollment.existingIdentityRef,key)
+    const current=await deliveryFor(tx,ctx,request.moduleId,provider)
+    const fixed=current.slot.fixed
+    if (!fixed) return conflict('NATIVE_DELIVERY_PENDING','此模块的正式投放尚未接通')
+    if (op==='save') {
+      if (!current.child) return conflict('NATIVE_NOT_STARTED','请先完成模块的开始确认')
+      verifyLaunchContext(current.child,request.token)
+    }
+    const requestHash=getParticipantKey(canonicalHash({op:'teacher-native-'+op,attempt:attempt.id,moduleId:request.moduleId,input,match:request.matchRevision??null}))
+    const prior=await tx.teacherStudyCommand.findUnique({where:{actorId_idempotencyKey:{actorId,idempotencyKey:key}}})
+    if (prior) {
+      if (prior.requestHash!==requestHash) return conflict('IDEMPOTENCY_CONFLICT','请求键已用于不同操作')
+      if (access.study.status==='CLOSED') await allowTeacherResume(tx,access,attempt)
+      await verifyAttemptExpiry(tx,access)
+      if (op==='save') return prior.result as Progress
+      const receipt=startReceipt.parse(prior.result)
+      if (current.child?.id!==receipt.childId) return conflict('NATIVE_BINDING_CONFLICT','原生启动记录不可用')
+      return {revision:receipt.revision,data:teacherNativeLaunch(current.child,receipt.expires)}
+    }
+    let result,receipt
+    if ('instructionConfirm' in input) {
+      checkRevision(input.revision,attempt.revision,request.matchRevision)
+      if (input.pageId!==request.moduleId+'-ENTRY' || (!current.child && current.page)) return conflict('STAGE_LOCKED','请先完成当前练习并确认本模块说明')
+      let child=current.child
+      let parentRevision=attempt.revision
+      if (!child) {
+        const s=current.slot
+        if (getAssessmentOperationalHold({family:'SITUATIONAL',key:s.instrumentKey,version:s.instrumentVersion}))
+          return conflict('OPERATIONAL_HOLD','本模块已暂停新作答')
+        const [clock]=await tx.$queryRaw<{at:Date}[]>`SELECT clock_timestamp() AS at`
+        const clockAt=clock.at,at=clockAt.toISOString()
+        const snapshot=freezeSituationalRuntimeAtAttemptStart({instrumentKey:s.instrumentKey,instrumentVersion:s.instrumentVersion,definition:fixed.definition,frozenAt:clockAt})
+        if (snapshot.definitionHash!==s.definitionHash || snapshot.compiledRuntimeHash!==s.compiledRuntimeHash)
+          return conflict('MANIFEST_CONFLICT','原生快照与发布清单不一致')
+        const id=randomUUID()
+        const draft:TeacherNativeDraft={version:1,childId:id,moduleId:request.moduleId,definitionHash:s.definitionHash,epoch:attempt.attemptEpoch,
+          acknowledgedAt:at,entryResponse:'ACKNOWLEDGED',index:0,history:[],items:{}}
+        child=await tx.situationalAttempt.create({data:{id,teacherAttemptId:attempt.id,teacherModuleId:request.moduleId,teacherDraftRevision:1,
+          teacherDraftCipher:encryptUnifiedRuntimePayload(draft),participantKey:teacherNativeSubject(enrollment.participantPseudonym),attemptNo:1,
+          attemptEpoch:attempt.attemptEpoch,deliveryMode:'FINAL_ONLY',runtimeGeneration:'UNIFIED_V1',status:'IN_PROGRESS',startedAt:clockAt,
+          instrumentKey:s.instrumentKey,instrumentVersion:s.instrumentVersion,definitionHash:snapshot.definitionHash,compiledRuntimeHash:snapshot.compiledRuntimeHash,
+          scorerKey:snapshot.scorerKey,scoringVersion:snapshot.scoringVersion,frozenAt:clockAt,runtimeSnapshotEncrypted:encryptFrozenSituationalRuntimeSnapshot(snapshot)},
+          select:{...nativeIdentitySelect,teacherDraftCipher:true}})
+        parentRevision=(await tx.teacherAttempt.update({where:{id:attempt.id,revision:attempt.revision},data:{state:'IN_PROGRESS',revision:{increment:1}},select:{revision:true}})).revision
+      }
+      const expires=Math.floor(Date.now()/1000)+300
+      receipt={childId:child.id,expires,revision:parentRevision}
+      result={revision:parentRevision,data:teacherNativeLaunch(child,expires)}
+    } else {
+      const {child,draft}=current
+      if (!child || !draft || child.status!=='IN_PROGRESS') return conflict('STAGE_LOCKED','本模块当前不接受草稿')
+      checkRevision(input.revision,child.teacherDraftRevision!,request.matchRevision)
+      const [clock]=await tx.$queryRaw<{at:Date}[]>`SELECT clock_timestamp() AS at`
+      const savedAt=clock.at.toISOString()
+      if (draft.history.length>=4096) return conflict('NATIVE_EVENT_LIMIT','本次原生作答已达到事件记录上限')
+      advanceFixedDraft(fixed.source,draft,input,savedAt)
+      draft.history.push({at:savedAt,nodeKey:input.nodeKey,action:input.action,...('optionId' in input?{optionId:input.optionId}:{}),
+        ...('value' in input?{value:input.value}:{})})
+      const updated=await tx.situationalAttempt.update({where:{id:child.id,teacherDraftRevision:input.revision,status:'IN_PROGRESS'},
+        data:{teacherDraftCipher:encryptUnifiedRuntimePayload(draft),teacherDraftRevision:{increment:1}},select:{teacherDraftRevision:true}})
+      const row=await tx.teacherAttempt.update({where:{id:attempt.id,revision:attempt.revision},data:{revision:{increment:1}},select:{revision:true}})
+      result={revision:row.revision,data:{nativeAttemptId:child.id,nativeDraftRevision:updated.teacherDraftRevision!,
+        currentNodeKey:fixedFormalItem(fixed.source,draft).itemId,savedAt}}
+      receipt=result
+    }
+    await tx.teacherStudyCommand.create({data:{id:randomUUID(),studyId:enrollment.studyId,actorId,idempotencyKey:key,requestHash,result:receipt}})
+    if (access.study.status==='CLOSED') await allowTeacherResume(tx,access,attempt)
+    await verifyAttemptExpiry(tx,access)
+    return result
+  })
+}
+
+export async function readTeacherNativeDraft(db:PrismaClient,request:Target & {token?:string},provider:DeliveryProvider) {
+  return db.$transaction(async tx=>{
+    const ctx=await loadAttempt(tx,request)
+    const {child,draft,slot,item}=await deliveryFor(tx,ctx,request.moduleId,provider)
+    if (!child || !draft || !slot.fixed) return conflict('NATIVE_NOT_STARTED','当前模块没有原生草稿')
+    verifyLaunchContext(child,request.token)
+    if (ctx.access.study.status==='CLOSED') await allowTeacherResume(tx,ctx.access,ctx.attempt)
+    await verifyAttemptExpiry(tx,ctx.access)
+    const saved=draft.items[item.itemId]
+    return {revision:ctx.attempt.revision,data:{nativeAttemptId:child.id,nativeDraftRevision:child.teacherDraftRevision,currentNodeKey:item.itemId,
+      presented:item.currentStage==='CONFIDENCE'?Boolean(saved?.confidencePresentedAt):saved!==undefined,currentStage:item.currentStage,optionId:saved?.optionId??null,confidence:saved?.confidence??null,skipped:saved?.skipped??false}}
+  })
+}

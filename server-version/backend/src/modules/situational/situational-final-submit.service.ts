@@ -343,8 +343,8 @@ export async function commitPreparedSituationalFinal(tx: Prisma.TransactionClien
   await lockSituationalAttempt(tx, input.attemptId)
   const current = await transactionRow(tx, input.attemptId)
   if (!current) throw new InstrumentFinalSubmitError('STALE_ATTEMPT', '情境化测评记录不存在', 404)
-  if (host.kind === 'TRAINING' ? current.surveyAttemptId != null
-    : host.kind !== 'SURVEY' || current.surveyAttemptId == null || current.userId != null || current.compositeAttemptId != null) {
+  if (current.teacherAttemptId != null || (host.kind === 'TRAINING' ? current.surveyAttemptId != null
+    : host.kind !== 'SURVEY' || current.surveyAttemptId == null || current.userId != null || current.compositeAttemptId != null)) {
     throw new InstrumentFinalSubmitError('STALE_ATTEMPT', '情境化测评宿主不匹配', 403)
   }
   await host.assertLockedAuthority(current)

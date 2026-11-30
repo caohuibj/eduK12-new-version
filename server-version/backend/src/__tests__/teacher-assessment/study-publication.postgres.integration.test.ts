@@ -27,6 +27,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     vi.stubEnv('SURVEY_WORKSPACE_ENABLED','true')
     vi.stubEnv('SURVEY_PUBLICATION_ENABLED','true')
     vi.stubEnv('DATA_ENCRYPTION_KEY','34'.repeat(32))
+    vi.stubEnv('DATA_PSEUDONYM_KEY','52'.repeat(32))
     const user = await db.user.create({data:{username:'teacher-study-'+randomUUID(),accountDomain:'SURVEY',passwordHash:'synthetic-only'}})
     ownerId = user.id
     const login = 'r'+randomUUID().replace(/-/g,'').slice(0,18)
@@ -553,6 +554,106 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
           expect((await live(await open('T2'))).data.items[0].type).toBe('MODULE_INSTRUCTION')
         }
       }
+    } finally {release=undefined}
+  },60000)
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('requires a real entry click before opening the native child and restores only its encrypted fixed-choice draft',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'A'),delivery:loadPracticeCatalog(root,'A')}
+      const {path,studyId}=await activeTeacherStudy({...draft,selectedModules:[...release.publication.required]})
+      const actor=await enrollVisit(path), other=await enrollVisit(path)
+      const visit='/enrollments/'+actor.id+'/attempts', startBody={wave:'SINGLE',resume:true}
+      const started=await post(visit,startBody,randomUUID(),actor.headers), id=started.data.attemptId
+      const moduleId=started.data.modules[0].moduleId
+      const slot='/attempts/'+id+'/modules/'+moduleId, native=slot+'/native'
+      const read=async(path:string,headers:Record<string,string>=actor.headers)=>{
+        const res=await fetch(origin+path,{headers})
+        return {status:res.status,...await res.json()}
+      }
+      const launch=(revision:number,key=randomUUID(),headers=actor.headers)=>post(native+'/start',
+        {revision,pageId:moduleId+'-ENTRY',instructionConfirm:'ACKNOWLEDGED'},key,headers)
+      expect((await launch(1)).error.code).toBe('STAGE_LOCKED')
+      expect(await db.situationalAttempt.count({where:{teacherAttemptId:id}})).toBe(0)
+      let screen=await read(slot+'/delivery')
+      for(let n=0;n<32 && screen.data.items[0].type!=='MODULE_INSTRUCTION';n++){
+        expect((await post(slot+'/practice',{revision:screen.revision,pageId:screen.data.items[0].itemId,action:'CONFIRM_PAGE'},randomUUID(),actor.headers)).status).toBe(200)
+        screen=await read(slot+'/delivery')
+      }
+      expect(screen.data.items[0].type).toBe('MODULE_INSTRUCTION')
+      expect((await launch(screen.revision,randomUUID(),other.headers)).status).toBe(403)
+      const key=randomUUID()
+      const [one,two]=await Promise.all([launch(screen.revision,key),launch(screen.revision,key)])
+      expect(one.status).toBe(200)
+      expect(one.data).toEqual(two.data)
+      const childId=one.data.nativeAttemptId, token=one.data.launchContextToken
+      expect(one.data).toMatchObject({moduleId,kind:'PARTICIPANT_RUNTIME',state:'IN_PROGRESS',nativeAttemptId:expect.any(String)})
+      let revision=one.revision
+      const headers={...actor.headers,'X-Teacher-Launch-Context':token}
+      const parentStatus=await statusOf(id,actor.headers)
+      expect(parentStatus.data.modules[0]).toMatchObject({state:'IN_PROGRESS',nativeAttemptId:childId})
+      expect((await statusOf(id,{Cookie:cookie})).data.modules).toEqual([])
+      expect((await read(native+'/draft')).status).toBe(403)
+      expect((await read(native+'/draft',{Cookie:cookie,'X-Teacher-Launch-Context':token})).status).toBe(403)
+      expect((await post(native+'/start',{revision,pageId:moduleId+'-ENTRY',instructionConfirm:'ACKNOWLEDGED'})).status).toBe(403)
+      expect((await read(native+'/draft',{...other.headers,'X-Teacher-Launch-Context':token})).status).toBe(403)
+      expect((await read(native+'/draft',{...actor.headers,'X-Teacher-Launch-Context':'1000000000.'+'0'.repeat(64)})).status).toBe(403)
+      expect((await post(slot+'/practice',{revision,pageId:moduleId+'-ENTRY',action:'REPEAT_PRACTICE'},randomUUID(),actor.headers)).status).toBe(409)
+      const first=(await read(slot+'/delivery')).data.items[0]
+      const nodeKey=first.itemId, option=first.options[0].optionId
+      expect(first.confidenceOptions).toEqual([])
+      expect((await read(native+'/draft',headers)).data).toMatchObject({nativeDraftRevision:1,currentNodeKey:nodeKey,presented:false,optionId:null})
+      const save=(body:Record<string,unknown>,key=randomUUID())=>post(native+'/draft',{nodeKey,...body},key,headers,'PATCH')
+      expect((await save({action:'SELECT',revision:1,optionId:option})).error.code).toBe('EXPOSURE_REQUIRED')
+      expect((await save({action:'PRESENTED',revision:1})).status).toBe(200)
+      expect((await save({action:'SELECT',revision:2,optionId:'wrong-option'})).status).toBe(422)
+      const saveKey=randomUUID(), val={action:'SELECT',revision:2,optionId:option}
+      const stored=await save(val,saveKey)
+      expect(stored.status).toBe(200)
+      expect((await save(val,saveKey)).data).toEqual(stored.data)
+      expect((await read(slot+'/delivery')).data.items[0].confidenceOptions).toEqual([])
+      expect((await save({action:'CONFIDENCE',revision:3,value:75})).error.code).toBe('CONFIDENCE_UNAVAILABLE')
+      expect((await save({action:'CONTINUE',revision:3})).status).toBe(200)
+      expect((await read(slot+'/delivery')).data.items[0]).toMatchObject({currentStage:'CONFIDENCE',confidenceOptions:[25,50,75,95],options:[]})
+      expect((await save({action:'SELECT',revision:4,optionId:'DONT_KNOW'})).error.code).toBe('STAGE_LOCKED')
+      expect((await save({action:'CONFIDENCE',revision:4,value:75})).error.code).toBe('EXPOSURE_REQUIRED')
+      expect((await save({action:'PRESENTED',revision:4})).status).toBe(200)
+      const rated=await save({action:'CONFIDENCE',revision:5,value:75})
+      expect(rated.status).toBe(200)
+      revision=rated.revision
+      const checkpoint={revision,currentModuleId:moduleId,currentNodeKey:nodeKey,nativeDraftRevision:6}
+      expect((await post('/attempts/'+id+'/checkpoint',checkpoint,randomUUID(),actor.headers,'PATCH')).status).toBe(200)
+      const resumeKey=randomUUID()
+      const resumed=await post(visit,startBody,resumeKey,actor.headers)
+      expect(resumed.data.modules[0]).toMatchObject({nativeAttemptId:childId,state:'IN_PROGRESS'})
+      expect((await post(visit,startBody,resumeKey,actor.headers)).data).toEqual(resumed.data)
+      const resumedHeaders={...actor.headers,'X-Teacher-Launch-Context':resumed.data.modules[0].launchContextToken}
+      expect((await read(native+'/draft',resumedHeaders)).data).toMatchObject({currentNodeKey:nodeKey,nativeDraftRevision:6,optionId:option,confidence:75})
+      const moved=await save({action:'CONTINUE',revision:6})
+      expect(moved.status).toBe(200)
+      const next=moved.data.currentNodeKey
+      expect(next).not.toBe(nodeKey)
+      expect((await save({action:'BACK',revision:7,nodeKey:next})).error.code).toBe('STAGE_LOCKED')
+      expect((await save({action:'PRESENTED',revision:7,nodeKey:next})).status).toBe(200)
+      expect((await save({action:'SELECT',revision:8,nodeKey:next,optionId:'DONT_KNOW'})).status).toBe(200)
+      expect((await read(slot+'/delivery')).data.items[0].confidenceOptions).toEqual([])
+      expect((await save({action:'CONFIDENCE',revision:9,nodeKey:next,value:50})).error.code).toBe('CONFIDENCE_UNAVAILABLE')
+      expect((await save({action:'CONTINUE',revision:9,nodeKey:next})).data.currentNodeKey).not.toBe(next)
+      const nativeRow=await db.situationalAttempt.findUniqueOrThrow({where:{id:childId}})
+      expect(nativeRow).toMatchObject({userId:null,surveyAttemptId:null,compositeAttemptId:null,teacherAttemptId:id,teacherModuleId:moduleId,teacherDraftRevision:10})
+      expect(nativeRow.teacherDraftCipher).not.toContain(nodeKey)
+      expect(nativeRow.runtimeSnapshotEncrypted).not.toContain(nodeKey)
+      await expect(db.situationalAttempt.update({where:{id:childId},data:{teacherModuleId:'other'}})).rejects.toThrow()
+      const commands=await db.teacherStudyCommand.findMany({where:{studyId,actorId:'survey-participant:'+actor.person.id},select:{result:true}})
+      expect(JSON.stringify(commands)).not.toContain(token)
+      expect(JSON.stringify(commands)).not.toContain('"optionId"')
+      await db.teacherAttempt.update({where:{id},data:{state:'PAUSED'}})
+      expect((await read('/attempts/'+id)).data.modules[0]).toMatchObject({state:'IN_PROGRESS',nativeAttemptId:childId,launchContextToken:null,expiresAt:null})
+      expect((await read(native+'/draft',headers)).error.code).toBe('STAGE_LOCKED')
+      await post('/enrollments/'+actor.id+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),actor.headers)
+      expect((await read(native+'/draft',headers)).error.code).toBe('WITHDRAWN')
+      expect((await save(val,saveKey)).error.code).toBe('WITHDRAWN')
+      await post('/enrollments/'+actor.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),actor.headers)
+      expect(await db.situationalAttempt.count({where:{id:childId}})).toBe(0)
     } finally {release=undefined}
   },60000)
   it('rolls activation back when its project scope expires while waiting for approval',async() => {

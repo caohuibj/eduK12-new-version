@@ -2194,6 +2194,10 @@ model SituationalAttempt {
   surveyAttemptId       String?                @map("survey_attempt_id")
   surveyPublicationId   String?                @map("survey_publication_id")
   surveySlotKey         String?                @map("survey_slot_key")
+  teacherAttemptId      String?                @map("teacher_attempt_id") @db.Uuid
+  teacherModuleId       String?                @map("teacher_module_id")
+  teacherDraftRevision  Int?                   @map("teacher_draft_revision")
+  teacherDraftCipher    String?                @map("teacher_draft_cipher")
   surveyLockedAnswersCipher String?             @map("survey_locked_answers_cipher")
   surveyLockedAnswersHash String?               @map("survey_locked_answers_hash")
   participantKey         String                 @map("participant_key")
@@ -2226,6 +2230,7 @@ model SituationalAttempt {
   compositeAttempt CompositeAssessmentAttempt? @relation("CompositeAttemptSituationalAttempts", fields: [compositeAttemptId], references: [id], onDelete: Cascade)
   compositeItem   CompositeAssessmentItem? @relation("CompositeSituationalAttempts", fields: [compositeItemId], references: [id], onDelete: Restrict)
   rawSubmission SituationalRawSubmission?
+  teacherAttempt TeacherAttempt? @relation(fields:[teacherAttemptId],references:[id],onDelete:Cascade,onUpdate:Restrict)
   surveyAttempt SurveyWaveAttempt? @relation("SurveySituationalAttempts", fields: [surveyAttemptId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   surveyPublication SurveyPublication? @relation("SurveySituationalPublication", fields: [surveyPublicationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
 
@@ -2238,6 +2243,7 @@ model SituationalAttempt {
   @@index([compositeAttemptId, status])
   @@unique([compositeAttemptId, compositeItemId], map: "situational_attempts_composite_item_key")
   @@unique([surveyAttemptId, surveySlotKey, attemptEpoch], map: "situational_attempts_survey_slot_epoch_key")
+  @@unique([teacherAttemptId,teacherModuleId,attemptEpoch],map:"situational_attempts_teacher_module_epoch_key")
   @@map("situational_attempts")
 }
 
@@ -3264,6 +3270,7 @@ model TeacherAttempt {
   snapshotHash    String? @map("snapshot_hash")
   enrollment      TeacherEnrollment @relation(fields:[enrollmentId,studyId],references:[id,studyId],onDelete:Cascade,onUpdate:Restrict)
   manifest        TeacherManifest @relation(fields:[studyId,manifestId],references:[studyId,id],onDelete:Restrict,onUpdate:Restrict)
+  nativeChildren  SituationalAttempt[]
   @@unique([enrollmentId,wave,attemptEpoch])
   @@map("teacher_attempts")
 }

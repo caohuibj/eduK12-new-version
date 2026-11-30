@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto'
 import { Prisma, type PrismaClient } from '@prisma/client'
 import { z } from 'zod'
 import { canonicalHash } from '../assessment-runtime/canonical'
+import { fixedFormalItem, readFixedDraft } from './native-fixed-draft'
+import { nativeIdentitySelect, verifyNativeChild } from './native-host'
 import { attemptManifest } from './attempt-plan'
 import { allowTeacherResume } from './attempt-start'
 import { denyAttempt, participantAttemptAccess, verifyAttemptExpiry, type ActorProof } from './attempt-access'
@@ -20,7 +22,7 @@ const practiceSchema=z.object({action:z.enum(['CONFIRM_PAGE','REPEAT_PRACTICE'])
 const checkpointSchema=z.object({revision,currentModuleId:text,currentNodeKey:text,nativeDraftRevision:z.number().int().nonnegative()}).strict()
 const conflict=(code:string,message:string):never=>{throw new StudyCommandError(409,code,message)}
 
-async function loadAttempt(tx:Tx,request:ParticipantRequest) {
+export async function loadAttempt(tx:Tx,request:ParticipantRequest) {
   const ref=await tx.teacherAttempt.findUnique({where:{id:request.attemptId},select:{enrollmentId:true}})
   if (!ref) return denyAttempt()
   const access=await participantAttemptAccess(tx,ref.enrollmentId,request)
@@ -32,7 +34,7 @@ async function loadAttempt(tx:Tx,request:ParticipantRequest) {
   return {access,attempt,manifest}
 }
 
-async function deliveryFor(tx:Tx,context:Awaited<ReturnType<typeof loadAttempt>>,moduleId:string,provider:DeliveryProvider) {
+export async function deliveryFor(tx:Tx,context:Awaited<ReturnType<typeof loadAttempt>>,moduleId:string,provider:DeliveryProvider) {
   const {attempt,manifest}=context
   const online=new Set(manifest.moduleBindings.filter(b=>b.kind==='PARTICIPANT_RUNTIME').map(b=>b.moduleId))
   if (!attempt.moduleOrder.includes(moduleId) || !online.has(moduleId)) return denyAttempt()
@@ -40,7 +42,11 @@ async function deliveryFor(tx:Tx,context:Awaited<ReturnType<typeof loadAttempt>>
   if (attempt.moduleOrder.find(id=>online.has(id))!==moduleId) return conflict('MODULE_LOCKED','此模块尚未开放')
   const catalog=provider(manifest.scenario)
   verifyPracticeVersion(manifest,context.access.manifest.publicationTerms,catalog.practice.contentHash)
-  const session={attemptId:attempt.id,attemptEpoch:attempt.attemptEpoch,formalStarted:false}
+  const child=await tx.situationalAttempt.findUnique({where:{teacherAttemptId_teacherModuleId_attemptEpoch:{teacherAttemptId:attempt.id,teacherModuleId:moduleId,attemptEpoch:attempt.attemptEpoch}},
+    select:{...nativeIdentitySelect,teacherDraftCipher:true}})
+  const binding=manifest.moduleBindings.find(b=>b.moduleId===moduleId)!
+  if (child) verifyNativeChild(child,attempt,context.access.enrollment.participantPseudonym,binding)
+  const session={attemptId:attempt.id,attemptEpoch:attempt.attemptEpoch,formalStarted:child!==null}
   const state=savedPracticeState(attempt.practiceState,catalog.practice)
   const earlier=new Set<PracticeInteraction>()
   if (manifest.scenario==='C') {
@@ -53,7 +59,9 @@ async function deliveryFor(tx:Tx,context:Awaited<ReturnType<typeof loadAttempt>>
     }
   }
   const current=currentPractice(catalog,manifest,moduleId,attempt.moduleOrder,session,state,earlier)
-  return {...current,session,state,practice:catalog.practice,item:publicPracticeItem(moduleId,current.page)}
+  const draft=child?readFixedDraft(child):null
+  const item=child&&draft?fixedFormalItem(current.slot.fixed?.source,draft):publicPracticeItem(moduleId,current.page)
+  return {...current,session,state,practice:catalog.practice,item,child,draft}
 }
 
 export async function readTeacherDelivery(db:PrismaClient,request:ParticipantRequest,provider:DeliveryProvider) {
@@ -92,9 +100,10 @@ export async function saveTeacherNavigation(db:PrismaClient,request:CommandReque
     const savedAt=clock.savedAt.toISOString()
     let update:Prisma.TeacherAttemptUpdateInput
     if ('currentNodeKey' in input) {
-      if (input.nativeDraftRevision!==0) return conflict('NATIVE_DRAFT_CONFLICT','当前练习或说明页没有原生草稿')
-      update={navigation:{moduleId,nodeKey,nativeDraftRevision:0,savedAt}}
+      if (input.nativeDraftRevision!==(current.child?.teacherDraftRevision??0)) return conflict('NATIVE_DRAFT_CONFLICT','原生草稿版本已变化')
+      update={navigation:{moduleId,nodeKey,nativeDraftRevision:input.nativeDraftRevision,savedAt}}
     } else {
+      if (current.child) return conflict('STAGE_LOCKED','本模块已开始正式作答')
       const {session,state,practice,next}=current
       if (input.action==='REPEAT_PRACTICE') {
         state.confirmed=[]

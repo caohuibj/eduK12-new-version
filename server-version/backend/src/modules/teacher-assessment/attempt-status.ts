@@ -1,5 +1,7 @@
 import type { PrismaClient } from '@prisma/client'
-import { attemptManifest, initialModuleStates, participantManifest } from './attempt-plan'
+import { resumeWindowOpen } from './attempt-start'
+import { teacherModuleStates } from './native-host'
+import { attemptManifest, participantManifest } from './attempt-plan'
 import { denyAttempt, participantAttemptAccess, verifyAttemptExpiry, type ActorProof } from './attempt-access'
 import { assertStudyScopeUnexpired, studyProjectScope } from './study-service'
 
@@ -12,8 +14,10 @@ export async function readTeacherAttemptStatus(db:PrismaClient,attemptId:string,
       const row=await tx.teacherAttempt.findUniqueOrThrow({where:{id:attemptId}})
       if (row.manifestId!==access.manifest.id) return denyAttempt()
       const visible=participantManifest(attemptManifest.parse(access.manifest.payload),row.moduleOrder)
+      const allowLaunch=row.state==='IN_PROGRESS' && !row.submittedAt && await resumeWindowOpen(tx,access,row)
+      const modules=await teacherModuleStates(tx,row,access.enrollment.participantPseudonym,visible,allowLaunch)
       await verifyAttemptExpiry(tx,access)
-      return {revision:row.revision,data:{attemptId,state:row.state,revision:row.revision,modules:initialModuleStates(visible),reportState:row.reportState}}
+      return {revision:row.revision,data:{attemptId,state:row.state,revision:row.revision,modules,reportState:row.reportState}}
     }
     const scope=await studyProjectScope(tx,actor.coordinatorId,'validate',ref.enrollment.projectId)
     const [row]=await tx.$queryRaw<{state:string;revision:number;reportState:string}[]>`SELECT a.state,a.revision,a.report_state AS "reportState"

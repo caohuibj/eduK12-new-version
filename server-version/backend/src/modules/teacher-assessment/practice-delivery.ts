@@ -1,14 +1,15 @@
 import { z } from 'zod'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { compiledTeacherModules } from './study-publication'
-import { loadTeacherBank, type TeacherScenario } from './release.manifest'
+import type { SituationRuntimeDefinition } from '../situational/situation-runtime-definition'
+import { loadTeacherBank, type FixedChoiceModule, type TeacherScenario } from './release.manifest'
 import type { compilePractice, PracticeInteraction } from './practice'
 import type { AttemptManifest } from './attempt-plan'
 import { StudyCommandError } from './study-service'
 
 type Practice = ReturnType<typeof compilePractice>
 type Page = NonNullable<ReturnType<Practice['currentPage']>>
-type Slot = {instrumentKey:string;instrumentVersion:string;definitionHash:string;compiledRuntimeHash:string;interactions:PracticeInteraction[]}
+type Slot = {instrumentKey:string;instrumentVersion:string;definitionHash:string;compiledRuntimeHash:string;interactions:PracticeInteraction[];fixed?:{source:FixedChoiceModule;definition:SituationRuntimeDefinition}}
 export type PracticeCatalog = {bankHash:string;bankId:string;scenario:TeacherScenario;practice:Practice;slots:ReadonlyMap<string,Slot>}
 const tasks:Record<string,PracticeInteraction[]> = {
   'A-LEARNING':['SINGLE_CHOICE','STAGED_CONFIRMATION','FREE_TEXT'],'A-REFLECTION':['SINGLE_CHOICE'],
@@ -18,7 +19,7 @@ const tasks:Record<string,PracticeInteraction[]> = {
 export function loadPracticeCatalog(root:string,scenario:TeacherScenario):PracticeCatalog {
   const bank=loadTeacherBank(root,scenario)
   const slots=new Map<string,Slot>()
-  for (const {runtime,moduleId} of compiledTeacherModules(bank)) {
+  for (const {runtime,moduleId,definition} of compiledTeacherModules(bank)) {
     const fixed=bank.fixedModules.find(m=>m.moduleId===moduleId)
     const interactions=new Set<PracticeInteraction>(tasks[moduleId])
     if (fixed) for (const item of fixed.items) {
@@ -27,7 +28,7 @@ export function loadPracticeCatalog(root:string,scenario:TeacherScenario):Practi
     }
     if (!interactions.size) throw new Error('Missing practice interaction types for '+moduleId)
     slots.set(moduleId,{instrumentKey:runtime.instrumentKey,instrumentVersion:runtime.instrumentVersion,
-      definitionHash:runtime.sourceDefinitionHash,compiledRuntimeHash:runtime.compiledRuntimeHash,interactions:[...interactions]})
+      definitionHash:runtime.sourceDefinitionHash,compiledRuntimeHash:runtime.compiledRuntimeHash,interactions:[...interactions],...(fixed?{fixed:{source:fixed,definition}}:{})})
   }
   return {scenario,bankHash:bank.bankHash,bankId:bank.bankId,practice:bank.practice,slots}
 }

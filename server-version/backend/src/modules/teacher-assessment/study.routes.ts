@@ -5,6 +5,7 @@ import { prisma } from '../../config/database'
 import { authenticateSurvey } from '../../middleware/auth'
 import { publicSurveyFeatureGuard } from '../survey/public-feature-guard'
 import { surveyOriginGuard } from '../survey/originGuard'
+import { teacherNativeCommand, readTeacherNativeDraft } from './native-fixed-service'
 import { loadPracticeCatalog } from './practice-delivery'
 import { readTeacherDelivery, saveTeacherNavigation } from './attempt-delivery'
 import { loadPublicationCatalog } from './study-publication'
@@ -109,6 +110,25 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
         moduleId:z.string().min(1).max(128).parse(req.params.moduleId),...participantIdentity(req)},deliveryProvider)
       res.json({...result,requestId:res.locals.teacherRequestId})
     } catch(error) { commandError(error,res,next) }
+  })
+  const nativePath='/attempts/:attemptId/modules/:moduleId/native'
+  function nativeTarget(req:Request) {
+    return {attemptId:z.uuid().parse(req.params.attemptId).toLowerCase(),moduleId:z.string().min(1).max(128).parse(req.params.moduleId),
+      token:req.get('X-Teacher-Launch-Context')}
+  }
+  const nativeWrite=(op:'start'|'save'):RequestHandler=>async(req,res,next)=>{
+    try {
+      const result=await teacherNativeCommand(prisma,{...nativeTarget(req),...participantProof(req),matchRevision:ifMatch(req.get('If-Match'))},op,req.body,deliveryProvider)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
+  }
+  teacherStudyRouter.post(nativePath+'/start',publicSurveyFeatureGuard,nativeWrite('start'))
+  teacherStudyRouter.patch(nativePath+'/draft',publicSurveyFeatureGuard,nativeWrite('save'))
+  teacherStudyRouter.get(nativePath+'/draft',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result=await readTeacherNativeDraft(prisma,{...nativeTarget(req),...participantIdentity(req)},deliveryProvider)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
   })
   const navigation=(operation:'practice'|'checkpoint'):RequestHandler=>async(req,res,next)=>{
     try {

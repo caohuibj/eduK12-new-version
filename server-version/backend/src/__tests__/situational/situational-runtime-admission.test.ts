@@ -21,7 +21,7 @@ const packageWithStatus = (
 })
 
 describe('Situational participant runtime admission', () => {
-  it.each(['active','latest'])('standalone %s lookup cannot select a composite or Survey child', async phase => {
+  it.each(['active','latest'])('standalone %s lookup cannot select a composite, Survey or teacher child', async phase => {
     const originalEncryption = process.env.DATA_ENCRYPTION_KEY
     const originalPseudonym = process.env.DATA_PSEUDONYM_KEY
     process.env.DATA_ENCRYPTION_KEY = 'a'.repeat(64)
@@ -34,7 +34,7 @@ describe('Situational participant runtime admission', () => {
         instrumentKey: SJT_ASSERTIVENESS_GOLDEN_ZH_CN_V1_PACKAGE.key,
         instrumentVersion: SJT_ASSERTIVENESS_GOLDEN_ZH_CN_V1_PACKAGE.instrumentVersion,
       })).rejects.toBe(stop)
-      for (const [args] of query.mock.calls) expect(args).toMatchObject({where:{compositeAttemptId:null,surveyAttemptId:null}})
+      for (const [args] of query.mock.calls) expect(args).toMatchObject({where:{compositeAttemptId:null,surveyAttemptId:null,teacherAttemptId:null}})
       expect(query).toHaveBeenCalledTimes(phase === 'latest' ? 2 : 1)
     } finally {
       query.mockRestore()

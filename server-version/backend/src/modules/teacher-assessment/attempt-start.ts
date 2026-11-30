@@ -1,3 +1,4 @@
+import { encryptField, decryptField } from '../../utils/encryption'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import type { Prisma, PrismaClient, TeacherAttempt } from '@prisma/client'
@@ -5,7 +6,8 @@ import { canonicalHash } from '../assessment-runtime/canonical'
 import { compareTeacherInstants } from './wave-plan'
 import { assertTeacherEnrollmentNotErased } from './withdrawal-index'
 import { actorProof, denyAttempt, participantAttemptAccess, verifyAttemptExpiry, type ActorProof } from './attempt-access'
-import { attemptManifest, initialModuleStates, longitudinalVisitPlan, participantManifest, singleVisitPlan, startInput } from './attempt-plan'
+import { teacherModuleStates } from './native-host'
+import { attemptManifest, longitudinalVisitPlan, participantManifest, singleVisitPlan, startInput } from './attempt-plan'
 import { StudyCommandError } from './study-service'
 
 type Access = Awaited<ReturnType<typeof participantAttemptAccess>>
@@ -58,14 +60,16 @@ async function createAttempt(tx:Prisma.TransactionClient,access:Access,wave:Wave
   return row
 }
 
+export async function resumeWindowOpen(tx:Prisma.TransactionClient,access:Access,attempt:TeacherAttempt) {
+  if (access.study.status!=='CLOSED' || attempt.submittedAt) return true
+  const {resumeUntil}=checkpointDeadline.parse(attempt.windowSnapshot)
+  return !resumeUntil || compareTeacherInstants(await databaseTime(tx),resumeUntil)<=0
+}
+
 export async function allowTeacherResume(tx:Prisma.TransactionClient,access:Access,attempt:TeacherAttempt) {
   if (attempt.manifestId!==access.manifest.id) return conflict('MANIFEST_CONFLICT','作答与原发布清单不一致')
   if (attempt.state==='INVALIDATED') return conflict('ATTEMPT_INVALIDATED','本次作答已被技术作废，请联系研究负责人')
-  if (access.study.status==='CLOSED' && !attempt.submittedAt) {
-    const {resumeUntil}=checkpointDeadline.parse(attempt.windowSnapshot)
-    if (resumeUntil && compareTeacherInstants(await databaseTime(tx),resumeUntil)>0)
-      return conflict('RESUME_WINDOW_CLOSED','本次作答已超过原恢复期限')
-  }
+  if (!await resumeWindowOpen(tx,access,attempt)) return conflict('RESUME_WINDOW_CLOSED','本次作答已超过原恢复期限')
 }
 
 export async function startTeacherAttempt(db:PrismaClient,request:ActorProof & {enrollmentId:string;key:string},body:unknown) {
@@ -89,9 +93,15 @@ export async function startTeacherAttempt(db:PrismaClient,request:ActorProof & {
     } else attempt=await createAttempt(tx,access,input.wave)
     const publicManifest=participantManifest(attemptManifest.parse(manifest.payload),attempt.moduleOrder)
     const result={revision:attempt.revision,data:{attemptId:attempt.id,attemptEpoch:attempt.attemptEpoch,revision:attempt.revision,
-      manifest:publicManifest,modules:initialModuleStates(publicManifest),formId:attempt.formId,wave:attempt.wave}}
-    if (!previous) await tx.teacherStudyCommand.create({data:{id:randomUUID(),actorId,studyId:enrollment.studyId,idempotencyKey:key,requestHash,result:json(result)}})
+      manifest:publicManifest,modules:await teacherModuleStates(tx,attempt,enrollment.participantPseudonym,publicManifest,attempt.state==='IN_PROGRESS'),formId:attempt.formId,wave:attempt.wave}}
+    if (!previous) {
+      const stored=result.data.modules.some(m=>m.launchContextToken!==null)?{data:{attemptId:attempt.id},protectedResult:encryptField(result)}:result
+      await tx.teacherStudyCommand.create({data:{id:randomUUID(),actorId,studyId:enrollment.studyId,idempotencyKey:key,requestHash,result:json(stored)}})
+    }
+    if (access.study.status==='CLOSED') await allowTeacherResume(tx,access,attempt)
     await verifyAttemptExpiry(tx,access)
-    return previous ? previous.result as typeof result : result
+    if (!previous) return result
+    const stored=z.object({protectedResult:z.string()}).safeParse(previous.result)
+    return stored.success?decryptField<typeof result>(stored.data.protectedResult):previous.result as typeof result
   })
 }
