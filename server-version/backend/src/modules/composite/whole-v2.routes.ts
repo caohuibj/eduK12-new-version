@@ -23,6 +23,8 @@ import { loadControlledMatrixMaterial, resolveControlledMatrixTask } from '../co
 import { reasoningStepCommandSchema } from '../cognitive-ability/reasoning/checkpoint'
 import { advanceReasoningCheckpoint as advanceAbilityReasoningCheckpoint } from '../cognitive-ability/reasoning/transport'
 import { loadControlledReasoningMaterial, resolveControlledReasoningTask } from '../cognitive-ability/reasoning/material'
+import { loadControlledMemorySpeedMaterial, resolveControlledMemorySpeedTask } from '../cognitive-ability/memory-speed/native-material'
+import { executeNativeMemorySpeedHttpAction } from '../cognitive-ability/memory-speed/native-http'
 import { resolveEducationProductMemberScope } from '../organization/educationProductAccess'
 import { StudentDevelopmentProtocolError } from '../student-development/private-bank'
 import { advanceLearningCheckpoint } from '../student-development/learning/checkpoint'
@@ -108,6 +110,8 @@ export interface AuthorizedWholeV2Attempt {
   plan: CompositePublicationPlanV1
   audience: AssessmentMediaCapabilityAudience
   educationRun?: CommitCompositeWholeFinalInput['educationRun']
+  /** Server-derived from the same independently verified immutable composition origin. */
+  verifiedCognitiveAbilityEntry?: 'SCHOOL' | 'TEACHER'
   activeSlotKeys?: ReadonlySet<string>
   timingEnabled?: boolean
   persistencePolicy?: WholeV2PersistencePolicyView
@@ -263,6 +267,7 @@ function controlledSlots(ctx: AuthorizedWholeV2Attempt): ReadonlySet<string> {
   return new Set(ctx.plan.slots.filter(slot => slot.unitType === 'COGNITIVE' && (slot.sessionSnapshot.cognitiveAbilityBinding
     || resolveControlledMatrixTask(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)
     || resolveControlledReasoningTask(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)
+    || resolveControlledMemorySpeedTask(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)
     || isStudentDevelopmentStepIdentity(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)))
     .map(slot => slot.slotKey))
 }
@@ -311,16 +316,18 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
         ? parseFrozenCognitiveAbilityBinding(slot.sessionSnapshot.cognitiveAbilityBinding) : null
       const verifyAuthority = ctx.verifyAuthorityInTx
       if (!actorId || ctx.audience !== 'authenticated' || !verifyAuthority || !ctx.educationRun
-        || ctx.attempt.userId !== actorId || req.user?.accountDomain !== adapter.cognitiveAbilityEntry
+        || ctx.attempt.userId !== actorId || req.user?.accountDomain !== 'SCHOOL'
+        || ctx.verifiedCognitiveAbilityEntry !== adapter.cognitiveAbilityEntry
         || slot?.unitType !== 'COGNITIVE' || !abilityBinding || abilityBinding.entryType !== adapter.cognitiveAbilityEntry) {
         return instrumentError(res, 'STALE_ATTEMPT', '当前分配或施测角色不可用', 404)
       }
       const identity = [slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion] as const
       const matrixTask = resolveControlledMatrixTask(...identity)
       const abilityReasoningTask = resolveControlledReasoningTask(...identity)
+      const memorySpeedTask = resolveControlledMemorySpeedTask(...identity)
       const self = abilityBinding.assessorMode === 'SELF' && ctx.attempt.subjectUserId === actorId
       const organizationId = ctx.attempt.organizationId
-      const schoolExaminer = abilityReasoningTask && abilityBinding.assessorMode === 'EXAMINER'
+      const schoolExaminer = (abilityReasoningTask || memorySpeedTask || matrixTask) && abilityBinding.assessorMode === 'EXAMINER'
         && adapter.cognitiveAbilityEntry === 'SCHOOL' && req.user?.role === 'TEACHER'
         && organizationId && ctx.attempt.respondentUserId === actorId
         && ctx.attempt.subjectUserId && ctx.attempt.subjectUserId !== actorId
@@ -332,18 +339,38 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       }
       const seeds = ctx.attempt.unitSeedsEncrypted ? decodeCompositeUnitSeeds(ctx.attempt.unitSeedsEncrypted) : null
       const seed = seeds?.seeds[slot.slotKey]
-      if ((!matrixTask && !abilityReasoningTask) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch) {
+      if ((!matrixTask && !abilityReasoningTask && !memorySpeedTask) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch) {
         throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
       }
       const now = new Date()
       const expiresAt = ctx.checkpointExpiresAt?.(now) ?? new Date(ctx.attempt.startedAt.getTime() + 86_400_000)
       const binding = { attemptId: ctx.attempt.id, attemptEpoch, publicationHash: ctx.plan.publicationHash,
         allowedSlotKeys, slotKey: slot.slotKey, itemId: slot.itemId, expiresAt }
+      const verifyExaminer = async (tx: Prisma.TransactionClient) => {
+        if (!schoolExaminer || !organizationId) return false
+        const examiner = await resolveEducationProductMemberScope({
+          actorUserId: actorId, organizationId, product: 'HUISCHOOL', requiredCapability: 'PSYCHOLOGY_STAFF',
+        }, tx)
+        if (!examiner) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+        return true
+      }
+      if (memorySpeedTask) {
+        const material = loadControlledMemorySpeedMaterial(memorySpeedTask, slot.sessionSnapshot.config)
+        const result = await prisma.$transaction(async tx => {
+          await verifyAuthority(tx)
+          return executeNativeMemorySpeedHttpAction(tx, {
+            task: memorySpeedTask, material, frozenBinding: abilityBinding, binding, seed, action, expectedRevision, now,
+            verifiedExaminer: await verifyExaminer(tx),
+          })
+        })
+        return success(res, result)
+      }
       if (matrixTask) {
         const parsedAction = matrixStepCommandSchema.parse(action)
         const material = loadControlledMatrixMaterial(matrixTask, slot.sessionSnapshot.config)
         const result = await prisma.$transaction(async tx => {
           await verifyAuthority(tx)
+          await verifyExaminer(tx)
           return advanceMatrixCheckpoint(tx, {
             task: matrixTask, matrixBinding: abilityBinding, material, binding, seed, action: parsedAction, expectedRevision, now,
           })
@@ -355,13 +382,10 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       const material = loadControlledReasoningMaterial(abilityReasoningTask, slot.sessionSnapshot.config)
       const result = await prisma.$transaction(async tx => {
         await verifyAuthority(tx)
-        const examiner = schoolExaminer && organizationId ? await resolveEducationProductMemberScope({
-          actorUserId: actorId, organizationId, product: 'HUISCHOOL', requiredCapability: 'PSYCHOLOGY_STAFF',
-        }, tx) : null
-        if (schoolExaminer && !examiner) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+        const verifiedExaminer = await verifyExaminer(tx)
         return advanceAbilityReasoningCheckpoint(tx, {
           task: abilityReasoningTask, reasoningBinding: abilityBinding, material, binding, seed, action: parsedAction,
-          expectedRevision, now, verifiedExaminer: Boolean(examiner),
+          expectedRevision, now, verifiedExaminer,
         })
       })
       return success(res, result)
@@ -460,7 +484,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       const ctx = await adapter.authorizeAttempt(req, res)
       const actorId = req.user?.userId
       if (!actorId || ctx.audience !== 'authenticated' || ctx.attempt.status !== 'COMPLETED' || ctx.attempt.receiptOnly
-        || req.user?.accountDomain !== adapter.cognitiveAbilityEntry
+        || req.user?.accountDomain !== 'SCHOOL' || ctx.verifiedCognitiveAbilityEntry !== adapter.cognitiveAbilityEntry
         || ctx.attempt.userId !== actorId || ctx.attempt.subjectUserId !== actorId) {
         return instrumentError(res, 'REPORT_NOT_FOUND', '当前报告不可用', 404)
       }

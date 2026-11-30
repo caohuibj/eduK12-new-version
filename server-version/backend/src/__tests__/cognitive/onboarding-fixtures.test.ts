@@ -3,6 +3,9 @@ import { describe, it, expect, vi } from 'vitest'
 import { cognitiveExecutionEntries } from '../../modules/cognitive/generated/execution'
 import { validateExecutableFixtures } from '../../modules/cognitive/onboarding/fixtures'
 import {
+  loadControlledMemorySpeedMaterial, verifyNativeMemorySpeedEvidence,
+} from '../../modules/cognitive-ability/memory-speed/native-material'
+import {
   createSyntheticCognitiveAbilityFixture, withSyntheticCognitiveAbilityFixture,
 } from '../../modules/cognitive/onboarding/synthetic-ability-fixtures'
 const load = (e: (typeof cognitiveExecutionEntries)[number]) => {
@@ -50,6 +53,21 @@ describe('task-owned executable onboarding evidence', () => {
       vi.unstubAllEnvs()
     }
     expect(process.env[synthetic.environmentKey]).toBe(source)
+  })
+  it('does not produce reviewer authority for a scored memory-speed fixture', () => {
+    const entry = cognitiveExecutionEntries.find(candidate => candidate.testType === 'ecab_digitforward')!
+    const { fixture } = load(entry)
+    const synthetic = createSyntheticCognitiveAbilityFixture(fixture.identity)!
+    vi.stubEnv('COGNITIVE_ABILITY_MEMORY_REVIEWER_REGISTRY', undefined)
+    try {
+      withSyntheticCognitiveAbilityFixture(synthetic, fixture, () => {
+        const material = loadControlledMemorySpeedMaterial('T12', synthetic.config)
+        expect(material.signedReviews).toEqual([])
+        expect(() => verifyNativeMemorySpeedEvidence(material)).toThrow('MATERIAL_UNAVAILABLE')
+      })
+    } finally {
+      vi.unstubAllEnvs()
+    }
   })
   it.each([
     [

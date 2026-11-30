@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ecab_cancellation",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "materialSha256": "0500b1a60ad26f3c7cd51c9c9a71cc498c35ec8698da96d1c1942a76a6d6a23b",
+          "formSha256": "a94b03e4a891e567bf633ccac5fe93182e1e56c8ecaa11c607753290a623d5f5",
+          "originalFormHash": "9d5cc79999ed0dc6f97723c839fc3043595db1042fa9cf6795e4f9db7adc04b0",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MEMORY_SPEED_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "9d5cc79999ed0dc6f97723c839fc3043595db1042fa9cf6795e4f9db7adc04b0",
+              "state": {
+                "phase": "finished",
+                "step": "waiting",
+                "startsAt": 0,
+                "lastAt": 120000,
+                "itemIndex": 2,
+                "presentationIndex": 0,
+                "practiceRound": 0,
+                "practiceCorrect": 0,
+                "readyAt": 120000,
+                "presentationIssuedAt": null,
+                "presentedAt": null,
+                "exposureCompletedAt": null,
+                "cancellationResponse": null,
+                "windowOpenedAt": null,
+                "observations": [
+                  {
+                    "itemId": "synthetic-T21-f-0",
+                    "status": "VALID",
+                    "presentedAtMs": 0,
+                    "responseAtMs": 1,
+                    "response": {
+                      "kind": "cancellation",
+                      "selected": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T21-f-1",
+                    "status": "VALID",
+                    "presentedAtMs": 60000,
+                    "responseAtMs": 60001,
+                    "response": {
+                      "kind": "cancellation",
+                      "selected": [
+                        1,
+                        2,
+                        33,
+                        34,
+                        35,
+                        36,
+                        37,
+                        38,
+                        39,
+                        40,
+                        41,
+                        42,
+                        43,
+                        44,
+                        45,
+                        46,
+                        47,
+                        48,
+                        49
+                      ]
+                    }
+                  }
+                ],
+                "windows": [
+                  {
+                    "blockId": "synthetic-T21-f-0",
+                    "openedAtMs": 0,
+                    "closedAtMs": 60000,
+                    "disposition": "duration"
+                  },
+                  {
+                    "blockId": "synthetic-T21-f-1",
+                    "openedAtMs": 60000,
+                    "closedAtMs": 120000,
+                    "disposition": "duration"
+                  }
+                ],
+                "endReason": "COMPLETED"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "regularHits": 19,
+          "regularTargets": 20,
+          "randomHits": 19,
+          "randomTargets": 20,
+          "validItems": 2,
+          "plannedItems": 2,
+          "pendingItems": 0
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "materialSha256": "0500b1a60ad26f3c7cd51c9c9a71cc498c35ec8698da96d1c1942a76a6d6a23b",
+          "formSha256": "a94b03e4a891e567bf633ccac5fe93182e1e56c8ecaa11c607753290a623d5f5",
+          "originalFormHash": "9d5cc79999ed0dc6f97723c839fc3043595db1042fa9cf6795e4f9db7adc04b0",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": []
+      },
+      "expectedError": "PROTOCOL_DEVIATION"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "materialSha256": "0500b1a60ad26f3c7cd51c9c9a71cc498c35ec8698da96d1c1942a76a6d6a23b",
+          "formSha256": "a94b03e4a891e567bf633ccac5fe93182e1e56c8ecaa11c607753290a623d5f5",
+          "originalFormHash": "9d5cc79999ed0dc6f97723c839fc3043595db1042fa9cf6795e4f9db7adc04b0",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MEMORY_SPEED_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "9d5cc79999ed0dc6f97723c839fc3043595db1042fa9cf6795e4f9db7adc04b0",
+              "state": {
+                "phase": "finished",
+                "step": "waiting",
+                "startsAt": 0,
+                "lastAt": 60001,
+                "itemIndex": 1,
+                "presentationIndex": 0,
+                "practiceRound": 0,
+                "practiceCorrect": 0,
+                "readyAt": 60001,
+                "presentationIssuedAt": null,
+                "presentedAt": null,
+                "exposureCompletedAt": null,
+                "cancellationResponse": null,
+                "windowOpenedAt": null,
+                "observations": [
+                  {
+                    "itemId": "synthetic-T21-f-0",
+                    "status": "VALID",
+                    "presentedAtMs": 0,
+                    "responseAtMs": 1,
+                    "response": {
+                      "kind": "cancellation",
+                      "selected": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                      ]
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T21-f-1",
+                    "status": "INVALID_TECH",
+                    "reason": "synthetic-interruption",
+                    "presentedAtMs": 60001
+                  }
+                ],
+                "windows": [
+                  {
+                    "blockId": "synthetic-T21-f-0",
+                    "openedAtMs": 0,
+                    "closedAtMs": 60000,
+                    "disposition": "duration"
+                  }
+                ],
+                "endReason": "WITHDRAWN"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "regularHits": 19,
+          "regularTargets": 20,
+          "randomHits": null,
+          "randomTargets": null,
+          "validItems": 1,
+          "plannedItems": 2,
+          "pendingItems": 0
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": true
+        }
+      }
+    }
+  ]
+}

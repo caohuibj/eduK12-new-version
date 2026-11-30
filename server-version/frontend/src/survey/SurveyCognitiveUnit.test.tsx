@@ -2,6 +2,7 @@ import { act,fireEvent,render,screen,waitFor } from '@testing-library/react'
 import { afterEach,beforeEach,describe,expect,it,vi } from 'vitest'
 import { SurveyCognitiveUnit } from './SurveyCognitiveUnit'
 import { finalDraftStore } from '../services/persistence/finalDraftStore'
+import * as retention from './survey-cognitive-retention'
 const mock=vi.hoisted(()=>({binding:null as any,gateReady:null as null|(()=>void)}))
 vi.mock('../services/persistence/finalDraftStore',()=>({finalDraftStore:{get:vi.fn(),delete:vi.fn().mockResolvedValue(undefined)}}))
 vi.mock('./SurveyCognitiveDeviceGate',()=>({verifySurveyCognitiveStorage:vi.fn().mockResolvedValue(undefined),SurveyCognitiveDeviceGate:({onReady}:{onReady:()=>void})=>{mock.gateReady=onReady;return <button type="button" onClick={onReady}>通过设备检查</button>}}))
@@ -11,14 +12,14 @@ vi.mock('../modules/cognitive/pages/CognitiveRunner',()=>({CognitiveRunner:({emb
 const proof={accessCredential:'c'.repeat(43)},reference={slotKey:'cog',epoch:1,resultId:'result',resultHash:'h',measurementDigest:'m'}
 const current={sessionId:'s1',status:'IN_PROGRESS',attemptEpoch:1,freshAdmission:true,definitionHash:'definition',contextSnapshotHash:null,lockedPriorAnswers:{form:{q:'yes'}}}
 const existing={slotKey:'cog',sessionId:'s1',status:'IN_PROGRESS',epoch:1}
-const setup=(request:any,info?:typeof existing)=>{
+const setup=(request:any,info?:typeof existing,serverControlled=false)=>{
   const callbacks={onStarted:vi.fn(),onCommitted:vi.fn(),onRunningChange:vi.fn()}
   const props={publicId:'public',attemptId:'parent',instrumentKey:'cog',title:'GoNoGo',proof,request,
-    priorAnswers:{form:{q:'yes'}},existing:info,...callbacks}
+    priorAnswers:{form:{q:'yes'}},existing:info,serverControlled,...callbacks}
   return {...render(<SurveyCognitiveUnit {...props}/>),callbacks,props}
 }
 beforeEach(()=>{localStorage.clear();vi.mocked(finalDraftStore.get).mockResolvedValue(null);mock.binding=null})
-afterEach(()=>{vi.clearAllMocks()})
+afterEach(()=>{vi.restoreAllMocks();vi.clearAllMocks()})
 describe('Survey embedded cognitive lifecycle (component contract only)',()=>{
   it('starts with Survey proof, locks prior answers and injects shared runner without parent FINAL',async()=>{
     const request=vi.fn(async()=>current),{callbacks,rerender,props}=setup(request)
@@ -28,6 +29,72 @@ describe('Survey embedded cognitive lifecycle (component contract only)',()=>{
     expect(mock.binding.requiredInput).toBe('KEYBOARD');expect(callbacks.onRunningChange).toHaveBeenLastCalledWith(true)
     rerender(<SurveyCognitiveUnit {...props} existing={existing}/>);await waitFor(()=>expect(screen.getByTestId('shared-runner')).toBeInTheDocument())
     expect(screen.queryByText(/此前任务未确认完成/)).toBeNull();expect(request).toHaveBeenCalledTimes(1)
+  })
+  it('refreshes a controlled matrix and accepts the native receipt without a browser draft lease',async()=>{
+    const localLease=vi.spyOn(retention,'holdSurveyCognitiveDraft').mockRejectedValue(new Error('Browser storage denied'))
+    const item={itemId:'practice-1',stage:'PRACTICE',mode:'choice',gridSize:2,cells:[null,null,null,null],
+      options:[{optionId:'one',label:'圆形',svg:'<svg/>'}]}
+    const matrixView={phase:'practice',position:0,count:2,item,endReason:null,practiceFeedback:null}
+    let submitted=false
+    const request=vi.fn(async(path:string,_method:string,body:any)=>{
+      if(path.endsWith('/read'))return {...current,controlledMatrix:true}
+      if(!path.endsWith('/controlled'))throw new Error('unexpected transport')
+      if(body.action.type==='commit'){submitted=true;throw new Error('响应丢失')}
+      if(submitted)return {revision:2,status:'LOCKED',view:null,resultReference:reference}
+      if(body.action.type==='start')return {revision:1,status:'ACTIVE',view:matrixView}
+      return {revision:0,status:'ACTIVE',view:null}
+    })
+    const {callbacks}=setup(request,existing,true)
+    fireEvent.click(await screen.findByRole('button',{name:'开始或继续作答'}))
+    fireEvent.click(await screen.findByRole('radio'))
+    fireEvent.click(screen.getByRole('button',{name:'确认选项'}))
+    fireEvent.click(await screen.findByRole('button',{name:'恢复作答'}))
+    await screen.findByText('此任务已提交')
+    expect(callbacks.onCommitted).toHaveBeenCalledOnce()
+    expect(callbacks.onCommitted).toHaveBeenCalledWith(reference)
+    expect(request.mock.calls.map(([path])=>path.split('/').pop())).toEqual(['read','controlled','controlled','controlled','controlled'])
+    expect(request.mock.calls.slice(1).map(([, , body])=>[body.action.type,body.expectedRevision])).toEqual([
+      ['refresh',0],['start',0],['commit',1],['refresh',1],
+    ])
+    expect(screen.queryByTestId('shared-runner')).toBeNull()
+    expect(localLease).not.toHaveBeenCalled()
+    expect(finalDraftStore.get).not.toHaveBeenCalled()
+    expect(finalDraftStore.delete).not.toHaveBeenCalled()
+  })
+  it('withholds elapsed timing for a restored formal item and times the following fresh item',async()=>{
+    const formal=(itemId:string,position:number)=>({phase:'formal',position,count:2,endReason:null,practiceFeedback:null,item:{
+      itemId,stage:'FORMAL',mode:'choice',gridSize:2,cells:[null,null,null,null],
+      options:[{optionId:'one',label:'圆形',svg:'<svg/>'}],
+    }})
+    const request=vi.fn(async(path:string,_method:string,body:any)=>{
+      if(path.endsWith('/read'))return {...current,controlledMatrix:true}
+      if(body.action.type==='refresh')return {revision:4,status:'ACTIVE',view:formal('formal-1',0)}
+      if(body.expectedRevision===4)return {revision:5,status:'ACTIVE',view:formal('formal-2',1)}
+      return {revision:6,status:'LOCKED',view:null,resultReference:reference}
+    })
+    setup(request,existing,true)
+    fireEvent.click(await screen.findByRole('button',{name:'开始或继续作答'}))
+    fireEvent.click(await screen.findByRole('radio'))
+    fireEvent.click(screen.getByRole('button',{name:'确认选项'}))
+    await waitFor(()=>expect(request).toHaveBeenCalledTimes(3))
+    await waitFor(()=>expect(screen.getByRole('radio')).not.toBeChecked())
+    fireEvent.click(screen.getByRole('radio'))
+    fireEvent.click(screen.getByRole('button',{name:'确认选项'}))
+    await screen.findByText('此任务已提交')
+    expect(request.mock.calls[2][2].action.command).toMatchObject({answer:{itemId:'formal-1'},elapsedMs:null})
+    expect(request.mock.calls[3][2].action.command).toMatchObject({answer:{itemId:'formal-2'},elapsedMs:expect.any(Number)})
+  })
+  it('releases task navigation when the server refuses controlled access',async()=>{
+    const request=vi.fn(async(path:string)=>{
+      if(path.endsWith('/read'))return {...current,controlledMatrix:true}
+      throw Object.assign(new Error('当前研究缺少有效的知情同意记录'),{status:403})
+    })
+    const {callbacks}=setup(request,existing,true)
+    fireEvent.click(await screen.findByRole('button',{name:'开始或继续作答'}))
+    expect(await screen.findByRole('alert')).toHaveTextContent('当前研究缺少有效的知情同意记录')
+    expect(screen.queryByRole('button',{name:'恢复作答'})).toBeNull()
+    expect(callbacks.onRunningChange).toHaveBeenLastCalledWith(false)
+    expect(callbacks.onCommitted).not.toHaveBeenCalled()
   })
   it('does not mount partially completed trials; reads before controlled epoch restart',async()=>{
     const request=vi.fn(async(path:string)=>path.endsWith('/restart')?{...current,sessionId:'s2',attemptEpoch:2}:current)

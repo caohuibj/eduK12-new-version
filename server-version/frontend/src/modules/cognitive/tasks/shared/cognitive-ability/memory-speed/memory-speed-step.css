@@ -100,3 +100,14 @@
   outline-offset: -4px;
   font-weight: bold;
 }
+
+.memory-speed__visual-pause {
+  width: 3rem;
+  height: 3rem;
+}
+
+.memory-speed__visual-pause[data-pause='mask'] {
+  background-color: #fff;
+  background-image: conic-gradient(#202124 25%, #fff 0 50%, #202124 0 75%, #fff 0);
+  background-size: .5rem .5rem;
+}

@@ -20,13 +20,14 @@ const constructionEventSchema = z.discriminatedUnion('operation', [
   z.object({ operation: z.literal('UNDO'), itemId: id, sequence: time }).strict(),
 ])
 const constructionEvents = z.array(constructionEventSchema).max(256).optional()
+const formalRecordFields = { itemId: id, presentedAtMs: time.optional() }
 const rtSource = z.enum(['CLIENT_ELAPSED', 'UNAVAILABLE_AFTER_REFRESH', 'UNAVAILABLE_TO_CLIENT'])
 const answerElapsedMs = time.max(86_400_000).nullable()
 const recordSchema = z.discriminatedUnion('status', [
-  z.object({ itemId: id, status: z.literal('ANSWERED'), elapsedMs: answerElapsedMs, rtSource: rtSource.optional(), answer: answerSchema, constructionEvents }).strict(),
-  z.object({ itemId: id, status: z.literal('SKIPPED') }).strict(),
-  z.object({ itemId: id, status: z.literal('TECHNICAL_FAILURE') }).strict(),
-  z.object({ itemId: id, status: z.literal('WITHDRAWN') }).strict(),
+  z.object({ ...formalRecordFields, status: z.literal('ANSWERED'), elapsedMs: answerElapsedMs, rtSource: rtSource.optional(), answer: answerSchema, constructionEvents }).strict(),
+  z.object({ ...formalRecordFields, status: z.literal('SKIPPED') }).strict(),
+  z.object({ ...formalRecordFields, status: z.literal('TECHNICAL_FAILURE') }).strict(),
+  z.object({ ...formalRecordFields, status: z.literal('WITHDRAWN') }).strict(),
 ])
 export const controlledMatrixCheckpointStateSchema = z.object({
   formHash: z.string().regex(/^[a-f0-9]{64}$/),
@@ -120,7 +121,7 @@ function replayConstructionEvents(
 }
 
 export function advanceControlledMatrixState(material: ControlledMatrixMaterial, prior: MatrixStepState | undefined,
-  action: MatrixStepCommand, now: number) {
+  action: MatrixStepCommand, now: number, researchTimingItemIds?: ReadonlySet<string>) {
   const initial: MatrixStepState = {
     formHash: material.form.formHash, phase: 'practice', startsAt: now, lastAt: now,
     position: 0, practiceRound: 0, correctPractice: 0, observations: [], endReason: null,
@@ -133,14 +134,19 @@ export function advanceControlledMatrixState(material: ControlledMatrixMaterial,
     throw mismatch()
   }
   let practiceFeedback: 'correct' | 'incorrect' | 'repeat' | null = null
-  // A restored browser view has no trustworthy continuous stopwatch.
+  // A restored browser view has no trustworthy continuous stopwatch. Survey
+  // does not persist read-only refresh mutations and sends its local loss as null.
   if (action.type !== 'commit' && prior?.phase === 'formal') state.timingRestored = true
   if (action.type === 'commit') {
     if (state.phase === 'finished') throw deviation()
     const move = action.command
+    // Capture the server's prior formal-view timestamp only for grant-authorized items.
+    // This records server dispatch, which is distinct from browser exposure.
+    const observedItem = (itemId: string) => ({ itemId, ...(researchTimingItemIds?.has(itemId)
+      ? { presentedAtMs: state.lastAt - state.startsAt } : {}) })
     if (move.type === 'withdraw') {
       if (state.phase === 'formal') {
-        state.observations.push({ itemId: material.form.orderedItemIds[state.position], status: 'WITHDRAWN' })
+        state.observations.push({ ...observedItem(material.form.orderedItemIds[state.position]), status: 'WITHDRAWN' })
       }
       state.phase = 'finished'
       state.endReason = 'WITHDRAWN'
@@ -176,11 +182,11 @@ export function advanceControlledMatrixState(material: ControlledMatrixMaterial,
         const answer = result.mode === 'construction' ? { itemId, finalComponents: result.finalComponents } : move.answer
         const elapsedMs = state.timingRestored ? null : move.elapsedMs
         const source = state.timingRestored ? 'UNAVAILABLE_AFTER_REFRESH' : elapsedMs === null ? 'UNAVAILABLE_TO_CLIENT' : 'CLIENT_ELAPSED'
-        state.observations.push({ itemId, status: 'ANSWERED', answer, elapsedMs, rtSource: source,
+        state.observations.push({ ...observedItem(itemId), status: 'ANSWERED', answer, elapsedMs, rtSource: source,
           ...(events?.length ? { constructionEvents: events } : {}) })
       } else {
         if (move.itemId !== itemId) throw deviation()
-        state.observations.push({ itemId, status: move.type === 'skip' ? 'SKIPPED' : 'TECHNICAL_FAILURE' })
+        state.observations.push({ ...observedItem(itemId), status: move.type === 'skip' ? 'SKIPPED' : 'TECHNICAL_FAILURE' })
       }
       state.position++
       if (state.position === material.form.orderedItemIds.length) {
@@ -212,7 +218,8 @@ export function scoreControlledMatrixTranscript(material: ControlledMatrixMateri
   const formal = material.form.orderedItemIds.map(itemId => stepItem(material, itemId).item)
   const observations: MatrixPilotObservation[] = state.observations.map((record, index) => {
     if (record.itemId !== formal[index]?.itemId
-      || (record.status === 'WITHDRAWN' && (state.endReason !== 'WITHDRAWN' || index !== state.observations.length - 1))) throw mismatch()
+      || (record.status === 'WITHDRAWN' && (state.endReason !== 'WITHDRAWN' || index !== state.observations.length - 1))
+      || (record.presentedAtMs !== undefined && record.presentedAtMs > state.lastAt - state.startsAt)) throw mismatch()
     if (record.status !== 'ANSWERED') return record
     if (record.rtSource === undefined ? record.elapsedMs === null : (record.rtSource === 'CLIENT_ELAPSED') !== (record.elapsedMs !== null)) {
       throw mismatch()

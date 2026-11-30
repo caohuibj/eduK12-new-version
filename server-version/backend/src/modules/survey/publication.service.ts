@@ -1,6 +1,7 @@
 import {loadSurveyTrackingSource,inheritedSurveyTrackingUnit,surveyTrackingDefaultSelections} from './tracking-source'
 import {freezeSurveyTracking,surveyFormTrackingIdentity,type SurveyTrackingSelection,type SurveyTrackingBinding} from './personal-tracking'
 import {surveyProfileMeasurementInput} from './cognitive-profile.definition'
+import {freezeSurveyMatrixCatalogUnit,isSurveyControlledMatrixCatalogUnit} from './cognitive-matrix-release'
 import type {SurveyNativeBundle} from '../bundle-product/survey-native'
 import { SURVEY_NATIVE_SJT_PROTOCOL } from './situational-native.contract'
 import type {SituationRuntimeDefinition} from '../situational/situation-runtime-definition'
@@ -32,7 +33,7 @@ import { compileResearchCognitive } from './cognitive.definition'
 import { surveySjtQuestions } from './sjt-structure'
 import { compileResearchScale, compileResearchSjt } from './builder.compiler'
 import { SurveyWaveError } from './waves.service'
-import { compileSurveyFlow,SurveyFlowError,type FrozenSurveyFlow } from './flow.definition'
+import { compileSurveyFlow,parseSurveyFlowDraft,SurveyFlowError,type FrozenSurveyFlow } from './flow.definition'
 import { compileGroupQuotaPolicy,compileCheckpointPolicy,
   type SurveyGroupQuotaPolicy,type SurveyCheckpointPolicy } from './operations.definition'
 
@@ -230,15 +231,30 @@ export async function freezeResearchWaveDraft(input:{
     const sources=await catalogSnapshotsForDrafts(tx,input.actorUserId,rows.flatMap(r=>r.catalogGrantId?[r.catalogGrantId]:[]))
     const byId=new Map(rows.map(row=>[row.id,row]))
     const frozenAt=new Date()
-    const units=orderedIds.map(id=>{
+    const units:ResearchFrozenUnit[]=orderedIds.map(id=>{
       const draft=byId.get(id)
       if(!draft)stop('研究工具来源已发生变化')
       const catalogUnit=draft!.catalogGrantId?compileCatalogUnit(draft!,sources.get(draft!.catalogGrantId)!):undefined
       const inherited=inheritedSurveyTrackingUnit(inheritedSnapshot,draft!)
       if(inherited&&catalogUnit&&inherited.sourceDigest!==catalogUnit.sourceDigest)stop('冻结追踪工具的授权来源版本已变化')
-      const unit=inherited??catalogUnit??compileFrozenResearchUnit(draft!)
+      // Controlled profiles need a fresh wave-specific review on every
+      // publication, including a longitudinal wave that reuses the same bank.
+      const unit=catalogUnit&&isSurveyControlledMatrixCatalogUnit(catalogUnit)
+        ?catalogUnit:inherited??catalogUnit??compileFrozenResearchUnit(draft!)
       return unit.nativeSituational?{...unit,nativeSituational:{...unit.nativeSituational,attemptEpoch:1 as const,frozenAt:frozenAt.toISOString()}}:unit
     })
+    if(units.some(isSurveyControlledMatrixCatalogUnit)){
+      let matrixFlow:ReturnType<typeof parseSurveyFlowDraft>
+      try{matrixFlow=parseSurveyFlowDraft(wave.flowDefinition)}
+      catch{return stop('原生矩阵波次需要可校验的分龄研究流程')}
+      for(const [index,unit] of units.entries()){
+        if(!isSurveyControlledMatrixCatalogUnit(unit))continue
+        units[index]=await freezeSurveyMatrixCatalogUnit(tx,{
+          projectId:input.projectId,waveId:input.waveId,waveRevision:wave.revision,unit,units,flow:matrixFlow,now:frozenAt,
+          consent:{version:wave.consentVersion,text:wave.consentText,linkageNoticeConfirmed:wave.linkageNoticeConfirmed},
+        })
+      }
+    }
     const feedbackMetrics=new Map<string,string[]>()
     for (const unit of units) {
       if (unit.kind === 'FORM') {unit.trackingIdentity=surveyFormTrackingIdentity(unit);continue}

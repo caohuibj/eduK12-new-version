@@ -1,3 +1,5 @@
+import { cognitiveAbilityTeacherConsentPolicy } from '../cognitive-ability/contract/teacher-consent'
+import { readCognitiveAbilityTeacherSelfConsentVersions } from '../cognitive-ability/runtime/entry-admission-consent'
 import {Prisma} from '@prisma/client'
 import {evaluateEducationLeafReportEligibility} from '../assessment-policy/tool-report-eligibility'
 import {teacherCompositionGroupChoice,readTeacherCompositionLibraryGroupChoices} from './teacher-composition-group-source'
@@ -123,6 +125,9 @@ export async function readPrivateCompositionRunSources(tx:Tx,c:PrivateToolContex
     ' 缺少可用的固定版本分配，请联系本入口管理员核对版本和使用授权')
   }
  }
+ const abilityConsent = c.entry==='TEACHER' && !options.historyGroup
+  ? await readCognitiveAbilityTeacherSelfConsentVersions(tx, rows.filter(row => row.variantKey==='TEACHER:SELF' && row.groupReporting==null).map(row => row.versionId))
+  : new Set<string>()
  const sources=new Map<string,PrivateCompositionRunSource>()
  for(const row of rows){
   const origin=educationCompositionOriginSchema.parse({schemaVersion:1,adapterVersion:'1.0.0',mode:'COMPOSITION',entry:row.entry,
@@ -176,7 +181,7 @@ export async function readPrivateCompositionRunSources(tx:Tx,c:PrivateToolContex
    initiationModes:variant.responseMode==='SELF'?['ORG_ASSIGN','CLASS_ASSIGN']:['ORG_ASSIGN','RELATED_OBSERVER_ASSIGN'],subjectReportMode:'NONE',
    applicability:{schemaVersion:1,resourceKind:'BUNDLE',resourceKey:row.key,resourceVersion:'1.0.0',subjectRoles:[variant.subjectRole],respondentRoles:[variant.respondentRole],
     relationshipKinds:variant.relationshipKinds.filter(kind=>kind!=='COURSE_TEACHER_STUDENT'),perspectives:[variant.perspective],analysisMode:'INDIVIDUAL_ONLY',
-    visibilityPolicyKey:variant.responseMode==='SELF'?policyKey:'observer_private_respondent_v1',minimumRespondents:null},
+    visibilityPolicyKey:variant.responseMode==='SELF'?(abilityConsent.has(row.versionId)?cognitiveAbilityTeacherConsentPolicy:policyKey):'observer_private_respondent_v1',minimumRespondents:null},
    ...(variant.responseMode==='TEACHER_REPORT'?{allowedTargetModes:['HOMEROOM_TEACHER','ALL_CLASS_TEACHERS','SELECTED_CLASS_TEACHERS'] as const}:{}),
    cohortAnalysisPolicy:null,launchTarget:{runtime:'COMPOSITE',compositeAssessmentId:row.id},
    resultDisclosure:{schemaVersion:1,policyKey,minimumRespondents:null,audiences:{

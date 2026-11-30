@@ -1,9 +1,11 @@
-import {describe,expect,it} from 'vitest'
+import {describe,expect,it,vi} from 'vitest'
 import type {Prisma} from '@prisma/client'
 import {canonicalHash} from '../../modules/assessment-runtime/canonical'
 import {prepareTrainingContentAttemptBinding,trainingContentSnapshotSchema} from '../../modules/composite/training-content-binding'
 import {educationCompositionBindingSchema} from '../../modules/education-tools/private-tool.composition-contracts'
 import {trainingMeasurementSourceScopeMatchesForConsumer} from '../../modules/composite/training-content-binding'
+import {admitEducationNativeCognitive} from '../../modules/education-tools/native-source.cognitive'
+import {bindVerifiedEducationAttempt,issueVerifiedEducationStart} from '../../modules/assessment-run/education-start-context'
 
 const id=(n:number)=>`97200000-0000-4000-8000-${String(n).padStart(12,'0')}`,hash='a'.repeat(64)
 function fixture(){
@@ -46,5 +48,61 @@ describe('education native mapping into the existing shared attempt binding',()=
   const {input}=fixture(),unit=input.snapshot.units[0]
   const release={layer:'MEASUREMENT',family:'COGNITIVE',scope:{kind:'PRIVATE',product:'TEACHER',ownerId:id(2),resourceId:id(12)}}
   expect(await trainingMeasurementSourceScopeMatchesForConsumer({} as Prisma.TransactionClient,release as any,unit.source)).toBe(false)
+ })
+})
+
+function schoolExaminerFixture() {
+ const {input:original,origin}=fixture()
+ const schoolOrigin={...origin,entry:'SCHOOL' as const,variantKey:'STUDENT:TEACHER_REPORT' as const}
+ const base=original.snapshot
+ const unit=base.units[0]
+ const pointer={bindingHash:hash,configurationHash:hash,authorizationId:id(40),authorizationRevision:1}
+ const snapshot=trainingContentSnapshotSchema.parse({...base,
+  units:[{...unit,source:{...unit.source,educationNative:{...unit.source.educationNative,artifactHash:hash,selectedBinding:pointer}}}],
+  educationBinding:{...base.educationBinding,origin:schoolOrigin,
+   manifest:[{...base.educationBinding!.manifest[0],profileArtifactHash:hash} ]},
+ })
+ const manifestHash=canonicalHash(snapshot)
+ const educationComposition={origin:schoolOrigin,manifestHash,unitReports:[]}
+ const input={...original,snapshot,snapshotHash:manifestHash,educationComposition,
+  composite:{...original.composite,items:[original.composite.items[0]]}}
+ const config={id:id(11),testType:'ecab_conceptabstraction',engineVersion:'1.0.0',scoringVersion:'1.0.0',configVersion:'1.0.0',
+  config:{materialSha256:hash,formSha256:hash,plannedCount:18,report:{reportVersion:'1.0.0',referenceMode:'none'}}}
+ const db={cognitiveTestConfig:{findMany:vi.fn(async()=>[config]),findUnique:vi.fn(async()=>config)},
+  $queryRaw:vi.fn(async()=>[{locked:1}]),cognitiveSession:{count:vi.fn(async()=>0)}}
+ return {input,db,tx:db as unknown as Prisma.TransactionClient,config}
+}
+
+describe('exact School examiner native reasoning start',()=>{
+ it('preserves the approved source through frozen mapping and the real transaction-bound examiner proof',async()=>{
+  const {input,db,tx}=schoolExaminerFixture()
+  const prepared=await prepareTrainingContentAttemptBinding(tx,input)
+  expect(prepared?.binding.units[0].source.educationNative).toMatchObject({
+   provider:'COGNITIVE_CONFIG',profile:'research',artifactHash:hash,selectedBinding:{authorizationId:id(40)},
+  })
+  const parent={id:input.attemptId,compositeAssessmentId:input.compositeId,attemptEpoch:1,
+   userId:id(51),subjectUserId:id(50),respondentUserId:id(51),assignmentRef:id(52),trainingContentBinding:prepared!.binding}
+  const proof=bindVerifiedEducationAttempt(issueVerifiedEducationStart({
+   tx,product:'SCHOOL',compositeId:input.compositeId,assignmentRef:parent.assignmentRef,
+   subjectUserId:parent.subjectUserId,respondentUserId:parent.respondentUserId,composition:input.educationComposition,
+  }),tx,parent)
+  const request={parent,proof,actorUserId:parent.userId,itemId:id(10),assignmentId:id(12),configId:id(11)}
+  await expect(admitEducationNativeCognitive(tx,request)).resolves.toBeUndefined()
+  expect(db.cognitiveSession.count).toHaveBeenCalledOnce()
+  await expect(admitEducationNativeCognitive(tx,{...request,proof:undefined})).rejects.toMatchObject({code:'EDUCATION_COGNITIVE_START_CONTEXT_REQUIRED'})
+  await expect(admitEducationNativeCognitive(tx,{...request,actorUserId:parent.subjectUserId})).rejects.toThrow('EDUCATION_START_CONTEXT_MISMATCH')
+  await expect(admitEducationNativeCognitive(tx,{...request,parent:{...parent,subjectUserId:parent.userId}}))
+   .rejects.toMatchObject({code:'EDUCATION_COGNITIVE_START_CONTEXT_REQUIRED'})
+  await expect(admitEducationNativeCognitive(tx,{...request,assignmentId:id(53)})).rejects.toMatchObject({code:'EDUCATION_COGNITIVE_START_CONTEXT_REQUIRED'})
+  expect(db.cognitiveSession.count).toHaveBeenCalledOnce()
+ })
+
+ it.each(['ordinary-self','changed-engine','invalid-material','different-profile'])('rejects %s at the School frozen mapping boundary',async change=>{
+  const {input,tx,config}=schoolExaminerFixture()
+  if(change==='ordinary-self') config.testType='reaction'
+  if(change==='changed-engine') config.engineVersion='2.0.0'
+  if(change==='invalid-material') config.config.materialSha256='unverified-bundle'
+  if(change==='different-profile') input.composite.items[0].cognitiveAssignment!.profile='standard'
+  await expect(prepareTrainingContentAttemptBinding(tx,input)).rejects.toMatchObject({code:'CONTENT_TRAINING_SOURCE_MISMATCH'})
  })
 })

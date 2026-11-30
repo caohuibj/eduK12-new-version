@@ -16,7 +16,7 @@ const qualityFlags = z.array(z.enum([
   'EARLY_RESPONSE', 'LATE_RESPONSE', 'POSSIBLE_LOW_ENGAGEMENT', 'DEVICE_LIMITATION',
 ])).max(8)
 
-const trialSchema = z.object({
+export const cognitiveAbilityTrialFactSchema = z.object({
   itemId: identity,
   familyId: identity,
   ruleFamily: z.enum(['F01', 'F02', 'F03', 'F04', 'F05', 'F06', 'F07', 'F08']).optional(),
@@ -36,7 +36,7 @@ const trialSchema = z.object({
   qualityFlags,
 }).strict().superRefine((trial, ctx) => {
   if (trial.itemStatus === 'VALID' && (trial.rawPoints === null || trial.rawPoints > trial.maxPoints
-    || trial.validityReason !== null || trial.presentedAtMonotonic === null)) {
+    || trial.validityReason !== null)) {
     ctx.addIssue({ code: 'custom', message: 'INVALID_VALID_TRIAL' })
   }
   if (trial.itemStatus !== 'VALID' && (trial.rawPoints !== null || trial.validityReason === null)) {
@@ -57,11 +57,17 @@ const taskFactsSchema = z.object({
   metricDirection: z.literal('higher'),
   unit: z.enum(['points', 'correct_trials', 'correct_in_active_interval']),
   activeDurationMs: milliseconds.positive().nullable(),
-  trials: z.array(trialSchema).min(1).max(1000),
+  sequenceMode: z.literal('AUTHORIZED_SUBSET').optional(),
+  trials: z.array(cognitiveAbilityTrialFactSchema).min(1).max(1000),
 }).strict().superRefine((record, ctx) => {
   const keys = record.trials.map(trial => JSON.stringify([trial.phase, trial.itemId]))
-  if (new Set(keys).size !== keys.length
-    || record.trials.some((trial, index) => trial.sequenceIndex !== index)) {
+  const sparse = record.sequenceMode === 'AUTHORIZED_SUBSET'
+  const invalidOrder = sparse
+    ? record.taskId !== 'R01' || record.unit !== 'correct_trials'
+      || record.trials.some((trial, index) => trial.phase !== 'formal'
+        || (index > 0 && trial.sequenceIndex <= record.trials[index - 1].sequenceIndex))
+    : record.trials.some((trial, index) => trial.sequenceIndex !== index)
+  if (new Set(keys).size !== keys.length || invalidOrder) {
     ctx.addIssue({ code: 'custom', message: 'FORM_TRIAL_ORDER_MISMATCH' })
   }
   if (record.unit !== 'correct_in_active_interval' && record.activeDurationMs !== null) {
@@ -70,7 +76,7 @@ const taskFactsSchema = z.object({
 })
 const sealedFactsSchema = z.object({ facts: taskFactsSchema, factsHash: hash }).strict()
 export type CognitiveAbilityTaskFacts = z.infer<typeof sealedFactsSchema>
-export type CognitiveAbilityTrialFact = z.infer<typeof trialSchema>
+export type CognitiveAbilityTrialFact = z.infer<typeof cognitiveAbilityTrialFactSchema>
 
 export function freezeCognitiveAbilityTaskFacts(input: Omit<z.input<typeof taskFactsSchema>, 'schemaVersion'>) {
   const facts = taskFactsSchema.parse({ ...input, schemaVersion: 1 })

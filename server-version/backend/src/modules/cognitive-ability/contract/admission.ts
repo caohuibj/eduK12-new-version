@@ -18,6 +18,7 @@ export type CognitiveAbilityAdmissionEvidence = {
   grantHash: string | null
   consent: { version: string; hash: string; guardianHash: string | null } | null
   examinerGrantHash: string | null
+  reviewedReleaseHash?: string
   rights: CognitiveAbilityRightsApproval | null
 }
 
@@ -36,6 +37,7 @@ export function cognitiveAbilityPermissionDigest(
     grantHash: evidence.grantHash,
     consent: evidence.consent,
     examinerGrantHash: evidence.examinerGrantHash,
+    ...(evidence.reviewedReleaseHash ? { reviewedReleaseHash: evidence.reviewedReleaseHash } : {}),
   })
 }
 

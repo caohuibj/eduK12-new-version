@@ -1,4 +1,5 @@
-import type { RegistryEntry } from '../../cognitive/cognitive.types'
+import { z } from 'zod'
+import type { CognitiveProfile, RegistryEntry } from '../../cognitive/cognitive.types'
 import type { CognitiveLibraryCatalogEntry } from '../../cognitive/library/catalog-contract'
 import type { CognitiveGovernanceV1 } from '../../cognitive/onboarding/governance'
 import type { CognitiveParticipantPresentationV1 } from '../../cognitive/participant-presentation.types'
@@ -8,10 +9,14 @@ import {
   controlledMatrixConfigSchema, loadControlledMatrixMaterial,
   matrixControlledIdentities, matrixControlledVersion, type ControlledMatrixConfig, type ControlledMatrixTask,
 } from './matrix-material'
+import { trainingMatrixDemoConfigSchema, type TrainingMatrixDemoConfig } from './training-matrix-demo'
 import { controlledMatrixTranscriptSchema, scoreControlledMatrixTranscript, type ControlledMatrixTranscript } from './matrix-checkpoint'
 
 const version = matrixControlledVersion
-const profiles = ['standard', 'research'] as const
+const standardProfiles = ['standard', 'research'] as const
+const profilesFor = (task: ControlledMatrixTask): readonly CognitiveProfile[] => task === 'R01' ? ['experience', ...standardProfiles] : standardProfiles
+const r01ConfigSchema = z.union([controlledMatrixConfigSchema, trainingMatrixDemoConfigSchema])
+const demoCaveat = '练习演示仅提供题目反馈。'
 const measures = [
   { key: 'correct', label: '答对题数', unit: 'count' },
   { key: 'valid', label: '有效作答题数', unit: 'count' },
@@ -36,11 +41,12 @@ const boundary = '图形推理只代表本次任务表现，不能据此判断�
 const caveat = '题目设计难度尚待真实施测验证，报告仅提供本次任务的描述性指标。'
 const construct = '08.01'
 
-export function buildControlledMatrixExecution(task: ControlledMatrixTask): RegistryEntry<ControlledMatrixConfig, ControlledMatrixTranscript> {
+export function buildControlledMatrixExecution(task: ControlledMatrixTask): RegistryEntry<ControlledMatrixConfig | TrainingMatrixDemoConfig, ControlledMatrixTranscript> {
   const { testType, name } = matrixControlledIdentities[task]
+  const profiles = profilesFor(task)
   return {
     testType, name, category: testType, engineVersion: version, scoringVersion: version,
-    configSchema: controlledMatrixConfigSchema, trialSchema: controlledMatrixTranscriptSchema,
+    configSchema: task === 'R01' ? r01ConfigSchema : controlledMatrixConfigSchema, trialSchema: controlledMatrixTranscriptSchema,
     randomizationAlgorithmVersion: 'frozen-enmr-form-v1',
     executionSemantics: {
       protocol: {
@@ -57,7 +63,9 @@ export function buildControlledMatrixExecution(task: ControlledMatrixTask): Regi
       if (!randomSeed || trials.length !== 1 || trials[0].trialIndex !== 0) {
         throw new StudentDevelopmentProtocolError('PROTOCOL_DEVIATION')
       }
-      const material = loadControlledMatrixMaterial(task, config)
+      const formalConfig = controlledMatrixConfigSchema.safeParse(config)
+      if (!formalConfig.success) throw new StudentDevelopmentProtocolError('PROTOCOL_DEVIATION')
+      const material = loadControlledMatrixMaterial(task, formalConfig.data)
       const { participant, research } = scoreControlledMatrixTranscript(material, trials[0].payload)
       return {
         score: 0, showProductIndex: false,
@@ -76,7 +84,8 @@ export function buildControlledMatrixExecution(task: ControlledMatrixTask): Regi
     },
     profileDefinitionVersion: version,
     profiles: Object.fromEntries(profiles.map(profile => [profile, {
-      profile, estimatedMinutes: [10, 30], configPatch: {}, reportCaveats: [boundary, caveat],
+      profile, estimatedMinutes: profile === 'experience' ? [1, 5] : [10, 30], configPatch: {},
+      reportCaveats: profile === 'experience' ? [demoCaveat] : [boundary, caveat],
     }])),
     referenceEligibleMetricKeys: [],
     reportDefinitionVersion: version,
@@ -113,8 +122,10 @@ export function buildControlledMatrixPresentation(task: ControlledMatrixTask): C
     schemaVersion: 1, testType, engineVersion: version, scoringVersion: version, presentationVersion: version,
     title: name, metrics: measureLabels, hiddenMetrics: [], singleHiddenMetrics: [], disclaimer: boundary,
     suppressTips: true, practicalTips: [],
-    protocols: Object.fromEntries(profiles.map(profile => [profile, {
-      tier: 'PILOT', profileLabel: '研究试测', showProductIndex: false, participantConclusion: claim, reportCaveats: [caveat, boundary],
+    protocols: Object.fromEntries(profilesFor(task).map(profile => [profile, {
+      tier: 'PILOT', profileLabel: profile === 'experience' ? '练习演示' : '研究试测', showProductIndex: false,
+      participantConclusion: profile === 'experience' ? demoCaveat : claim,
+      reportCaveats: profile === 'experience' ? [demoCaveat] : [caveat, boundary],
     }])),
     reportReading: {
       version, title: name, introduction: claim, summary: { template: claim, metricKeys: [] },

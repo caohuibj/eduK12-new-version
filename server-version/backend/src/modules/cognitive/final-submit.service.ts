@@ -1,3 +1,4 @@
+import { resolveControlledMemorySpeedTask } from '../cognitive-ability/memory-speed/native-material'
 import { isStudentDevelopmentStepIdentity } from '../student-development/step-identity'
 import { resolveControlledMatrixTask } from '../cognitive-ability/runtime/matrix-material'
 import { resolveControlledReasoningTask } from '../cognitive-ability/reasoning/material'
@@ -304,6 +305,7 @@ const submitWithPrincipalImpl = async (input: FinalCognitiveSubmitInput) => {
   if (!child) throw new InstrumentFinalSubmitError('STALE_ATTEMPT', '认知测评记录不存在', 404)
   if (resolveControlledMatrixTask(child.testType, child.engineVersion, child.scoringVersion)
     || resolveControlledReasoningTask(child.testType, child.engineVersion, child.scoringVersion)
+    || resolveControlledMemorySpeedTask(child.testType, child.engineVersion, child.scoringVersion)
     || isStudentDevelopmentStepIdentity(child.testType, child.engineVersion, child.scoringVersion)) {
     throw new InstrumentFinalSubmitError('INSTRUMENT_NOT_AVAILABLE', '此试测须通过学校整卷统一提交', 409)
   }

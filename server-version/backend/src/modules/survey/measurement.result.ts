@@ -3,6 +3,7 @@ import { readSurveyBundleCognitiveReport,surveyBundleCognitiveKeys } from './cog
 import { parseCompiledInstrumentRuntime } from '../assessment-runtime/compiler'
 import { projectStoredMeasurement,projectMeasurementReport } from '../assessment-runtime/measurement-result'
 import { parseFrozenSurveyCognitive } from './cognitive.definition'
+import { projectSurveyMatrixResearchLedger } from './cognitive-matrix-research'
 import type { LoadedSurveyCognitiveResult } from './cognitive.results'
 import type { ResearchFrozenUnit } from './publication.service'
 import type { FrozenUnitResult } from './final.compute'
@@ -13,6 +14,7 @@ export function cognitiveParentUnit(unit:ResearchFrozenUnit,loaded:LoadedSurveyC
   const frozen=parseFrozenSurveyCognitive(unit.compiledDefinition)
   const stored=loaded.result
   if(frozen.schemaVersion===2&&(stored.profileArtifactHash!==frozen.artifactHash||stored.profile!==frozen.artifact.identity.profile||stored.configHash!==frozen.sessionSnapshot.configHash||stored.protocolSignature!==frozen.sessionSnapshot.protocolSignature))throw new Error('原认知结果与冻结 profile 不一致')
+  const cognitiveAbilityResearch=projectSurveyMatrixResearchLedger(unit,frozen,loaded)
   const definitions=parseCompiledInstrumentRuntime(frozen.sessionSnapshot.compiledRuntime).metricDefinitions
   const measurement=projectStoredMeasurement({identity:{schemaVersion:1,kind:'COGNITIVE',
     sourceDigest:unit.sourceDigest,scoringDigest:unit.scoringDigest,
@@ -21,7 +23,13 @@ export function cognitiveParentUnit(unit:ResearchFrozenUnit,loaded:LoadedSurveyC
     storedResult:stored,metricUnits:Object.fromEntries(Object.entries(definitions).flatMap(([k,v])=>typeof v.unit==='string'?[[k,v.unit]]:[]))})
   return {instrumentKey:unit.instrumentKey,kind:'COGNITIVE',sourceDigest:unit.sourceDigest,
     scoringDigest:unit.scoringDigest,rawAnswers:{},missing:[],childReference:loaded.reference,
-    privateScoring:{metrics:measurement.metrics,quality:measurement.quality,...(stored.reportSnapshot?{nativeCognitive:{snapshot:stored.reportSnapshot,snapshotHash:canonicalHash(stored.reportSnapshot),receiptHash:loaded.reference.resultHash}}:{})},measurement}
+    privateScoring:{
+      metrics:measurement.metrics,quality:measurement.quality,
+      ...(cognitiveAbilityResearch?{cognitiveAbilityResearch}:{}),
+      ...(stored.reportSnapshot?{nativeCognitive:{
+        snapshot:stored.reportSnapshot,snapshotHash:canonicalHash(stored.reportSnapshot),receiptHash:loaded.reference.resultHash,
+      }}:{}),
+    },measurement}
 }
 const feedbackLabels={hitRate:'Go 命中率',goMedianRtMs:'Go 正确反应中位时长'} as const
 /** Independent fixed product allowlist, intersected with the frozen author

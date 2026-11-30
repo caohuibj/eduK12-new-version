@@ -34,12 +34,13 @@ type Scope = {
   recipientId: string
   organizationId: string | null
 }
-type BatteryRelease = Pick<Battery, 'productId' | 'batteryVersion' | 'blueprintHash'> & {
+type BatteryRelease = Pick<Battery, 'productId' | 'blueprintHash'> & {
+  batteryVersion: string
   status: 'DRAFT' | 'PUBLISHED' | 'RETIRED'
   compositeId: string
   entryType: Scope['product']
 }
-type NativeSlotSource = {
+export type CognitiveAbilityPublicationSource = {
   form: CognitiveAbilityPlanSelection['form']
   /** The exact native envelope budget for this verified form. A controlled
    * transcript may contain many observations in one native envelope. */
@@ -67,7 +68,7 @@ export class CognitiveAbilityPublicationError extends Error {
 }
 
 function prepareNativeSlot(
-  source: NativeSlotSource,
+  source: CognitiveAbilityPublicationSource,
   battery: Battery,
   declaration: Battery['slots'][number],
   scope: Scope,
@@ -96,6 +97,12 @@ function prepareNativeSlot(
     scoringVersion: configuration.scoringVersion,
     reportVersion: configuration.reportDefinitionVersion,
     profile: configuration.profile,
+  }
+  const compound = declaration.taskIds.join('-') === 'T12-T13'
+  const compoundIdentity = identity.testType === 'ecab_auditorydigitpair'
+  if (compound !== compoundIdentity || (compound && (identity.engineVersion !== '1.0.0'
+    || identity.scoringVersion !== '1.0.0' || source.expectedEnvelopeCount !== 1))) {
+    throw new CognitiveAbilityPublicationError('SLOT_IDENTITY_MISMATCH', declaration.slotKey)
   }
   if (source.form !== battery.form || abilityBinding.productId !== battery.productId
     || abilityBinding.batteryVersion !== battery.batteryVersion || abilityBinding.ageBand !== battery.ageBand
@@ -147,7 +154,8 @@ export async function compileCognitiveAbilityPublication(input: {
   use: CognitiveAbilityUse
   release: BatteryRelease | null
   now: Date
-  resolveSlot(taskId: CognitiveAbilityTaskId, battery: Battery): Promise<NativeSlotSource | null>
+  resolveSlot(taskId: CognitiveAbilityTaskId, battery: Battery): Promise<CognitiveAbilityPublicationSource | null>
+  resolveCombinedDigitSpan?(battery: Battery): Promise<CognitiveAbilityPublicationSource | null>
 }) {
   const { compositeId, scope, release, use, now } = input
   if (scope.product === 'SURVEY') throw new CognitiveAbilityPublicationError('NATIVE_ENTRY_REQUIRED')
@@ -160,11 +168,15 @@ export async function compileCognitiveAbilityPublication(input: {
   // Child T12/T13 must be one real shared auditory protocol. Two independent
   // STARTs would change measurement and cannot be substituted for this slot.
   const combined = battery.slots.find(declaration => declaration.taskIds.length !== 1)
-  if (combined) throw new CognitiveAbilityPublicationError('COMBINED_PROTOCOL_UNAVAILABLE', combined.slotKey)
+  if (combined && (combined.taskIds.join('-') !== 'T12-T13' || !input.resolveCombinedDigitSpan)) {
+    throw new CognitiveAbilityPublicationError('COMBINED_PROTOCOL_UNAVAILABLE', combined.slotKey)
+  }
   const slots: CompositePublicationCognitiveSlot[] = []
   const seen = new Set<string>()
   for (const [position, declaration] of battery.slots.entries()) {
-    const source = await input.resolveSlot(declaration.taskIds[0], battery)
+    const source = declaration === combined
+      ? await input.resolveCombinedDigitSpan!(battery)
+      : await input.resolveSlot(declaration.taskIds[0], battery)
     if (!source) throw new CognitiveAbilityPublicationError('SLOT_SOURCE_UNAVAILABLE', declaration.slotKey)
     const slot = prepareNativeSlot(source, battery, declaration, scope, use, now)
     if (seen.has(slot.slotKey)) throw new CognitiveAbilityPublicationError('DUPLICATE_NATIVE_SLOT', declaration.slotKey)

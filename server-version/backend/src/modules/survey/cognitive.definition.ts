@@ -48,7 +48,8 @@ export interface FrozenSurveyLegacyCognitive {
 export const SURVEY_GONOGO_CONFIG={totalTrials:120,nogoRatio:0.25,stimulusMs:800,isiMs:500,
   validRtFloorMs:100,report:{reportVersion:'1.0.0',referenceMode:'none' as const}}
 export const surveyCognitiveTaskDefinition=(frozen?:FrozenSurveyCognitive)=>{
-  if(frozen?.schemaVersion===2)return surveyProfileTaskDefinition(frozen.artifact)
+  if(frozen?.schemaVersion===2)return surveyProfileTaskDefinition(frozen.artifact,
+   frozen.controlledMatrixScope?frozen.sessionSnapshot:undefined)
   const definition=getCognitiveV2TaskDefinition('gonogo','1.0.0','1.0.0')
   if(!definition)throw new Error('Survey Go/No-Go runtime is unavailable')
   // No catalog norms are admitted into this expressly non-normative pilot.

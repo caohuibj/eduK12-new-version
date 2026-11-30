@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import {ArrowLeft,ArrowRight,MessageSquareText} from 'lucide-react'
 import {workspaceHref} from './school-navigation'
 import type { SchoolApi } from './SchoolRecovery'
+import { CognitiveAbilityFinalReport, type CognitiveAbilityReportData } from '../modules/reporting/CognitiveAbilityFinalReport'
 
 type ParentLinks = {list:Array<{id:string;status:string;counterpartLabel?:string}>}
 type ReportOption = {id:string;title:string;canConsent:boolean;canRevoke?:boolean;legacy?:boolean}
@@ -18,9 +19,10 @@ type ConsentPreview = {
 }
 type Child = {childId:string;relationshipId:string;childLabel?:string}
 type ChildList = {list:Child[];hasMore:boolean}
-type ParentReport = {id:string;title:string;mode:'COMPLETION_ONLY'|'EDUCATIONAL_SUMMARY'}
+type CognitiveProductId = CognitiveAbilityReportData['productId']
+type ParentReport = {id:string;title:string;mode:'COMPLETION_ONLY'|'EDUCATIONAL_SUMMARY';cognitiveAbilityProductId?:CognitiveProductId}
 type ParentReportList = {list:ParentReport[];hasMore:boolean}
-type ReadParentReport = {audience:'PARENT';title:string;mode:string;summary:string;blocks:Array<{title:string;text:string}>}
+type ReadParentReport = {audience:'PARENT';title:string;mode:string;summary:string;blocks:Array<{title:string;text:string}>;productId?:CognitiveProductId;referenceMode?:'none'}
 type OfficerArtifact = {id:string;title:string;generatedAt:string}
 type OfficerList = {list:OfficerArtifact[];hasMore:boolean}
 type Template = {key:string;version:string;title:string;mode:'COMPLETION_ONLY'|'EDUCATIONAL_SUMMARY'}
@@ -155,12 +157,16 @@ export function SchoolParentReports({api}: {api:SchoolApi}) {
     catch(e){if(token===epoch.current)setError(reason(e,'无法读取当前孩子的报告'))}
     finally{if(token===epoch.current)setBusy(false)}
   }
-  const read=async(artifactId:string)=>{
+  const read=async(report:ParentReport)=>{
     if(!child)return
     const token=++epoch.current
     setDetail(null);setError('');setBusy(true)
     try{
-      const result=await api<ReadParentReport>('/reports/parent/children/'+child+'/reports/'+artifactId)
+      const productId=report.cognitiveAbilityProductId
+      const result=await api<ReadParentReport>('/reports/parent/children/'+child+'/reports/'+report.id+(productId?'/cognitive-ability':''))
+      if(productId&&(result.audience!=='PARENT'||result.productId!==productId||result.referenceMode!=='none')) {
+        throw new Error('这份认知任务反馈当前不可查看')
+      }
       if(token===epoch.current)setDetail(result)
     }
     catch(e){if(token===epoch.current)setError(reason(e,'这份报告的授权可能已撤销'))}
@@ -179,7 +185,9 @@ export function SchoolParentReports({api}: {api:SchoolApi}) {
       <p>该孩子目前没有完成全部单份授权步骤的家长报告。</p>:
       reports.list.map(report=><article className="hs-task-card" key={report.id}>
         <h3>{report.title}</h3><p>{report.mode==='COMPLETION_ONLY'?'仅报告完成状态':'经审核的家长教育建议'}</p>
-        <button disabled={busy} onClick={()=>void read(report.id)}>查看已授权反馈</button>
+        <button disabled={busy} onClick={()=>void read(report)}>
+          {report.cognitiveAbilityProductId?'查看已授权认知任务反馈':'查看已授权反馈'}
+        </button>
       </article>)}</div>}
     {detail&&<div className="hs-task-detail">
       <h3>{detail.title}</h3>
@@ -399,10 +407,11 @@ export function SchoolDisclosureOfficers({api,organizationId}: {api:SchoolApi;or
 }
 
 
+type CognitiveProfessionalReport = {executionId:string;subjectAlias:string;completedAt:string;productId:CognitiveProductId}
 type ProfessionalList = {list:Array<{
   artifactId:string;subjectAlias:string;analysisKind:'PROTECTED_FEEDBACK'|'INDIVIDUAL_LONGITUDINAL';
   generatedAt:string
-}>;hasMore:boolean}
+}>;hasMore:boolean;cognitiveAbility?:{list:CognitiveProfessionalReport[];hasMore:boolean}}
 type ProfessionalProjection = {
   kind:'PROTECTED_FEEDBACK'|'INDIVIDUAL_LONGITUDINAL';state?:string
   metrics?:Record<string,{state:string;aggregations?:Record<string,unknown>}>
@@ -417,41 +426,77 @@ type ProfessionalDetail = {artifactId:string;generatedAt:string;projection:Profe
 /** Current CLIENT-scoped professional index and read-only scientific results.
  * No raw responses, rater identities, direct exports or student labels.
  */
-export function SchoolProfessionalReports({api,organizationId,compact=false}: {api:SchoolApi;organizationId:string;compact?:boolean}) {
+type ProfessionalPanelProps = {api:SchoolApi;organizationId:string;compact?:boolean}
+
+export function SchoolProfessionalReports(props: ProfessionalPanelProps) {
+  return <ProfessionalReportsForSchool key={props.organizationId} {...props}/>
+}
+
+function ProfessionalReportsForSchool({api,organizationId,compact=false}: ProfessionalPanelProps) {
   const [reports,setReports]=useState<ProfessionalList|null>(null)
   const [detail,setDetail]=useState<ProfessionalDetail|null>(null)
+  const [cognitiveDetail,setCognitiveDetail]=useState<CognitiveAbilityReportData|null>(null)
   const [selected,setSelected]=useState<string|null>(null)
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState('')
+  const epoch=useRef(0)
+  const base='/reports/professional/organizations/'+organizationId
+  const clearReport=()=>{
+    ++epoch.current
+    setSelected(null)
+    setDetail(null)
+    setCognitiveDetail(null)
+    setBusy(false)
+  }
   useEffect(()=>{
     let active=true
-    setReports(null);setDetail(null);setSelected(null);setError('')
-    void api<ProfessionalList>('/reports/professional/organizations/'+organizationId+'/artifacts')
+    clearReport()
+    setReports(null);setError('')
+    void api<ProfessionalList>(base+'/artifacts')
       .then(data=>{if(active)setReports(data)})
       .catch(e=>{if(active)setError(reason(e,'当前没有专业报告读取权限'))})
-    return ()=>{active=false}
-  },[api,organizationId])
-  const read=async(artifactId:string)=>{
-    setSelected(artifactId);setDetail(null);setError('');setBusy(true)
+    return ()=>{active=false;++epoch.current}
+  },[api,base])
+  const read=async(source:{artifactId:string}|CognitiveProfessionalReport)=>{
+    const token=++epoch.current
+    setSelected('artifactId' in source?source.artifactId:source.executionId)
+    setDetail(null);setCognitiveDetail(null);setError('');setBusy(true)
     try{
-      const data=await api<ProfessionalDetail>('/reports/professional/organizations/'+organizationId+'/artifacts/'+artifactId)
-      setDetail(data)
-    }catch(e){setError(reason(e,'报告权限已变化，请重新检查专业关系和当前学校'))}
-    finally{setBusy(false)}
+      if('artifactId' in source) {
+        const data=await api<ProfessionalDetail>(base+'/artifacts/'+source.artifactId)
+        if(token===epoch.current)setDetail(data)
+      } else {
+        const data=await api<CognitiveAbilityReportData>(base+'/executions/'+source.executionId+'/cognitive-ability')
+        if(data.schemaVersion!==1||data.audience!=='professional'||data.productId!==source.productId||data.referenceMode!=='none'
+          ||!Array.isArray(data.tasks)||!data.tasks.length)throw new Error('这份认知任务报告当前不可查看')
+        if(token===epoch.current)setCognitiveDetail(data)
+      }
+    }catch(e){if(token===epoch.current)setError(reason(e,'报告权限已变化，请重新检查专业关系和当前学校'))}
+    finally{if(token===epoch.current)setBusy(false)}
   }
   const projection=detail?.projection
+  const cognitiveReports=reports?.cognitiveAbility?.list??[]
   return <section className={"hs-panel"+(compact?" hs-report-panel hs-report-library":"")}>
     <SchoolReportHeader compact={compact} title={compact?'已授权报告':'心理专业人员 · 已获授权的专业报告'} label="专业报告使用说明"><p>仅当前合法的专业关系与专项心理能力可读取。这里只呈现已有科学规则允许的汇总指标；不显示被评价者的原始回答或互评身份。</p></SchoolReportHeader>
     {error&&<p className="hs-alert" role="alert">{error}</p>}
-    {!reports?<p>正在核对授权个案和报告…</p>:reports.list.length===0?
+    {!reports?<p>正在核对授权个案和报告…</p>:reports.list.length===0&&cognitiveReports.length===0?
       <p>当前没有符合权限与科学发布条件的专业报告。</p>:
       <div className="hs-task-list">{reports.list.map(r=><article className="hs-task-card" key={r.artifactId}>
         <h3>学生编号：{r.subjectAlias}</h3>
         <p>{r.analysisKind==='PROTECTED_FEEDBACK'?'多评价者保护性反馈':'个人纵向测评'}</p>
         <small>{new Date(r.generatedAt).toLocaleDateString('zh-CN')}</small>
         <button disabled={busy} aria-pressed={selected===r.artifactId}
-          onClick={()=>void read(r.artifactId)}>核实权限并查看专业投影</button>
+          onClick={()=>void read(r)}>核实权限并查看专业投影</button>
+      </article>)}
+      {cognitiveReports.map(source=><article className="hs-task-card" key={'cognitive-'+source.executionId}>
+        <h3>学生编号：{source.subjectAlias}</h3>
+        <p>{source.productId==='ECAB'?'综合认知任务':'非言语矩阵推理'}</p>
+        <small>{new Date(source.completedAt).toLocaleDateString('zh-CN')}</small>
+        <button disabled={busy} aria-pressed={selected===source.executionId} onClick={()=>void read(source)}>
+          查看已授权认知任务报告
+        </button>
       </article>)}</div>}
+    {reports?.cognitiveAbility?.hasMore&&<p>显示最近 20 份认知任务报告。</p>}
     {reports?.hasMore&&<p>只显示最近 20 项，请按具体个案确认后再查看历史记录。</p>}
     {projection&&<div className="hs-task-detail">
       <h3>{projection.kind==='PROTECTED_FEEDBACK'?'多主体专业反馈':'个人纵向专业记录'}</h3>
@@ -485,7 +530,11 @@ export function SchoolProfessionalReports({api,organizationId,compact=false}: {a
                 :'不能据此计算可信变化量'}</p>)}
         </div>)}
       {projection.limitations?.map((limit,i)=><p key={i}>{limit}</p>)}
-      <button onClick={()=>{setDetail(null);setSelected(null)}}>关闭当前报告</button>
+      <button onClick={clearReport}>关闭当前报告</button>
+    </div>}
+    {cognitiveDetail&&<div className="hs-task-detail">
+      <CognitiveAbilityFinalReport report={cognitiveDetail}/>
+      <button onClick={clearReport}>关闭当前报告</button>
     </div>}
   </section>
 }

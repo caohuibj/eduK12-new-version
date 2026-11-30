@@ -1,3 +1,4 @@
+import { isCognitiveAbilitySchoolExaminerConfig } from '../cognitive-ability/runtime/entry-admission-roles'
 import {teachingEvaluationAdmission} from '../form/teaching-evaluation'
 import { isExaminerTask } from '../cognitive/school-performance/config'
 import { reviewedOralIdentity } from '../cognitive/tasks/hanziwordreading/administration'
@@ -74,7 +75,9 @@ export async function compilePrivateComposition(tx:Prisma.TransactionClient,c:Pr
   if(native.config.testType==='motorretention')privateToolFail('EDUCATION_COGNITIVE_ADMINISTRATION_MISMATCH',400)
   const oral = isExaminerTask(native.config.testType)
   const teacherObserver = c.entry==='SCHOOL' && definition.administration.responseMode==='TEACHER_REPORT'
-  if (oral ? !(teacherObserver && native.artifact && reviewedOralIdentity(native.config)) : definition.administration.responseMode!=='SELF')
+  const pinnedObserver = teacherObserver && native.artifact && native.descriptor.artifactHash && native.descriptor.selectedBinding
+    && (reviewedOralIdentity(native.config) || isCognitiveAbilitySchoolExaminerConfig({ ...native.config, configJson: native.config.config }))
+  if (definition.administration.responseMode === 'SELF' ? oral : !pinnedObserver)
    privateToolFail('EDUCATION_COGNITIVE_ADMINISTRATION_MISMATCH',400)
   leaves.set(compositionLeafKey(source),{provider:'COGNITIVE_CONFIG',kind:'COGNITIVE',version:{id:source.versionId,toolId:source.versionId,title:native.config.name,contentHash:source.contentHash},native})
  }

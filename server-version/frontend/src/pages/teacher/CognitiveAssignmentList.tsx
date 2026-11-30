@@ -9,6 +9,7 @@ import apiClient from '../../api/client'
 import { resolveTrainingCoursePrefill } from '../../training/resolveCoursePrefill'
 import { useAuth } from '../../contexts/AuthContext'
 import { cognitiveApi } from '../../modules/cognitive/api'
+import { TrainingMatrixDemo } from '../../modules/cognitive/tasks/shared/cognitive-ability/matrix/TrainingMatrixDemo'
 import MaterialGrantModal from '../../components/MaterialGrantModal'
 import { PageHeader, ProductPage, ProductStatus } from '../../components/product-ui'
 
@@ -86,6 +87,8 @@ const CognitiveAssignmentList: React.FC = () => {
   const precise=selectedConfig?.authorizationMode==='PRECISE'
   const preciseReady=Boolean(precise&&selectedConfig?.available===true&&selectedConfig.fixedProfile&&selectedConfig.configurationName&&selectedConfig.selectedBinding)
   const catalogMismatch = Boolean(selectedConfig) && !precise && !selectedTest
+  const isMatrixDemo = isTrainingHost() && selectedConfig?.testType === 'enmr_choice'
+    && selectedConfig.fixedProfile === 'experience'
 
   const load = async () => {
     try {
@@ -134,6 +137,7 @@ const CognitiveAssignmentList: React.FC = () => {
   }, [courses, isAdmin, searchParams, setSearchParams, cognitiveEnabled])
 
   const create = async () => {
+    if (isMatrixDemo) return
     try {
       if(precise&&!preciseReady)throw Error(selectedConfig?.unavailableReason||'固定配置不可用，请管理员核对')
       if (!precise && !selectedProfile) throw Error('所选版本没有可用测验档位，请重新选择任务类型。')
@@ -199,11 +203,11 @@ const CognitiveAssignmentList: React.FC = () => {
             <h2 id="cognitive-assignment-create-title" className="text-lg font-semibold">新建认知任务</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <label className="md:col-span-2 text-sm text-gray-700">
+            {!isMatrixDemo && <label className="md:col-span-2 text-sm text-gray-700">
               标题
               <input className="mt-1 w-full border rounded px-3 py-2" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-            </label>
-            <label className="text-sm text-gray-700">
+            </label>}
+            {!isMatrixDemo && <label className="text-sm text-gray-700">
               课程
               <select className="mt-1 w-full border rounded px-3 py-2" value={form.courseId} onChange={(e) => setForm({ ...form, courseId: e.target.value })}>
                 <option value="">选择课程</option>
@@ -213,7 +217,7 @@ const CognitiveAssignmentList: React.FC = () => {
                   </option>
                 ))}
               </select>
-            </label>
+            </label>}
             <label className="text-sm text-gray-700">
               任务类型
               <select className="mt-1 w-full border rounded px-3 py-2" value={form.configId} onChange={(e) => setForm({ ...form, configId: e.target.value, profile: 'standard' })}>
@@ -252,7 +256,7 @@ const CognitiveAssignmentList: React.FC = () => {
                 </button>
               </fieldset>
             )}
-            {precise?<div className="text-sm text-gray-700"><p>管理员指定配置：{selectedConfig?.configurationName||'尚未明确'}</p><p>{selectedConfig?.fixedProfile==='experience'?'体验报告':selectedConfig?.fixedProfile==='research'?'科研报告':'正式报告'}，内容和报告随授权固定。</p>{!preciseReady&&<p role="alert">{selectedConfig?.unavailableReason||'请联系管理员核对固定配置。'}</p>}</div>:<label className="text-sm text-gray-700">
+            {isMatrixDemo ? null : precise?<div className="text-sm text-gray-700"><p>管理员指定配置：{selectedConfig?.configurationName||'尚未明确'}</p><p>{selectedConfig?.fixedProfile==='experience'?'体验报告':selectedConfig?.fixedProfile==='research'?'科研报告':'正式报告'}，内容和报告随授权固定。</p>{!preciseReady&&<p role="alert">{selectedConfig?.unavailableReason||'请联系管理员核对固定配置。'}</p>}</div>:<label className="text-sm text-gray-700">
               测验档位
               <select
                 className="mt-1 w-full border rounded px-3 py-2"
@@ -267,17 +271,20 @@ const CognitiveAssignmentList: React.FC = () => {
                 ))}
               </select>
             </label>}
-            <label className="text-sm text-gray-700">
+            {!isMatrixDemo && <label className="text-sm text-gray-700">
               最大次数
               <input type="number" min={1} className="mt-1 w-full border rounded px-3 py-2" value={form.maxAttempts} onChange={(e) => setForm({ ...form, maxAttempts: Number(e.target.value) })} />
-            </label>
-            {(precise ? selectedConfig?.fixedProfile : selectedProfile) === 'experience' && (
+            </label>}
+            {!isMatrixDemo && (precise ? selectedConfig?.fixedProfile : selectedProfile) === 'experience' && (
               <p className="text-xs text-amber-600 md:col-span-2">体验版，结果仅供体验。</p>
             )}
-            <label className="md:col-span-2 text-sm text-gray-700">
+            {!isMatrixDemo && <label className="md:col-span-2 text-sm text-gray-700">
               学生须知（可选）
               <textarea className="mt-1 w-full border rounded px-3 py-2" value={form.instruction} onChange={(e) => setForm({ ...form, instruction: e.target.value })} />
-            </label>
+            </label>}
+            {isMatrixDemo && (preciseReady && selectedConfig
+              ? <TrainingMatrixDemo key={selectedConfig.id} configId={selectedConfig.id} />
+              : <p role="alert">{selectedConfig?.unavailableReason || '矩阵练习演示需要当前账号的精确配置授权。'}</p>)}
           </div>
           {selectedCourse?.isLibrary && (
             <p className="text-xs text-amber-600 mt-3">库课程上的认知任务不能单独发给学生，通常只作为综合测评模板的模块。</p>
@@ -289,7 +296,7 @@ const CognitiveAssignmentList: React.FC = () => {
             <p className="text-xs text-red-600 mt-3">所选版本没有可用测验档位，请重新选择任务类型。</p>
           )}
           <div className="mt-4 flex flex-wrap gap-2">
-            <button onClick={() => void create()} disabled={saving || !form.title || !form.courseId || !form.configId || (precise ? !preciseReady : !selectedProfile)} className="hui-button hui-button--primary">{saving ? '保存中...' : '保存草稿'}</button>
+            {!isMatrixDemo && <button onClick={() => void create()} disabled={saving || !form.title || !form.courseId || !form.configId || (precise ? !preciseReady : !selectedProfile)} className="hui-button hui-button--primary">{saving ? '保存中...' : '保存草稿'}</button>}
             <button type="button" onClick={() => setShowForm(false)} className="hui-button hui-button--secondary">取消</button>
           </div>
         </section>

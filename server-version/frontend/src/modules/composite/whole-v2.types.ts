@@ -236,7 +236,10 @@ export interface StudentDevelopmentContactReceipt {
   emergencyChannel: string
 }
 
+import type { MemorySpeedControlledAction, MemorySpeedControlledResponse } from '../cognitive/tasks/shared/cognitive-ability/memory-speed/MemorySpeedControlledTask'
+
 export interface WholeV2Client {
+  advanceMemorySpeedStep?: (slotKey: string, request: {attemptEpoch:number;expectedRevision:number;action:MemorySpeedControlledAction}) => Promise<MemorySpeedControlledResponse>
   readDevelopmentContact?: (attemptId: string) => Promise<StudentDevelopmentContactReceipt>
   sendDevelopmentContact?: (attemptId: string, requestId: string) => Promise<StudentDevelopmentContactReceipt>
   withdrawDevelopmentContact?: (attemptId: string, requestId: string) => Promise<StudentDevelopmentContactReceipt>

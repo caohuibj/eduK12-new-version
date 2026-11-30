@@ -301,6 +301,10 @@ export async function previewSurveyCognitiveProfileSource(actorUserId:string,ref
  return prisma.$transaction(async tx=>{
   await assertSurveyManager(tx,actorUserId)
   const source=await readSurveyCognitiveProfileSource(tx,ref),snapshot=await hydrateSurveyCognitiveProfileSource(tx,source)
+  if((await import('./cognitive-profile.source')).isSurveyControlledMatrixSourceSnapshot(snapshot)){
+   return {source:ref,artifactHash:parseSurveyCognitiveProfileRef(ref).artifactHash,profile:'research' as const,reviewRequired:true,
+    reportStyle:{title:source.title,caveats:['此任务须绑定对应研究波次的审核版本。'],disclaimer:'结果仅描述有效作答。',headline:[],detail:[]}}
+  }
   const frozen=(await import('./cognitive.definition')).parseFrozenSurveyCognitive(snapshot.compiledDefinition)
   if(frozen.schemaVersion!==2)return fail(409,'所选来源不是精确 profile')
   const report=frozen.artifact.resolvedReport

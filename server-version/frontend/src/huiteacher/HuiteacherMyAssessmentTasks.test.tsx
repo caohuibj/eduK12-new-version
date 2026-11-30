@@ -266,3 +266,24 @@ describe('Teacher participant host with synthetic runtime DTOs',()=>{
   }
  })
 })
+
+
+it('opens the Teacher self report from the exact completed Cognitive attempt', async () => {
+ const reportPath='/assessment-composite-attempts/parent/v2/cognitive-ability/report'
+ const original=fixture([{...state(null,'COMPLETED'),executionMode:'WHOLE_V2',items:[
+  {id:'matrix-item',type:'COGNITIVE',position:0,label:'图形矩阵选择',completed:true,index:0},
+ ]}])
+ const api=vi.fn(async(path:string,...args:unknown[])=>path===reportPath?{
+  schemaVersion:1,title:'本次认知任务表现',productId:'ENMR',referenceMode:'none',audience:'participant',
+  complete:true,interpretation:'本次图形推理表现',tasks:[
+    {taskId:'R01',label:'图形矩阵选择',state:'descriptive',numerator:3,denominator:12},
+  ],
+ }:original(path,...args))
+ render(<HuiteacherMyAssessmentTasks api={api as EducationReportApi} actorKey="teacher"/>)
+ await open()
+ const trigger=await screen.findByRole('button',{name:'查看认知任务报告'})
+ expect(api.mock.calls.some(([path])=>path===reportPath)).toBe(false)
+ fireEvent.click(trigger)
+ expect(await screen.findByText('3 / 12')).toBeVisible()
+ expect(api).toHaveBeenCalledWith(reportPath)
+})

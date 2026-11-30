@@ -7,7 +7,9 @@ import { compileMatrixFixedForms, type MatrixFormProtocol } from '../../cognitiv
 import { generateMatrixCandidateBanks, type MatrixCandidate } from '../../cognitive-ability/matrix/generator'
 import { resolveControlledReasoningTask, type ControlledReasoningTask } from '../../cognitive-ability/reasoning/material'
 import { resolveControlledMatrixTask, type ControlledMatrixTask } from '../../cognitive-ability/runtime/matrix-material'
+import { resolveControlledMemorySpeedTask } from '../../cognitive-ability/memory-speed/native-material'
 import { executableFixtureSchema } from './fixtures'
+import { memorySpeedPayload } from './synthetic-memory-speed-fixtures'
 
 type Identity = { testType: string; engineVersion: string; scoringVersion: string }
 const provenance = 'Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.'
@@ -213,8 +215,10 @@ export function createSyntheticCognitiveAbilityFixture(identity: Identity) {
   const { testType, engineVersion, scoringVersion } = identity
   const reasoning = resolveControlledReasoningTask(testType, engineVersion, scoringVersion)
   const matrix = resolveControlledMatrixTask(testType, engineVersion, scoringVersion)
-  if (!reasoning && !matrix) return undefined
-  const { bytes, config, payload, expected, environmentKey } = reasoning ? reasoningPayload(reasoning) : matrixPayload(matrix!)
+  const memory = resolveControlledMemorySpeedTask(testType, engineVersion, scoringVersion)
+  const fixtureMaterial = reasoning ? reasoningPayload(reasoning) : matrix ? matrixPayload(matrix) : memory ? memorySpeedPayload(memory) : null
+  if (!fixtureMaterial) return undefined
+  const { bytes, config, payload, expected, environmentKey } = fixtureMaterial
   const fixture = {
     schemaVersion: 1, identity, provenance,
     cases: [

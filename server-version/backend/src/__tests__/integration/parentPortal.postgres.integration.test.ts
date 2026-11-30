@@ -33,12 +33,13 @@ async function fixture(){
  const link=await service.claim(parent,invite.inviteCode)
  return {child,parent,otherParent,officer,admin,org,childMembership,officerMembership,course,invite,link,service}
 }
-async function reportFixture(longitudinal=false,withSibling=false){
+async function reportFixture(longitudinal=false,withSibling=false,publishedProduct?:'ENMR'){
  const f=await fixture();await f.service.approve(f.child,f.link.id,LINK_CONSENT_VERSION)
  await db.organizationCapabilityGrant.create({data:{id:randomUUID(),organizationId:f.org.id,membershipId:f.officerMembership.id,capability:'PSYCHOLOGY_STAFF',grantedByUserId:f.admin.userId}})
  const artifactId=randomUUID(),seriesId=randomUUID()
  const policy={key:'synthetic-parent-policy',version:'1',audience:'PARENT' as const,mode:'EDUCATIONAL_SUMMARY' as const,rawAnswers:false as const,itemLevel:false as const,researchExport:false as const}
- const toolRef={family:'SCALE' as const,key:'synthetic-'+randomUUID(),version:'1'}
+ const toolRef=publishedProduct ? {family:'BUNDLE' as const,key:publishedProduct,version:'synthetic-'+randomUUID()}
+  : {family:'SCALE' as const,key:'synthetic-'+randomUUID(),version:'1'}
  const root=await actor(UserRole.ADMIN);await db.user.update({where:{id:root.userId},data:{platformRole:'SYSTEM_ADMIN'}})
  const ceiling=createParentToolPolicyService(db);await ceiling.update(root.userId,toolRef,{policy:{mode:'INDIVIDUAL_SUMMARY',metricKeys:['educational'],longitudinalMetricKeys:longitudinal?['educational']:[]},expectedVersion:0,commandKey:randomUUID()})
  const projection:ParentProjection={schemaVersion:1,toolRef,disclosedMetricKeys:['educational'],disclosedLongitudinalMetricKeys:longitudinal?['educational']:[],audience:'PARENT',artifactId,subjectUserId:f.child.userId,title:'Synthetic approved parent summary',publicationStatus:'PUBLISHED',policy,policyHash:canonicalHash(policy),summary:'服务端已批准的家长说明',blocks:[]}
@@ -63,6 +64,20 @@ async function reportFixture(longitudinal=false,withSibling=false){
  // This suite exercises DB authority with synthetic preverified reader input.
  // Real artifact-reader and canonical package compatibility are separate release gates.
  const source:ParentReportSource={artifactId,organizationId:f.org.id,subjectUserId:f.child.userId,policyDomain:'ORG_INDIVIDUAL_REPORT_V1',sourceHash,projection}
+ if(publishedProduct){
+  const id=randomUUID(), at=new Date()
+  const template={key:policy.key,version:policy.version,status:'PUBLISHED',mode:policy.mode,toolRef}
+  const publication={schemaVersion:1,audience:'PARENT',publicationId:id,artifactId,organizationId:f.org.id,
+   subjectUserId:f.child.userId,sourceHash,projection,template,publishedByUserId:f.officer.userId,publishedAt:at.toISOString()}
+  const publicationHash=canonicalHash(publication)
+  await db.$executeRaw`INSERT INTO parent_report_publications(id,source_artifact_id,organization_id,subject_user_id,source_hash,
+   template_key,template_version,template_hash,projection_payload,projection_hash,publication_payload,publication_hash,published_by_user_id,
+   published_at,command_key,request_hash) VALUES(${id},${artifactId},${f.org.id},${f.child.userId},${sourceHash},${template.key},
+   ${template.version},${canonicalHash(template)},${JSON.stringify(projection)}::jsonb,${canonicalHash(projection)},
+   ${JSON.stringify(publication)}::jsonb,${publicationHash},${f.officer.userId},${at},${randomUUID()},${canonicalHash({id})})`
+  await db.$executeRaw`INSERT INTO parent_report_publication_heads(source_artifact_id,publication_id,version) VALUES(${artifactId},${id},1)`
+  source.publicationId=id;source.publicationHash=publicationHash
+ }
  const siblingId=withSibling?randomUUID():null
  const siblingProjection=siblingId?{...projection,artifactId:siblingId}:null
  const siblingPayload=siblingId?{...payload,artifactId:siblingId,parentAudience:siblingProjection}:null
@@ -73,7 +88,7 @@ async function reportFixture(longitudinal=false,withSibling=false){
   if(id===siblingId&&siblingProjection&&siblingHash)return {...source,artifactId:siblingId,sourceHash:siblingHash,projection:siblingProjection}
   throw new Error('source missing')
  })
- return {...f,service,artifactId,sourceHash,projection,toolRef,root,ceiling,siblingId}
+ return {...f,service,artifactId,sourceHash,projection,toolRef,root,ceiling,siblingId,publicationHash:source.publicationHash}
 }
 suite('Parent portal authority and evidence (real PostgreSQL, synthetic sources)',()=>{
  beforeAll(async()=>{db=new PrismaClient({datasources:{db:{url:url!}}});await db.$connect()})
@@ -144,6 +159,7 @@ suite('Parent portal authority and evidence (real PostgreSQL, synthetic sources)
   const preview=await f.service.reportConsentPreview(f.child,f.link.id,f.artifactId)
   expect(preview).toMatchObject({canConsent:true,artifactId:f.artifactId,projection:f.projection,consentVersion:REPORT_CONSENT_VERSION})
   await expect(f.service.reportConsentPreview(f.parent,f.link.id,f.artifactId)).rejects.toMatchObject({status:404})
+  if(!('commandKey' in preview))throw new Error('Expected current consent preview')
   const consent=await f.service.acceptReportConsent(f.child,f.link.id,f.artifactId,preview.commandKey,preview.consentVersion)
   await expect(f.service.grantReport(f.admin,f.link.id,f.artifactId,consent.consentId,'grant-'+randomUUID())).rejects.toMatchObject({status:404})
   await db.user.update({where:{id:f.officer.userId},data:{isFrozen:true}})
@@ -156,6 +172,23 @@ suite('Parent portal authority and evidence (real PostgreSQL, synthetic sources)
   expect(JSON.stringify(report)).not.toMatch(/PRIVATE_STAFF_DATA|MUST_NEVER_LEAK|sourceHash|rawAnswers|researchExport/)
   await expect(f.service.readReport(f.otherParent,f.child.userId,f.artifactId)).rejects.toMatchObject({status:404})
   await expect(f.service.readReport(f.parent,randomUUID(),f.artifactId)).rejects.toMatchObject({status:404})
+ })
+ it('exposes a verified cognitive bundle only after its exact published grant and hides it after withdrawal',async()=>{
+  const f=await reportFixture(false,false,'ENMR')
+  const list=()=>f.service.reports(f.parent,f.child.userId,1,20,true)
+  const read=()=>f.service.readReport(f.parent,f.child.userId,f.artifactId,['ECAB','ENMR'])
+  expect((await list()).list).toEqual([])
+  await expect(read()).rejects.toMatchObject({status:404})
+  const consent=await f.service.acceptReportConsent(f.child,f.link.id,f.artifactId,randomUUID(),REPORT_CONSENT_VERSION,f.publicationHash)
+  await f.service.grantReport(f.officer,f.link.id,f.artifactId,consent.consentId,randomUUID())
+  expect((await list()).list).toEqual([expect.objectContaining({id:f.artifactId,publishedTool:f.toolRef})])
+  const generic=await f.service.reports(f.parent,f.child.userId,1,20)
+  expect(generic.list[0]).not.toHaveProperty('publishedTool')
+  await expect(read()).resolves.toMatchObject({audience:'PARENT',publishedTool:f.toolRef,summary:f.projection.summary})
+  await expect(f.service.readReport(f.parent,f.child.userId,f.artifactId,['ECAB'])).rejects.toMatchObject({status:404})
+  await f.service.revokeReport(f.child,f.link.id,f.artifactId,'student withdrew synthetic report')
+  expect((await list()).list).toEqual([])
+  await expect(read()).rejects.toMatchObject({status:404})
  })
  it('only current SYSTEM_ADMIN may change per-tool ceilings; retries audit once and stale versions conflict',async()=>{
   const f=await reportFixture();await expect(f.ceiling.read(f.admin.userId,f.toolRef)).rejects.toMatchObject({status:403})

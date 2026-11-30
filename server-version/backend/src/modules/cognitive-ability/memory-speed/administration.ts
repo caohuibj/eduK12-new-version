@@ -115,7 +115,7 @@ export const memorySpeedDeliveryStateSchema = z.object({
   part: z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('present'), index: z.number().int().min(0).max(11) }).strict(),
     z.object({ kind: z.literal('respond') }).strict(),
-    z.object({ kind: z.literal('wait') }).strict(),
+    z.object({ kind: z.literal('wait'), visualPause: z.enum(['blank', 'mask']).optional() }).strict(),
   ]),
 }).strict()
 export type MemorySpeedDeliveryState = z.infer<typeof memorySpeedDeliveryStateSchema>
@@ -137,7 +137,9 @@ export function projectMemorySpeedStep(input: {
   if (!item) memorySpeedError('Delivery checkpoint is outside the frozen form')
   const { timing, mode } = form.protocol
   const header = { itemId: item.itemId, taskId: form.protocol.taskId, kind: item.kind, timing, mode, lane } as const
-  if (part.kind === 'wait') return { ...header, stage: 'wait' as const }
+  const instructions = item.kind === 'digit-sequence' && item.span !== undefined ? { span: item.span }
+    : item.kind === 'spatial-grid' ? { rule: item.rule } : {}
+  if (part.kind === 'wait') return { ...header, ...instructions, stage: 'wait' as const, ...(part.visualPause ? { visualPause: part.visualPause } : {}) }
   if (item.kind === 'digit-sequence' || item.kind === 'letter-number-sequence') {
     if (part.kind === 'respond') return { ...header, stage: 'respond' as const, responseLimit: item.kind === 'digit-sequence' ? item.span ?? item.sequence.length : item.sequence.length }
     const token = item.sequence[part.index]
@@ -150,7 +152,7 @@ export function projectMemorySpeedStep(input: {
     if (part.kind === 'respond') return { ...header, stage: 'respond' as const, responseLimit: item.sequence.length, responsePool: item.responsePool }
     const assetId = item.sequence[part.index]
     if (!assetId) memorySpeedError('Visual stimulus is outside its authorized presentation step')
-    return { ...header, stage: 'present' as const, media: 'image' as const, assetId }
+    return { ...header, stage: 'present' as const, media: 'image' as const, assetId, maskAfterExposure: part.index === item.sequence.length - 1 }
   }
   if (item.kind === 'spatial-grid') {
     const attributes = { gridSize: item.gridSize, rule: item.rule }

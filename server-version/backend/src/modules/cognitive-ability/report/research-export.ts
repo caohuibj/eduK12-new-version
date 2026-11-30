@@ -4,7 +4,7 @@ import type { CognitiveAbilityAgeBand, CognitiveAbilityProductId } from '../cont
 import { readCognitiveAbilityTaskFacts } from './facts'
 
 type ExportAccess = { projectId: string; actorId: string; canExport: boolean }
-type ExportEvidence = {
+export type CognitiveAbilityExportEvidence = {
   projectId: string
   subjectKey: string
   attemptKey: string
@@ -32,17 +32,21 @@ type ExportAudit = {
 export async function exportCognitiveAbilityResearchPage(input: {
   access: ExportAccess
   projectSecret: Buffer
-  evidence: readonly ExportEvidence[]
+  evidence: readonly CognitiveAbilityExportEvidence[]
+  offset?: number
+  pageRows?: number
   recordAudit: (event: ExportAudit) => Promise<void>
 }) {
   const { access, projectSecret } = input
   if (!access.canExport || !access.projectId || !access.actorId || projectSecret.length < 32) {
     throw new Error('RESEARCH_EXPORT_NOT_FOUND')
   }
-  if (input.evidence.length > 100) throw new Error('RESEARCH_EXPORT_PAGE_LIMIT')
+  const offset = input.offset ?? 0
+  const pageRows = input.pageRows ?? 1000
+  if (input.evidence.length > 100 || !Number.isSafeInteger(offset) || offset < 0 || offset > 100_000
+    || !Number.isSafeInteger(pageRows) || pageRows < 1 || pageRows > 1000) throw new Error('RESEARCH_EXPORT_PAGE_LIMIT')
   const pseudonym = (kind: string, value: string) => createHmac('sha256', projectSecret)
     .update(JSON.stringify([access.projectId, kind, value])).digest('hex').slice(0, 32)
-  const exportedAttempts = new Set<string>()
   const sourceEvidence = new Set<string>()
   const rows = input.evidence.flatMap(row => {
     if (row.projectId !== access.projectId) throw new Error('RESEARCH_EXPORT_NOT_FOUND')
@@ -60,7 +64,6 @@ export async function exportCognitiveAbilityResearchPage(input: {
       if (ordinal !== null && (!Number.isInteger(ordinal) || ordinal < 1 || ordinal > 100)) {
         throw new Error('RESEARCH_EXPORT_RESPONSE_INVALID')
       }
-      exportedAttempts.add(row.attemptKey)
       return [{
         pseudonymId: pseudonym('subject', row.subjectKey), attemptId: pseudonym('attempt', row.attemptKey),
         ageBand: row.ageBand, productId: row.productId, batteryVersion: row.batteryVersion,
@@ -74,6 +77,18 @@ export async function exportCognitiveAbilityResearchPage(input: {
       }]
     })
   })
+  if (offset > rows.length) throw new Error('RESEARCH_EXPORT_PAGE_LIMIT')
+  const selected: typeof rows = []
+  let bytes = 0
+  for (let index = offset; index < rows.length && selected.length < pageRows; index++) {
+    const row = rows[index]
+    const size = Buffer.byteLength(JSON.stringify(row), 'utf8')
+    if (size > 768 * 1024) throw new Error('RESEARCH_EXPORT_PAGE_LIMIT')
+    if (bytes + size + 1 > 768 * 1024) break
+    bytes += size + 1
+    selected.push(row)
+  }
+  const end = offset + selected.length
   const body = {
     schemaVersion: 1 as const,
     referenceMode: 'none' as const,
@@ -82,10 +97,11 @@ export async function exportCognitiveAbilityResearchPage(input: {
       missing: 'NULL_WITH_ITEM_STATUS_AND_VALIDITY_REASON',
       pseudonyms: 'PROJECT_LOCAL',
     },
-    rows,
+    rows: selected,
+    nextOffset: end < rows.length ? end : null,
   }
   const exportHash = canonicalHash(body)
   await input.recordAudit({ projectId: access.projectId, actorId: access.actorId, exportHash,
-    attemptCount: exportedAttempts.size, rowCount: rows.length })
+    attemptCount: new Set(selected.map(row => row.attemptId)).size, rowCount: selected.length })
   return { ...body, exportHash }
 }
