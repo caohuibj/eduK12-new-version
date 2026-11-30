@@ -1,3 +1,4 @@
+import {teachingEvaluationAdmission} from '../form/teaching-evaluation'
 import {schoolMaterials} from '../cognitive/school-performance/config'
 import {configIds} from '../cognitive/tasks/hanziwordreading/protocol'
 import {standardNativeScaleJoin} from '../scale/component-import/native-source'
@@ -75,7 +76,7 @@ export async function readEducationPublicSourceHeaders(tx:Prisma.TransactionClie
  if(forms.length)rows.push(...await tx.$queryRaw<EducationPublicSourceHeader[]>(Prisma.sql`
   SELECT ${educationFormHeaderColumns}
   FROM survey_governed_tools t WHERE (t.id,t.snapshot_hash) IN (${Prisma.join(forms.map(s=>Prisma.sql`(${s.id},${s.hash})`))})
-   AND t.family='FORM' AND t.state='ONLINE' ORDER BY t.id ${lock?Prisma.sql`FOR SHARE OF t`:Prisma.empty}`))
+   AND t.family='FORM' AND t.state='ONLINE' AND ${teachingEvaluationAdmission(product ?? 'SCHOOL', lock)} ORDER BY t.id ${lock?Prisma.sql`FOR SHARE OF t`:Prisma.empty}`))
  const exactProfiles=[...byKey.values()].filter(source=>source.kind==='COGNITIVE_PROFILE')
  if(exactProfiles.length&&product)rows.push(...await tx.$queryRaw<EducationPublicSourceHeader[]>(Prisma.sql`SELECT ${educationCognitiveProfileHeaderColumns} FROM (SELECT 1) anchor ${educationCognitiveProfileHeaderJoins(product)} WHERE (c.id,p.fingerprint) IN (${Prisma.join(exactProfiles.map(source=>Prisma.sql`(${source.id},${source.hash})`))}) ORDER BY c.id,p.fingerprint ${lock?Prisma.sql`FOR SHARE OF c,m,p,t`:Prisma.empty}`))
  const cognitive=[...byKey.values()].filter(source=>source.kind==='COGNITIVE_CONFIG'),sjt=[...byKey.values()].filter(source=>source.kind==='SJT_RELEASE')

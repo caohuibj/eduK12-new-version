@@ -1,6 +1,6 @@
 import api from './client'
 
-export type ContentCapability = 'reference.analyze' | 'reference.review' | 'reference.publish' | 'report.edit' | 'report.publish' | 'data.reinterpret' | 'measurement.publish' | 'catalog.manage' | 'material.distribute'
+export type ContentCapability = 'reference.analyze' | 'reference.review' | 'reference.publish' | 'report.edit' | 'report.publish' | 'data.reinterpret' | 'measurement.publish' | 'catalog.manage' | 'material.distribute' | 'material.use'
 export type AdminContentGrant = {
   subjectId: string
   scope: {

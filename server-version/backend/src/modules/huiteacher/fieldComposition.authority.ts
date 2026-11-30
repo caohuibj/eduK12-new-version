@@ -15,11 +15,12 @@ const sourceColumns=Prisma.sql`c.id AS "compositeId",c.creation_key AS "resource
  c.training_content_snapshot_hash AS "manifestHash",c.training_content_snapshot#>'{educationBinding,origin}' AS origin,
  c.training_content_snapshot#>'{educationBinding,manifest}' AS manifest,
  (SELECT COALESCE(jsonb_agg(jsonb_build_object('scaleId',u#>>'{source,id}','releaseId',u#>>'{measurement,releaseId}')),'[]'::jsonb) FROM jsonb_array_elements(c.training_content_snapshot->'units') u) AS units`
-type SourceRow={compositeId:string;resourceKey:string;creationHash:string;createdBy:string;manifestHash:string;origin:unknown;title:string;status:string;manifest:FieldSource['manifest'];units:FieldSource['units']}
+type SourceRow={observerRole:'PEER'|'EXPERT'|null;compositeId:string;resourceKey:string;creationHash:string;createdBy:string;manifestHash:string;origin:unknown;title:string;status:string;manifest:FieldSource['manifest'];units:FieldSource['units']}
 function source(row:SourceRow):FieldSource{
+ if(row.observerRole===null)fieldFail('HUITEACHER_FIELD_OBSERVER_ROLES_INCOMPATIBLE',409)
  const origin=educationCompositionOriginSchema.parse(row.origin)
  const ref=fieldAssessmentRefSchema.parse({schemaVersion:1,kind:'COMPOSITION',compositeId:row.compositeId,resourceKey:row.resourceKey,
-  resourceVersion:'2.0.0',manifestHash:row.manifestHash,origin})
+  resourceVersion:'2.0.0',manifestHash:row.manifestHash,origin,...(row.observerRole==='PEER'?{observerRole:'PEER'}:{})})
  if(row.creationHash!==canonicalHash(origin)||row.createdBy!==origin.ownerUserId||row.resourceKey!==educationCompositionKey(origin)
   ||!Array.isArray(row.manifest)||!row.manifest.length||row.manifest.length>50||row.manifest.some(block=>!['PRIVATE_VERSION','PUBLIC_FORM','STANDARD_SCALE','LIBRARY_SCALE'].includes(block.sourceProvider))
   ||origin.targetKind!=='PERSON'&&row.manifest.some(block=>block.kind==='SCALE'))fieldFail('HUITEACHER_FIELD_SOURCE_INTEGRITY',409)
@@ -28,7 +29,7 @@ function source(row:SourceRow):FieldSource{
 /** Already-authorized local author. Reads only exact sealed metadata, not
  * scientific definitions, draft/latest versions or another author's library. */
 export async function readFieldCompositionSource(tx:Tx,input:{organizationId:string;actorUserId:string;versionId:string;contentHash:string}){
- const rows=await tx.$queryRaw<SourceRow[]>(Prisma.sql`SELECT ${sourceColumns} FROM education_private_tool_versions v
+ const rows=await tx.$queryRaw<SourceRow[]>(Prisma.sql`SELECT ${sourceColumns},huiteacher_field_source_role(c.id) AS "observerRole" FROM education_private_tool_versions v
   JOIN composite_assessments c ON c.creation_key='education-composition:TEACHER:'||v.id||':TEACHER:EXPERT_REPORT:2.0.0'
    AND c.product_kind='ORGANIZATION_RESOURCE' AND NOT c.public_enabled AND NOT c.copyable AND c.status IN ('DRAFT','PUBLISHED')
   WHERE v.id=${input.versionId} AND v.content_hash=${input.contentHash} AND v.kind='COMPOSITION' AND v.entry='TEACHER'
@@ -48,7 +49,7 @@ export function currentFieldComposition(tx:Tx,input:CurrentInput&{allowUnconfigu
 export function currentFieldComposition(tx:Tx,input:CurrentInput&{allowUnconfigured?:false}):Promise<CurrentField>
 export async function currentFieldComposition(tx:Tx,input:CurrentInput&{allowUnconfigured?:boolean}):Promise<CurrentField|null>{
  if(!input.invitationId&&!input.attemptId&&!input.eventId)fieldFail('HUITEACHER_FIELD_SCOPE_REQUIRED',400)
- const rows=await tx.$queryRaw<CurrentRow[]>(Prisma.sql`SELECT ${sourceColumns},grant_row.organization_id AS "organizationId",grant_row.event_id AS "eventId",target.id AS "targetId",
+ const rows=await tx.$queryRaw<CurrentRow[]>(Prisma.sql`SELECT ${sourceColumns},grant_row.role AS "observerRole",grant_row.organization_id AS "organizationId",grant_row.event_id AS "eventId",target.id AS "targetId",
   grant_row.id AS "invitationId",grant_row.accepted_at AS "acceptedAt",target.kind AS "targetKind",target.name AS "targetName",target.subject_user_id AS "subjectUserId",
   binding.assessment_ref AS "assessmentRef",parent.id AS "parentId",parent.participant_key AS "parentKey",parent.subject_user_id AS "parentSubject",
   parent.respondent_user_id AS "parentRespondent",parent.assignment_ref AS "parentAssignment",parent.attempt_epoch AS "parentEpoch",parent.status AS "parentStatus"
@@ -65,7 +66,10 @@ export async function currentFieldComposition(tx:Tx,input:CurrentInput&{allowUnc
    AND NOT c.public_enabled AND NOT c.copyable
   LEFT JOIN composite_assessment_attempts parent ON parent.id=${input.attemptId??''} AND parent.composite_assessment_id=c.id AND parent.user_id=actor.id
    AND parent.delivery_mode='FINAL_ONLY' AND parent.runtime_generation='UNIFIED_V1'
-  WHERE grant_row.observer_user_id=${input.actorUserId} AND grant_row.role='EXPERT' AND grant_row.status='ACCEPTED'
+  WHERE grant_row.observer_user_id=${input.actorUserId} AND grant_row.role=COALESCE(binding.assessment_ref->>'observerRole','EXPERT')
+   AND (grant_row.role='EXPERT' OR (grant_row.role='PEER' AND target.kind='PERSON'
+     AND huiteacher_current_peer_teacher(org.id,actor.id)))
+   AND grant_row.status='ACCEPTED'
    AND grant_row.accepted_at IS NOT NULL AND grant_row.revoked_at IS NULL AND grant_row.expires_at>clock_timestamp()
    ${input.invitationId?Prisma.sql`AND grant_row.id=${input.invitationId}`:input.attemptId?Prisma.sql`AND parent.id=${input.attemptId}`:Prisma.sql`AND event.id=${input.eventId}`}
    AND NOT EXISTS(SELECT 1 FROM organization_access_denies d WHERE d.organization_id=org.id AND d.user_id=actor.id AND d.lifted_at IS NULL AND d.permission IN ('*','EDUCATION_ACCESS','HUITEACHER_ACCESS','RUN_START'))

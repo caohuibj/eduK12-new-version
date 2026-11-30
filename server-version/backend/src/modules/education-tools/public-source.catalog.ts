@@ -1,3 +1,4 @@
+import {teachingEvaluationAdmission} from '../form/teaching-evaluation'
 import {standardNativeScaleJoin} from '../scale/component-import/native-source'
 import {catalogDiscoveryRecords,discoveryJoin,discoverySqlFilter,sjtMetadataTagIds,jsonTagIds} from '../survey/catalog-discovery'
 import {catalogDiscoveryQueryFields,catalogTagFacets,matchesCatalogDiscovery,type CatalogClassificationTag} from '../scale/library/catalog-discovery'
@@ -117,7 +118,7 @@ export async function listEducationPublicSources(c:PrivateToolContext,raw:unknow
    UNION ALL
    SELECT ${educationFormHeaderColumns} FROM authorized_keys k
     JOIN survey_governed_tools t ON t.id=split_part(k.key,':',3) AND k.key='education-source:FORM:'||t.id||':'||t.snapshot_hash
-    WHERE t.family='FORM' AND t.state='ONLINE'
+    WHERE t.family='FORM' AND t.state='ONLINE' AND ${teachingEvaluationAdmission(c.entry)}
    UNION ALL
    SELECT ${educationCognitiveHeaderColumns} FROM authorized_keys k
     JOIN cognitive_test_configs c ON c.id=split_part(k.key,':',3)

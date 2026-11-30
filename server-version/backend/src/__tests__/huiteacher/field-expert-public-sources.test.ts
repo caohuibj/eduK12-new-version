@@ -47,7 +47,7 @@ function stored(input:Parameters<typeof prepareRelease>[0],n:number):StoredRelea
 const releaseRow=(release:StoredRelease)=>({id:release.releaseId,layer:release.layer,family:release.family,content_key:release.key,version:release.version,
  hash_scheme:release.hashScheme,content_hash:release.contentHash,content:release.content,scope:release.scope,provenance:release.provenance,
  asset_refs:release.assetRefs,source_release_id:release.sourceReleaseId,status:release.status,published_by:release.publishedBy,published_at:release.publishedAt})
-type Options={declaration?:unknown;respondentType?:string;respondentTypes?:string[];frozenHash?:string;compilerVersion?:string;allowUse?:boolean}
+type Options={peerForm?:'GOVERNED'|'LEGACY_ANNOTATION';declaration?:unknown;respondentType?:string;respondentTypes?:string[];frozenHash?:string;compilerVersion?:string;allowUse?:boolean}
 function fixture(options:Options={}){
  const declared=Object.prototype.hasOwnProperty.call(options,'declaration')?options.declaration:declaration()
  const definition=scale(options.respondentType),title='Synthetic exact expert source'
@@ -87,8 +87,9 @@ function fixture(options:Options={}){
    educationExpertApplicabilityCompilerVersion:options.compilerVersion??'EDUCATION_EXPERT_APPLICABILITY_V2'})}
  const library={entryId:id(30),releaseId:libraryMeasurement.releaseId,authorId:id(4),snapshotHash:canonicalHash(librarySnapshot),snapshot:librarySnapshot,dependencyIds:[]}
  const publicSnapshot={family:'FORM',reference:toolReference('FORM','synthetic-expert-form',{annotations:{
+  ...(options.peerForm?{fieldObserverRole:'PEER'}:{}),...(options.peerForm==='GOVERNED'?{teachingEvaluationRole:'PEER'}:{}),
   ...(declared===undefined?{}:{educationExpertApplicability:declared})}}),unit:{ref:{kind:'FORM'},title:'Synthetic public Form',
-   instruction:'Exact public observation instructions',displayDefinition:form,compiledDefinition:form,provenance:{}}}
+   instruction:'Exact public observation instructions',displayDefinition:form,compiledDefinition:form,provenance:options.peerForm==='GOVERNED'?{formRelease:{}}:{}}}
  const publicForm={id:id(40),title:'Synthetic public Form',snapshot_hash:canonicalHash(publicSnapshot),snapshot:publicSnapshot}
  const selections={
   PRIVATE_VERSION:{provider:'PRIVATE_VERSION' as const,kind:'SCALE' as const,versionId:privateVersion.id,contentHash:privateVersion.contentHash},
@@ -148,6 +149,16 @@ describe('Teacher expert sources: explicit V2 declarations and independent exact
   expect(grantRead.sql).toContain("g.capabilities=ARRAY['material.use']")
  })
 
+ it('confines a governed peer form to a person and refuses mixtures with expert-only tools',async()=>{
+  const h=fixture({peerForm:'GOVERNED'})
+  await expect(compilePrivateComposition(h.tx,context,h.composition(['PUBLIC_FORM','PRIVATE_VERSION']))).rejects.toMatchObject({code:'PUBLIC_FORM_PEER_COMPOSITION_REQUIRES_PEER_FORMS'})
+  await expect(compilePrivateComposition(h.tx,context,h.composition(['PUBLIC_FORM'],'TEAM'))).rejects.toMatchObject({code:'PUBLIC_FORM_PEER_TEACHER_REQUIRED'})
+ })
+ it('preserves expert-only composition for a legacy annotation without a governed peer release',async()=>{
+  const h=fixture({peerForm:'LEGACY_ANNOTATION'})
+  const compiled=await compilePrivateComposition(h.tx,context,h.composition(['PUBLIC_FORM','PRIVATE_VERSION']))
+  expect(compiled.leaves.size).toBe(2)
+ })
  it.each(external.flatMap(provider=>[
   {provider,label:'absent',raw:undefined},{provider,label:'legacy SELF V1',raw:legacySelf},
   {provider,label:'expert response smuggled into V1',raw:{...declaration(),schemaVersion:1}},

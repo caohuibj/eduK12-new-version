@@ -68,7 +68,7 @@ export function HuiteacherFieldQuestionnaire({api,invitationId,task,onProgress,o
   })
   return {code:0,message:'正式提交已确认',data:receipt}
  }
- return <section aria-label="专家观察固定问卷"><h4>{task.title}</h4><p>观察目标：{task.targetName} · 固定版本 {task.assessmentRef.origin.contentHash.slice(0,12)}…</p>
+ return <section aria-label="现场观察固定问卷"><h4>{task.title}</h4><p>观察目标：{task.targetName} · 固定版本 {task.assessmentRef.origin.contentHash.slice(0,12)}…</p>
   <p>按已接受的本次邀请作答。量表独立计分，表单不计分；完成问卷后，再由你确认正式提交专业意见。正式证据仅供获权管理员经 MFA 和审计读取，不自动向被评价者公开个人答案。</p>
   {error&&<p role="alert">{error}</p>}{busy&&<p role="status">正在核对同一观察任务…</p>}
   {attempt?.status==='COMPLETED'?<p role="status">观察问卷已完成，正式提交已确认。请保存专业意见后完成本次正式反馈。</p>:

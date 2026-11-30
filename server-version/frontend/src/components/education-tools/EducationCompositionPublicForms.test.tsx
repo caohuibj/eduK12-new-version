@@ -86,3 +86,19 @@ describe('ordinary questionnaire public fixed Form adapter',()=>{
   expect(cleared.get('q')).toBe('');expect(cleared.has('tags')).toBe(false);expect(cleared.has('cursor')).toBe(false)
  })
 })
+
+it('finds the authorized classroom bank in the current Teacher respondent mode and selects its frozen form',async()=>{
+ const candidate=source(6,'课堂评教 · 8年级 · 数学 · 学生评教')
+ const api=vi.fn(async(path:string)=>{
+  const params=new URLSearchParams(path.split('?')[1])
+  return {list:params.get('q')==='课堂评教'?[candidate]:[],nextCursor:null}
+ })
+ const choose=vi.fn()
+ render(<EducationPublicFormChooser api={api as PrivateToolApi} entry="TEACHER" organizationId={org} actorId={id(2)} responseMode="STUDENT_REPORT" onChoose={choose}/>)
+ await screen.findByText('当前没有获授权的公共表单。')
+ fireEvent.click(screen.getByRole('button',{name:'查找课堂评教题本'}))
+ await screen.findByText(candidate.title)
+ const params=new URLSearchParams(api.mock.calls[api.mock.calls.length-1][0].split('?')[1])
+ expect(params.get('responseMode')).toBe('STUDENT_REPORT')
+ fireEvent.click(screen.getByRole('button',{name:'加入公共表单'}));expect(choose).toHaveBeenCalledWith(candidate)
+})

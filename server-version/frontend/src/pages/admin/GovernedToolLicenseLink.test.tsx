@@ -69,3 +69,31 @@ it('blocks license navigation during an existing governance mutation',()=>{
  expect(fireEvent.click(link)).toBe(false)
  expect(admin).not.toHaveBeenCalled()
 })
+
+it('links an admitted evaluation form to Teacher licensing and exact school author use',()=>{
+ const row=catalogRow('FORM','ONLINE','FORM:original:ctqi_t_g08_mat_full')
+ const view=render(<GovernedToolLicenseLink row={row} teachingEvaluation teacherAdmitted/>)
+ const href=(name:string)=>new URL(screen.getByRole('link',{name}).getAttribute('href')!,'http://test.local').searchParams
+ expect(href('管理工具许可').get('product')).toBe('TEACHER')
+ expect(Object.fromEntries(href('授权本校编制人员使用此题本'))).toEqual({view:'content',product:'TEACHER',source:'education-source:FORM:'+row.id+':'+row.hash})
+ view.rerender(<GovernedToolLicenseLink row={{...row,state:'WITHDRAWN'}} teachingEvaluation teacherAdmitted/>)
+ expect(screen.queryByRole('link',{name:'授权本校编制人员使用此题本'})).toBeNull()
+ view.rerender(<GovernedToolLicenseLink row={row} teachingEvaluation/>)
+ expect(screen.queryByRole('link',{name:'授权本校编制人员使用此题本'})).toBeNull()
+})
+
+it('submits a marked candidate for Teacher-only admission through the governed review action',async()=>{
+ const row=catalogRow('FORM','SUBMITTED','FORM:original:ctqi_e_g05_mat_full')
+ const version={...row,snapshot:{reference:{metadata:{annotations:{teachingEvaluationRole:'EXPERT'}}}},approvedProducts:[],trials:[]}
+ admin.mockImplementation(async(_scope:string,path:string)=>path.startsWith('/catalog')?{list:[row],hasMore:false}:path.endsWith('/review')?{...row,state:'ONLINE'}:version)
+ const confirm=vi.spyOn(window,'confirm').mockReturnValue(true)
+ try{
+  render(<GovernedToolsWorkspace/>)
+  const article=(await screen.findByText(row.title,{selector:'strong'})).closest('article')!
+  fireEvent.click(article.querySelector('summary')!)
+  expect(await within(article).findByRole('checkbox',{name:'Teacher 学校评教'})).toBeChecked()
+  fireEvent.change(screen.getByLabelText('审核或停用原因'),{target:{value:'已核对教研预试范围'}})
+  fireEvent.click(within(article).getByRole('button',{name:'批准并自动试运行'}))
+  await waitFor(()=>expect(admin).toHaveBeenCalledWith('survey-tools','/versions/'+row.id+'/review',expect.objectContaining({decision:'APPROVE',allowedProducts:['TEACHER']})))
+ }finally{confirm.mockRestore()}
+})

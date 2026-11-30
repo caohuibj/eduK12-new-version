@@ -13,6 +13,8 @@ import {
   verifyFormRepresentativeCase,
 } from './release'
 
+import { validateTeachingEvaluationRelease } from './teaching-evaluation'
+
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const selection = z.object({
   ...gitReleaseSelectionFields,
@@ -22,9 +24,7 @@ const selection = z.object({
   reportVersion: formReleaseVersion,
   contentHash: hash,
   reportHash: hash,
-  // Native Form completion projection is implemented for Survey. Preserve
-  // legacy non-report Training Form support outside this release adapter.
-  allowedEntries: z.tuple([z.literal('SURVEY')]),
+  allowedEntries: z.tuple([z.enum(['SURVEY', 'TEACHER'])]),
 }).strict()
 const releaseIndex = z.object({
   ...gitReleaseManifestFields,
@@ -66,6 +66,8 @@ function readFormGitRelease(directory: string, toolKey: string) {
       const report = formTemplateReportSchema.parse(rawReport)
       if (content.toolKey !== toolKey || content.version !== entry.contentVersion || report.version !== entry.reportVersion)
         throw new Error('FORM_RELEASE_AXIS_IDENTITY_MISMATCH: ' + entry.releaseKey)
+      if (entry.allowedEntries[0] === 'TEACHER') validateTeachingEvaluationRelease(content, report)
+      else if (content.reference.teachingEvaluationRole !== undefined) throw Error('TEACHING_EVALUATION_REQUIRES_TEACHER_ENTRY')
       const prepared = prepareFormRelease(content, report, entry.contentHash, entry.reportHash)
       const descriptor = canonicalHash({ definition: prepared.definition, dataCeiling: content.dataCeiling.audiences })
       const priorVersion = contentDescriptors.get(descriptor)
