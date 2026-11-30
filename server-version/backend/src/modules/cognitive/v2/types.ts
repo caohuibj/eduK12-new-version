@@ -8,6 +8,7 @@ import type {
 import type { CompiledInstrumentRuntimeV1, ReferenceBindingSnapshot } from '../../assessment-runtime/types'
 import type { FinalSubmissionDefinition } from '../cognitive.types'
 import type { CognitivePresentationDefinitionV1 } from './presentation'
+import type { FrozenCognitiveAbilityBinding } from '../../cognitive-ability/contract/freeze'
 
 export type { FinalSubmissionDefinition } from '../cognitive.types'
 
@@ -103,6 +104,8 @@ export interface SessionConfigSnapshot<TConfig = unknown> {
   runtimeGeneration?: 'UNIFIED_V1'
   compiledRuntime?: CompiledInstrumentRuntimeV1
   referenceBindings?: ReferenceBindingSnapshot[]
+  /** Private exact-form identity, absent from historical/unrelated snapshots. */
+  cognitiveAbilityBinding?: FrozenCognitiveAbilityBinding
   /** Frozen presentation metadata only; timing remains task/protocol-owned. */
   presentation?: CognitivePresentationDefinitionV1
   protocol: ProtocolDefinition
