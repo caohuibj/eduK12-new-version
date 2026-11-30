@@ -1,4 +1,6 @@
-import { randomBytes, randomUUID } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer, type Server } from 'node:http'
 import express from 'express'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
@@ -13,6 +15,7 @@ import { createLinkedResearchIdentity, hashResearchCredential } from '../../modu
 import { generateToken } from '../../utils/jwt'
 import { deriveSituationalAssignment } from '../../modules/situational/situation-assignment'
 import { validateSituationalResearchCapture } from '../../modules/situational/situation-research-capture'
+import type { StoryboardDraft } from '../../modules/teacher-assessment/storyboard-native'
 import { factsFromNativeChoices } from '../../modules/teacher-assessment/native-choice-facts'
 import { compilePractice } from '../../modules/teacher-assessment/practice'
 import { loadPracticeCatalog, type PracticeCatalog } from '../../modules/teacher-assessment/practice-delivery'
@@ -863,6 +866,106 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         }
       }
       expect((await read(prefix+'A-LEARNING/delivery')).data.items).toHaveLength(1)
+    } finally {release=undefined}
+  },90000)
+
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('delivers all 24 scoped B frames and seals only confirmed native observation fields',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'B'),delivery:loadPracticeCatalog(root,'B')}
+      const {path,studyId}=await activeTeacherStudy({...draft,scenario:'B',selectedModules:[...release.publication.required]})
+      const actor=await enrollVisit(path),other=await enrollVisit(path)
+      const visit='/enrollments/'+actor.id+'/attempts'
+      const {attemptId,attemptEpoch,modules}=(await post(visit,{wave:'SINGLE',resume:true},randomUUID(),actor.headers)).data
+      const prefix='/attempts/'+attemptId+'/modules/', slot=prefix+'B-OBS'
+      expect(modules[0].moduleId).toBe('B-OBS')
+      const read=async(path:string,headers:Record<string,string>=actor.headers)=>{const r=await fetch(origin+path,{headers});return {status:r.status,...await r.json()}}
+      let page=await read(slot+'/delivery')
+      for (let i=0;i<28 && page.data.items[0].type!=='MODULE_INSTRUCTION';i++) {
+        expect((await post(slot+'/practice',{revision:page.revision,pageId:page.data.items[0].itemId,action:'CONFIRM_PAGE'},randomUUID(),actor.headers)).status).toBe(200)
+        page=await read(slot+'/delivery')
+      }
+      expect(page.data.items[0].type).toBe('MODULE_INSTRUCTION')
+      const entry=await post(slot+'/native/start',{revision:page.revision,pageId:page.data.items[0].itemId,instructionConfirm:'ACKNOWLEDGED'},randomUUID(),actor.headers)
+      expect(entry.status).toBe(200)
+      const child=entry.data.nativeAttemptId, headers={...actor.headers,'X-Teacher-Launch-Context':entry.data.launchContextToken}
+      const assetBase=new URL(origin).origin
+      const files=JSON.parse(readFileSync(join(root,'manifest.json'),'utf8')).files as {path:string;sha256:string}[]
+      const responses=[{sceneKey:'B-OBS-ENTRY',channelKey:'instruction_confirm',responseValue:'ACKNOWLEDGED'}]
+      const text='  合成课堂观察记录 🙂  ', source=release.delivery.slots.get('B-OBS')!.storyboard!
+      let revision=1,previousUrl=''
+      const save=async(action:string,nodeKey:string,more:Record<string,unknown>={},expected=200)=>{
+        const r=await post(slot+'/native/draft',{action,nodeKey,revision,...more},randomUUID(),headers,'PATCH')
+        expect(r.status).toBe(expected)
+        if (r.status===200) revision=r.data.nativeDraftRevision
+        return r
+      }
+      for (const [i,board] of source.boards.entries()) {
+        const screen=(await read(slot+'/delivery')).data.items[0],node=screen.itemId
+        expect(screen).toMatchObject({itemId:board.itemId,type:'FRAME_SEQUENCE_OPEN',currentStage:'RESPONSE'})
+        expect(screen.frames.map((f:{frameId:string})=>f.frameId)).toEqual(board.stimulus.frames.map(f=>f.frameId))
+        expect(screen.responseFields.map((f:{fieldId:string})=>f.fieldId)).toEqual(board.responseFields.map(f=>f.id))
+        const first=screen.frames[0],field=screen.responseFields[0]
+        if (!i) {
+          expect((await fetch(assetBase+first.assetUrl,{headers:actor.headers})).status).toBe(403)
+          expect((await fetch(assetBase+first.assetUrl,{headers:{Cookie:cookie,'X-Teacher-Launch-Context':headers['X-Teacher-Launch-Context']}})).status).toBe(403)
+          expect((await fetch(assetBase+first.assetUrl,{headers:{...other.headers,'X-Teacher-Launch-Context':headers['X-Teacher-Launch-Context']}})).status).toBe(403)
+          const future=source.boards[1]
+          const futurePath=origin+slot+'/items/'+future.itemId+'/frames/'+future.stimulus.frames[0].frameId
+          expect((await fetch(futurePath,{headers})).status).toBe(404)
+          await save('WRITE_FIELD',node,{fieldId:field.fieldId,text},409)
+        }
+        if (previousUrl) expect((await fetch(previousUrl,{headers})).status).toBe(404)
+        await save('PRESENTED',node,{renderMode:i%2?'ACCESSIBLE_TEXT':'STORYBOARD_SVG'})
+        for (const [n,frame] of screen.frames.entries()) {
+          const response=await fetch(assetBase+frame.assetUrl,{headers})
+          expect(response.status).toBe(200)
+          expect(response.headers.get('Content-Type')).toContain('image/svg+xml')
+          expect(response.headers.get('Cache-Control')).toContain('no-store')
+          const hash=createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex')
+          expect(hash).toBe(files.find(f=>f.path===board.stimulus.frames[n].asset)!.sha256)
+          expect(frame.accessibleText).toContain(board.stimulus.frames[n].teacher.name)
+          await save('VIEW_FRAME',node,{frameId:frame.frameId})
+        }
+        previousUrl=assetBase+first.assetUrl
+        if (i) {await save('SKIP',node);continue}
+        await save('VIEW_FRAME',node,{frameId:first.frameId})
+        await save('PRESENTED',node,{renderMode:'ACCESSIBLE_TEXT'})
+        await save('VIEW_FRAME',node,{frameId:first.frameId})
+        await save('WRITE_FIELD',node,{fieldId:field.fieldId,text})
+        await save('WRITE_FIELD',node,{fieldId:field.fieldId,text:'🙂'.repeat(Math.ceil(field.maxUtf16Length/2)+1)},422)
+        const resume=await post(visit,{wave:'SINGLE',resume:true},randomUUID(),actor.headers)
+        headers['X-Teacher-Launch-Context']=resume.data.modules[0].launchContextToken
+        expect((await read(slot+'/native/draft',headers)).data).toMatchObject({currentNodeKey:node,renderMode:'ACCESSIBLE_TEXT',fields:{[field.fieldId]:text}})
+        await save('CONTINUE',node,{},409)
+        await save('CONTINUE',node,{skippedFieldIds:board.responseFields.slice(1).map(f=>f.id)})
+        responses.push({sceneKey:node+'-RESPONSE',channelKey:field.fieldId,responseValue:text})
+      }
+      expect((await read(slot+'/delivery')).data.items[0].currentStage).toBe('END')
+      const key=randomUUID(),body={expectedModuleRevision:revision,nativeFinal:{definitionHash:page.data.definitionHash,attemptEpoch,submissionId:randomUUID(),responses}}
+      const submitted=await post(slot+'/submit',body,key,actor.headers)
+      expect(submitted.status).toBe(200)
+      expect((await post(slot+'/submit',body,key,actor.headers)).data).toEqual(submitted.data)
+      const raw=await db.situationalRawSubmission.findUniqueOrThrow({where:{attemptId:child}})
+      expect(raw.payloadHash).toBe(submitted.data.receipt.payloadHash)
+      const payload=decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(raw.payloadEncrypted)
+      expect(payload.responses.map(({sceneKey,channelKey,responseValue})=>({sceneKey,channelKey,responseValue}))).toEqual(responses)
+      expect(payload.researchCapture?.unansweredReasons).toHaveLength(23)
+      const row=await db.situationalAttempt.findUniqueOrThrow({where:{id:child}})
+      const observation=decryptUnifiedRuntimePayload<StoryboardDraft>(row.teacherDraftCipher!)
+      expect(observation.items[source.boards[0].itemId].views).toEqual(expect.arrayContaining([
+        expect.objectContaining({renderMode:'STORYBOARD_SVG',frameId:source.boards[0].stimulus.frames[0].frameId,count:2}),
+        expect.objectContaining({renderMode:'ACCESSIBLE_TEXT',frameId:source.boards[0].stimulus.frames[0].frameId,count:1})]))
+      expect(decryptUnifiedRuntimePayload<{metrics:unknown[]}>(row.resultEncrypted!).metrics).toEqual([])
+      await expect(db.situationalAttempt.update({where:{id:child},data:{teacherDraftCipher:'changed'}})).rejects.toThrow()
+      const commands=await db.teacherStudyCommand.findMany({where:{studyId},select:{result:true}})
+      expect(JSON.stringify(commands)).not.toContain(text)
+      expect((await read(prefix+modules[1].moduleId+'/delivery')).status).toBe(200)
+      expect((await fetch(previousUrl,{headers})).status).toBe(409)
+      await post('/enrollments/'+actor.id+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),actor.headers)
+      expect((await fetch(previousUrl,{headers})).status).toBe(403)
+      await post('/enrollments/'+actor.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),actor.headers)
+      expect(await db.situationalRawSubmission.findUnique({where:{attemptId:child}})).toBeNull()
     } finally {release=undefined}
   },90000)
 

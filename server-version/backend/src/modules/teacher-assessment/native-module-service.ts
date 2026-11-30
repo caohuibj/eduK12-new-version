@@ -9,6 +9,7 @@ import { deliveryFor, loadAttempt, type DeliveryProvider } from './attempt-deliv
 import { allowTeacherResume } from './attempt-start'
 import { verifyAttemptExpiry, type ActorProof } from './attempt-access'
 import { advanceFixedDraft, fixedDraftInput, fixedFormalItem } from './native-fixed-draft'
+import { advanceStoryboardDraft, storyboardInput, storyboardItem, type StoryboardDraft } from './storyboard-native'
 import { nativeIdentitySelect, teacherNativeDigest, teacherNativeLaunch, teacherNativeSubject, verifyLaunchContext, type TeacherNativeDraft } from './native-host'
 import { assertTeacherEnrollmentNotErased } from './withdrawal-index'
 import { StudyCommandError } from './study-service'
@@ -31,15 +32,18 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
     const {attempt,access}=ctx,{enrollment,actorId}=access
     await assertTeacherEnrollmentNotErased(tx,enrollment.projectId,enrollment.studyId,enrollment.existingIdentityRef,key)
     const current=await deliveryFor(tx,ctx,request.moduleId,provider)
-    const fixed=current.slot.fixed
-    if (!fixed) return conflict('NATIVE_DELIVERY_PENDING','此模块的正式投放尚未接通')
+    const {fixed,storyboard}=current.slot
+    const definition=fixed?.definition??storyboard?.definition
+    if (!definition) return conflict('NATIVE_DELIVERY_PENDING','此模块的正式投放尚未接通')
     if (op==='save') {
       if (!current.child) return conflict('NATIVE_NOT_STARTED','请先完成模块的开始确认')
       verifyLaunchContext(current.child,request.token)
     }
-    if (op==='save' && fixed.source.scenario==='A' && z.object({status:z.literal('TIMEOUT')}).safeParse(body).success)
+    if (op==='save' && fixed?.source.scenario==='A' && z.object({status:z.literal('TIMEOUT')}).safeParse(body).success)
       throw new StudyCommandError(422,'ONLINE_TIMEOUT_NOT_SUPPORTED','在线作答可暂停恢复，不能写入超时答案')
-    const input=op==='start'?ackInput.parse(body):fixedDraftInput.parse(body)
+    const command=op==='start'?{kind:'start' as const,input:ackInput.parse(body)}:storyboard?
+      {kind:'storyboard' as const,input:storyboardInput.parse(body)}:{kind:'fixed' as const,input:fixedDraftInput.parse(body)}
+    const {input}=command
     const requestHash=teacherNativeDigest(canonicalHash({op:'teacher-native-'+op,attempt:attempt.id,moduleId:request.moduleId,input,match:request.matchRevision??null}))
     const prior=await tx.teacherStudyCommand.findUnique({where:{actorId_idempotencyKey:{actorId,idempotencyKey:key}}})
     if (prior) {
@@ -52,7 +56,8 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
       return {revision:receipt.revision,data:teacherNativeLaunch(current.child,receipt.expires)}
     }
     let result,receipt
-    if ('instructionConfirm' in input) {
+    if (command.kind==='start') {
+      const input=command.input
       checkRevision(input.revision,attempt.revision,request.matchRevision)
       if (input.pageId!==request.moduleId+'-ENTRY' || (!current.child && current.page)) return conflict('STAGE_LOCKED','请先完成当前练习并确认本模块说明')
       let child=current.child
@@ -63,12 +68,13 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
           return conflict('OPERATIONAL_HOLD','本模块已暂停新作答')
         const [clock]=await tx.$queryRaw<{at:Date}[]>`SELECT clock_timestamp() AS at`
         const clockAt=clock.at,at=clockAt.toISOString()
-        const snapshot=freezeSituationalRuntimeAtAttemptStart({instrumentKey:s.instrumentKey,instrumentVersion:s.instrumentVersion,definition:fixed.definition,frozenAt:clockAt})
+        const snapshot=freezeSituationalRuntimeAtAttemptStart({instrumentKey:s.instrumentKey,instrumentVersion:s.instrumentVersion,definition,frozenAt:clockAt})
         if (snapshot.definitionHash!==s.definitionHash || snapshot.compiledRuntimeHash!==s.compiledRuntimeHash)
           return conflict('MANIFEST_CONFLICT','原生快照与发布清单不一致')
         const id=randomUUID()
-        const draft:TeacherNativeDraft={version:1,childId:id,moduleId:request.moduleId,definitionHash:s.definitionHash,epoch:attempt.attemptEpoch,
-          acknowledgedAt:at,entryResponse:'ACKNOWLEDGED',index:0,history:[],items:{}}
+        const initial={childId:id,definitionHash:s.definitionHash,epoch:attempt.attemptEpoch,
+          acknowledgedAt:at,entryResponse:'ACKNOWLEDGED' as const,index:0,items:{}}
+        const draft:TeacherNativeDraft|StoryboardDraft=storyboard?{...initial,version:2,moduleId:'B-OBS'}:{...initial,version:1,moduleId:request.moduleId,history:[]}
         child=await tx.situationalAttempt.create({data:{id,teacherAttemptId:attempt.id,teacherModuleId:request.moduleId,teacherDraftRevision:1,
           teacherDraftCipher:encryptUnifiedRuntimePayload(draft),participantKey:teacherNativeSubject(enrollment.participantPseudonym),attemptNo:1,
           attemptEpoch:attempt.attemptEpoch,deliveryMode:'FINAL_ONLY',runtimeGeneration:'UNIFIED_V1',status:'IN_PROGRESS',startedAt:clockAt,
@@ -81,20 +87,28 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
       receipt={childId:child.id,expires,revision:parentRevision}
       result={revision:parentRevision,data:teacherNativeLaunch(child,expires)}
     } else {
-      const {child,draft}=current
+      const {child}=current, draft=current.boardDraft??current.draft
       if (!child || !draft || child.status!=='IN_PROGRESS') return conflict('STAGE_LOCKED','本模块当前不接受草稿')
       checkRevision(input.revision,child.teacherDraftRevision!,request.matchRevision)
       const [clock]=await tx.$queryRaw<{at:Date}[]>`SELECT clock_timestamp() AS at`
       const savedAt=clock.at.toISOString()
-      if (draft.history.length>=4096) return conflict('NATIVE_EVENT_LIMIT','本次原生作答已达到事件记录上限')
-      advanceFixedDraft(fixed.source,draft,input,savedAt)
-      draft.history.push({at:savedAt,nodeKey:input.nodeKey,action:input.action,...('optionId' in input?{optionId:input.optionId}:{}),
-        ...('value' in input?{value:input.value}:{})})
+      if (draft.version===1 && draft.history.length>=4096) return conflict('NATIVE_EVENT_LIMIT','本次原生作答已达到事件记录上限')
+      let nextNode:string
+      if (command.kind==='storyboard' && storyboard && draft.version===2) {
+        advanceStoryboardDraft(storyboard,draft,command.input,savedAt)
+        nextNode=storyboardItem(storyboard,draft,attempt.id).itemId
+      } else if (command.kind==='fixed' && fixed && draft.version===1) {
+        const input=command.input
+        advanceFixedDraft(fixed.source,draft,input,savedAt)
+        draft.history.push({at:savedAt,nodeKey:input.nodeKey,action:input.action,...('optionId' in input?{optionId:input.optionId}:{}),
+          ...('value' in input?{value:input.value}:{})})
+        nextNode=fixedFormalItem(fixed.source,draft).itemId
+      } else return conflict('NATIVE_BINDING_CONFLICT','草稿与原生模块不一致')
       const updated=await tx.situationalAttempt.update({where:{id:child.id,teacherDraftRevision:input.revision,status:'IN_PROGRESS'},
         data:{teacherDraftCipher:encryptUnifiedRuntimePayload(draft),teacherDraftRevision:{increment:1}},select:{teacherDraftRevision:true}})
       const row=await tx.teacherAttempt.update({where:{id:attempt.id,revision:attempt.revision},data:{revision:{increment:1}},select:{revision:true}})
       result={revision:row.revision,data:{nativeAttemptId:child.id,nativeDraftRevision:updated.teacherDraftRevision!,
-        currentNodeKey:fixedFormalItem(fixed.source,draft).itemId,savedAt}}
+        currentNodeKey:nextNode,savedAt}}
       receipt=result
     }
     await tx.teacherStudyCommand.create({data:{id:randomUUID(),studyId:enrollment.studyId,actorId,idempotencyKey:key,requestHash,result:receipt}})
@@ -104,15 +118,41 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
   })
 }
 
+export async function readTeacherStoryboardFrame(db:PrismaClient,request:Target & {token?:string;itemId:string;frameId:string},provider:DeliveryProvider) {
+  return db.$transaction(async tx=>{
+    const ctx=await loadAttempt(tx,request)
+    const {child,boardDraft,slot}=await deliveryFor(tx,ctx,request.moduleId,provider)
+    if (!child || !boardDraft || !slot.storyboard) throw new StudyCommandError(404,'FRAME_UNAVAILABLE','当前没有此图稿')
+    verifyLaunchContext(child,request.token)
+    const board=slot.storyboard.boards[boardDraft.index]
+    if (!board || board.itemId!==request.itemId || !board.stimulus.frames.some(f=>f.frameId===request.frameId))
+      throw new StudyCommandError(404,'FRAME_UNAVAILABLE','当前没有此图稿')
+    const identity={studyId:ctx.attempt.studyId,attemptId:ctx.attempt.id,attemptEpoch:ctx.attempt.attemptEpoch,
+      moduleId:'B-OBS' as const,compiledRuntimeHash:slot.compiledRuntimeHash,itemId:board.itemId}
+    const actor=ctx.access.enrollment.existingIdentityRef
+    let frame
+    try {frame=slot.storyboard.assets.readFrame(actor,{...identity,subjectUserId:actor},identity,request.frameId)}
+    catch {throw new StudyCommandError(503,'FROZEN_ASSET_UNAVAILABLE','冻结图稿暂不可用')}
+    if (ctx.access.study.status==='CLOSED') await allowTeacherResume(tx,ctx.access,ctx.attempt)
+    await verifyAttemptExpiry(tx,ctx.access)
+    return frame
+  })
+}
+
 export async function readTeacherNativeDraft(db:PrismaClient,request:Target & {token?:string},provider:DeliveryProvider) {
   return db.$transaction(async tx=>{
     const ctx=await loadAttempt(tx,request)
-    const {child,draft,slot,item}=await deliveryFor(tx,ctx,request.moduleId,provider)
-    if (!child || !draft || !slot.fixed) return conflict('NATIVE_NOT_STARTED','当前模块没有原生草稿')
+    const {child,draft,boardDraft,item}=await deliveryFor(tx,ctx,request.moduleId,provider)
+    if (!child || (!draft && !boardDraft)) return conflict('NATIVE_NOT_STARTED','当前模块没有原生草稿')
     verifyLaunchContext(child,request.token)
     if (ctx.access.study.status==='CLOSED') await allowTeacherResume(tx,ctx.access,ctx.attempt)
     await verifyAttemptExpiry(tx,ctx.access)
-    const saved=draft.items[item.itemId]
+    if (boardDraft) {
+      const saved=boardDraft.items[item.itemId]
+      return {revision:ctx.attempt.revision,data:{nativeAttemptId:child.id,nativeDraftRevision:child.teacherDraftRevision,currentNodeKey:item.itemId,
+        currentStage:item.currentStage,presented:Boolean(saved),renderMode:saved?.renderMode??null,fields:saved?.fields??{}}}
+    }
+    const saved=draft!.items[item.itemId]
     return {revision:ctx.attempt.revision,data:{nativeAttemptId:child.id,nativeDraftRevision:child.teacherDraftRevision,currentNodeKey:item.itemId,
       presented:item.currentStage==='CONFIDENCE'?Boolean(saved?.confidencePresentedAt):saved!==undefined,currentStage:item.currentStage,optionId:saved?.optionId??null,confidence:saved?.confidence??null,skipped:saved?.skipped??false}}
   })

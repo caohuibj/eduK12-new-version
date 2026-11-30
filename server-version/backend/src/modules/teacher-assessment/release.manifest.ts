@@ -56,7 +56,8 @@ export function loadTeacherBank(root: string, scenario: TeacherScenario) {
   const dynamicCases = bank.items.filter(item => item.type === 'DYNAMIC_THREE_ROUND').map(compileDynamicCase)
   const dynamic = bank.modules.find(m => m.moduleId === 'B-DYN')
   const dynamicModule = dynamic ? compileDynamicModule(dynamic, dynamic.itemIds.map(id => dynamicCases.find(c => c.itemId === id)!), release.sha256) : null
-  const storyboards = bank.items.filter(item => item.type === 'FRAME_SEQUENCE_OPEN').map(projectStoryboard)
+  const observation = bank.modules.find(m => m.moduleId === 'B-OBS')
+  const storyboards = observation?.itemIds.map(id => projectStoryboard(items.get(id))) ?? []
   const evidenceModules = bank.modules.filter(m => evidenceModuleIds.some(id => id === m.moduleId)).map(m =>
     compileEvidenceModule({ ...m, items: m.itemIds.map(id => items.get(id)) }, release.sha256))
   const learning = bank.modules.find(m => m.moduleId === 'A-LEARNING')

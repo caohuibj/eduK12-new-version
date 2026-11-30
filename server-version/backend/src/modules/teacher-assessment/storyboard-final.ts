@@ -1,0 +1,25 @@
+import type { FrozenSituationalRuntimeSnapshotV1 } from '../assessment-runtime/situational-runtime-snapshot'
+import type { NativeStoryboard, StoryboardDraft } from './storyboard-native'
+import { beginTeacherCapture, inconsistentFinal, reconcileTeacherFinal, type NativeFinal } from './module-native-evidence'
+import { StudyCommandError } from './study-service'
+
+export function storyboardFinal(source:NativeStoryboard,draft:StoryboardDraft,snapshot:FrozenSituationalRuntimeSnapshotV1,input:NativeFinal) {
+  if (draft.index!==source.boards.length) throw new StudyCommandError(409,'MODULES_PENDING','请先完成当前案例或明确跳过')
+  const evidence=beginTeacherCapture('B-OBS',draft,snapshot,input)
+  for (const board of source.boards) {
+    const saved=draft.items[board.itemId],node=board.itemId+'-RESPONSE'
+    if (!saved?.confirmedAt) return inconsistentFinal()
+    evidence.expose(node,saved.presentedAt)
+    for (const field of board.responseFields) {
+      const value=saved.fields[field.id]
+      if (saved.skippedFields.includes(field.id)) {
+        if (value?.trim()) return inconsistentFinal()
+        evidence.capture.unansweredReasons!.push({nodeKey:node,channelKey:field.id,reason:'PARTICIPANT_SKIPPED'})
+      } else {
+        if (!value?.trim() || value.length>field.maxLength) return inconsistentFinal()
+        evidence.commit(node,field.id,value,saved.confirmedAt)
+      }
+    }
+  }
+  return reconcileTeacherFinal(input,evidence)
+}

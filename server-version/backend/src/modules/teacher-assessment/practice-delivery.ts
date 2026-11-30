@@ -6,10 +6,11 @@ import { loadTeacherBank, type FixedChoiceModule, type TeacherScenario } from '.
 import type { compilePractice, PracticeInteraction } from './practice'
 import type { AttemptManifest } from './attempt-plan'
 import { StudyCommandError } from './study-service'
+import type { NativeStoryboard } from './storyboard-native'
 
 type Practice = ReturnType<typeof compilePractice>
 type Page = NonNullable<ReturnType<Practice['currentPage']>>
-type Slot = {instrumentKey:string;instrumentVersion:string;definitionHash:string;compiledRuntimeHash:string;interactions:PracticeInteraction[];fixed?:{source:FixedChoiceModule;definition:SituationRuntimeDefinition}}
+type Slot = {instrumentKey:string;instrumentVersion:string;definitionHash:string;compiledRuntimeHash:string;interactions:PracticeInteraction[];fixed?:{source:FixedChoiceModule;definition:SituationRuntimeDefinition};storyboard?:NativeStoryboard & {definition:SituationRuntimeDefinition}}
 export type PracticeCatalog = {bankHash:string;bankId:string;scenario:TeacherScenario;practice:Practice;slots:ReadonlyMap<string,Slot>}
 const tasks:Record<string,PracticeInteraction[]> = {
   'A-LEARNING':['SINGLE_CHOICE','STAGED_CONFIRMATION','FREE_TEXT'],'A-REFLECTION':['SINGLE_CHOICE'],
@@ -28,7 +29,8 @@ export function loadPracticeCatalog(root:string,scenario:TeacherScenario):Practi
     }
     if (!interactions.size) throw new Error('Missing practice interaction types for '+moduleId)
     slots.set(moduleId,{instrumentKey:runtime.instrumentKey,instrumentVersion:runtime.instrumentVersion,
-      definitionHash:runtime.sourceDefinitionHash,compiledRuntimeHash:runtime.compiledRuntimeHash,interactions:[...interactions],...(fixed?{fixed:{source:fixed,definition}}:{})})
+      definitionHash:runtime.sourceDefinitionHash,compiledRuntimeHash:runtime.compiledRuntimeHash,interactions:[...interactions],...(fixed?{fixed:{source:fixed,definition}}:{}),
+      ...(moduleId==='B-OBS' && bank.storyboardAssets?{storyboard:{boards:bank.storyboards,assets:bank.storyboardAssets,definition}}:{})})
   }
   return {scenario,bankHash:bank.bankHash,bankId:bank.bankId,practice:bank.practice,slots}
 }

@@ -5,6 +5,7 @@ import { canonicalHash } from '../assessment-runtime/canonical'
 import { fixedFormalItem, readFixedDraft } from './native-fixed-draft'
 import { nativeIdentitySelect, verifyNativeChild } from './native-host'
 import { attemptManifest } from './attempt-plan'
+import { readStoryboardDraft, storyboardItem } from './storyboard-native'
 import { acceptedModuleReceipts, currentOnlineModule } from './module-receipts'
 import { allowTeacherResume } from './attempt-start'
 import { denyAttempt, participantAttemptAccess, verifyAttemptExpiry, type ActorProof } from './attempt-access'
@@ -59,9 +60,11 @@ export async function deliveryFor(tx:Tx,context:Awaited<ReturnType<typeof loadAt
     }
   }
   const current=currentPractice(catalog,manifest,moduleId,attempt.moduleOrder,session,state,earlier)
-  const draft=child?readFixedDraft(child):null
-  const item=child&&draft?fixedFormalItem(current.slot.fixed?.source,draft):publicPracticeItem(moduleId,current.page)
-  return {...current,session,state,practice:catalog.practice,item,child,draft}
+  const boardDraft=child && current.slot.storyboard?readStoryboardDraft(child):null
+  const draft=child && !boardDraft?readFixedDraft(child):null
+  const item=boardDraft && current.slot.storyboard?storyboardItem(current.slot.storyboard,boardDraft,attempt.id):
+    draft?fixedFormalItem(current.slot.fixed?.source,draft):publicPracticeItem(moduleId,current.page)
+  return {...current,session,state,practice:catalog.practice,item,child,draft,boardDraft}
 }
 
 export async function readTeacherDelivery(db:PrismaClient,request:ParticipantRequest,provider:DeliveryProvider) {

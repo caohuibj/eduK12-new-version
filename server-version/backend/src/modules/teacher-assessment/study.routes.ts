@@ -6,7 +6,7 @@ import { authenticateSurvey } from '../../middleware/auth'
 import { publicSurveyFeatureGuard } from '../survey/public-feature-guard'
 import { surveyOriginGuard } from '../survey/originGuard'
 import { submitTeacherModule } from './module-submit'
-import { teacherNativeCommand, readTeacherNativeDraft } from './native-fixed-service'
+import { teacherNativeCommand, readTeacherNativeDraft, readTeacherStoryboardFrame } from './native-module-service'
 import { loadPracticeCatalog } from './practice-delivery'
 import { readTeacherDelivery, saveTeacherNavigation } from './attempt-delivery'
 import { loadPublicationCatalog } from './study-publication'
@@ -16,7 +16,7 @@ import { withdrawTeacherParticipant } from './withdrawal'
 import { enrollTeacherParticipant } from './enrollment'
 import { runStudyCommand, StudyCommandError } from './study-service'
 
-export const teacherApiPath = '/api/teacher-assessments/v1'
+export { teacherApiPath } from './api-path'
 const parse = express.json({ limit: '1mb' })
 const codes: Record<number,string> = {401:'SESSION_REQUIRED',403:'SCOPE_DENIED',404:'UNAVAILABLE',413:'BODY_TOO_LARGE',422:'INVALID_INPUT'}
 // Shared authentication, CSRF and origin middleware use the platform error format.
@@ -117,6 +117,14 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
     return {attemptId:z.uuid().parse(req.params.attemptId).toLowerCase(),moduleId:z.string().min(1).max(128).parse(req.params.moduleId),
       token:req.get('X-Teacher-Launch-Context')}
   }
+  teacherStudyRouter.get('/attempts/:attemptId/modules/:moduleId/items/:itemId/frames/:frameId',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result=await readTeacherStoryboardFrame(prisma,{...nativeTarget(req),...participantIdentity(req),
+        itemId:z.string().max(128).parse(req.params.itemId),frameId:z.string().max(128).parse(req.params.frameId)},deliveryProvider)
+      res.set({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"sandbox; default-src 'none'; style-src 'unsafe-inline'"})
+        .type(result.contentType).send(result.data)
+    } catch(error) {commandError(error,res,next)}
+  })
   const nativeWrite=(op:'start'|'save'):RequestHandler=>async(req,res,next)=>{
     try {
       const result=await teacherNativeCommand(prisma,{...nativeTarget(req),...participantProof(req),matchRevision:ifMatch(req.get('If-Match'))},op,req.body,deliveryProvider)
