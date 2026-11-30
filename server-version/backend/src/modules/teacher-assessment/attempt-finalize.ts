@@ -96,7 +96,8 @@ export async function finalizeTeacherAttempt(db: PrismaClient, request: ActorPro
       const incomplete = modules.some(slot => slot.kind === 'PARTICIPANT_RUNTIME' && !slot.receipt)
       if (incomplete && !input.finalizeIncomplete) return conflict('MODULES_PENDING', '仍有在线模块待交卷，可继续作答或选择结束未完成的访次')
       const snapshot = { version: 1, attemptId: attempt.id, attemptEpoch: attempt.attemptEpoch, manifestId: attempt.manifestId,
-        manifestHash: access.manifest.manifestHash, wave: attempt.wave, incomplete, modules }
+        manifestHash: access.manifest.manifestHash, wave: attempt.wave, incomplete, modules,
+        ...(attempt.sessionKey==='CORE'?{}:{sessionKey:attempt.sessionKey,coreAttemptId:attempt.coreAttemptId,t1NativeId:attempt.t1NativeId}) }
       const snapshotHash = canonicalHash(snapshot), reportJobId = randomUUID(), revision = attempt.revision + 1
       await tx.teacherAttempt.update({ where: { id: attempt.id, revision: attempt.revision, submittedAt: null },
         data: { revision, state:'SUBMITTED', reportState:'PENDING', submittedAt: new Date(), snapshotHash } })

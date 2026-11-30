@@ -12,6 +12,7 @@ import { loadPracticeCatalog } from './practice-delivery'
 import { readTeacherDelivery, saveTeacherNavigation } from './attempt-delivery'
 import { loadPublicationCatalog } from './study-publication'
 import { readTeacherAttemptStatus } from './attempt-status'
+import { lessonId, readDevelopmentSchedule } from './development-appointment'
 import { startTeacherAttempt } from './attempt-start'
 import { withdrawTeacherParticipant } from './withdrawal'
 import { enrollTeacherParticipant } from './enrollment'
@@ -97,6 +98,21 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
       res.json({...result,requestId:res.locals.teacherRequestId})
     } catch(error) { commandError(error,res,next) }
   })
+  const appointments='/enrollments/:enrollmentId/development-lessons'
+  teacherStudyRouter.get(appointments,publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result=await readDevelopmentSchedule(prisma,{enrollmentId:z.uuid().parse(req.params.enrollmentId).toLowerCase(),
+        wave:z.enum(['T1','T2']).parse(req.query.wave),...participantIdentity(req)},deliveryProvider)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) { commandError(error,res,next) }
+  })
+  teacherStudyRouter.post(appointments+'/:caseId/attempts',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result=await startTeacherAttempt(prisma,{enrollmentId:z.uuid().parse(req.params.enrollmentId),...participantProof(req)},req.body,
+        {caseId:lessonId.parse(req.params.caseId),provider:deliveryProvider})
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) { commandError(error,res,next) }
+  })
   teacherStudyRouter.get('/attempts/:attemptId',(req,res,next)=>{
     if (!req.get('Authorization') && !req.get('X-Survey-Research-Code')) {next('route'); return}
     publicSurveyFeatureGuard(req,res,next)
@@ -121,8 +137,12 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
   })
   teacherStudyRouter.get('/attempts/:attemptId/modules/:moduleId/delivery',publicSurveyFeatureGuard,async(req,res,next)=>{
     try {
-      const {feedbackDelivery,...result}=await readTeacherDelivery(prisma,{attemptId:z.uuid().parse(req.params.attemptId).toLowerCase(),
+      const {feedbackDelivery,lessonDelivery,...result}=await readTeacherDelivery(prisma,{attemptId:z.uuid().parse(req.params.attemptId).toLowerCase(),
         moduleId:z.string().min(1).max(128).parse(req.params.moduleId),...participantIdentity(req)},deliveryProvider)
+      if (lessonDelivery) {
+        res.set('X-Teacher-Lesson-Delivery',lessonDelivery)
+        res.append('Access-Control-Expose-Headers','X-Teacher-Lesson-Delivery')
+      }
       if (feedbackDelivery) {
         res.set('X-Teacher-Feedback-Delivery',feedbackDelivery)
         res.append('Access-Control-Expose-Headers','X-Teacher-Feedback-Delivery')

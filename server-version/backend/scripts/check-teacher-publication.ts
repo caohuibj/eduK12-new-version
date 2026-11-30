@@ -47,7 +47,8 @@ for (const scenario of ['A','B','C'] as const) {
       }
     }
     const extensions = previewStudyPublication({...draft,selectedModules:[...catalog.required,'C-L01','C-L02']},catalog,scope)
-    assert.deepEqual(extensions.blockingErrors.map(e => e.code),['NATIVE_RUNTIME_UNAVAILABLE','NATIVE_RUNTIME_UNAVAILABLE'])
+    assert.deepEqual(extensions.blockingErrors,[])
+    assert.equal(extensions.frozenManifestPreview.moduleBindings.filter(m=>['C-L01','C-L02'].includes(m.moduleId) && m.definitionHash && m.compiledRuntimeHash).length,2)
   }
   for (const b of result.frozenManifestPreview.moduleBindings) {
     assert.equal(b.kind === 'PARTICIPANT_RUNTIME',b.compiledRuntimeHash !== null)

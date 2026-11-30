@@ -23,9 +23,10 @@ function millisecondsBetween(start:string,end:string) {
 }
 const observation = z.object({cardId:z.string().min(1),activeVisibleMs:z.number().int().nonnegative(),
   hiddenMs:z.number().int().nonnegative(),revisitCount:z.number().int().nonnegative()}).strict()
-const recordSchema = z.object({presentedAt:time,confirmedAt:time,text:z.string().max(2000).optional(),
+export const developmentRecordSchema = z.object({presentedAt:time,confirmedAt:time,observedT1End:time.nullable().optional(),
+  displayFailure:z.object({eventRef:z.uuid(),reportedAt:time,source:z.literal('PARTICIPANT_DISPLAY'),displayedBeforeFailure:z.boolean()}).strict().optional(),text:z.string().max(2000).optional(),
   observations:z.array(observation).min(1).max(3).optional(),skipReason:z.string().trim().min(1).max(160).optional()}).strict()
-export type DevelopmentRecord = z.infer<typeof recordSchema> & {receipt:DevelopmentLessonReceipt}
+export type DevelopmentRecord = z.infer<typeof developmentRecordSchema> & {receipt:DevelopmentLessonReceipt}
 const choice = (fieldId:string, values:string[]):Field => ({type:'CHOICE',fieldId,prompt:fieldId,required:true,
   options:values.map(optionId=>({optionId,text:optionId}))})
 const written = (fieldId:string,maxLength:number):Field => ({type:'TEXT',fieldId,prompt:fieldId,maxLength})
@@ -81,9 +82,16 @@ export function compileDevelopmentNative(module:{moduleId:string;title:string}, 
     let current=project(assignment,history)
     let lastAt=time.parse(session.acknowledgedAt)
     for (const {receipt,...raw} of records) {
-      const record=recordSchema.parse(raw), presented=record.presentedAt, confirmed=record.confirmedAt
+      const record=developmentRecordSchema.parse(raw), presented=record.presentedAt, confirmed=record.confirmedAt
       if (!current || compareTeacherInstants(presented,lastAt)<0 || compareTeacherInstants(confirmed,presented)<0) throw new Error('Lesson evidence outside the current stage')
       const step=current
+      if (record.displayFailure) {
+        const f=record.displayFailure
+        if (receipt.action!=='TECHNICAL_FAILURE' || f.eventRef!==receipt.eventRef ||
+            compareTeacherInstants(f.reportedAt,presented)<0 || compareTeacherInstants(f.reportedAt,confirmed)>0 ||
+            (!f.displayedBeforeFailure && compareTeacherInstants(presented,f.reportedAt)!==0)) throw new Error('Inconsistent reported display failure')
+      }
+      if (record.observedT1End!==undefined && (assignment.wave!=='T2' || step.kind!=='TASK')) throw new Error('Unexpected prior lesson end')
       history.push(receipt)
       current=project(assignment,history)
       const nextCard=current?.kind==='RESTUDY_CARD'?current.card.cardId:'END_REVIEW'
@@ -135,8 +143,14 @@ export function compileDevelopmentNative(module:{moduleId:string;title:string}, 
       if (compareTeacherInstants(began,session.acknowledgedAt)>0 || (end!==null && (compareTeacherInstants(end,began)<0 ||
           compareTeacherInstants(end,session.acknowledgedAt)>0))) throw new Error('Inconsistent T1 and T2 case times')
       priorCase={attemptId:start.attemptId,attemptEpoch:start.attemptEpoch,startedAt:start.startedAt,endedAt:start.endedAt??null}
-      if (end!==null) for (const step of steps) {
-        step.fields.push({fieldId:'elapsedHours',value:String(millisecondsBetween(end,step.presentedAt)/3_600_000)})
+      for (const [i,step] of steps.entries()) {
+        const observed=records[i].observedT1End
+        const observedEnd=observed===undefined?end:observed
+        if ((end!==null && (!observedEnd || compareTeacherInstants(end,observedEnd)!==0)) ||
+            (observedEnd!==null && (compareTeacherInstants(observedEnd,began)<0 || compareTeacherInstants(observedEnd,step.presentedAt)>0))) {
+          throw new Error('Inconsistent case end at delayed task presentation')
+        }
+        if (observedEnd!==null) step.fields.push({fieldId:'elapsedHours',value:String(millisecondsBetween(observedEnd,step.presentedAt)/3_600_000)})
       }
     }
     const assignmentRef=JSON.stringify({digest:canonicalHash(assignment),priorCase})

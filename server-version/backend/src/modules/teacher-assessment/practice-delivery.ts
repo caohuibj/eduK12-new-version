@@ -7,6 +7,7 @@ import type { compilePractice, PracticeInteraction } from './practice'
 import type { AttemptManifest } from './attempt-plan'
 import { StudyCommandError } from './study-service'
 import type { NativeSelfReport } from './self-report'
+import type { DevelopmentLesson } from './development-draft'
 import type { NativeWrittenWork } from './written-draft'
 import type { NativeLearning } from './learning-draft'
 import type { NativeDynamic } from './dynamic-draft'
@@ -14,11 +15,12 @@ import type { NativeStoryboard } from './storyboard-native'
 
 type Practice = ReturnType<typeof compilePractice>
 type Page = NonNullable<ReturnType<Practice['currentPage']>>
-type Slot = {instrumentKey:string;instrumentVersion:string;definitionHash:string;compiledRuntimeHash:string;interactions:PracticeInteraction[];dynamic?:NativeDynamic;learning?:NativeLearning;selfReport?:NativeSelfReport;written?:NativeWrittenWork;fixed?:{source:FixedChoiceModule;definition:SituationRuntimeDefinition};storyboard?:NativeStoryboard & {definition:SituationRuntimeDefinition}}
+type Slot = {instrumentKey:string;instrumentVersion:string;definitionHash:string;compiledRuntimeHash:string;interactions:PracticeInteraction[];development?:DevelopmentLesson;dynamic?:NativeDynamic;learning?:NativeLearning;selfReport?:NativeSelfReport;written?:NativeWrittenWork;fixed?:{source:FixedChoiceModule;definition:SituationRuntimeDefinition};storyboard?:NativeStoryboard & {definition:SituationRuntimeDefinition}}
 export type PracticeCatalog = {bankHash:string;bankId:string;scenario:TeacherScenario;practice:Practice;slots:ReadonlyMap<string,Slot>}
 const tasks:Record<string,PracticeInteraction[]> = {
   'A-LEARNING':['SINGLE_CHOICE','STAGED_CONFIRMATION','FREE_TEXT'],'A-REFLECTION':['SINGLE_CHOICE'],
   'B-OBS':['STORYBOARD','FREE_TEXT'],'B-CREATE':['STAGED_CONFIRMATION','FREE_TEXT'],'B-EXP':['FREE_TEXT'],'B-DYN':['SJT_SINGLE','STAGED_CONFIRMATION'],
+  'C-L01':['STAGED_CONFIRMATION','FREE_TEXT'],'C-L02':['STAGED_CONFIRMATION','FREE_TEXT'],
   'C-RESOURCES':['SINGLE_CHOICE'],'C-REVISION':['STAGED_CONFIRMATION','FREE_TEXT'],
 }
 export function loadPracticeCatalog(root:string,scenario:TeacherScenario):PracticeCatalog {
@@ -34,6 +36,7 @@ export function loadPracticeCatalog(root:string,scenario:TeacherScenario):Practi
     if (!interactions.size) throw new Error('Missing practice interaction types for '+moduleId)
     slots.set(moduleId,{instrumentKey:runtime.instrumentKey,instrumentVersion:runtime.instrumentVersion,
       definitionHash:runtime.sourceDefinitionHash,compiledRuntimeHash:runtime.compiledRuntimeHash,interactions:[...interactions],...(fixed?{fixed:{source:fixed,definition}}:{}),
+      development:bank.developmentLessons.find(lesson=>lesson.caseId===moduleId),
       written:bank.writtenWorks.find(work=>work.moduleId===moduleId),
       selfReport:moduleId==='A-REFLECTION'?bank.reflectionModule??undefined:moduleId==='C-RESOURCES'?bank.resourceModule??undefined:undefined,
       ...(moduleId==='A-LEARNING' && bank.newTeacherLearning?{learning:bank.newTeacherLearning}:{}),

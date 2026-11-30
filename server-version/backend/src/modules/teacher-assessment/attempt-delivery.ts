@@ -9,6 +9,7 @@ import { dynamicItem, readDynamicDraft } from './dynamic-draft'
 import { fixedFormalItem, readFixedDraft } from './native-fixed-draft'
 import { nativeIdentitySelect, verifyNativeChild } from './native-host'
 import { attemptManifest } from './attempt-plan'
+import { developmentDeliveryRef, developmentItem, readDevelopmentDraft } from './development-draft'
 import { readStoryboardDraft, storyboardItem } from './storyboard-native'
 import { acceptedModuleReceipts, currentOnlineModule } from './module-receipts'
 import { allowTeacherResume } from './attempt-start'
@@ -71,21 +72,25 @@ export async function deliveryFor(tx:Tx,context:Awaited<ReturnType<typeof loadAt
   const lessonDraft=child && current.slot.learning?readLearningDraft(child):null
   const selfReportDraft=child && current.slot.selfReport?readSelfReportDraft(child):null
   const writtenDraft=child && current.slot.written?readWrittenDraft(child):null
-  const item=writtenDraft && current.slot.written?writtenItem(current.slot.written,writtenDraft):selfReportDraft && current.slot.selfReport?selfReportItem(current.slot.selfReport,selfReportDraft):lessonDraft && current.slot.learning?learningItem(current.slot.learning,lessonDraft):pathDraft && current.slot.dynamic?dynamicItem(current.slot.dynamic,pathDraft):boardDraft && current.slot.storyboard?storyboardItem(current.slot.storyboard,boardDraft,attempt.id):
-    draft?fixedFormalItem(current.slot.fixed?.source,draft):publicPracticeItem(moduleId,current.page,current.slot.selfReport?.entryGuidance??current.slot.written?.entryGuidance)
-  const nativeDraft=writtenDraft??selfReportDraft??lessonDraft??pathDraft??boardDraft??draft
-  return {...current,session,state,practice:catalog.practice,item,child,draft,boardDraft,pathDraft,lessonDraft,selfReportDraft,writtenDraft,nativeDraft,currentNodeKey:pathDraft && item.currentStage!=='END'?item.currentStage:item.itemId}
+  const developmentDraft=child && current.slot.development?readDevelopmentDraft(child,attempt):null
+  const item=developmentDraft && current.slot.development?developmentItem(current.slot.development,developmentDraft):writtenDraft && current.slot.written?writtenItem(current.slot.written,writtenDraft):selfReportDraft && current.slot.selfReport?selfReportItem(current.slot.selfReport,selfReportDraft):lessonDraft && current.slot.learning?learningItem(current.slot.learning,lessonDraft):pathDraft && current.slot.dynamic?dynamicItem(current.slot.dynamic,pathDraft):boardDraft && current.slot.storyboard?storyboardItem(current.slot.storyboard,boardDraft,attempt.id):
+    draft?fixedFormalItem(current.slot.fixed?.source,draft):publicPracticeItem(moduleId,current.page,current.slot.development?(attempt.wave==='T1'?'本案例约 27 分钟，可暂停并恢复。':'本次为两项延迟任务，约 6 分钟。'):
+      current.slot.selfReport?.entryGuidance??current.slot.written?.entryGuidance)
+  const nativeDraft=developmentDraft??writtenDraft??selfReportDraft??lessonDraft??pathDraft??boardDraft??draft
+  return {...current,session,state,practice:catalog.practice,item,child,draft,boardDraft,pathDraft,lessonDraft,selfReportDraft,writtenDraft,developmentDraft,nativeDraft,currentNodeKey:pathDraft && item.currentStage!=='END'?item.currentStage:item.itemId}
 }
 
 export async function readTeacherDelivery(db:PrismaClient,request:ParticipantRequest,provider:DeliveryProvider) {
   return db.$transaction(async tx=>{
     const ctx=await loadAttempt(tx,request)
-    const {slot,item,child,writtenDraft}=await deliveryFor(tx,ctx,request.moduleId,provider)
+    const {slot,item,child,writtenDraft,developmentDraft}=await deliveryFor(tx,ctx,request.moduleId,provider)
     if (ctx.access.study.status==='CLOSED') await allowTeacherResume(tx,ctx.access,ctx.attempt)
     await verifyAttemptExpiry(tx,ctx.access)
     const feedbackDelivery=writtenDraft && child && item.currentStage==='FEEDBACK'?
       feedbackDeliveryProof(writtenDraft,child.teacherDraftRevision!,item.itemId,item.unlockedTeachingText).deliveryRef:undefined
-    return {feedbackDelivery,revision:ctx.attempt.revision,data:{attemptId:ctx.attempt.id,moduleId:request.moduleId,
+    const lessonDelivery=child && developmentDraft && slot.development && item.currentStage!=='END'?
+      developmentDeliveryRef(developmentDraft,child.teacherDraftRevision!,developmentItem(slot.development,developmentDraft)):undefined
+    return {feedbackDelivery,lessonDelivery,revision:ctx.attempt.revision,data:{attemptId:ctx.attempt.id,moduleId:request.moduleId,
       definitionHash:slot.definitionHash,compiledRuntimeHash:slot.compiledRuntimeHash,deliveryRevision:ctx.attempt.revision,items:[item]}}
   })
 }

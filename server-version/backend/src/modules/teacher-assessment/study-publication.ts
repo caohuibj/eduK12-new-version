@@ -45,6 +45,7 @@ type RuntimeIdentity = { instrumentKey: string; instrumentVersion: string; defin
 
 export function compiledTeacherModules(bank:ReturnType<typeof loadTeacherBank>) {
   const modules = [...bank.fixedModules.map(m => ({moduleId:m.moduleId,...compileFixedChoiceModule(m)})),...bank.evidenceModules]
+  modules.push(...bank.developmentLessons.map(lesson=>lesson.native))
   if (bank.newTeacherLearning) modules.push(bank.newTeacherLearning)
   if (bank.dynamicModule) modules.push(bank.dynamicModule)
   return modules

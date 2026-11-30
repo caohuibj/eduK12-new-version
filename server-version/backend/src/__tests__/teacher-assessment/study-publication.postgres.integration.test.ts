@@ -947,6 +947,153 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     } finally {release=undefined}
   },90000)
 
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('runs independent T1 lessons and unlocks only actually started cases at T2',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'C'),delivery:loadPracticeCatalog(root,'C')}
+      const date=(days:number)=>new Date(Date.now()-days*86400000).toISOString()
+      await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[{...schedule,plannedStart:date(22),plannedEnd:date(21),actualStart:date(22),actualEnd:date(21)}]}})
+      const {path}=await activeTeacherStudy({...draft,scenario:'C',selectedModules:[...release.publication.required,'C-L01','C-L02']})
+      const actor=await enrollVisit(path,'east'), other=await enrollVisit(path,'east'), prefix='/enrollments/'+actor.id
+      const core=(wave:string)=>post(prefix+'/attempts',{wave,resume:true},randomUUID(),actor.headers)
+      const appt=(caseId:string,wave:string,key=randomUUID())=>post(prefix+'/development-lessons/'+caseId+'/attempts',{wave,resume:true},key,actor.headers)
+      const get=async(url:string,headers:Record<string,string>=actor.headers)=>{
+        const r=await fetch(origin+url,{headers})
+        expect(r.status,url).toBe(200)
+        return {...await r.json(),presentation:r.headers.get('X-Teacher-Lesson-Delivery')}
+      }
+      const listed=async(wave:string)=>(await get(prefix+'/development-lessons?wave='+wave)).data.cases as {caseId:string;state:string;condition:string}[]
+      const finalize=async(id:string,incomplete=false)=>{
+        const url='/attempts/'+id,refs=await get(url+'/receipts')
+        const end=await post(url+'/finalize',{expectedRevision:refs.revision,receiptRefs:refs.data.receiptRefs,finalizeIncomplete:incomplete},randomUUID(),actor.headers)
+        expect(end.status,end.error?.code).toBe(202)
+        return end.data.reportJobId as string
+      }
+      const [first,second]=await listed('T1')
+      expect([first.state,second.state]).toEqual(['CORE_PENDING','CORE_PENDING'])
+      const t1=await core('T1')
+      expect(t1.data.modules.some((m:{moduleId:string})=>[first.caseId,second.caseId].includes(m.moduleId))).toBe(false)
+      expect((await appt(first.caseId,'T1')).error.code).toBe('CORE_PENDING')
+      await finalize(t1.data.attemptId,true)
+      const t2=await core('T2')
+      expect((await listed('T2')).map(r=>r.state)).toEqual(['UNASSIGNED','UNASSIGNED'])
+      expect((await appt(second.caseId,'T1')).error.code).toBe('PRIOR_CASE_PENDING')
+      const pair=await Promise.all([appt(first.caseId,'T1'),appt(first.caseId,'T1')])
+      expect(pair.map(p=>p.status)).toEqual([200,200])
+      const firstId=pair[0].data.attemptId
+      expect(pair[1].data.attemptId).toBe(firstId)
+      expect(firstId).not.toBe(t1.data.attemptId)
+      expect((await core('T1')).data.attemptId).toBe(t1.data.attemptId)
+      expect((await appt(first.caseId,'T2')).error.code).toBe('LESSON_UNASSIGNED')
+      expect((await fetch(origin+prefix+'/development-lessons?wave=T1',{headers:other.headers})).status).toBe(403)
+      expect((await fetch(origin+prefix+'/development-lessons?wave=T1',{headers:{Cookie:cookie}})).status).toBe(403)
+      async function launch(id:string,caseId:string) {
+        const url='/attempts/'+id+'/modules/'+caseId
+        let page=await get(url+'/delivery')
+        for (let n=0;n<25 && page.data.items[0].type!=='MODULE_INSTRUCTION';n++) {
+          expect((await post(url+'/practice',{revision:page.revision,pageId:page.data.items[0].itemId,action:'CONFIRM_PAGE'},randomUUID(),actor.headers)).status).toBe(200)
+          page=await get(url+'/delivery')
+        }
+        const child=await post(url+'/native/start',{revision:page.revision,pageId:caseId+'-ENTRY',instructionConfirm:'ACKNOWLEDGED'},randomUUID(),actor.headers)
+        expect(child.status,child.error?.code).toBe(200)
+        return {id:child.data.nativeAttemptId as string,url,headers:{...actor.headers,'X-Teacher-Launch-Context':child.data.launchContextToken},revision:1}
+      }
+      async function complete(child:Awaited<ReturnType<typeof launch>>,condition:string,wave:string,afterFirstPresentation?:()=>Promise<void>) {
+        const send=async(nodeKey:string,action:string,fields:Record<string,unknown>={},status=200)=>{
+          const result=await post(child.url+'/native/draft',{revision:child.revision,nodeKey,action,...fields},randomUUID(),child.headers,'PATCH')
+          expect(result.status,result.error?.code??action).toBe(status)
+          if (status===200) child.revision=result.data.nativeDraftRevision
+        }
+        let materialIndex=0,technical=false,observed=0
+        for (let n=0;n<23;n++) {
+          let page=await get(child.url+'/delivery')
+          const item=page.data.items[0],node=item.itemId
+          if (item.currentStage==='END') break
+          expect(JSON.stringify(item)).not.toMatch(/"(?:rubric|scoringKey|exemplar|futureBranches)":/)
+          if (wave==='T2') expect(item.currentStage).toBe('TASK')
+          if (n===0) await send(node,'PRESENTED',{deliveryRef:'0'.repeat(64)},409)
+          await send(node,'PRESENTED',{deliveryRef:page.presentation})
+          if (item.currentStage==='TASK') {
+            observed++
+            if (observed===1 && afterFirstPresentation) await afterFirstPresentation()
+            if (wave==='T1' && !technical) {
+              await send(node,'REPORT_DISPLAY_FAILURE')
+              const failure=(await get(child.url+'/native/draft',child.headers)).data.displayFailureRef
+              await send(node,'CONTINUE_AFTER_FAILURE',{eventRef:failure})
+              technical=true
+            } else if (observed%2===0) await send(node,'SKIP',{reason:'synthetic skip'})
+            else {
+              await send(node,'WRITE',{text:'synthetic lesson work'})
+              expect((await get(child.url+'/native/draft',child.headers)).data.text).toBe('synthetic lesson work')
+              await send(node,'CONFIRM')
+            }
+          } else if (item.currentStage==='RESTUDY_PLAN') {
+            if (condition==='SELF') {
+              await send(node,'SET_ALLOCATION',{allocation:[0,2,0,0,0,0]})
+              await send(node,'CONFIRM_PLAN',{},409)
+              await send(node,'CONFIRM_PLAN',{confirmUnused:true})
+            } else {
+              await send(node,'SET_ALLOCATION',{allocation:[0,2,0,0,0,0]},409)
+              await send(node,'CONFIRM_PLAN')
+            }
+          } else {
+            if (item.currentStage==='MATERIAL' && ++materialIndex===2) {
+              await send(node,'VIEW_CARD',{cardId:item.options[0].optionId})
+              await send(node,'CONFIRM',{},409)
+              page=await get(child.url+'/delivery')
+              await send(node,'PRESENTED',{deliveryRef:page.presentation})
+              await send(node,'TELEMETRY',{cardId:item.options[0].optionId,activeVisibleMs:1,hiddenMs:0})
+            }
+            await send(node,'CONFIRM')
+          }
+        }
+        const end=(await get(child.url+'/native/draft',child.headers)).data
+        expect(end.currentStage).toBe('END')
+        expect(observed).toBe(wave==='T1'?6:2)
+        const page=await get(child.url+'/delivery')
+        const result=await post(child.url+'/submit',{expectedModuleRevision:child.revision,nativeFinal:{attemptEpoch:1,
+          definitionHash:page.data.definitionHash,submissionId:randomUUID(),responses:end.confirmedResponses}},randomUUID(),actor.headers)
+        expect(result.status,result.error?.code).toBe(200)
+        const stored=await db.situationalRawSubmission.findUniqueOrThrow({where:{attemptId:child.id}})
+        return decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(stored.payloadEncrypted)
+      }
+      const child=await launch(firstId,first.caseId)
+      expect((await listed('T2')).map(r=>r.state)).toEqual(['AVAILABLE','UNASSIGNED'])
+      const delayed=await appt(first.caseId,'T2')
+      expect(delayed.status).toBe(200)
+      const raw=await complete(child,first.condition,'T1')
+      const stats=raw.responses.filter(r=>r.channelKey==='telemetry').flatMap(r=>JSON.parse(String(r.responseValue)) as {revisitCount:number}[])
+      expect(stats.some(s=>s.revisitCount===1)).toBe(true)
+      expect(raw.researchCapture?.unansweredReasons?.some(r=>r.reason==='TECHNICAL_FAILURE')).toBe(true)
+      const firstJob=await finalize(firstId)
+      expect((await db.teacherReportJob.findUniqueOrThrow({where:{id:firstJob}})).snapshot).toMatchObject({sessionKey:first.caseId,coreAttemptId:t1.data.attemptId,t1NativeId:null})
+      expect(delayed.data.formId).toBeNull()
+      const later=await launch(delayed.data.attemptId,first.caseId)
+      const delayedRaw=await complete(later,first.condition,'T2')
+      expect(delayedRaw.responses.filter(r=>r.channelKey==='elapsedHours')).toHaveLength(2)
+      const done=await finalize(delayed.data.attemptId)
+      expect((await db.teacherReportJob.findUniqueOrThrow({where:{id:done}})).snapshot).toMatchObject({sessionKey:first.caseId,coreAttemptId:t2.data.attemptId,t1NativeId:child.id})
+      const next=await appt(second.caseId,'T1')
+      expect(next.status).toBe(200)
+      expect((await appt(second.caseId,'T2')).error.code).toBe('LESSON_UNASSIGNED')
+      await expect(db.teacherAttempt.create({data:{id:randomUUID(),enrollmentId:actor.id,studyId:(await db.teacherAttempt.findUniqueOrThrow({where:{id:firstId}})).studyId,
+        manifestId:t2.data.manifest.manifestId,sessionKey:second.caseId,wave:'T2',coreAttemptId:t2.data.attemptId,t1NativeId:child.id,
+        moduleOrder:[second.caseId],startedAt:new Date(),windowSnapshot:{}}})).rejects.toThrow()
+      const secondChild=await launch(next.data.attemptId,second.caseId)
+      const partial=await appt(second.caseId,'T2')
+      const partialRaw=await complete(await launch(partial.data.attemptId,second.caseId),second.condition,'T2',async()=>{
+        await complete(secondChild,second.condition,'T1')
+      })
+      expect(partialRaw.responses.filter(r=>r.channelKey==='elapsedHours').map(r=>r.sceneKey)).toEqual([second.caseId+'-DELAYED-02'])
+      const sibling=await db.teacherAttempt.findUniqueOrThrow({where:{id:partial.data.attemptId}})
+      await expect(db.teacherAttempt.update({where:{id:sibling.id},data:{t1NativeId:child.id}})).rejects.toThrow()
+      await expect(db.teacherAttempt.update({where:{id:firstId},data:{sessionKey:'CORE'}})).rejects.toThrow()
+      expect((await post(prefix+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:1},randomUUID(),actor.headers)).status).toBe(202)
+      expect(await db.teacherAttempt.count({where:{enrollmentId:actor.id}})).toBe(0)
+      expect(await db.situationalAttempt.count({where:{id:{in:[child.id,later.id]}}})).toBe(0)
+    } finally {release=undefined}
+  },120000)
+
   it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each(['T0','T2','T3'] as const)('seals twelve private resource responses at %s without scoring or choosing a goal',async wave=>{
     const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
     try {

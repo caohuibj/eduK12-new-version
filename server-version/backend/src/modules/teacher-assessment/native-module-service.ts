@@ -9,6 +9,9 @@ import { deliveryFor, loadAttempt, type DeliveryProvider } from './attempt-deliv
 import { allowTeacherResume } from './attempt-start'
 import { verifyAttemptExpiry, type ActorProof } from './attempt-access'
 import { teacherDraftForRecovery } from './native-recovery'
+import { priorEndAtPresentation } from './development-appointment'
+import { developmentAssignment } from './learning-c'
+import { advanceDevelopment, developmentInput, developmentItem, type DevelopmentDraft } from './development-draft'
 import { advanceWrittenDraft, writtenInput, writtenItem, type WrittenDraft } from './written-draft'
 import { advanceSelfReportDraft, selfReportInput, selfReportItem, type SelfReportDraft } from './self-report-draft'
 import { advanceLearningDraft, learningInput, learningItem, type LearningDraft } from './learning-draft'
@@ -38,8 +41,8 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
     const {attempt,access}=ctx,{enrollment,actorId}=access
     await assertTeacherEnrollmentNotErased(tx,enrollment.projectId,enrollment.studyId,enrollment.existingIdentityRef,key)
     const current=await deliveryFor(tx,ctx,request.moduleId,provider)
-    const {fixed,storyboard,dynamic,learning,selfReport,written}=current.slot
-    const definition=fixed?.definition??storyboard?.definition??dynamic?.definition??learning?.definition??selfReport?.definition??written?.definition
+    const {fixed,storyboard,dynamic,learning,selfReport,written,development}=current.slot
+    const definition=fixed?.definition??storyboard?.definition??dynamic?.definition??learning?.definition??selfReport?.definition??written?.definition??development?.native.definition
     if (!definition) return conflict('NATIVE_DELIVERY_PENDING','此模块的正式投放尚未接通')
     if (op==='save') {
       if (!current.child) return conflict('NATIVE_NOT_STARTED','请先完成模块的开始确认')
@@ -47,7 +50,7 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
     }
     if (op==='save' && (fixed?.source.scenario==='A' || learning || selfReport?.moduleId==='A-REFLECTION') && z.object({status:z.literal('TIMEOUT')}).safeParse(body).success)
       throw new StudyCommandError(422,'ONLINE_TIMEOUT_NOT_SUPPORTED','在线作答可暂停恢复，不能写入超时答案')
-    const command=op==='start'?{kind:'start' as const,input:ackInput.parse(body)}:written?
+    const command=op==='start'?{kind:'start' as const,input:ackInput.parse(body)}:development?{kind:'development' as const,input:developmentInput.parse(body)}:written?
       {kind:'written' as const,input:writtenInput.parse(body)}:selfReport?
       {kind:'selfReport' as const,input:selfReportInput.parse(body)}:learning?
       {kind:'learning' as const,input:learningInput.parse(body)}:dynamic?
@@ -84,7 +87,8 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
         const id=randomUUID()
         const identity={childId:id,definitionHash:s.definitionHash,epoch:attempt.attemptEpoch,acknowledgedAt:at,entryResponse:'ACKNOWLEDGED' as const}
         const initial={...identity,index:0,items:{}}
-        const draft:TeacherNativeDraft|StoryboardDraft|DynamicDraft|LearningDraft|SelfReportDraft|WrittenDraft=written?
+        const draft:TeacherNativeDraft|StoryboardDraft|DynamicDraft|LearningDraft|SelfReportDraft|WrittenDraft|DevelopmentDraft=development?
+          {...identity,version:8,moduleId:development.caseId,assignment:z.object({development:developmentAssignment}).parse(attempt.windowSnapshot).development,records:[],pending:null}:written?
           {...identity,version:6,moduleId:written.moduleId,steps:[],pending:null}:selfReport?
           (selfReport.moduleId==='C-RESOURCES'?{...initial,version:7,moduleId:'C-RESOURCES'}:
             {...initial,version:5,moduleId:'A-REFLECTION',selectedTopics:[],topicsPresentedAt:null,topicsConfirmedAt:null}):learning?{...identity,version:4,moduleId:'A-LEARNING',steps:[],pending:null}:
@@ -108,7 +112,12 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
       const savedAt=clock.at.toISOString()
       if (draft.version===1 && fixed?.source.scenario!=='B' && draft.history.length>=4096) return conflict('NATIVE_EVENT_LIMIT','本次原生作答已达到事件记录上限')
       let nextNode:string
-      if (command.kind==='written' && written && draft.version===6) {
+      if (command.kind==='development' && development && draft.version===8) {
+        const observing=draft.assignment.wave==='T2' && (command.input.action==='PRESENTED' || command.input.action==='REPORT_DISPLAY_FAILURE')
+        const priorEnd=observing?await priorEndAtPresentation(tx,attempt,development):undefined
+        advanceDevelopment(development,draft,command.input,savedAt,priorEnd)
+        nextNode=developmentItem(development,draft).itemId
+      } else if (command.kind==='written' && written && draft.version===6) {
         advanceWrittenDraft(written,draft,command.input,savedAt)
         nextNode=writtenItem(written,draft).itemId
       } else if (command.kind==='selfReport' && selfReport && (draft.version===5 || draft.version===7)) {

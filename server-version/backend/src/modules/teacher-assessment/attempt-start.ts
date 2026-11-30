@@ -1,3 +1,5 @@
+import { checkDevelopmentSources, createDevelopmentAppointment, lessonId } from './development-appointment'
+import type { DeliveryProvider } from './attempt-delivery'
 import { encryptField, decryptField } from '../../utils/encryption'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
@@ -67,30 +69,34 @@ export async function resumeWindowOpen(tx:Prisma.TransactionClient,access:Access
 }
 
 export async function allowTeacherResume(tx:Prisma.TransactionClient,access:Access,attempt:TeacherAttempt) {
+  await checkDevelopmentSources(tx,attempt)
   if (attempt.manifestId!==access.manifest.id) return conflict('MANIFEST_CONFLICT','作答与原发布清单不一致')
   if (attempt.state==='INVALIDATED') return conflict('ATTEMPT_INVALIDATED','本次作答已被技术作废，请联系研究负责人')
   if (!await resumeWindowOpen(tx,access,attempt)) return conflict('RESUME_WINDOW_CLOSED','本次作答已超过原恢复期限')
 }
 
-export async function startTeacherAttempt(db:PrismaClient,request:ActorProof & {enrollmentId:string;key:string},body:unknown) {
+export async function startTeacherAttempt(db:PrismaClient,request:ActorProof & {enrollmentId:string;key:string},body:unknown,
+  appointment?:{caseId:string;provider:DeliveryProvider}) {
   if (!commandInput.safeParse(request).success) return denyAttempt()
   const input=startInput.parse(body), enrollmentId=request.enrollmentId.toLowerCase(),key=request.key.toLowerCase()
+  const sessionKey=appointment?lessonId.parse(appointment.caseId):'CORE'
+  if (appointment && !['T1','T2'].includes(input.wave)) throw new StudyCommandError(422,'INVALID_WAVE','请选择 T1 或 T2 学习预约')
   return db.$transaction(async tx=>{
     const access=await participantAttemptAccess(tx,enrollmentId,request)
     const {enrollment,actorId,manifest}=access
     await assertTeacherEnrollmentNotErased(tx,enrollment.projectId,enrollment.studyId,enrollment.existingIdentityRef,key)
-    const requestHash=canonicalHash({operation:'startOrResume',enrollmentId,input})
+    const requestHash=canonicalHash({operation:'startOrResume',enrollmentId,input,...(appointment?{caseId:sessionKey}:{})})
     const previous=await tx.teacherStudyCommand.findUnique({where:{actorId_idempotencyKey:{actorId,idempotencyKey:key}}})
     if (previous && previous.requestHash!==requestHash) return conflict('IDEMPOTENCY_CONFLICT','请求键已用于其他操作')
     // Epochs beyond 1 require an explicit, separately authorized retest. A retry never opens a new epoch.
-    let attempt=await tx.teacherAttempt.findUnique({where:{enrollmentId_wave_attemptEpoch:{enrollmentId,wave:input.wave,attemptEpoch:1}}})
+    let attempt=await tx.teacherAttempt.findUnique({where:{enrollmentId_wave_attemptEpoch_sessionKey:{enrollmentId,wave:input.wave,attemptEpoch:1,sessionKey}}})
     if (previous && (!attempt || z.object({data:z.object({attemptId:z.uuid()})}).parse(previous.result).data.attemptId!==attempt.id))
       return conflict('ATTEMPT_UNAVAILABLE','原作答记录不可用，请联系研究负责人')
     if (attempt) {
       await allowTeacherResume(tx,access,attempt)
       if (!previous && attempt.state==='PAUSED') attempt=await tx.teacherAttempt.update({where:{id:attempt.id,revision:attempt.revision,state:'PAUSED'},
         data:{state:'IN_PROGRESS',revision:{increment:1}}})
-    } else attempt=await createAttempt(tx,access,input.wave)
+    } else attempt=appointment?await createDevelopmentAppointment(tx,access,input.wave,sessionKey,appointment.provider):await createAttempt(tx,access,input.wave)
     const publicManifest=participantManifest(attemptManifest.parse(manifest.payload),attempt.moduleOrder)
     const result={revision:attempt.revision,data:{attemptId:attempt.id,attemptEpoch:attempt.attemptEpoch,revision:attempt.revision,
       manifest:publicManifest,modules:await teacherModuleStates(tx,attempt,enrollment.participantPseudonym,publicManifest,attempt.state==='IN_PROGRESS'),formId:attempt.formId,wave:attempt.wave}}

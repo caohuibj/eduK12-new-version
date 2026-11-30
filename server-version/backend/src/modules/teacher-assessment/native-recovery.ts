@@ -2,6 +2,7 @@ import type { SituationalResponse } from '../situational/situation-scoring'
 import type { deliveryFor } from './attempt-delivery'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { teacherNativeDigest } from './native-host'
+import { developmentEvidence } from './development-draft'
 import { writtenProgress } from './written-draft'
 import { selfReportEvidence } from './self-report-draft'
 import { learningProgress } from './learning-draft'
@@ -15,8 +16,17 @@ const values = (rows: SituationalResponse[]) => rows.map(({sceneKey,channelKey,r
 
 // The authenticated participant can finish after losing browser state. Only confirmed raw responses are recoverable.
 export function teacherDraftForRecovery(current:Awaited<ReturnType<typeof deliveryFor>>,child:TeacherNativeChild) {
-  const {draft,boardDraft,pathDraft,lessonDraft,selfReportDraft,writtenDraft,item,currentNodeKey,slot}=current
+  const {draft,boardDraft,pathDraft,lessonDraft,selfReportDraft,writtenDraft,developmentDraft,item,currentNodeKey,slot}=current
   const base={nativeAttemptId:child.id,nativeDraftRevision:child.teacherDraftRevision,currentNodeKey,currentStage:item.currentStage}
+  if (developmentDraft && slot.development) {
+    const p=developmentDraft.pending
+    const stage=slot.development.currentStage(developmentDraft.assignment,developmentDraft.records.map(r=>r.receipt))
+    return {...base,presented:Boolean(p?.presentedAt && !p.failure && (!p.currentCard || p.cardPresented)),text:p?.text??'',
+      ...(stage?.kind==='RESTUDY_PLAN'?{condition:stage.condition,
+        allocation:stage.assigned??p?.allocation??stage.cards.map(()=>0)}:{}),
+      currentCard:p?.currentCard??null,displayFailureRef:p?.failure?.eventRef??null,
+      ...(item.currentStage==='END'?{confirmedResponses:values(developmentEvidence(slot.development,developmentDraft).responses)}:{})}
+  }
   if (writtenDraft && slot.written) {
     const p=writtenDraft.pending
     return {...base,presented:Boolean(p?.presentedAt && !p.needsRedisplay),fields:p?.fields??{},needsRedisplay:p?.needsRedisplay??false,

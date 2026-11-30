@@ -2231,6 +2231,7 @@ model SituationalAttempt {
   compositeItem   CompositeAssessmentItem? @relation("CompositeSituationalAttempts", fields: [compositeItemId], references: [id], onDelete: Restrict)
   teacherModuleReceipts TeacherModuleReceipt[]
   rawSubmission SituationalRawSubmission?
+  delayedTeacherAppointments TeacherAttempt[] @relation("TeacherLessonStart")
   teacherAttempt TeacherAttempt? @relation(fields:[teacherAttemptId],references:[id],onDelete:Cascade,onUpdate:Restrict)
   surveyAttempt SurveyWaveAttempt? @relation("SurveySituationalAttempts", fields: [surveyAttemptId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   surveyPublication SurveyPublication? @relation("SurveySituationalPublication", fields: [surveyPublicationId], references: [id], onDelete: Restrict, onUpdate: NoAction)
@@ -3274,7 +3275,15 @@ model TeacherAttempt {
   nativeChildren  SituationalAttempt[]
   moduleReceipts  TeacherModuleReceipt[]
   reportJob       TeacherReportJob?
-  @@unique([enrollmentId,wave,attemptEpoch])
+  sessionKey      String @default("CORE") @map("session_key")
+  coreAttemptId   String? @map("core_attempt_id") @db.Uuid
+  t1NativeId      String? @map("t1_native_id")
+  coreAttempt     TeacherAttempt? @relation("TeacherLessonCore",fields:[coreAttemptId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  appointments    TeacherAttempt[] @relation("TeacherLessonCore")
+  t1Native        SituationalAttempt? @relation("TeacherLessonStart",fields:[t1NativeId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  @@unique([enrollmentId,wave,attemptEpoch,sessionKey],map:"teacher_attempt_session_identity")
+  @@index([coreAttemptId],map:"teacher_attempt_core_ref")
+  @@index([t1NativeId],map:"teacher_attempt_t1_native_ref")
   @@map("teacher_attempts")
 }
 

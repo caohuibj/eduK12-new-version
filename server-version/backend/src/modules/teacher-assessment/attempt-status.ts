@@ -1,4 +1,5 @@
 import type { PrismaClient } from '@prisma/client'
+import { checkDevelopmentSources } from './development-appointment'
 import { resumeWindowOpen } from './attempt-start'
 import { teacherModuleStates } from './native-host'
 import { attemptManifest, participantManifest } from './attempt-plan'
@@ -13,6 +14,7 @@ export async function readTeacherAttemptStatus(db:PrismaClient,attemptId:string,
       const access=await participantAttemptAccess(tx,ref.enrollmentId,actor.proof)
       const row=await tx.teacherAttempt.findUniqueOrThrow({where:{id:attemptId}})
       if (row.manifestId!==access.manifest.id) return denyAttempt()
+      await checkDevelopmentSources(tx,row)
       const visible=participantManifest(attemptManifest.parse(access.manifest.payload),row.moduleOrder)
       const allowLaunch=row.state==='IN_PROGRESS' && !row.submittedAt && await resumeWindowOpen(tx,access,row)
       const modules=await teacherModuleStates(tx,row,access.enrollment.participantPseudonym,visible,allowLaunch)
