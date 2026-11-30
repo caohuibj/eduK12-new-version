@@ -204,7 +204,7 @@ export function buildControlledMemorySpeedPresentation(task: ControlledMemorySpe
         boundary: caveat, metricHelp: labels,
       },
       professional: {
-        construct: procedure, procedure: '施测前冻结年龄、设备和表单材料。', interpretation: caveat, confounders: [timingCaveat],
+        construct: procedure, procedure: '施测前核对分龄协议、设备和固定表单，逐阶段记录呈现、回答及中断情况。', interpretation: caveat, confounders: [timingCaveat],
         configFields: [{ key: 'plannedCount', label: '计划正式试次数' }],
         metricNotes: Object.fromEntries(keys.map(key => [key, { definition: measures[key][0], readingHint: caveat }])),
       },
