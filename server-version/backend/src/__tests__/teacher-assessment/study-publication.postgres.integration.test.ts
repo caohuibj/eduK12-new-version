@@ -1097,7 +1097,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       const person=await enrollVisit(path)
       const started=await post('/enrollments/'+person.id+'/attempts',{wave:'SINGLE',resume:true},randomUUID(),person.headers)
       const attemptId=started.data.attemptId,writePath='/attempts/'+attemptId+'/evidence-artifacts'
-      const author=await staffAuthor(),first=await staffAuthor(),second=await staffAuthor()
+      const author=await staffAuthor(),first=await staffAuthor(),second=await staffAuthor(),third=await staffAuthor()
       const ratingIds:string[]=[],resultIds:string[]=[]
       const get=async(url:string,headers:Record<string,string>)=>{
         const res=await fetch(origin+url,{headers})
@@ -1159,6 +1159,10 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         await db.teacherArtifactRatingAssignment.create({data:seat1})
         await expect(db.teacherArtifactRatingAssignment.create({data:{...seat2,actorUserId:first.id}})).rejects.toThrow()
         await db.teacherArtifactRatingAssignment.create({data:seat2})
+        const judge={...base,id:randomUUID(),actorUserId:third.id,seat:'ADJUDICATOR'},judgePath='/ratings/'+judge.id+'/work'
+        await expect(db.teacherArtifactRatingAssignment.create({data:{...judge,actorUserId:first.id}})).rejects.toThrow()
+        await db.teacherArtifactRatingAssignment.create({data:judge})
+        expect((await get(judgePath,third.headers)).status).toBe(403)
         const inbox=await get('/rating-queue',first.headers)
         expect(inbox.status,inbox.error?.code).toBe(200)
         expect(inbox.data.items).toHaveLength(1)
@@ -1216,6 +1220,8 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         const sealed=await db.teacherArtifactRating.findUniqueOrThrow({where:{id:seat1.id}})
         expect(sealed.marksCipher.includes(summary)).toBe(false)
         await expect(db.teacherArtifactRating.update({where:{id:sealed.id},data:{revision:{increment:1}}})).rejects.toThrow()
+        expect((await get(judgePath,third.headers)).status).toBe(403)
+        expect((await save(judge.id,draftFor(secondScores),third.headers)).status).toBe(403)
         expect((await save(seat2.id,draftFor(secondScores),second.headers)).data.revision).toBe(2)
         const finishKey=randomUUID()
         const finished=await submit(seat2.id,2,second.headers,finishKey)
@@ -1229,6 +1235,28 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         expect(scored.facts.earned).toBe(itemId==='A-I01'?6:null)
         expect(scored.facts.adjudicationRequired).toBe(itemId==='A-T01')
         expect(scored.facts.meanAbsoluteDifference).toBe(itemId==='A-I01'?0:1)
+        const arbitration=await get(judgePath,third.headers)
+        if (phase==='ADJUDICATION_PENDING') {
+          expect(arbitration.status).toBe(200)
+          expect((await get('/rating-queue',third.headers)).data.items.map((r:{assignmentRole:string})=>r.assignmentRole)).toEqual(['ADJUDICATOR'])
+          const reasons=arbitration.data.independentReviews
+          expect(reasons.map((r:{dimensions:Record<string,{score:number}>})=>dimIds.map(d=>r.dimensions[d].score))).toEqual([firstScores,secondScores])
+          expect(reasons.every((r:{evidenceSummary:string})=>r.evidenceSummary===summary)).toBe(true)
+          for(const ref of [first.id,second.id,seat1.id,seat2.id,author.id,person.person.id,unit]) expect(JSON.stringify(reasons).includes(ref)).toBe(false)
+          expect((await get(work,first.headers)).data.independentReviews).toBeUndefined()
+          expect((await save(judge.id,draftFor(dimIds.map(()=>1)),second.headers)).status).toBe(403)
+          const ruling={...draftFor(dimIds.map(()=>1)),comment:'The independent adjudicator evaluated all dimensions against the sealed evidence.'}
+          expect((await save(judge.id,ruling,third.headers)).data.revision).toBe(2)
+          expect((await submit(judge.id,2,third.headers)).data).toEqual({ratingId:judge.id,revision:3,state:'FINAL'})
+          const final=await db.teacherArtifactRatingResult.findFirstOrThrow({where:{artifactId:id,state:'FINAL'}})
+          const result=decryptField<{inputs:unknown[];facts:{earned:number;final:number[];adjudicated:boolean}}>(final.factsCipher)
+          expect(result.inputs).toHaveLength(3)
+          expect(result.facts).toMatchObject({earned:4,final:[1,1,1,1],adjudicated:true})
+          ratingIds.push(judge.id);resultIds.push(final.id)
+        } else {
+          expect(arbitration.status).toBe(403)
+          expect((await save(judge.id,draftFor(firstScores),third.headers)).status).toBe(403)
+        }
         ratingIds.push(seat1.id,seat2.id)
         resultIds.push(...results.map(r=>r.id))
         if (itemId==='A-T01') {
@@ -1255,6 +1283,58 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(await db.teacherArtifactRating.count({where:{id:{in:ratingIds}}})).toBe(0)
       expect(await db.teacherArtifactRatingResult.count({where:{id:{in:resultIds}}})).toBe(0)
       expect((await get('/rating-queue',second.headers)).status).toBe(403)
+    } finally {release=undefined}
+  },90000)
+
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('serializes simultaneous rating submissions and distinguishes a justified zero from an empty interview',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'A'),delivery:loadPracticeCatalog(root,'A')}
+      const {path}=await activeTeacherStudy({...draft,scenario:'A',selectedModules:[...new Set([...release.publication.required,'A-INTERVIEW'])]})
+      const person=await enrollVisit(path),author=await staffAuthor(),reviewers=[await staffAuthor(),await staffAuthor()]
+      const visit=await post('/enrollments/'+person.id+'/attempts',{wave:'SINGLE',resume:true},randomUUID(),person.headers)
+      const attemptId=visit.data.attemptId
+      const from=new Date(Date.now()-86400000).toISOString(),until=new Date(Date.now()+86400000).toISOString()
+      for (const itemId of ['A-I02','A-I03']) {
+        const blank=itemId==='A-I02',unit=randomUUID(),material=release.delivery.humanMaterials!.find(m=>m.itemId===itemId)!
+        await db.teacherEvidenceAuthorAssignment.create({data:{id:randomUUID(),teacherAttemptId:attemptId,actorUserId:author.id,itemId,
+          sourceType:material.sourceType,observationUnitId:unit,seat:'HOST',contentHash:material.contentHash,authorityRef:'Synthetic host',validFrom:from,validUntil:until}})
+        const draft=await post('/attempts/'+attemptId+'/evidence-artifacts',{itemId,sourceType:material.sourceType,observationUnitId:unit,
+          observedAt:from,durationMinutes:10,expectedRevision:0,fields:[
+            {fieldId:'answerEvidence',text:blank?'':'Synthetic response lacks the target behavior.'},{fieldId:'probeEvidence',text:''},
+            {fieldId:'administrationNotes',text:'Synthetic note outside the scorable response.'}]},randomUUID(),author.headers)
+        const artifactId=draft.data.artifactId
+        const sealed=await post('/evidence-artifacts/'+artifactId+'/seal',{expectedRevision:1,faithfulAndDeidentified:true},randomUUID(),author.headers)
+        expect(sealed.status).toBe(200)
+        const seats=[randomUUID(),randomUUID()]
+        for(const [i,id] of seats.entries()){
+          await db.teacherArtifactRatingAssignment.create({data:{id,artifactId,actorUserId:reviewers[i].id,seat:i===0?'FIRST':'SECOND',
+            authorityRef:'Synthetic rating assignment',sourceHash:sealed.data.sourceHash,validFrom:from,validUntil:until}})
+          const work=(await (await fetch(origin+'/ratings/'+id+'/work',{headers:reviewers[i].headers})).json()).data
+          const dimensions:string[]=work.material.rubric.map((d:{dimensionId:string})=>d.dimensionId)
+          const map=(v:number|string|null)=>Object.fromEntries(dimensions.map(d=>[d,v]))
+          const zero={dimensionScores:map(0),evidenceSpans:[],comment:'ABSENT_EVIDENCE: The synthetic response lacks the specified behavior.',
+            revision:1,responseSnapshotHash:work.item.responseSnapshotHash}
+          const save=(body:unknown)=>post('/ratings/'+id+'/draft',body,randomUUID(),reviewers[i].headers,'PUT')
+          if(blank) {
+            expect((await save(zero)).status).toBe(422)
+            expect((await save({...zero,dimensionScores:map(null),dimensionNullReasons:map('TECHNICAL_FAILURE'),comment:'Synthetic explanation of missing evidence.'})).status).toBe(422)
+            expect((await save({...zero,dimensionScores:map(null),dimensionNullReasons:map('NO_RESPONSE'),comment:'No scorable response was recorded for this interview.'})).status).toBe(200)
+          } else {
+            expect((await save({...zero,comment:'An unsupported numeric zero.'})).status).toBe(422)
+            expect((await save(zero)).status).toBe(200)
+          }
+        }
+        const completed=await Promise.all(seats.map((id,i)=>post('/ratings/'+id+'/submit',{expectedRevision:2},randomUUID(),reviewers[i].headers)))
+        expect(completed.map(r=>r.status)).toEqual([200,200])
+        expect(completed.map(r=>r.data.state).sort()).toEqual(blank?['RATING_PENDING','RATING_PENDING']:['FINAL','RATING_PENDING'])
+        const snapshots=await db.teacherArtifactRatingResult.findMany({where:{artifactId},orderBy:{computedAt:'asc'}})
+        expect(snapshots).toHaveLength(2)
+        const {decryptField}=await import('../../utils/encryption')
+        const last=decryptField<{inputs:unknown[];facts:{earned:number|null;observedMax:number|null;reason:string|null}}>(snapshots[1].factsCipher)
+        expect(last.inputs).toHaveLength(2)
+        expect(last.facts).toMatchObject(blank?{earned:null,observedMax:null,reason:'INSUFFICIENT_RATING'}:{earned:0,observedMax:9,reason:null})
+      }
     } finally {release=undefined}
   },90000)
 

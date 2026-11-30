@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto'
-import type { PrismaClient, TeacherArtifactRating } from '@prisma/client'
+import type { PrismaClient } from '@prisma/client'
 import { z } from 'zod'
 import { encryptField } from '../../utils/encryption'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { lockArtifactRatingSlot, type RatingAccount } from './artifact-rating-queue'
-import { protectRatingMarks, ratingDraft, readRatingMarks, reviseRatingMarks } from './artifact-rating-marks'
+import { protectRatingMarks, ratingDraft, readRatingMarks, reviseRatingMarks, submittedArtifactRatings, submittedSeat } from './artifact-rating-marks'
 import type { DeliveryProvider } from './attempt-delivery'
 import { resolveTeacherRatings, type TeacherRatingSeat } from './rating'
 import { StudyCommandError } from './study-service'
@@ -14,13 +14,6 @@ const submitSchema=z.object({expectedRevision:z.number().int().positive()}).stri
 const received=z.object({revision:z.number().int().positive(),data:z.object({ratingId:z.uuid(),revision:z.number().int().positive(),
   state:z.enum(['DRAFT','RATING_PENDING','ADJUDICATION_PENDING','FINAL'])}).strict()}).strict()
 const conflict=(code:string,message:string):never=>{throw new StudyCommandError(409,code,message)}
-type ReviewRow=TeacherArtifactRating & {assignment:{seat:string;actorUserId:string}}
-
-function submittedSeat(row:ReviewRow):TeacherRatingSeat {
-  return {raterId:row.assignmentId,role:z.enum(['FIRST','SECOND','ADJUDICATOR']).parse(row.assignment.seat),state:'SUBMITTED',
-    responseSnapshotHash:row.responseSnapshotHash,rubricVersion:z.literal('1.0.0').parse(row.rubricVersion),...readRatingMarks(row,row.responseSnapshotHash)}
-}
-
 export async function writeArtifactRating(db:PrismaClient,account:RatingAccount,ratingId:string,operation:'draft'|'submit',
     raw:unknown,keyValue:unknown,provider:DeliveryProvider,matchRevision?:number) {
   const key=z.uuid().parse(keyValue).toLowerCase()
@@ -57,8 +50,7 @@ export async function writeArtifactRating(db:PrismaClient,account:RatingAccount,
         responseSnapshotHash:work.responseSnapshotHash,rubricVersion:work.rubricVersion,marksCipher}})
     }else{
       if(!row) throw new StudyCommandError(422,'INVALID_INPUT','请先填写量规再提交')
-      const submitted=await tx.teacherArtifactRating.findMany({where:{assignment:{artifactId},state:'SUBMITTED',successor:null},
-        include:{assignment:{select:{seat:true,actorUserId:true}}},orderBy:{id:'asc'}})
+      const submitted=await submittedArtifactRatings(tx,artifactId)
       // Once an independent submission exists, replacing that seat is a supervised revision.
       if(submitted.some(r=>r.assignment.seat===item.assignmentRole || r.assignment.actorUserId===account.userId)){
         return conflict('RATING_CONFLICT','该席位已有冻结评分')

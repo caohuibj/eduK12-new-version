@@ -1,7 +1,7 @@
-import type { TeacherArtifactRating } from '@prisma/client'
+import type { Prisma, TeacherArtifactRating } from '@prisma/client'
 import { z } from 'zod'
 import { decryptField, encryptField } from '../../utils/encryption'
-import { teacherRatingMark, teacherRatingSpan, validateTeacherMark, type TeacherMark, type bindTeacherRatingWork } from './rating'
+import { teacherRatingMark, teacherRatingSpan, validateTeacherMark, type TeacherMark, type TeacherRatingSeat, type bindTeacherRatingWork } from './rating'
 import { StudyCommandError } from './study-service'
 
 const key=z.string().min(1)
@@ -23,6 +23,16 @@ export function readRatingMarks(row:TeacherArtifactRating|null,responseSnapshotH
   if (data.ratingId!==row.id || data.assignmentId!==row.assignmentId || row.responseSnapshotHash!==responseSnapshotHash ||
       data.responseSnapshotHash!==responseSnapshotHash) throw new StudyCommandError(409,'EVIDENCE_CONFLICT','评分草稿未对应本次冻结作品')
   return {dimensions:data.dimensions,evidenceSummary:data.evidenceSummary}
+}
+
+export async function submittedArtifactRatings(tx:Prisma.TransactionClient,artifactId:string) {
+  return tx.teacherArtifactRating.findMany({where:{assignment:{artifactId},state:'SUBMITTED',successor:null},
+    include:{assignment:{select:{seat:true,actorUserId:true}}},orderBy:{id:'asc'}})
+}
+
+export function submittedSeat(row:Awaited<ReturnType<typeof submittedArtifactRatings>>[number]):TeacherRatingSeat {
+  return {raterId:row.assignmentId,role:z.enum(['FIRST','SECOND','ADJUDICATOR']).parse(row.assignment.seat),state:'SUBMITTED',
+    responseSnapshotHash:row.responseSnapshotHash,rubricVersion:z.literal('1.0.0').parse(row.rubricVersion),...readRatingMarks(row,row.responseSnapshotHash)}
 }
 
 export function protectRatingMarks(ratingId:string,assignmentId:string,responseSnapshotHash:string,value:Marks) {

@@ -6,15 +6,15 @@ import { denyAttempt, loadLockedTeacherEnrollment, verifyAttemptExpiry } from '.
 import type { DeliveryProvider } from './attempt-delivery'
 import { attemptManifest } from './attempt-plan'
 import { evidenceResult } from './evidence-record'
-import { readRatingMarks } from './artifact-rating-marks'
+import { readRatingMarks, submittedArtifactRatings, submittedSeat } from './artifact-rating-marks'
 import { observationPayload } from './observation-artifact'
-import { bindTeacherRatingWork } from './rating'
+import { bindTeacherRatingWork, resolveTeacherRatings, type TeacherRatingSeat } from './rating'
 import { StudyCommandError } from './study-service'
 import { withdrawalKey } from './withdrawal-index'
 
 export type RatingAccount = {userId:string;tokenVersion:number;projectId?:string}
 type Tx = Prisma.TransactionClient
-const role = z.enum(['FIRST','SECOND'])
+const role = z.enum(['FIRST','SECOND','ADJUDICATOR'])
 const allowedFields:Record<string,readonly string[]> = {
   INTERVIEW_LOG:['answerEvidence','probeEvidence'],
   MICROTEACH_LOG:['preparationEvidence','teachingObservation','learnerScriptResponses','revisionEvidence'],
@@ -76,6 +76,13 @@ export async function lockArtifactRatingSlot(tx:Tx,account:RatingAccount,ratingI
   const work = bindTeacherRatingWork({workRef:artifact.id,itemId:artifact.itemId,scenario:'A',rubricVersion:'1.0.0',
     rubricHash:canonicalHash(projection.rubric),dimensions:projection.rubric.map(d=>({dimensionId:d.dimensionId,
       allowedNullReasons:['NO_RESPONSE','TECHNICAL_FAILURE','NO_OPPORTUNITY','INSUFFICIENT_EVIDENCE']})),sources:[source]})
+  let independentReviews:Pick<TeacherRatingSeat,'dimensions'|'evidenceSummary'>[]|undefined
+  if (seat==='ADJUDICATOR') {
+    const originals=(await submittedArtifactRatings(tx,artifact.id)).filter(r=>r.assignment.seat!=='ADJUDICATOR').map(submittedSeat)
+    if (resolveTeacherRatings(work,originals).state!=='ADJUDICATION_PENDING') return denyAttempt()
+    // Only the independent reviewers' frozen reasons and supporting quotes are available to the third reviewer.
+    independentReviews=originals.sort((a,b)=>a.role.localeCompare(b.role)).map(({dimensions,evidenceSummary})=>({dimensions,evidenceSummary}))
+  }
   const item = {ratingId:grant.id,itemId:artifact.itemId,taskTitle:artifact.sourceType==='INTERVIEW_LOG'?'结构化面试':'微格教学',
     rubricVersion:work.rubricVersion,responseSnapshotHash:work.responseSnapshotHash,evidenceSourceRefs:[artifact.id],assignmentRole:seat}
   const verify=async()=>{
@@ -87,16 +94,16 @@ export async function lockArtifactRatingSlot(tx:Tx,account:RatingAccount,ratingI
   }
   await verify()
   const evidence = {...original,data:{...original.data,fields:payload.fields.filter(f=>Object.prototype.hasOwnProperty.call(fields,f.fieldId))}}
-  return {item,material:projection,sources:work.sources,evidence,work,verify,secret,studyId:attempt.studyId}
+  return {item,material:projection,sources:work.sources,evidence,work,verify,secret,studyId:attempt.studyId,independentReviews}
 }
 
 export async function readArtifactRatingWork(db:PrismaClient,account:RatingAccount,ratingId:string,provider:DeliveryProvider) {
   return db.$transaction(async tx=>{
-    const {item,material,sources,work,verify}=await lockArtifactRatingSlot(tx,account,ratingId,provider)
+    const {item,material,sources,work,verify,independentReviews}=await lockArtifactRatingSlot(tx,account,ratingId,provider)
     const row=await tx.teacherArtifactRating.findUnique({where:{id:ratingId}})
     const ownRating={state:row?.state??'DRAFT',...readRatingMarks(row,work.responseSnapshotHash)}
     await verify()
-    return {revision:row?.revision??1,data:{item,material,sources,ownRating}}
+    return {revision:row?.revision??1,data:{item,material,sources,ownRating,...(independentReviews?{independentReviews}:{})}}
   })
 }
 
