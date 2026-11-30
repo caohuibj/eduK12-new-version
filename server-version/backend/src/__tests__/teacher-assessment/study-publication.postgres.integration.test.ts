@@ -1123,16 +1123,28 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         await expect(db.teacherArtifactRatingAssignment.create({data:{...seat1,sourceHash:'f'.repeat(64)}})).rejects.toThrow()
         if (itemId==='A-I01') {
           const hostFirst={...seat1,id:randomUUID(),actorUserId:author.id}
-          let assigning:Promise<unknown>|undefined
+          const issuer=new PrismaClient({datasources:{db:{url:fixtureOwner??url}}})
           try {
-            await db.$transaction(async tx=>{
-              const [blocker]=await tx.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid FROM survey_participants WHERE id=${person.person.id} FOR UPDATE`
-              assigning=db.teacherArtifactRatingAssignment.create({data:hostFirst}).then(r=>r)
-              await waitForWaiter(tx,blocker.pid)
-              // Withdrawal can still lock the leaf while provisioning is waiting for the teacher.
-              await tx.$queryRaw`SELECT id FROM teacher_evidence_artifacts WHERE id=${id}::uuid FOR UPDATE NOWAIT`
+            await issuer.$transaction(async issuing=>{
+              const [writer]=await issuing.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid`
+              let assigning:Promise<unknown>|undefined
+              try {
+                await db.$transaction(async tx=>{
+                  const [blocker]=await tx.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid FROM survey_participants WHERE id=${person.person.id} FOR UPDATE`
+                  assigning=issuing.teacherArtifactRatingAssignment.create({data:hostFirst}).then(r=>r)
+                  // Poll the already-connected provisioning backend directly. A new backend can be absent from a cached pg_stat_activity snapshot.
+                  let waiting=false
+                  for(let i=0;i<100 && !waiting;i++){
+                    const [state]=await tx.$queryRaw<{waiting:boolean}[]>`SELECT ${blocker.pid}::int=ANY(pg_blocking_pids(${writer.pid}::int)) AS waiting`
+                    waiting=state.waiting
+                    if(!waiting) await new Promise(resolve=>setTimeout(resolve,10))
+                  }
+                  expect(waiting).toBe(true)
+                  await tx.$queryRaw`SELECT id FROM teacher_evidence_artifacts WHERE id=${id}::uuid FOR UPDATE NOWAIT`
+                })
+              } finally {if(assigning) await assigning}
             })
-          } finally {if(assigning) await assigning}
+          } finally {await issuer.$disconnect()}
           const hostWork=await get('/ratings/'+hostFirst.id+'/work',author.headers)
           expect(hostWork.status).toBe(200)
           expect(Object.keys(hostWork.data.sources[0].fields)).not.toContain('administrationNotes')
