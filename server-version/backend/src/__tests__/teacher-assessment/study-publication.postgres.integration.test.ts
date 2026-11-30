@@ -999,6 +999,9 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       const full={...payload,fields,expectedRevision:1}
       expect((await post(endpoint,{...full,fields:[...fields,fields[0]]},randomUUID(),actor.headers)).status).toBe(422)
       expect((await post(endpoint,{...full,fields:fields.map(f=>f.fieldId===dimensions[1]+'.proposedAnchor'?{...f,text:'0'}:f)},randomUUID(),actor.headers)).status).toBe(422)
+      const planned=await post(endpoint,{...full,observationUnitId:randomUUID(),observedAt:date(-1),expectedRevision:0},randomUUID(),actor.headers)
+      expect(planned.status).toBe(201)
+      expect((await post('/evidence-artifacts/'+planned.data.artifactId+'/seal',{expectedRevision:1,faithfulAndDeidentified:true},randomUUID(),actor.headers)).status).toBe(422)
       const updated=await post(endpoint,full,randomUUID(),actor.headers)
       expect(updated.data).toMatchObject({state:'DRAFT',revision:2,fields})
       expect(updated.data.sourceHash).not.toBe(first.sourceHash)
@@ -1013,6 +1016,10 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(stored.payloadCipher).not.toContain('Synthetic')
       const audit=await db.teacherStudyCommand.findUniqueOrThrow({where:{actorId_idempotencyKey:{actorId:stored.authorRef,idempotencyKey:key}}})
       expect(JSON.stringify(audit.result)).not.toContain('Synthetic')
+      const {canonicalHash}=await import('../../modules/assessment-runtime/canonical')
+      expect(stored.sourceHash).not.toBe(canonicalHash({artifactId:stored.id,attemptId,itemId:stored.itemId,sourceType:stored.sourceType,
+        observationUnitId,authorRef:stored.authorRef,contentHash:stored.contentHash,payload:{observedAt:full.observedAt,durationMinutes:24,fields}}))
+      expect(audit.requestHash).not.toBe(canonicalHash({operation:'create',target:{attemptId},input:payload}))
       await expect(db.teacherEvidenceArtifact.update({where:{id:first.artifactId},data:{revision:4}})).rejects.toThrow()
       expect(await db.teacherModuleReceipt.count({where:{teacherAttemptId:attemptId}})).toBe(0)
       expect((await db.teacherReportJob.findUniqueOrThrow({where:{id:parent.data.reportJobId}})).snapshotHash).toBe(snapshot.snapshotHash)

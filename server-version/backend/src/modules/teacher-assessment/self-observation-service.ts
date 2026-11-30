@@ -5,7 +5,7 @@ import { decryptField, encryptField } from '../../utils/encryption'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { loadAttempt, type DeliveryProvider } from './attempt-delivery'
 import { actorProof, denyAttempt, verifyAttemptExpiry, type ActorProof } from './attempt-access'
-import { assertTeacherEnrollmentNotErased } from './withdrawal-index'
+import { assertTeacherEnrollmentNotErased, fingerprint, withdrawalKey } from './withdrawal-index'
 import { evidenceCreate, evidenceSeal, observationPayload, validateObservationFields, type ObservationPayload } from './observation-artifact'
 import { StudyCommandError } from './study-service'
 
@@ -13,13 +13,13 @@ type Target = { attemptId: string; artifactId?: never } | { artifactId: string; 
 type Operation = 'create' | 'read' | 'seal' | 'form'
 const conflict = (code: string, message: string): never => { throw new StudyCommandError(409, code, message) }
 
-function sourceHash(row: Pick<TeacherEvidenceArtifact,'id'|'teacherAttemptId'|'itemId'|'sourceType'|'observationUnitId'|'authorRef'|'contentHash'>, payload: ObservationPayload) {
-  return canonicalHash({ artifactId: row.id, attemptId: row.teacherAttemptId, itemId: row.itemId, sourceType: row.sourceType,
-    observationUnitId: row.observationUnitId, authorRef: row.authorRef, contentHash: row.contentHash, payload })
+function sourceHash(secret: Buffer, row: Pick<TeacherEvidenceArtifact,'id'|'teacherAttemptId'|'itemId'|'sourceType'|'observationUnitId'|'authorRef'|'contentHash'>, payload: ObservationPayload) {
+  return fingerprint(secret, 'teacher-observation-source-v1', canonicalHash({ artifactId: row.id, attemptId: row.teacherAttemptId, itemId: row.itemId, sourceType: row.sourceType,
+    observationUnitId: row.observationUnitId, authorRef: row.authorRef, contentHash: row.contentHash, payload }))
 }
 
-function resultFor(row: TeacherEvidenceArtifact, payload: ObservationPayload) {
-  if (row.sourceHash !== sourceHash(row, payload)) return conflict('EVIDENCE_CONFLICT','观察记录未通过原文核对')
+function resultFor(secret: Buffer, row: TeacherEvidenceArtifact, payload: ObservationPayload) {
+  if (row.sourceHash !== sourceHash(secret, row, payload)) return conflict('EVIDENCE_CONFLICT','观察记录未通过原文核对')
   return { revision: row.revision, data: { artifactId: row.id, itemId: row.itemId, sourceType: row.sourceType,
     observationUnitId: row.observationUnitId, revision: row.revision, state: row.state, sourceHash: row.sourceHash, fields: payload.fields } }
 }
@@ -65,6 +65,7 @@ export async function selfObservationCommand(db: PrismaClient, target: Target, p
       sourceType: material.sourceType, observationUnitId, contentHash: material.contentHash }
     const projection = material.project(actorId, slot, { ...slot, actorId, role: 'PARTICIPANT' })
     if (!('rubric' in projection) || !('opportunityStatuses' in projection)) return denyAttempt()
+    const secret = await withdrawalKey(tx, enrollment.projectId)
     const dimensionIds = projection.rubric.map(d => d.dimensionId)
     if (operation === 'form') {
       const own = await tx.teacherEvidenceArtifact.findMany({
@@ -74,7 +75,7 @@ export async function selfObservationCommand(db: PrismaClient, target: Target, p
       const observations = own.slice(0,20).map(artifact=>{
         if (artifact.contentHash !== material.contentHash) return conflict('EVIDENCE_CONFLICT','记录量规发生变化')
         const recorded = observationPayload.parse(decryptField(artifact.payloadCipher))
-        resultFor(artifact,recorded)
+        resultFor(secret,artifact,recorded)
         return {artifactId:artifact.id,observationUnitId:artifact.observationUnitId,state:artifact.state,revision:artifact.revision,
           observedAt:recorded.observedAt,durationMinutes:recorded.durationMinutes}
       })
@@ -87,12 +88,12 @@ export async function selfObservationCommand(db: PrismaClient, target: Target, p
         }})),observations,nextCursor:own.length>20?own[19].id:null}}
     }
     if (operation === 'read') {
-      const result = resultFor(row!, observationPayload.parse(decryptField(row!.payloadCipher)))
+      const result = resultFor(secret,row!, observationPayload.parse(decryptField(row!.payloadCipher)))
       await verifyAttemptExpiry(tx, access)
       return result
     }
     await assertTeacherEnrollmentNotErased(tx, enrollment.projectId, enrollment.studyId, enrollment.existingIdentityRef, key!)
-    const requestHash = canonicalHash({ operation: 'self-observation-' + operation, target, input: input ?? seal })
+    const requestHash = fingerprint(secret, 'teacher-observation-command-v1', canonicalHash({operation, target, input: input ?? seal}))
     const prior = await tx.teacherStudyCommand.findUnique({ where: { actorId_idempotencyKey: { actorId, idempotencyKey: key! } } })
     if (prior) {
       if (prior.studyId !== attempt.studyId || prior.requestHash !== requestHash) return conflict('IDEMPOTENCY_CONFLICT','请求键已用于其他操作')
@@ -107,16 +108,28 @@ export async function selfObservationCommand(db: PrismaClient, target: Target, p
     const payload = input ? observationPayload.parse({ observedAt: input.observedAt, durationMinutes: input.durationMinutes, fields: input.fields }) :
       observationPayload.parse(decryptField(row!.payloadCipher))
     validateObservationFields(payload, dimensionIds, Boolean(seal))
-    const hash = sourceHash(identity, payload)
+    const hash = sourceHash(secret, identity, payload)
     if (seal && row?.sourceHash !== hash) return conflict('EVIDENCE_CONFLICT','观察记录未通过原文核对')
     let saved: TeacherEvidenceArtifact
     if (!row) {
       saved = await tx.teacherEvidenceArtifact.create({ data: { ...identity, sourceHash: hash, payloadCipher: encryptField(payload), state:'DRAFT', revision:1 } })
     } else {
-      const data = seal ? { state:'SEALED', sealedAt:new Date() } : { sourceHash:hash, payloadCipher:encryptField(payload) }
+      let data: {state:'SEALED';sealedAt:Date} | {sourceHash:string;payloadCipher:string}
+      if (seal) {
+        // Keep the original offset and text in the encrypted record; compare the instant against a single database clock reading.
+        const millis = Date.parse(payload.observedAt)
+        const subMillis = payload.observedAt.match(/\.(\d+)/)?.[1].slice(3) ?? ''
+        const micros = Number(subMillis.slice(0,3).padEnd(3,'0')) + (/[1-9]/.test(subMillis.slice(3)) ? 1 : 0)
+        const [clock] = await tx.$queryRaw<{at:Date;elapsed:boolean}[]>`SELECT t AS at,
+          extract(epoch FROM t)*1000000 >= ${millis}::bigint*1000 + ${micros}::int AS elapsed FROM clock_timestamp() AS t`
+        if (!clock.elapsed) throw new StudyCommandError(422,'INVALID_INPUT','尚未发生的课堂观察不能封存')
+        data = {state:'SEALED',sealedAt:clock.at}
+      } else {
+        data = {sourceHash:hash,payloadCipher:encryptField(payload)}
+      }
       saved = await tx.teacherEvidenceArtifact.update({ where:{id:row.id,revision:row.revision,state:'DRAFT'}, data:{...data,revision:{increment:1}} })
     }
-    const result = resultFor(saved, payload)
+    const result = resultFor(secret, saved, payload)
     await tx.teacherStudyCommand.create({ data:{id:randomUUID(),actorId,idempotencyKey:key!,studyId:attempt.studyId,requestHash,
       result:{protectedResult:encryptField(result)}} })
     await verifyAttemptExpiry(tx, access)
