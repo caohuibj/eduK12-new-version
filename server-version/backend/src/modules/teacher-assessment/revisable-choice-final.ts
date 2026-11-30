@@ -9,6 +9,10 @@ import { StudyCommandError } from './study-service'
 
 // B allows returning to any earlier item. Only a forward confirmation commits edited values.
 export function revisableChoiceFormFinal(module: FixedChoiceModule, draft: TeacherNativeDraft, snapshot: FrozenSituationalRuntimeSnapshotV1, input: NativeFinal) {
+  return reconcileTeacherFinal(input, revisableChoiceEvidence(module, draft, snapshot, input))
+}
+
+export function revisableChoiceEvidence(module: FixedChoiceModule, draft: TeacherNativeDraft, snapshot: Pick<FrozenSituationalRuntimeSnapshotV1,'definition'|'definitionHash'>, input: Pick<NativeFinal,'definitionHash'|'attemptEpoch'>) {
   if (module.scenario !== 'B') return inconsistentFinal()
   if (draft.index !== module.items.length) throw new StudyCommandError(409, 'MODULES_PENDING', '请先完成当前题目或明确跳过')
   const evidence = beginTeacherCapture(module.moduleId, draft, snapshot, input)
@@ -58,5 +62,5 @@ export function revisableChoiceFormFinal(module: FixedChoiceModule, draft: Teach
     if (saved.skipped) evidence.capture.unansweredReasons!.push({ nodeKey: item.itemId, channelKey: 'answer', reason: 'PARTICIPANT_SKIPPED' })
   }
   evidence.responses.push(...current.values())
-  return reconcileTeacherFinal(input, evidence)
+  return evidence
 }

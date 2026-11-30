@@ -5,7 +5,7 @@ import { prisma } from '../../config/database'
 import { authenticateSurvey } from '../../middleware/auth'
 import { publicSurveyFeatureGuard } from '../survey/public-feature-guard'
 import { surveyOriginGuard } from '../survey/originGuard'
-import { finalizeTeacherAttempt } from './attempt-finalize'
+import { finalizeTeacherAttempt, readTeacherReceipts } from './attempt-finalize'
 import { submitTeacherModule } from './module-submit'
 import { teacherNativeCommand, readTeacherNativeDraft, readTeacherStoryboardFrame } from './native-module-service'
 import { loadPracticeCatalog } from './practice-delivery'
@@ -105,6 +105,12 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
       const result=await readTeacherAttemptStatus(prisma,z.uuid().parse(req.params.attemptId).toLowerCase(),{proof:participantIdentity(req)})
       res.json({...result,requestId:res.locals.teacherRequestId})
     } catch(error) { commandError(error,res,next) }
+  })
+  teacherStudyRouter.get('/attempts/:attemptId/receipts',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result=await readTeacherReceipts(prisma,{attemptId:z.uuid().parse(req.params.attemptId).toLowerCase(),...participantIdentity(req)})
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
   })
   teacherStudyRouter.post('/attempts/:attemptId/finalize',publicSurveyFeatureGuard,async(req,res,next)=>{
     try {

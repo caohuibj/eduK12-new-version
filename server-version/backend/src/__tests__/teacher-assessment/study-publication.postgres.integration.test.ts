@@ -421,6 +421,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     expect((await post(final,input,key,actor.headers)).error.code).toBe('WITHDRAWN')
     await post('/enrollments/'+actor.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),actor.headers)
     expect(await db.teacherReportJob.findUnique({where:{id:job.id}})).toBeNull()
+    expect((await fetch(origin+'/attempts/'+attemptId+'/receipts',{headers:actor.headers})).status).toBe(403)
   })
 
   it('keeps real enrollment and attempts closed even for a previously published study with valid adult credentials',async()=>{
@@ -787,7 +788,10 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         }
       }
       expect((await get(slot+'/delivery')).data.items[0].currentStage).toBe('END')
-      const body=submission(), bad={...body,nativeFinal:{...body.nativeFinal,responses:[...responses,{...responses[0]}]}}
+      const recovered=(await (await fetch(origin+slot+'/native/draft',{headers})).json()).data
+      expect(recovered.confirmedResponses).toEqual(responses)
+      const body=submission();body.nativeFinal.responses=recovered.confirmedResponses
+      const bad={...body,nativeFinal:{...body.nativeFinal,responses:[...responses,{...responses[0]}]}}
       expect((await post(slot+'/submit',bad,randomUUID(),actor.headers)).error.code).toBe('NATIVE_FINAL_CONFLICT')
       const altered={...body,nativeFinal:{...body.nativeFinal,researchCapture:{captureVersion:'situational-capture-v1',definitionHash,assignmentIdentity:'0'.repeat(64),events:[]}}}
       expect((await post(slot+'/submit',altered,randomUUID(),actor.headers)).error.code).toBe('NATIVE_FINAL_CONFLICT')
@@ -886,7 +890,9 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
           await save('CONTINUE',node)
           responses.push({sceneKey:node,channelKey:'confidence',responseValue:'c75'})
         }
-        const key=randomUUID(),body={expectedModuleRevision:revision,nativeFinal:{submissionId:randomUUID(),definitionHash,attemptEpoch,responses}}
+        const recovered=(await (await fetch(origin+slot+'/native/draft',{headers})).json()).data
+        expect(recovered.confirmedResponses).toEqual(responses)
+        const key=randomUUID(),body={expectedModuleRevision:revision,nativeFinal:{submissionId:randomUUID(),definitionHash,attemptEpoch,responses:recovered.confirmedResponses}}
         const done=await post(slot+'/submit',body,key,actor.headers)
         expect(done.status).toBe(200)
         expect((await post(slot+'/submit',body,key,actor.headers)).data).toEqual(done.data)
@@ -1114,7 +1120,9 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
           }
           await save('CONTINUE', node)
         }
-        const key = randomUUID(), nativeFinal = { submissionId: randomUUID(), definitionHash, attemptEpoch, responses }
+        const recovered=(await (await fetch(origin+slot+'/native/draft',{headers})).json()).data
+        expect(recovered.confirmedResponses).toEqual(responses)
+        const key = randomUUID(), nativeFinal = { submissionId: randomUUID(), definitionHash, attemptEpoch, responses:recovered.confirmedResponses }
         const body = { expectedModuleRevision: revision, nativeFinal }
         if (moduleId === 'B-EVID') {
           const stale = responses.map(row => row.channelKey === 'answer' ? { ...row, responseRevision: 1 } : row)
@@ -1214,7 +1222,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         const resume=await post(visit,{wave:'SINGLE',resume:true},randomUUID(),actor.headers)
         headers['X-Teacher-Launch-Context']=resume.data.modules.find((m:{moduleId:string})=>m.moduleId==='B-DYN').launchContextToken
         const restored=await fetch(origin+dyn+'/native/draft',{headers})
-        expect((await restored.json()).data).toMatchObject({currentNodeKey:consequence,presented:false,optionId:null})
+        expect((await restored.json()).data).toMatchObject({currentNodeKey:consequence,presented:false,optionId:null,confirmedResponses:responses})
         await save('PRESENTED',consequence)
         await save('CONTINUE',consequence)
         responses.push({sceneKey:consequence,channelKey:'continue',responseValue:'CONTINUE'})
@@ -1231,9 +1239,20 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         await save('STOP_CASE',last)
         responses.push({sceneKey:last,channelKey:'action',responseValue:'STOPPED'})
         expect((await screen()).type).toBe('MODULE_END')
-        const body={expectedModuleRevision:revision,nativeFinal}, submitKey=randomUUID()
-        const replaced=responses.map(r=>r.sceneKey===first.nodeId?{...r,responseValue:first.actions[0].optionId}:r)
-        expect((await post(dyn+'/submit',{...body,nativeFinal:{...nativeFinal,responses:replaced}},randomUUID(),actor.headers)).error.code).toBe('NATIVE_FINAL_CONFLICT')
+        // Discard local answers; a new client receives only the authenticated reached path.
+        responses.length=0
+        const fresh=await post(visit,{wave:'SINGLE',resume:true},randomUUID(),actor.headers)
+        const restoredHeaders={...actor.headers,'X-Teacher-Launch-Context':fresh.data.modules.find((m:{moduleId:string})=>m.moduleId==='B-DYN').launchContextToken}
+        expect((await fetch(origin+dyn+'/native/draft',{headers:{...other.headers,'X-Teacher-Launch-Context':restoredHeaders['X-Teacher-Launch-Context']}})).status).toBe(403)
+        const recovered=(await (await fetch(origin+dyn+'/native/draft',{headers:restoredHeaders})).json()).data
+        const restoredPage=await read(dyn+'/delivery')
+        const body={expectedModuleRevision:recovered.nativeDraftRevision,nativeFinal:{attemptEpoch:fresh.data.attemptEpoch,definitionHash:restoredPage.data.definitionHash,
+          submissionId:randomUUID(),responses:recovered.confirmedResponses}}, submitKey=randomUUID()
+        for (const response of recovered.confirmedResponses) expect(Object.keys(response).sort()).toEqual(['channelKey','responseValue','sceneKey'])
+        expect(recovered.currentStage).toBe('END')
+        expect(recovered.confirmedResponses).toHaveLength(6)
+        const replaced=body.nativeFinal.responses.map((r:{sceneKey:string;channelKey:string;responseValue:string})=>r.sceneKey===first.nodeId?{...r,responseValue:first.actions[0].optionId}:r)
+        expect((await post(dyn+'/submit',{...body,nativeFinal:{...body.nativeFinal,responses:replaced}},randomUUID(),actor.headers)).error.code).toBe('NATIVE_FINAL_CONFLICT')
         const done=await post(dyn+'/submit',body,submitKey,actor.headers)
         expect(done.status).toBe(200)
         expect((await post(dyn+'/submit',body,submitKey,actor.headers)).data).toEqual(done.data)
@@ -1242,10 +1261,18 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         const facts=compiled.factsFromFinal({id:child,attemptEpoch},payload)
         expect(facts[0]).toMatchObject({validRounds:1,roundScores:[selected.score,null,null]})
         expect(facts[1]).toMatchObject({stoppedAt:last,validRounds:0,roundScores:[null,null,null]})
-        expect(payload.researchCapture?.events.filter(e=>e.type==='NODE_EXPOSED').map(e=>e.nodeKey)).toEqual(responses.map(r=>r.sceneKey))
+        expect(facts[1].rounds.map(r=>r.status)).toEqual(['STOPPED','NOT_REACHED','NOT_REACHED'])
+        expect(payload.researchCapture?.events.filter(e=>e.type==='NODE_EXPOSED').map(e=>e.nodeKey)).toEqual(recovered.confirmedResponses.map((r:{sceneKey:string})=>r.sceneKey))
         receipts.push(done.data.receipt)
       }
       const parent = '/attempts/' + attemptId, expectedRevision = (await read(parent)).revision, key = randomUUID()
+      receipts.length=0
+      expect((await fetch(origin+parent+'/receipts',{headers:other.headers})).status).toBe(403)
+      expect((await fetch(origin+parent+'/receipts',{headers:{Cookie:cookie}})).status).toBe(403)
+      const restoredReceipts=await read(parent+'/receipts')
+      expect(restoredReceipts.revision).toBe(expectedRevision)
+      receipts.push(...restoredReceipts.data.receiptRefs)
+      expect(receipts).toHaveLength(mode==='dynamic'?5:4)
       const input = { receiptRefs: [...receipts].reverse(), expectedRevision, finalizeIncomplete: false }
       const finalize = (body: unknown) => post(parent + '/finalize', body, key, actor.headers)
       for (const invalid of [[...receipts,receipts[0]], receipts.slice(1), receipts.map((r,i) => i ? r : {...r,submissionId:randomUUID()}),

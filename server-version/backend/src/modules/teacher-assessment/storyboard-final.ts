@@ -4,6 +4,10 @@ import { beginTeacherCapture, inconsistentFinal, reconcileTeacherFinal, type Nat
 import { StudyCommandError } from './study-service'
 
 export function storyboardFinal(source:NativeStoryboard,draft:StoryboardDraft,snapshot:FrozenSituationalRuntimeSnapshotV1,input:NativeFinal) {
+  return reconcileTeacherFinal(input, storyboardEvidence(source,draft, snapshot, input))
+}
+
+export function storyboardEvidence(source:NativeStoryboard,draft:StoryboardDraft, snapshot: Pick<FrozenSituationalRuntimeSnapshotV1,'definition'|'definitionHash'>, input: Pick<NativeFinal,'definitionHash'|'attemptEpoch'>) {
   if (draft.index!==source.boards.length) throw new StudyCommandError(409,'MODULES_PENDING','请先完成当前案例或明确跳过')
   const evidence=beginTeacherCapture('B-OBS',draft,snapshot,input)
   for (const board of source.boards) {
@@ -22,5 +26,5 @@ export function storyboardFinal(source:NativeStoryboard,draft:StoryboardDraft,sn
       }
     }
   }
-  return reconcileTeacherFinal(input,evidence)
+  return evidence
 }

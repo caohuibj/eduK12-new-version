@@ -19,6 +19,28 @@ const finalizeInput = z.object({ receiptRefs: z.array(nativeReceipt), finalizeIn
 const conflict = (code: string, message: string): never => { throw new StudyCommandError(409, code, message) }
 const invalidReceipt = (): never => conflict('NATIVE_RECEIPT_CONFLICT', '回执与本访次已封存的原生结果不一致')
 
+// The frozen parent FINAL requires the full receipt set, including after a browser/device change.
+export async function readTeacherReceipts(db: PrismaClient, request: ActorProof & {attemptId:string}) {
+  return db.$transaction(async tx => {
+    const {access,attempt,manifest} = await loadAttempt(tx,request,'INCLUDE_SUBMITTED')
+    const accepted = await acceptedModuleReceipts(tx,attempt)
+    const children = await tx.situationalAttempt.findMany({where:{teacherAttemptId:attempt.id,attemptEpoch:attempt.attemptEpoch,status:'COMPLETED'},select:nativeIdentitySelect})
+    const byId = new Map(children.map(child=>[child.id,child]))
+    const receiptRefs = participantManifest(manifest,attempt.moduleOrder).moduleBindings.flatMap(binding=>{
+      const receipt=accepted.get(binding.moduleId)
+      if (!receipt) return []
+      const child=byId.get(receipt.nativeAttemptId)
+      if (!child) return invalidReceipt()
+      verifyNativeChild(child,attempt,access.enrollment.participantPseudonym,binding)
+      return [{protocol:'SITUATIONAL_NATIVE_V1' as const,attemptId:child.id,submissionId:receipt.nativeSubmissionId,payloadHash:receipt.nativePayloadHash}]
+    })
+    if (receiptRefs.length!==accepted.size || receiptRefs.length!==children.length) return invalidReceipt()
+    if (access.study.status==='CLOSED') await allowTeacherResume(tx,access,attempt)
+    await verifyAttemptExpiry(tx,access)
+    return {revision:attempt.revision,data:{attemptId:attempt.id,receiptRefs}}
+  })
+}
+
 export async function finalizeTeacherAttempt(db: PrismaClient, request: ActorProof & {attemptId: string; key: string; matchRevision?: number}, body: unknown) {
   const input = finalizeInput.parse(body), key = z.uuid().parse(request.key).toLowerCase()
   if (request.matchRevision !== undefined && request.matchRevision !== input.expectedRevision) return conflict('REVISION_CONFLICT', '预期版本与请求头不一致')

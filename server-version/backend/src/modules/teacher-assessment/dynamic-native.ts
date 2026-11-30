@@ -48,7 +48,7 @@ export function compileDynamicModule(module: { moduleId: string; title: string }
     return cases.map(item => {
       const rounds = item.stimulus.rounds.map(r => {
         const value = decisions.get(r.nodeId), chosen = r.actions.find(a => a.optionId === value)
-        const status = chosen ? 'ANSWERED' : value === 'SKIPPED' || value === 'DONT_KNOW' ? value : 'NOT_REACHED'
+        const status = chosen ? 'ANSWERED' : value === 'SKIPPED' || value === 'DONT_KNOW' || value === 'STOPPED' ? value : 'NOT_REACHED'
         return { nodeId: r.nodeId, status, optionId: chosen?.optionId ?? null, score: chosen?.score ?? null }
       })
       const stoppedAt = item.stimulus.rounds.find(r => decisions.get(r.nodeId) === 'STOPPED')?.nodeId ?? null

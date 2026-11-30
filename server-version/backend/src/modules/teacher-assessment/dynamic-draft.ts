@@ -29,7 +29,7 @@ export function readDynamicDraft(child: TeacherNativeChild & {teacherDraftCipher
   return draft
 }
 
-function dynamicProgress(source: NativeDynamic, draft: DynamicDraft) {
+export function dynamicProgress(source: NativeDynamic, draft: DynamicDraft) {
   const identity = { definition: source.definition, definitionHash: source.runtime.sourceDefinitionHash }
   const choices = draft.steps.map(s => ({sceneKey:s.nodeKey,channelKey:s.fieldId,responseValue:s.value,responseRevision:1}))
   const evidence = beginTeacherCapture('B-DYN', draft, identity, {definitionHash:draft.definitionHash,attemptEpoch:draft.epoch}, choices)

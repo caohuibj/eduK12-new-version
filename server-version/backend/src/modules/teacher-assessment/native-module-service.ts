@@ -8,6 +8,7 @@ import { getAssessmentOperationalHold } from '../assessment-governance/operation
 import { deliveryFor, loadAttempt, type DeliveryProvider } from './attempt-delivery'
 import { allowTeacherResume } from './attempt-start'
 import { verifyAttemptExpiry, type ActorProof } from './attempt-access'
+import { teacherDraftForRecovery } from './native-recovery'
 import { advanceDynamicDraft, dynamicInput, dynamicItem, type DynamicDraft } from './dynamic-draft'
 import { advanceFixedDraft, assertRevisableDraftCapacity, fixedDraftInput, fixedFormalItem } from './native-fixed-draft'
 import { FrozenFrameReadError } from './storyboard-asset'
@@ -170,20 +171,13 @@ export async function readTeacherStoryboardFrame(db:PrismaClient,request:Target 
 export async function readTeacherNativeDraft(db:PrismaClient,request:Target & {token?:string},provider:DeliveryProvider) {
   return db.$transaction(async tx=>{
     const ctx=await loadAttempt(tx,request)
-    const {child,draft,boardDraft,pathDraft,item,currentNodeKey}=await deliveryFor(tx,ctx,request.moduleId,provider)
-    if (!child || (!draft && !boardDraft && !pathDraft)) return conflict('NATIVE_NOT_STARTED','当前模块没有原生草稿')
+    const current=await deliveryFor(tx,ctx,request.moduleId,provider)
+    const {child}=current
+    if (!child || (!current.draft && !current.boardDraft && !current.pathDraft)) return conflict('NATIVE_NOT_STARTED','当前模块没有原生草稿')
     verifyLaunchContext(child,request.token)
+    const data=teacherDraftForRecovery(current,child)
     if (ctx.access.study.status==='CLOSED') await allowTeacherResume(tx,ctx.access,ctx.attempt)
     await verifyAttemptExpiry(tx,ctx.access)
-    if (pathDraft) return {revision:ctx.attempt.revision,data:{nativeAttemptId:child.id,nativeDraftRevision:child.teacherDraftRevision,currentNodeKey,
-      currentStage:item.currentStage,presented:Boolean(pathDraft.pending),optionId:pathDraft.pending?.optionId??null}}
-    if (boardDraft) {
-      const saved=boardDraft.items[item.itemId]
-      return {revision:ctx.attempt.revision,data:{nativeAttemptId:child.id,nativeDraftRevision:child.teacherDraftRevision,currentNodeKey:item.itemId,
-        currentStage:item.currentStage,presented:Boolean(saved),renderMode:saved?.renderMode??null,fields:saved?.fields??{}}}
-    }
-    const saved=draft!.items[item.itemId]
-    return {revision:ctx.attempt.revision,data:{nativeAttemptId:child.id,nativeDraftRevision:child.teacherDraftRevision,currentNodeKey:item.itemId,
-      presented:item.currentStage==='CONFIDENCE'?Boolean(saved?.confidencePresentedAt):saved!==undefined,currentStage:item.currentStage,optionId:saved?.optionId??null,confidence:saved?.confidence??null,skipped:saved?.skipped??false}}
+    return {revision:ctx.attempt.revision,data}
   })
 }
