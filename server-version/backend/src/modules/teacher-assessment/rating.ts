@@ -40,6 +40,7 @@ const seat = z.object({
   responseSnapshotHash: digest,
   rubricVersion: z.literal('1.0.0'),
   dimensions: z.record(key, mark),
+  evidenceSummary: z.string().max(2000).optional(),
 }).strict()
 
 export type TeacherRatingSeat = z.infer<typeof seat>
@@ -76,6 +77,10 @@ function validateEvidenceSpan(frozen: Work, evidence: z.infer<typeof span>) {
   }
 }
 
+function hasSubmittedText(frozen: Work) {
+  return frozen.sources.some(source => Object.values(source.fields).some(field => field.trim().length > 0))
+}
+
 export function validateTeacherMark(frozen: Work, dimensionId: string, value: unknown) {
   const decision = mark.parse(value)
   const dimension = frozen.dimensions.find(entry => entry.dimensionId === dimensionId)
@@ -84,7 +89,7 @@ export function validateTeacherMark(frozen: Work, dimensionId: string, value: un
     throw new Error('Dimension is unavailable in the sealed source')
   }
   for (const evidence of decision.evidenceSpans) validateEvidenceSpan(frozen, evidence)
-  const hasWork = frozen.sources.some(s => Object.values(s.fields).some(field => field.trim().length > 0))
+  const hasWork = hasSubmittedText(frozen)
 
   if (decision.score === null) {
     if (!hasWork && !dimension.requiredNullReason && decision.nullReason !== 'NO_RESPONSE') {
@@ -116,6 +121,13 @@ export function resolveTeacherRatings(frozen: Work, values: readonly unknown[]) 
     if (ids.some(id => !Object.prototype.hasOwnProperty.call(row.dimensions, id))) {
       throw new Error('Incomplete submitted rubric')
     }
+    if (frozen.scenario === 'A') {
+      const summaryLength = Array.from(row.evidenceSummary?.trim() ?? '').length
+      if (summaryLength < 15 || summaryLength > 300) throw new Error('Scenario A requires a 15–300 character evidence summary')
+    }
+    if (frozen.scenario === 'C' && ids.some(id => !row.dimensions[id].comment?.trim())) {
+      throw new Error('Scenario C requires a brief reason for each dimension')
+    }
     if (row.role === 'ADJUDICATOR' && ids.some(id => !row.dimensions[id].comment?.trim())) {
       throw new Error('Adjudicator must explain each final decision')
     }
@@ -142,7 +154,11 @@ export function resolveTeacherRatings(frozen: Work, values: readonly unknown[]) 
   const differences = pairs.flatMap(({ left, right }) =>
     left.score !== null && right.score !== null ? [Math.abs(left.score - right.score)] : [])
   const missingnessDisagreement = pairs.some(({ left, right }) => (left.score === null) !== (right.score === null))
-  if (!differences.length && (!missingnessDisagreement || frozen.scenario === 'C')) {
+  // In A, reviewers can agree that they lacked evidence for an otherwise available dimension.
+  // The common omission still needs review, unless the sealed source already establishes the disposition.
+  const missingInA = frozen.scenario === 'A' && hasSubmittedText(frozen) && pairs.some(({ left, right }, index) =>
+    left.score === null && right.score === null && !frozen.dimensions[index].requiredNullReason)
+  if (!differences.length && ((!missingnessDisagreement && !missingInA) || frozen.scenario === 'C')) {
     if (third) throw new Error('No jointly ratable evidence')
     return { ...pending, reason: 'INSUFFICIENT_RATING' }
   }
@@ -151,6 +167,7 @@ export function resolveTeacherRatings(frozen: Work, values: readonly unknown[]) 
   const mean = differences.length ? differences.reduce((sum, n) => sum + n, 0) / differences.length : null
   let cause: string | null = null
   if (missingnessDisagreement) cause = 'RATER_MISSINGNESS_DISAGREEMENT'
+  else if (missingInA) cause = 'MISSING_DIMENSION_REVIEW'
   else if (max !== null && max >= 2) cause = 'DIMENSION_DIFFERENCE_GE_2'
   else if (mean !== null && mean >= 0.75) cause = 'MEAN_ABSOLUTE_DIFFERENCE_GE_0_75'
 
@@ -159,6 +176,10 @@ export function resolveTeacherRatings(frozen: Work, values: readonly unknown[]) 
   if (cause && third?.state !== 'SUBMITTED') return { ...measured, state: 'ADJUDICATION_PENDING' as const }
   if (!cause && third) throw new Error('No adjudication was required')
 
+  if (third && pairs.some(({ left, right }, index) =>
+    left.score !== null && right.score !== null && third.dimensions[ids[index]].score === null)) {
+    throw new Error('Adjudicator must score every jointly ratable dimension')
+  }
   const finalDecisions = ids.map((dimensionId, index) => {
     const { left, right } = pairs[index]
     const score = third ? third.dimensions[dimensionId].score :

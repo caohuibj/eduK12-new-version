@@ -4,7 +4,7 @@ import { bindTeacherRatingWork, resolveTeacherRatings, validateTeacherMark, type
 
 const source={sourceKind:'EVIDENCE_ARTIFACT' as const,sourceRef:'sealed-fixture',sourceHash:canonicalHash('source-fixture'),fields:{observation:'甲📚乙\r\n丙'}}
 const ids=['evidence','action','check','revision']
-const makeWork=(sources=[source])=>bindTeacherRatingWork({scenario:'B',itemId:'test-item',workRef:'test-observation-unit',
+const makeWork=(sources=[source],scenario:'A'|'B'|'C'='B')=>bindTeacherRatingWork({scenario,itemId:'test-item',workRef:'test-observation-unit',
   rubricVersion:'1.0.0',rubricHash:canonicalHash(ids),sources,dimensions:ids.map(dimensionId=>({dimensionId,allowedNullReasons:['NO_RESPONSE','NO_OPPORTUNITY']}))})
 const work=makeWork()
 const quote={sourceKind:source.sourceKind,sourceRef:source.sourceRef,fieldId:'observation',start:1,end:3,quote:'📚'}
@@ -56,8 +56,41 @@ describe('frozen manual rating evidence',()=>{
     expect(()=>resolveTeacherRatings(work,[a,b,{...c,dimensions:{...c.dimensions,action:scored(2)}}])).toThrow()
     expect(()=>resolveTeacherRatings(work,[a,{...b,dimensions:{action:scored(1)}}])).toThrow()
     expect(resolveTeacherRatings(work,[a,b])).toMatchObject({state:'ADJUDICATION_PENDING',final:null,meanAbsoluteDifference:1})
+    expect(()=>resolveTeacherRatings(work,[a,b,{...c,dimensions:{...c.dimensions,check:{...unavailable,comment:'reviewed'}}}])).toThrow(/jointly ratable/)
     expect(resolveTeacherRatings(work,[c,b,a])).toMatchObject({state:'FINAL',final:[2,2,2,3],earned:9,adjudicated:true})
     expect(()=>resolveTeacherRatings(work,[seat('FIRST',[2,2,2,2]),seat('SECOND',[2,2,2,2]),c])).toThrow()
+  })
+
+  it('enforces the submitted A summary and the C dimension reasons while permitting incomplete drafts',()=>{
+    const a=makeWork([source],'A'), c=makeWork([source],'C')
+    const first=seat('FIRST',[2,2,2,2])
+    const aRow={...first,responseSnapshotHash:a.responseSnapshotHash}
+    for (const evidenceSummary of [undefined,'甲'.repeat(14),'乙'.repeat(301)]) {
+      expect(()=>resolveTeacherRatings(a,[{...aRow,evidenceSummary}])).toThrow(/evidence summary/)
+    }
+    for (const length of [15,300]) {
+      expect(resolveTeacherRatings(a,[{...aRow,evidenceSummary:'甲'.repeat(length)}]).state).toBe('RATING_PENDING')
+    }
+    expect(resolveTeacherRatings(a,[{...aRow,state:'DRAFT'}]).state).toBe('RATING_PENDING')
+    const cRow={...first,responseSnapshotHash:c.responseSnapshotHash}
+    expect(()=>resolveTeacherRatings(c,[cRow])).toThrow(/brief reason/)
+    const dimensions=Object.fromEntries(Object.entries(cRow.dimensions).map(([id,mark])=>[id,{...mark,comment:'Brief reason'}]))
+    expect(resolveTeacherRatings(c,[{...cRow,dimensions}]).state).toBe('RATING_PENDING')
+  })
+
+  it('routes A reviewer omissions to review while respecting a sealed unavailable dimension',()=>{
+    const a=makeWork([source],'A')
+    const independent=(frozen:typeof a, role:'FIRST'|'SECOND')=>({...seat(role,[2,2,2,null]),
+      evidenceSummary:'合成作品证据摘要供本回归验证评阅使用。',responseSnapshotHash:frozen.responseSnapshotHash})
+    expect(resolveTeacherRatings(a,[independent(a,'FIRST'),independent(a,'SECOND')])).toMatchObject({
+      state:'ADJUDICATION_PENDING',reason:'MISSING_DIMENSION_REVIEW',final:null})
+    const blank=makeWork([{...source,fields:{observation:' '}}],'A')
+    const noResponse=(role:'FIRST'|'SECOND')=>({...independent(blank,role),dimensions:Object.fromEntries(ids.map(id=>[id,unavailable]))})
+    expect(resolveTeacherRatings(blank,[noResponse('FIRST'),noResponse('SECOND')])).toMatchObject({reason:'INSUFFICIENT_RATING',final:null})
+    const {responseSnapshotHash:_,...definition}=a
+    const known=bindTeacherRatingWork({...definition,dimensions:a.dimensions.map((d,i)=>i===3?{...d,requiredNullReason:'NO_RESPONSE'}:d)})
+    expect(resolveTeacherRatings(known,[independent(known,'FIRST'),independent(known,'SECOND')])).toMatchObject({
+      state:'FINAL',ratedDimensions:3,observedMax:9})
   })
 
   it('uses jointly ratable dimensions and preserves disagreements about missing evidence',()=>{

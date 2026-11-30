@@ -35,10 +35,11 @@ export function checkTeacherRatings(scenario:Scenario|'common',examples:Example[
         if (incomplete && score===null) return
         dimensions[key]={score,nullReason:score===null?'NO_RESPONSE':null,
           evidenceSpans:score===null?[]:[{sourceKind,sourceRef,fieldId,start:0,end:quote.length,quote}],
-          ...(i===2?{comment:'Synthetic adjudication rationale'}:{})}
+          ...(i===2 || scenario==='C'?{comment:'Synthetic dimension rationale'}:{})}
       })
       return [{raterId:'527dbfaa-b0bc-4796-b743-00000000000'+i,role:i===0?'FIRST':i===1?'SECOND':'ADJUDICATOR',state:incomplete?'DRAFT':'SUBMITTED',
-        rubricVersion:'1.0.0',responseSnapshotHash:frozen.responseSnapshotHash,dimensions}]
+        rubricVersion:'1.0.0',responseSnapshotHash:frozen.responseSnapshotHash,dimensions,
+        ...(frozen.scenario==='A'?{evidenceSummary:'Summary of evidence in this synthetic response.'}:{})}]
     })
     const result=resolveTeacherRatings(frozen,seats), d=result.final
     const finalDimensions=scenario==='A' && d?Object.fromEntries(ids.map((k,i)=>[k,d[i]])):d
