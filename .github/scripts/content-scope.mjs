@@ -437,7 +437,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     }
   }
   console.log(JSON.stringify({ ...output, base, validationClosure: result.cognitive_intake_light ? 'selected-cognitive-tasks' : 'all-bundles', platformReasons: catalogDiscovery || dependencies ? [] : platformReasons(entries, full || event === 'workflow_dispatch') }));
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT,
-    Object.entries(output).map(([key, value]) => `${key}=${value}\n`).join(''));
+  if (process.env.GITHUB_OUTPUT) {
+    // The legacy platform jobs use the scope flags, not the per-file release plan.
+    // Keep the full diff in the job log without sending it to those jobs.
+    const consumesReleasePlan = ['A', 'B'].includes(output.application_route) || scenario === 'release-tooling';
+    const jobOutputs = { ...output, release_plan: consumesReleasePlan ? output.release_plan : 'null' };
+    appendFileSync(process.env.GITHUB_OUTPUT,
+      Object.entries(jobOutputs).map(([key, value]) => `${key}=${value}\n`).join(''));
+  }
   })().catch(error=>{console.error(error);process.exitCode=1});
 }

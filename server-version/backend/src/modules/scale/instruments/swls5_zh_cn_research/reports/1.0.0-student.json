@@ -1,0 +1,91 @@
+{
+  "toolKey": "swls5_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-student",
+  "title": "我对现在的生活感觉怎样",
+  "report": {
+    "reportVersion": "1.0.0-student",
+    "artworkKey": "swls5_zh_cn_research/1.0.0/1.0.0-student",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "Codex 内容初审",
+        "reviewedAt": "2026-11-29T00:00:00Z",
+        "basis": "核对出版中文题本、题序和原选项。采用理论分值的描述性解释。学生反馈和配图为项目原创。"
+      }
+    },
+    "primaryScoreKeys": [
+      "life_satisfaction"
+    ],
+    "scoreOrder": [
+      "life_satisfaction"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "life_satisfaction",
+        "scoreLabel": "生活满意度总分（5–35）",
+        "headline": "从整体看，你对自己的生活感觉怎么样？",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "把五道题相加，就得到这个总分。分数越高，表示你在这次填写时总体上越满意自己的生活。可以想想哪些日常经历最影响你的感受。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "挑一件最近觉得不错的事，再想一件希望慢慢改变的事。写出你本周愿意试的一小步。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "问卷关注整体生活评价，未指定最近一周或两周。",
+      "五题全答才计算分数。这里没有同龄比较或分档。",
+      "本版是作者资料库所列繁体研究版的简体转写，仍待本地试测。"
+    ],
+    "disclaimer": "有时候，不同部分的生活会让人有不同感受。可以从一个具体的感受开始想一想。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-student",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

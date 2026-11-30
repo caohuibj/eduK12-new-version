@@ -1,0 +1,106 @@
+{
+  "toolKey": "scbe30_preschool_teacher_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "在集体生活中观察幼儿的社交体验",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "scbe30_preschool_teacher_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "anger",
+      "competence",
+      "anxiety"
+    ],
+    "scoreOrder": [
+      "anger",
+      "competence",
+      "anxiety"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "anger",
+        "scoreLabel": "愤怒与攻击",
+        "headline": "愤怒与攻击",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本维度十项相加，范围10–60分。较高表示更常观察到生气、冲突或外显行为。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "competence",
+        "scoreLabel": "社会能力",
+        "headline": "社会能力",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本维度十项相加，范围10–60分。较高表示更常观察到合作、协商和支持同伴的行为。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "anxiety",
+        "scoreLabel": "焦虑与退缩",
+        "headline": "焦虑与退缩",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本维度十项相加，范围10–60分。较高表示更常观察到害怕、退缩或情绪低落等行为。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "三项分数分别表示不同方面，方向不同，不能相加为好坏总分。",
+      "本版参照公开中文条目，用教师观察指导语。跨家庭与幼儿园的评定需分别验证。"
+    ],
+    "disclaimer": "管理员使用合成答卷的报告预览。实际评估须结合填写者、生活情境、研究样本与专业判断。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "TEACHER_REPORT",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

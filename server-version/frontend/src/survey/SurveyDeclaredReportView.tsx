@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { formatDeclaredMetricValue } from '../modules/reporting/declaredMetricValue'
 import type { SurveyImageProof } from './SurveyParticipantImage'
 import { ScaleReportArtworkHero, ScaleReportBandArtwork } from '../modules/reporting/ScaleReportArtwork'
 
@@ -86,14 +87,14 @@ function SurveyDeclaredReportImage({ assetId, alt, proof }: { assetId: string; a
 }
 
 function MetricCell({ value }: { value: Record<string, unknown> }) {
-  const available = value.status === 'INTERPRETABLE'
-    && value.display !== 'REFERENCE_RESULT'
-    && typeof value.value === 'number'
-    && Number.isFinite(value.value)
+  const unit = value.unit === 'points' ? '分' : str(value.unit)
+  const scoreText = value.status === 'INTERPRETABLE' && value.display !== 'REFERENCE_RESULT'
+    ? formatDeclaredMetricValue(value.value, value.displayPrecision)
+    : null
   return (
     <>
-      <span>{available ? String(value.value) : '暂不可用'}</span>
-      {str(value.unit) && <span> {str(value.unit)}</span>}
+      <span>{scoreText ?? '暂不可用'}</span>
+      {unit && <span> {unit}</span>}
       {value.status === 'INVALID' && <span>（质量无效）</span>}
     </>
   )
@@ -118,6 +119,13 @@ export function SurveyDeclaredReportView({
   report: SurveyDeclaredReport
   proof?: SurveyImageProof
 }) {
+  const metricLabels = new Map<string, string>()
+  for (const block of report.blocks) {
+    if (isObj(block) && block.type === 'METRIC' && block.display === 'RAW'
+      && typeof block.metricKey === 'string' && typeof block.label === 'string' && block.label.trim()) {
+      metricLabels.set(block.metricKey, block.label)
+    }
+  }
   return (
     <section className="border-l-2 border-sky-300 pl-3 space-y-2" aria-label="完整工具报告">
       {typeof report.title === 'string' && report.title && <h5 className="font-semibold text-sm">{report.title}</h5>}
@@ -169,7 +177,7 @@ export function SurveyDeclaredReportView({
                   <tbody>
                     {metrics.map((metric, i) => (
                       <tr key={i} className="border-b last:border-b-0">
-                        <th scope="row" className="py-1 pr-3 font-normal">{str(metric.label) || str(metric.metricKey) || '指标'}</th>
+                        <th scope="row" className="py-1 pr-3 font-normal">{str(metric.label) || metricLabels.get(str(metric.metricKey)) || str(metric.metricKey) || '指标'}</th>
                         <td className="py-1"><MetricCell value={metric} /></td>
                       </tr>
                     ))}

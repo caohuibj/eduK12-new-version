@@ -1,0 +1,91 @@
+{
+  "toolKey": "ipip_nfc10_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "自己想弄明白的事",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "need_for_cognition"
+    ],
+    "scoreOrder": [
+      "need_for_cognition"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "need_for_cognition",
+        "headline": "什么问题，值得你愿意多想一会儿",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这十题既涉及你对复杂问题、挑战性阅读和新办法的兴趣，也涉及理解信息快慢等自我感受。统一方向后的总分范围10–50；数值越大，表示这次整体更认可这些描述。它不是答对题目的能力测验，理解得快、愿意多想和实际掌握多少，也不是同一件事。\n\n例如，读一篇文章时，你可能想追问证据从哪里来；处理一件日常小事时，也可能只想先找到够用的答案。两种选择都可以有用，要看目的、精力、熟悉程度与可用时间。需要再解释一次、不喜欢某类难懂材料或保留人际边界，都不应被读成“我不聪明”。\n\n如果某个问题确实吸引你，可以给它留一点探索空间；如果只是为了证明自己而强迫啃难题，也可以换成更有意义的内容。下面的例子与行动是可选的思考入口，不是分数已经替你安排了学习方式。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "先选真正在意的问题：把“我应该多动脑”换成一句具体提问，例如“这条说法依据是什么？”或“这个办法为什么适合现在的任务？”不必刻意挑最难的。"
+          },
+          {
+            "category": "strategy",
+            "text": "让想法与信息碰一次面：先写一个暂时看法，再找一条可能支持或修正它的信息。用自己的话说说改变了哪一点，不只评价理解得快不快。"
+          },
+          {
+            "category": "support",
+            "text": "给理解留支架，也留停点：看不懂时可以换解释、找示例或请人再讲一次；信息已够当前用途时，也可以先停。需要支持不等于没有潜力。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这份中文版本还在研究完善，没有可用的人群分档或排名；不能拿它判断聪明程度或学习潜力。十题需答完整才计算，漏答不是0分。"
+    ],
+    "disclaimer": "仅供研究内容审查与描述性自我了解，不用于心理诊断、智力鉴定或高风险决策。公有领域不等于本译稿已经得到原作者认可。",
+    "artworkKey": "ipip_nfc10_zh_cn_research/1.0.0/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

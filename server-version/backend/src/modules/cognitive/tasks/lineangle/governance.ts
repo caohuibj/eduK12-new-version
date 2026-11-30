@@ -3,6 +3,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 // Materialized declaration: existing exported values are preserved.
 export const catalog: CognitiveLibraryCatalogEntry = {
   "testType": "lineangle",
+  taxonomy: {
+    label: "线段方向辨别",
+    primary: "02.01",
+    secondary: [],
+    aliases: ["线条方向判断", "角度匹配", "线段朝向"],
+    rationale: "比较线段的朝向并选择匹配项，以匹配正确率描述空间方向辨别。",
+    metrics: ["accuracy"],
+    reviewedVersions: {
+      "1.0.0/1.0.0": null,
+      "2.0.0/2.0.0": null,
+    },
+  },
   "educationalPurpose": "看目标线段的朝向，从选项里挑出方向完全一样的那一条。",
   "plainAbilityHint": "线段朝向的知觉分辨",
   "interactionFamily": "multi_option_selection",

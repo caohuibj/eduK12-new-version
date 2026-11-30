@@ -1,0 +1,247 @@
+{
+  "toolKey": "work_values34_jin_li_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "一次选择里的目标和条件",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "work_values34_jin_li_zh_cn/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "family",
+      "status",
+      "achievement",
+      "social",
+      "stability",
+      "fit",
+      "ethics",
+      "reward",
+      "development",
+      "benefits"
+    ],
+    "scoreOrder": [
+      "family",
+      "status",
+      "achievement",
+      "social",
+      "stability",
+      "fit",
+      "ethics",
+      "reward",
+      "development",
+      "benefits"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "family",
+        "scoreLabel": "家庭维护",
+        "headline": "家庭维护",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这3题反映你选职业时有多看重照顾家人、协调家庭生活。本栏报告条目均分，1–5分，越高表示越重视。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“家庭维护”？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "status",
+        "scoreLabel": "地位追求",
+        "headline": "地位追求",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这5题反映你选职业时有多看重社会地位、收入及他人重视。本栏报告条目均分，1–5分，越高表示越重视。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“地位追求”？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "achievement",
+        "scoreLabel": "成就实现",
+        "headline": "成就实现",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这5题反映你选职业时有多看重施展能力和实现抱负。本栏报告条目均分，1–5分，越高表示越重视。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“成就实现”？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "social",
+        "scoreLabel": "社会促进",
+        "headline": "社会促进",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这3题反映你选职业时有多看重为社会发展作贡献。本栏报告条目均分，1–5分，越高表示越重视。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“社会促进”？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "stability",
+        "scoreLabel": "轻松稳定",
+        "headline": "轻松稳定",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这3题反映你选职业时有多看重工作节奏、风险和出差安排。本栏报告条目均分，1–5分，越高表示越重视。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“轻松稳定”？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "fit",
+        "scoreLabel": "兴趣性格",
+        "headline": "兴趣性格",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这3题反映你选职业时有多看重工作与个人特点和兴趣的契合。本栏报告条目均分，1–5分，越高表示越重视。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“兴趣性格”？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "ethics",
+        "scoreLabel": "规范道德",
+        "headline": "规范道德",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这3题反映你选职业时有多看重工作环境的价值准则。本栏报告条目均分，1–5分，越高表示越重视。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“规范道德”？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "reward",
+        "scoreLabel": "薪酬声望",
+        "headline": "薪酬声望",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这3题反映你选职业时有多看重起薪、初始职位及单位规模。本栏报告条目均分，1–5分，越高表示越重视。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“薪酬声望”？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "development",
+        "scoreLabel": "职业发展",
+        "headline": "职业发展",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这3题反映你选职业时有多看重单位前景和工作中的人际条件。本栏报告条目均分，1–5分，越高表示越重视。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“职业发展”？"
+          }
+        ]
+      },
+      {
+        "scoreKey": "benefits",
+        "scoreLabel": "福利待遇",
+        "headline": "福利待遇",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这3题反映你选职业时有多看重住房、户口及保险条件。本栏报告条目均分，1–5分，越高表示越重视。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想，最近比较两个岗位时，哪个具体条件最能体现你看重的“福利待遇”？"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "各维度有自己的含义。研究者可保留原始作答并按相同题组复算。",
+      "与福利、户口或家庭有关的条件可能因地区、年代和个人情况而不同。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

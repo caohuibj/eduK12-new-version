@@ -1,0 +1,138 @@
+{
+  "toolKey": "cost19_flake_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "是什么让学习变得费力",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "cost19_flake_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "task",
+      "outside",
+      "alternatives",
+      "emotional"
+    ],
+    "scoreOrder": [
+      "task",
+      "outside",
+      "alternatives",
+      "emotional"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "task",
+        "scoreLabel": "课程本身需要的投入",
+        "headline": "课程本身需要的投入",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "1–9分。反映觉得这门课本身需要多少额外时间和努力。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "挑一个本周最耗时的作业，估一估各步骤用时。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "outside",
+        "scoreLabel": "其他事务占用的精力",
+        "headline": "其他事务占用的精力",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "1–9分。反映其他责任和事务在多大程度上挤占本课的时间和精力。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "列出和上课或做作业争用时间的其他责任。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "alternatives",
+        "scoreLabel": "放弃其他活动的代价",
+        "headline": "放弃其他活动的代价",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "1–9分。反映为这门课放弃了多少自己也看重的活动。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "写下一件因为准备这门课而没有做成、但自己也很看重的事。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "emotional",
+        "scoreLabel": "情绪方面的代价",
+        "headline": "情绪方面的代价",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "1–9分。反映上这门课带来的担忧、疲惫或挫败感。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次感到压力的时刻，辨认让你难受的具体环节。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "在同一门课程内分别观察四类代价，报告给出各维均分。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

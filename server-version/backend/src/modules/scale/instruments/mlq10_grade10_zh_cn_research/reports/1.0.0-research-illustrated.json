@@ -1,0 +1,93 @@
+{
+  "toolKey": "mlq10_grade10_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "我已经感受到什么，又在探索什么",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "mlq10_grade10_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "presence",
+      "search"
+    ],
+    "scoreOrder": [
+      "presence",
+      "search"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "presence",
+        "scoreLabel": "已经体验到的意义",
+        "headline": "已经体验到的意义",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "原卷第1、4、5、6、9题相加，第9题反向。5–35分，较高表示更清楚生活对自己的意义。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "search",
+        "scoreLabel": "对意义的探索",
+        "headline": "对意义的探索",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "原卷第2、3、7、8、10题相加。5–35分，较高表示更常主动寻找人生的方向或意义。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "两个方面可以同时出现。探索较多可以表示好奇、转变或其他个人经历。",
+      "本项目按原版10题译写。云南高一研究提供人群证据，项目译稿与其实际施测中文题本的一致性仍待逐题核实。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

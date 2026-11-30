@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "evc10_science_zh_cn_research/1.0.0/1.0.1-cost-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "科学学习的代价。这周在这门课上花了多少时间；它和哪件重要的事冲突；有没有一种更合适的安排。"
+  },
+  "bands": []
+}

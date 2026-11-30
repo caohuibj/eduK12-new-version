@@ -1,4 +1,5 @@
 import {catalogDiscoveryQueryFields} from '../scale/library/catalog-discovery'
+import {standardAssignmentQueryFields,standardAssignmentTarget} from '../measurement-content/standard-assignment-target'
 import * as catalog from './catalog.service'
 import {CatalogSourceError} from './catalog.sources'
 import { Router, type Request, type Response, type NextFunction } from 'express'
@@ -67,7 +68,8 @@ const sourceRef=z.object({kind:z.enum(['SCALE','SJT','COGNITIVE','FORM']),source
 const page=(raw:unknown)=>z.coerce.number().int().min(1).max(1000).default(1).parse(raw)
 surveyPlatformRouter.get('/source-catalog',handler(req=>catalog.sourceCatalog(req.user!.userId,{
   discovery:z.object(catalogDiscoveryQueryFields).parse(req.query),page:page(req.query.page),kind:sourceRef.shape.kind.optional().parse(req.query.kind),
-  organizationId:sourceRef.shape.organizationId.parse(req.query.organizationId)})))
+  organizationId:sourceRef.shape.organizationId.parse(req.query.organizationId),
+  standardTarget:standardAssignmentTarget(z.object(standardAssignmentQueryFields).parse(req.query))})))
 surveyPlatformRouter.get('/cognitive-profile-preview',handler(req=>catalog.previewSurveyCognitiveProfileSource(req.user!.userId,sourceRef.parse({kind:'COGNITIVE',sourceId:req.query.sourceId,sourceVersion:req.query.sourceVersion}))))
 surveyPlatformRouter.get('/researchers/:id/tool-grants',handler(req=>catalog.listToolGrants(req.user!.userId,inviteId.parse(req.params.id),page(req.query.page))))
 surveyPlatformRouter.get('/researchers/:id/tool-grant-requests/:requestId',handler(async req=>{

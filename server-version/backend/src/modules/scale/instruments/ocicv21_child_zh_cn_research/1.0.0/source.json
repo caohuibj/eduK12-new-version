@@ -1,0 +1,1407 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "ocicv21_child_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "儿童强迫症状自评量表（OCI-CV，21题）",
+      "abbreviation": "OCI-CV",
+      "instrumentFamily": "Obsessive-Compulsive Inventory – Child Version"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "儿童青少年所报告的六类强迫相关体验及其频率。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "ocicv21"
+      ]
+    },
+    "population": {
+      "minAge": 7,
+      "maxAge": 17,
+      "populationNotes": "7–17岁儿童和青少年本人，在专业服务或研究场景填写。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 21,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "过去一个月",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ocicv21_child_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Foa et al. (2010), Behavior Therapy, 41, 121–132. 题序核对经作者批准的瑞典回译版；核对分量表题键及六因子载荷图。",
+        "url": "https://kunskapsstodforvardgivare.se/download/18.2c4bd67b17c7e832743394f0/1635150903374/OCI-CV%20child%20version%20Swedish.pdf",
+        "locale": "sv",
+        "territory": "US",
+        "population": "7–17岁儿童和青少年本人，在专业服务或研究场景填写。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "sv",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://kunskapsstodforvardgivare.se/download/18.2c4bd67b17c7e832743394f0/1635150903374/OCI-CV%20child%20version%20Swedish.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请回想过去一个月，看看下面这些情况在你身上出现得有多频繁。几乎每次都会发生时，选“总是”。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 84,
+        "maxExclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "专业储备，当前仅以合成答卷在隔离管理员环境验收。实际施测及个体解释需要相应服务角色、合适的专业人员与已核实的中文版本。"
+    ],
+    "allowedDeploymentModes": [
+      "STANDALONE"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "total": 0.0,
+            "checking": 0.0,
+            "obsessions": 0.0,
+            "hoarding": 0.0,
+            "washing": 0.0,
+            "ordering": 0.0,
+            "neutralizing": 0.0
+          },
+          "totalScoreKeys": [
+            "total",
+            "checking",
+            "obsessions",
+            "hoarding",
+            "washing",
+            "ordering",
+            "neutralizing"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "total": 42.0,
+            "checking": 10.0,
+            "obsessions": 8.0,
+            "hoarding": 6.0,
+            "washing": 6.0,
+            "ordering": 6.0,
+            "neutralizing": 6.0
+          },
+          "totalScoreKeys": [
+            "total",
+            "checking",
+            "obsessions",
+            "hoarding",
+            "washing",
+            "ordering",
+            "neutralizing"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "total": 31.0,
+            "checking": 7.0,
+            "obsessions": 6.0,
+            "hoarding": 4.0,
+            "washing": 5.0,
+            "ordering": 4.0,
+            "neutralizing": 5.0
+          },
+          "totalScoreKeys": [
+            "total",
+            "checking",
+            "obsessions",
+            "hoarding",
+            "washing",
+            "ordering",
+            "neutralizing"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "total": null,
+            "checking": 7.0,
+            "obsessions": null,
+            "hoarding": 4.0,
+            "washing": 5.0,
+            "ordering": 4.0,
+            "neutralizing": 5.0
+          },
+          "totalScoreKeys": [
+            "total",
+            "checking",
+            "obsessions",
+            "hoarding",
+            "washing",
+            "ordering",
+            "neutralizing"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "ocicv21_child_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Obsessive-Compulsive Inventory – Child Version",
+        "citation": "Foa et al. (2010), Behavior Therapy, 41, 121–132. 题序核对经作者批准的瑞典回译版；核对分量表题键及六因子载荷图。",
+        "url": "https://kunskapsstodforvardgivare.se/download/18.2c4bd67b17c7e832743394f0/1635150903374/OCI-CV%20child%20version%20Swedish.pdf",
+        "publicationYear": 2010
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "r",
+          "options": [
+            {
+              "value": 1,
+              "label": "从不",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "有时",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "总是",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "我会不停地想着不好的事情，很难停下来。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "我觉得必须一遍又一遍地洗或清洁。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "我留下的东西太多了，多到碍事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "我会反复检查好多东西。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "做完一件事后，我会拿不准自己到底做了没有。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "做事情的时候，我得一边数数。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "我会留下其实并不需要的东西。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "东西没有按我想要的方式摆好，我会觉得难受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "因为一遍遍重复做事，我的功课落下了。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "东西是不是干净，我会为这件事担心很久。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "不好的想法会让我难受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "我得反复念某些数字。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "即使做完了，我还是担心自己没做完。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "我不希望出现的不好的念头突然冒出来时，我会难受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "我会一遍遍检查门、窗户或抽屉。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "我不扔东西，因为担心以后可能用得着。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "有人动了我摆好的东西，我会难受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "脑子里冒出不好的念头时，我需要反复说某些话。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "我得让东西按某个特定的方式放好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "即使做得很仔细，我也会觉得自己没做对。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "我洗手比其他孩子更频繁。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "total",
+            "type": "total",
+            "label": "强迫相关体验总分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "checking",
+            "type": "dimension",
+            "label": "怀疑与检查",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "obsessions",
+            "type": "dimension",
+            "label": "强迫观念",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "hoarding",
+            "type": "dimension",
+            "label": "囤积",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "washing",
+            "type": "dimension",
+            "label": "清洗",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "ordering",
+            "type": "dimension",
+            "label": "排列",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "neutralizing",
+            "type": "dimension",
+            "label": "中和行为",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "ocicv21_child_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "total"
+        ],
+        "scoreOrder": [
+          "total",
+          "checking",
+          "obsessions",
+          "hoarding",
+          "washing",
+          "ordering",
+          "neutralizing"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "total",
+            "scoreLabel": "强迫相关体验总分",
+            "headline": "强迫相关体验总分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "21题相加，范围0–42分。较高表示过去一个月这些体验出现得更频繁。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "checking",
+            "scoreLabel": "怀疑与检查",
+            "headline": "怀疑与检查",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "5题相加，范围0–10分。较高表示过去一个月这些体验出现得更频繁。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "obsessions",
+            "scoreLabel": "强迫观念",
+            "headline": "强迫观念",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "4题相加，范围0–8分。较高表示过去一个月这些体验出现得更频繁。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "hoarding",
+            "scoreLabel": "囤积",
+            "headline": "囤积",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "3题相加，范围0–6分。较高表示过去一个月这些体验出现得更频繁。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "washing",
+            "scoreLabel": "清洗",
+            "headline": "清洗",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "3题相加，范围0–6分。较高表示过去一个月这些体验出现得更频繁。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "ordering",
+            "scoreLabel": "排列",
+            "headline": "排列",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "3题相加，范围0–6分。较高表示过去一个月这些体验出现得更频繁。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "neutralizing",
+            "scoreLabel": "中和行为",
+            "headline": "中和行为",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "3题相加，范围0–6分。较高表示过去一个月这些体验出现得更频繁。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "原始分描述近期体验；是否需要治疗须结合困扰、功能影响和专业访谈。",
+          "本项目简体译稿没有本地诊断分界。"
+        ],
+        "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      }
+    }
+  }
+}

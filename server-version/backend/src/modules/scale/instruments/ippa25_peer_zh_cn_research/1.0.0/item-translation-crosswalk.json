@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "instrumentKey": "ippa25_peer_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "source": {
+    "url": "https://prevention.psu.edu/wp-content/uploads/2017/05/IPPA-Manual-OCT-2023.pdf",
+    "referenceUrl": "https://prevention.psu.edu/wp-content/uploads/2017/05/IPPA-Manual-OCT-2023.pdf",
+    "sha256": "42393ce0e24dac3295ff53984a30f78b5bc2c904f0be698f516d33574bda5997",
+    "description": "Armsden & Greenberg。作者2023手册，修订独立同伴分册25题。题本印刷第iii页，计分第6页。"
+  },
+  "translationNote": "按作者英文修订同伴册逐题简译，保留25题和原序。大陆556名初中生研究删同伴第9题后拟合较好。当前保留作者第9题的25题稿，只作版本对照，不能借用24题验证。",
+  "responseSets": [
+    {
+      "key": "frequency",
+      "labelsInOrder": [
+        "从不或几乎从不符合",
+        "不太常符合",
+        "有时符合",
+        "经常符合",
+        "总是或几乎总是符合"
+      ],
+      "pointsInOrder": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "itemCode": "q01",
+      "sourcePosition": "1",
+      "sourceText": "I like to get my friends’ point of view on things I’m concerned about.",
+      "zhCN": "遇到我在意的事情，我想听听朋友们的看法。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q02",
+      "sourcePosition": "2",
+      "sourceText": "My friends can tell when I’m upset about something.",
+      "zhCN": "朋友们看得出我什么时候心烦。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q03",
+      "sourcePosition": "3",
+      "sourceText": "When we discuss things, my friends care about my point of view.",
+      "zhCN": "讨论事情时，朋友们在意我的看法。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q04",
+      "sourcePosition": "4",
+      "sourceText": "Talking over my problems with friends makes me feel ashamed or foolish.",
+      "zhCN": "和朋友谈自己的问题，会让我觉得难为情或觉得自己有点傻。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q05",
+      "sourcePosition": "5",
+      "sourceText": "I wish I had different friends.",
+      "zhCN": "我希望自己有另外一些朋友。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q06",
+      "sourcePosition": "6",
+      "sourceText": "My friends understand me.",
+      "zhCN": "朋友们理解我。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q07",
+      "sourcePosition": "7",
+      "sourceText": "My friends encourage me to talk about my difficulties.",
+      "zhCN": "朋友们鼓励我把自己的困难说出来。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q08",
+      "sourcePosition": "8",
+      "sourceText": "My friends accept me as I am.",
+      "zhCN": "朋友们接受我本来的样子。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q09",
+      "sourcePosition": "9",
+      "sourceText": "I feel the need to be in touch with my friends more often.",
+      "zhCN": "我觉得需要更常和朋友们保持联系。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q10",
+      "sourcePosition": "10",
+      "sourceText": "My friends don’t understand what I’m going through these days.",
+      "zhCN": "朋友们不了解我最近在经历什么。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q11",
+      "sourcePosition": "11",
+      "sourceText": "I feel alone or apart when I am with my friends.",
+      "zhCN": "即使和朋友们在一起，我也感到孤单或和他们有距离。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q12",
+      "sourcePosition": "12",
+      "sourceText": "My friends listen to what I have to say.",
+      "zhCN": "朋友们会听我说话。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q13",
+      "sourcePosition": "13",
+      "sourceText": "I feel my friends are good friends.",
+      "zhCN": "我觉得我的朋友们是好朋友。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q14",
+      "sourcePosition": "14",
+      "sourceText": "My friends are fairly easy to talk to.",
+      "zhCN": "我觉得和朋友们聊天比较容易。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q15",
+      "sourcePosition": "15",
+      "sourceText": "When I am angry about something, my friends try to be understanding.",
+      "zhCN": "我为一件事生气时，朋友们会尽力理解我的感受。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q16",
+      "sourcePosition": "16",
+      "sourceText": "My friends help me to understand myself better.",
+      "zhCN": "朋友们帮助我更了解自己。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q17",
+      "sourcePosition": "17",
+      "sourceText": "My friends care about how I am feeling.",
+      "zhCN": "朋友们在意我的感受。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q18",
+      "sourcePosition": "18",
+      "sourceText": "I feel angry with my friends.",
+      "zhCN": "我对我的朋友们感到生气。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q19",
+      "sourcePosition": "19",
+      "sourceText": "I can count on my friends when I need to get something off my chest.",
+      "zhCN": "我心里有话想说出来时，可以找朋友们倾诉。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q20",
+      "sourcePosition": "20",
+      "sourceText": "I trust my friends.",
+      "zhCN": "我信任我的朋友们。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q21",
+      "sourcePosition": "21",
+      "sourceText": "My friends respect my feelings.",
+      "zhCN": "朋友们尊重我的感受。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q22",
+      "sourcePosition": "22",
+      "sourceText": "I get upset a lot more than my friends know about.",
+      "zhCN": "我心烦的次数比朋友们知道的多得多。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q23",
+      "sourcePosition": "23",
+      "sourceText": "It seems as if my friends are irritated with me for no reason.",
+      "zhCN": "我觉得朋友们好像无缘无故就对我不耐烦。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q24",
+      "sourcePosition": "24",
+      "sourceText": "I can tell my friends about my problems and troubles.",
+      "zhCN": "我可以把自己的问题和烦恼告诉朋友们。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    },
+    {
+      "itemCode": "q25",
+      "sourcePosition": "25",
+      "sourceText": "If my friends know something is bothering me, they ask me about it.",
+      "zhCN": "如果朋友们知道我有烦恼，他们就会问我怎么了。",
+      "responseSet": "frequency",
+      "reversed": false,
+      "scoreKeys": [
+        "attachment_total"
+      ]
+    }
+  ]
+}

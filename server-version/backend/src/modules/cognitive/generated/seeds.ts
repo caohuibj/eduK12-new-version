@@ -56,6 +56,64 @@ import { seeds as task53 } from '../tasks/cogest/seeds'
 import { seeds as task54 } from '../tasks/maze/seeds'
 import { seeds as task55 } from '../tasks/auditoryrt/seeds'
 import { seeds as task56 } from '../tasks/auditorynback/seeds'
+import { seeds as task57 } from '../tasks/alertingcue/seeds'
+import { seeds as task58 } from '../tasks/alternativeuses/seeds'
+import { seeds as task59 } from '../tasks/ant/seeds'
+import { seeds as task60 } from '../tasks/axcpt/seeds'
+import { seeds as task61 } from '../tasks/beliefaccess/seeds'
+import { seeds as task62 } from '../tasks/causalcontrols/seeds'
+import { seeds as task63 } from '../tasks/choicert/seeds'
+import { seeds as task64 } from '../tasks/countingspan/seeds'
+import { seeds as task65 } from '../tasks/creativerevision/seeds'
+import { seeds as task66 } from '../tasks/delayedjudgment/seeds'
+import { seeds as task67 } from '../tasks/dotratiocomparison/seeds'
+import { seeds as task68 } from '../tasks/dynamicworld/seeds'
+import { seeds as task69 } from '../tasks/effortdiscount/seeds'
+import { seeds as task70 } from '../tasks/endstategrip/seeds'
+import { seeds as task71 } from '../tasks/enumeration/seeds'
+import { seeds as task72 } from '../tasks/errorawareness/seeds'
+import { seeds as task73 } from '../tasks/eventprospective/seeds'
+import { seeds as task74 } from '../tasks/faceidentity/seeds'
+import { seeds as task75 } from '../tasks/factrecall/seeds'
+import { seeds as task76 } from '../tasks/fractionrelations/seeds'
+import { seeds as task77 } from '../tasks/fragmentedobjects/seeds'
+import { seeds as task78 } from '../tasks/gestureimitation/seeds'
+import { seeds as task79 } from '../tasks/gradcpt/seeds'
+import { seeds as task80 } from '../tasks/gratingorientation/seeds'
+import { seeds as task81 } from '../tasks/hanziwordreading/seeds'
+import { seeds as task82 } from '../tasks/hierarchicalshift/seeds'
+import { seeds as task83 } from '../tasks/mandarinphonology/seeds'
+import { seeds as task84 } from '../tasks/mandarinstory/seeds'
+import { seeds as task85 } from '../tasks/modelconstruction/seeds'
+import { seeds as task86 } from '../tasks/mot/seeds'
+import { seeds as task87 } from '../tasks/motorretention/seeds'
+import { seeds as task88 } from '../tasks/nineholepeg/seeds'
+import { seeds as task89 } from '../tasks/orthographicposition/seeds'
+import { seeds as task90 } from '../tasks/perceptual-confidence/seeds'
+import { seeds as task91 } from '../tasks/personorientation/seeds'
+import { seeds as task92 } from '../tasks/picturenarration/seeds'
+import { seeds as task93 } from '../tasks/picturesource/seeds'
+import { seeds as task94 } from '../tasks/picturewriting/seeds'
+import { seeds as task95 } from '../tasks/pitchdiscrimination/seeds'
+import { seeds as task96 } from '../tasks/placeorientation/seeds'
+import { seeds as task97 } from '../tasks/posterroradjustment/seeds'
+import { seeds as task98 } from '../tasks/rapidnaming/seeds'
+import { seeds as task99 } from '../tasks/recognitionconfidence/seeds'
+import { seeds as task100 } from '../tasks/referentialcommunication/seeds'
+import { seeds as task101 } from '../tasks/repetitionpriming/seeds'
+import { seeds as task102 } from '../tasks/revealedpreference/seeds'
+import { seeds as task103 } from '../tasks/rhythmtapping/seeds'
+import { seeds as task104 } from '../tasks/rotationadapt/seeds'
+import { seeds as task105 } from '../tasks/sceneperspective/seeds'
+import { seeds as task106 } from '../tasks/selectiverestudy/seeds'
+import { seeds as task107 } from '../tasks/sentencereadingfluency/seeds'
+import { seeds as task108 } from '../tasks/smelltasteid/seeds'
+import { seeds as task109 } from '../tasks/soundflash/seeds'
+import { seeds as task110 } from '../tasks/symbolquantity/seeds'
+import { seeds as task111 } from '../tasks/timedarithmetic/seeds'
+import { seeds as task112 } from '../tasks/timeorientation/seeds'
+import { seeds as task113 } from '../tasks/tonedelaymatch/seeds'
+import { seeds as task114 } from '../tasks/voiceemotion/seeds'
 export const cognitiveSeeds = [
   task0[0],
   task1[0],
@@ -208,4 +266,76 @@ export const cognitiveSeeds = [
   task25[15],
   task25[16],
   task25[17],
+  task57[0],
+  task58[0],
+  task59[0],
+  task60[0],
+  task61[0],
+  task61[1],
+  task62[0],
+  task63[0],
+  task64[0],
+  task65[0],
+  task66[0],
+  task67[0],
+  task68[0],
+  task69[0],
+  task70[0],
+  task71[0],
+  task72[0],
+  task73[0],
+  task74[0],
+  task75[0],
+  task75[1],
+  task75[2],
+  task76[0],
+  task77[0],
+  task78[0],
+  task79[0],
+  task80[0],
+  task81[0],
+  task81[1],
+  task81[2],
+  task81[3],
+  task81[4],
+  task81[5],
+  task82[0],
+  task83[0],
+  task84[0],
+  task85[0],
+  task86[0],
+  task87[0],
+  task88[0],
+  task89[0],
+  task90[0],
+  task91[0],
+  task92[0],
+  task93[0],
+  task94[0],
+  task95[0],
+  task96[0],
+  task97[0],
+  task98[0],
+  task99[0],
+  task100[0],
+  task101[0],
+  task102[0],
+  task103[0],
+  task104[0],
+  task105[0],
+  task106[0],
+  task40[2],
+  task107[0],
+  task107[1],
+  task107[2],
+  task108[0],
+  task109[0],
+  task110[0],
+  task111[0],
+  task111[1],
+  task111[2],
+  task112[0],
+  task113[0],
+  task19[2],
+  task114[0],
 ]

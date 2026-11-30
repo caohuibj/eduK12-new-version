@@ -31,7 +31,33 @@ it('loads the linked researcher and standard versions without submitting changes
   expect(await screen.findByRole('heading',{name:'Linked Version'})).toBeVisible()
   expect(screen.getByLabelText('授权给研究者')).toHaveValue(subjectId)
   expect(screen.queryByRole('heading',{name:'Other Version'})).not.toBeInTheDocument()
-  expect(api.mock.calls).toEqual([['/researchers?userId='+subjectId],['/source-catalog?kind=SCALE&page=1&keyword=licensed_scale']])
+  expect(api.mock.calls).toEqual([['/researchers?userId='+subjectId],['/source-catalog?kind=SCALE&page=1&toolKey=licensed_scale']])
+})
+
+describe('exact standard version navigation',()=>{
+ const toolKey='linked_scale',releaseId='11260000-0000-4000-8000-000000000001'
+ const query='/source-catalog?kind=SCALE&page=1&toolKey='+toolKey+'&releaseId='+releaseId
+ const linked={ref:{kind:'SCALE',sourceId:'survey-standard:'+releaseId,sourceVersion:'1'},title:'Linked Version',available:true,
+  configuration:{toolKey,instrumentVersion:'1',report:null,axes:{CONTENT:'1',PARAMETERS:'1',REPORT:'1'}}}
+ it('automatically queries the exact release and tool even without a researcher selection',async()=>{
+  const unrelated={...linked,title:'Another tool',configuration:{...linked.configuration,toolKey:'different'}}
+  const api=vi.fn(async()=>({page:1,hasMore:false,terminalReason:'END_OF_CATALOG',list:[unrelated,linked]}))
+  render(<SurveyCatalogGrants api={api as CatalogApi} password="" researchers={[]} initialStandard={{toolKey,releaseId}}/>)
+  expect(await screen.findByRole('heading',{name:linked.title})).toBeVisible()
+  expect(api).toHaveBeenCalledExactlyOnceWith(query)
+  expect(screen.queryByRole('heading',{name:unrelated.title})).not.toBeInTheDocument()
+  expect(screen.queryByRole('button',{name:'来源下一页'})).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button',{name:'查看同一量表的其他版本'}))
+  await waitFor(()=>expect(api).toHaveBeenLastCalledWith('/source-catalog?kind=SCALE&page=1&toolKey='+toolKey))
+ })
+ it('explains absence and retries only the same linked release',async()=>{
+  const api=vi.fn(async()=>({page:1,hasMore:false,terminalReason:'END_OF_CATALOG',list:[]}))
+  render(<SurveyCatalogGrants api={api as CatalogApi} password="" researchers={[]} initialStandard={{toolKey,releaseId}}/>)
+  expect(await screen.findByText(/Survey 未找到链接指定的量表版本/)).toBeVisible()
+  fireEvent.click(screen.getByRole('button',{name:'重新查询指定版本'}))
+  await waitFor(()=>expect(api.mock.calls).toEqual([[query],[query]]))
+  expect(screen.queryByRole('button',{name:'来源下一页'})).not.toBeInTheDocument()
+ })
 })
 
 describe('source catalog pagination controls',()=>{

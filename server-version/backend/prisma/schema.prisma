@@ -2067,6 +2067,7 @@ model CognitiveSession {
   compositeItem    CompositeAssessmentItem?    @relation("CompositeCognitiveSessions", fields: [compositeItemId], references: [id], onDelete: Restrict)
   accessToken      CognitiveAccessToken?       @relation(fields: [accessTokenId], references: [id], onDelete: SetNull)
   trials           CognitiveTrial[]
+  fluencyReviews   CognitiveFluencyReview[]
   rawSubmissions   CognitiveRawSubmission[]
 
   // 同一分发下，按稳定匿名标识 participantKey + 尝试次数保证唯一；
@@ -4775,4 +4776,17 @@ model ToolCatalogTagSet {
 
   @@id([product, toolKey])
   @@map("tool_catalog_tag_sets")
+}
+
+
+model CognitiveFluencyReview {
+  sessionId          String           @map("session_id")
+  revision           Int
+  authorId           String           @map("author_id")
+  decisionsEncrypted String           @map("decisions_encrypted")
+  reviewedAt         DateTime         @default(now()) @map("reviewed_at") @db.Timestamptz(6)
+  session            CognitiveSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@id([sessionId, revision])
+  @@map("cognitive_fluency_reviews")
 }

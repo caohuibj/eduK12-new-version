@@ -43,5 +43,16 @@ describe('actual Training content report reader',()=>{
  })
  it('does not render content reports in partial mode',async()=>{mount('/composite-assessments/q/attempts/a/report?partial=1');await screen.findByText('组合报告');expect(screen.queryByText('冻结版本私有报告')).not.toBeInTheDocument()})
  it('keeps legacy reports without contentReports readable',async()=>{state.report.mockResolvedValue({code:0,data:{id:'a',assessmentId:'q',name:'旧组合报告',completedAt:null,totalTime:null,anonymousCode:null,backgroundValues:[],unitReports:[]}});mount();await screen.findByText('旧组合报告');expect(screen.queryByText('冻结版本私有报告')).not.toBeInTheDocument()})
+ it.each(['teacher', 'researcher'] as const)('formats mean scores in the protected report for %s', audience => {
+  const reports = content()
+  reports[0].rendered!.blocks = [
+   {type:'METRIC',metricKey:'mean',value:-1.4444444444444444,status:'INTERPRETABLE'},
+   {type:'CHART',metrics:[{metricKey:'zero',value:0,status:'INTERPRETABLE'},{metricKey:'half',value:5.5,status:'INTERPRETABLE'}]},
+  ]
+  render(<TrainingContentReports reports={reports} audience={audience}/>)
+  expect(screen.getByText('-1.44')).toBeInTheDocument()
+  expect(screen.getByText('0')).toBeInTheDocument()
+  expect(screen.getByText('5.5')).toBeInTheDocument()
+ })
  it('also refuses participant disclosure at the component boundary',()=>{render(<TrainingContentReports reports={content()} audience="participant"/>);expect(screen.queryByText('冻结版本私有报告')).not.toBeInTheDocument()})
 })

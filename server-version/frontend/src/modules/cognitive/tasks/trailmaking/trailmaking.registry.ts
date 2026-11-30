@@ -28,3 +28,9 @@ export const trailmakingRegistryEntry: CognitiveFrontendRegistryEntry = {
     disclaimer: '累计正确步骤时长只累计在时限内完成的正确步骤，会受到动作速度、设备和指针方式影响；它不是端到端用时。本任务不进行设备常模校正，也不作 motor 能力结论。',
   },
 }
+
+export const trailmakingReviewedEntry: CognitiveFrontendRegistryEntry = {
+  ...trailmakingRegistryEntry, engineVersion: '1.1.0', scoringVersion: '1.1.0',
+  name: '顺序连线（自主搜索）',
+  reportDefinition: { ...trailmakingRegistryEntry.reportDefinition!, showProductIndex: false },
+}

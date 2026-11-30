@@ -155,7 +155,9 @@ describe('selected immutable scale admission contract and live row instruction',
     expect(scored).toHaveBeenCalledTimes(source.executable!.goldenCases.length)
   })
 
-  it('seeds an empty store through the actual scale seed/materializer and admits nullable legacy installation with explicit diagnostics', async () => {
+  it('seeds the historic version on an empty store and retains a newer installed row on replay', async () => {
+    const revision = GENERATED_SCALE_INSTRUMENT_SOURCES.find(entry => entry.identity.instrumentKey === key && entry.identity.instrumentVersion === '1.1.0')!
+    state.registry = createScaleInstrumentRegistry([revision, originalSource()])
     const { source, db, installInput } = fixture()
     expect(source.executable!.releaseStatus).toBe('PUBLISHED')
     state.deployment = null
@@ -179,6 +181,13 @@ describe('selected immutable scale admission contract and live row instruction',
     expect(again.created).toBe(false)
     expect(db.scale.update).not.toHaveBeenCalled()
     expect(again.instruction.diagnostics).toContain('instruction:INSTRUCTION_NOT_DECLARED')
+    const upgraded = { ...scales.get(key), instrumentVersion: '1.1.0', definition: revision.executable!.definition,
+      definitionHash: hashScaleDefinition(revision.executable!.definition), instruction: revision.instruction!.text }
+    scales.set(key, upgraded)
+    await seedScalePackages(db as never, input.actorUserId)
+    expect(scales.get(key)).toBe(upgraded)
+    expect(db.scale.create).toHaveBeenCalledTimes(1)
+    expect(db.scale.update).not.toHaveBeenCalled()
     expect(state.registry.getSource(key, version).instruction).toBeUndefined()
     const explicitlyDeclared = { ...originalSource(), instruction: { schemaVersion: 1 as const, text: '原文字节', language: 'zh-CN', version: 'synthetic-reviewed-1', source: 'Synthetic explicit declaration, not an inferred migration' } }
     expect(resolveScaleAdmissionInstruction(explicitlyDeclared).binding).toMatchObject({ origin: 'INSTRUMENT_SOURCE', text: '原文字节', version: 'synthetic-reviewed-1' })

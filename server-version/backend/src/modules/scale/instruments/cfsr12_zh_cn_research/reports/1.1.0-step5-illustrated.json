@@ -1,0 +1,129 @@
+{
+  "toolKey": "cfsr12_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "原来的应对方法不管用时",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "abandonment",
+      "recoping",
+      "metacoping"
+    ],
+    "scoreOrder": [
+      "abandonment",
+      "recoping",
+      "metacoping"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "abandonment",
+        "headline": "停止一条失效的路，不等于放弃目标",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四题关注一种应对方式已经无效或让情况更糟时，是否能停止反复使用。范围0–12，数值越大表示更认可这种停止无效办法的通常自述，不是主张遇到一点困难就放弃。\n\n例如，沟通压力下，反复发更长的解释却让争论加剧，可以考虑先停下这套做法；目标仍可是在合适条件下把事情说清楚。是否真的无效，要看具体迹象，问卷没有替你评估现实中的办法。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一个曾重复的做法，具体看看它带来了什么变化、增加了什么负担，不只凭“我已经花了很多力气”判断该继续。"
+          },
+          {
+            "category": "strategy",
+            "text": "若确认在恶化且条件允许，可以先暂停这一做法，说明需要缓冲或重新商量；停的是方式，不必同时否定自己或整个目标。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "recoping",
+        "headline": "让替代办法贴合眼前的条件",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四题关注原办法不理想时，能否想到并使用其他应对方式。范围0–12，数值越大表示更认可寻找和采用替代办法的自述，不证明新办法已经有效。\n\n例如，文字沟通越说越乱，也许可以另约一个双方有余力的时段，或请合适的人补充信息。换办法需要时间、资源和安全条件，不能因为一时没有可选项就责怪自己不够灵活，也不必为了“变通”不停更换。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一个替代方式，同时写出它需要什么条件。若条件暂不具备，先辨认资源缺口，不急着判自己想不出办法。"
+          },
+          {
+            "category": "support",
+            "text": "与能提供信息或协助的人讨论一个可行选项；只在合适且安全的范围内尝试，之后再看是否值得继续。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "metacoping",
+        "headline": "先说清想改善什么，再回看变化",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四题关注能否辨认应对的效果，以及自己想达成的目标。范围0–12，数值越大表示更认可这种判断和目标觉察的自述，不等于判断一定准确。\n\n例如，沟通的目标若是澄清分工，就可以回看彼此是否更清楚责任，而不只看自己有没有立刻不紧张。有些结果需要时间或外界配合；未马上改善不必等于做法全错，也不能仅凭心情暂时轻松就判定问题已解决。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "把“希望变好”换成一个看得见的变化，如分工是否说清、冲突是否减少或支持是否到位。"
+          },
+          {
+            "category": "strategy",
+            "text": "选一个合适的回看时机，结合实际变化决定保留、调整还是寻求更多帮助；不要求每次都立刻得出答案。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本中文工作版本仍在完善，现有用途限20岁及以上成人，不提供人群分档或排名。三组分别计算；12题答完整才给整份解释，真实0与漏答不是一回事。"
+    ],
+    "disclaimer": "用于成年人的自我了解与日常反思，不是考试，也不能用于诊断。中文为平台工作译稿。",
+    "artworkKey": "cfsr12_zh_cn_research/1.0.1/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

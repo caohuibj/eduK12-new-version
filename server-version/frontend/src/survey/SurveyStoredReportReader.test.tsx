@@ -1,10 +1,19 @@
 import {fireEvent,render,screen,waitFor} from '@testing-library/react'
 import {afterEach,describe,expect,it,vi} from 'vitest'
-import {SurveyStoredReportReader} from './SurveyStoredReportReader'
+import {SurveyDeclaredReport,SurveyStoredReportReader} from './SurveyStoredReportReader'
 const list=()=>({list:[{finalId:'final-a',attemptCode:'R-001',completedAt:'2026-10-20T00:00:00Z',reports:[{instrumentKey:'scale',measurementRelease:{releaseId:'m'},reportRelease:{releaseId:'r'},status:'READY'}]}],nextAfterId:'next'})
 const view=()=>({accessAudience:'researcher',intendedAudience:'student',sourceFinalHash:'final-hash',contentBindingHash:'binding-hash',reportRelease:{releaseId:'r'},interpretationSemantics:'SAVED_AT_FINAL_NO_RECALCULATION',lifecycleNotices:[{layer:'REFERENCE',releaseId:'ref',status:'REVOKED'}],report:{title:'Saved report',blocks:[{type:'TEXT',text:'<script>alert(1)</script>'},{type:'METRIC',metricKey:'score',value:3,unit:'points'},{type:'REFERENCE_BAND',text:'Saved band',guidance:['Saved guidance']},{type:'CHART',metrics:[{metricKey:'chart-score',value:4,unit:'points'}]},{type:'ASSET',assetId:'secret',alt:'Licensed image'}],limitations:['Limit'],disclaimer:'Descriptive only'}})
 afterEach(()=>vi.restoreAllMocks())
 describe('researcher exact saved report component',()=>{
+ it('shows rounded frozen scores and keeps valid zeroes visible',()=>{
+  render(<SurveyDeclaredReport report={{title:'冻结分数',limitations:[],disclaimer:null,blocks:[
+   {type:'METRIC',metricKey:'score',value:1.4444444444444444,unit:'points'},
+   {type:'CHART',metrics:[{metricKey:'zero',value:0,unit:'points'},{metricKey:'missing',value:null,unit:'points'}]},
+  ]}}/>)
+  expect(screen.getByText(/score：1\.44 points/)).toBeInTheDocument()
+  expect(screen.getByRole('cell',{name:'0'})).toBeInTheDocument()
+  expect(screen.getByRole('cell',{name:'不可用'})).toBeInTheDocument()
+ })
  it('keeps verification in the report panel after a mistyped code and only reloads on request',async()=>{
   const request=vi.fn().mockRejectedValueOnce(Error('此操作需要最近五分钟的 TOTP 二次验证'))
     .mockRejectedValueOnce(Error('验证码无效')).mockResolvedValueOnce({}).mockResolvedValueOnce(list())

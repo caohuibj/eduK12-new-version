@@ -1,0 +1,80 @@
+{
+  "toolKey": "iqcode16_informant_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "与十年前相比，日常能力有哪些变化",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "iqcode16_informant_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "change"
+    ],
+    "scoreOrder": [
+      "change"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "change",
+        "scoreLabel": "相较十年前的认知变化",
+        "headline": "相较十年前的认知变化",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "16题均分1–5。3表示平均没有明显变化；4表示平均比十年前差一些，5表示差很多。作者列出的3.31或3.38为特定样本研究参考，须按场景核实。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "单次评分不能区分变化的病因，也不能作痴呆诊断。",
+      "知情人与被评估者的接触机会、健康和生活环境变化均需记录。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "OBSERVER_REPORT",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

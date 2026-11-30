@@ -1,0 +1,8 @@
+.quantity-array { display: inline-grid; width: min(100%, 5.8rem); aspect-ratio: 1; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(4,1fr); border: 1px solid #a5b1be; border-radius: .4rem; padding: .22rem; background: white; vertical-align: middle; }
+.quantity-array > span { display: grid; place-items: center; }
+.quantity-array i { display: block; aspect-ratio: 1; background: #1d3347; border-radius: 50%; }
+.quantity-number, .quantity-option-number { display: inline-grid; place-items: center; font: 650 2.25rem/1.15 ui-sans-serif,sans-serif; color: #162e43; }
+.quantity-number { min-height: 5.8rem; }
+.quantity-example { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .65rem; text-align: center; }
+.quantity-example > strong { font-size: 1.8rem; }
+.quantity-example p { flex-basis: 100%; }

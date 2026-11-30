@@ -21,7 +21,7 @@ import {listScaleInstrumentSources} from '../../modules/scale/onboarding/instrum
 
 const password='synthetic-http-fixture-only'
 type Actor='system'|'manager'|'outsider'|'researcher'|'anonymous'
-type CatalogRow={id?:string;toolKey?:string;instrumentVersion?:string;catalogId?:string;ref?:{sourceId:string};exactVersion?:{instrumentKey?:string};classificationTags?:Array<{id:string;label:string;facet:string}>;states?:{assignment:{ready:boolean}};authorization?:{useGrantStatus:string};state?:string;available?:boolean;unsupportedReason?:string}
+type CatalogRow={id?:string;toolKey?:string;instrumentVersion?:string;catalogId?:string;ref?:{sourceId:string};exactVersion?:{instrumentKey?:string;instrumentVersion?:string};classificationTags?:Array<{id:string;label:string;facet:string}>;states?:{assignment:{ready:boolean}};authorization?:{useGrantStatus:string};state?:string;available?:boolean;unsupportedReason?:string}
 type CatalogPage={list:CatalogRow[];hasMore:boolean}
 type PreflightData={readOnly:boolean;facts:{scaleId:string|null};stages:Array<{key:string;state:string}>;targetUseGrant:string}
 const ids:Partial<Record<Actor,string>>={},tokens:Partial<Record<Actor,string>>={},usernames:Partial<Record<Actor,string>>={}
@@ -97,15 +97,23 @@ describe('bounded library management HTTP contracts with real authentication and
  it('finds standard versions across pages using multiple AND facets and Chinese/original IDs',async()=>{
   const expected=listScaleInstrumentSources().filter(source=>source.catalog.construct.constructOverlapTags.includes('student_self_report'))
    .map(source=>source.identity.instrumentKey+':'+source.identity.instrumentVersion)
-  const first=await call('system',standard+'/catalog?tags=student_self_report&page=1'),second=await call('system',standard+'/catalog?tags=student_self_report&page=2')
-  expect(first.status).toBe(200);expect(second.status).toBe(200);expect(first.headers.get('ratelimit-limit')).toBe('90')
-  expect(first.data.list).toHaveLength(25);expect(first.data.hasMore).toBe(true);expect(second.data.list).toHaveLength(expected.length-25);expect(second.data.hasMore).toBe(false)
-  expect(new Set([...first.data.list,...second.data.list].map(row=>row.toolKey+':'+row.instrumentVersion))).toEqual(new Set(expected))
+  const catalogIds:string[]=[]
+  for(let page=1;page<=Math.ceil(expected.length/25);page++){
+   const response=await call('system',standard+'/catalog?tags=student_self_report&page='+page)
+   expect(response.status).toBe(200)
+   expect(response.headers.get('ratelimit-limit')).toBe('90')
+   expect(response.data.list).toHaveLength(Math.min(25,expected.length-catalogIds.length))
+   expect(response.data.hasMore).toBe(page*25<expected.length)
+   catalogIds.push(...response.data.list.map(row=>row.toolKey+':'+row.instrumentVersion))
+  }
+  expect(catalogIds.sort()).toEqual(expected.sort())
   const query=(keyword:string)=>standard+'/catalog?'+new URLSearchParams({keyword,tags:'value_cost,mathematics,student_self_report,language:zh-CN'})
   const chinese=await call('system',query('学生 数学')),original=await call('system',query('student_self_report mathematics'))
   expect(chinese.status).toBe(200);expect(original.status).toBe(200)
-  expect(chinese.data.list.map(row=>row.toolKey)).toEqual(['value_cost_mathematics_zh_cn'])
-  expect(original.data.list.map(row=>row.toolKey)).toEqual(chinese.data.list.map(row=>row.toolKey))
+  const editions=['1.0.0','1.1.0'].map(version=>'value_cost_mathematics_zh_cn:'+version)
+  const identities=(rows:CatalogRow[])=>rows.map(row=>row.toolKey+':'+row.instrumentVersion).sort()
+  expect(identities(chinese.data.list)).toEqual(editions)
+  expect(identities(original.data.list)).toEqual(editions)
   expect(chinese.data.list[0].classificationTags).toContainEqual({id:'language:zh-CN',label:'简体中文',facet:'language'})
  })
  it('keeps unfiltered page two readable and reports actual missing installation/approval/grants consistently',async()=>{
@@ -114,7 +122,8 @@ describe('bounded library management HTTP contracts with real authentication and
   const sdq=await call('system',library+'/catalog?keyword=sdq')
   expect(sdq.status).toBe(200);expect(sdq.data.list.some(row=>row.exactVersion?.instrumentKey?.includes('sdq'))).toBe(true)
   const filtered=await call('system',library+'/catalog?'+new URLSearchParams({keyword:'学生 数学',tags:'value_cost,language:zh-CN'}))
-  expect(filtered.status).toBe(200);expect(filtered.data.list).toHaveLength(1)
+  expect(filtered.status).toBe(200)
+  expect(filtered.data.list.map(row=>row.catalogId).sort()).toEqual(['standard:value_cost_mathematics_zh_cn:1.0.0','standard:value_cost_mathematics_zh_cn:1.1.0'])
   const row=filtered.data.list[0];expect(row.states?.assignment.ready).toBe(false);expect(row.authorization?.useGrantStatus).toBe('NOT_EVALUATED')
   const preflight=await call<PreflightData>('system',standard+'/preflight/value_cost_mathematics_zh_cn/1.0.0')
   expect(preflight.status).toBe(200);expect(preflight.data.readOnly).toBe(true);expect(preflight.data.facts.scaleId).toBeNull()

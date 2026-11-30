@@ -1,0 +1,10 @@
+{
+  "toolKey": "pssm18_shanghai2004_zh_cn",
+  "contentVersion": "1.0.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.0.0-no-reference",
+  "referencePolicy": {
+    "type": "none"
+  },
+  "references": []
+}

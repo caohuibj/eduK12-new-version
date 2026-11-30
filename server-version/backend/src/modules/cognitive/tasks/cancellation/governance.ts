@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'cancellation',
+  taxonomy: {
+    label: "视觉划消",
+    primary: "03.03",
+    secondary: [],
+    aliases: ["目标划消", "视觉搜索", "Cancellation"],
+    rationale: "在符号阵列中寻找并标记目标，以命中和误选比例描述搜索表现。",
+    metrics: ["hitRate", "falseAlarmRate"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '在符号网格里限时找出所有目标符号并点亮它们。',
   plainAbilityHint: '视觉搜索的速度与准确性',
   interactionFamily: 'position_selection',

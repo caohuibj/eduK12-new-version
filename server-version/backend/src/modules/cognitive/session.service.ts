@@ -1,4 +1,6 @@
 import { resolveAudienceDisclosure } from '../scale/policy/disclosure'
+import { isExaminerTask } from './school-performance/config'
+import { examinerAdministration, isAssignedOralExaminer } from './tasks/hanziwordreading/administration'
 import { isLoadedCompositeParticipantFeedbackDeferred } from '../assessment-policy/participant-feedback'
 import { trainingFeedbackAttemptSelect, trainingFeedbackParentSelect } from '../composite/training-feedback-binding'
 import { trainingPersistenceMetadata } from '../composite/training-persistence.policy'
@@ -331,6 +333,8 @@ const isPrismaUniqueViolation = (err: unknown): boolean =>
 
 /** 组装 runner payload（D4 §12）：绝不返回 participantKey / *Encrypted / userId。 */
 const buildRunnerPayload = async (session: {
+  userId?: string|null
+  compositeAttemptId?: string|null
   id: string
   assignmentId: string | null
   testType: string
@@ -346,7 +350,9 @@ const buildRunnerPayload = async (session: {
   anonymousCode?: string | null
   assignment?: { resolvedReportSnapshotEncrypted?: string | null } | null
   compositeAttempt?: { contextSnapshotHash?: string | null } | null
-}, nextTrialIndex?: number, exposeAnonymousCode = false, frozenReport?: FrozenReportSnapshot | null) => {
+}, nextTrialIndex?: number, exposeAnonymousCode = false, frozenReport?: FrozenReportSnapshot | null, authenticatedActor?: string) => {
+  const oral = isExaminerTask(session.testType)
+  if (oral && !(await isAssignedOralExaminer(session.id, authenticatedActor))) throw FORBIDDEN('请从已分配的学校教师观察任务进入')
   const selectedParent = await assertTrainingChildSelected(session as any)
   const { ensureCognitiveAdmissionAtDelivery, loadStoredCognitiveAdmission } = await import('./cognitive-admission.service')
   let admission: Awaited<ReturnType<typeof loadStoredCognitiveAdmission>> = null
@@ -364,6 +370,8 @@ const buildRunnerPayload = async (session: {
   const report = frozenReport ?? readFrozenReport(session.assignment?.resolvedReportSnapshotEncrypted)
   const entry = report ? null : requireCognitiveRegistryEntry(session.testType, session.engineVersion, session.scoringVersion)
   return { storedConfig, payload: {
+    ...(session.testType==='motorretention' && session.userId && session.assignmentId && !session.compositeAttemptId ? { motorVisitClock: true as const } : {}),
+    ...(oral ? { examinerAdministration } : {}),
     sessionId: session.id,
     ...(admission ? { sessionEpoch: admission.attemptEpoch } : {}),
     ...(persistence ? { trainingPersistence: persistence } : {}),
@@ -419,6 +427,7 @@ export const createSession = async (userId: string, assignmentId: string) => {
 
   // 无 existing → 这是"新 attempt"，才走完整资格链。
   const ctx = await loadStartableAssignment(assignmentId, userId)
+  if (isExaminerTask(ctx.config.testType)) throw FORBIDDEN('主试观察任务须通过学校教师观察任务施测')
 
   // 已用次数（COMPLETED/ABANDONED/INVALID 均计入；IN_PROGRESS 已在上方返回）。
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { nickname: true } })
@@ -502,7 +511,7 @@ export const getSession = async (userId: string, sessionId: string) => {
   if (session.status === 'COMPLETED') {
     // Relational cohort-only attempts expose terminal state but never an
     // individual Cognitive result. The parent cohort projection is authoritative.
-    const { payload: runnerPayload, storedConfig } = await buildRunnerPayload(session)
+    const { payload: runnerPayload, storedConfig } = await buildRunnerPayload(session, undefined, false, undefined, userId)
     if (session.compositeAttemptId && await isLoadedCompositeParticipantFeedbackDeferred(session.compositeAttempt)) {
       return { ...runnerPayload, status: session.status, finishedAt: session.finishedAt, feedbackDeferred: true }
     }
@@ -577,7 +586,7 @@ export const getSession = async (userId: string, sessionId: string) => {
   // D4：IN_PROGRESS / ABANDONED / INVALID 只回运行信息 + decrypted config + randomSeed，不返回 score/metrics。
   // 综合测评允许登录学生跨设备续答，因此服务端提供下一个安全的试次索引。
   const nextTrialIndex = (session.trials?.[0]?.trialIndex ?? -1) + 1
-  return await toRunnerPayload(session, nextTrialIndex)
+  return await toRunnerPayload(session, nextTrialIndex, false, undefined, userId)
 }
 
 /**
@@ -671,6 +680,7 @@ export const restartSession = async (userId: string, sessionId: string) => {
   const session = await prisma.cognitiveSession.findUnique({ where: { id: sessionId } })
   if (!session) throw NOT_FOUND('CognitiveSession not found')
   if (session.userId !== userId) throw FORBIDDEN('Not the owner of this session')
+  if (isExaminerTask(session.testType)) throw CONFLICT('请从学校教师观察任务重新安排现场施测')
   if (session.compositeAttemptId) {
     throw CONFLICT('综合测评中的认知任务必须重启整个综合测评')
   }

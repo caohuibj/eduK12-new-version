@@ -1,0 +1,103 @@
+{
+  "toolKey": "value_cost_english_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "英语｜把学习的价值和投入分开看",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "value_cost_english_zh_cn/1.1.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "value",
+      "cost"
+    ],
+    "scoreOrder": [
+      "value",
+      "cost"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "value",
+        "scoreLabel": "学科价值",
+        "headline": "学科价值",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这些题记录你是否认为英语重要、有用，以及是否重视它。分数越高，表示平均更认同这些价值描述，不直接说明兴趣或实际投入。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "三个题目的回答是否一样？均分在中间，不等于你在不同时间忽视或重视这门课。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "cost",
+        "scoreLabel": "时间与取舍代价",
+        "headline": "时间与取舍代价",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这些题记录你是否觉得英语占用太多时间、投入时间不足，或需要舍弃其他事情。分数越高，表示平均更认同这些时间与取舍描述。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "占用太多、投入不足和舍弃其他事情，你的回答一样吗？均分不能说明负担忽高忽低。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "分数按原题和原计分键计算，用于描述本次作答。",
+      "跨学科、年龄组或语言版本比较时，请先核对题本、样本和量尺。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

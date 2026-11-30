@@ -358,7 +358,10 @@ export async function freezeResearchWaveDraft(input:{
     const groupIpPolicy=freezeGroupIpPolicy(wave.groupIpPolicy,frozenAt)
     // Reject an unusable schedule before the immutable publication is persisted.
     resolveGroupIpOpenWindow(groupIpPolicy,wave,frozenAt)
-    const measurementNotice=freezeSurveyMeasurementNotice({cognitive:units.some(unit=>unit.kind==='COGNITIVE'),
+    const cognitiveUnits=units.filter(unit=>unit.kind==='COGNITIVE')
+    const nativeCognitive=cognitiveUnits.some(unit=>(unit.compiledDefinition as {schemaVersion?:number}).schemaVersion===2)
+    const measurementNotice=freezeSurveyMeasurementNotice({cognitive:cognitiveUnits.length>0,
+      ...(nativeCognitive?{nativeCognitiveTitles:cognitiveUnits.map(unit=>unit.title)}:{}),
       stagedSituational:units.some(unit=>unit.executionProtocol===SURVEY_NATIVE_SJT_PROTOCOL
         &&surveyNativeSituationalRequiresStageNotice(unit.compiledDefinition as SituationRuntimeDefinition)),
       linearSituational:units.some(unit=>unit.executionProtocol===SURVEY_NATIVE_SJT_PROTOCOL

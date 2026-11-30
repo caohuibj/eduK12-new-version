@@ -1,0 +1,2167 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "rasds38_adult_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "复元评估量表（RAS-DS，研究第3版38题）",
+      "abbreviation": "RAS-DS",
+      "instrumentFamily": "Recovery Assessment Scale – Domains and Stages"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "在精神健康服务中，从当事人的视角观察生活、希望、自主和归属感。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "rasds38"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "使用精神健康服务的成年人本人填写。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 38,
+      "estimatedMinutes": 8,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "当前或近期",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "rasds38_adult_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Hancock et al. (2015). Recovery Assessment Scale–Domains and Stages. University of Sydney, research version 3, simplified Chinese; 2019 manual, section 4.",
+        "url": "https://ras-ds.net.au/wp-content/uploads/2016/03/ras-ds-2016-simplified-chinese.pdf",
+        "locale": "zh-CN",
+        "territory": "AU",
+        "population": "使用精神健康服务的成年人本人填写。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://ras-ds.net.au/wp-content/uploads/2016/03/ras-ds-2016-simplified-chinese.pdf",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。 公开译本经项目简体措辞整理，仍须按备案版本核对测量等值性。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请逐项选出最符合你目前情况的回答。请尽量回答每项，可以与支持你的人讨论哪些活动有意义、哪些方面想进一步改善。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "专业储备，当前仅以合成答卷在隔离管理员环境验收。实际施测及个体解释需要相应服务角色、合适的专业人员与已核实的中文版本。"
+    ],
+    "allowedDeploymentModes": [
+      "STANDALONE"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "total": 38,
+            "valued": 25.0,
+            "future": 25.0,
+            "illness": 25.0,
+            "belonging": 25.0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "total",
+            "valued",
+            "future",
+            "illness",
+            "belonging"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "scores": {
+            "total": 152,
+            "valued": 100.0,
+            "future": 100.0,
+            "illness": 100.0,
+            "belonging": 100.0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "total",
+            "valued",
+            "future",
+            "illness",
+            "belonging"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "scores": {
+            "total": 95,
+            "valued": 62.5,
+            "future": 62.5,
+            "illness": 64.28571428571429,
+            "belonging": 60.714285714285715
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "total",
+            "valued",
+            "future",
+            "illness",
+            "belonging"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "scores": {
+            "total": null,
+            "valued": 65.0,
+            "future": 62.5,
+            "illness": 64.28571428571429,
+            "belonging": 60.714285714285715
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "total",
+            "valued",
+            "future",
+            "illness",
+            "belonging"
+          ]
+        }
+      },
+      {
+        "name": "一个领域全部空缺",
+        "answers": [
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "total": null,
+            "valued": null,
+            "future": 50.0,
+            "illness": 50.0,
+            "belonging": 50.0
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "total",
+            "valued",
+            "future",
+            "illness",
+            "belonging"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "rasds38_adult_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Recovery Assessment Scale – Domains and Stages",
+        "citation": "Hancock et al. (2015). Recovery Assessment Scale–Domains and Stages. University of Sydney, research version 3, simplified Chinese; 2019 manual, section 4.",
+        "url": "https://ras-ds.net.au/wp-content/uploads/2016/03/ras-ds-2016-simplified-chinese.pdf",
+        "publicationYear": 2015
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "r",
+          "options": [
+            {
+              "value": 1,
+              "label": "不符合",
+              "score": 25
+            },
+            {
+              "value": 2,
+              "label": "有点符合",
+              "score": 50
+            },
+            {
+              "value": 3,
+              "label": "大致符合",
+              "score": 75
+            },
+            {
+              "value": 4,
+              "label": "完全符合",
+              "score": 100
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "做有乐趣的事十分重要。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 1,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "养成健康的习惯十分重要。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 2,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "我做对我有意义的事。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 3,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "我不断有新的兴趣。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 4,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "我做有价值和对他人有帮助的事。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "我做能带给我极大满足的事情。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 6,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "如果我再次发病，我能应付。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 7,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "我能让自己好起来。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 8,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "我渴望成功。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 9,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "我有要达到的人生目标。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 10,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "我相信我能实现我当前的目标。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 11,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "我有能力处理生活中发生的事情。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 12,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "我喜欢我自己。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 13,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "我有人生目的。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 14,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "如果人们真正了解我，他们会喜欢我。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 15,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "如果我不断努力，我会越来越好。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 16,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "我知道我想成为什么样的人。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 17,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "好事最终会发生。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 18,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "对于自己的进步，主要归功于我自己。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 19,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "我对自己的将来抱着希望。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 20,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "我知道何时寻求帮助。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 21,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "我在有需要的时候会寻求帮助。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 22,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "我知道什么可以帮助我好转起来。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 23,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "我能从错误中吸取经验。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 24,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "我能识别自己发病的早期征兆。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 25,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q26",
+          "content": "我有计划让自己保持和改善健康。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 26,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q27",
+          "content": "我知道我可以做什么以减少症状带给我的困扰。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 27,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q28",
+          "content": "我知道有很多精神卫生服务机构可以帮助我。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 28,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q29",
+          "content": "虽然我的症状会恶化，但我知道我能应付。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 29,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q30",
+          "content": "症状对我生活的影响越来越小。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 30,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q31",
+          "content": "每次症状出现时，对我的干扰时间越来越短。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 31,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q32",
+          "content": "我有一些值得依靠的人。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 32,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q33",
+          "content": "即使我不相信自己，仍有其他人相信我。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 33,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q34",
+          "content": "与不同类型的朋友交往很重要。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 34,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q35",
+          "content": "我的一些朋友也有精神健康问题。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 35,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q36",
+          "content": "我的一些朋友没有精神健康问题。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 36,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q37",
+          "content": "我有一些可以依靠我的朋友。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 37,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q38",
+          "content": "我对自己家庭的现状感到满意。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 38,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q26",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q28",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q30",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q31",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q32",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q33",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q34",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q35",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q36",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q37",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q38",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "total",
+            "type": "total",
+            "label": "个人复元总分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "weighted_sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q29",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q31",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q32",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q33",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q34",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q35",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q36",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q37",
+                  "weight": 0.04
+                },
+                {
+                  "itemCode": "q38",
+                  "weight": 0.04
+                }
+              ]
+            }
+          },
+          {
+            "key": "valued",
+            "type": "dimension",
+            "label": "做有价值的事",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                }
+              ]
+            },
+            "missingPolicy": {
+              "type": "allow_missing_without_proration"
+            }
+          },
+          {
+            "key": "future",
+            "type": "dimension",
+            "label": "展望未来",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                }
+              ]
+            },
+            "missingPolicy": {
+              "type": "allow_missing_without_proration"
+            }
+          },
+          {
+            "key": "illness",
+            "type": "dimension",
+            "label": "管理病情",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q31",
+                  "weight": 1
+                }
+              ]
+            },
+            "missingPolicy": {
+              "type": "allow_missing_without_proration"
+            }
+          },
+          {
+            "key": "belonging",
+            "type": "dimension",
+            "label": "人际联系和归属感",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q33",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q34",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q35",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q36",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q37",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q38",
+                  "weight": 1
+                }
+              ]
+            },
+            "missingPolicy": {
+              "type": "allow_missing_without_proration"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "rasds38_adult_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "total"
+        ],
+        "scoreOrder": [
+          "total",
+          "valued",
+          "future",
+          "illness",
+          "belonging"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "total",
+            "scoreLabel": "个人复元总分",
+            "headline": "个人复元总分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "全部38题原始分相加，38–152分。个人复元反映自己对生活和进展的感受。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "valued",
+            "scoreLabel": "做有价值的事",
+            "headline": "做有价值的事",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "将本领域已答题的均分除以4，再乘以100。范围25–100，表示相对于本领域最高可得分的百分比。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "future",
+            "scoreLabel": "展望未来",
+            "headline": "展望未来",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "将本领域已答题的均分除以4，再乘以100。范围25–100，表示相对于本领域最高可得分的百分比。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "illness",
+            "scoreLabel": "管理病情",
+            "headline": "管理病情",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "将本领域已答题的均分除以4，再乘以100。范围25–100，表示相对于本领域最高可得分的百分比。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "belonging",
+            "scoreLabel": "人际联系和归属感",
+            "headline": "人际联系和归属感",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "将本领域已答题的均分除以4，再乘以100。范围25–100，表示相对于本领域最高可得分的百分比。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "领域分是相对于最高分的百分比，不能解读为康复概率。",
+          "同一个人多次填写时，应记录当时的生活及支持环境。"
+        ],
+        "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      }
+    }
+  }
+}

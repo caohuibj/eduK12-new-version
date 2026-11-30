@@ -1,0 +1,72 @@
+{
+  "toolKey": "scoff5_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.0.0-source-research",
+  "referencePolicy": {
+    "type": "declared",
+    "selections": [
+      {
+        "scoreKey": "scoff",
+        "referenceKind": "criterion_threshold",
+        "referenceVersion": "scoff5_zh_cn_research-published-research"
+      }
+    ]
+  },
+  "references": [
+    {
+      "schemaVersion": 1,
+      "instrumentType": "scale",
+      "instrumentKey": "scoff5_zh_cn_research",
+      "referenceVersion": "scoff5_zh_cn_research-published-research",
+      "status": "ACTIVE",
+      "entries": [
+        {
+          "scoreKey": "scoff",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "英国原研究的18–40岁女性病例，18–39岁女性对照。",
+            "match": {
+              "minAgeMonthsInclusive": 216,
+              "maxAgeMonthsExclusive": 492,
+              "countriesOrRegions": [
+                "GB"
+              ],
+              "sexAtBirth": [
+                "female"
+              ]
+            }
+          },
+          "source": {
+            "citation": "Morgan, Reid & Lacey (1999). The SCOFF questionnaire: assessment of a new screening tool for eating disorders. BMJ, 319, 1467–1468. Leung et al. (2009), Hong Kong secondary school validation.",
+            "url": "https://doi.org/10.1136/bmj.319.7223.1467",
+            "publicationYear": 1999
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "below",
+                "label": "低于原研究关注界值",
+                "minInclusive": 0,
+                "maxInclusive": 1
+              },
+              {
+                "key": "review",
+                "label": "达到原研究筛查界值",
+                "minInclusive": 2,
+                "maxInclusive": 5
+              }
+            ]
+          },
+          "limitations": [
+            "仅用于相应研究人群和填答版本。尚无本项目大陆简体版本的本地界值。"
+          ]
+        }
+      ]
+    }
+  ]
+}

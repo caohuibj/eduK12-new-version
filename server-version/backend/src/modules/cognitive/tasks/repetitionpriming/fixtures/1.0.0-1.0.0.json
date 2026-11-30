@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "repetitionpriming",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Frozen list B, hand-marked: pot, fan and pack correct among previously seen; lamp correct among unseen. Four usable pairs, signed difference +50 points.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 12,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "school-form-01",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "stage": "study",
+              "itemId": "shorts",
+              "visibleMs": 1502,
+              "maxGapMs": 17,
+              "interrupted": false,
+              "judgment": "no"
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "stage": "study",
+              "itemId": "pack",
+              "visibleMs": 1502,
+              "maxGapMs": 17,
+              "interrupted": false,
+              "judgment": "yes"
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "stage": "study",
+              "itemId": "fan",
+              "visibleMs": 1502,
+              "maxGapMs": 17,
+              "interrupted": false,
+              "judgment": "no"
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "stage": "study",
+              "itemId": "pot",
+              "visibleMs": 1502,
+              "maxGapMs": 17,
+              "interrupted": false,
+              "judgment": "yes"
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "stage": "test",
+              "itemId": "lamp",
+              "interrupted": false,
+              "choice": 3
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "stage": "test",
+              "itemId": "pot",
+              "interrupted": false,
+              "choice": 0
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "stage": "test",
+              "itemId": "basket",
+              "interrupted": false,
+              "choice": -1
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "stage": "test",
+              "itemId": "shirt",
+              "interrupted": false,
+              "choice": -1
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "stage": "test",
+              "itemId": "fan",
+              "interrupted": false,
+              "choice": 1
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "stage": "test",
+              "itemId": "flask",
+              "interrupted": false,
+              "choice": 1
+            }
+          },
+          {
+            "trialIndex": 10,
+            "payload": {
+              "stage": "test",
+              "itemId": "pack",
+              "interrupted": false,
+              "choice": 2
+            }
+          },
+          {
+            "trialIndex": 11,
+            "payload": {
+              "stage": "test",
+              "itemId": "shorts",
+              "interrupted": false,
+              "choice": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "pairedCount": 4,
+          "exposureCount": 4,
+          "seenUsable": 4,
+          "unseenUsable": 4,
+          "seenCorrect": 3,
+          "unseenCorrect": 1,
+          "seenAccuracy": 0.75,
+          "unseenAccuracy": 0.25,
+          "primingDifference": 50
+        },
+        "qualityFlags": {
+          "noPairs": false,
+          "incomplete": false,
+          "exposureLoss": false,
+          "interrupted": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 12,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "school-form-01",
+        "trials": []
+      },
+      "expectedError": "Expected 12 formal records, received 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 12,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "school-form-01",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "stage": "study",
+              "itemId": "shorts",
+              "visibleMs": 1502,
+              "maxGapMs": 17,
+              "interrupted": false,
+              "judgment": "no"
+            }
+          }
+        ]
+      },
+      "expectedError": "Expected 12 formal records, received 1"
+    }
+  ]
+}

@@ -44,7 +44,17 @@ const loadSessionAsset = async (
  *
  * 禁止为了 Fake UI 新增 backend endpoint（v1.1 §15）。
  */
+export interface ReviewWord {category: 'animals' | 'fruits'; word: string; count: number}
+export type WordDecision = Pick<ReviewWord,'word'|'category'> & {verdict:'included'|'excluded'}
+export type FluencyReviewPage = {
+  record:string; revision:number; finishedAt:string; words:ReviewWord[]; decisions:WordDecision[];
+  matched:number; confirmed:number; excluded:number; pending:number
+}
 export const cognitiveApi = {
+  fluencyReview: (id:string, record:string, finishedAt:string) => apiClient.get<FluencyReviewPage>(
+    '/cognitive/assignments/'+encodeURIComponent(id)+'/fluency-review?'+new URLSearchParams({record,finishedAt})),
+  saveFluencyReview: (id:string, body:{finishedAt:string;record:string;revision:number;decisions:WordDecision[]}) =>
+    apiClient.post<FluencyReviewPage>('/cognitive/assignments/'+encodeURIComponent(id)+'/fluency-review',body),
   collections: (id: string) => apiClient.get<Array<{ id: string; name: string; completedCount: number }>>(`/cognitive/assignments/${encodeURIComponent(id)}/collections`),
   professionalReports: (id: string, offset = 0, collectionId?: string) => apiClient.get<{
     assignmentId: string; assignmentTitle: string; total: number; offset: number; nextOffset: number | null

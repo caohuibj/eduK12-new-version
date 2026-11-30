@@ -1,0 +1,119 @@
+{
+  "toolKey": "csd4_28_adult_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "如何理解四组态度题的均分",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "csd4_28_adult_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "mach",
+      "narc",
+      "psych",
+      "sadism"
+    ],
+    "scoreOrder": [
+      "mach",
+      "narc",
+      "psych",
+      "sadism"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "mach",
+        "scoreLabel": "马基雅维利主义",
+        "headline": "马基雅维利主义",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "此分数是该组7道题的同意程度均分，范围1–5。仅用于与相同版本、相似样本的研究结果比较。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "narc",
+        "scoreLabel": "自恋特质",
+        "headline": "自恋特质",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "此分数是该组7道题的同意程度均分，范围1–5。仅用于与相同版本、相似样本的研究结果比较。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "psych",
+        "scoreLabel": "精神病态相关特质",
+        "headline": "精神病态相关特质",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "此分数是该组7道题的同意程度均分，范围1–5。仅用于与相同版本、相似样本的研究结果比较。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "sadism",
+        "scoreLabel": "日常施虐倾向",
+        "headline": "日常施虐倾向",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "此分数是该组7道题的同意程度均分，范围1–5。仅用于与相同版本、相似样本的研究结果比较。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "具有同名维度的中国28题版与英语SD4选题不同。",
+      "得分不作诊断、不作人格标签，不向教师或用人单位生成个人评语。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

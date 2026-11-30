@@ -1,0 +1,103 @@
+{
+  "toolKey": "ecipq22_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "分开看两类网络经历",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "ecipq22_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "victimization",
+      "aggression"
+    ],
+    "scoreOrder": [
+      "victimization",
+      "aggression"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "victimization",
+        "scoreLabel": "受到的网络侵扰",
+        "headline": "受到的网络侵扰",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "前11题合计0–44分。分数较高表示在这两个月内，自己遇到的这些行为较多或比较频繁。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "如果有经历仍让你不安，可以找信任的大人说一说，并一起考虑怎样保存证据、屏蔽或举报。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "aggression",
+        "scoreLabel": "自己曾对他人做出的行为",
+        "headline": "自己曾对他人做出的行为",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "后11题合计0–44分。分数较高表示在这两个月内，自己对别人做出的这些行为较多或比较频繁。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一件你希望处理得更好的事。可以先停止转发或评论，再想一想怎样尊重对方的边界。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "分数记录自述的行为频率。一次严重事件也值得求助，是否获得支持无需达到某个分数。",
+      "这份报告无法认定责任、调查事实或据以处分学生。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

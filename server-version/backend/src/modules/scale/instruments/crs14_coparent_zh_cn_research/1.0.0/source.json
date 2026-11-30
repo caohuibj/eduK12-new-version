@@ -1,0 +1,1024 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "crs14_coparent_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "共同养育关系简表（CRS‑14，成年家长简体研究译稿）",
+      "abbreviation": "CRS-14",
+      "instrumentFamily": "Brief Coparenting Relationship Scale"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "成年家长以本人视角报告与其共同养育伴侣在照顾同一名儿童时的整体配合。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "self_report",
+        "crs14_coparent_zh_cn_research"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "成年家长本人评价共同养育伴侣，原研究169对同住的美国夫妻，测量始于子女约半年，随访至三岁。这份简体研究译稿没有学龄、单亲、祖辈共同养育或一般亲密伴侣的等值证据。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 14,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "一般共同养育体验，末两题按通常一周三人同在时",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保留两类作答。前12题描述养育伴侣配合情况，后2题描述三人同在、以通常一周为判断范围的冲突。原表中间奇数字档没有文字，保留为数字。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "中文稿可作内部研究研发和合成验证。真实研究须以精确中文稿另行验证。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "crs14_coparent_zh_cn_research-evidence-1",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Feinberg ME, Brown LD, Kan ML. A Multi-Domain Self-Report Measure of Coparenting. 2012.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3499623/",
+        "population": "美国宾州169对首次为父母并同居的成年伴侣",
+        "notes": "首胎约6.5、13.7、36.8个月三次调查。14题缩短版对照全版效度。不是中国学龄家庭常模。",
+        "studyDesign": "配对纵向自评研究和全短版对应检验",
+        "locale": "en",
+        "territory": "US",
+        "rating": "MIXED",
+        "sampleSize": 169
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "Feinberg、Brown 与 Kan，A Multi-Domain Self-Report Measure of Coparenting，2012。取原著附录明确选择的14个全版题位。 https://pmc.ncbi.nlm.nih.gov/articles/PMC3499623/（来源文件 SHA-256 d56c16101e0aa54b51247c263384bcb7670c8dfcac80c471c9ce8d37867f8fa1）",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "保留两类作答。前12题描述养育伴侣配合情况，后2题描述三人同在、以通常一周为判断范围的冲突。原表中间奇数字档没有文字，保留为数字。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请以一名孩子为对象，自己回顾你和共同养育这名孩子的伴侣怎样配合。前面的说法选择符合程度。最后两题只想你、伴侣和孩子三个人同在的情形，再按通常一周出现的频率选择。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "Feinberg 等2012原著附录两段指导，保留双选项制、三人同在和一周频率要求。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring",
+      "translation"
+    ],
+    "notes": [
+      "宾州州立开发团队提供按研究说明申请途径。实际现场数字施测、独立简体译文分发以及商业范围另确认。https://sites.psu.edu/icopar/request-to-use-the-crs/"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全选首档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "coparenting_mean": 3.0
+          },
+          "totalScoreKeys": [
+            "coparenting_mean"
+          ]
+        }
+      },
+      {
+        "name": "全选末档",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 6
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "coparenting_mean": 3.0
+          },
+          "totalScoreKeys": [
+            "coparenting_mean"
+          ]
+        }
+      },
+      {
+        "name": "反向后量尺全域下界",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 6
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "coparenting_mean": 0.0
+          },
+          "totalScoreKeys": [
+            "coparenting_mean"
+          ]
+        }
+      },
+      {
+        "name": "反向后量尺全域上界",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "coparenting_mean": 6.0
+          },
+          "totalScoreKeys": [
+            "coparenting_mean"
+          ]
+        }
+      },
+      {
+        "name": "交错作答检验各维度",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "coparenting_mean": 3.4285714285714284
+          },
+          "totalScoreKeys": [
+            "coparenting_mean"
+          ]
+        }
+      },
+      {
+        "name": "首题缺答不折算",
+        "answers": [
+          {
+            "itemCode": "q02",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "coparenting_mean": null
+          },
+          "totalScoreKeys": [
+            "coparenting_mean"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "crs14_coparent_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "共同养育关系简表（CRS‑14，成年家长简体研究译稿）",
+        "citation": "Feinberg、Brown 与 Kan，A Multi-Domain Self-Report Measure of Coparenting，2012。取原著附录明确选择的14个全版题位。",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3499623/",
+        "publicationYear": 2012
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "宾州州立开发团队提供按研究说明申请途径。实际现场数字施测、独立简体译文分发以及商业范围另确认。https://sites.psu.edu/icopar/request-to-use-the-crs/"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 0,
+              "label": "完全不符合我们的情况",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "1",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "有一点符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "3",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "比较符合",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 6,
+              "label": "非常符合我们的情况",
+              "score": 6
+            }
+          ]
+        },
+        {
+          "key": "frequency",
+          "options": [
+            {
+              "value": 0,
+              "label": "从不",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "1",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "有时（一周一两次）",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "3",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "经常（每天一次）",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 6,
+              "label": "非常经常（每天好几次）",
+              "score": 6
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q01",
+          "content": "我认为我的伴侣是个好家长。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q02",
+          "content": "与有孩子之前相比，我和伴侣现在的关系更紧密。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q03",
+          "content": "我的伴侣很关注我们的孩子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q04",
+          "content": "我的伴侣喜欢和孩子玩，却把脏活累活留给我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q05",
+          "content": "我和伴侣对孩子有一致的养育目标。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q06",
+          "content": "我和伴侣在怎样养育孩子这件事上有不同想法。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q07",
+          "content": "我的伴侣会试图表现得比我更会照顾孩子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q08",
+          "content": "我的伴侣没有承担自己应分担的养育工作。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q09",
+          "content": "我的伴侣会妨碍我照顾和教育孩子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "在共同当家长的过程中，我们一起成长，变得更成熟。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "我的伴侣认可我为做好家长付出的努力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "我的伴侣让我觉得，对我们的孩子来说，我是最好的家长。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "我和伴侣会当着孩子的面，为与孩子无关的伴侣关系或婚姻问题争吵。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "在孩子面前，我和伴侣中有一人或两人会对彼此说刻薄或伤人的话。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q04",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q06",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q07",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q08",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q09",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "reverse"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "coparenting_mean",
+            "type": "total",
+            "label": "共同养育配合均分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "crs14_coparent_zh_cn_research/1.0.0/1.0.0-adult-illustrated",
+        "primaryScoreKeys": [
+          "coparenting_mean"
+        ],
+        "scoreOrder": [
+          "coparenting_mean"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "coparenting_mean",
+            "headline": "共同养育配合均分",
+            "summary": "这份分数记录你对你和伴侣共同照顾同一名儿童的体验。分数越高，表示这次回答里你报告了更多协作、支持与认可，或较少冲突。",
+            "source": {
+              "type": "score_only"
+            },
+            "scoreLabel": "共同养育配合均分（0–6）",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "选一件反复出现的小事，例如睡前安排或接送，先说你看到了什么，再和伴侣商量谁做哪一步、什么时候回看是否合用。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "这份报告反映填写者一个人的感受。同一个家庭里，双方对一件事可能有不同的看法。",
+          "请围绕同一名孩子阅读这份结果。它不评价整段伴侣关系，也不能代替对冲突或安全问题的具体了解。",
+          "14题答全后才显示平均分。单题涉及不同情境，这里不把两题拼成一个稳定的分领域结论。"
+        ],
+        "disclaimer": "这是根据这一次自评生成的研究试算结果。它可帮助回顾经历，不能用于诊断、排名或选拔。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "parent",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

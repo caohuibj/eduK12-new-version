@@ -1,0 +1,3277 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "eatqr65_short_self_zh_cn_research",
+    "instrumentVersion": "1.0.1"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "青少年早期气质量表修订版（EATQ-R，65题自评短版简体研究译本）",
+      "abbreviation": "EATQ-R65",
+      "instrumentFamily": "Early Adolescent Temperament Questionnaire–Revised, short self-report"
+    },
+    "construct": {
+      "primaryDomain": "PERSONALITY",
+      "secondaryDomains": [],
+      "constructDefinition": "描述早期青春期的气质及两项相关行为表现。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "eatqr65"
+      ]
+    },
+    "population": {
+      "minAge": 10,
+      "maxAge": 15,
+      "populationNotes": "本项目用于10–15岁青少年自评。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 65,
+      "estimatedMinutes": 14,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "本次自评",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "以作者短版65条原编号、2022校正反向键及原始锚点翻译。台湾自评本须另取原件核对长短版及措辞。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "eatqr65_short_self_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Ellis & Rothbart; author short-form scoring sheet corrected 2022-06-22. Response anchors in Ellis (2002), https://research.bowdoin.edu/rothbart-temperament-questionnaires/files/2016/09/ellis-dissertation-2002.pdf",
+        "url": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/files/2022/06/EATQ-Rshortscoresheet1_withsyntax-fixed-6-22-22.pdf",
+        "locale": "en",
+        "territory": "US",
+        "population": "作者短版条目分析的177名青少年，年龄约10.6–16岁。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "以作者短版65条原编号、2022校正反向键及原始锚点翻译。台湾自评本须另取原件核对长短版及措辞。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.1",
+    "translationSource": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/files/2022/06/EATQ-Rshortscoresheet1_withsyntax-fixed-6-22-22.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "根据 Rothbart 实验室的 EATQ-R 简版核对第1题，保留写作业时集中注意力的情境。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "version": "1.0.1",
+    "language": "zh-CN",
+    "text": "下面每句话说的是一个人平时可能有的感受或做法。请判断它在多大程度上符合平时的你。",
+    "source": "项目简体措辞核订。 https://research.bowdoin.edu/rothbart-temperament-questionnaires/files/2022/06/EATQ-Rshortscoresheet1_withsyntax-fixed-6-22-22.pdf"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 120,
+        "maxExclusive": 192
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q46",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q47",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q48",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q49",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q50",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q51",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q52",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q53",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q54",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q55",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q56",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q57",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q58",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q59",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q60",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q61",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q62",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q63",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q64",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q65",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "acv": 3.4,
+            "aff": 1.0,
+            "agg": 1.0,
+            "att": 3.0,
+            "dep": 1.6666666666666667,
+            "fea": 1.0,
+            "fru": 1.0,
+            "inh": 2.6,
+            "ple": 1.0,
+            "per": 1.0,
+            "shy": 2.0,
+            "sur": 2.3333333333333335
+          },
+          "totalScoreKeys": [
+            "acv",
+            "aff",
+            "agg",
+            "att",
+            "dep",
+            "fea",
+            "fru",
+            "inh",
+            "ple",
+            "per",
+            "shy",
+            "sur"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q46",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q47",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q48",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q49",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q50",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q51",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q52",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q53",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q54",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q55",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q56",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q57",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q58",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q59",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q60",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q61",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q62",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q63",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q64",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q65",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "acv": 2.6,
+            "aff": 5.0,
+            "agg": 5.0,
+            "att": 3.0,
+            "dep": 4.333333333333333,
+            "fea": 5.0,
+            "fru": 5.0,
+            "inh": 3.4,
+            "ple": 5.0,
+            "per": 5.0,
+            "shy": 4.0,
+            "sur": 3.6666666666666665
+          },
+          "totalScoreKeys": [
+            "acv",
+            "aff",
+            "agg",
+            "att",
+            "dep",
+            "fea",
+            "fru",
+            "inh",
+            "ple",
+            "per",
+            "shy",
+            "sur"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q46",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q47",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q48",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q49",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q50",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q51",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q52",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q53",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q54",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q55",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q56",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q57",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q58",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q59",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q60",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q61",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q62",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q63",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q64",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q65",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "acv": 3.2,
+            "aff": 2.8,
+            "agg": 3.0,
+            "att": 2.3333333333333335,
+            "dep": 2.3333333333333335,
+            "fea": 3.0,
+            "fru": 3.4285714285714284,
+            "inh": 2.4,
+            "ple": 2.8,
+            "per": 3.5,
+            "shy": 3.0,
+            "sur": 3.3333333333333335
+          },
+          "totalScoreKeys": [
+            "acv",
+            "aff",
+            "agg",
+            "att",
+            "dep",
+            "fea",
+            "fru",
+            "inh",
+            "ple",
+            "per",
+            "shy",
+            "sur"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q46",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q47",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q48",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q49",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q50",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q51",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q52",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q53",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q54",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q55",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q56",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q57",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q58",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q59",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q60",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q61",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q62",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q63",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q64",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q65",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "limited",
+          "scores": {
+            "acv": 3.2,
+            "aff": 2.8,
+            "agg": 3.0,
+            "att": 2.4,
+            "dep": 2.3333333333333335,
+            "fea": 3.0,
+            "fru": 3.4285714285714284,
+            "inh": 2.4,
+            "ple": 2.8,
+            "per": 3.5,
+            "shy": 3.0,
+            "sur": 3.3333333333333335
+          },
+          "totalScoreKeys": [
+            "acv",
+            "aff",
+            "agg",
+            "att",
+            "dep",
+            "fea",
+            "fru",
+            "inh",
+            "ple",
+            "per",
+            "shy",
+            "sur"
+          ]
+        }
+      },
+      {
+        "name": "整组害羞未答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q46",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q47",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q48",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q49",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q50",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q51",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q52",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q54",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q55",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q56",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q57",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q58",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q59",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q60",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q61",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q62",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q63",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q64",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q65",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "acv": 3.4,
+            "aff": 1.0,
+            "agg": 1.0,
+            "att": 3.0,
+            "dep": 1.6666666666666667,
+            "fea": 1.0,
+            "fru": 1.0,
+            "inh": 2.6,
+            "ple": 1.0,
+            "per": 1.0,
+            "shy": null,
+            "sur": 2.3333333333333335
+          },
+          "totalScoreKeys": [
+            "acv",
+            "aff",
+            "agg",
+            "att",
+            "dep",
+            "fea",
+            "fru",
+            "inh",
+            "ple",
+            "per",
+            "shy",
+            "sur"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "eatqr65_short_self_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.1"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Early Adolescent Temperament Questionnaire–Revised, short self-report",
+        "citation": "Ellis & Rothbart; author short-form scoring sheet corrected 2022-06-22. Response anchors in Ellis (2002), https://research.bowdoin.edu/rothbart-temperament-questionnaires/files/2016/09/ellis-dissertation-2002.pdf",
+        "url": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/files/2022/06/EATQ-Rshortscoresheet1_withsyntax-fixed-6-22-22.pdf",
+        "publicationYear": 2002
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 1,
+              "label": "几乎总是不符合",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "通常不符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "有时符合，有时不符合",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "通常符合",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "几乎总是符合",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "写作业时，我很容易集中注意力。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "一天中的大部分时间，我都觉得挺开心。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "我觉得搬去一个新城市会让人兴奋。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "我喜欢暖风吹在脸上的感觉。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "我生某个人的气时，往往会说一些明知会伤对方感情的话。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "周围有很小的变化，我也会注意到，比如房间里的灯变亮了。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "我很难按时把事情做完。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 7,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "和异性同龄人相处时，我会害羞。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 8,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "生气时，我会扔东西或摔坏东西。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 9,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "还没到拆礼物的时候，我也很难忍住不拆。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 10,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "我的朋友们好像比我玩得更开心。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 11,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "别人没有留意到的小变化，我往往也能察觉。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 12,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "如果我真的很生某个人的气，我可能会动手打对方。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 13,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "有人让我停止做一件事时，我很容易就能停下来。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 14,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "认识新朋友时，我会感到害羞。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 15,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "我喜欢听鸟儿鸣叫。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 16,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "我希望能找个人说说自己的心里话。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 17,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "开始做作业前，我会先玩一会儿，即使我知道不该这样。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 18,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "即使很安全，我也不愿意住在一个特别大的城市。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 19,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "常常只要一点小事，我就想哭。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 20,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "我对周围的声音很敏感。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 21,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "对于自己不喜欢的人，我说话做事往往不太客气。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 22,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "我喜欢看天上云朵的形状。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 23,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "看一个人的表情，我就能看出对方是不是在生气。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 24,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "打电话遇到占线时，我会觉得烦。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 25,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q26",
+          "content": "越是想拦住自己不去做不该做的事，我反而越容易去做。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 26,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q27",
+          "content": "我喜欢和自己亲近的人互相拥抱。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 27,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q28",
+          "content": "从陡坡上快速滑雪，听起来让我害怕。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 28,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q29",
+          "content": "别人没有察觉到，其实我挺容易难过。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 29,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q30",
+          "content": "遇到难做的作业，我会马上开始。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 30,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q31",
+          "content": "为了帮自己在乎的人，我几乎什么都愿意做。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 31,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q32",
+          "content": "坐在喜欢开快车的人车上，我会害怕。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 32,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q33",
+          "content": "我喜欢看树，也喜欢在树林里走走。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 33,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q34",
+          "content": "在学校从一门课转到另一门课时，我觉得很难马上切换状态。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 34,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q35",
+          "content": "和家人不在一起时，我会担心他们。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 35,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q36",
+          "content": "想做一件事却得不到父母同意时，我会很不高兴。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 36,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q37",
+          "content": "很多事都不顺利时，我会难过。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 37,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q38",
+          "content": "学习的时候，我觉得很难不受周围噪声影响、把注意力集中起来。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 38,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q39",
+          "content": "我会在截止日期前做完作业。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 39,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q40",
+          "content": "我会担心自己惹上麻烦。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 40,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q41",
+          "content": "周围有几件事同时发生时，我能留意到它们各自的进展。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 41,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q42",
+          "content": "我不怕尝试有风险的运动，比如深潜。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 42,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q43",
+          "content": "我能很容易地守住秘密。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 43,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q44",
+          "content": "和别人有亲密的关系对我很重要。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 44,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q45",
+          "content": "我是个害羞的人。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 45,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q46",
+          "content": "学校里有些同学会把人推到储物柜上，或把别人的书乱扔，遇到他们我会紧张。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 46,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q47",
+          "content": "正做着喜欢的事却不得不停下来时，我会有点恼火。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 47,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q48",
+          "content": "像登山这样的运动，我也不怕尝试。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 48,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q49",
+          "content": "我常把要完成的任务拖到快到截止日期才开始。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 49,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q50",
+          "content": "我真的很生朋友的气时，往往会冲对方发火。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 50,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q51",
+          "content": "我会担心父母去世或离开我。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 51,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q52",
+          "content": "我喜欢去人很多、很热闹的地方。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 52,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q53",
+          "content": "我不怎么害羞。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 53,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q54",
+          "content": "我是个相当热情友好的人。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 54,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q55",
+          "content": "有时明明是在过节或者旅行，本该玩得开心，我却还是会难过。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 55,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q56",
+          "content": "排很长的队让我特别烦。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 56,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q57",
+          "content": "在家里走进一间黑暗的房间时，我会害怕。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 57,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q58",
+          "content": "有时我会无缘无故找别人的麻烦。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 58,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q59",
+          "content": "别人跟我说一件事该怎么做时，我会认真听。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 59,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q60",
+          "content": "在功课上犯错时，我觉得很受挫。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 60,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q61",
+          "content": "我往往一件事做到一半，又跑去做别的事。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 61,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q62",
+          "content": "我说话时被人打断，会觉得很烦。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 62,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q63",
+          "content": "我能坚持自己的计划和目标。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 63,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q64",
+          "content": "一项任务没能做得很好时，我会很不高兴。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 64,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q65",
+          "content": "我喜欢秋天踩在落叶上发出的沙沙声。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 65,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "prorate_if_min_answered",
+          "minimumAnswered": 1
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q26",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q28",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q30",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q31",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q32",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q33",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q34",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q35",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q36",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q37",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q38",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q39",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q40",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q41",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q42",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q43",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q44",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q45",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q46",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q47",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q48",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q49",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q50",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q51",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q52",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q53",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q54",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q55",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q56",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q57",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q58",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q59",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q60",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q61",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q62",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q63",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q64",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q65",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "acv",
+            "type": "dimension",
+            "label": "行动启动与坚持",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q39",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q49",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "aff",
+            "type": "dimension",
+            "label": "亲近他人的愿望",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q31",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q44",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q54",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "agg",
+            "type": "dimension",
+            "label": "攻击行为",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q50",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q58",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "att",
+            "type": "dimension",
+            "label": "注意控制",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q34",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q38",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q41",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q59",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q61",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "dep",
+            "type": "dimension",
+            "label": "低落情绪",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q37",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q55",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "fea",
+            "type": "dimension",
+            "label": "害怕与担忧",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q35",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q40",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q46",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q51",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q57",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "fru",
+            "type": "dimension",
+            "label": "受阻后的烦躁",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q36",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q47",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q56",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q60",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q62",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q64",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "inh",
+            "type": "dimension",
+            "label": "抑制控制",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q43",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q63",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "ple",
+            "type": "dimension",
+            "label": "对愉悦感受的敏感度",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q33",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q65",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "per",
+            "type": "dimension",
+            "label": "对细微变化的敏感度",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "shy",
+            "type": "dimension",
+            "label": "害羞",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q45",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q53",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "sur",
+            "type": "dimension",
+            "label": "对刺激性体验的偏好",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q42",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q48",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q52",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.1-base",
+        "artworkKey": "eatqr65_short_self_zh_cn_research/1.0.1/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "acv",
+          "aff",
+          "agg",
+          "att",
+          "dep",
+          "fea"
+        ],
+        "scoreOrder": [
+          "acv",
+          "aff",
+          "agg",
+          "att",
+          "dep",
+          "fea",
+          "fru",
+          "inh",
+          "ple",
+          "per",
+          "shy",
+          "sur"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "acv",
+            "scoreLabel": "行动启动与坚持",
+            "headline": "行动启动与坚持",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示“行动启动与坚持”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "找一次感受与平常不同的经历。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "aff",
+            "scoreLabel": "亲近他人的愿望",
+            "headline": "亲近他人的愿望",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示“亲近他人的愿望”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "agg",
+            "scoreLabel": "攻击行为",
+            "headline": "攻击行为",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示“攻击行为”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "att",
+            "scoreLabel": "注意控制",
+            "headline": "注意控制",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示“注意控制”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "dep",
+            "scoreLabel": "低落情绪",
+            "headline": "低落情绪",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示“低落情绪”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "fea",
+            "scoreLabel": "害怕与担忧",
+            "headline": "害怕与担忧",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示“害怕与担忧”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "fru",
+            "scoreLabel": "受阻后的烦躁",
+            "headline": "受阻后的烦躁",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示“受阻后的烦躁”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "inh",
+            "scoreLabel": "抑制控制",
+            "headline": "抑制控制",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示“抑制控制”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "ple",
+            "scoreLabel": "对愉悦感受的敏感度",
+            "headline": "对愉悦感受的敏感度",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示“对愉悦感受的敏感度”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "per",
+            "scoreLabel": "对细微变化的敏感度",
+            "headline": "对细微变化的敏感度",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示“对细微变化的敏感度”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "shy",
+            "scoreLabel": "害羞",
+            "headline": "害羞",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示“害羞”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "sur",
+            "scoreLabel": "对刺激性体验的偏好",
+            "headline": "对刺激性体验的偏好",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示“对刺激性体验的偏好”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "12个维度分别阅读。攻击行为与低落情绪是随表行为指标，不能据此诊断。",
+          "按作者规则以每维的已答题求均分。若有效作答很少，报告仅作有限描述。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

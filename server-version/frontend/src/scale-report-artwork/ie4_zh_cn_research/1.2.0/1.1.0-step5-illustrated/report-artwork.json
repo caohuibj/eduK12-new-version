@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "ie4_zh_cn_research/1.2.0/1.1.0-step5-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "事情的结果由什么决定。哪些变化与你的选择有关；哪些条件来自外部环境；两个方面可以同时存在。"
+  },
+  "bands": []
+}

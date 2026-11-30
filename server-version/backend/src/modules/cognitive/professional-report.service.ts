@@ -11,7 +11,7 @@ import { requireCognitiveCollection, cognitiveCollectionSessionWhere } from './c
 
 /** A report-scoped pseudonym of a random session ID, stable across pagination
  * and key rotation. Never expose participant/user/session IDs or join persons. */
-const reportReference = (assignmentId: string, sessionId: string): string => `CR-${createHash('sha256')
+export const reportReference = (assignmentId: string, sessionId: string): string => `CR-${createHash('sha256')
   .update('cognitive-report-reference:v1\0').update(assignmentId).update('\0').update(sessionId)
   .digest('hex').slice(0, 24).toUpperCase()}`
 

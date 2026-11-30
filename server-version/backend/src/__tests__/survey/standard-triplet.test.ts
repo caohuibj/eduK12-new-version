@@ -11,7 +11,9 @@ describe('three independent versions and real synthetic scoring/report computati
  it.each(ready.map(s=>[s.identity.instrumentKey,s.identity.instrumentVersion]))('composes %s at %s without legacy deployment/rights gates',(key,version)=>{const p=parts(key,version),t=composeTriplet(key,p);expect(t.blockers).toEqual([]);expect(t.reference.metadata.content).toBeTruthy()})
  it('retains chemistry R1.1.0 unchanged while the new R matches the same four-band parameters',()=>{
   const key='teacher_subject_liking_chemistry_zh_cn',p=parts(key,'1.0.0')
-  const reports=registeredParts(key).filter(part=>part.axis==='REPORT'&&part.payload!==null)
+  const reports=registeredParts(key).filter(part=>
+    part.axis==='REPORT' && part.payload!==null && part.sourceVersion===p.CONTENT.sourceVersion
+  )
   expect(reports.map(report=>report.version).sort()).toEqual(['1.1.0','1.1.1'])
   const previous=reports.find(report=>report.version==='1.1.0')!,original=canonicalHash(previous.payload)
   expect(p.REPORT.version).toBe('1.1.1')
@@ -26,6 +28,19 @@ describe('three independent versions and real synthetic scoring/report computati
   expect(current.parts.CONTENT).toEqual(historical.parts.CONTENT);expect(current.parts.PARAMETERS).toEqual(historical.parts.PARAMETERS)
   expect(current.combinationHash).not.toBe(historical.combinationHash)
   expect(canonicalHash(previous.payload)).toBe(original)
+ })
+ it('uses one title when the report title repeats the source title',()=>{
+  const source=ready[0],key=source.identity.instrumentKey,p=parts(key,source.identity.instrumentVersion)
+  const definition=p.REPORT.payload
+  const title=source.catalog.identity.canonicalName
+  function withTitle(reportTitle:string){
+   const payload={definition,title:reportTitle}
+   return composeTriplet(key,{...p,REPORT:{...p.REPORT,payload,hash:canonicalHash(payload)}})
+  }
+  const matching=withTitle(title),distinct=withTitle('阅读自己的结果')
+  expect(matching.title).toBe(title)
+  expect(matching.template?.title).toBe(title)
+  expect(distinct.title).toBe(title+' · 阅读自己的结果')
  })
  it('a report-only change leaves content and parameters fixed, but creates a new combination',()=>{const s=ready[0],p=parts(s.identity.instrumentKey,s.identity.instrumentVersion),old=composeTriplet(s.identity.instrumentKey,p);const report=structuredClone(p.REPORT.payload) as any;report.reportVersion='new-report';report.interpretations[0].summary='Brief useful explanation.';p.REPORT={...p.REPORT,version:'new-report',payload:report,hash:canonicalHash(report)};const next=composeTriplet(s.identity.instrumentKey,p);expect(next.parts.CONTENT.hash).toBe(old.parts.CONTENT.hash);expect(next.parts.PARAMETERS.hash).toBe(old.parts.PARAMETERS.hash);expect(next.combinationHash).not.toBe(old.combinationHash);expect(next.blockers).toEqual([])})
  it('permits explicit empty parameters and no report while still scoring',()=>{const source=ready[0],p=parts(source.identity.instrumentKey,source.identity.instrumentVersion),empty=registeredParts(source.identity.instrumentKey).filter(p=>p.payload===null);p.PARAMETERS=empty.find(p=>p.axis==='PARAMETERS')!;p.REPORT=empty.find(p=>p.axis==='REPORT')!;const t=composeTriplet(source.identity.instrumentKey,p);expect(t.blockers).toEqual([]);expect(t.template).toBeNull();expect(t.references).toEqual([]);expect(computeStandardTrial(t,'no-report').every(c=>c.report===null&&c.scores.units.length===1)).toBe(true)})

@@ -31,7 +31,8 @@ export const inspectScaleContent = (file, text, legacyImports = manifest.legacyI
     if (ts.isImportDeclaration(node)) {
       const target = node.moduleSpecifier.text
       const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(file), target)) + '.ts'
-      if (!target.startsWith('.') || (!approved.has(resolved) && !resolved.startsWith(identityRoot) && !(legacyImports[file] ?? []).includes(target))) errors.push(`IMPORT_NOT_ALLOWED:${target}`)
+      const pinnedScorerImport = manifest.immutableScorers.some(pin => pin.instrumentSource === file && pin.path === resolved)
+      if (!target.startsWith('.') || (!approved.has(resolved) && !pinnedScorerImport && !resolved.startsWith(identityRoot) && !(legacyImports[file] ?? []).includes(target))) errors.push(`IMPORT_NOT_ALLOWED:${target}`)
     }
     if (ts.isExportDeclaration(node) && node.moduleSpecifier) errors.push('REEXPORT_NOT_ALLOWED')
     if (ts.isImportEqualsDeclaration(node) || ts.isNewExpression(node) || ts.isFunctionLike(node)

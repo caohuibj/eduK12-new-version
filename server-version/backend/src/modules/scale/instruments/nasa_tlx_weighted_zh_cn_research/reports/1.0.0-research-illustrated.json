@@ -1,0 +1,157 @@
+{
+  "toolKey": "nasa_tlx_weighted_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "回看完成任务的代价",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "nasa_tlx_weighted_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "weighted"
+    ],
+    "scoreOrder": [
+      "weighted",
+      "mental",
+      "physical",
+      "temporal",
+      "performance",
+      "effort",
+      "frustration"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "weighted",
+        "scoreLabel": "加权任务负荷",
+        "headline": "加权任务负荷",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "六个维度按两两选择的次数加权，总权重15，结果为0–100。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "再做一次时你会调整什么。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "mental",
+        "scoreLabel": "脑力需求",
+        "headline": "脑力需求",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示你报告的脑力需求越强。 本项0–100分。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "physical",
+        "scoreLabel": "体力需求",
+        "headline": "体力需求",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示你报告的体力需求越强。 本项0–100分。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "temporal",
+        "scoreLabel": "时间压力",
+        "headline": "时间压力",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示你报告的时间压力越强。 本项0–100分。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "performance",
+        "scoreLabel": "任务表现",
+        "headline": "任务表现",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示越觉得自己的完成情况与期望有差距。 本项0–100分。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "effort",
+        "scoreLabel": "付出的努力",
+        "headline": "付出的努力",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示你报告的付出的努力越强。 本项0–100分。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "frustration",
+        "scoreLabel": "挫败感",
+        "headline": "挫败感",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示你报告的挫败感越强。 本项0–100分。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "任务、用时和设备环境会影响作答，跨人或跨任务比较需保留这些条件。",
+      "加权与等权结果的算法不同，请在导出时保留版本。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

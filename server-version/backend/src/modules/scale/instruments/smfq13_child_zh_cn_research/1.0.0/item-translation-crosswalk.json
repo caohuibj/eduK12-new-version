@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "purpose": "英语儿童自评原题与独立简体研发译稿逐题对应。中文运行题本见 source.json。",
+  "source": "https://eadn-wc02-15579226.nxedge.io/wp-content/uploads/2025/04/MFQ-Child-Short.pdf",
+  "positions": [
+    {
+      "itemCode": "q01",
+      "sourceText": "I felt miserable or unhappy.",
+      "translationNote": "保留难受或不开心两种表达。"
+    },
+    {
+      "itemCode": "q02",
+      "sourceText": "I didn’t enjoy anything at all.",
+      "translationNote": "保留对任何事情都感受不到乐趣的全范围。"
+    },
+    {
+      "itemCode": "q03",
+      "sourceText": "I felt so tired I just sat around and did nothing.",
+      "translationNote": "保留因疲乏而坐着不活动。"
+    },
+    {
+      "itemCode": "q04",
+      "sourceText": "I was very restless.",
+      "translationNote": "保留坐立不安，不改为害怕某事。"
+    },
+    {
+      "itemCode": "q05",
+      "sourceText": "I felt I was no good anymore.",
+      "translationNote": "保留对自身价值和能力的全局负面感受，与另一题‘是个坏人’区分。"
+    },
+    {
+      "itemCode": "q06",
+      "sourceText": "I cried a lot.",
+      "translationNote": "保留哭得多的频率情形。"
+    },
+    {
+      "itemCode": "q07",
+      "sourceText": "I found it hard to think properly or concentrate.",
+      "translationNote": "保留清楚思考和集中注意两个表现。"
+    },
+    {
+      "itemCode": "q08",
+      "sourceText": "I hated myself.",
+      "translationNote": "保留对自身的厌恶感，不增加行为推断。"
+    },
+    {
+      "itemCode": "q09",
+      "sourceText": "I was a bad person.",
+      "translationNote": "保留对自身品行的负面评价。"
+    },
+    {
+      "itemCode": "q10",
+      "sourceText": "I felt lonely.",
+      "translationNote": "描述本人感到孤单。"
+    },
+    {
+      "itemCode": "q11",
+      "sourceText": "I thought nobody really loved me.",
+      "translationNote": "保留‘没人真正爱我’是本人的感受。"
+    },
+    {
+      "itemCode": "q12",
+      "sourceText": "I thought I could never be as good as other kids.",
+      "translationNote": "保留永远比不上其他孩子的比较。"
+    },
+    {
+      "itemCode": "q13",
+      "sourceText": "I did everything wrong.",
+      "translationNote": "保留对自己做事全盘否定的感受。"
+    }
+  ]
+}

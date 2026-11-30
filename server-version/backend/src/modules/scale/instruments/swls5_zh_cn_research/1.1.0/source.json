@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "swls5_zh_cn_research",
+    "instrumentVersion": "1.1.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 2,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "生活满意度量表（SWLS‑5，大陆措辞研究修订）",
+      "abbreviation": "SWLS-5",
+      "instrumentFamily": "Satisfaction With Life Scale"
+    },
+    "construct": {
+      "primaryDomain": "WELL_BEING",
+      "secondaryDomains": [],
+      "constructDefinition": "个体对自己的整体生活作出的满意度评价。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "self_report",
+        "research",
+        "zh-CN"
+      ]
+    },
+    "population": {
+      "minAge": 12,
+      "maxAge": 18,
+      "gradeRange": {
+        "minGrade": 7,
+        "maxGrade": 12
+      },
+      "populationNotes": "12至18岁、七至十二年级学生的内部研究范围；既有原版或其他中文样本的测量表现不能直接移用至本项目修订稿。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 5,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED"
+      ],
+      "timeFrame": "通常的情况，无指定回顾期",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保持固定顺序和原分值。题文、指导语和选项均为项目大陆措辞研究修订。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "内部研发和研究范围，确切简体工具本地适用性须核定。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "swls-original-1985",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "locale": "en",
+        "territory": "US",
+        "population": "原量表开发样本",
+        "studyDesign": "内部一致性与构念效度",
+        "rating": "SUFFICIENT",
+        "citation": "Diener et al. (1985), Journal of Personality Assessment.",
+        "url": "https://doi.org/10.1207/s15327752jpa4901_13",
+        "doi": "10.1207/s15327752jpa4901_13"
+      },
+      {
+        "evidenceId": "swls-cross-national-adolescent",
+        "evidenceType": "MEASUREMENT_INVARIANCE",
+        "locale": "en",
+        "territory": "CN",
+        "population": "包含中国在内的24个国家和地区青少年多语研究",
+        "studyDesign": "多群体测量等值检验",
+        "rating": "MIXED",
+        "citation": "The Satisfaction with Life Scale in Adolescent Samples: Measurement Invariance across 24 Countries and Regions, Age, and Gender.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8784202/",
+        "notes": "原5题7点评估的研究范围线索，所用具体中文与Yuen版本的关系仍待核。locale 此处为论文语言。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-Hant",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.1.0",
+    "translationSource": "以作者资料中固定的繁体中文原件为底本，并回核本项目较早的简体转写 1.0.0，结合原发布版意思校读，重写不自然的表达，未通过等值检验。 https://labs.psychology.illinois.edu/~ediener/Documents/SWLS_Chinese.pdf",
+    "adaptationMethod": "CULTURAL_ADAPTATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "项目大陆措辞研究修订；旧版历史仍可回读。待独立审校、学生认知访谈及桥接比较。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请读下面五句话，想一想你有多同意每句话，选择最符合自己想法的一项。",
+    "language": "zh-CN",
+    "version": "1.1.0",
+    "source": "项目大陆措辞研究修订，基于同键 1.0.0 版并参照原作者资料。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "swls5_zh_cn_research-1.1.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 144,
+        "maxExclusive": 228
+      },
+      "grades": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    "requiredContextKeys": [
+      "birthYearMonth",
+      "gradeLevel"
+    ]
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "swls5_zh_cn_research-1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "swls5_zh_cn_research-1.1.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "Ed Diener 官网允许署名的免费研究使用。Yuen 文件的翻译与复制注明原作者特别许可，当前大陆措辞修订、再分发及在线使用的权利需独立核定。",
+      "https://eddiener.com/satisfaction-with-life-scale-swls/",
+      "本版为项目内部措辞修订，保留原量尺结构并另存为新内容版本，尚待当地审校和验证。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "swls5",
+        "locale": "zh-CN",
+        "localizationVersion": "1.1.0"
+      },
+      "respondentType": "SELF",
+      "source": {
+        "title": "生活满意度量表（SWLS‑5，大陆措辞研究修订）",
+        "citation": "Diener, E., Emmons, R. A., Larsen, R. J., & Griffin, S. (1985). The Satisfaction With Life Scale. J Pers Assess, 49(1), 71–75. doi:10.1207/s15327752jpa4901_13. Chinese Research Edition: Mantak Yuen, November 2002. 当前中文措辞为项目独立研究适配。",
+        "url": "https://labs.psychology.illinois.edu/~ediener/Documents/SWLS_Chinese.pdf",
+        "publicationYear": 2002
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "Ed Diener 官网允许署名的免费研究使用。Yuen 文件的翻译与复制注明原作者特别许可，当前大陆措辞修订、再分发及在线使用的权利需独立核定。 本版含项目自行调整的中文措辞。本次应用范围为内部研究试算；公开测量等值性与外部使用权限须单独确认。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "swls5_scale",
+          "options": [
+            {
+              "value": "1",
+              "label": "非常不同意",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "不同意",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "有些不同意",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "既不赞同也不反对",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "有些同意",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "同意",
+              "score": 6
+            },
+            {
+              "value": "7",
+              "label": "非常同意",
+              "score": 7
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "SWLS5_01",
+          "content": "我的生活大体上和我理想中的生活很接近。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "swls5_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SWLS5_02",
+          "content": "我的生活条件非常好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "swls5_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SWLS5_03",
+          "content": "我对自己的生活感到满意。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "swls5_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SWLS5_04",
+          "content": "到目前为止，我已经得到了生活中那些对我很重要、也是我想要的东西。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "swls5_scale",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SWLS5_05",
+          "content": "如果人生可以重来，我几乎不会改变什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "swls5_scale",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "SWLS5_01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SWLS5_02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SWLS5_03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SWLS5_04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SWLS5_05",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "life_satisfaction",
+            "type": "total",
+            "label": "生活满意度总分",
+            "description": "个体对自己的整体生活作出的满意度评价。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "SWLS5_01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SWLS5_02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SWLS5_03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SWLS5_04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SWLS5_05",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.1.0-content-preview",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        },
+        "primaryScoreKeys": [
+          "life_satisfaction"
+        ],
+        "scoreOrder": [
+          "life_satisfaction"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "life_satisfaction",
+            "scoreLabel": "生活满意度总分（5–35）",
+            "headline": "从整体看，你对自己的生活感觉怎么样？",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "把五道题相加，就得到这个总分。分数越高，表示你在这次填写时总体上越满意自己的生活。可以想想哪些日常经历最影响你的感受。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "挑一件最近觉得不错的事，再想一件希望慢慢改变的事。写出你本周愿意试的一小步。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "问卷关注整体生活评价，未指定最近一周或两周。",
+          "五题全答才计算分数。这里没有同龄比较或分档。",
+          "本版以作者资料库收录的 Yuen 中文版为底本，项目按大陆学生日常用语调整了题目、选项和指导语。",
+          "新的用词仍需目标学生认知访谈和跨版本等值性验证。"
+        ],
+        "disclaimer": "有时候，不同部分的生活会让人有不同感受。可以从一个具体的感受开始想一想。"
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "minimum",
+        "answers": [
+          {
+            "itemCode": "SWLS5_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SWLS5_02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SWLS5_03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SWLS5_04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SWLS5_05",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "life_satisfaction": 5
+          },
+          "totalScoreKeys": [
+            "life_satisfaction"
+          ]
+        }
+      },
+      {
+        "name": "middle",
+        "answers": [
+          {
+            "itemCode": "SWLS5_01",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SWLS5_02",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SWLS5_03",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SWLS5_04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SWLS5_05",
+            "responseValue": "4"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "life_satisfaction": 20
+          },
+          "totalScoreKeys": [
+            "life_satisfaction"
+          ]
+        }
+      },
+      {
+        "name": "maximum",
+        "answers": [
+          {
+            "itemCode": "SWLS5_01",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "SWLS5_02",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "SWLS5_03",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "SWLS5_04",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "SWLS5_05",
+            "responseValue": "7"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "life_satisfaction": 35
+          },
+          "totalScoreKeys": [
+            "life_satisfaction"
+          ]
+        }
+      },
+      {
+        "name": "mixed",
+        "answers": [
+          {
+            "itemCode": "SWLS5_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "SWLS5_02",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SWLS5_03",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SWLS5_04",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "SWLS5_05",
+            "responseValue": "7"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "life_satisfaction": 21
+          },
+          "totalScoreKeys": [
+            "life_satisfaction"
+          ]
+        }
+      },
+      {
+        "name": "missing",
+        "answers": [
+          {
+            "itemCode": "SWLS5_02",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "SWLS5_03",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "SWLS5_04",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "SWLS5_05",
+            "responseValue": "7"
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "life_satisfaction": null
+          },
+          "totalScoreKeys": [
+            "life_satisfaction"
+          ]
+        }
+      }
+    ]
+  }
+}

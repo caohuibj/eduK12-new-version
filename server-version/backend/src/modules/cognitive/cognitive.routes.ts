@@ -69,6 +69,8 @@ router.post('/assignments/:id/public-tokens/:tokenId/reveal', authenticate, requ
 router.delete('/assignments/:id/public-tokens/:tokenId', authenticate, requireTeacher, cognitiveController.disablePublicToken)
 
 // 教师端数据导出（下载路径携带 assignmentId，控制器会再次校验归属）
+router.get('/assignments/:id/fluency-review', authenticate, requireTeacher, cognitiveController.readFluencyReview)
+router.post('/assignments/:id/fluency-review', authenticate, requireTeacher, cognitiveController.saveFluencyReview)
 router.get('/assignments/:id/reports', authenticate, requireTeacher, cognitiveController.professionalReports)
 router.get('/assignments/:id/collections', authenticate, requireTeacher, cognitiveController.collections)
 router.get('/assignments/:id/export/artifacts/:artifactId/status', authenticate, requireTeacher, assessmentExportHttp('COGNITIVE', true))
@@ -85,6 +87,7 @@ router.post('/sessions/:id/video-capabilities', authenticate, cognitiveVideoCont
 router.post('/sessions/:id/restart', authenticate, requireRole(UserRole.STUDENT), cognitiveController.restartSession)
 
 // Final-only Cognitive submit: the complete trial sequence is persisted once.
+router.post('/sessions/:id/motor-visit', authenticate, requireRole(UserRole.STUDENT), respondentAttemptAccess, relationalCognitiveFinalConsentGuard, cognitiveController.motorVisit)
 router.post('/sessions/:id/submit', authenticate, respondentAttemptAccess, relationalCognitiveFinalConsentGuard, cognitiveController.submitSessionFinal)
 
 // D5 — Append-only Trial

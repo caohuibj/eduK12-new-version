@@ -66,14 +66,21 @@ const approvedAuthorization = (instrumentKey: string, instrumentVersion: string)
 }
 
 describe('Wave 1 P1 scale-library integration', () => {
-  it('accepts REVIEWED catalog-first entries as warnings while keeping ACCEPTED package binding fail-closed', () => {
+  it('keeps missing package warnings and refuses to bind the historical PSS-10 candidate to a different version', () => {
     const registry = createScaleCatalogRegistry(WAVE1_P1_SCALE_CATALOG_MANIFESTS)
-    expect(registry.valid).toBe(true)
     expect(registry.entries).toHaveLength(4)
-    expect(registry.entries.every((entry) => entry.bindingStatus === 'PACKAGE_MISSING')).toBe(true)
+    expect(registry.entries.filter((entry) => entry.bindingStatus === 'PACKAGE_MISSING')).toHaveLength(2)
     const missingDiagnostics = registry.diagnostics.filter((diagnostic) => diagnostic.code === 'CATALOG_PACKAGE_MISSING')
-    expect(missingDiagnostics).toHaveLength(4)
+    expect(missingDiagnostics).toHaveLength(2)
     expect(missingDiagnostics.every((diagnostic) => diagnostic.severity === 'warning')).toBe(true)
+
+    const historicalPss = registry.getEntry('pss10_zh_cn', '1.0.0')
+    expect(historicalPss?.bindingStatus).toBe('PACKAGE_VERSION_MISMATCH')
+    expect(historicalPss?.pkg).toBeUndefined()
+    expect(registry.valid).toBe(false)
+    expect(registry.getEntry('gse_zh_cn', '1.0.0')?.bindingStatus).toBe('PACKAGE_VERSION_MISMATCH')
+    expect(registry.diagnostics.filter(diagnostic => diagnostic.severity === 'error').map(diagnostic => diagnostic.code))
+      .toEqual(['CATALOG_PACKAGE_VERSION_MISMATCH', 'CATALOG_PACKAGE_VERSION_MISMATCH'])
   })
 
   it('keeps the six Wave 0 executable entries as the compatibility prefix and retains the four catalog-first P1 entries', () => {
@@ -82,7 +89,9 @@ describe('Wave 1 P1 scale-library integration', () => {
     expect(modelKeys.slice(0, LEGACY_EXECUTABLE_KEYS.length)).toEqual(LEGACY_EXECUTABLE_KEYS)
     WAVE1_P1_CATALOG_KEYS.forEach((key) => expect(modelKeys).toContain(key))
 
-    const wave1 = model.entries.filter((entry) => WAVE1_P1_CATALOG_KEYS.has(entry.identity.instrumentKey))
+    const wave1 = model.entries.filter((entry) =>
+      entry.identity.instrumentVersion === '1.0.0' && WAVE1_P1_CATALOG_KEYS.has(entry.identity.instrumentKey),
+    )
     expect(wave1).toHaveLength(4)
     expect(wave1.every((entry) => entry.availability.status === 'NOT_AVAILABLE')).toBe(true)
     expect(wave1.every((entry) => entry.availability.launch === undefined)).toBe(true)
@@ -118,7 +127,7 @@ describe('Wave 1 P1 scale-library integration', () => {
     expect(dass.governance?.packageReleaseStatus).toBe('NOT_BUILT')
     expect(dass.governance?.gate.publishable).toBe(false)
 
-    const gse = model.entries.find((entry) => entry.identity.instrumentKey === 'gse_zh_cn')!
+    const gse = model.entries.find((entry) => entry.identity.instrumentKey === 'gse_zh_cn' && entry.identity.instrumentVersion === '1.0.0')!
     expect(gse.applicability.populationNotes).toContain('9,578')
     expect(gse.evidence.recordCount).toBe(2)
 
@@ -126,9 +135,20 @@ describe('Wave 1 P1 scale-library integration', () => {
     expect(mpfi.applicability.populationNotes).toContain('3,568')
     expect(mpfi.report.dimensionLabels).toEqual(['心理灵活性', '心理不灵活性'])
 
-    const pss = model.entries.find((entry) => entry.identity.instrumentKey === 'pss10_zh_cn')!
+    const pss = model.entries.find((entry) =>
+      entry.identity.instrumentKey === 'pss10_zh_cn' && entry.identity.instrumentVersion === '1.0.0',
+    )!
     expect(pss.applicability.populationNotes).toContain('1,096')
     expect(pss.report.limitations.join(' ')).toContain('cut-off')
+
+    const researchDraft = model.entries.find((entry) =>
+      entry.identity.instrumentKey === 'pss10_zh_cn' && entry.identity.instrumentVersion === '1.1.0',
+    )!
+    expect(researchDraft.governance?.packageReleaseStatus).toBe('DRAFT')
+    expect(researchDraft.availability.status).toBe('NOT_AVAILABLE')
+    expect(researchDraft.availability.launch).toBeUndefined()
+    expect(researchDraft.references.policy).toBe('none')
+    expect(researchDraft.report.limitations.join(' ')).toContain('cut-off')
   })
 
   it('encodes respondent-safe DASS feedback as descriptive and non-numeric', () => {
@@ -160,7 +180,7 @@ describe('Wave 1 P1 scale-library integration', () => {
       nowIso: NOW,
       authorizations: [approvedAuthorization('gse_zh_cn', '1.0.0')],
     })
-    const gse = model.entries.find((entry) => entry.identity.instrumentKey === 'gse_zh_cn')!
+    const gse = model.entries.find((entry) => entry.identity.instrumentKey === 'gse_zh_cn' && entry.identity.instrumentVersion === '1.0.0')!
     expect(gse.rights.status).toBe('NOT_EVALUATED')
     expect(gse.availability.status).toBe('NOT_AVAILABLE')
     expect(gse.availability.launch).toBeUndefined()
@@ -180,7 +200,7 @@ describe('Wave 1 P1 scale-library integration', () => {
     ]))
     const efficacy = filterExpandedScaleLibraryEntries(model.entries, { primaryDomain: 'SELF_EFFICACY' })
     // GSE remains the sole P1 efficacy entry; later reviewed families are also discoverable.
-    expect(keys(efficacy.filter(entry => WAVE1_P1_CATALOG_KEYS.has(entry.identity.instrumentKey)))).toEqual(['gse_zh_cn'])
+    expect(keys(efficacy.filter(entry => entry.identity.instrumentVersion === '1.0.0' && WAVE1_P1_CATALOG_KEYS.has(entry.identity.instrumentKey)))).toEqual(['gse_zh_cn'])
     const expectedEfficacy = listScaleInstrumentSources()
       .filter(source => source.catalog.construct.primaryDomain === 'SELF_EFFICACY')
       .map(source => `${source.identity.instrumentKey}:${source.identity.instrumentVersion}`).sort()

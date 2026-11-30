@@ -1,0 +1,141 @@
+{
+  "toolKey": "mspss12_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-student",
+  "report": {
+    "reportVersion": "1.0.0-student",
+    "artworkKey": "mspss12_zh_cn_research/1.0.0/1.0.0-student",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "Codex 内容初审",
+        "reviewedAt": "2026-11-29T00:00:00Z",
+        "basis": "原英题与作者转引的中文资料逐题对照；计分按作者说明，文字和配图原创，仅对描述分作解释。此为编辑初审和内部试测稿，尚未做本地效度和专家译审。"
+      }
+    },
+    "primaryScoreKeys": [
+      "support_total"
+    ],
+    "scoreOrder": [
+      "support_total",
+      "family_support",
+      "friends_support",
+      "significant_other_support"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "support_total",
+        "headline": "遇到事情时，你觉得有人可以找吗？",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这次问卷看的是你自己感受到的支持。四个分数都在 1 到 7 之间，数值越高，表示你越认同相应的说法。总分是 12 道题的平均值，也可以分别看下面三个来源。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一件最近的小事。如果需要有人听一听、帮你想办法或陪你一会儿，你愿意先找谁？"
+          }
+        ],
+        "scoreLabel": "整体感受到的支持（1–7）"
+      },
+      {
+        "scoreKey": "family_support",
+        "headline": "家人可以怎样帮到你？",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "有时你需要家人听一听，有时更需要他们帮你想个办法。你可以回想一次被家人理解或帮到的经历。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "如果你愿意，可以用一句具体的话开口，比如“我现在想先说一会儿，你能听我讲完吗？”"
+          }
+        ],
+        "scoreLabel": "来自家人的支持（1–7）"
+      },
+      {
+        "scoreKey": "friends_support",
+        "headline": "和朋友在一起时，什么让你觉得有支持？",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "一起走一段路、课间聊几句，或者在你为难时帮你一把，都可能让你感到被朋友支持。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "如果你想和朋友聊聊，可以先问“你今天什么时候有空？有件小事想跟你说。”"
+          }
+        ],
+        "scoreLabel": "来自朋友的支持（1–7）"
+      },
+      {
+        "scoreKey": "significant_other_support",
+        "headline": "有没有一位让你觉得可以信任的人？",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "你想起的那个人由你自己决定。可能是你觉得可以借个肩膀、有人愿意听你分享开心或难过的人。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "support",
+            "text": "如果你希望多一个可以找的人，可以想想学校里哪些你信任的成年人愿意听你说话。"
+          }
+        ],
+        "scoreLabel": "来自一位对你重要的人的支持（1–7）"
+      }
+    ],
+    "limitations": [
+      "这份问卷告诉你这次填写时感受到的支持。遇到的事情和当时的心情变了，答案也可能不同。",
+      "这里没有拿你的得分和其他同学比较。",
+      "当前用的是供研究试测的简体中文工作译稿。"
+    ],
+    "disclaimer": "觉得一时找不到可以开口的人，仍可以慢慢找一个愿意听的人。你也可以从一位信任的老师或学校心理老师开始。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-student",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

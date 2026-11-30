@@ -43,6 +43,11 @@ const governed = (id: string, kind: 'FORM' | 'SCALE' | 'COGNITIVE' | 'SJT', hash
 })
 const cognitiveProfile = (testType: string, selected = 'research', hash = 'b'.repeat(64)) => ({
   kind: 'COGNITIVE' as const,
+  compiledDefinition: {
+    schemaVersion: 2, artifactHash: hash,
+    artifact: { schemaVersion: 2, identity: { testType },
+      execution: { presentation: null, referenceDefinitions: [], compiledRuntime: { referenceBindingDefinition: { selections: [] } } } },
+  },
   sourceProvenance: {
     source: { kind: 'COGNITIVE', sourceId: 'cognitive-profile:config:' + selected, sourceVersion: hash },
     cognitiveProfile: { artifactHash: hash, configuration: { kind: 'COGNITIVE_PROFILE', configId: 'config', profile: selected, testType } },
@@ -248,18 +253,25 @@ describe('expanded Survey public-source publication licensing', () => {
   it('maps directory-supported exact cognitive profiles across configurations without a source query', async () => {
     await authorizeSurveyStandardPublication(tx(), input([
       cognitiveProfile('reaction', 'experience'), cognitiveProfile('reaction', 'research', 'c'.repeat(64)), cognitiveProfile('gonogo'),
+      cognitiveProfile('digitbackward', 'experience'), cognitiveProfile('corsi', 'experience'),
+      cognitiveProfile('stroop'), cognitiveProfile('flanker'), cognitiveProfile('cpt'), cognitiveProfile('taskswitch'),
+      cognitiveProfile('memory'), cognitiveProfile('patterncompare'), cognitiveProfile('auditorynback'),
     ]))
     expect(mocks.tx.$queryRaw).not.toHaveBeenCalled()
-    expect(mocks.authorize).toHaveBeenCalledWith(mocks.tx, expect.objectContaining({ toolKeys: ['COGNITIVE:gonogo', 'COGNITIVE:reaction'] }))
+    expect(mocks.authorize).toHaveBeenCalledOnce()
+    expect(mocks.authorize).toHaveBeenCalledWith(mocks.tx, expect.objectContaining({
+      toolKeys: ['COGNITIVE:auditorynback', 'COGNITIVE:corsi', 'COGNITIVE:cpt', 'COGNITIVE:digitbackward',
+        'COGNITIVE:flanker', 'COGNITIVE:gonogo', 'COGNITIVE:memory', 'COGNITIVE:patterncompare',
+        'COGNITIVE:reaction', 'COGNITIVE:stroop', 'COGNITIVE:taskswitch'],
+    }))
   })
 
-  it('leaves private forms/scales, raw legacy cognitive/SJT and not-yet-listed span profiles compatible', async () => {
+  it('leaves private forms/scales and raw legacy cognitive/SJT compatible', async () => {
     await authorizeSurveyStandardPublication(tx(), input([
       { kind: 'FORM' }, { kind: 'SCALE' },
       { kind: 'FORM', sourceProvenance: { source: { kind: 'FORM', sourceId: 'questionnaire:private' } } },
       { kind: 'COGNITIVE', sourceProvenance: { source: { kind: 'COGNITIVE', sourceId: 'raw-config' }, cognitiveProfile: { testType: 'reaction' } } },
       { kind: 'SJT', sourceProvenance: { source: { kind: 'SJT', sourceId: 'registry:scenario' } } },
-      cognitiveProfile('digitbackward'), cognitiveProfile('corsi'),
     ]))
     expect(mocks.tx.$queryRaw).not.toHaveBeenCalled()
     expect(mocks.authorize).not.toHaveBeenCalled()
@@ -293,6 +305,7 @@ describe('expanded Survey public-source publication licensing', () => {
     const profile = cognitiveProfile('reaction')
     profile.sourceProvenance.cognitiveProfile.configuration.configId = 'another'
     await expect(authorizeSurveyStandardPublication(tx(), input([profile]))).rejects.toThrow('冻结认知配置来源不一致')
+    await expect(authorizeSurveyStandardPublication(tx(), input([cognitiveProfile('fake')]))).rejects.toThrow('冻结认知配置尚不可用于 Survey 发布')
     expect(mocks.tx.$queryRaw).not.toHaveBeenCalled()
     expect(mocks.authorize).not.toHaveBeenCalled()
   })

@@ -1,0 +1,1320 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "esq12_teen_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "服务体验问卷（ESQ，12–18岁青少年版）",
+      "abbreviation": "ESQ",
+      "instrumentFamily": "Experience of Service Questionnaire – 12–18岁青少年版"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "了解儿童、青少年及照顾者对服务过程和服务环境的评价。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "esq12"
+      ]
+    },
+    "population": {
+      "minAge": 12,
+      "maxAge": 18,
+      "populationNotes": "12–18岁青少年版，根据本人对实际服务的体验作答。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 12,
+      "estimatedMinutes": 3,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "当前或近期",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "esq12_teen_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Attride-Stirling (2002). Development of methods to capture users’ views of CAMHS. Brown et al. (2014). Satisfaction in Child and Adolescent Mental Health Services. CORC ESQ, original forms and scoring.",
+        "url": "https://www.corc.uk.net/media/2615/esq_selfreport_12-18.pdf",
+        "locale": "en",
+        "territory": "GB",
+        "population": "12–18岁青少年版，根据本人对实际服务的体验作答。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.corc.uk.net/media/2615/esq_selfreport_12-18.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请回想你在这家机构接受服务的经历，根据自己的真实感受选择。第13至15题可在本版本随附的开放意见页自由填写，也可以留空。13. 你觉得收到的帮助有哪些地方特别好？ 14. 有没有你不喜欢的地方，或希望这里改进的地方？ 15. 关于你收到的服务，还有什么想告诉我们的吗？",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 144,
+        "maxExclusive": 228
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "专业储备，当前仅以合成答卷在隔离管理员环境验收。实际施测及个体解释需要相应服务角色、合适的专业人员与已核实的中文版本。"
+    ],
+    "allowedDeploymentModes": [
+      "STANDALONE"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "care": 27,
+            "environment": 9
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "care",
+            "environment"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "scores": {
+            "care": null,
+            "environment": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "care",
+            "environment"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "scores": {
+            "care": null,
+            "environment": 7
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "care",
+            "environment"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "scores": {
+            "care": null,
+            "environment": 7
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "care",
+            "environment"
+          ]
+        }
+      },
+      {
+        "name": "两领域实质作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "care": 18,
+            "environment": 6
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "care",
+            "environment"
+          ]
+        }
+      },
+      {
+        "name": "不知道仅影响环境",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "care": 18,
+            "environment": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "care",
+            "environment"
+          ]
+        }
+      },
+      {
+        "name": "不知道仅影响过程",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "care": null,
+            "environment": 6
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "care",
+            "environment"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "esq12_teen_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Experience of Service Questionnaire – 12–18岁青少年版",
+        "citation": "Attride-Stirling (2002). Development of methods to capture users’ views of CAMHS. Brown et al. (2014). Satisfaction in Child and Adolescent Mental Health Services. CORC ESQ, original forms and scoring.",
+        "url": "https://www.corc.uk.net/media/2615/esq_selfreport_12-18.pdf",
+        "publicationYear": 2002
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "r1",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全符合",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "部分符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "不符合",
+              "score": 1
+            },
+            {
+              "value": 4,
+              "label": "不知道",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "r2",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全符合",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "部分符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "不符合",
+              "score": 1
+            },
+            {
+              "value": 4,
+              "label": "不知道",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "r3",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全符合",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "部分符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "不符合",
+              "score": 1
+            },
+            {
+              "value": 4,
+              "label": "不知道",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "r4",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全符合",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "部分符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "不符合",
+              "score": 1
+            },
+            {
+              "value": 4,
+              "label": "不知道",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "r5",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全符合",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "部分符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "不符合",
+              "score": 1
+            },
+            {
+              "value": 4,
+              "label": "不知道",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "r6",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全符合",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "部分符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "不符合",
+              "score": 1
+            },
+            {
+              "value": 4,
+              "label": "不知道",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "r7",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全符合",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "部分符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "不符合",
+              "score": 1
+            },
+            {
+              "value": 4,
+              "label": "不知道",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "r8",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全符合",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "部分符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "不符合",
+              "score": 1
+            },
+            {
+              "value": 4,
+              "label": "不知道",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "r9",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全符合",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "部分符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "不符合",
+              "score": 1
+            },
+            {
+              "value": 4,
+              "label": "不知道",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "r10",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全符合",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "部分符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "不符合",
+              "score": 1
+            },
+            {
+              "value": 4,
+              "label": "不知道",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "r11",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全符合",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "部分符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "不符合",
+              "score": 1
+            },
+            {
+              "value": 4,
+              "label": "不知道",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "key": "r12",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全符合",
+              "score": 3
+            },
+            {
+              "value": 2,
+              "label": "部分符合",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "不符合",
+              "score": 1
+            },
+            {
+              "value": 4,
+              "label": "不知道",
+              "score": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "我觉得接待我的人认真听我说话。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 1,
+          "responseSetKey": "r1",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "我觉得和接待我的人交谈很容易。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 2,
+          "responseSetKey": "r2",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "接待我的人对我很好。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 3,
+          "responseSetKey": "r3",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "我的看法和担心受到了认真对待。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 4,
+          "responseSetKey": "r4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "我觉得这里的人知道怎样帮助我。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "r5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "这里的人把我能得到哪些帮助解释得很清楚。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 6,
+          "responseSetKey": "r6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "我觉得接待我的人相互配合，一起帮助我。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 7,
+          "responseSetKey": "r7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "这里的设施很舒适，比如等候区。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 8,
+          "responseSetKey": "r8",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "预约时间通常很方便，比如不会耽误上学、社团活动或工作。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 9,
+          "responseSetKey": "r9",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "去预约地点相当方便。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 10,
+          "responseSetKey": "r10",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "如果朋友需要这种帮助，我会建议朋友来这里。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 11,
+          "responseSetKey": "r11",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "总的来说，我在这里得到的帮助很好。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 12,
+          "responseSetKey": "r12",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "care",
+            "type": "dimension",
+            "label": "服务过程满意度",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 9,
+              "max": 27
+            }
+          },
+          {
+            "key": "environment",
+            "type": "dimension",
+            "label": "服务环境满意度",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 3,
+              "max": 9
+            }
+          }
+        ],
+        "scorerKey": "esq.teen.corcplus"
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "esq12_teen_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "care",
+          "environment"
+        ],
+        "scoreOrder": [
+          "care",
+          "environment"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "care",
+            "scoreLabel": "服务过程满意度",
+            "headline": "服务过程满意度",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "采用CORC+方向。9项实质回答相加，9–27分，较高表示对服务体验更满意。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "environment",
+            "scoreLabel": "服务环境满意度",
+            "headline": "服务环境满意度",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "3项实质回答相加，3–9分。包括场所舒适度、时间安排和到达的便利程度。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "“不知道”和空白均不计分。某领域缺少实质回答时保留原始意见，该领域不输出完整总分。",
+          "开放意见供服务改善，单独保管。三种填写者和CORC+计分方向应随数据记录。"
+        ],
+        "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      }
+    }
+  }
+}

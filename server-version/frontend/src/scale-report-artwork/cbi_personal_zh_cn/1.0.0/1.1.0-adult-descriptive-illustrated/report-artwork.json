@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "cbi_personal_zh_cn/1.0.0/1.1.0-adult-descriptive-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "回顾最近的精力与疲惫。疲惫最容易在什么时候出现；它怎样影响了当时的活动；哪些休息或支持对你有效。"
+  },
+  "bands": []
+}

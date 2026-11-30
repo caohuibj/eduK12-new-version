@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'delaydiscount',
+  taxonomy: {
+    label: "延迟折扣",
+    primary: "14.03",
+    secondary: [],
+    aliases: ["延迟满足选择", "跨期选择", "Delay Discounting"],
+    rationale: "在即时较小与延后较大奖励之间选择，按延后选择比例与折扣指标描述取舍。",
+    metrics: ["aucDelayDiscounting", "laterChoiceRate"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '在“现在拿小奖励”和“过几天拿大奖励”之间做选择，看看你如何权衡等待。',
   plainAbilityHint: '对即时与延后奖赏的权衡倾向',
   interactionFamily: 'multi_option_selection',

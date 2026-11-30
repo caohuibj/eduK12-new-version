@@ -1,0 +1,91 @@
+{
+  "toolKey": "ipip_attending_emotions10_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "留意自己的情绪",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "ipip_attending_emotions10"
+    ],
+    "scoreOrder": [
+      "ipip_attending_emotions10"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "ipip_attending_emotions10",
+        "headline": "留意心里的变化，也允许暂时说不清",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "可以带走的一点：注意到感受，不必马上把它解释清楚。\n\n这十题关注你通常是否觉察、留意和思考自己的情绪，包括分析感受的原因。统一计分方向后的总分范围10–50；数值越大，表示这次整体更认可这些关注情绪的描述。它不判断你认识情绪是否准确，也不测你能不能把情绪调节好。\n\n例如，收到一个临时变更的消息，你也许先发现自己皱眉、想急着回应，之后才意识到有些失望。留意到这点，可以成为回看经历的入口；也可能当时说不出是什么感受，这不需要立刻变成一道必须答对的题。\n\n如果简短留意能帮你理解自己的需要，可以保留这种做法；如果反复追问原因让你越想越绕，也可以暂时停下。不必把关注得越多当成越好。下面是通用的观察选项，不是分数已判断你正在忽视情绪或过度分析。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "先用一个大概的词：如“有些紧张”“似乎失望”，也可以写“还说不清”。留意身体、想法或想做什么，不要求立刻找到唯一正确的名字。"
+          },
+          {
+            "category": "strategy",
+            "text": "把感受放回一件具体的事：问“刚才发生了什么，我在意哪一点？”只挑一个当下愿意看的片段，不必追溯所有原因。"
+          },
+          {
+            "category": "environment",
+            "text": "给留意留一个出口：如果已经绕圈，可以暂停记录，把注意力带回眼前的活动；想继续梳理时，再选择安静空间或信任的人。方法是否适合自己，比分析得多不多更重要。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这份中文版本还在研究完善，没有可用的人群分档或排名。十题需答完整才计算；漏答不是0分，关注多少也不等于调节能力好坏。"
+    ],
+    "disclaimer": "仅供成人研究和描述性自我了解，不用于心理诊断、能力鉴定或高风险决策。情绪关注不是整体情绪智力或调节能力。",
+    "artworkKey": "ipip_attending_emotions10_zh_cn_research/1.0.0/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

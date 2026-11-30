@@ -37,3 +37,5 @@ export const seeds: CognitiveSeed[] = [
     }
   }
 ]
+seeds.push({ testType: 'semanticfluency', engineVersion: '1.1.0', scoringVersion: '1.1.0', configVersion: '1.1.0', status: 'DRAFT',
+  name: '类别语义流畅性（可复核）', config: {totalTrials: 4, durationMs: 45000, stimulusSetVersion: 'semanticfluency-reviewed-v1', report: {reportVersion: '3.0.0', referenceMode: 'none'} } })

@@ -1,0 +1,153 @@
+{
+  "toolKey": "caas24_master_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "从一次生涯选择说起",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "caas24_master_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "adaptability"
+    ],
+    "scoreOrder": [
+      "adaptability",
+      "concern",
+      "control",
+      "curiosity",
+      "confidence"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "adaptability",
+        "scoreLabel": "生涯适应力总分",
+        "headline": "生涯适应力总分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "24题合计24–120分。四个方面反映不同资源，可以结合自己的近期经历分别阅读。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一次近期要作的选择，看看四种能力中最想用上哪一种。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "concern",
+        "scoreLabel": "生涯关注",
+        "headline": "生涯关注",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "得分越高，表示你越能想到未来，留意现在的选择会怎样影响以后。 本栏为6题合计，范围6–30分。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "写下关于未来最想先弄清的一件事。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "control",
+        "scoreLabel": "生涯控制",
+        "headline": "生涯控制",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "得分越高，表示你越能为自己的选择作决定并承担责任。 本栏为6题合计，范围6–30分。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "区分现在自己能决定的事和需要别人帮助的事。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "curiosity",
+        "scoreLabel": "生涯好奇",
+        "headline": "生涯好奇",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "得分越高，表示你越能主动了解周围的机会，考察不同选择。 本栏为6题合计，范围6–30分。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "找一个还不熟悉的专业或岗位，向有经验的人问一个问题。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "confidence",
+        "scoreLabel": "生涯信心",
+        "headline": "生涯信心",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "得分越高，表示你越有把握学习技能、克服困难并完成任务。 本栏为6题合计，范围6–30分。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想最近一次克服障碍的经过，记下自己用到的技能。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "自评反映当时感受，不能直接预测职业成就。",
+      "跨样本比较时应保留语言版本及计分单位。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

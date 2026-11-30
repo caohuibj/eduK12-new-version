@@ -1,0 +1,90 @@
+{
+  "toolKey": "res9_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.3.0-illustrated",
+  "title": "遇到变化时怎么应对",
+  "report": {
+    "reportVersion": "1.3.0-illustrated",
+    "artworkKey": "res9_zh_cn/1.0.0/1.3.0-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "Codex 内容初审",
+        "reviewedAt": "2026-11-29T00:00:00Z",
+        "basis": "对齐 Qing 等2022 Table 2 的9条简体和当前四等间五级作答；0–36、无常模与阈值。反馈及配图为平台原创。"
+      }
+    },
+    "primaryScoreKeys": [
+      "resilience_total"
+    ],
+    "scoreOrder": [
+      "resilience_total"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "resilience_total",
+        "scoreLabel": "心理韧性自评总分（0–36）",
+        "headline": "遇到麻烦或变化，你会怎样往下走？",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这个分数汇总九题，看你如何描述自己的信心、适应和遇到挫折后的应对。分数越高，表示你这次更认同问卷里的这些说法。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "想起一次后来慢慢应付过去的事。记下一件帮到你的做法或一个帮过你的人，下次遇到变化时可以先考虑它。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本版供成人研究，沿用发表的九题中文题干。",
+      "九项都回答后才显示总分。这里没有常模或等级。"
+    ],
+    "disclaimer": "遇到的事和可以获得的帮助都会影响你的应对。需要时也可以请人一起想办法。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.3.0-illustrated",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

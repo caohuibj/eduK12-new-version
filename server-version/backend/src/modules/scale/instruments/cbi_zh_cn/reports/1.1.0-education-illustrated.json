@@ -1,0 +1,121 @@
+{
+  "toolKey": "cbi_zh_cn",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.0-education-illustrated",
+  "title": "辨认疲惫来自哪些情境",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-education-illustrated",
+    "primaryScoreKeys": [
+      "personal_burnout",
+      "work_related_burnout",
+      "client_related_burnout"
+    ],
+    "scoreOrder": [
+      "personal_burnout",
+      "work_related_burnout",
+      "client_related_burnout"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "personal_burnout",
+        "headline": "整体疲惫：先看需要，不急着归因",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份报告带走一句话：疲惫值得被照顾，改善不必只靠自己再努力。\n\n三个方面分别是0–100的编码均分，不是百分比，也不合成19题总分。数值越大表示相关疲惫自述更多：有的题问频率，有的问程度。原版没有固定回顾天数。\n\n整体疲惫这一项关注身体、情绪、精力与恢复，不限于工作。例如，停下来后仍觉得身心很累，是可回顾的情境，不是系统查明了你的近况。工作安排、健康、睡眠和生活照护责任可能交织，问卷不能确定原因。已有能恢复一点的安排可以保留；若缺少时间或支持，也值得调整现实条件，而不把疲惫当个人失败。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "只选一次想了解的疲惫经历，看看当时的负担、休息条件和已有帮助。无需找出唯一原因，也不用向任何人证明自己已经足够累。"
+          },
+          {
+            "category": "support",
+            "text": "在可行处争取一项恢复条件，如暂缓非必要任务或请人分担。若疲惫持续、明显影响生活或令人担忧，可以寻求合适专业评估，不必先靠自我调整解决。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "work_related_burnout",
+        "headline": "工作相关疲惫：把工作要求也放进来",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一项七题按方向整理后取0–100均分，越大表示这次更常或更强地把疲惫、挫败与工作联系起来；不是问卷已经证实工作是全部原因，也不是教学能力评分。\n\n例如，下班后原本留给生活的精力很少，可以一起看任务量、节奏、工作时间和可获支持。这一项已统一计分方向，较大仍表示更多消耗，不是精力更足。\n\n已有合理边界可以保留；遇到持续超量或要求冲突时，需要的可能是减量、协调与资源，而不只是个人提高效率。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "environment",
+            "text": "挑一项最耗力的工作，说清需要调整的是数量、时限、优先级还是支持。安全可行时与有协调权限的人讨论；不便直接提出时，可先找可信支持，不要求独自承担改变。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "client_related_burnout",
+        "headline": "服务互动疲惫：照顾自己，不责怪对方",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "六题0–100均分，越大表示更常或更强地自述与服务对象互动相关的疲惫、挫败或消耗。它描述你的体验，不证明对方有问题，也不衡量你是否关心他们。\n\n在学校情境中服务对象可以是学生；例如，连续回应需求后格外需要安静，只是一个可能场景，不是问卷已判断学生造成负担。工作分工、支持与互动安排同样值得看。\n\n没有相应服务关系时，不能把缺答当成零消耗。已有合适支持可保留，也不必靠增加情感投入来证明负责。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "support",
+            "text": "选一个高负荷互动后的现实需要，如短暂交接、同伴协助或合理的回应时段；安全可行时共同商量。保护必要服务与对方尊重，也给照顾者留恢复条件，不要求强行亲近。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本独立中文工作稿尚未验证，不作等级、诊断或绩效判断；限成人工作情境，服务互动项需有相应经历。 有漏答但仍能计算时，只依据已答题，解释需更谨慎；漏答不算零分。"
+    ],
+    "disclaimer": "这是一份待人工审校的中文工作稿，不是临床诊断，不评价教师能力，不用于绩效问责、录用或学校排名。结果反映这次自述体验；中文分数不能自动与国外样本比较。",
+    "artworkKey": "cbi_zh_cn/1.0.1/1.1.0-education-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-education-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

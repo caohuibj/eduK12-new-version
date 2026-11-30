@@ -1,0 +1,80 @@
+{
+  "toolKey": "tascr12_child_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "孩子怎样体验这段合作",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "tascr12_child_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "alliance"
+    ],
+    "scoreOrder": [
+      "alliance"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "alliance",
+        "scoreLabel": "儿童感受到的治疗合作",
+        "headline": "儿童感受到的治疗合作",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "第2、5、7、8、11题反向后相加，12–48分。较高表示孩子感受到更多信任或合作。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "治疗阶段及当次任务可能影响作答。",
+      "研究结果应保留填写者和治疗阶段。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

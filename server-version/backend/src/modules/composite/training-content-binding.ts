@@ -1,3 +1,4 @@
+import {reviewedOralIdentity} from '../cognitive/tasks/hanziwordreading/administration'
 import { getCachedPublicTemplate, publicTemplatesForDatabase, type PublicTemplateStore } from '../assessment-runtime/public-templates'
 import { appendPublishedStartPlans, type PublishedStartScale } from '../assessment-runtime/published-start-plans'
 import {loadCognitiveProfileArtifact} from '../assessment-authorization/cognitive-profile-artifact'
@@ -455,9 +456,17 @@ export async function prepareTrainingContentAttemptBinding(db:Prisma.Transaction
     if(!snapshot.educationBinding||anchor.manifestHash!==input.snapshotHash||input.composite.createdBy!==anchor.origin.ownerUserId
       ||canonicalHash(snapshot.educationBinding.origin)!==canonicalHash(anchor.origin))fail('SNAPSHOT_INVALID')
     const measurementItems=input.composite.items.filter(item=>item.type!=='FORM')
+    const examinerMode=anchor.origin.entry==='SCHOOL' && anchor.origin.variantKey==='STUDENT:TEACHER_REPORT'
+    const observerConfigIds=examinerMode ? snapshot.units.flatMap(unit=>{
+      const native=unit.source.educationNative
+      return native?.provider==='COGNITIVE_CONFIG' && native.artifactHash && native.selectedBinding ? [native.sourceId] : []
+    }) : []
+    const examinerConfigs=new Set(observerConfigIds.length ? (await db.cognitiveTestConfig.findMany({where:{id:{in:observerConfigIds}},
+      select:{id:true,testType:true,engineVersion:true,scoringVersion:true,configVersion:true,config:true}})).filter(reviewedOralIdentity).map(config=>config.id) : [])
     if(measurementItems.length!==snapshot.units.length||snapshot.units.some(unit=>{
       const native=unit.source.educationNative
-      if(native)return !anchor.origin.variantKey.endsWith(':SELF')||!measurementItems.some(item=>item.id===unit.itemId&&(
+      const examinerUnit=native?.provider==='COGNITIVE_CONFIG' && Boolean(native.artifactHash && native.selectedBinding) && examinerConfigs.has(native.sourceId)
+      if(native)return (!anchor.origin.variantKey.endsWith(':SELF')&&!examinerUnit)||!measurementItems.some(item=>item.id===unit.itemId&&(
        native.provider==='COGNITIVE_CONFIG'?unit.family==='COGNITIVE'&&item.type==='COGNITIVE'&&item.cognitiveAssignmentId===unit.source.assignmentId&&item.cognitiveAssignment?.configId===native.sourceId
         &&item.cognitiveAssignment.profile===native.profile&&item.cognitiveAssignment.profileDefinitionVersion===native.profileDefinitionVersion&&item.cognitiveAssignment.resolvedConfigHash===native.resolvedConfigHash&&item.cognitiveAssignment.resolvedReportSnapshotEncrypted:
         unit.family==='SJT'&&item.type==='SITUATIONAL'&&item.situationalInstrumentKey===unit.source.instrumentKey&&item.situationalInstrumentVersion===unit.source.instrumentVersion))

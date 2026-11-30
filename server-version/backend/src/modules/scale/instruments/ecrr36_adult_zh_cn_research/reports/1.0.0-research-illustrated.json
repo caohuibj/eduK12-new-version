@@ -1,0 +1,93 @@
+{
+  "toolKey": "ecrr36_adult_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "在亲密关系里你怎样靠近和求助",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "ecrr36_adult_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "anxiety",
+      "avoidance"
+    ],
+    "scoreOrder": [
+      "anxiety",
+      "avoidance"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "anxiety",
+        "scoreLabel": "依恋焦虑",
+        "headline": "依恋焦虑",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "前18题按题键反向后取均分，1–7分。分数较高表示更常担心被疏远或失去关爱。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "avoidance",
+        "scoreLabel": "依恋回避",
+        "headline": "依恋回避",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "后18题按题键反向后取均分，1–7分。分数较高表示亲近、表达感受或依靠伴侣时更倾向保持距离。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "两项均分应分别解读，保留连续变化。",
+      "没有个人诊断或关系质量分界，伴侣与情境都可能影响体验。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "effortdiscount",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent display-based synthetic participant, fixed staged trace and hand-specified expected outcomes, separate from the production scorer.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "effortdiscount-switch-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "effortdiscount-audit-1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "offer0",
+                  "stimulus": "[\"选择本轮工作\",\"两边均做四题。固定规则只判断奇偶；交替规则逐题在奇偶与大小之间转换。\",\"\",[[\"fixed\",\"固定规则 · 2 分\"],[\"switch\",\"交替规则 · 2 分\"]],0]",
+                  "value": "fixed",
+                  "shown": 100,
+                  "responded": 450,
+                  "ended": 450,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/0work0",
+                  "stimulus": "[\"判断奇偶\",\"3\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 470,
+                  "responded": 820,
+                  "ended": 820,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/0work1",
+                  "stimulus": "[\"判断奇偶\",\"7\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 840,
+                  "responded": 1190,
+                  "ended": 1190,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/0work2",
+                  "stimulus": "[\"判断奇偶\",\"6\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 1210,
+                  "responded": 1560,
+                  "ended": 1560,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/0work3",
+                  "stimulus": "[\"判断奇偶\",\"8\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 1580,
+                  "responded": 1930,
+                  "ended": 1930,
+                  "interrupted": false
+                },
+                {
+                  "id": "payment0",
+                  "stimulus": "[\"本轮已完成\",\"答对 4 / 4，获得 2 个任务积分。\",\"\",[[\"go\",\"继续\"]],0]",
+                  "value": "go",
+                  "shown": 1950,
+                  "responded": 2300,
+                  "ended": 2300,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer1",
+                  "stimulus": "[\"选择本轮工作\",\"两边均做四题。固定规则只判断奇偶；交替规则逐题在奇偶与大小之间转换。\",\"\",[[\"fixed\",\"固定规则 · 2 分\"],[\"switch\",\"交替规则 · 4 分\"]],0]",
+                  "value": "switch",
+                  "shown": 2320,
+                  "responded": 2670,
+                  "ended": 2670,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/1work0",
+                  "stimulus": "[\"判断奇偶\",\"4\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 2690,
+                  "responded": 3040,
+                  "ended": 3040,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/1work1",
+                  "stimulus": "[\"判断大小\",\"8\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 3060,
+                  "responded": 3410,
+                  "ended": 3410,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/1work2",
+                  "stimulus": "[\"判断奇偶\",\"3\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 3430,
+                  "responded": 3780,
+                  "ended": 3780,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/1work3",
+                  "stimulus": "[\"判断大小\",\"7\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 3800,
+                  "responded": 4150,
+                  "ended": 4150,
+                  "interrupted": false
+                },
+                {
+                  "id": "payment1",
+                  "stimulus": "[\"本轮已完成\",\"答对 4 / 4，获得 4 个任务积分。\",\"\",[[\"go\",\"继续\"]],0]",
+                  "value": "go",
+                  "shown": 4170,
+                  "responded": 4520,
+                  "ended": 4520,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer2",
+                  "stimulus": "[\"选择本轮工作\",\"两边均做四题。固定规则只判断奇偶；交替规则逐题在奇偶与大小之间转换。\",\"\",[[\"fixed\",\"固定规则 · 2 分\"],[\"switch\",\"交替规则 · 6 分\"]],0]",
+                  "value": "switch",
+                  "shown": 4540,
+                  "responded": 4890,
+                  "ended": 4890,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/2work0",
+                  "stimulus": "[\"判断奇偶\",\"8\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 4910,
+                  "responded": 5260,
+                  "ended": 5260,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/2work1",
+                  "stimulus": "[\"判断大小\",\"7\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 5280,
+                  "responded": 5630,
+                  "ended": 5630,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/2work2",
+                  "stimulus": "[\"判断奇偶\",\"4\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 5650,
+                  "responded": 6000,
+                  "ended": 6000,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/2work3",
+                  "stimulus": "[\"判断大小\",\"9\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 6020,
+                  "responded": 6370,
+                  "ended": 6370,
+                  "interrupted": false
+                },
+                {
+                  "id": "payment2",
+                  "stimulus": "[\"本轮已完成\",\"答对 4 / 4，获得 6 个任务积分。\",\"\",[[\"go\",\"继续\"]],0]",
+                  "value": "go",
+                  "shown": 6390,
+                  "responded": 6740,
+                  "ended": 6740,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer3",
+                  "stimulus": "[\"选择本轮工作\",\"两边均做四题。固定规则只判断奇偶；交替规则逐题在奇偶与大小之间转换。\",\"\",[[\"fixed\",\"固定规则 · 2 分\"],[\"switch\",\"交替规则 · 4 分\"]],0]",
+                  "value": "switch",
+                  "shown": 6760,
+                  "responded": 7110,
+                  "ended": 7110,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/3work0",
+                  "stimulus": "[\"判断奇偶\",\"8\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 7130,
+                  "responded": 7480,
+                  "ended": 7480,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/3work1",
+                  "stimulus": "[\"判断大小\",\"3\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 7500,
+                  "responded": 7850,
+                  "ended": 7850,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/3work2",
+                  "stimulus": "[\"判断奇偶\",\"6\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 7870,
+                  "responded": 8220,
+                  "ended": 8220,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/3work3",
+                  "stimulus": "[\"判断大小\",\"2\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 8240,
+                  "responded": 8590,
+                  "ended": 8590,
+                  "interrupted": false
+                },
+                {
+                  "id": "payment3",
+                  "stimulus": "[\"本轮已完成\",\"答对 4 / 4，获得 4 个任务积分。\",\"\",[[\"go\",\"继续\"]],0]",
+                  "value": "go",
+                  "shown": 8610,
+                  "responded": 8960,
+                  "ended": 8960,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer4",
+                  "stimulus": "[\"选择本轮工作\",\"两边均做四题。固定规则只判断奇偶；交替规则逐题在奇偶与大小之间转换。\",\"\",[[\"fixed\",\"固定规则 · 2 分\"],[\"switch\",\"交替规则 · 2 分\"]],0]",
+                  "value": "fixed",
+                  "shown": 8980,
+                  "responded": 9330,
+                  "ended": 9330,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/4work0",
+                  "stimulus": "[\"判断奇偶\",\"6\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 9350,
+                  "responded": 9700,
+                  "ended": 9700,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/4work1",
+                  "stimulus": "[\"判断奇偶\",\"9\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 9720,
+                  "responded": 10070,
+                  "ended": 10070,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/4work2",
+                  "stimulus": "[\"判断奇偶\",\"8\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 10090,
+                  "responded": 10440,
+                  "ended": 10440,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/4work3",
+                  "stimulus": "[\"判断奇偶\",\"1\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 10460,
+                  "responded": 10810,
+                  "ended": 10810,
+                  "interrupted": false
+                },
+                {
+                  "id": "payment4",
+                  "stimulus": "[\"本轮已完成\",\"答对 4 / 4，获得 2 个任务积分。\",\"\",[[\"go\",\"继续\"]],0]",
+                  "value": "go",
+                  "shown": 10830,
+                  "responded": 11180,
+                  "ended": 11180,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer5",
+                  "stimulus": "[\"选择本轮工作\",\"两边均做四题。固定规则只判断奇偶；交替规则逐题在奇偶与大小之间转换。\",\"\",[[\"fixed\",\"固定规则 · 2 分\"],[\"switch\",\"交替规则 · 6 分\"]],0]",
+                  "value": "switch",
+                  "shown": 11200,
+                  "responded": 11550,
+                  "ended": 11550,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/5work0",
+                  "stimulus": "[\"判断奇偶\",\"1\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 11570,
+                  "responded": 11920,
+                  "ended": 11920,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/5work1",
+                  "stimulus": "[\"判断大小\",\"4\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 11940,
+                  "responded": 12290,
+                  "ended": 12290,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/5work2",
+                  "stimulus": "[\"判断奇偶\",\"8\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 12310,
+                  "responded": 12660,
+                  "ended": 12660,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/5work3",
+                  "stimulus": "[\"判断大小\",\"9\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 12680,
+                  "responded": 13030,
+                  "ended": 13030,
+                  "interrupted": false
+                },
+                {
+                  "id": "payment5",
+                  "stimulus": "[\"本轮已完成\",\"答对 4 / 4，获得 6 个任务积分。\",\"\",[[\"go\",\"继续\"]],0]",
+                  "value": "go",
+                  "shown": 13050,
+                  "responded": 13400,
+                  "ended": 13400,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "offers": 6,
+          "switchChoices": 4,
+          "completedOffers": 6,
+          "earnedOffers": 6,
+          "skippedItems": 0,
+          "earnedPoints": 24,
+          "offers2": 2,
+          "offers4": 2,
+          "offers6": 2,
+          "choiceRate2": 0,
+          "choiceRate4": 1,
+          "choiceRate6": 1,
+          "validBlocks": 1,
+          "excludedBlocks": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "sparse": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "effortdiscount-switch-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "effortdiscount-audit-1",
+        "trials": []
+      },
+      "expectedError": "区组数、版本或种子不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "effortdiscount-switch-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "effortdiscount-audit-1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "offer0",
+                  "stimulus": "[\"选择本轮工作\",\"两边均做四题。固定规则只判断奇偶；交替规则逐题在奇偶与大小之间转换。\",\"\",[[\"fixed\",\"固定规则 · 2 分\"],[\"switch\",\"交替规则 · 2 分\"]],0]",
+                  "value": "fixed",
+                  "shown": 100,
+                  "responded": 450,
+                  "ended": 450,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/0work0",
+                  "stimulus": "[\"判断奇偶\",\"3\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 470,
+                  "responded": 820,
+                  "ended": 820,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/0work1",
+                  "stimulus": "[\"判断奇偶\",\"7\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 840,
+                  "responded": 1190,
+                  "ended": 1190,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/0work2",
+                  "stimulus": "[\"判断奇偶\",\"6\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 1210,
+                  "responded": 1560,
+                  "ended": 1560,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/0work3",
+                  "stimulus": "[\"判断奇偶\",\"8\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 1580,
+                  "responded": 1930,
+                  "ended": 1930,
+                  "interrupted": false
+                },
+                {
+                  "id": "payment0",
+                  "stimulus": "[\"本轮已完成\",\"答对 4 / 4，获得 2 个任务积分。\",\"\",[[\"go\",\"继续\"]],0]",
+                  "value": "go",
+                  "shown": 1950,
+                  "responded": 2300,
+                  "ended": 2300,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer1",
+                  "stimulus": "[\"选择本轮工作\",\"两边均做四题。固定规则只判断奇偶；交替规则逐题在奇偶与大小之间转换。\",\"\",[[\"fixed\",\"固定规则 · 2 分\"],[\"switch\",\"交替规则 · 4 分\"]],0]",
+                  "value": "switch",
+                  "shown": 2320,
+                  "responded": 2670,
+                  "ended": 2670,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/1work0",
+                  "stimulus": "[\"判断奇偶\",\"4\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 2690,
+                  "responded": 3040,
+                  "ended": 3040,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/1work1",
+                  "stimulus": "[\"判断大小\",\"8\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 3060,
+                  "responded": 3410,
+                  "ended": 3410,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/1work2",
+                  "stimulus": "[\"判断奇偶\",\"3\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 3430,
+                  "responded": 3780,
+                  "ended": 3780,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/1work3",
+                  "stimulus": "[\"判断大小\",\"7\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 3800,
+                  "responded": 4150,
+                  "ended": 4150,
+                  "interrupted": false
+                },
+                {
+                  "id": "payment1",
+                  "stimulus": "[\"本轮已完成\",\"答对 4 / 4，获得 4 个任务积分。\",\"\",[[\"go\",\"继续\"]],0]",
+                  "value": "go",
+                  "shown": 4170,
+                  "responded": 4520,
+                  "ended": 4520,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer2",
+                  "stimulus": "[\"选择本轮工作\",\"两边均做四题。固定规则只判断奇偶；交替规则逐题在奇偶与大小之间转换。\",\"\",[[\"fixed\",\"固定规则 · 2 分\"],[\"switch\",\"交替规则 · 6 分\"]],0]",
+                  "value": "switch",
+                  "shown": 4540,
+                  "responded": 4890,
+                  "ended": 4890,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/2work0",
+                  "stimulus": "[\"判断奇偶\",\"8\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 4910,
+                  "responded": 5260,
+                  "ended": 5260,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/2work1",
+                  "stimulus": "[\"判断大小\",\"7\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 5280,
+                  "responded": 5630,
+                  "ended": 5630,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/2work2",
+                  "stimulus": "[\"判断奇偶\",\"4\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 5650,
+                  "responded": 6000,
+                  "ended": 6000,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/2work3",
+                  "stimulus": "[\"判断大小\",\"9\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 6020,
+                  "responded": 6370,
+                  "ended": 6370,
+                  "interrupted": false
+                },
+                {
+                  "id": "payment2",
+                  "stimulus": "[\"本轮已完成\",\"答对 4 / 4，获得 6 个任务积分。\",\"\",[[\"go\",\"继续\"]],0]",
+                  "value": "go",
+                  "shown": 6390,
+                  "responded": 6740,
+                  "ended": 6740,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer3",
+                  "stimulus": "[\"选择本轮工作\",\"两边均做四题。固定规则只判断奇偶；交替规则逐题在奇偶与大小之间转换。\",\"\",[[\"fixed\",\"固定规则 · 2 分\"],[\"switch\",\"交替规则 · 4 分\"]],0]",
+                  "value": "switch",
+                  "shown": 6760,
+                  "responded": 7110,
+                  "ended": 7110,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/3work0",
+                  "stimulus": "[\"判断奇偶\",\"8\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 7130,
+                  "responded": 7480,
+                  "ended": 7480,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/3work1",
+                  "stimulus": "[\"判断大小\",\"3\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 7500,
+                  "responded": 7850,
+                  "ended": 7850,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/3work2",
+                  "stimulus": "[\"判断奇偶\",\"6\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 7870,
+                  "responded": 8220,
+                  "ended": 8220,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/3work3",
+                  "stimulus": "[\"判断大小\",\"2\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 8240,
+                  "responded": 8590,
+                  "ended": 8590,
+                  "interrupted": false
+                },
+                {
+                  "id": "payment3",
+                  "stimulus": "[\"本轮已完成\",\"答对 4 / 4，获得 4 个任务积分。\",\"\",[[\"go\",\"继续\"]],0]",
+                  "value": "go",
+                  "shown": 8610,
+                  "responded": 8960,
+                  "ended": 8960,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer4",
+                  "stimulus": "[\"选择本轮工作\",\"两边均做四题。固定规则只判断奇偶；交替规则逐题在奇偶与大小之间转换。\",\"\",[[\"fixed\",\"固定规则 · 2 分\"],[\"switch\",\"交替规则 · 2 分\"]],0]",
+                  "value": "fixed",
+                  "shown": 8980,
+                  "responded": 9330,
+                  "ended": 9330,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/4work0",
+                  "stimulus": "[\"判断奇偶\",\"6\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 9350,
+                  "responded": 9700,
+                  "ended": 9700,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/4work1",
+                  "stimulus": "[\"判断奇偶\",\"9\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 9720,
+                  "responded": 10070,
+                  "ended": 10070,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/4work2",
+                  "stimulus": "[\"判断奇偶\",\"8\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 10090,
+                  "responded": 10440,
+                  "ended": 10440,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/4work3",
+                  "stimulus": "[\"判断奇偶\",\"1\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 10460,
+                  "responded": 10810,
+                  "ended": 10810,
+                  "interrupted": false
+                },
+                {
+                  "id": "payment4",
+                  "stimulus": "[\"本轮已完成\",\"答对 4 / 4，获得 2 个任务积分。\",\"\",[[\"go\",\"继续\"]],0]",
+                  "value": "go",
+                  "shown": 10830,
+                  "responded": 11180,
+                  "ended": 11180,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer5",
+                  "stimulus": "[\"选择本轮工作\",\"两边均做四题。固定规则只判断奇偶；交替规则逐题在奇偶与大小之间转换。\",\"\",[[\"fixed\",\"固定规则 · 2 分\"],[\"switch\",\"交替规则 · 6 分\"]],0]",
+                  "value": "switch",
+                  "shown": 11200,
+                  "responded": 11550,
+                  "ended": 11550,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/5work0",
+                  "stimulus": "[\"判断奇偶\",\"1\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 11570,
+                  "responded": 11920,
+                  "ended": 11920,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/5work1",
+                  "stimulus": "[\"判断大小\",\"4\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "0",
+                  "shown": 11940,
+                  "responded": 12290,
+                  "ended": 12290,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/5work2",
+                  "stimulus": "[\"判断奇偶\",\"8\",\"\",[[\"0\",\"奇数\"],[\"1\",\"偶数\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 12310,
+                  "responded": 12660,
+                  "ended": 12660,
+                  "interrupted": false
+                },
+                {
+                  "id": "offer0/5work3",
+                  "stimulus": "[\"判断大小\",\"9\",\"\",[[\"0\",\"比五小\"],[\"1\",\"比五大\"],[\"?\",\"跳过此题\"]],0]",
+                  "value": "1",
+                  "shown": 12680,
+                  "responded": 13030,
+                  "ended": 13030,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "区组尚未完成"
+    }
+  ]
+}

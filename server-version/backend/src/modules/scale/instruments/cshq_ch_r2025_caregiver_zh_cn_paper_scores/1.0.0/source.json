@@ -1,0 +1,1557 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "cshq_ch_r2025_caregiver_zh_cn_paper_scores",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 2,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "CSHQ-CH-R 2025 照护者版｜已评分记录转录",
+      "abbreviation": "CSHQ-CH-R 既有评分",
+      "instrumentFamily": "Children’s Sleep Habits Questionnaire"
+    },
+    "construct": {
+      "primaryDomain": "PARENT_OBSERVATION",
+      "secondaryDomains": [
+        "WELL_BEING"
+      ],
+      "constructDefinition": "转录2025修订版睡眠习惯总原始分和八个分项，帮助研究者回顾照护者的睡眠观察。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "sleep"
+      ]
+    },
+    "population": {
+      "respondentTypes": [
+        "PARENT"
+      ],
+      "developmentalEvidence": "PARTIAL",
+      "populationNotes": "限3–12岁儿童的家长或照护者填写后取得的2025正式修订版评分，研究人员转录。",
+      "minAge": 3,
+      "maxAge": 12
+    },
+    "administration": {
+      "itemCount": 9,
+      "estimatedMinutes": 3,
+      "administrationModes": [
+        "PAPER"
+      ],
+      "timeFrame": "按原评分材料记录的时段和评定日期",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "仅由获准的研究人员填写。请先核对原报告的工具版次、答题人和评定日期，再转录正式评分记录中的原始分。缺少分数的字段保留空白。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "仅转录有效正式评分记录。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "cshq-ch-r2025-cn",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "population": "3–12岁儿童，上海、北京、成都社区与上海儿科临床",
+        "sampleSize": 3969,
+        "studyDesign": "中国样本心理测量研究",
+        "rating": "MIXED",
+        "citation": "10.1007/s12519-025-00915-5",
+        "url": "https://doi.org/10.1007/s12519-025-00915-5",
+        "doi": "10.1007/s12519-025-00915-5",
+        "notes": "社区3850及临床119。总分界值44在原研究性能为敏感度0.64及特异度0.76，当前无参考配置，不作地区常模。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "cshq_ch_r2025_caregiver_zh_cn_paper_scores-v1",
+    "requiredRightsActions": [
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "正式简中30题版文本及数字平台许可须向原作者及中文修订者索取。当前只记录依法取得的原始评分，不复制实际题项或作答选项。通讯 作者 wang-guanghai@163.com、fanjiang@shsmu.edu.cn。"
+    ]
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://doi.org/10.1007/s12519-025-00915-5",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "自主编写的简中转录表和描述，无原始问卷。补充DOCX仅发布英文删题统计及界值比例；无法锁定完整简中30题。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "cshq_ch_r2025_caregiver_zh_cn_paper_scores-v1",
+    "respondentTypes": [
+      "PARENT"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 36,
+        "maxExclusive": 156
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "text": "仅由获准的研究人员填写。请先核对原报告的工具版次、答题人和评定日期，再转录正式评分记录中的原始分。缺少分数的字段保留空白。",
+    "source": "https://doi.org/10.1007/s12519-025-00915-5；平台独立填写说明。"
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "cshq_ch_r2025_caregiver_zh_cn_paper_scores-v1",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "resultQualityDetails": false,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "parent_observer",
+      "source": {
+        "title": "CSHQ-CH-R 2025 照护者版｜已评分记录转录",
+        "url": "https://doi.org/10.1007/s12519-025-00915-5",
+        "citation": "Deng et al. (2025). Reliability and validity of the revised Chinese version of the Children’s Sleep Habits Questionnaire. World Journal of Pediatrics."
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "正式简中30题版文本及数字平台许可须向原作者及中文修订者索取。当前只记录依法取得的原始评分，不复制实际题项或作答选项。通讯 作者 wang-guanghai@163.com、fanjiang@shsmu.edu.cn。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "raw_30_90",
+          "options": [
+            {
+              "value": "30",
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": "31",
+              "label": "31",
+              "score": 31
+            },
+            {
+              "value": "32",
+              "label": "32",
+              "score": 32
+            },
+            {
+              "value": "33",
+              "label": "33",
+              "score": 33
+            },
+            {
+              "value": "34",
+              "label": "34",
+              "score": 34
+            },
+            {
+              "value": "35",
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": "36",
+              "label": "36",
+              "score": 36
+            },
+            {
+              "value": "37",
+              "label": "37",
+              "score": 37
+            },
+            {
+              "value": "38",
+              "label": "38",
+              "score": 38
+            },
+            {
+              "value": "39",
+              "label": "39",
+              "score": 39
+            },
+            {
+              "value": "40",
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": "41",
+              "label": "41",
+              "score": 41
+            },
+            {
+              "value": "42",
+              "label": "42",
+              "score": 42
+            },
+            {
+              "value": "43",
+              "label": "43",
+              "score": 43
+            },
+            {
+              "value": "44",
+              "label": "44",
+              "score": 44
+            },
+            {
+              "value": "45",
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": "46",
+              "label": "46",
+              "score": 46
+            },
+            {
+              "value": "47",
+              "label": "47",
+              "score": 47
+            },
+            {
+              "value": "48",
+              "label": "48",
+              "score": 48
+            },
+            {
+              "value": "49",
+              "label": "49",
+              "score": 49
+            },
+            {
+              "value": "50",
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": "51",
+              "label": "51",
+              "score": 51
+            },
+            {
+              "value": "52",
+              "label": "52",
+              "score": 52
+            },
+            {
+              "value": "53",
+              "label": "53",
+              "score": 53
+            },
+            {
+              "value": "54",
+              "label": "54",
+              "score": 54
+            },
+            {
+              "value": "55",
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": "56",
+              "label": "56",
+              "score": 56
+            },
+            {
+              "value": "57",
+              "label": "57",
+              "score": 57
+            },
+            {
+              "value": "58",
+              "label": "58",
+              "score": 58
+            },
+            {
+              "value": "59",
+              "label": "59",
+              "score": 59
+            },
+            {
+              "value": "60",
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": "61",
+              "label": "61",
+              "score": 61
+            },
+            {
+              "value": "62",
+              "label": "62",
+              "score": 62
+            },
+            {
+              "value": "63",
+              "label": "63",
+              "score": 63
+            },
+            {
+              "value": "64",
+              "label": "64",
+              "score": 64
+            },
+            {
+              "value": "65",
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": "66",
+              "label": "66",
+              "score": 66
+            },
+            {
+              "value": "67",
+              "label": "67",
+              "score": 67
+            },
+            {
+              "value": "68",
+              "label": "68",
+              "score": 68
+            },
+            {
+              "value": "69",
+              "label": "69",
+              "score": 69
+            },
+            {
+              "value": "70",
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": "71",
+              "label": "71",
+              "score": 71
+            },
+            {
+              "value": "72",
+              "label": "72",
+              "score": 72
+            },
+            {
+              "value": "73",
+              "label": "73",
+              "score": 73
+            },
+            {
+              "value": "74",
+              "label": "74",
+              "score": 74
+            },
+            {
+              "value": "75",
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": "76",
+              "label": "76",
+              "score": 76
+            },
+            {
+              "value": "77",
+              "label": "77",
+              "score": 77
+            },
+            {
+              "value": "78",
+              "label": "78",
+              "score": 78
+            },
+            {
+              "value": "79",
+              "label": "79",
+              "score": 79
+            },
+            {
+              "value": "80",
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": "81",
+              "label": "81",
+              "score": 81
+            },
+            {
+              "value": "82",
+              "label": "82",
+              "score": 82
+            },
+            {
+              "value": "83",
+              "label": "83",
+              "score": 83
+            },
+            {
+              "value": "84",
+              "label": "84",
+              "score": 84
+            },
+            {
+              "value": "85",
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": "86",
+              "label": "86",
+              "score": 86
+            },
+            {
+              "value": "87",
+              "label": "87",
+              "score": 87
+            },
+            {
+              "value": "88",
+              "label": "88",
+              "score": 88
+            },
+            {
+              "value": "89",
+              "label": "89",
+              "score": 89
+            },
+            {
+              "value": "90",
+              "label": "90",
+              "score": 90
+            }
+          ]
+        },
+        {
+          "key": "raw_5_15",
+          "options": [
+            {
+              "value": "5",
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "6",
+              "score": 6
+            },
+            {
+              "value": "7",
+              "label": "7",
+              "score": 7
+            },
+            {
+              "value": "8",
+              "label": "8",
+              "score": 8
+            },
+            {
+              "value": "9",
+              "label": "9",
+              "score": 9
+            },
+            {
+              "value": "10",
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": "11",
+              "label": "11",
+              "score": 11
+            },
+            {
+              "value": "12",
+              "label": "12",
+              "score": 12
+            },
+            {
+              "value": "13",
+              "label": "13",
+              "score": 13
+            },
+            {
+              "value": "14",
+              "label": "14",
+              "score": 14
+            },
+            {
+              "value": "15",
+              "label": "15",
+              "score": 15
+            }
+          ]
+        },
+        {
+          "key": "raw_1_3",
+          "options": [
+            {
+              "value": "1",
+              "label": "1",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "2",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "3",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "key": "raw_3_9",
+          "options": [
+            {
+              "value": "3",
+              "label": "3",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "4",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "6",
+              "score": 6
+            },
+            {
+              "value": "7",
+              "label": "7",
+              "score": 7
+            },
+            {
+              "value": "8",
+              "label": "8",
+              "score": 8
+            },
+            {
+              "value": "9",
+              "label": "9",
+              "score": 9
+            }
+          ]
+        },
+        {
+          "key": "raw_4_12",
+          "options": [
+            {
+              "value": "4",
+              "label": "4",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "6",
+              "score": 6
+            },
+            {
+              "value": "7",
+              "label": "7",
+              "score": 7
+            },
+            {
+              "value": "8",
+              "label": "8",
+              "score": 8
+            },
+            {
+              "value": "9",
+              "label": "9",
+              "score": 9
+            },
+            {
+              "value": "10",
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": "11",
+              "label": "11",
+              "score": 11
+            },
+            {
+              "value": "12",
+              "label": "12",
+              "score": 12
+            }
+          ]
+        },
+        {
+          "key": "raw_7_21",
+          "options": [
+            {
+              "value": "7",
+              "label": "7",
+              "score": 7
+            },
+            {
+              "value": "8",
+              "label": "8",
+              "score": 8
+            },
+            {
+              "value": "9",
+              "label": "9",
+              "score": 9
+            },
+            {
+              "value": "10",
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": "11",
+              "label": "11",
+              "score": 11
+            },
+            {
+              "value": "12",
+              "label": "12",
+              "score": 12
+            },
+            {
+              "value": "13",
+              "label": "13",
+              "score": 13
+            },
+            {
+              "value": "14",
+              "label": "14",
+              "score": 14
+            },
+            {
+              "value": "15",
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": "16",
+              "label": "16",
+              "score": 16
+            },
+            {
+              "value": "17",
+              "label": "17",
+              "score": 17
+            },
+            {
+              "value": "18",
+              "label": "18",
+              "score": 18
+            },
+            {
+              "value": "19",
+              "label": "19",
+              "score": 19
+            },
+            {
+              "value": "20",
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": "21",
+              "label": "21",
+              "score": 21
+            }
+          ]
+        },
+        {
+          "key": "raw_6_18",
+          "options": [
+            {
+              "value": "6",
+              "label": "6",
+              "score": 6
+            },
+            {
+              "value": "7",
+              "label": "7",
+              "score": 7
+            },
+            {
+              "value": "8",
+              "label": "8",
+              "score": 8
+            },
+            {
+              "value": "9",
+              "label": "9",
+              "score": 9
+            },
+            {
+              "value": "10",
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": "11",
+              "label": "11",
+              "score": 11
+            },
+            {
+              "value": "12",
+              "label": "12",
+              "score": 12
+            },
+            {
+              "value": "13",
+              "label": "13",
+              "score": 13
+            },
+            {
+              "value": "14",
+              "label": "14",
+              "score": 14
+            },
+            {
+              "value": "15",
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": "16",
+              "label": "16",
+              "score": 16
+            },
+            {
+              "value": "17",
+              "label": "17",
+              "score": 17
+            },
+            {
+              "value": "18",
+              "label": "18",
+              "score": 18
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "PAPER_SLEEP_TOTAL",
+          "content": "睡眠习惯总原始分（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 0,
+          "responseSetKey": "raw_30_90",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_BEDTIME_RESISTANCE",
+          "content": "就寝抗拒（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 1,
+          "responseSetKey": "raw_5_15",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_SLEEP_ONSET_DELAY",
+          "content": "入睡延迟（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 2,
+          "responseSetKey": "raw_1_3",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_SLEEP_DURATION",
+          "content": "睡眠时长（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 3,
+          "responseSetKey": "raw_3_9",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_SLEEP_ANXIETY",
+          "content": "睡眠焦虑（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 4,
+          "responseSetKey": "raw_4_12",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_NIGHT_WAKINGS",
+          "content": "夜间觉醒（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "raw_3_9",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_PARASOMNIAS",
+          "content": "异态睡眠（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 6,
+          "responseSetKey": "raw_7_21",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_SLEEP_DISORDERED_BREATHING",
+          "content": "睡眠呼吸异常（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 7,
+          "responseSetKey": "raw_3_9",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "PAPER_DAYTIME_SLEEPINESS",
+          "content": "白天嗜睡（录入正式评分数值）",
+          "type": "single",
+          "required": false,
+          "sortOrder": 8,
+          "responseSetKey": "raw_6_18",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "PAPER_SLEEP_TOTAL",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_BEDTIME_RESISTANCE",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_SLEEP_ONSET_DELAY",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_SLEEP_DURATION",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_SLEEP_ANXIETY",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_NIGHT_WAKINGS",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_PARASOMNIAS",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_SLEEP_DISORDERED_BREATHING",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "PAPER_DAYTIME_SLEEPINESS",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "sleep_total",
+            "type": "total",
+            "label": "睡眠习惯总原始分",
+            "description": "正式评分记录汇总了原观察期内的睡眠相关行为。分数越高表示照护者报告的睡眠相关问题越多。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_SLEEP_TOTAL",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "bedtime_resistance",
+            "type": "dimension",
+            "label": "就寝抗拒",
+            "description": "用于回顾到了就寝时间以后，孩子开始睡觉时遇到的困难。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_BEDTIME_RESISTANCE",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "sleep_onset_delay",
+            "type": "dimension",
+            "label": "入睡延迟",
+            "description": "用于回顾孩子入睡所需的时间。该分项来自一个计分题位。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_SLEEP_ONSET_DELAY",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "sleep_duration",
+            "type": "dimension",
+            "label": "睡眠时长",
+            "description": "用于回顾孩子的睡眠时长是否合适。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_SLEEP_DURATION",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "sleep_anxiety",
+            "type": "dimension",
+            "label": "睡眠焦虑",
+            "description": "用于回顾孩子在独处、黑暗或离开熟悉环境入睡时的不安。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_SLEEP_ANXIETY",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "night_wakings",
+            "type": "dimension",
+            "label": "夜间觉醒",
+            "description": "用于回顾半夜醒来或换床等睡眠中断。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_NIGHT_WAKINGS",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "parasomnias",
+            "type": "dimension",
+            "label": "异态睡眠",
+            "description": "用于回顾照护者观察到的睡眠中异常行为。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_PARASOMNIAS",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "sleep_disordered_breathing",
+            "type": "dimension",
+            "label": "睡眠呼吸异常",
+            "description": "用于回顾睡眠中打鼾、喘息或呼吸间断相关表现。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_SLEEP_DISORDERED_BREATHING",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "daytime_sleepiness",
+            "type": "dimension",
+            "label": "白天嗜睡",
+            "description": "用于回顾起床时的精神状态和白天异常困倦。",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "PAPER_DAYTIME_SLEEPINESS",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        }
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "cshq_ch_r2025_caregiver_zh_cn_paper_scores/1.0.0/1.0.0-researcher-descriptive",
+        "primaryScoreKeys": [
+          "sleep_total"
+        ],
+        "scoreOrder": [
+          "sleep_total",
+          "bedtime_resistance",
+          "sleep_onset_delay",
+          "sleep_duration",
+          "sleep_anxiety",
+          "night_wakings",
+          "parasomnias",
+          "sleep_disordered_breathing",
+          "daytime_sleepiness"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "sleep_total",
+            "headline": "睡眠习惯总原始分",
+            "scoreLabel": "睡眠习惯总原始分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "正式评分记录汇总了原观察期内的睡眠相关行为。分数越高表示照护者报告的睡眠相关问题越多。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "bedtime_resistance",
+            "headline": "就寝抗拒",
+            "scoreLabel": "就寝抗拒",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于回顾到了就寝时间以后，孩子开始睡觉时遇到的困难。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "sleep_onset_delay",
+            "headline": "入睡延迟",
+            "scoreLabel": "入睡延迟",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于回顾孩子入睡所需的时间。该分项来自一个计分题位。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "sleep_duration",
+            "headline": "睡眠时长",
+            "scoreLabel": "睡眠时长",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于回顾孩子的睡眠时长是否合适。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "sleep_anxiety",
+            "headline": "睡眠焦虑",
+            "scoreLabel": "睡眠焦虑",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于回顾孩子在独处、黑暗或离开熟悉环境入睡时的不安。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "night_wakings",
+            "headline": "夜间觉醒",
+            "scoreLabel": "夜间觉醒",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于回顾半夜醒来或换床等睡眠中断。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "parasomnias",
+            "headline": "异态睡眠",
+            "scoreLabel": "异态睡眠",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于回顾照护者观察到的睡眠中异常行为。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "sleep_disordered_breathing",
+            "headline": "睡眠呼吸异常",
+            "scoreLabel": "睡眠呼吸异常",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于回顾睡眠中打鼾、喘息或呼吸间断相关表现。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "daytime_sleepiness",
+            "headline": "白天嗜睡",
+            "scoreLabel": "白天嗜睡",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "用于回顾起床时的精神状态和白天异常困倦。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "原2025修订版包含30项，本页只有九个已评分结果字段。旧33题版本、原英语版和各类短版分别登记。",
+          "数值来自原评分记录。部分分项共享项目，禁止用八个分项相加代替正式总分。",
+          "缺少分数保留空白。本页只提供分数及描述，不启用论文样本界值或个体诊断标签。"
+        ],
+        "disclaimer": "给获准研究人员用于复核照护者原始记录。睡眠问题持续时，原报告可供儿科或睡眠专业人员参考。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "PARENT_REPORT",
+          "audience": "parent",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      },
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "cshq_ch_r2025_caregiver_zh_cn_paper_scores",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "smallest-valid-recorded-values",
+        "answers": [
+          {
+            "itemCode": "PAPER_SLEEP_TOTAL",
+            "responseValue": "30"
+          },
+          {
+            "itemCode": "PAPER_BEDTIME_RESISTANCE",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_ONSET_DELAY",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_DURATION",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_ANXIETY",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "PAPER_NIGHT_WAKINGS",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "PAPER_PARASOMNIAS",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_DISORDERED_BREATHING",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "PAPER_DAYTIME_SLEEPINESS",
+            "responseValue": "6"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "sleep_total": 30,
+            "bedtime_resistance": 5,
+            "sleep_onset_delay": 1,
+            "sleep_duration": 3,
+            "sleep_anxiety": 4,
+            "night_wakings": 3,
+            "parasomnias": 7,
+            "sleep_disordered_breathing": 3,
+            "daytime_sleepiness": 6
+          },
+          "totalScoreKeys": [
+            "sleep_total",
+            "bedtime_resistance",
+            "sleep_onset_delay",
+            "sleep_duration",
+            "sleep_anxiety",
+            "night_wakings",
+            "parasomnias",
+            "sleep_disordered_breathing",
+            "daytime_sleepiness"
+          ]
+        }
+      },
+      {
+        "name": "representative-recorded-values",
+        "answers": [
+          {
+            "itemCode": "PAPER_SLEEP_TOTAL",
+            "responseValue": "60"
+          },
+          {
+            "itemCode": "PAPER_BEDTIME_RESISTANCE",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_ONSET_DELAY",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_DURATION",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_ANXIETY",
+            "responseValue": "8"
+          },
+          {
+            "itemCode": "PAPER_NIGHT_WAKINGS",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "PAPER_PARASOMNIAS",
+            "responseValue": "14"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_DISORDERED_BREATHING",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "PAPER_DAYTIME_SLEEPINESS",
+            "responseValue": "12"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "sleep_total": 60,
+            "bedtime_resistance": 10,
+            "sleep_onset_delay": 2,
+            "sleep_duration": 6,
+            "sleep_anxiety": 8,
+            "night_wakings": 6,
+            "parasomnias": 14,
+            "sleep_disordered_breathing": 6,
+            "daytime_sleepiness": 12
+          },
+          "totalScoreKeys": [
+            "sleep_total",
+            "bedtime_resistance",
+            "sleep_onset_delay",
+            "sleep_duration",
+            "sleep_anxiety",
+            "night_wakings",
+            "parasomnias",
+            "sleep_disordered_breathing",
+            "daytime_sleepiness"
+          ]
+        }
+      },
+      {
+        "name": "largest-valid-recorded-values",
+        "answers": [
+          {
+            "itemCode": "PAPER_SLEEP_TOTAL",
+            "responseValue": "90"
+          },
+          {
+            "itemCode": "PAPER_BEDTIME_RESISTANCE",
+            "responseValue": "15"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_ONSET_DELAY",
+            "responseValue": "3"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_DURATION",
+            "responseValue": "9"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_ANXIETY",
+            "responseValue": "12"
+          },
+          {
+            "itemCode": "PAPER_NIGHT_WAKINGS",
+            "responseValue": "9"
+          },
+          {
+            "itemCode": "PAPER_PARASOMNIAS",
+            "responseValue": "21"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_DISORDERED_BREATHING",
+            "responseValue": "9"
+          },
+          {
+            "itemCode": "PAPER_DAYTIME_SLEEPINESS",
+            "responseValue": "18"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "sleep_total": 90,
+            "bedtime_resistance": 15,
+            "sleep_onset_delay": 3,
+            "sleep_duration": 9,
+            "sleep_anxiety": 12,
+            "night_wakings": 9,
+            "parasomnias": 21,
+            "sleep_disordered_breathing": 9,
+            "daytime_sleepiness": 18
+          },
+          "totalScoreKeys": [
+            "sleep_total",
+            "bedtime_resistance",
+            "sleep_onset_delay",
+            "sleep_duration",
+            "sleep_anxiety",
+            "night_wakings",
+            "parasomnias",
+            "sleep_disordered_breathing",
+            "daytime_sleepiness"
+          ]
+        }
+      },
+      {
+        "name": "missing-official-total-preserves-dimensions",
+        "answers": [
+          {
+            "itemCode": "PAPER_BEDTIME_RESISTANCE",
+            "responseValue": "10"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_ONSET_DELAY",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_DURATION",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_ANXIETY",
+            "responseValue": "8"
+          },
+          {
+            "itemCode": "PAPER_NIGHT_WAKINGS",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "PAPER_PARASOMNIAS",
+            "responseValue": "14"
+          },
+          {
+            "itemCode": "PAPER_SLEEP_DISORDERED_BREATHING",
+            "responseValue": "6"
+          },
+          {
+            "itemCode": "PAPER_DAYTIME_SLEEPINESS",
+            "responseValue": "12"
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "sleep_total": null,
+            "bedtime_resistance": 10,
+            "sleep_onset_delay": 2,
+            "sleep_duration": 6,
+            "sleep_anxiety": 8,
+            "night_wakings": 6,
+            "parasomnias": 14,
+            "sleep_disordered_breathing": 6,
+            "daytime_sleepiness": 12
+          },
+          "totalScoreKeys": [
+            "sleep_total",
+            "bedtime_resistance",
+            "sleep_onset_delay",
+            "sleep_duration",
+            "sleep_anxiety",
+            "night_wakings",
+            "parasomnias",
+            "sleep_disordered_breathing",
+            "daytime_sleepiness"
+          ]
+        }
+      }
+    ]
+  }
+}

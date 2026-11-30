@@ -1,0 +1,108 @@
+{
+  "toolKey": "kseg6_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "回顾自己平时怎样回答",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "positive_endorsement",
+      "negative_admission_raw"
+    ],
+    "scoreOrder": [
+      "positive_endorsement",
+      "negative_admission_raw"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "positive_endorsement",
+        "headline": "给做得好的地方配一个真实场景",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这组三题关注争论时客观、压力下友好，以及交谈时认真听人说话的自我描述。均分范围1–5，数值越大，表示这次更认可自己始终有这些正面表现；不能据此断定夸大、说谎或确实每次都如此。\n\n例如，一次争论中，你也许认真听了对方的理由，却有一句话说得急。回顾具体片段，可以同时看见做得到的部分和受到压力影响的部分。若某种做法确实有用，可以保留；不必为了显得完美否认例外，也不需要为了显得真实刻意多写缺点。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回到一段具体对话：你是怎样听、怎样回应的？哪些细节让你觉得自己做到了客观或礼貌？先记行为，不替整个人下一个“总是如此”的结论。"
+          },
+          {
+            "category": "strategy",
+            "text": "保留一个实际有用的回应方式：例如先复述对方的意思再表达意见，或在声音变急时说明需要缓一下。它是可尝试的沟通方式，不是让问卷分数变好的答题方法。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "negative_admission_raw",
+        "headline": "承认一件行为，不等于给整个人下定义",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这组三题涉及占过别人便宜、乱扔垃圾，以及期待回报才帮助别人。这里保留原始方向，均分范围1–5；数值越大，表示这次越承认题目所说的行为，不是越会隐瞒，也不能据此判定更诚实。不同意同样不能自动判为撒谎。\n\n如果一句话让你想起真实经历，可以把发生了什么、当时期待什么、是否影响别人分开看。愿意反思不需要把一次行为扩写成“我就是坏人”，也不要求为证明诚实承认没发生的事。这个结果不用于替任何人的答卷作废，也不能给人品排队。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "只看自己愿意回顾的真实一件事：区分发生的行为、当时的想法与造成的影响，不用强迫自己公开细节，也不补写没有发生的经历。"
+          },
+          {
+            "category": "strategy",
+            "text": "若希望改进，选与真实影响相符的补救：例如清楚说明互惠期待、尊重他人边界或妥善处理垃圾。做法针对那件事，不把“承认更多”当成目标。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这份中文版本仍在研究完善，不提供人群分档或诚信排名。两组分别描述、不合成总分；六题答完整才提供整份解释，漏答不补0。"
+    ],
+    "disclaimer": "An English-Language Adaptation of the Social Desirability–Gamma Short Scale (KSE-G) — Nießen, D., Partsch, M. V., Kemper, C. J., Rammstedt, B. (2019). CC BY 4.0. 中文工作翻译与反馈由本项目另行编写，原作者未背书。 https://creativecommons.org/licenses/by/4.0/ 。仅供成人研究与自我了解，不用于心理诊断或诚信评价。",
+    "artworkKey": "kseg6_zh_cn_research/1.0.1/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

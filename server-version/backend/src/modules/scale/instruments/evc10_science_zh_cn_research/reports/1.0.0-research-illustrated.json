@@ -1,0 +1,118 @@
+{
+  "toolKey": "evc10_science_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "怎样看待科学课",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "evc10_science_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "value"
+    ],
+    "scoreOrder": [
+      "expectancy",
+      "value",
+      "cost"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "expectancy",
+        "scoreLabel": "成功预期",
+        "headline": "成功预期",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "1–6分。分数越高，越相信自己能掌握本课程的内容。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "挑一项本周学过的内容，说说自己有把握做到哪一步。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "value",
+        "scoreLabel": "课程价值",
+        "headline": "课程价值",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "1–6分。分数越高，表示自己越看重这门课，越认为它有用。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "举一个这门课对你有用，或者对你很重要的具体例子。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "cost",
+        "scoreLabel": "感受到的代价",
+        "headline": "感受到的代价",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "1–6分。分数越高，越觉得学习这门课会占用时间或使自己放弃其他活动。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想有时间冲突的一天，为这门课你推迟了什么？"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "作答针对一门课。同一学生对另一门课的看法可能不同。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

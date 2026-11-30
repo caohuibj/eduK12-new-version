@@ -1,0 +1,1342 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "ftfr_language_parent_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "5-15R 语言与沟通领域（家长版，21题及生活影响）",
+      "abbreviation": "5-15R-L",
+      "instrumentFamily": "Five-to-Fifteen Revised, Parent Questionnaire"
+    },
+    "construct": {
+      "primaryDomain": "PARENT_OBSERVATION",
+      "secondaryDomains": [],
+      "constructDefinition": "家长从日常情境报告孩子在这一发展领域遇到的困难。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "ftfr"
+      ]
+    },
+    "population": {
+      "minAge": 5,
+      "maxAge": 17,
+      "populationNotes": "供熟悉5–17岁儿童青少年的家长填写。",
+      "respondentTypes": [
+        "PARENT"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 22,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "过去六个月",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "原题号依照作者5-15R家长表。独立呈现完整领域及附带的生活影响题，分量表采用题均分。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ftfr_language_parent_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Kadesjö et al. (2004), The FTF (Five to Fifteen), European Child & Adolescent Psychiatry. 5-15R 英国家长表与 2018 手册表1。",
+        "url": "https://5-15.org/pdf/515_en-GB.pdf",
+        "locale": "en",
+        "territory": "SE",
+        "population": "供熟悉5–17岁儿童青少年的家长填写。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "原题号依照作者5-15R家长表。独立呈现完整领域及附带的生活影响题，分量表采用题均分。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://5-15.org/pdf/515_en-GB.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "原题号依照作者5-15R家长表。独立呈现完整领域及附带的生活影响题，分量表采用题均分。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请回想过去六个月，和同年龄的孩子相比，每种情况在孩子身上有多符合。最后一题请考虑在家、在学校和与朋友相处时的影响。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "PARENT"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 60,
+        "maxExclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q72",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q73",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q74",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q75",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q76",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q77",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q78",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q79",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q80",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q81",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q82",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q83",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q84",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q85",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q86",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q87",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q88",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q89",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q90",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q91",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q92",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q93",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "language": 0.0,
+            "understand": 0.0,
+            "express": 0.0,
+            "communicate": 0.0,
+            "impact": 0.0
+          },
+          "totalScoreKeys": [
+            "language",
+            "understand",
+            "express",
+            "communicate",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q72",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q73",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q74",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q75",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q76",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q77",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q78",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q79",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q80",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q81",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q82",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q83",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q84",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q85",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q86",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q87",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q88",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q89",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q90",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q91",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q92",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q93",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "language": 2.0,
+            "understand": 2.0,
+            "express": 2.0,
+            "communicate": 2.0,
+            "impact": 3.0
+          },
+          "totalScoreKeys": [
+            "language",
+            "understand",
+            "express",
+            "communicate",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q72",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q73",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q74",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q75",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q76",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q77",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q78",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q79",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q80",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q81",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q82",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q83",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q84",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q85",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q86",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q87",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q88",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q89",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q90",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q91",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q92",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q93",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "language": 1.4761904761904763,
+            "understand": 1.4,
+            "express": 1.5384615384615385,
+            "communicate": 1.3333333333333333,
+            "impact": 2.0
+          },
+          "totalScoreKeys": [
+            "language",
+            "understand",
+            "express",
+            "communicate",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q73",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q74",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q75",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q76",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q77",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q78",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q79",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q80",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q81",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q82",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q83",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q84",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q85",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q86",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q87",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q88",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q89",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q90",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q91",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q92",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q93",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "language": null,
+            "understand": null,
+            "express": 1.5384615384615385,
+            "communicate": 1.3333333333333333,
+            "impact": 2.0
+          },
+          "totalScoreKeys": [
+            "language",
+            "understand",
+            "express",
+            "communicate",
+            "impact"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "ftfr_language_parent_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "parent_observer",
+      "source": {
+        "title": "Five-to-Fifteen Revised, Parent Questionnaire",
+        "citation": "Kadesjö et al. (2004), The FTF (Five to Fifteen), European Child & Adolescent Psychiatry. 5-15R 英国家长表与 2018 手册表1。",
+        "url": "https://5-15.org/pdf/515_en-GB.pdf",
+        "publicationYear": 2018
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "r",
+          "options": [
+            {
+              "value": 1,
+              "label": "不符合",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "有时符合或有些符合",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "符合",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "key": "impact",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全没有",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "有一点",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "比较大",
+              "score": 2
+            },
+            {
+              "value": 4,
+              "label": "非常大",
+              "score": 3
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q72",
+          "content": "听懂别人的解释和指令有困难。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q73",
+          "content": "跟上别人读给自己听的故事有困难。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q74",
+          "content": "不容易听明白别人的话，常问“什么？”或“你是什么意思？”。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q75",
+          "content": "很难理解“后天”“按正确顺序”等抽象概念。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q76",
+          "content": "常常误解别人的话。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q77",
+          "content": "对词的发音拿不准，容易说错音。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q78",
+          "content": "很难学会颜色、人名、字母等的名称。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q79",
+          "content": "很难找到合适的词或向别人解释，常反复说“那个，那个……”。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q80",
+          "content": "常把词记错，例如把“胳膊肘”说成“胳膊弯”，或把“食指”叫作“指东西的手指”。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q81",
+          "content": "很难说清楚自己想要什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q82",
+          "content": "说话很难一口气说顺，中间常有停顿。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q83",
+          "content": "很难说出完整、合乎语法的句子，或根据句意恰当地改变词的形式。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q84",
+          "content": "有些音发不准，例如咬字不清、发某个音吃力，或说话带鼻音。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q85",
+          "content": "很难念清较复杂的词，例如“电动的”或“螺丝刀”。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q86",
+          "content": "声音嘶哑。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q87",
+          "content": "说话口吃。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q88",
+          "content": "语速太快，别人很难听懂。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q89",
+          "content": "说起话来含混不清。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q90",
+          "content": "很难把经历或情景讲得让别人明白，例如今天或暑假发生了什么。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q91",
+          "content": "给别人讲事情时，很难围绕原来的话题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q92",
+          "content": "很难参与交谈，例如不容易从倾听转到开口说话。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q93",
+          "content": "理解、表达或与人交谈方面的困难给孩子的日常生活带来多大影响？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "impact",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q72",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q73",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q74",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q75",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q76",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q77",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q78",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q79",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q80",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q81",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q82",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q83",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q84",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q85",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q86",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q87",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q88",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q89",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q90",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q91",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q92",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q93",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "language",
+            "type": "total",
+            "label": "语言与沟通领域",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q72",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q73",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q74",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q75",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q76",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q77",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q78",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q79",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q80",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q81",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q82",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q83",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q84",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q85",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q86",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q87",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q88",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q89",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q90",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q91",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q92",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "understand",
+            "type": "dimension",
+            "label": "口语理解",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q72",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q73",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q74",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q75",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q76",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "express",
+            "type": "dimension",
+            "label": "语言表达",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q77",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q78",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q79",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q80",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q81",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q82",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q83",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q84",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q85",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q86",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q87",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q88",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q89",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "communicate",
+            "type": "dimension",
+            "label": "言语沟通",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q90",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q91",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q92",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "impact",
+            "type": "dimension",
+            "label": "对日常生活的影响",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q93",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "ftfr_language_parent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "language"
+        ],
+        "scoreOrder": [
+          "language",
+          "understand",
+          "express",
+          "communicate",
+          "impact"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "language",
+            "scoreLabel": "语言与沟通领域",
+            "headline": "语言与沟通领域",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "对应原题的平均分，范围0–2分。较高表示家长在相应语言活动中观察到较多困难。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "understand",
+            "scoreLabel": "口语理解",
+            "headline": "口语理解",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "对应原题的平均分，范围0–2分。较高表示家长在相应语言活动中观察到较多困难。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "express",
+            "scoreLabel": "语言表达",
+            "headline": "语言表达",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "对应原题的平均分，范围0–2分。较高表示家长在相应语言活动中观察到较多困难。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "communicate",
+            "scoreLabel": "言语沟通",
+            "headline": "言语沟通",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "对应原题的平均分，范围0–2分。较高表示家长在相应语言活动中观察到较多困难。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "impact",
+            "scoreLabel": "对日常生活的影响",
+            "headline": "对日常生活的影响",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "领域后的独立影响题，0–3分。分数越高表示家长观察到的日常影响越大。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "分数反映家长在过去六个月的观察。跨语言数据对照时需核对版本及样本。",
+          "本项目单独呈现此领域；原量表的总体评估和原人群百分位需按手册另行开展。"
+        ],
+        "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "PARENT_REPORT",
+          "audience": "parent",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

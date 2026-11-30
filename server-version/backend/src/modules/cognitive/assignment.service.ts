@@ -1,3 +1,4 @@
+import { examinerTaskKeys, isExaminerTask } from './school-performance/config'
 import type {PaginationParams} from '../../utils/pagination'
 import {catalogTagFacets,type CatalogClassificationTag,type CatalogTagFacets,type CatalogDiscoveryFilters} from '../scale/library/catalog-discovery'
 import { assertCognitiveProductEligible, isCognitiveProductEligible, isCognitiveNewAdmissionEnabled } from './product-eligibility'
@@ -49,6 +50,7 @@ const validateConfigForAssignment = async (courseId: string, configId: string, r
 
   const config = await prisma.cognitiveTestConfig.findUnique({ where: { id: configId } })
   if (!config) throw NOT_FOUND('CognitiveTestConfig not found')
+  if (isExaminerTask(config.testType)) throw FORBIDDEN('主试观察任务须通过学校教师观察任务施测')
   assertCognitiveProductEligible(config.testType)
   if (config.status !== 'PUBLISHED') throw BAD_REQUEST('CognitiveTestConfig must be PUBLISHED')
 
@@ -182,7 +184,7 @@ export async function listPublishedConfigs(userId:string,role:UserRole,paginatio
 
   if (!isCognitiveNewAdmissionEnabled()) return pagination?{list:[],page:pagination.page,pageSize:pagination.pageSize,hasMore:false,tagFacets:discoveryFacets([])}:[]
   const profileHeaders=await listTrainingCognitiveProfileHeaders(prisma,userId)
-  const where: Record<string, unknown> = { status: 'PUBLISHED' }
+  const where: Record<string, unknown> = { status: 'PUBLISHED', testType: {notIn: examinerTaskKeys} }
   let visibleGrantIds:string[]|null=null
   if (role !== UserRole.ADMIN && appConfig.materialGrantsEnabled) {
     const grantedIds = await grantedResourceIds(userId, MaterialResourceType.COGNITIVE_CONFIG)
@@ -197,7 +199,7 @@ export async function listPublishedConfigs(userId:string,role:UserRole,paginatio
   const [catalog]=pagination?await prisma.$queryRaw<Array<{list:PublishedConfigRow[];facetTags:CatalogClassificationTag[]}>>(discoveryPageSql({source:Prisma.sql`
     SELECT discovery.ids,discovery.terms,discovery.tags AS "classificationTags",c.id,c.test_type AS "testType",c.config_version AS "configVersion",c.name,c.instruction,c.engine_version AS "engineVersion",c.scoring_version AS "scoringVersion",c.status,c.access_policy AS "accessPolicy",c.config
     FROM cognitive_test_configs c ${discoveryJoin(records,{kind:Prisma.sql`'COGNITIVE'`,key:Prisma.sql`c.test_type`,version:Prisma.sql`NULL`,engine:Prisma.sql`c.engine_version`,scoring:Prisma.sql`c.scoring_version`})}
-    WHERE c.status='PUBLISHED' AND (${isCognitiveProductEligible('fake')} OR c.test_type<>'fake')
+    WHERE c.status='PUBLISHED' AND c.test_type NOT IN (${Prisma.join(examinerTaskKeys)}) AND (${isCognitiveProductEligible('fake')} OR c.test_type<>'fake')
       ${visibleGrantIds===null?Prisma.empty:Prisma.sql`AND (c.access_policy<>'GRANT' OR c.id=ANY(${visibleGrantIds}::text[]))`}
       ${filters.status&&filters.status!=='all'?Prisma.sql`AND c.status::text=${filters.status}`:Prisma.empty}
 
@@ -534,6 +536,7 @@ export const publishAssignment = async (userId: string, role: UserRole, id: stri
     if(existing.createdBy!==userId)throw FORBIDDEN('只有原接收者可以发布该固定配置')
     return prisma.$transaction(async tx=>{
       const fixed=await loadPinnedTrainingCognitiveProfile(tx,selectedPin,{userId,configId:existing.configId},true)
+      if (isExaminerTask(fixed.artifact.identity.testType)) throw FORBIDDEN('主试观察任务须通过学校教师观察任务施测')
       assertCognitiveAssignmentFreeze(existing,fixed.artifact)
       await tx.$queryRaw`SELECT id FROM courses WHERE id=${existing.courseId} FOR SHARE`
       const course=await tx.course.findUnique({where:{id:existing.courseId!}})

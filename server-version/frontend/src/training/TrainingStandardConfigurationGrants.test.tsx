@@ -31,6 +31,30 @@ beforeEach(()=>{
 async function open(){render(<TrainingStandardConfigurationWorkspace actorId={id(5)}/>);fireEvent.click(await screen.findByRole('button',{name:'管理此配置授权'}));return screen.findByRole('dialog',{name:'分配固定量表配置'})}
 async function target(dialog:HTMLElement,who=person){await within(dialog).findByRole('option',{name:who.nickname+'（'+who.username+'）'});fireEvent.change(within(dialog).getByRole('combobox',{name:'接收培训师'}),{target:{value:who.id}});await waitFor(()=>expect(within(dialog).getByRole('combobox',{name:'接收培训师'})).toHaveValue(who.id));await act(async()=>{});fireEvent.change(within(dialog).getByRole('textbox',{name:'授权配置名称'}),{target:{value:'基础教学反馈'}})}
 describe('Training administrator exact combination distribution',()=>{
+ it('loads a linked standard combination by both exact identities without browsing pages',async()=>{
+  const otherVersion={...choice,id:id(9),title:'Other version in the same family'}
+  const anotherTool={...choice,toolKey:'different',title:'Unrelated tool'}
+  api.catalog.mockResolvedValue({code:0,data:{page:1,hasMore:false,list:[otherVersion,anotherTool,choice]}})
+  render(<TrainingStandardConfigurationWorkspace actorId={id(5)} initialStandard={{toolKey:choice.toolKey,releaseId:choice.id}}/>)
+  expect(await screen.findByRole('heading',{name:choice.title})).toBeVisible()
+  expect(api.catalog).toHaveBeenCalledExactlyOnceWith(1,undefined,{toolKey:choice.toolKey,releaseId:choice.id})
+  expect(screen.queryByRole('heading',{name:otherVersion.title})).not.toBeInTheDocument()
+  expect(screen.queryByRole('heading',{name:anotherTool.title})).not.toBeInTheDocument()
+  expect(screen.queryByRole('button',{name:'下一页配置'})).not.toBeInTheDocument()
+  expect(api.issue).not.toHaveBeenCalled()
+  api.catalog.mockResolvedValueOnce({code:0,data:{page:1,hasMore:false,list:[choice,otherVersion]}})
+  fireEvent.click(screen.getByRole('button',{name:'查看同一量表的其他版本'}))
+  expect(await screen.findByRole('heading',{name:otherVersion.title})).toBeVisible()
+  expect(api.catalog).toHaveBeenLastCalledWith(1,expect.anything(),{toolKey:choice.toolKey})
+ })
+ it('keeps an absent linked Training version in the exact view',async()=>{
+  api.catalog.mockResolvedValue({code:0,data:{page:1,hasMore:false,list:[]}})
+  render(<TrainingStandardConfigurationWorkspace actorId={id(5)} initialStandard={{toolKey:choice.toolKey,releaseId:choice.id}}/>)
+  expect(await screen.findByText(/Training 未找到链接指定的量表版本/)).toBeVisible()
+  expect(api.catalog).toHaveBeenCalledExactlyOnceWith(1,undefined,{toolKey:choice.toolKey,releaseId:choice.id})
+  expect(screen.queryByRole('button',{name:'管理此配置授权'})).not.toBeInTheDocument()
+ })
+
  it('sends the selected combination identity through the dedicated issuer API and never the legacy SCALE writer',async()=>{
   const dialog=await open();expect(within(dialog).getByText('未配置阈值或常模')).toBeVisible()
   await target(dialog);await waitFor(()=>expect(within(dialog).getByRole('button',{name:'授权此配置'})).toBeEnabled())

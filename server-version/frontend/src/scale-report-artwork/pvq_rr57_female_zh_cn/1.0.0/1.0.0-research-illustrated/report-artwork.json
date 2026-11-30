@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "pvq_rr57_female_zh_cn/1.0.0/1.0.0-research-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "哪些价值对你相对更重要。正值：高于你自己的平均评分；零附近：接近你通常给出的评分；负值：低于你自己的平均评分。"
+  },
+  "bands": []
+}

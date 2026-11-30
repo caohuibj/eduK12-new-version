@@ -1,0 +1,124 @@
+{
+  "toolKey": "grit_s_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-student",
+  "title": "一件事怎样慢慢坚持",
+  "report": {
+    "reportVersion": "1.1.0-student",
+    "artworkKey": "grit_s_zh_cn/1.1.0/1.1.0-student",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "Codex 内容初审",
+        "reviewedAt": "2026-11-29T00:00:00Z",
+        "basis": "沿用核对过的中文八题及五级‘像不像我’格式，1、3、5、6反向，其余正向。报告及配图为平台原创。"
+      }
+    },
+    "primaryScoreKeys": [
+      "grit_total"
+    ],
+    "scoreOrder": [
+      "grit_total",
+      "consistency_of_interest",
+      "perseverance_of_effort"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "grit_total",
+        "scoreLabel": "长期目标投入的平均分（1–5）",
+        "headline": "你怎样把在意的事继续做下去？",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这个分数是八道题统一方向后的平均分。它汇总两方面：对目标保持兴趣，以及遇到困难时继续努力。可以分开看看这两个分数。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一件你愿意坚持几周的事。它为什么值得你投入？先给它留十分钟，试出最合适的一小步。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "consistency_of_interest",
+        "scoreLabel": "兴趣是否保持（1–5）",
+        "headline": "哪些兴趣你愿意留久一些？",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一部分看你怎样描述自己长时间保持兴趣和方向。兴趣发生变化时，给自己时间想一想为什么。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "从正在做的事里选一件你最想继续做的，想想下周什么时候能再碰一碰。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "perseverance_of_effort",
+        "scoreLabel": "遇到困难时继续努力（1–5）",
+        "headline": "事情不顺时，你会怎样继续？",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一部分看你怎样描述自己在困难或长期任务中继续投入。停一下、把任务拆小、请人帮忙，都可以是继续努力的做法。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "挑一件卡住的事，写出一个能在十分钟里做到的小动作。做完再看看要不要换个办法。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "三项都是对这次回答的描述，没有年级排名或等级。",
+      "报告用于高中阶段内部研究。目标是否合适、手边的支持和现实限制会影响投入。"
+    ],
+    "disclaimer": "可把结果当作回想学习经历的线索，得分无法预测未来表现。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-student",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

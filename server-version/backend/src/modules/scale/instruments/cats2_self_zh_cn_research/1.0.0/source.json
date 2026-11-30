@@ -1,0 +1,2782 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "cats2_self_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "儿童青少年创伤筛查量表第二版（CATS-2，7–17岁本人自评）",
+      "abbreviation": "CATS-2",
+      "instrumentFamily": "Child and Adolescent Trauma Screen 2 – Self"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "遭遇可能的创伤事件后，过去四周的创伤相关症状频率及生活影响。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "cats2"
+      ]
+    },
+    "population": {
+      "minAge": 7,
+      "maxAge": 17,
+      "populationNotes": "7–17岁儿童青少年本人在支持下作答。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 45,
+      "estimatedMinutes": 10,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "事件经历及过去四周",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "cats2_self_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Sachser et al. (2022). The Child and Adolescent Trauma Screen 2 (CATS-2). Eur J Psychotraumatol, 13:2105580. 作者中英文自评及照顾者表、计分页。",
+        "url": "https://www.uni-bamberg.de/fileadmin/kijupsych/1-Dokumente/Frageboegen/CATS2/Chinese/CATS-2_Selfreport-______-final.pdf",
+        "locale": "zh-CN",
+        "territory": "DE",
+        "population": "7–17岁儿童青少年本人在支持下作答。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.uni-bamberg.de/fileadmin/kijupsych/1-Dokumente/Frageboegen/CATS2/Chinese/CATS-2_Selfreport-______-final.pdf",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。已核到中文原卷。 公开译本经项目简体措辞整理，仍须按备案版本核对测量等值性。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请先逐项勾选你经历过的事情。可以把多种经历标为“目前最困扰”。第15项如需说明，由专业人员在原卷补充页记录。若有相关经历，请接着就这些经历回答过去四周的情况，最后标记生活中受到影响的方面。没有相关经历时，结束于事件清单，后面的题可留空。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 84,
+        "maxExclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "专业储备，当前仅以合成答卷在隔离管理员环境验收。实际施测及个体解释需要相应服务角色、合适的专业人员与已核实的中文版本。"
+    ],
+    "allowedDeploymentModes": [
+      "STANDALONE"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "scores": {
+            "events": 0,
+            "dsm": null,
+            "icd": null,
+            "dso": null,
+            "complex": null,
+            "impact": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "events",
+            "dsm",
+            "icd",
+            "dso",
+            "complex",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "events": 15,
+            "dsm": 60,
+            "icd": 18,
+            "dso": 18,
+            "complex": 36,
+            "impact": 5
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "events",
+            "dsm",
+            "icd",
+            "dso",
+            "complex",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "events": 15,
+            "dsm": 33,
+            "icd": 11,
+            "dso": 6,
+            "complex": 17,
+            "impact": 3
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "events",
+            "dsm",
+            "icd",
+            "dso",
+            "complex",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "events": null,
+            "dsm": null,
+            "icd": null,
+            "dso": null,
+            "complex": null,
+            "impact": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "events",
+            "dsm",
+            "icd",
+            "dso",
+            "complex",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "有事件并完成两种维度计分",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "events": 1,
+            "dsm": 31,
+            "icd": 9,
+            "dso": 7,
+            "complex": 16,
+            "impact": 3
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "events",
+            "dsm",
+            "icd",
+            "dso",
+            "complex",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "无事件结束",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "scores": {
+            "events": 0,
+            "dsm": null,
+            "icd": null,
+            "dso": null,
+            "complex": null,
+            "impact": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "events",
+            "dsm",
+            "icd",
+            "dso",
+            "complex",
+            "impact"
+          ]
+        }
+      },
+      {
+        "name": "只取同组最高分",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q28",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q33",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q34",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q35",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q37",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q38",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q40",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q41",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q42",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "scores": {
+            "events": 1,
+            "dsm": 8,
+            "icd": 0,
+            "dso": 9,
+            "complex": 9,
+            "impact": 0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "events",
+            "dsm",
+            "icd",
+            "dso",
+            "complex",
+            "impact"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "cats2_self_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Child and Adolescent Trauma Screen 2 – Self",
+        "citation": "Sachser et al. (2022). The Child and Adolescent Trauma Screen 2 (CATS-2). Eur J Psychotraumatol, 13:2105580. 作者中英文自评及照顾者表、计分页。",
+        "url": "https://www.uni-bamberg.de/fileadmin/kijupsych/1-Dokumente/Frageboegen/CATS2/Chinese/CATS-2_Selfreport-______-final.pdf",
+        "publicationYear": 2022
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "event",
+          "options": [
+            {
+              "value": 0,
+              "label": "没有经历过",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "经历过",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "经历过，也是目前最困扰的事件之一",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "freq",
+          "options": [
+            {
+              "value": 0,
+              "label": "从来没有",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "有时",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "经常",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "几乎总是",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "key": "impact",
+          "options": [
+            {
+              "value": 0,
+              "label": "否",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "是",
+              "score": 1
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "经历 1　你是否有过这样的经历？经历过严重的自然灾害，比如洪水、龙卷风、飓风、地震或火灾。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "经历 2　你是否有过这样的经历？经历过严重的意外事故或受伤，比如车祸、骑车事故、被狗咬伤或运动损伤。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "经历 3　你是否有过这样的经历？在家里受到过威胁、殴打或严重伤害。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "经历 4　你是否有过这样的经历？在学校或社区受到过威胁、殴打或严重伤害。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "经历 5　你是否有过这样的经历？遭到过暴力袭击、刀伤、枪击，或在被威胁时遭到抢劫。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "经历 6　你是否有过这样的经历？亲眼见到家人受到威胁、殴打或严重伤害。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "经历 7　你是否有过这样的经历？亲眼见到学校或社区中的人受到威胁、殴打或严重伤害。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "经历 8　你是否有过这样的经历？有人在无法拒绝、受到强迫或压力的情况下，对你做了与性有关的事，或要求你对其做这类事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "经历 9　你是否有过这样的经历？有人在网上或社交媒体上提出或强迫你做与性有关的事，比如拍照或发送照片。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "经历 10　你是否有过这样的经历？在线下遭到欺凌，有人说了十分刻薄、令人害怕的话。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "经历 11　你是否有过这样的经历？在网上遭到欺凌，有人说了十分刻薄、令人害怕的话。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "经历 12　你是否有过这样的经历？亲近的人突然去世，或因暴力事件去世。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "经历 13　你是否有过这样的经历？经历过让人压力很大或害怕的医疗检查或治疗。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "经历 14　你是否有过这样的经历？身处战争环境。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "经历 15　你是否有过这样的经历？经历过其他让人压力很大或害怕的事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "event",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "过去四周 · 1　与那件事有关、让人不安的想法或记忆突然出现在我的脑海里。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 16,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "过去四周 · 2　做了会让我想起那件事的噩梦。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 17,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "过去四周 · 3　脑海里浮现当时的画面，感觉那件事好像正在发生。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 18,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "过去四周 · 4　一想起那件事，我就感到很难受。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 19,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "过去四周 · 5　一想起那件事，我的身体反应就很强烈，比如出汗、心跳加快或肚子不舒服。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 20,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "过去四周 · 6　我努力不去想那件事，也不去感受它带来的情绪。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 21,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "过去四周 · 7　我避开会让我想起那件事的人、地方、东西、场合或谈话。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 22,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "过去四周 · 8　我想不起那件事的一部分经过。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 23,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "过去四周 · 9a　我觉得自己以后不会有好日子。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 24,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "过去四周 · 9b　我觉得别人都不可信。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 25,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q26",
+          "content": "过去四周 · 9c　我觉得这个世界不安全。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 26,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q27",
+          "content": "过去四周 · 9d　我觉得自己不够好。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 27,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q28",
+          "content": "过去四周 · 10a　我因为那件事而责怪自己。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 28,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q29",
+          "content": "过去四周 · 10b　我因为那件事而责怪别人，即使那并不是他们的错。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 29,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q30",
+          "content": "过去四周 · 11　我常感到害怕、生气、内疚或羞愧。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 30,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q31",
+          "content": "过去四周 · 12　我不想再做以前喜欢的事。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 31,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q32",
+          "content": "过去四周 · 13　我觉得很难和别人亲近。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 32,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q33",
+          "content": "过去四周 · 14　我很难感到开心。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 33,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q34",
+          "content": "过去四周 · 15a　心烦的时候，我很难平静下来。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 34,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q35",
+          "content": "过去四周 · 15b　我会生气、大发脾气，把气撒在别人身上。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 35,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q36",
+          "content": "过去四周 · 16　我做了不安全的事。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 36,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q37",
+          "content": "过去四周 · 17　我变得特别警觉，比如不停地查看周围有谁。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 37,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q38",
+          "content": "过去四周 · 18　我很容易受到惊吓。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 38,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q39",
+          "content": "过去四周 · 19　我很难集中注意力。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 39,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q40",
+          "content": "过去四周 · 20　我很难入睡，或睡着了容易醒。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 40,
+          "responseSetKey": "freq",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q41",
+          "content": "上面这些问题是否影响到你的人际相处？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 41,
+          "responseSetKey": "impact",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q42",
+          "content": "上面这些问题是否影响到你的爱好或娱乐？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 42,
+          "responseSetKey": "impact",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q43",
+          "content": "上面这些问题是否影响到你的学习或工作？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 43,
+          "responseSetKey": "impact",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q44",
+          "content": "上面这些问题是否影响到你的家庭关系？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 44,
+          "responseSetKey": "impact",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q45",
+          "content": "上面这些问题是否影响到你的总体幸福感？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 45,
+          "responseSetKey": "impact",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q26",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q28",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q30",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q31",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q32",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q33",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q34",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q35",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q36",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q37",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q38",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q39",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q40",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q41",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q42",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q43",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q44",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q45",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "events",
+            "type": "dimension",
+            "label": "报告的经历类别数",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 15
+            }
+          },
+          {
+            "key": "dsm",
+            "type": "total",
+            "label": "DSM-5 症状频率",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q31",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q33",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q34",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q35",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q36",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q37",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q38",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q39",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q40",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 60
+            }
+          },
+          {
+            "key": "icd",
+            "type": "dimension",
+            "label": "ICD-11 PTSD 症状频率",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q37",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q38",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 18
+            }
+          },
+          {
+            "key": "dso",
+            "type": "dimension",
+            "label": "自我组织方面的困扰",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q33",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q34",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 18
+            }
+          },
+          {
+            "key": "complex",
+            "type": "dimension",
+            "label": "ICD-11 CPTSD 症状频率",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q37",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q38",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q28",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q33",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q34",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 36
+            }
+          },
+          {
+            "key": "impact",
+            "type": "dimension",
+            "label": "受到影响的生活领域",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q41",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q42",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q43",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q44",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q45",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 5
+            }
+          }
+        ],
+        "scorerKey": "cats2.self.dimensional"
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "cats2_self_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "dsm"
+        ],
+        "scoreOrder": [
+          "events",
+          "dsm",
+          "icd",
+          "dso",
+          "complex",
+          "impact"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "events",
+            "scoreLabel": "报告的经历类别数",
+            "headline": "报告的经历类别数",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "每种经历只计一次，0–15类。最困扰的事件另外标记，可标记多项。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "dsm",
+            "scoreLabel": "DSM-5 症状频率",
+            "headline": "DSM-5 症状频率",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "20组症状共0–60分。第9、10、15组各取最高分。开发研究以21及25分作为不同用途的参考点，不能单凭得分诊断。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "icd",
+            "scoreLabel": "ICD-11 PTSD 症状频率",
+            "headline": "ICD-11 PTSD 症状频率",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "六题共0–18分。开发研究以7及9分作为不同用途的参考点。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "dso",
+            "scoreLabel": "自我组织方面的困扰",
+            "headline": "自我组织方面的困扰",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "六题共0–18分，涉及情绪调节、自我评价及与他人的关系。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "complex",
+            "scoreLabel": "ICD-11 CPTSD 症状频率",
+            "headline": "ICD-11 CPTSD 症状频率",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "PTSD与自我组织两组相加，0–36分。作者计分表将13及16分列为临床近似参考，明确标为尚待验证。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "impact",
+            "scoreLabel": "受到影响的生活领域",
+            "headline": "受到影响的生活领域",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "五个生活领域中回答受影响的项数，0–5。阅读时应同时查看具体领域。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "作者阈值来自特定研究样本。应结合访谈、年龄和具体情境解释。",
+          "本报告呈现连续症状分数及功能影响。分类核对须由专业人员结合作者原表和临床资料完成。"
+        ],
+        "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      }
+    }
+  }
+}

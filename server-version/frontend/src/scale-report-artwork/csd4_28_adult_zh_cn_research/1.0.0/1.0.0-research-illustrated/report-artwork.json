@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "csd4_28_adult_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "如何理解四组态度题的均分。保留四个维度各自的结果；记录使用的是中国修订题本；结合样本和作答环境解释。"
+  },
+  "bands": []
+}

@@ -1,0 +1,140 @@
+{
+  "toolKey": "pedsql40_parent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "过去一个月，生活中哪些事受到了影响",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "pedsql40_parent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "total"
+    ],
+    "scoreOrder": [
+      "total",
+      "physical",
+      "emotional",
+      "social",
+      "school",
+      "psychosocial"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "total",
+        "scoreLabel": "总体健康相关生活质量",
+        "headline": "总体健康相关生活质量",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应的23题按100至0分反向换算，至少回答12题时取已答题均分。较高表示这一方面受到的困扰较少。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "physical",
+        "scoreLabel": "身体健康",
+        "headline": "身体健康",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应的8题按100至0分反向换算，至少回答4题时取已答题均分。较高表示这一方面受到的困扰较少。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "emotional",
+        "scoreLabel": "情绪功能",
+        "headline": "情绪功能",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应的5题按100至0分反向换算，至少回答3题时取已答题均分。较高表示这一方面受到的困扰较少。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "social",
+        "scoreLabel": "社会功能",
+        "headline": "社会功能",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应的5题按100至0分反向换算，至少回答3题时取已答题均分。较高表示这一方面受到的困扰较少。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "school",
+        "scoreLabel": "学校功能",
+        "headline": "学校功能",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应的5题按100至0分反向换算，至少回答3题时取已答题均分。较高表示这一方面受到的困扰较少。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "psychosocial",
+        "scoreLabel": "心理社会健康",
+        "headline": "心理社会健康",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "对应的15题按100至0分反向换算，至少回答8题时取已答题均分。较高表示这一方面受到的困扰较少。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "填写者和年龄版本应分别记录。自评与家长观察可能有不同。",
+      "原始条目转换分不是百分位或健康概率。项目译稿仍待与权利方中文定稿核对。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

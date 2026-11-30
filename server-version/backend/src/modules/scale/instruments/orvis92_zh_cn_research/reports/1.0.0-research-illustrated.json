@@ -1,0 +1,209 @@
+{
+  "toolKey": "orvis92_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "从喜欢的活动开始探索",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "orvis92_zh_cn_research/1.0.1/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "leadership",
+      "organization",
+      "altruism",
+      "creativity",
+      "analysis",
+      "production"
+    ],
+    "scoreOrder": [
+      "leadership",
+      "organization",
+      "altruism",
+      "creativity",
+      "analysis",
+      "production",
+      "adventure",
+      "erudition"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "leadership",
+        "scoreLabel": "带领与影响",
+        "headline": "带领与影响",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "带领与影响包括提出方向、主持、说服和推动事情。例如，筹备活动时享受提出方案，可以回顾是否喜欢这个过程；它不证明管理能力、社会地位或一定适合某职位。已有喜欢的角色可保留，不需要因此承担领导责任。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次自愿参与的小事，分开自己喜欢的环节与“听起来有地位”的角色。若愿意，可试提一个方案，再看实际体验，不承担超出权限或经验的责任。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "organization",
+        "scoreLabel": "组织与安排",
+        "headline": "组织与安排",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "已有顺手方式可保留；不喜欢安排也不等于做不好，不必把生活管理得更复杂来证明分数。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "在愿意且低负担时，为一件普通小事做个简单安排，留意喜欢的是整理、核对还是完成后的方便。只了解过程，不用真实投资、公司数据或重大责任试兴趣。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "altruism",
+        "scoreLabel": "助人与照顾",
+        "headline": "助人与照顾",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "已有有边界的帮助可保留；不喜欢某类助人活动也不代表冷漠，更不要求牺牲自己来证实关心。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "对方愿意时，可分享一个熟悉的小技能或提供一项力所能及的帮助，然后留意过程是否合适。保留双方边界，不承担医疗、心理或其他专业职责来试兴趣。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "creativity",
+        "scoreLabel": "艺术与创作",
+        "headline": "艺术与创作",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "喜欢的创作可以继续，不需要先有拿得出手的成品；暂时没兴趣也不用硬培养成职业方向。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "若愿意，选一种低成本材料写几句或做个小作品，不公开也可以。只留意过程哪一段想继续，不比较成品，不用购买昂贵设备来验证兴趣。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "analysis",
+        "scoreLabel": "分析与探究",
+        "headline": "分析与探究",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "已有想了解的问题可保留，不喜欢某些科学职业名称，也不能推出不能学会相关技能。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一个安全的小问题，读一份可靠介绍并写一个仍想核实的问题即可。不做危险实验，不用考试难度、付费课程或职业决定来检验兴趣。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "production",
+        "scoreLabel": "动手与自然",
+        "headline": "动手与自然",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "已有合适活动可保留，也不需要按性别或职业刻板印象挑选。陌生可能只是缺少体验，不能被叫作不适合。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想了解时先从安全、低成本且愿意的一种体验入手，如观察植物或简单拼装。工具与机器需相应安全条件，不因兴趣分尝试没有准备的操作。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "adventure",
+        "scoreLabel": "运动与冒险",
+        "headline": "运动与冒险",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "现有安全偏好可以保留。不想冒险也不必补齐胆量，更不能用危险行为证明问卷结果。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "若愿意探索挑战感，只选规则清楚、量力而行、风险低且可退出的活动，并遵守安全要求。不要尝试危险职业情境或极限行为来验证偏好。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "erudition",
+        "scoreLabel": "语言与阅读",
+        "headline": "语言与阅读",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "已有喜欢的阅读或表达方式可保留。兴趣可变化，不需要为了量表名称变成博学的人，或据此决定专业。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "从愿意的主题读一小段、写几句观察或了解一个外语表达，留意哪种过程吸引自己。无须一次尝试全部，不以阅读量或语言考试成绩证明偏好。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "分数按原题和原计分键计算，用于描述本次作答。",
+      "跨学科、年龄组或语言版本比较时，请先核对题本、样本和量尺。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

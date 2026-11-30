@@ -46,6 +46,8 @@ export function SurveyTimedScale({unit,answer,onAnswer,tracker,onTiming,index,on
     typeof answer[itemKey]==='string'&&answer[itemKey]!==''
   const answeredCount=unit.items.filter(item=>hasAnswer(item.itemKey)).length
   const selected=hasAnswer(current.itemKey)?String(answer[current.itemKey]):undefined
+  const options=current.responseOptions??unit.responseOptions
+  const dayCount=options.length>=365 && options.every((option,day)=>option.label===day+'天')
   const nextUnanswered=unit.items.map((_,offset)=>(index+offset+1)%unit.items.length)
     .find(candidate=>candidate!==index&&!hasAnswer(unit.items[candidate].itemKey))
   const moveTo=(next:number)=>{
@@ -115,7 +117,12 @@ export function SurveyTimedScale({unit,answer,onAnswer,tracker,onTiming,index,on
       }}>
       <legend><span className="survey-scale-question-label">第 {index+1} 题{current.required?' · 必答':''}</span><span>{current.prompt}</span></legend>
       {renderMedia?.(current.itemKey)}
-      {(current.responseOptions??unit.responseOptions).map(option=><label key={option.optionKey}
+      {dayCount?<select aria-label={current.prompt} value={selected??''}
+        disabled={paused||readOnly||!imagesReady} className="survey-scale-option"
+        onChange={event=>choose(event.currentTarget.value)}>
+        <option value="" disabled>选择天数</option>
+        {options.map(option=><option key={option.optionKey} value={option.optionKey}>{option.label}</option>)}
+      </select>:options.map(option=><label key={option.optionKey}
         className={'survey-scale-option'+(selected===option.optionKey?' is-selected':'')}>
         <input type="radio" name={unit.instrumentKey+'-'+current.itemKey}
           checked={selected===option.optionKey} disabled={paused||readOnly||!imagesReady}

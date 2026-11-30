@@ -1,0 +1,29 @@
+.ort-task {
+  box-sizing: border-box;
+  width: min(100%, 36rem);
+  margin: auto;
+  text-align: center;
+}
+.ort-task h3 {
+  font-size: 1.15rem;
+  margin: 0.65rem 0;
+}
+.ort-demo p {
+  margin: 0.65rem 0;
+}
+.ort-glyph {
+  display: block;
+  width: clamp(112px, 35vw, 155px);
+  height: auto;
+  margin: 0.7rem auto;
+  color: #222a34;
+}
+.ort-demo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.ort-demo .ort-glyph {
+  width: 104px;
+  flex: none;
+}

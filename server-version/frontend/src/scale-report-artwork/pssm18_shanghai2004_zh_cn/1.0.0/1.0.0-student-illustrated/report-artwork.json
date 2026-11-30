@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "pssm18_shanghai2004_zh_cn/1.0.0/1.0.0-student-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "alt": "明亮的教室里，几名学生围在桌边，一位同学邀请另一位同学一起活动。",
+    "width": 960,
+    "height": 640
+  },
+  "bands": []
+}

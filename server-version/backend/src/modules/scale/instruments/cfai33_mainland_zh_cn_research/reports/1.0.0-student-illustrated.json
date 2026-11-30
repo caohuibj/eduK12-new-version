@@ -1,0 +1,265 @@
+{
+  "toolKey": "cfai33_mainland_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-student-illustrated",
+  "title": "C-FAI-33｜在家里的相处感受",
+  "report": {
+    "reportVersion": "1.0.0-student-illustrated",
+    "artworkKey": "cfai33_mainland_zh_cn_research/1.0.0/1.0.0-student-illustrated",
+    "primaryScoreKeys": [
+      "family_function_total"
+    ],
+    "scoreOrder": [
+      "family_function_total",
+      "mutuality",
+      "communication",
+      "conflict",
+      "parental_concern",
+      "parental_control"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "family_function_total",
+        "headline": "家庭相处体验总分",
+        "summary": "分数汇总你对家人相处、沟通及父母回应方式的感受。分数越高，表示你在这次回答里感受到的支持、理解或平和相处较多。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "家庭相处体验总分（33–165）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一件最近感觉家人站在你这边的事，也想一件你愿意找别人帮忙的事。两种经历可以同时存在。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "mutuality",
+        "headline": "相互关心和支持",
+        "summary": "这组回答涉及你看到的家人互相理解、信任及支持。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "相互关心和支持（12–60）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次家里有人留心到你的需要。你可以记下当时什么做法让你觉得被支持。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "communication",
+        "headline": "家里的沟通",
+        "summary": "这组回答涉及家人是否愿意一起活动、聊想法和听彼此的需要。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "家里的沟通（9–45）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "如果有你愿意谈的事情，选一个平静的时刻，从一件事实或一种感受说起。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "conflict",
+        "headline": "相处时的平和感",
+        "summary": "这一项是从相处平和的方向计分。分数较高表示你这次回答里报告的争执、摩擦或不和较少。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "相处时的平和感（6–30）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "家人之间的争执不由你负责解决。如果你被卷入或感到不安全，可以找一位可信任的成年人。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "parental_concern",
+        "headline": "感受到父母的关心",
+        "summary": "这组回答描述你感受到父母关心和照顾的情况。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "感受到父母的关心（3–15）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一件你希望家人知道的需要。你可以选择向愿意听你的人说，不必独自承担。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "parental_control",
+        "headline": "较少感到被强迫",
+        "summary": "这一项分数较高，表示你在这次回答里较少感到受到严厉控制、强迫或打骂。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "较少感到被强迫（3–15）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "如果你正受到伤害或担心自己不安全，尽快找一位能提供帮助的成年人。任何分数都不影响你求助。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "分数只记录你看到的家庭情况，不替你或家人下判断。你可以结合一次真实的相处体验来读。",
+      "各组题数不同，分开看它们对应的经历。答完一组才显示那组分数，留空不会被当成一种答案。"
+    ],
+    "disclaimer": "这是根据这一次自评生成的研究试算结果。它可帮助回顾经历，不能用于诊断、排名或选拔。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-student-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  },
+  "template": {
+    "title": "C-FAI-33｜在家里的相处感受",
+    "artworkKey": "cfai33_mainland_zh_cn_research/1.0.0/1.0.0-student-illustrated",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "family_function_total",
+        "label": "家庭相处体验总分（33–165）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "分数汇总你对家人相处、沟通及父母回应方式的感受。分数越高，表示你在这次回答里感受到的支持、理解或平和相处较多。"
+      },
+      {
+        "type": "TEXT",
+        "text": "想一件最近感觉家人站在你这边的事，也想一件你愿意找别人帮忙的事。两种经历可以同时存在。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "mutuality",
+        "label": "相互关心和支持（12–60）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这组回答涉及你看到的家人互相理解、信任及支持。"
+      },
+      {
+        "type": "TEXT",
+        "text": "回想一次家里有人留心到你的需要。你可以记下当时什么做法让你觉得被支持。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "communication",
+        "label": "家里的沟通（9–45）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这组回答涉及家人是否愿意一起活动、聊想法和听彼此的需要。"
+      },
+      {
+        "type": "TEXT",
+        "text": "如果有你愿意谈的事情，选一个平静的时刻，从一件事实或一种感受说起。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "conflict",
+        "label": "相处时的平和感（6–30）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这一项是从相处平和的方向计分。分数较高表示你这次回答里报告的争执、摩擦或不和较少。"
+      },
+      {
+        "type": "TEXT",
+        "text": "家人之间的争执不由你负责解决。如果你被卷入或感到不安全，可以找一位可信任的成年人。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "parental_concern",
+        "label": "感受到父母的关心（3–15）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这组回答描述你感受到父母关心和照顾的情况。"
+      },
+      {
+        "type": "TEXT",
+        "text": "想一件你希望家人知道的需要。你可以选择向愿意听你的人说，不必独自承担。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "parental_control",
+        "label": "较少感到被强迫（3–15）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这一项分数较高，表示你在这次回答里较少感到受到严厉控制、强迫或打骂。"
+      },
+      {
+        "type": "TEXT",
+        "text": "如果你正受到伤害或担心自己不安全，尽快找一位能提供帮助的成年人。任何分数都不影响你求助。"
+      }
+    ],
+    "limitations": [
+      "分数只记录你看到的家庭情况，不替你或家人下判断。你可以结合一次真实的相处体验来读。",
+      "各组题数不同，分开看它们对应的经历。答完一组才显示那组分数，留空不会被当成一种答案。"
+    ],
+    "disclaimer": "这是根据这一次自评生成的研究试算结果。它可帮助回顾经历，不能用于诊断、排名或选拔。"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "pssm18_shanghai2004_zh_cn",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "学校归属感量表（PSSM-18）｜上海研究简体版",
+      "abbreviation": "PSSM-18",
+      "instrumentFamily": "Psychological Sense of School Membership (Goodenow, 1993)"
+    },
+    "construct": {
+      "primaryDomain": "SCHOOL_BELONGING",
+      "secondaryDomains": [],
+      "constructDefinition": "学生自评自己在校感受到的接纳、尊重、支持与融入。上海研究使用简体中文18题和六级作答。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "school_belonging",
+        "school_membership",
+        "student_self_report"
+      ]
+    },
+    "population": {
+      "gradeRange": {
+        "minGrade": 6,
+        "maxGrade": 6
+      },
+      "populationNotes": "简体证据来自 Cheung（2004）上海两所学校的125名六年级初中新生，施测时入读初中约半年。同研究的95名香港六年级学生仍在小学，使用繁体版。未来候选范围限定在有直接证据的上海六年级初中新生。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 18,
+      "estimatedMinutes": 8,
+      "administrationModes": [
+        "PAPER"
+      ],
+      "timeFrame": "学生对当前学校的一般体验，来源未规定固定回忆窗口",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保留原题号1–18及顺序。论文只确认六级作答的两端含义（1完全不同意、6完全同意），不得擅自补写中间选项锚点。",
+        "8分钟为估计。数字施测须核准精确简体题本、说明与作答呈现。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "SUPPORTED",
+          "notes": "适用现有六年级研究证据范围；施测许可及项目准入另行核验。"
+        },
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "只准备描述性反馈草案，待复核学生版可读性及适用性。"
+        },
+        {
+          "use": "SCREENING",
+          "evidenceStatus": "NOT_SUPPORTED",
+          "notes": "未建立适用的筛查阈值。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "pssm18-cheung-2004-shanghai",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "上海125名六年级初中新生使用简体版；香港95名小学六年级学生使用繁体版",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "sampleSize": 220,
+        "studyDesign": "四所学校横断面研究，对13道正向题和5道负向题分别作主成分分析",
+        "rating": "MIXED",
+        "citation": "Cheung, H. Y. (2004). Comparing Shanghai and Hong Kong students’ psychological sense of school membership. Asia Pacific Education Review, 5(1), 34–38.",
+        "url": "https://files.eric.ed.gov/fulltext/EJ720525.pdf",
+        "notes": "研究报告13项归属与5项排斥的α为.93与.85；未建立全国常模、跨地区等值性或个体变化阈值。"
+      },
+      {
+        "evidenceId": "pssm18-cheung-hui-2003-hong-kong",
+        "evidenceType": "INTERNAL_CONSISTENCY",
+        "population": "香港五所学校的四至六年级学生",
+        "locale": "zh-HK",
+        "territory": "HK",
+        "sampleSize": 547,
+        "studyDesign": "繁体翻译及回译、10名五年级学生理解讨论、18题完整自评",
+        "rating": "SUFFICIENT",
+        "citation": "Cheung, H. Y., & Hui, S. K. F. (2003). Mainland immigrant and Hong Kong local students’ psychological sense of school membership. Asia Pacific Education Review, 4(1), 67–74.",
+        "url": "https://files.eric.ed.gov/fulltext/EJ776353.pdf",
+        "notes": "18题在5道负向题反向后α=.89。这里的证据只支持母版出处和计分方向。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "Cheung（2004）上海施测的简体字版。论文说明与 Cheung & Hui（2003）香港繁体版的差异仅为字形。待获取核准的准确施测文件。",
+    "adaptationMethod": "BACK_TRANSLATION_VERIFIED",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [
+      "pssm18-cheung-2004-shanghai"
+    ],
+    "reviewStatus": "PENDING",
+    "notes": "香港原译本做过回译与理解讨论。当前简体数字题本待专家审校和学生理解复核。"
+  },
+  "candidatePreview": {
+    "status": "CATALOG_ONLY",
+    "source": {
+      "title": "Comparing Shanghai and Hong Kong Students’ Psychological Sense of School Membership",
+      "citation": "Cheung, H. Y. (2004). Comparing Shanghai and Hong Kong students’ psychological sense of school membership. Asia Pacific Education Review, 5(1), 34–38.",
+      "url": "https://files.eric.ed.gov/fulltext/EJ720525.pdf",
+      "publicationYear": 2004
+    },
+    "reportPlan": {
+      "dimensionLabels": [
+        "学校归属感（18题合成均分）"
+      ],
+      "limitations": [
+        "此候选指上海六年级初中新生研究采用的简体六级18题版。Goodenow 1993 英文五级版、Cheung & Hui 2003 香港繁体版及2021大陆16题修订版分别识别。",
+        "五道负向题反向后计算18题均分（1–6）。项目不对缺失作答补值。",
+        "图文报告为供评审的描述性草案，未建立适用阈值、百分位和常模。"
+      ],
+      "disclaimer": "描述本人对学校归属的感受，供回顾具体经历。不得用于诊断、选拔、学校排名或教师评价。"
+    },
+    "blockers": [
+      "未获覆盖简体题文复制、电子展示、自动计分与部署范围的明确书面许可。",
+      "待冻结准确的18道简体题、作答呈现和施测说明，完成内容校对与学生理解复核。",
+      "仅有目录、计分契约与报告草案。没有可发放题本。"
+    ]
+  }
+}

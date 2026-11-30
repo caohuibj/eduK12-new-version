@@ -1,0 +1,94 @@
+{
+  "toolKey": "ebipq14_primary_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.0.1-research-illustrated",
+  "title": "怎样了解同伴交往中的安全体验",
+  "report": {
+    "reportVersion": "1.0.1-research-illustrated",
+    "artworkKey": "ebipq14_primary_zh_cn_research/1.0.1/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "victim",
+      "aggression"
+    ],
+    "scoreOrder": [
+      "victim",
+      "aggression"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "victim",
+        "scoreLabel": "受到同伴侵扰",
+        "headline": "受到同伴侵扰",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "七种经历分别按0–4分计，原始合计0–28分。分数较高表示报告这些经历的频率较高。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "aggression",
+        "scoreLabel": "自己对同伴实施侵扰",
+        "headline": "自己对同伴实施侵扰",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "七种经历分别按0–4分计，原始合计0–28分。分数较高表示报告这些经历的频率较高。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "这两个频率维度不能单独判定某个孩子是“欺凌者”或“受害者”。涉及力量差异、反复发生的情况需结合背景。",
+      "本工具用于受保护研究，个体内容不向同伴、普通教师或一般研究者展示。",
+      "第8题询问打、踢或推他人的行为。与使用“弄伤”措辞的旧题本比较时，应单列题本版本。"
+    ],
+    "disclaimer": "管理员使用合成答卷的报告预览。实际评估须结合填写者、生活情境、研究样本与专业判断。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

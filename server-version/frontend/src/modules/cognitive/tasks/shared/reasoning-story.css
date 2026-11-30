@@ -1,0 +1,54 @@
+.reasoning-story {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  color: #172438;
+  line-height: 1.75;
+  text-align: left;
+}
+.reasoning-story h2 {
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  line-height: 1.55;
+  font-weight: 650;
+}
+.reasoning-story h2:focus {
+  outline: none;
+}
+.reasoning-story p,
+.reasoning-story ol,
+.reasoning-story ul {
+  margin: 0.7rem 0;
+}
+.reasoning-story li {
+  margin: 0.35rem 0;
+}
+.reasoning-options {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.9rem 0;
+}
+.reasoning-options button {
+  min-height: 48px;
+  border: 1px solid #8094a8;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  text-align: left;
+  color: #173347;
+  background: white;
+}
+.reasoning-options button[aria-pressed='true'] {
+  outline: 2px solid #265e96;
+  background: #e8f2ff;
+}
+.reasoning-story button:focus-visible {
+  outline: 3px solid #9c4900;
+  outline-offset: 2px;
+}
+.reasoning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.reasoning-actions button {
+  min-height: 48px;
+}

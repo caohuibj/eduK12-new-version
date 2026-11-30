@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'ufov',
+  taxonomy: {
+    label: "中央与周边分配性注意",
+    primary: "03.05",
+    secondary: [],
+    aliases: ["有用视野", "UFOV", "有效视野"],
+    rationale: "同时辨认中央目标和定位周边目标，以两项均正确的比例描述注意分配。",
+    metrics: ["dualCorrectRate", "centralAccuracy"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '眼睛盯住中心图形的同时，用余光找到周边闪过的亮点。',
   plainAbilityHint: '中心与周边同时注意的能力',
   interactionFamily: 'multi_option_selection',

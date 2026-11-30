@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "beliefaccess",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Hand-keyed school story oracle. Only first two stories have both control questions correct; one of their two mental-state answers is correct. A third correct target follows a wrong fact and a fourth follows missing memory, so neither contributes. Synthetic records.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "band": "lower",
+          "bankVersion": "beliefaccess-zh-original-v1",
+          "minimumGrade": 1,
+          "maximumGrade": 3,
+          "totalTrials": 4,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "reasoning-hand-keyed-01",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "l07",
+              "answers": [
+                0,
+                1,
+                1
+              ],
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "itemId": "l02",
+              "answers": [
+                2,
+                1,
+                0
+              ],
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "itemId": "l04",
+              "answers": [
+                0,
+                0,
+                1
+              ],
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "itemId": "l01",
+              "answers": [
+                0,
+                0,
+                null
+              ],
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "scheduledCount": 4,
+          "interruptedCount": 0,
+          "skippedCount": 1,
+          "beliefAnswered": 4,
+          "factCorrect": 3,
+          "factCount": 4,
+          "memoryCorrect": 3,
+          "memoryCount": 3,
+          "controlFailedCount": 2,
+          "controlledCount": 2,
+          "controlledCorrect": 1,
+          "controlledAccuracy": 0.5,
+          "falseBeliefCount": 1,
+          "falseBeliefCorrect": 1,
+          "falseBeliefAccuracy": 1,
+          "accessCount": 1,
+          "accessCorrect": 0,
+          "accessAccuracy": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "incomplete": true,
+          "interrupted": false,
+          "controlsLimited": true
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "band": "lower",
+          "bankVersion": "beliefaccess-zh-original-v1",
+          "minimumGrade": 1,
+          "maximumGrade": 3,
+          "totalTrials": 4,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "reasoning-hand-keyed-01",
+        "trials": []
+      },
+      "expectedError": "Expected 4 formal records, received 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "band": "lower",
+          "bankVersion": "beliefaccess-zh-original-v1",
+          "minimumGrade": 1,
+          "maximumGrade": 3,
+          "totalTrials": 4,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "reasoning-hand-keyed-01",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "l07",
+              "answers": [
+                0,
+                1,
+                1
+              ],
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expectedError": "Expected 4 formal records, received 1"
+    }
+  ]
+}

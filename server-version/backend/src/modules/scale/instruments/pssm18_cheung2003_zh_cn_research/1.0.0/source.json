@@ -1,0 +1,1018 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "pssm18_cheung2003_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "学校归属感量表（PSSM-18，项目简体研究适配版）",
+      "abbreviation": "PSSM-18",
+      "instrumentFamily": "Psychological Sense of School Membership (Goodenow, 1993)"
+    },
+    "construct": {
+      "primaryDomain": "SCHOOL_BELONGING",
+      "secondaryDomains": [],
+      "constructDefinition": "学生自评在校感受到的接纳、尊重、支持与融入。逐项对照香港附录中英文，整理为六年级学生易读的简体表述，保留六级作答。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "school_belonging",
+        "school_membership",
+        "student_self_report"
+      ]
+    },
+    "population": {
+      "gradeRange": {
+        "minGrade": 6,
+        "maxGrade": 6
+      },
+      "populationNotes": "初步按上海六年级初中入学阶段的学生本人准备。2004年上海历史研究使用来源相近的简体版，其样本和指标仅作外部参考，本项目措辞与数字呈现尚无独立验证。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 18,
+      "estimatedMinutes": 8,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED"
+      ],
+      "timeFrame": "学生对当前学校的一般体验，来源未规定固定回忆窗口",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "按 Cheung & Hui（2003）附录1的中英文逐题核对语义，保留18题原顺序及计分方向，采用适合六年级阅读的简体措辞。逐字字形转换留作对照。",
+        "保留1=完全不同意、6=完全同意两端。原文未列出中间文字，2至5只显示数字。",
+        "数字界面和中文指导语由项目编写，保持按顺序作答。8分钟为项目估计。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "用于受控内部试算和后续研究准备，数字呈现及可读性待评估。"
+        },
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "只准备描述性反馈草案，待复核学生版可读性及适用性。"
+        },
+        {
+          "use": "SCREENING",
+          "evidenceStatus": "NOT_SUPPORTED",
+          "notes": "未建立适用的筛查阈值。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "pssm18-cheung-2004-shanghai",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "上海125名六年级初中新生使用简体版；香港95名小学六年级学生使用繁体版",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "sampleSize": 220,
+        "studyDesign": "四所学校横断面研究，对13道正向题和5道负向题分别作主成分分析",
+        "rating": "MIXED",
+        "citation": "Cheung, H. Y. (2004). Comparing Shanghai and Hong Kong students’ psychological sense of school membership. Asia Pacific Education Review, 5(1), 34–38.",
+        "url": "https://files.eric.ed.gov/fulltext/EJ720525.pdf",
+        "notes": "研究报告13项归属与5项排斥的α为.93与.85；未建立全国常模、跨地区等值性或个体变化阈值。"
+      },
+      {
+        "evidenceId": "pssm18-cheung-hui-2003-hong-kong",
+        "evidenceType": "INTERNAL_CONSISTENCY",
+        "population": "香港五所学校的四至六年级学生",
+        "locale": "zh-HK",
+        "territory": "HK",
+        "sampleSize": 547,
+        "studyDesign": "繁体翻译及回译、10名五年级学生理解讨论、18题完整自评",
+        "rating": "SUFFICIENT",
+        "citation": "Cheung, H. Y., & Hui, S. K. F. (2003). Mainland immigrant and Hong Kong local students’ psychological sense of school membership. Asia Pacific Education Review, 4(1), 67–74.",
+        "url": "https://files.eric.ed.gov/fulltext/EJ776353.pdf",
+        "notes": "18题在5道负向题反向后α=.89。这里的证据只支持母版出处和计分方向。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-HK",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "Cheung & Hui (2003)，第74页附录1中文栏。https://files.eric.ed.gov/fulltext/EJ776353.pdf；PDF SHA-256: 563ecc79e86e0c09b998523943071f00d70d6befa555d527bea8c93df4c40046。",
+    "adaptationMethod": "CULTURAL_ADAPTATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "先以 OpenCC t2s 形成逐字对照，再按2003年附录中英文双栏核对原义、调整生硬港式语序。2004年上海原施测文件未核得，当前项目版本尚未由六年级学生完成理解复核和数字验证。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "下面是一些关于在学校里的感受和经历的说法。请想一想自己在目前这所学校的平时情况，为每句话选一个最符合你感受的数字。1表示完全不同意，6表示完全同意。每道题只选一个，没有标准答案。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "项目原创数字指导语。六级范围及端点依据 Cheung & Hui（2003）方法段和 Cheung（2004）施测方法，无固定回顾时间。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "pssm18-grade-6-pilot-v1",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "subject": {
+      "grades": [
+        "6"
+      ]
+    },
+    "requiredContextKeys": [
+      "gradeLevel"
+    ]
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "pssm18-self-report-v1",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "pssm18-developed-draft-v1",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "translation",
+      "display"
+    ],
+    "notes": [
+      "内部研究研发草稿。香港附录与衍生适配的公开再分发和对外数字施测许可待确认。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "school_belonging",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Cheung & Hui 2003，附录1第74页｜项目简体研究适配",
+        "citation": "Cheung, H. Y., & Hui, S. K. F. (2003). Mainland immigrant and Hong Kong local students’ psychological sense of school membership. Asia Pacific Education Review, 4(1), 67–74.",
+        "url": "https://files.eric.ed.gov/fulltext/EJ776353.pdf",
+        "publicationYear": 2003
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "内部研究研发草稿。香港附录与衍生适配的公开再分发和对外数字施测许可待确认。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement_1_6",
+          "options": [
+            {
+              "value": 1,
+              "label": "1 完全不同意",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "2",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "3",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "4",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 6,
+              "label": "6 完全同意",
+              "score": 6
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q01",
+          "content": "我感觉自己是这所学校的一员。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q02",
+          "content": "当我擅长做某件事时，学校里的人会注意到。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q03",
+          "content": "像我这样的学生，很难被这所学校接纳。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q04",
+          "content": "学校里的同学会认真听取我的意见。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q05",
+          "content": "这所学校的大多数老师都会关注我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q06",
+          "content": "有时我感觉自己不属于这所学校。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q07",
+          "content": "遇到困难时，我至少能找学校里的一位老师或其他成年人谈一谈。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q08",
+          "content": "学校里的人对我很友善。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q09",
+          "content": "这所学校的老师并不关注像我这样的学生。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "在这所学校，很多活动都有我参与。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "在学校里，我和其他同学一样受到尊重。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "在这所学校，我感觉自己和大多数同学很不一样。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "在学校里，我可以自在地做自己。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "这所学校的老师尊重我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "学校里的人知道我能把事情做好。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "我希望自己在另一所学校上学。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "作为这所学校的一员，我感到自豪。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "学校里的同学喜欢我本来的样子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "agreement_1_6",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q03",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q06",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q09",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "school_belonging_mean",
+            "type": "total",
+            "label": "学校归属感",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "primaryScoreKeys": [
+          "school_belonging_mean"
+        ],
+        "scoreOrder": [
+          "school_belonging_mean"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "school_belonging_mean",
+            "headline": "想想最近一次感到被接纳的时刻",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这组问题关注你在学校是否感到被接纳、被尊重和得到支持。这个分数概括你这次回答中的感受。分数越高，表示你报告的学校归属感越强。换了班级、加入新的活动或认识新同学，都可能改变你的感受。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一个最近感到自己是集体一员的时刻。那时在做什么？有没有人做了什么，让你更容易参与？"
+              },
+              {
+                "category": "strategy",
+                "text": "挑一件你想参加、却不太知道怎么开始的学校活动。你可以请熟悉的同学一起去，或者请你信任的老师帮你了解第一步。"
+              },
+              {
+                "category": "support",
+                "text": "如果你常感到被排斥，或者在学校不安全，可以把一件具体的事告诉你信任的成年人。能不能得到支持，不取决于这次得分。"
+              }
+            ],
+            "scoreLabel": "学校归属感（1–6 平均）"
+          }
+        ],
+        "limitations": [
+          "这是根据香港母本逐题核对后的项目简体研究适配版，使用六级作答。答全18题后计算一次均分，有缺题时不出分。初步面向上海六年级初中入学阶段。",
+          "1与6是理论量尺端点。本版没有分档、百分位和参照常模。不同题本、地区、年级或施测时间的分数不能直接比较。",
+          "学生个人分数与逐题作答不用于班级、学校排名或教师评价。",
+          "项目试测题本及数字呈现待验证。分数按本次自评描述，不能作为可直接与2004年上海历史样本比较的数据。"
+        ],
+        "disclaimer": "这份报告供你回顾在校感受。结果反映一次自评，不能用来诊断心理问题。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        },
+        "artworkKey": "pssm18_cheung2003_zh_cn_research/1.0.0/1.0.0-student-illustrated"
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "对齐方向后的量尺下界",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "school_belonging_mean": 1
+          },
+          "totalScoreKeys": [
+            "school_belonging_mean"
+          ]
+        }
+      },
+      {
+        "name": "固定填写2验证五道反向题",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "school_belonging_mean": 2.8333333333333335
+          },
+          "totalScoreKeys": [
+            "school_belonging_mean"
+          ]
+        }
+      },
+      {
+        "name": "对齐方向后的量尺上界",
+        "answers": [
+          {
+            "itemCode": "q01",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q02",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 6
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "school_belonging_mean": 6
+          },
+          "totalScoreKeys": [
+            "school_belonging_mean"
+          ]
+        }
+      },
+      {
+        "name": "缺第一题不给均分",
+        "answers": [
+          {
+            "itemCode": "q02",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q03",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q04",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q05",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q06",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q07",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q08",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q09",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "school_belonging_mean": null
+          },
+          "totalScoreKeys": [
+            "school_belonging_mean"
+          ]
+        }
+      }
+    ]
+  }
+}

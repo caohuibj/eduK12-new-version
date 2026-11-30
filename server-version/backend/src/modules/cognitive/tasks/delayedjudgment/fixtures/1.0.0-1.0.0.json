@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "delayedjudgment",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent display-based synthetic participant, fixed staged trace and hand-specified expected outcomes, separate from the production scorer.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "delayedjudgment-cued-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "delayedjudgment-audit-1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "study0",
+                  "stimulus": "[\"记住这对词\",\"花篮 — 皮球\",\"\",[],2200]",
+                  "value": "",
+                  "shown": 100,
+                  "responded": null,
+                  "ended": 2300,
+                  "interrupted": false
+                },
+                {
+                  "id": "study1",
+                  "stimulus": "[\"记住这对词\",\"茶壶 — 松果\",\"\",[],2200]",
+                  "value": "",
+                  "shown": 2320,
+                  "responded": null,
+                  "ended": 4520,
+                  "interrupted": false
+                },
+                {
+                  "id": "study2",
+                  "stimulus": "[\"记住这对词\",\"森林 — 叶子\",\"\",[],2200]",
+                  "value": "",
+                  "shown": 4540,
+                  "responded": null,
+                  "ended": 6740,
+                  "interrupted": false
+                },
+                {
+                  "id": "study3",
+                  "stimulus": "[\"记住这对词\",\"河流 — 花生\",\"\",[],2200]",
+                  "value": "",
+                  "shown": 6760,
+                  "responded": null,
+                  "ended": 8960,
+                  "interrupted": false
+                },
+                {
+                  "id": "study4",
+                  "stimulus": "[\"记住这对词\",\"灯塔 — 尺子\",\"\",[],2200]",
+                  "value": "",
+                  "shown": 8980,
+                  "responded": null,
+                  "ended": 11180,
+                  "interrupted": false
+                },
+                {
+                  "id": "study5",
+                  "stimulus": "[\"记住这对词\",\"操场 — 丝带\",\"\",[],2200]",
+                  "value": "",
+                  "shown": 11200,
+                  "responded": null,
+                  "ended": 13400,
+                  "interrupted": false
+                },
+                {
+                  "id": "delay",
+                  "stimulus": "[\"稍等片刻\",\"从十开始默数倒数，直到出现线索。\",\"\",[],12000]",
+                  "value": "",
+                  "shown": 13420,
+                  "responded": null,
+                  "ended": 25420,
+                  "interrupted": false
+                },
+                {
+                  "id": "predict0",
+                  "stimulus": "[\"稍后能想起它的配对词吗？\",\"茶壶\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"]],0]",
+                  "value": "0",
+                  "shown": 25440,
+                  "responded": 25790,
+                  "ended": 25790,
+                  "interrupted": false
+                },
+                {
+                  "id": "predict1",
+                  "stimulus": "[\"稍后能想起它的配对词吗？\",\"灯塔\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"]],0]",
+                  "value": "3",
+                  "shown": 25810,
+                  "responded": 26160,
+                  "ended": 26160,
+                  "interrupted": false
+                },
+                {
+                  "id": "predict2",
+                  "stimulus": "[\"稍后能想起它的配对词吗？\",\"河流\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"]],0]",
+                  "value": "0",
+                  "shown": 26180,
+                  "responded": 26530,
+                  "ended": 26530,
+                  "interrupted": false
+                },
+                {
+                  "id": "predict3",
+                  "stimulus": "[\"稍后能想起它的配对词吗？\",\"操场\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"]],0]",
+                  "value": "0",
+                  "shown": 26550,
+                  "responded": 26900,
+                  "ended": 26900,
+                  "interrupted": false
+                },
+                {
+                  "id": "predict4",
+                  "stimulus": "[\"稍后能想起它的配对词吗？\",\"森林\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"]],0]",
+                  "value": "3",
+                  "shown": 26920,
+                  "responded": 27270,
+                  "ended": 27270,
+                  "interrupted": false
+                },
+                {
+                  "id": "predict5",
+                  "stimulus": "[\"稍后能想起它的配对词吗？\",\"花篮\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"]],0]",
+                  "value": "3",
+                  "shown": 27290,
+                  "responded": 27640,
+                  "ended": 27640,
+                  "interrupted": false
+                },
+                {
+                  "id": "gap",
+                  "stimulus": "[\"准备回忆\",\"下一阶段看到线索时，请输入它的配对词。\",\"\",[],3000]",
+                  "value": "",
+                  "shown": 27660,
+                  "responded": null,
+                  "ended": 30660,
+                  "interrupted": false
+                },
+                {
+                  "id": "recall0",
+                  "stimulus": "[\"它的配对词是什么？\",\"灯塔\",\"\",[],0]",
+                  "value": "尺子",
+                  "shown": 30680,
+                  "responded": 31030,
+                  "ended": 31030,
+                  "interrupted": false
+                },
+                {
+                  "id": "recall1",
+                  "stimulus": "[\"它的配对词是什么？\",\"操场\",\"\",[],0]",
+                  "value": "",
+                  "shown": 31050,
+                  "responded": 31400,
+                  "ended": 31400,
+                  "interrupted": false
+                },
+                {
+                  "id": "recall2",
+                  "stimulus": "[\"它的配对词是什么？\",\"茶壶\",\"\",[],0]",
+                  "value": "",
+                  "shown": 31420,
+                  "responded": 31770,
+                  "ended": 31770,
+                  "interrupted": false
+                },
+                {
+                  "id": "recall3",
+                  "stimulus": "[\"它的配对词是什么？\",\"河流\",\"\",[],0]",
+                  "value": "",
+                  "shown": 31790,
+                  "responded": 32140,
+                  "ended": 32140,
+                  "interrupted": false
+                },
+                {
+                  "id": "recall4",
+                  "stimulus": "[\"它的配对词是什么？\",\"森林\",\"\",[],0]",
+                  "value": "叶子",
+                  "shown": 32160,
+                  "responded": 32510,
+                  "ended": 32510,
+                  "interrupted": false
+                },
+                {
+                  "id": "recall5",
+                  "stimulus": "[\"它的配对词是什么？\",\"花篮\",\"\",[],0]",
+                  "value": "皮球",
+                  "shown": 32530,
+                  "responded": 32880,
+                  "ended": 32880,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "items": 6,
+          "recalled": 3,
+          "notRecalled": 3,
+          "blankCount": 3,
+          "recallRate": 0.5,
+          "predictionAuc": 1,
+          "validBlocks": 1,
+          "excludedBlocks": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "sparse": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "delayedjudgment-cued-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "delayedjudgment-audit-1",
+        "trials": []
+      },
+      "expectedError": "区组数、版本或种子不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "delayedjudgment-cued-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "delayedjudgment-audit-1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "study0",
+                  "stimulus": "[\"记住这对词\",\"花篮 — 皮球\",\"\",[],2200]",
+                  "value": "",
+                  "shown": 100,
+                  "responded": null,
+                  "ended": 2300,
+                  "interrupted": false
+                },
+                {
+                  "id": "study1",
+                  "stimulus": "[\"记住这对词\",\"茶壶 — 松果\",\"\",[],2200]",
+                  "value": "",
+                  "shown": 2320,
+                  "responded": null,
+                  "ended": 4520,
+                  "interrupted": false
+                },
+                {
+                  "id": "study2",
+                  "stimulus": "[\"记住这对词\",\"森林 — 叶子\",\"\",[],2200]",
+                  "value": "",
+                  "shown": 4540,
+                  "responded": null,
+                  "ended": 6740,
+                  "interrupted": false
+                },
+                {
+                  "id": "study3",
+                  "stimulus": "[\"记住这对词\",\"河流 — 花生\",\"\",[],2200]",
+                  "value": "",
+                  "shown": 6760,
+                  "responded": null,
+                  "ended": 8960,
+                  "interrupted": false
+                },
+                {
+                  "id": "study4",
+                  "stimulus": "[\"记住这对词\",\"灯塔 — 尺子\",\"\",[],2200]",
+                  "value": "",
+                  "shown": 8980,
+                  "responded": null,
+                  "ended": 11180,
+                  "interrupted": false
+                },
+                {
+                  "id": "study5",
+                  "stimulus": "[\"记住这对词\",\"操场 — 丝带\",\"\",[],2200]",
+                  "value": "",
+                  "shown": 11200,
+                  "responded": null,
+                  "ended": 13400,
+                  "interrupted": false
+                },
+                {
+                  "id": "delay",
+                  "stimulus": "[\"稍等片刻\",\"从十开始默数倒数，直到出现线索。\",\"\",[],12000]",
+                  "value": "",
+                  "shown": 13420,
+                  "responded": null,
+                  "ended": 25420,
+                  "interrupted": false
+                },
+                {
+                  "id": "predict0",
+                  "stimulus": "[\"稍后能想起它的配对词吗？\",\"茶壶\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"]],0]",
+                  "value": "0",
+                  "shown": 25440,
+                  "responded": 25790,
+                  "ended": 25790,
+                  "interrupted": false
+                },
+                {
+                  "id": "predict1",
+                  "stimulus": "[\"稍后能想起它的配对词吗？\",\"灯塔\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"]],0]",
+                  "value": "3",
+                  "shown": 25810,
+                  "responded": 26160,
+                  "ended": 26160,
+                  "interrupted": false
+                },
+                {
+                  "id": "predict2",
+                  "stimulus": "[\"稍后能想起它的配对词吗？\",\"河流\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"]],0]",
+                  "value": "0",
+                  "shown": 26180,
+                  "responded": 26530,
+                  "ended": 26530,
+                  "interrupted": false
+                },
+                {
+                  "id": "predict3",
+                  "stimulus": "[\"稍后能想起它的配对词吗？\",\"操场\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"]],0]",
+                  "value": "0",
+                  "shown": 26550,
+                  "responded": 26900,
+                  "ended": 26900,
+                  "interrupted": false
+                },
+                {
+                  "id": "predict4",
+                  "stimulus": "[\"稍后能想起它的配对词吗？\",\"森林\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"]],0]",
+                  "value": "3",
+                  "shown": 26920,
+                  "responded": 27270,
+                  "ended": 27270,
+                  "interrupted": false
+                },
+                {
+                  "id": "predict5",
+                  "stimulus": "[\"稍后能想起它的配对词吗？\",\"花篮\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"]],0]",
+                  "value": "3",
+                  "shown": 27290,
+                  "responded": 27640,
+                  "ended": 27640,
+                  "interrupted": false
+                },
+                {
+                  "id": "gap",
+                  "stimulus": "[\"准备回忆\",\"下一阶段看到线索时，请输入它的配对词。\",\"\",[],3000]",
+                  "value": "",
+                  "shown": 27660,
+                  "responded": null,
+                  "ended": 30660,
+                  "interrupted": false
+                },
+                {
+                  "id": "recall0",
+                  "stimulus": "[\"它的配对词是什么？\",\"灯塔\",\"\",[],0]",
+                  "value": "尺子",
+                  "shown": 30680,
+                  "responded": 31030,
+                  "ended": 31030,
+                  "interrupted": false
+                },
+                {
+                  "id": "recall1",
+                  "stimulus": "[\"它的配对词是什么？\",\"操场\",\"\",[],0]",
+                  "value": "",
+                  "shown": 31050,
+                  "responded": 31400,
+                  "ended": 31400,
+                  "interrupted": false
+                },
+                {
+                  "id": "recall2",
+                  "stimulus": "[\"它的配对词是什么？\",\"茶壶\",\"\",[],0]",
+                  "value": "",
+                  "shown": 31420,
+                  "responded": 31770,
+                  "ended": 31770,
+                  "interrupted": false
+                },
+                {
+                  "id": "recall3",
+                  "stimulus": "[\"它的配对词是什么？\",\"河流\",\"\",[],0]",
+                  "value": "",
+                  "shown": 31790,
+                  "responded": 32140,
+                  "ended": 32140,
+                  "interrupted": false
+                },
+                {
+                  "id": "recall4",
+                  "stimulus": "[\"它的配对词是什么？\",\"森林\",\"\",[],0]",
+                  "value": "叶子",
+                  "shown": 32160,
+                  "responded": 32510,
+                  "ended": 32510,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "区组尚未完成"
+    }
+  ]
+}

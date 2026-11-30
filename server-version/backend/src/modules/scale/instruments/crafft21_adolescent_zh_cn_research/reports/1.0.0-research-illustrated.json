@@ -1,0 +1,95 @@
+{
+  "toolKey": "crafft21_adolescent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "1.0.0-source-research",
+  "version": "1.0.0-research-illustrated",
+  "title": "怎样阅读使用天数和六项筛查",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "crafft21_adolescent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "crafft"
+    ],
+    "scoreOrder": [
+      "crafft"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "crafft",
+        "scoreLabel": "CRAFFT 肯定回答数",
+        "headline": "CRAFFT 肯定回答数",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "crafft21_adolescent_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "前三项是过去12个月的使用天数，不计入总分。有使用时计算后6题肯定回答数，0–6分。12–17岁原研究以2分或以上提示须进一步评估。18岁以上研究的最佳界值有差异。零天数时仅问乘车安全；该题肯定本身也值得与专业人员讨论。",
+        "bands": [
+          {
+            "key": "below",
+            "label": "低于原研究关注界值",
+            "summary": "结合访谈了解近期实际感受及生活影响。",
+            "guidance": []
+          },
+          {
+            "key": "review",
+            "label": "达到原研究筛查界值",
+            "summary": "由具备资质的专业人员与当事人一起进一步了解。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "筛查分数应与填写者的年龄、使用情境、乘车安全及专业访谈一起解释。",
+      "天数与CRAFFT分数是不同信息；按规则跳过的问题不得当作已否认的经历。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

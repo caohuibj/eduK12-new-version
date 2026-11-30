@@ -1,0 +1,141 @@
+{
+  "toolKey": "mspss12_en",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "1.0.0-descriptive",
+  "version": "1.0.0-student-en",
+  "report": {
+    "reportVersion": "1.0.0-student-en",
+    "artworkKey": "mspss12_en/1.0.0/1.0.0-student-en",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "en",
+      "qcReview": {
+        "reviewer": "Codex editorial review",
+        "reviewedAt": "2026-11-29T00:00:00Z",
+        "basis": "Checked against the author’s English scoring instructions. This original feedback describes the scores and does not use norms or cutoffs. It remains a draft for content and rights review."
+      }
+    },
+    "primaryScoreKeys": [
+      "support_total"
+    ],
+    "scoreOrder": [
+      "support_total",
+      "family_support",
+      "friends_support",
+      "significant_other_support"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "support_total",
+        "headline": "Who could you turn to?",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "Your answers describe the support you feel you can count on. The overall score is the average of 12 answers. Each score goes from 1 to 7. Higher scores mean you agreed more strongly with the statements about that source of support.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "Think of something that happened recently. Who could you ask to listen, help you come up with a plan, or spend a few minutes with you?"
+          }
+        ],
+        "scoreLabel": "Overall support you feel (1–7)"
+      },
+      {
+        "scoreKey": "family_support",
+        "headline": "What kind of help would you want from family?",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "Some days you might want someone to hear you out. Other days you might want help sorting out what to do next. Think of a time when you felt heard or helped by someone in your family.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "If you want to be heard first, you could try saying, “Can I tell you what happened before we talk about what to do?”"
+          }
+        ],
+        "scoreLabel": "Support from family (1–7)"
+      },
+      {
+        "scoreKey": "friends_support",
+        "headline": "When do you feel supported by a friend?",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "Walking together after school, having a quick chat at break, or getting help with a problem can all make you feel supported.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "If you want to talk, you could ask, “Do you have a few minutes today? There’s something I’d like to tell you.”"
+          }
+        ],
+        "scoreLabel": "Support from friends (1–7)"
+      },
+      {
+        "scoreKey": "significant_other_support",
+        "headline": "Who is one person you feel you can trust?",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "You get to choose who comes to mind. Think of someone who would listen when you have something happy or difficult to share.",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "support",
+            "text": "If you would like another person to turn to, think about an adult at school you would feel comfortable talking with."
+          }
+        ],
+        "scoreLabel": "Support from someone important to you (1–7)"
+      }
+    ],
+    "limitations": [
+      "The scores describe how supported you felt when you answered. Your answers may change as your circumstances change.",
+      "Your scores are not compared with other students’ scores."
+    ],
+    "disclaimer": "If it feels hard to find someone to talk to, you can start with a trusted teacher, school counselor, or another adult you feel comfortable with."
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-student-en",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "title": "Your sources of support"
+}

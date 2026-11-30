@@ -1,0 +1,222 @@
+{
+  "toolKey": "eatqr65_short_self_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "同一个人在不同情境下的表现",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "eatqr65_short_self_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "acv",
+      "aff",
+      "agg",
+      "att",
+      "dep",
+      "fea"
+    ],
+    "scoreOrder": [
+      "acv",
+      "aff",
+      "agg",
+      "att",
+      "dep",
+      "fea",
+      "fru",
+      "inh",
+      "ple",
+      "per",
+      "shy",
+      "sur"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "acv",
+        "scoreLabel": "行动启动与坚持",
+        "headline": "行动启动与坚持",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示“行动启动与坚持”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "找一次感受与平常不同的经历。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "aff",
+        "scoreLabel": "亲近他人的愿望",
+        "headline": "亲近他人的愿望",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示“亲近他人的愿望”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "agg",
+        "scoreLabel": "攻击行为",
+        "headline": "攻击行为",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示“攻击行为”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "att",
+        "scoreLabel": "注意控制",
+        "headline": "注意控制",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示“注意控制”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "dep",
+        "scoreLabel": "低落情绪",
+        "headline": "低落情绪",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示“低落情绪”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "fea",
+        "scoreLabel": "害怕与担忧",
+        "headline": "害怕与担忧",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示“害怕与担忧”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "fru",
+        "scoreLabel": "受阻后的烦躁",
+        "headline": "受阻后的烦躁",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示“受阻后的烦躁”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "inh",
+        "scoreLabel": "抑制控制",
+        "headline": "抑制控制",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示“抑制控制”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "ple",
+        "scoreLabel": "对愉悦感受的敏感度",
+        "headline": "对愉悦感受的敏感度",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示“对愉悦感受的敏感度”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "per",
+        "scoreLabel": "对细微变化的敏感度",
+        "headline": "对细微变化的敏感度",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示“对细微变化的敏感度”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "shy",
+        "scoreLabel": "害羞",
+        "headline": "害羞",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示“害羞”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "sur",
+        "scoreLabel": "对刺激性体验的偏好",
+        "headline": "对刺激性体验的偏好",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "分数越高，表示“对刺激性体验的偏好”所描述的表现越常符合自己。该维度按实际回答的项目取1–5分均值。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "12个维度分别阅读。攻击行为与低落情绪是随表行为指标，不能据此诊断。",
+      "按作者规则以每维的已答题求均分。若有效作答很少，报告仅作有限描述。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

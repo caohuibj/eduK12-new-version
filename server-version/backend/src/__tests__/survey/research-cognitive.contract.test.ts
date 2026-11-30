@@ -3,7 +3,8 @@ import { randomUUID } from 'node:crypto'
 import { canonicalHash } from '../../modules/assessment-runtime/canonical'
 import { encryptUnifiedRuntimePayload } from '../../modules/assessment-runtime/security'
 import { compileResearchCognitive,initialCognitiveDefinition,cognitiveDraftSchema,parseFrozenSurveyCognitive,
-  surveyCognitiveReferenceSchema,surveyCognitiveTaskDefinition,SURVEY_GONOGO_CONFIG } from '../../modules/survey/cognitive.definition'
+  surveyCognitiveReferenceSchema,surveyCognitiveTaskDefinition,SURVEY_GONOGO_CONFIG,type FrozenSurveyCognitive } from '../../modules/survey/cognitive.definition'
+import { assertSurveyCognitiveTrialBudget } from '../../modules/survey/cognitive-bundle-report'
 import { prepareSurveyCognitivePriorAnswers } from '../../modules/survey/cognitive.service'
 import { gonogoSequence } from '../../modules/cognitive/randomization'
 import { createTrialEnvelope } from '../../modules/cognitive/v2/trial-envelope'
@@ -50,6 +51,23 @@ describe('Survey cognitive fixed pilot and shared scoring contracts',()=>{
     expect(()=>score(duplicate)).toThrow()
     const forged=trials();(forged[0].payload as any).trialType=forged[0].payload.trialType==='go'?'nogo':'go'
     expect(()=>score(forged)).toThrow()
+  })
+  it('accepts complete span levels and timed counts while retaining exact fixed protocols',()=>{
+    const native = (testType:string,maxTrials:number) => ({schemaVersion:2,maxTrials,sessionSnapshot:{testType}} as FrozenSurveyCognitive)
+    const legacy = compileResearchCognitive(initialCognitiveDefinition())
+    expect(()=>assertSurveyCognitiveTrialBudget(legacy,119)).toThrow('TRIAL_BUDGET')
+    expect(()=>assertSurveyCognitiveTrialBudget(legacy,120)).not.toThrow()
+    for(const type of ['memory','digitbackward','corsi']){
+      const span = native(type,8)
+      expect(()=>assertSurveyCognitiveTrialBudget(span,2)).not.toThrow()
+      expect(()=>assertSurveyCognitiveTrialBudget(span,3)).toThrow('TRIAL_BUDGET')
+      expect(()=>assertSurveyCognitiveTrialBudget(span,10)).toThrow('TRIAL_BUDGET')
+    }
+    const timed = native('patterncompare',1000)
+    expect(()=>assertSurveyCognitiveTrialBudget(timed,19)).not.toThrow()
+    expect(()=>assertSurveyCognitiveTrialBudget(timed,0)).toThrow('TRIAL_BUDGET')
+    expect(()=>assertSurveyCognitiveTrialBudget(timed,1001)).toThrow('TRIAL_BUDGET')
+    expect(()=>assertSurveyCognitiveTrialBudget(native('cpt',16),15)).toThrow('TRIAL_BUDGET')
   })
   it('requires exact bounded parent result-reference identities',()=>{
     const reference={slotKey:'gonogo',epoch:1,resultId:randomUUID(),resultHash:'a'.repeat(64),measurementDigest:'b'.repeat(64)}

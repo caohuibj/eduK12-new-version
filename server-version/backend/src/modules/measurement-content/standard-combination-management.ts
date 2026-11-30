@@ -8,6 +8,7 @@ import {libraryActor,assertExactTrainingDistributionDelegation} from '../scale-l
 import {trainingStandardIssueReceiptSchema,trainingReplacementIntent} from './standard-combination-use'
 import {canonicalHash} from '../assessment-runtime/canonical'
 import {standardAvailability} from './eligible-standard'
+import {standardAssignmentQueryFields,standardAssignmentTarget} from './standard-assignment-target'
 import {readSelectedConfigurationBinding} from '../assessment-authorization/selected-configuration'
 import {selectedConfigurationPointer} from '../assessment-authorization/standard-configuration-binding'
 
@@ -24,7 +25,8 @@ async function manager(tx:Prisma.TransactionClient,actorId:string){
  * authority query. A displayed choice is not a use grant; the existing issuer
  * service rechecks the current exact source and both principals on mutation. */
 export async function trainingStandardManagementCatalog(actorId:string,raw:unknown){
-  const input=z.object({page,...catalogDiscoveryQueryFields}).strict().parse(typeof raw==='object'&&raw!==null?raw:{page:raw}),currentPage=input.page,size=25
+  const input=z.object({page,...catalogDiscoveryQueryFields,...standardAssignmentQueryFields}).strict().parse(typeof raw==='object'&&raw!==null?raw:{page:raw})
+  const target=standardAssignmentTarget(input),currentPage=target?.releaseId?1:input.page,size=25
   return prisma.$transaction(async tx=>{
     await manager(tx,actorId)
     const records=catalogDiscoveryRecords()
@@ -43,7 +45,9 @@ export async function trainingStandardManagementCatalog(actorId:string,raw:unkno
       ${discoveryJoin(records,{kind:Prisma.sql`'SCALE'`,key:Prisma.sql`r.tool_key`,version:Prisma.sql`r.snapshot->>'instrumentVersion'`,metadata:Prisma.sql`r.snapshot#>'{parts,CONTENT,reference,metadata}'`,locale:Prisma.sql`r.snapshot#>>'{definition,versionAxes,locale}'`,engine:Prisma.sql`NULL`,scoring:Prisma.sql`NULL`})}
       WHERE p.product IS NOT NULL AND (p.decision='APPROVED' OR EXISTS(SELECT 1 FROM material_grants g
         WHERE g.resource_type='STANDARD_COMBINATION' AND g.resource_id=r.id))
-      `,filters:input,text:[Prisma.sql`v.title`,Prisma.sql`v."toolKey"`,Prisma.sql`v."instrumentVersion"`],order:Prisma.sql`v."toolKey",v.created_at,v.id`,limit:size+1,offset:(currentPage-1)*size}))
+        ${target?Prisma.sql`AND r.tool_key=${target.toolKey}`:Prisma.empty}
+        ${target?.releaseId?Prisma.sql`AND r.id=${target.releaseId}`:Prisma.empty}
+      `,filters:target?.releaseId?undefined:input,text:[Prisma.sql`v.title`,Prisma.sql`v."toolKey"`,Prisma.sql`v."instrumentVersion"`],order:Prisma.sql`v."toolKey",v.created_at,v.id`,limit:size+1,offset:(currentPage-1)*size}))
     const rows=catalog.list
     return {page:currentPage,hasMore:rows.length>size,tagFacets:catalogTagFacets([catalog.facetTags]),list:rows.slice(0,size).map(row=>({
       id:row.id,title:row.title,toolKey:row.toolKey,instrumentVersion:row.instrumentVersion,classificationTags:row.classificationTags,

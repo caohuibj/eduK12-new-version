@@ -1,0 +1,1232 @@
+[
+  {
+    "id": "mh",
+    "label": "心理健康",
+    "en": "Mental health",
+    "apa": "5000,5100,6700,7800",
+    "scope": "症状、综合心理困难及积极心理健康。测日常应对机制时归情绪与应对，测身体功能时归身体健康。",
+    "children": [
+      {
+        "id": "mh.anx",
+        "label": "焦虑",
+        "en": "Anxiety",
+        "def": "恐惧、担忧、紧张及其干扰，包括考试情境。"
+      },
+      {
+        "id": "mh.dep",
+        "label": "抑郁",
+        "en": "Depression",
+        "def": "低落、兴趣减少及相关抑郁症状。"
+      },
+      {
+        "id": "mh.dist",
+        "label": "综合心理困扰",
+        "en": "Psychological distress",
+        "def": "跨多个症状群的总评或联合筛查。"
+      },
+      {
+        "id": "mh.well",
+        "label": "幸福感",
+        "en": "Well-being",
+        "def": "较全面的主观幸福、积极功能或心理繁荣。"
+      },
+      {
+        "id": "mh.sat",
+        "label": "生活满意度",
+        "en": "Life satisfaction",
+        "def": "对整体生活质量的认知性评价。"
+      },
+      {
+        "id": "mh.beh",
+        "label": "情绪与行为困难",
+        "en": "Emotional and behavioural difficulties",
+        "def": "综合观察情绪、行为和同伴等困难。年龄另存。"
+      },
+      {
+        "id": "mh.oc",
+        "label": "强迫症状",
+        "en": "Obsessive-compulsive symptoms",
+        "def": "侵入性想法及反复行为体验。"
+      },
+      {
+        "id": "mh.trauma",
+        "label": "创伤后症状",
+        "en": "Posttraumatic symptoms",
+        "def": "创伤暴露后的侵入、回避与警觉等反应。"
+      },
+      {
+        "id": "mh.eating",
+        "label": "进食相关心理症状",
+        "en": "Disordered eating",
+        "def": "异常进食态度、体形忧虑及相关心理症状。"
+      },
+      {
+        "id": "mh.risk",
+        "label": "自伤与自杀风险",
+        "en": "Self-harm and suicide risk",
+        "def": "自伤或自杀相关想法、行为及风险指标。"
+      },
+      {
+        "id": "mh.mania",
+        "label": "躁狂与轻躁狂症状",
+        "en": "Mania and hypomania",
+        "def": "情绪高涨、活动增加及相关体验。"
+      },
+      {
+        "id": "mh.psy",
+        "label": "精神病性体验",
+        "en": "Psychotic experiences",
+        "def": "感知或信念方面的精神病性体验。"
+      },
+      {
+        "id": "mh.add",
+        "label": "物质使用与成瘾问题",
+        "en": "Substance use and addictive behaviours",
+        "def": "与物质使用、赌博等相关的失控和功能损害。"
+      }
+    ]
+  },
+  {
+    "id": "emotion",
+    "label": "情绪、压力与应对",
+    "en": "Emotion, stress and coping",
+    "apa": "6000,7800",
+    "scope": "情绪体验、调节、压力评价及应对过程。症状严重度归心理健康，明确工作归因的压力归工作与组织。",
+    "children": [
+      {
+        "id": "emotion.aff",
+        "label": "积极与消极情绪",
+        "en": "Positive and negative affect",
+        "def": "积极与消极情绪体验的频率、强度或平衡。"
+      },
+      {
+        "id": "emotion.reg",
+        "label": "情绪调节",
+        "en": "Emotion regulation",
+        "def": "调整情境、注意、评价或情绪表达的策略和能力。"
+      },
+      {
+        "id": "emotion.aware",
+        "label": "情绪觉察与表达",
+        "en": "Emotional awareness and expression",
+        "def": "识别、关注或外显表达情绪的倾向。"
+      },
+      {
+        "id": "emotion.belief",
+        "label": "情绪信念",
+        "en": "Beliefs about emotions",
+        "def": "对情绪能否改变及是否有益的一般信念。"
+      },
+      {
+        "id": "emotion.stress",
+        "label": "感知压力",
+        "en": "Perceived stress",
+        "def": "对要求是否失控、难以预测或超负荷的评价。"
+      },
+      {
+        "id": "emotion.react",
+        "label": "压力反应",
+        "en": "Stress response",
+        "def": "压力伴随的身心紧张、认知困难或躯体反应。"
+      },
+      {
+        "id": "emotion.cope",
+        "label": "应对方式",
+        "en": "Coping strategies",
+        "def": "处置压力的方式、应对技巧及策略切换。"
+      },
+      {
+        "id": "emotion.res",
+        "label": "心理韧性",
+        "en": "Resilience",
+        "def": "面对逆境时适应、坚持和恢复的能力或信念。"
+      },
+      {
+        "id": "emotion.flex",
+        "label": "心理灵活性",
+        "en": "Psychological flexibility",
+        "def": "接纳、解离、观察自我及按价值行动等过程。"
+      },
+      {
+        "id": "emotion.mind",
+        "label": "正念",
+        "en": "Mindfulness",
+        "def": "有意识、非评判地留意当下的体验。"
+      },
+      {
+        "id": "emotion.comp",
+        "label": "自我关怀",
+        "en": "Self-compassion",
+        "def": "理解自身痛苦、容纳感受并给予关怀。"
+      },
+      {
+        "id": "emotion.future",
+        "label": "未来开放性",
+        "en": "Openness to the future",
+        "def": "面向未来的开放、积极期待及对不确定性的接纳。"
+      },
+      {
+        "id": "emotion.anger",
+        "label": "愤怒与易激惹",
+        "en": "Anger and irritability",
+        "def": "愤怒的体验、表达及易激惹倾向。"
+      }
+    ]
+  },
+  {
+    "id": "person",
+    "label": "人格",
+    "en": "Personality",
+    "apa": "7200",
+    "scope": "相对稳定的人格模型、气质及特质。完整模型与其独立分面共用模型路径，详情标注测量范围。",
+    "children": [
+      {
+        "id": "person.big5",
+        "label": "大五",
+        "en": "Big Five / Five-Factor Model / OCEAN",
+        "def": "五因素人格模型及明确归属于该模型的分面。"
+      },
+      {
+        "id": "person.hex",
+        "label": "大六",
+        "en": "HEXACO / six-factor personality",
+        "def": "HEXACO 六因素人格模型及其分面。"
+      },
+      {
+        "id": "person.temp",
+        "label": "气质",
+        "en": "Temperament",
+        "def": "反应性、趋避及其他气质差异。"
+      },
+      {
+        "id": "person.grit",
+        "label": "坚毅",
+        "en": "Grit",
+        "def": "长期目标上的兴趣坚持与努力持续。"
+      },
+      {
+        "id": "person.cur",
+        "label": "好奇心",
+        "en": "Curiosity",
+        "def": "探索新信息与新体验的倾向。"
+      },
+      {
+        "id": "person.opt",
+        "label": "乐观",
+        "en": "Dispositional optimism",
+        "def": "对未来结果持普遍积极期待的倾向。"
+      },
+      {
+        "id": "person.nfc",
+        "label": "认知需求",
+        "en": "Need for cognition",
+        "def": "喜爱并主动投入费力思考的倾向。"
+      },
+      {
+        "id": "person.pres",
+        "label": "社会期许与自我呈现",
+        "en": "Social desirability and self-presentation",
+        "def": "按社会期望表现或调整自我呈现的倾向。"
+      },
+      {
+        "id": "person.dark",
+        "label": "暗黑人格特质",
+        "en": "Dark personality traits",
+        "def": "操纵、冷酷或自恋等稳定特质。"
+      },
+      {
+        "id": "person.mal",
+        "label": "适应不良人格特质",
+        "en": "Maladaptive personality traits",
+        "def": "以适应不良人格维度组织的评估。"
+      }
+    ]
+  },
+  {
+    "id": "self",
+    "label": "自我、动机与价值观",
+    "en": "Self, motivation and values",
+    "apa": "5300,6000,7200",
+    "scope": "一般自我评价、目标与行动调节。明确限定学科或岗位的信念归相应内容领域。",
+    "children": [
+      {
+        "id": "self.eff",
+        "label": "一般自我效能",
+        "en": "General self-efficacy",
+        "def": "跨任务的胜任信心及应对困难的能力预期。"
+      },
+      {
+        "id": "self.esteem",
+        "label": "自尊",
+        "en": "Self-esteem",
+        "def": "对自身价值的整体肯定或否定。"
+      },
+      {
+        "id": "self.locus",
+        "label": "控制点",
+        "en": "Locus of control",
+        "def": "把生活结果归因于自身或外部力量的倾向。"
+      },
+      {
+        "id": "self.id",
+        "label": "自我概念与身份认同",
+        "en": "Self-concept and identity",
+        "def": "对自身特点、连续性与身份的认识。"
+      },
+      {
+        "id": "self.goals",
+        "label": "成就动机与目标",
+        "en": "Achievement motivation and goals",
+        "def": "跨情境追求成就、设定目标的动力。"
+      },
+      {
+        "id": "self.mot",
+        "label": "内外在动机",
+        "en": "Intrinsic and extrinsic motivation",
+        "def": "由兴趣、奖赏、压力或认同驱动行为的程度。"
+      },
+      {
+        "id": "self.values",
+        "label": "个人价值观与意义",
+        "en": "Personal values and meaning",
+        "def": "跨生活领域重视的价值及人生意义。"
+      },
+      {
+        "id": "self.control",
+        "label": "自我控制",
+        "en": "Self-control",
+        "def": "抵制诱惑、抑制冲动和坚持目标的倾向。"
+      },
+      {
+        "id": "self.reg",
+        "label": "行为自我调节",
+        "en": "Behavioural self-regulation",
+        "def": "围绕目标计划、监测、评价和调整自身行动。"
+      },
+      {
+        "id": "self.delay",
+        "label": "拖延",
+        "en": "Procrastination",
+        "def": "预期有不利后果仍推迟计划中的行动。"
+      }
+    ]
+  },
+  {
+    "id": "cog",
+    "label": "认知能力与执行功能",
+    "en": "Cognition and executive function",
+    "apa": "5200,5400,6500,6900",
+    "scope": "信息加工、能力和日常执行功能。自评与表现任务以施测方式区分。",
+    "children": [
+      {
+        "id": "cog.ef",
+        "label": "执行功能",
+        "en": "Executive function",
+        "def": "工作记忆、抑制、转换等多个执行过程的综合评估。"
+      },
+      {
+        "id": "cog.wm",
+        "label": "工作记忆",
+        "en": "Working memory",
+        "def": "短时维持并操作信息。"
+      },
+      {
+        "id": "cog.att",
+        "label": "注意与心智游移",
+        "en": "Attention and mind wandering",
+        "def": "注意维持、选择与任务无关思绪。"
+      },
+      {
+        "id": "cog.pm",
+        "label": "前瞻记忆",
+        "en": "Prospective memory",
+        "def": "记得在未来合适时机完成既定事项。"
+      },
+      {
+        "id": "cog.mem",
+        "label": "学习与记忆",
+        "en": "Learning and memory",
+        "def": "新信息的编码、存储和提取。"
+      },
+      {
+        "id": "cog.iq",
+        "label": "一般智力",
+        "en": "General intelligence",
+        "def": "跨能力指标的总体认知能力。"
+      },
+      {
+        "id": "cog.reason",
+        "label": "推理与问题解决",
+        "en": "Reasoning and problem solving",
+        "def": "发现规则、推断关系、求解新问题。"
+      },
+      {
+        "id": "cog.speed",
+        "label": "加工速度",
+        "en": "Processing speed",
+        "def": "完成简单认知操作的速度。"
+      },
+      {
+        "id": "cog.vis",
+        "label": "视空间能力",
+        "en": "Visuospatial ability",
+        "def": "表征和操作空间信息及图形关系。"
+      },
+      {
+        "id": "cog.dec",
+        "label": "决策风格",
+        "en": "Decision-making styles",
+        "def": "偏好的判断和作决定方式。"
+      },
+      {
+        "id": "cog.inh",
+        "label": "抑制控制与认知转换",
+        "en": "Inhibitory control and shifting",
+        "def": "抑制优势反应或在任务规则之间转换。"
+      },
+      {
+        "id": "cog.cre",
+        "label": "创造力与发散思维",
+        "en": "Creativity and divergent thinking",
+        "def": "产生多样、新颖且适切想法的能力或表现。"
+      }
+    ]
+  },
+  {
+    "id": "lang",
+    "label": "语言与沟通",
+    "en": "Language and communication",
+    "apa": "5500",
+    "scope": "测量语言或沟通能力本身。中文版与英文版是题本属性。",
+    "children": [
+      {
+        "id": "lang.rec",
+        "label": "语言理解",
+        "en": "Receptive language",
+        "def": "理解口语词句和语义关系。"
+      },
+      {
+        "id": "lang.exp",
+        "label": "语言表达",
+        "en": "Expressive language",
+        "def": "使用词汇和句法表达意义。"
+      },
+      {
+        "id": "lang.prag",
+        "label": "语用与社会沟通",
+        "en": "Pragmatics and social communication",
+        "def": "在社会情境中理解意图和有效运用语言。"
+      },
+      {
+        "id": "lang.phon",
+        "label": "语音与音韵加工",
+        "en": "Phonological processing",
+        "def": "辨识、分解和操作语音结构。"
+      },
+      {
+        "id": "lang.flu",
+        "label": "言语流畅性",
+        "en": "Verbal fluency",
+        "def": "在规定条件下检索词汇并流畅产生言语。"
+      },
+      {
+        "id": "lang.non",
+        "label": "非言语沟通",
+        "en": "Nonverbal communication",
+        "def": "辨识或使用手势、表情和其他非言语信号。"
+      }
+    ]
+  },
+  {
+    "id": "dev",
+    "label": "发展与适应功能",
+    "en": "Development and adaptive functioning",
+    "apa": "5800,6200,6900",
+    "scope": "发展里程碑、适应性技能及独立生活。年龄和学段单独筛选。",
+    "children": [
+      {
+        "id": "dev.mile",
+        "label": "发展里程碑",
+        "en": "Developmental milestones",
+        "def": "按发展序列综合描述能力获得进程。"
+      },
+      {
+        "id": "dev.adapt",
+        "label": "适应行为",
+        "en": "Adaptive behaviour",
+        "def": "概念性、社会性和实践性适应技能的综合表现。"
+      },
+      {
+        "id": "dev.adl",
+        "label": "日常生活与独立性",
+        "en": "Activities of daily living",
+        "def": "个人护理、日常生活任务与独立完成程度。"
+      },
+      {
+        "id": "dev.soc",
+        "label": "社会情绪发展",
+        "en": "Social-emotional development",
+        "def": "按发展序列评价社会情绪能力的获得。"
+      },
+      {
+        "id": "dev.neuro",
+        "label": "神经发育特征",
+        "en": "Neurodevelopmental characteristics",
+        "def": "持续的神经发育特征及相关功能表现。"
+      },
+      {
+        "id": "dev.age",
+        "label": "老化与功能变化",
+        "en": "Ageing and functional change",
+        "def": "以随年龄变化的能力轨迹为测量目标。"
+      }
+    ]
+  },
+  {
+    "id": "motor",
+    "label": "感觉与运动",
+    "en": "Sensory and motor function",
+    "apa": "7100,6900",
+    "scope": "感觉、知觉和动作功能。觉察身体内部信号归内感受觉察。",
+    "children": [
+      {
+        "id": "motor.sense",
+        "label": "感觉加工",
+        "en": "Sensory processing",
+        "def": "对外界感觉刺激的反应、辨别或整合。"
+      },
+      {
+        "id": "motor.inter",
+        "label": "内感受觉察",
+        "en": "Interoceptive awareness",
+        "def": "对身体内部信号的主观觉察及其运用。"
+      },
+      {
+        "id": "motor.perc",
+        "label": "知觉辨别",
+        "en": "Perceptual discrimination",
+        "def": "区分感官输入、形状与刺激特征。"
+      },
+      {
+        "id": "motor.fine",
+        "label": "精细动作",
+        "en": "Fine motor skills",
+        "def": "手指、手部和视觉引导的精细协调。"
+      },
+      {
+        "id": "motor.gross",
+        "label": "粗大动作与平衡",
+        "en": "Gross motor function and balance",
+        "def": "协调大肌群动作、步态及平衡。"
+      },
+      {
+        "id": "motor.sport",
+        "label": "运动技能与身体素养",
+        "en": "Movement competence and physical literacy",
+        "def": "运动技能及参与身体活动的综合能力。"
+      }
+    ]
+  },
+  {
+    "id": "health",
+    "label": "身体健康与健康行为",
+    "en": "Physical health and health behaviour",
+    "apa": "5000,7300,7700",
+    "scope": "身体健康体验、生活方式及相关功能。心理症状及明确工作归因的倦怠另有主类。",
+    "children": [
+      {
+        "id": "health.gh",
+        "label": "一般健康自评",
+        "en": "General health perceptions",
+        "def": "对自身总体健康状况的评价。"
+      },
+      {
+        "id": "health.sleep",
+        "label": "睡眠与作息",
+        "en": "Sleep and sleep routines",
+        "def": "入睡、维持睡眠、睡眠质量和睡眠作息行为。"
+      },
+      {
+        "id": "health.fat",
+        "label": "一般疲劳与耗竭",
+        "en": "Fatigue and general exhaustion",
+        "def": "一般生活中的疲乏、耗竭及伴随体验。"
+      },
+      {
+        "id": "health.pain",
+        "label": "疼痛与干扰",
+        "en": "Pain and pain interference",
+        "def": "疼痛体验及其对活动和生活的干扰。"
+      },
+      {
+        "id": "health.act",
+        "label": "身体活动与久坐",
+        "en": "Physical activity and inactivity",
+        "def": "身体活动、锻炼及久坐习惯。"
+      },
+      {
+        "id": "health.diet",
+        "label": "饮食与营养行为",
+        "en": "Eating and nutrition behaviour",
+        "def": "日常饮食选择、规律及营养相关行为。"
+      },
+      {
+        "id": "health.qol",
+        "label": "健康相关生活质量",
+        "en": "Health-related quality of life",
+        "def": "健康状况对整体生活质量和日常功能的影响。"
+      },
+      {
+        "id": "health.manage",
+        "label": "健康管理行为",
+        "en": "Health management behaviour",
+        "def": "自我照护、预防和疾病管理相关行为。"
+      }
+    ]
+  },
+  {
+    "id": "social",
+    "label": "社会关系与群体心理",
+    "en": "Social relationships and group processes",
+    "apa": "5300,5700,7400,7500,7600",
+    "scope": "人际联结、社会判断、群体态度与身份。岗位、课堂或家庭中的专属关系另归相应领域。",
+    "children": [
+      {
+        "id": "social.emp",
+        "label": "同理心与关怀",
+        "en": "Empathy and concern",
+        "def": "理解、分享或回应他人感受。"
+      },
+      {
+        "id": "social.trust",
+        "label": "人际信任",
+        "en": "Interpersonal trust",
+        "def": "通常认为他人可信和可依靠的程度。"
+      },
+      {
+        "id": "social.lon",
+        "label": "孤独感",
+        "en": "Loneliness",
+        "def": "期望与实际社会或情感联结之间的落差。"
+      },
+      {
+        "id": "social.just",
+        "label": "公正敏感性",
+        "en": "Justice sensitivity",
+        "def": "从自身或他人的位置对不公产生反应的倾向。"
+      },
+      {
+        "id": "social.sup",
+        "label": "社会支持与联结",
+        "en": "Social support and connectedness",
+        "def": "可获得的情感、信息或实际支持与联结。"
+      },
+      {
+        "id": "social.skill",
+        "label": "社交技能与合作",
+        "en": "Social skills and cooperation",
+        "def": "一般社交、合作和解决人际问题的能力。"
+      },
+      {
+        "id": "social.ident",
+        "label": "群体与文化认同",
+        "en": "Group and cultural identity",
+        "def": "对文化、族群及社会群体的身份认同。"
+      },
+      {
+        "id": "social.bias",
+        "label": "偏见与社会态度",
+        "en": "Prejudice and social attitudes",
+        "def": "群际信念、刻板印象、歧视与公共态度。"
+      },
+      {
+        "id": "social.attach",
+        "label": "成人依恋与亲密关系",
+        "en": "Adult attachment and intimate relationships",
+        "def": "亲密关系中的依恋、信任和互动。"
+      },
+      {
+        "id": "social.sex",
+        "label": "性别角色与性态度",
+        "en": "Gender-role beliefs and sexual attitudes",
+        "def": "关于性别角色、性及相关社会规范的态度。"
+      }
+    ]
+  },
+  {
+    "id": "family",
+    "label": "家庭与养育",
+    "en": "Family relationships and parenting",
+    "apa": "6100",
+    "scope": "亲子关系、照护实践及家庭系统运行。",
+    "children": [
+      {
+        "id": "family.style",
+        "label": "教养方式",
+        "en": "Parenting practices",
+        "def": "养育行为、纪律、监护及支持方式。"
+      },
+      {
+        "id": "family.eff",
+        "label": "养育自我效能",
+        "en": "Parenting self-efficacy",
+        "def": "对履行养育任务的信心。"
+      },
+      {
+        "id": "family.stress",
+        "label": "养育压力与倦怠",
+        "en": "Parenting stress and burnout",
+        "def": "归因于照护角色的负担和耗竭。"
+      },
+      {
+        "id": "family.rel",
+        "label": "亲子关系与依恋",
+        "en": "Parent-child relationship and attachment",
+        "def": "亲子亲密、冲突、依恋与回应。"
+      },
+      {
+        "id": "family.func",
+        "label": "家庭功能与凝聚力",
+        "en": "Family functioning and cohesion",
+        "def": "家庭系统的协调、沟通、适应与联结。"
+      },
+      {
+        "id": "family.co",
+        "label": "共同养育与家庭协作",
+        "en": "Coparenting and family cooperation",
+        "def": "照护者共同承担养育的协调与支持。"
+      }
+    ]
+  },
+  {
+    "id": "learn",
+    "label": "学习与学业",
+    "en": "Learning and achievement",
+    "apa": "5200,5900,6000",
+    "scope": "学习者的信念、策略与学业表现。学校环境和教学行为分别归到对应领域。",
+    "children": [
+      {
+        "id": "learn.concept",
+        "label": "学业自我概念",
+        "en": "Academic self-concept",
+        "def": "学习者对自身学科能力或表现的总体看法。"
+      },
+      {
+        "id": "learn.eff",
+        "label": "学业自我效能",
+        "en": "Academic self-efficacy",
+        "def": "完成特定学习或学科学习任务的信心。"
+      },
+      {
+        "id": "learn.mot",
+        "label": "学习动机",
+        "en": "Academic motivation",
+        "def": "启动、维持学习及追求学业目标的动力。"
+      },
+      {
+        "id": "learn.value",
+        "label": "任务价值",
+        "en": "Task value",
+        "def": "对学习任务重要性、用途及内在价值的评价。"
+      },
+      {
+        "id": "learn.cost",
+        "label": "学习成本",
+        "en": "Learning cost",
+        "def": "投入学习所需的努力、情绪及机会成本。"
+      },
+      {
+        "id": "learn.vc",
+        "label": "任务价值与学习成本",
+        "en": "Task value and cost",
+        "def": "同一题本并列测量任务价值和成本，保留两个分数。"
+      },
+      {
+        "id": "learn.strat",
+        "label": "学习策略与自主学习",
+        "en": "Learning strategies and self-regulated learning",
+        "def": "监控或改进学习过程所用的认知与自我管理策略。"
+      },
+      {
+        "id": "learn.res",
+        "label": "学业韧性",
+        "en": "Academic resilience",
+        "def": "面对学业挫折或困难时的适应与恢复。"
+      },
+      {
+        "id": "learn.belief",
+        "label": "学习与能力信念",
+        "en": "Beliefs about learning and ability",
+        "def": "关于能力可变性、天赋和学科学习的一般信念。"
+      },
+      {
+        "id": "learn.tut",
+        "label": "补习信念",
+        "en": "Beliefs about tutoring",
+        "def": "关于补习必要性、效果或后果的看法。"
+      },
+      {
+        "id": "learn.gain",
+        "label": "课程学习价值与收获",
+        "en": "Perceived course learning gains",
+        "def": "对具体课程带来的学习价值与收获的评价。"
+      },
+      {
+        "id": "learn.lit",
+        "label": "阅读与写作成就",
+        "en": "Literacy achievement",
+        "def": "以学业成就为目标测量阅读和书面表达。"
+      },
+      {
+        "id": "learn.math",
+        "label": "数学与数量成就",
+        "en": "Mathematics achievement",
+        "def": "以学业成就为目标测量数学和数量能力。"
+      },
+      {
+        "id": "learn.ach",
+        "label": "综合学业成就",
+        "en": "General academic achievement",
+        "def": "跨学科或综合性的学业表现评估。"
+      },
+      {
+        "id": "learn.science",
+        "label": "科学素养",
+        "en": "Scientific literacy",
+        "def": "用科学概念、证据和探究方法解释现象、评价论证的能力。"
+      }
+    ]
+  },
+  {
+    "id": "school",
+    "label": "课堂与学校环境",
+    "en": "Classroom and school environment",
+    "apa": "5900,7600",
+    "scope": "课堂群体、学生体验或学校环境。明确评价教师做法时进入教学实践。",
+    "children": [
+      {
+        "id": "school.clim",
+        "label": "课堂氛围",
+        "en": "Classroom climate",
+        "def": "课堂氛围、秩序及干扰状况。"
+      },
+      {
+        "id": "school.peer",
+        "label": "同伴关系",
+        "en": "Peer relationships at school",
+        "def": "课堂或学校中的同伴关系与凝聚力。"
+      },
+      {
+        "id": "school.coop",
+        "label": "同伴合作",
+        "en": "Cooperative classroom environment",
+        "def": "课堂任务中学生合作和互助的程度。"
+      },
+      {
+        "id": "school.eq",
+        "label": "课堂公平",
+        "en": "Classroom equity",
+        "def": "课堂中机会、关注与待遇的公平性。"
+      },
+      {
+        "id": "school.teach",
+        "label": "师生互动",
+        "en": "Teacher-student relationships",
+        "def": "学生与教师之间的支持、亲和与互动。"
+      },
+      {
+        "id": "school.eng",
+        "label": "课堂参与",
+        "en": "Classroom engagement",
+        "def": "学生的参与程度、讨论和互动机会。"
+      },
+      {
+        "id": "school.bel",
+        "label": "学校归属",
+        "en": "School belonging",
+        "def": "学生被学校群体接纳与融入的感受。"
+      },
+      {
+        "id": "school.gov",
+        "label": "学校组织与管理",
+        "en": "School governance and climate",
+        "def": "学校层面的治理、参与及组织运行。"
+      },
+      {
+        "id": "school.task",
+        "label": "课堂任务导向",
+        "en": "Classroom task orientation",
+        "def": "课堂对目标、任务和完成活动的强调。"
+      },
+      {
+        "id": "school.inq",
+        "label": "课堂探究",
+        "en": "Classroom investigation",
+        "def": "学生在课堂中开展探究、实验和查证的机会。"
+      },
+      {
+        "id": "school.safe",
+        "label": "校园安全与欺凌",
+        "en": "School safety and bullying",
+        "def": "校园安全氛围、受害经历及同伴欺凌。"
+      },
+      {
+        "id": "school.inc",
+        "label": "校园包容与资源",
+        "en": "School inclusion and resources",
+        "def": "学校环境的可及性、包容和可用支持资源。"
+      }
+    ]
+  },
+  {
+    "id": "teach",
+    "label": "教学实践与教师发展",
+    "en": "Teaching and professional learning",
+    "apa": "5900,7000",
+    "scope": "教学行为、课程设计及教师专业能力。教师填写的工作压力问卷归工作与组织。",
+    "children": [
+      {
+        "id": "teach.eff",
+        "label": "教学自我效能",
+        "en": "Teaching self-efficacy",
+        "def": "对教学、管理课堂或促进参与的能力信念。"
+      },
+      {
+        "id": "teach.method",
+        "label": "教学策略",
+        "en": "Instructional strategies",
+        "def": "课堂中采用的示范、提问、解释及引导做法。"
+      },
+      {
+        "id": "teach.assess",
+        "label": "评价与反馈",
+        "en": "Assessment and feedback",
+        "def": "组织学习评价和提供反馈的实践与素养。"
+      },
+      {
+        "id": "teach.dig",
+        "label": "教师数字能力",
+        "en": "Educator digital competence",
+        "def": "为教学目标选用、设计或评价数字技术的能力。"
+      },
+      {
+        "id": "teach.ref",
+        "label": "教学反思",
+        "en": "Reflective teaching",
+        "def": "审视和调整教学实践的活动与倾向。"
+      },
+      {
+        "id": "teach.learn",
+        "label": "教师专业学习",
+        "en": "Teacher professional learning",
+        "def": "教师参与专业发展活动及其条件。"
+      },
+      {
+        "id": "teach.inc",
+        "label": "包容与差异化教学",
+        "en": "Inclusive and differentiated teaching",
+        "def": "依据学习者差异调整教学的实践。"
+      },
+      {
+        "id": "teach.ent",
+        "label": "教学热情",
+        "en": "Teaching enthusiasm",
+        "def": "对学科或教学的喜爱及表现出的热情。"
+      },
+      {
+        "id": "teach.coll",
+        "label": "教师协作",
+        "en": "Teacher collaboration",
+        "def": "教师之间为教学改进而合作与交流。"
+      },
+      {
+        "id": "teach.eval",
+        "label": "课程与教学评价",
+        "en": "Course and teaching evaluation",
+        "def": "跨多个教学方面对课程或教学进行综合评价。"
+      },
+      {
+        "id": "teach.des",
+        "label": "课程设计与组织",
+        "en": "Instructional design and organisation",
+        "def": "安排课程内容、目标、作业与教学结构。"
+      },
+      {
+        "id": "teach.load",
+        "label": "课程难度与负荷",
+        "en": "Course workload and difficulty",
+        "def": "对具体课程难度及学习量的评价。"
+      }
+    ]
+  },
+  {
+    "id": "work",
+    "label": "工作与组织心理",
+    "en": "Work and organisational psychology",
+    "apa": "7000",
+    "scope": "岗位特征、员工体验和组织运作。个人生涯选择进入生涯发展。",
+    "children": [
+      {
+        "id": "work.dem",
+        "label": "工作要求",
+        "en": "Job demands",
+        "def": "工作量、节奏、情感和认知等岗位要求。"
+      },
+      {
+        "id": "work.auto",
+        "label": "工作自主性",
+        "en": "Job autonomy",
+        "def": "对任务方式、时间与决定的控制。"
+      },
+      {
+        "id": "work.support",
+        "label": "工作支持",
+        "en": "Workplace social support",
+        "def": "同事或主管提供的岗位支持。"
+      },
+      {
+        "id": "work.sat",
+        "label": "工作满意度",
+        "en": "Job satisfaction",
+        "def": "对当前工作满意程度的评价。"
+      },
+      {
+        "id": "work.eng",
+        "label": "职业投入",
+        "en": "Work engagement",
+        "def": "工作中的活力、奉献与专注。"
+      },
+      {
+        "id": "work.burn",
+        "label": "职业倦怠",
+        "en": "Occupational burnout",
+        "def": "明确来自工作或职业角色的耗竭与疏离。"
+      },
+      {
+        "id": "work.insec",
+        "label": "工作不安全感",
+        "en": "Job insecurity",
+        "def": "对失去工作或工作条件恶化的担忧。"
+      },
+      {
+        "id": "work.life",
+        "label": "工作与生活冲突",
+        "en": "Work-life conflict",
+        "def": "工作与私人生活之间的冲突。"
+      },
+      {
+        "id": "work.meaning",
+        "label": "工作意义",
+        "en": "Meaningful work",
+        "def": "从当前工作中感知意义及价值。"
+      },
+      {
+        "id": "work.dev",
+        "label": "岗位发展机会",
+        "en": "Opportunities for development at work",
+        "def": "岗位提供的学习、发展和使用技能的机会。"
+      },
+      {
+        "id": "work.well",
+        "label": "工作相关健康与幸福感",
+        "en": "Occupational well-being",
+        "def": "明确指向工作角色的健康及幸福体验。"
+      },
+      {
+        "id": "work.stress",
+        "label": "工作相关压力",
+        "en": "Occupational stress",
+        "def": "明确归因于工作要求或角色的压力。"
+      },
+      {
+        "id": "work.perf",
+        "label": "工作表现与质量",
+        "en": "Work performance and quality",
+        "def": "对工作产出、表现或质量的评估。"
+      },
+      {
+        "id": "work.role",
+        "label": "工作角色与组织治理",
+        "en": "Organisational roles and governance",
+        "def": "岗位角色、领导质量、组织变革及治理。"
+      },
+      {
+        "id": "work.des",
+        "label": "工作设计",
+        "en": "Job design",
+        "def": "工作内容、多样性及岗位安排。"
+      },
+      {
+        "id": "work.craft",
+        "label": "工作重塑",
+        "en": "Job crafting",
+        "def": "员工主动改变任务、关系或工作认识。"
+      },
+      {
+        "id": "work.env",
+        "label": "心理社会工作环境",
+        "en": "Psychosocial work environment",
+        "def": "多维度综合评估工作环境中的心理社会因素。"
+      },
+      {
+        "id": "work.trust",
+        "label": "组织信任与归属",
+        "en": "Organisational trust and belonging",
+        "def": "对组织或同事的信任与联结。"
+      },
+      {
+        "id": "work.fair",
+        "label": "组织公正与认可",
+        "en": "Organisational justice and recognition",
+        "def": "员工感知到的公平、尊重与认可。"
+      },
+      {
+        "id": "work.commit",
+        "label": "组织承诺",
+        "en": "Organisational commitment",
+        "def": "与组织的承诺、认同和持续联结。"
+      },
+      {
+        "id": "work.fit",
+        "label": "个人与组织价值匹配",
+        "en": "Person-organisation value fit",
+        "def": "个人价值与当前组织价值的一致程度。"
+      },
+      {
+        "id": "work.safe",
+        "label": "职场不当行为与安全",
+        "en": "Workplace mistreatment and safety",
+        "def": "职场骚扰、暴力、冲突及不安全待遇。"
+      }
+    ]
+  },
+  {
+    "id": "career",
+    "label": "职业兴趣与生涯发展",
+    "en": "Vocational interests and career development",
+    "apa": "5300,7000",
+    "scope": "职业偏好、选择和生涯历程，可用于在校生与在职者。",
+    "children": [
+      {
+        "id": "career.int",
+        "label": "职业兴趣",
+        "en": "Vocational interests",
+        "def": "对不同职业活动的偏好或兴趣结构。"
+      },
+      {
+        "id": "career.value",
+        "label": "职业价值观",
+        "en": "Work values",
+        "def": "择业时重视的条件及回报。"
+      },
+      {
+        "id": "career.dec",
+        "label": "生涯决策与自我效能",
+        "en": "Career decision making and self-efficacy",
+        "def": "职业选择过程、决策困难与决策信心。"
+      },
+      {
+        "id": "career.adapt",
+        "label": "生涯适应力",
+        "en": "Career adaptability",
+        "def": "应对生涯任务、变化和转折的资源。"
+      },
+      {
+        "id": "career.exp",
+        "label": "生涯探索与规划",
+        "en": "Career exploration and planning",
+        "def": "探索职业、规划路径和设定生涯目标。"
+      },
+      {
+        "id": "career.id",
+        "label": "职业身份认同",
+        "en": "Vocational identity",
+        "def": "对自身职业身份和未来方向的认识。"
+      }
+    ]
+  },
+  {
+    "id": "digit",
+    "label": "数字行为与人机交互",
+    "en": "Digital behaviour and human factors",
+    "apa": "5000,6300,6400",
+    "scope": "以数字行为、人机系统及界面体验为测量对象。电子施测是方式，数字教学能力归教学。",
+    "children": [
+      {
+        "id": "digit.prob",
+        "label": "问题性数字媒介使用",
+        "en": "Problematic digital media use",
+        "def": "失控或干扰日常生活的设备和媒介使用。"
+      },
+      {
+        "id": "digit.lit",
+        "label": "数字与信息素养",
+        "en": "Digital and information literacy",
+        "def": "获取、评价与安全使用数字信息的通用能力。"
+      },
+      {
+        "id": "digit.use",
+        "label": "技术接受与使用意向",
+        "en": "Technology acceptance and use intentions",
+        "def": "对系统的接受、使用意向和采纳。"
+      },
+      {
+        "id": "digit.ux",
+        "label": "系统可用性与体验",
+        "en": "Usability and user experience",
+        "def": "人机系统的可用性、易学性及使用体验。"
+      },
+      {
+        "id": "digit.load",
+        "label": "人机任务负荷",
+        "en": "Human factors workload",
+        "def": "操作界面或系统时的主观任务负荷。"
+      },
+      {
+        "id": "digit.safe",
+        "label": "网络互动与安全",
+        "en": "Online interaction and safety",
+        "def": "网络互动行为、风险暴露和数字安全实践。"
+      }
+    ]
+  },
+  {
+    "id": "care",
+    "label": "干预与康复过程",
+    "en": "Treatment and rehabilitation processes",
+    "apa": "7900",
+    "scope": "直接测量参与干预的过程、关系和依从性。干预前后使用的症状量表仍按症状分类。",
+    "children": [
+      {
+        "id": "care.ally",
+        "label": "治疗联盟",
+        "en": "Therapeutic alliance",
+        "def": "来访者与服务者在目标、任务和关系上的合作。"
+      },
+      {
+        "id": "care.ready",
+        "label": "改变准备度",
+        "en": "Readiness to change",
+        "def": "为改变目标问题而采取行动的意向和准备。"
+      },
+      {
+        "id": "care.adh",
+        "label": "治疗参与与依从",
+        "en": "Treatment engagement and adherence",
+        "def": "参与、坚持和执行干预计划的程度。"
+      },
+      {
+        "id": "care.service",
+        "label": "服务体验与满意度",
+        "en": "Treatment experience and satisfaction",
+        "def": "对治疗、咨询或康复服务的体验与满意度。"
+      },
+      {
+        "id": "care.rec",
+        "label": "康复参与与目标达成",
+        "en": "Rehabilitation participation and goal attainment",
+        "def": "康复活动参与以及个体康复目标的实现。"
+      }
+    ]
+  }
+]

@@ -1,7 +1,9 @@
 import {afterEach,describe,expect,it,vi} from 'vitest'
-vi.mock('../../config/database',()=>({prisma:{}}))
+const tagQuery=vi.hoisted(()=>vi.fn())
+vi.mock('../../config/database',()=>({prisma:{$queryRaw:tagQuery}}))
 import {AdminPermissionError} from '../../modules/admin-permissions/service'
-import {eligibleBatchSubjects,listLicenseSubjects,listLicenseTools,requireLicenseSubject,requireLicenseTools} from '../../modules/tool-licensing/directory'
+import {eligibleBatchSubjects,getLicenseToolDetails,listCurrentLicenseSet,listLicenseSubjects,listLicenseTools,requireLicenseSubject,requireLicenseTools} from '../../modules/tool-licensing/directory'
+import {listTaggedLicenseTools,listToolCatalogTags} from '../../modules/tool-licensing/tags'
 
 const id='10000000-0000-4000-8000-000000000001'
 type Db=Parameters<typeof listLicenseTools>[0]
@@ -9,7 +11,7 @@ function database(rows:unknown[]=[]){
  const query=vi.fn().mockResolvedValue(rows)
  return {db:{$queryRaw:query} as unknown as Db,query}
 }
-afterEach(()=>vi.unstubAllEnvs())
+afterEach(()=>{vi.unstubAllEnvs();tagQuery.mockReset()})
 
 describe('tool licence subject directory',()=>{
  it.each([['SCHOOL','HUISCHOOL'],['TEACHER','HUITEACHER']] as const)('uses the matching active school product: %s',async(product,entitlement)=>{
@@ -87,6 +89,36 @@ describe('tool licence tool directory',()=>{
   expect(sql.text).toContain("t.state='ONLINE'")
   expect(sql.text).toContain("policy.decision='APPROVED' AND NOT policy.paused")
  })
+ it.each([{q:'  混合_%  '},{key:'SCALE:fixture'}])('applies the same commercial filter to the results page and all matches: %o',async filters=>{
+  const {db,query}=database()
+  await listLicenseTools(db,'SURVEY',{...filters,page:2})
+  await listCurrentLicenseSet(db,'SURVEY',filters)
+  const [page,all]=query.mock.calls.map(([sql])=>sql)
+  expect(all.text).toBe(page.text)
+  expect(all.values.slice(0,-2)).toEqual(page.values.slice(0,-2))
+  expect(all.values.slice(-2)).toEqual([2001,0])
+  expect(all.values).toContain('q' in filters?filters.q!.trim():filters.key)
+ })
+ it('applies keyword, exact identity and normalized tag together to all tagged matches',async()=>{
+  tagQuery.mockResolvedValue([])
+  const filters={product:'SCHOOL',q:'  匹配_%  ',key:'SCALE:fixture',tag:'  学期重点  '}
+  await listToolCatalogTags({...filters,page:2})
+  await listTaggedLicenseTools(filters)
+  const [page,all]=tagQuery.mock.calls.map(([sql])=>sql)
+  expect(all.text).toBe(page.text)
+  expect(all.values.slice(0,-2)).toEqual(page.values.slice(0,-2))
+  expect(all.values.slice(-2)).toEqual([2001,0])
+  expect(all.values).toContain('匹配_%')
+  expect(all.values).toContain(filters.key)
+  expect(all.values).toContain(JSON.stringify([{key:'学期重点'}]))
+ })
+ it('rejects invalid all-match filters before querying either commercial directory',async()=>{
+  const {db,query}=database()
+  await expect(listCurrentLicenseSet(db,'SURVEY',{q:'a'.repeat(161)})).rejects.toMatchObject({statusCode:400})
+  await expect(listTaggedLicenseTools({product:'SURVEY',tag:'学期重点',key:'SCALE:invalid key'})).rejects.toBeInstanceOf(Error)
+  expect(query).not.toHaveBeenCalled()
+  expect(tagQuery).not.toHaveBeenCalled()
+ })
  it('retains stable standard/content keys and groups multiple available versions once',async()=>{
   const {db,query}=database()
   await listLicenseTools(db,'SCHOOL',{})
@@ -144,6 +176,17 @@ describe('tool licence tool directory',()=>{
  it.each([[],['SCALE:x','SCALE:x'],['UNKNOWN:x'],['SCALE:has space'],['SCALE:x\u0000'],Array.from({length:129},(_,i)=>'SCALE:'+i)])('rejects invalid/unbounded tool sets before querying: %j',async(keys)=>{
   const {db,query}=database()
   await expect(requireLicenseTools(db,'TRAINING',keys)).rejects.toBeInstanceOf(AdminPermissionError)
+  expect(query).not.toHaveBeenCalled()
+ })
+ it.each([{domains:'17'},{constructs:'03.99'},{suite:'unreviewed'},{tag:'  '}])('rejects unknown taxonomy filters on list and bulk selection: %j',async(filter)=>{
+  const {db,query}=database()
+  await expect(listLicenseTools(db,'SCHOOL',filter)).rejects.toMatchObject({statusCode:400})
+  await expect(listCurrentLicenseSet(db,'SCHOOL',filter)).rejects.toMatchObject({statusCode:400})
+  expect(query).not.toHaveBeenCalled()
+ })
+ it('requires an exact commercial key before reading version details',async()=>{
+  const {db,query}=database()
+  await expect(getLicenseToolDetails(db,'TRAINING',{})).rejects.toMatchObject({statusCode:400})
   expect(query).not.toHaveBeenCalled()
  })
  it('bounds pagination and rejects invalid identities before querying',async()=>{

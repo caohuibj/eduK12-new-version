@@ -1,0 +1,195 @@
+{
+  "toolKey": "cats2_self_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "1.0.0-source-research",
+  "version": "1.0.1-research-illustrated",
+  "title": "怎样把体验放回孩子的生活情境",
+  "report": {
+    "reportVersion": "1.0.1-research-illustrated",
+    "artworkKey": "cats2_self_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "dsm"
+    ],
+    "scoreOrder": [
+      "events",
+      "dsm",
+      "icd",
+      "dso",
+      "complex",
+      "impact"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "events",
+        "scoreLabel": "报告的经历类别数",
+        "headline": "报告的经历类别数",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "每种经历只计一次，0–15类。最困扰的事件另外标记，可标记多项。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "dsm",
+        "scoreLabel": "DSM-5 症状频率",
+        "headline": "DSM-5 症状频率",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "cats2_self_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "20组症状共0–60分。第9、10、15组各取最高分。开发研究以21及25分作为不同用途的参考点，不能单凭得分诊断。 解释分档前请核实是否属于适用的临床评估情境。",
+        "bands": [
+          {
+            "key": "below",
+            "label": "低于原研究关注界值",
+            "summary": "结合访谈了解近期实际感受及生活影响。",
+            "guidance": []
+          },
+          {
+            "key": "moderate",
+            "label": "原研究中度困扰区间",
+            "summary": "结合症状频率和生活影响进一步了解。",
+            "guidance": []
+          },
+          {
+            "key": "review",
+            "label": "达到原研究筛查界值",
+            "summary": "由具备资质的专业人员与当事人一起进一步了解。",
+            "guidance": []
+          },
+          {
+            "key": "higher",
+            "label": "达到原研究较高界值",
+            "summary": "需要专业人员进一步核实症状、持续时间和实际影响。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "icd",
+        "scoreLabel": "ICD-11 PTSD 症状频率",
+        "headline": "ICD-11 PTSD 症状频率",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "cats2_self_zh_cn_research-published-research",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "六题共0–18分。开发研究以7及9分作为不同用途的参考点。 解释分档前请核实是否属于适用的临床评估情境。",
+        "bands": [
+          {
+            "key": "below",
+            "label": "低于原研究关注界值",
+            "summary": "结合访谈了解近期实际感受及生活影响。",
+            "guidance": []
+          },
+          {
+            "key": "moderate",
+            "label": "原研究中度困扰区间",
+            "summary": "结合症状频率和生活影响进一步了解。",
+            "guidance": []
+          },
+          {
+            "key": "review",
+            "label": "达到原研究筛查界值",
+            "summary": "由具备资质的专业人员与当事人一起进一步了解。",
+            "guidance": []
+          },
+          {
+            "key": "higher",
+            "label": "达到原研究较高界值",
+            "summary": "需要专业人员进一步核实症状、持续时间和实际影响。",
+            "guidance": []
+          }
+        ],
+        "guidance": []
+      },
+      {
+        "scoreKey": "dso",
+        "scoreLabel": "自我组织方面的困扰",
+        "headline": "自我组织方面的困扰",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "六题共0–18分，涉及情绪调节、自我评价及与他人的关系。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "complex",
+        "scoreLabel": "ICD-11 CPTSD 症状频率",
+        "headline": "ICD-11 CPTSD 症状频率",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "PTSD与自我组织两组相加，0–36分。作者计分表将13及16分列为临床近似参考，明确标为尚待验证。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "impact",
+        "scoreLabel": "受到影响的生活领域",
+        "headline": "受到影响的生活领域",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "五个生活领域中回答受影响的项数，0–5。阅读时应同时查看具体领域。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "两条症状分数的界值来自美国、德国和挪威7–17岁临床样本的自评。系统可核年龄及国家，临床招募或转介背景须另外核实。普通学校样本优先描述症状和生活影响，诊断需要专业评估。",
+      "作者阈值来自特定研究样本。应结合访谈、年龄和具体情境解释。",
+      "本报告呈现连续症状分数及功能影响。分类核对须由专业人员结合作者原表和临床资料完成。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

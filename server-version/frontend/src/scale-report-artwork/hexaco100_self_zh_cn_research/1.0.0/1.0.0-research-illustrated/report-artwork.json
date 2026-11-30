@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "hexaco100_self_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "读懂六个方面的倾向。先读六个领域，再选一个侧面；想一想它在什么场合最明显；也找一个自己表现不同的例子。"
+  },
+  "bands": []
+}

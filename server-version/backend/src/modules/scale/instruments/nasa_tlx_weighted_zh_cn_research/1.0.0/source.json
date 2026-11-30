@@ -1,0 +1,2403 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "nasa_tlx_weighted_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "NASA任务负荷指数（经典加权版，6项评定与15次比较，简体研究译本）",
+      "abbreviation": "NASA-TLX",
+      "instrumentFamily": "NASA Task Load Index"
+    },
+    "construct": {
+      "primaryDomain": "WELL_BEING",
+      "secondaryDomains": [],
+      "constructDefinition": "衡量完成一项具体任务时的主观工作负荷。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "nasa"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "成人任务或系统体验研究，本项目暂用18岁及以上。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 21,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "刚完成的指定任务",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "依据NASA官方六维说明和表现方向译写。固定配对展示次序、步长5为本项目数字版设置。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "nasa_tlx_weighted_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Hart & Staveland (1988). NASA Task Load Index. NASA Task Load Index Instruction Manual.",
+        "url": "https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/",
+        "locale": "en",
+        "territory": "US",
+        "population": "NASA任务后主观负荷评定及配对权重方法。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "依据NASA官方六维说明和表现方向译写。固定配对展示次序、步长5为本项目数字版设置。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "依据NASA官方六维说明和表现方向译写。固定配对展示次序、步长5为本项目数字版设置。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请在完成指定任务后立即填写。六项感受分别从0到100选择，每5分一档。任务表现一题，0表示很成功，100表示很不成功。随后逐对选择对这次总体负荷影响更大的因素。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "均为零",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "mental": 0,
+            "physical": 0,
+            "temporal": 0,
+            "performance": 0,
+            "effort": 0,
+            "frustration": 0,
+            "weighted": 0.0
+          },
+          "totalScoreKeys": [
+            "weighted",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
+          ]
+        }
+      },
+      {
+        "name": "均为一百",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 100
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "mental": 100,
+            "physical": 100,
+            "temporal": 100,
+            "performance": 100,
+            "effort": 100,
+            "frustration": 100,
+            "weighted": 100.0
+          },
+          "totalScoreKeys": [
+            "weighted",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 10
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 25
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 75
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 95
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 35
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 60
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "mental": 10,
+            "physical": 25,
+            "temporal": 75,
+            "performance": 95,
+            "effort": 35,
+            "frustration": 60,
+            "weighted": 48.0
+          },
+          "totalScoreKeys": [
+            "weighted",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
+          ]
+        }
+      },
+      {
+        "name": "全部比较偏向前者",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 10
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 25
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 75
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 95
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 35
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 60
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "mental": 10,
+            "physical": 25,
+            "temporal": 75,
+            "performance": 95,
+            "effort": 35,
+            "frustration": 60,
+            "weighted": 40.0
+          },
+          "totalScoreKeys": [
+            "weighted",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
+          ]
+        }
+      },
+      {
+        "name": "漏一对比较",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 10
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 25
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 75
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 95
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 35
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 60
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 6
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "mental": 10,
+            "physical": 25,
+            "temporal": 75,
+            "performance": 95,
+            "effort": 35,
+            "frustration": 60,
+            "weighted": null
+          },
+          "totalScoreKeys": [
+            "weighted",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
+          ]
+        }
+      },
+      {
+        "name": "缺少表现评分",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 10
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 25
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 75
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 35
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 60
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "mental": 10,
+            "physical": 25,
+            "temporal": 75,
+            "performance": null,
+            "effort": 35,
+            "frustration": 60,
+            "weighted": null
+          },
+          "totalScoreKeys": [
+            "weighted",
+            "mental",
+            "physical",
+            "temporal",
+            "performance",
+            "effort",
+            "frustration"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "nasa_tlx_weighted_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "NASA Task Load Index",
+        "citation": "Hart & Staveland (1988). NASA Task Load Index. NASA Task Load Index Instruction Manual.",
+        "url": "https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/",
+        "publicationYear": 1988
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "rating1",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（很低）",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 15,
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 25,
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 35,
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 45,
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 55,
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 65,
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 75,
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 85,
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 95,
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": 100,
+              "label": "100（很高）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "rating2",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（很低）",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 15,
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 25,
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 35,
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 45,
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 55,
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 65,
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 75,
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 85,
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 95,
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": 100,
+              "label": "100（很高）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "rating3",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（很低）",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 15,
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 25,
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 35,
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 45,
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 55,
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 65,
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 75,
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 85,
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 95,
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": 100,
+              "label": "100（很高）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "rating4",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（很成功）",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 15,
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 25,
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 35,
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 45,
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 55,
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 65,
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 75,
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 85,
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 95,
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": 100,
+              "label": "100（很不成功）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "rating5",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（很低）",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 15,
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 25,
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 35,
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 45,
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 55,
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 65,
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 75,
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 85,
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 95,
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": 100,
+              "label": "100（很高）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "rating6",
+          "options": [
+            {
+              "value": 0,
+              "label": "0（很低）",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "5",
+              "score": 5
+            },
+            {
+              "value": 10,
+              "label": "10",
+              "score": 10
+            },
+            {
+              "value": 15,
+              "label": "15",
+              "score": 15
+            },
+            {
+              "value": 20,
+              "label": "20",
+              "score": 20
+            },
+            {
+              "value": 25,
+              "label": "25",
+              "score": 25
+            },
+            {
+              "value": 30,
+              "label": "30",
+              "score": 30
+            },
+            {
+              "value": 35,
+              "label": "35",
+              "score": 35
+            },
+            {
+              "value": 40,
+              "label": "40",
+              "score": 40
+            },
+            {
+              "value": 45,
+              "label": "45",
+              "score": 45
+            },
+            {
+              "value": 50,
+              "label": "50",
+              "score": 50
+            },
+            {
+              "value": 55,
+              "label": "55",
+              "score": 55
+            },
+            {
+              "value": 60,
+              "label": "60",
+              "score": 60
+            },
+            {
+              "value": 65,
+              "label": "65",
+              "score": 65
+            },
+            {
+              "value": 70,
+              "label": "70",
+              "score": 70
+            },
+            {
+              "value": 75,
+              "label": "75",
+              "score": 75
+            },
+            {
+              "value": 80,
+              "label": "80",
+              "score": 80
+            },
+            {
+              "value": 85,
+              "label": "85",
+              "score": 85
+            },
+            {
+              "value": 90,
+              "label": "90",
+              "score": 90
+            },
+            {
+              "value": 95,
+              "label": "95",
+              "score": 95
+            },
+            {
+              "value": 100,
+              "label": "100（很高）",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "key": "pair7",
+          "options": [
+            {
+              "value": 1,
+              "label": "脑力需求",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "体力需求",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair8",
+          "options": [
+            {
+              "value": 1,
+              "label": "脑力需求",
+              "score": 0
+            },
+            {
+              "value": 3,
+              "label": "时间压力",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair9",
+          "options": [
+            {
+              "value": 1,
+              "label": "脑力需求",
+              "score": 0
+            },
+            {
+              "value": 4,
+              "label": "任务表现",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair10",
+          "options": [
+            {
+              "value": 1,
+              "label": "脑力需求",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "付出的努力",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair11",
+          "options": [
+            {
+              "value": 1,
+              "label": "脑力需求",
+              "score": 0
+            },
+            {
+              "value": 6,
+              "label": "挫败感",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair12",
+          "options": [
+            {
+              "value": 2,
+              "label": "体力需求",
+              "score": 0
+            },
+            {
+              "value": 3,
+              "label": "时间压力",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair13",
+          "options": [
+            {
+              "value": 2,
+              "label": "体力需求",
+              "score": 0
+            },
+            {
+              "value": 4,
+              "label": "任务表现",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair14",
+          "options": [
+            {
+              "value": 2,
+              "label": "体力需求",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "付出的努力",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair15",
+          "options": [
+            {
+              "value": 2,
+              "label": "体力需求",
+              "score": 0
+            },
+            {
+              "value": 6,
+              "label": "挫败感",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair16",
+          "options": [
+            {
+              "value": 3,
+              "label": "时间压力",
+              "score": 0
+            },
+            {
+              "value": 4,
+              "label": "任务表现",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair17",
+          "options": [
+            {
+              "value": 3,
+              "label": "时间压力",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "付出的努力",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair18",
+          "options": [
+            {
+              "value": 3,
+              "label": "时间压力",
+              "score": 0
+            },
+            {
+              "value": 6,
+              "label": "挫败感",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair19",
+          "options": [
+            {
+              "value": 4,
+              "label": "任务表现",
+              "score": 0
+            },
+            {
+              "value": 5,
+              "label": "付出的努力",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair20",
+          "options": [
+            {
+              "value": 4,
+              "label": "任务表现",
+              "score": 0
+            },
+            {
+              "value": 6,
+              "label": "挫败感",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "pair21",
+          "options": [
+            {
+              "value": 5,
+              "label": "付出的努力",
+              "score": 0
+            },
+            {
+              "value": 6,
+              "label": "挫败感",
+              "score": 1
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "完成这项任务需要多少思考、记忆、判断或查找信息？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "rating1",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "完成这项任务需要多少体力活动？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "rating2",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "任务的节奏让你感到多匆忙或多有时间压力？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "rating3",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "对于本次任务的目标，你觉得自己完成得怎样？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "rating4",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "为了达到现在的表现，你付出了多少脑力和体力上的努力？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "rating5",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "完成任务时，你有多烦躁、紧张、受挫或气馁？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "rating6",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "回想刚完成的任务，脑力需求和体力需求相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "pair7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "回想刚完成的任务，脑力需求和时间压力相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "pair8",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "回想刚完成的任务，脑力需求和任务表现相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "pair9",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "回想刚完成的任务，脑力需求和付出的努力相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "pair10",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "回想刚完成的任务，脑力需求和挫败感相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "pair11",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "回想刚完成的任务，体力需求和时间压力相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "pair12",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "回想刚完成的任务，体力需求和任务表现相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "pair13",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "回想刚完成的任务，体力需求和付出的努力相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "pair14",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "回想刚完成的任务，体力需求和挫败感相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "pair15",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "回想刚完成的任务，时间压力和任务表现相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "pair16",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "回想刚完成的任务，时间压力和付出的努力相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "pair17",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "回想刚完成的任务，时间压力和挫败感相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "pair18",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "回想刚完成的任务，任务表现和付出的努力相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "pair19",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "回想刚完成的任务，任务表现和挫败感相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "pair20",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "回想刚完成的任务，付出的努力和挫败感相比，哪一项对你感到的总体负荷影响更大？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "pair21",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "weighted",
+            "type": "total",
+            "label": "加权任务负荷",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 100
+            }
+          },
+          {
+            "key": "mental",
+            "type": "dimension",
+            "label": "脑力需求",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 100
+            }
+          },
+          {
+            "key": "physical",
+            "type": "dimension",
+            "label": "体力需求",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 100
+            }
+          },
+          {
+            "key": "temporal",
+            "type": "dimension",
+            "label": "时间压力",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 100
+            }
+          },
+          {
+            "key": "performance",
+            "type": "dimension",
+            "label": "任务表现",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 100
+            }
+          },
+          {
+            "key": "effort",
+            "type": "dimension",
+            "label": "付出的努力",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 100
+            }
+          },
+          {
+            "key": "frustration",
+            "type": "dimension",
+            "label": "挫败感",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 100
+            }
+          }
+        ],
+        "scorerKey": "nasa.tlx.weighted.v1"
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "nasa_tlx_weighted_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "weighted"
+        ],
+        "scoreOrder": [
+          "weighted",
+          "mental",
+          "physical",
+          "temporal",
+          "performance",
+          "effort",
+          "frustration"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "weighted",
+            "scoreLabel": "加权任务负荷",
+            "headline": "加权任务负荷",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "六个维度按两两选择的次数加权，总权重15，结果为0–100。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "再做一次时你会调整什么。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "mental",
+            "scoreLabel": "脑力需求",
+            "headline": "脑力需求",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示你报告的脑力需求越强。 本项0–100分。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "physical",
+            "scoreLabel": "体力需求",
+            "headline": "体力需求",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示你报告的体力需求越强。 本项0–100分。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "temporal",
+            "scoreLabel": "时间压力",
+            "headline": "时间压力",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示你报告的时间压力越强。 本项0–100分。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "performance",
+            "scoreLabel": "任务表现",
+            "headline": "任务表现",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示越觉得自己的完成情况与期望有差距。 本项0–100分。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "effort",
+            "scoreLabel": "付出的努力",
+            "headline": "付出的努力",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示你报告的付出的努力越强。 本项0–100分。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "frustration",
+            "scoreLabel": "挫败感",
+            "headline": "挫败感",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "分数越高，表示你报告的挫败感越强。 本项0–100分。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "任务、用时和设备环境会影响作答，跨人或跨任务比较需保留这些条件。",
+          "加权与等权结果的算法不同，请在导出时保留版本。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "toolKey": "ocicv21_child_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "哪些反复出现的体验让生活变得困难",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "ocicv21_child_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "total"
+    ],
+    "scoreOrder": [
+      "total",
+      "checking",
+      "obsessions",
+      "hoarding",
+      "washing",
+      "ordering",
+      "neutralizing"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "total",
+        "scoreLabel": "强迫相关体验总分",
+        "headline": "强迫相关体验总分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "21题相加，范围0–42分。较高表示过去一个月这些体验出现得更频繁。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "checking",
+        "scoreLabel": "怀疑与检查",
+        "headline": "怀疑与检查",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "5题相加，范围0–10分。较高表示过去一个月这些体验出现得更频繁。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "obsessions",
+        "scoreLabel": "强迫观念",
+        "headline": "强迫观念",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "4题相加，范围0–8分。较高表示过去一个月这些体验出现得更频繁。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "hoarding",
+        "scoreLabel": "囤积",
+        "headline": "囤积",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "3题相加，范围0–6分。较高表示过去一个月这些体验出现得更频繁。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "washing",
+        "scoreLabel": "清洗",
+        "headline": "清洗",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "3题相加，范围0–6分。较高表示过去一个月这些体验出现得更频繁。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "ordering",
+        "scoreLabel": "排列",
+        "headline": "排列",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "3题相加，范围0–6分。较高表示过去一个月这些体验出现得更频繁。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "neutralizing",
+        "scoreLabel": "中和行为",
+        "headline": "中和行为",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "3题相加，范围0–6分。较高表示过去一个月这些体验出现得更频繁。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "原始分描述近期体验；是否需要治疗须结合困扰、功能影响和专业访谈。",
+      "本项目简体译稿没有本地诊断分界。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

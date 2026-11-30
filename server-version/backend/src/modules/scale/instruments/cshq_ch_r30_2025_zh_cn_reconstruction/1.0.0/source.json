@@ -1,0 +1,2292 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "cshq_ch_r30_2025_zh_cn_reconstruction",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "儿童睡眠习惯问卷（2025修订结构，30题简体研究重建版）",
+      "abbreviation": "CSHQ-CH-R30",
+      "instrumentFamily": "Children’s Sleep Habits Questionnaire, Chinese revised 30-item structure"
+    },
+    "construct": {
+      "primaryDomain": "WELL_BEING",
+      "secondaryDomains": [],
+      "constructDefinition": "记录儿童在就寝、入睡、夜间及白天的睡眠表现。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "cshq"
+      ]
+    },
+    "population": {
+      "minAge": 3,
+      "maxAge": 12,
+      "populationNotes": "3–12岁儿童，由熟悉日常睡眠的照护者作答。",
+      "respondentTypes": [
+        "PARENT"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 30,
+      "estimatedMinutes": 7,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "最近一个有代表性的星期",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "依据表3的原编号和领域，与国内既有题目及两类答法对照重写。具体措辞与时间窗有待2025作者定稿核验。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "cshq_ch_r30_2025_zh_cn_reconstruction-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Deng et al. (2025), World Journal of Pediatrics, Table 3. 中文题意对照 2022 年国内团体标准附录 https://www.ttbz.org.cn/upload/file/20220827/6379722308683102316211054.pdf",
+        "url": "https://link.springer.com/article/10.1007/s12519-025-00915-5/tables/3",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "population": "中国3–12岁儿童的社区与临床样本，照护者报告。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "依据表3的原编号和领域，与国内既有题目及两类答法对照重写。具体措辞与时间窗有待2025作者定稿核验。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://link.springer.com/article/10.1007/s12519-025-00915-5/tables/3",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "依据表3的原编号和领域，与国内既有题目及两类答法对照重写。具体措辞与时间窗有待2025作者定稿核验。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请回想孩子最近一个有代表性的星期，根据您实际看到的情况作答。前28题选择每周出现的次数，最后两题选择孩子在相应活动中的困倦程度。无法观察的题目请留空。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "PARENT"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 36,
+        "maxExclusive": 156
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q46",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "sleep_total": 36.0,
+            "bedtime": 7.0,
+            "onset": 3.0,
+            "duration": 5.0,
+            "anxiety": 4.0,
+            "waking": 3.0,
+            "parasomnias": 7.0,
+            "breathing": 3.0,
+            "daytime": 6.0
+          },
+          "totalScoreKeys": [
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q46",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "sleep_total": 84.0,
+            "bedtime": 13.0,
+            "onset": 1.0,
+            "duration": 7.0,
+            "anxiety": 12.0,
+            "waking": 9.0,
+            "parasomnias": 21.0,
+            "breathing": 9.0,
+            "daytime": 18.0
+          },
+          "totalScoreKeys": [
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q46",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "sleep_total": 71.0,
+            "bedtime": 10.0,
+            "onset": 2.0,
+            "duration": 6.0,
+            "anxiety": 10.0,
+            "waking": 7.0,
+            "parasomnias": 18.0,
+            "breathing": 7.0,
+            "daytime": 15.0
+          },
+          "totalScoreKeys": [
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q46",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "sleep_total": null,
+            "bedtime": 10.0,
+            "onset": null,
+            "duration": 6.0,
+            "anxiety": 10.0,
+            "waking": 7.0,
+            "parasomnias": 18.0,
+            "breathing": 7.0,
+            "daytime": 15.0
+          },
+          "totalScoreKeys": [
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
+          ]
+        }
+      },
+      {
+        "name": "量尺最低端",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q46",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "sleep_total": 30,
+            "bedtime": 5,
+            "onset": 1,
+            "duration": 3,
+            "anxiety": 4,
+            "waking": 3,
+            "parasomnias": 7,
+            "breathing": 3,
+            "daytime": 6
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
+          ]
+        }
+      },
+      {
+        "name": "量尺最高端",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q46",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "scores": {
+            "sleep_total": 90,
+            "bedtime": 15,
+            "onset": 3,
+            "duration": 9,
+            "anxiety": 12,
+            "waking": 9,
+            "parasomnias": 21,
+            "breathing": 9,
+            "daytime": 18
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
+          ]
+        }
+      },
+      {
+        "name": "只增加跨维的陪睡题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q26",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q27",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q29",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q30",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q31",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q32",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q36",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q39",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q43",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q44",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q45",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q46",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "sleep_total": 32,
+            "bedtime": 7,
+            "onset": 1,
+            "duration": 3,
+            "anxiety": 6,
+            "waking": 3,
+            "parasomnias": 7,
+            "breathing": 3,
+            "daytime": 6
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "sleep_total",
+            "bedtime",
+            "onset",
+            "duration",
+            "anxiety",
+            "waking",
+            "parasomnias",
+            "breathing",
+            "daytime"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "cshq_ch_r30_2025_zh_cn_reconstruction",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "parent_observer",
+      "source": {
+        "title": "Children’s Sleep Habits Questionnaire, Chinese revised 30-item structure",
+        "citation": "Deng et al. (2025), World Journal of Pediatrics, Table 3. 中文题意对照 2022 年国内团体标准附录 https://www.ttbz.org.cn/upload/file/20220827/6379722308683102316211054.pdf",
+        "url": "https://link.springer.com/article/10.1007/s12519-025-00915-5/tables/3",
+        "publicationYear": 2025
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "frequency",
+          "options": [
+            {
+              "value": 1,
+              "label": "偶尔或没有（每周0–1次）",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "有时（每周2–4次）",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "通常（每周5–7次）",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "key": "situation",
+          "options": [
+            {
+              "value": 1,
+              "label": "保持清醒",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "很困，快要睡着",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "睡着了",
+              "score": 3
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q2",
+          "content": "孩子上床后能在20分钟内睡着。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 1,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "孩子能在自己的床上睡着。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 2,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "要有家长在房间里，孩子才能睡着。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 3,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "到了该睡觉的时候，孩子不愿意上床。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 4,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "该睡觉时，孩子会闹腾或和大人争执。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 5,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "孩子害怕在黑暗中睡觉。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 6,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "孩子害怕一个人睡觉。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 7,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "孩子睡得太少。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 8,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "孩子睡得太多。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 9,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "孩子的睡眠时长合适。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 10,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "孩子夜里会尿床。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 11,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "孩子睡着后会说梦话。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 12,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "孩子睡不安稳，身体经常动来动去。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 13,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "孩子睡着后会起床走动。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 14,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "孩子夜里会换到别人的床上睡。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 15,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "孩子睡着后会磨牙。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 16,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "孩子睡着后会大声打鼾。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 17,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "孩子睡着后呼吸会暂停。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 18,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q26",
+          "content": "孩子睡着后会发出响鼻声或喘气声。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 19,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q27",
+          "content": "孩子离开家就很难睡着。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 20,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q29",
+          "content": "孩子夜里会尖叫着醒来，身上出汗。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 21,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q30",
+          "content": "孩子会因为做噩梦而惊醒。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 22,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q31",
+          "content": "孩子夜间会醒来一次。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 23,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q32",
+          "content": "孩子夜间会醒来两次或更多次。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 24,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q36",
+          "content": "孩子早晨醒来时心情不好。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 25,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q39",
+          "content": "孩子早晨醒来后要过很久才能完全清醒。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 26,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q43",
+          "content": "孩子正在活动的时候会突然睡着。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 27,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q44",
+          "content": "孩子白天看起来很疲倦。",
+          "type": "single",
+          "required": false,
+          "sortOrder": 28,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q45",
+          "content": "孩子白天独自玩耍时，有多容易犯困或睡着？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 29,
+          "responseSetKey": "situation",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q46",
+          "content": "孩子白天看电视时，有多容易犯困或睡着？",
+          "type": "single",
+          "required": false,
+          "sortOrder": 30,
+          "responseSetKey": "situation",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q26",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q27",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q29",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q30",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q31",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q32",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q36",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q39",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q43",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q44",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q45",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q46",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "sleep_total",
+            "type": "total",
+            "label": "睡眠表现总分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q31",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q36",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q39",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q43",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q44",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q45",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q46",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "bedtime",
+            "type": "dimension",
+            "label": "就寝抗拒",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "onset",
+            "type": "dimension",
+            "label": "入睡延迟",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "duration",
+            "type": "dimension",
+            "label": "睡眠时长方面的困扰",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "anxiety",
+            "type": "dimension",
+            "label": "睡眠焦虑",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q27",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "waking",
+            "type": "dimension",
+            "label": "夜间醒来",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q31",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q32",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "parasomnias",
+            "type": "dimension",
+            "label": "睡眠中的异常表现",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q29",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q30",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "breathing",
+            "type": "dimension",
+            "label": "睡眠呼吸表现",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q26",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "daytime",
+            "type": "dimension",
+            "label": "白天困倦",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q36",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q39",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q43",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q44",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q45",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q46",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "cshq_ch_r30_2025_zh_cn_reconstruction/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "sleep_total"
+        ],
+        "scoreOrder": [
+          "sleep_total",
+          "bedtime",
+          "onset",
+          "duration",
+          "anxiety",
+          "waking",
+          "parasomnias",
+          "breathing",
+          "daytime"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "sleep_total",
+            "scoreLabel": "睡眠表现总分",
+            "headline": "睡眠表现总分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "30个不同条目各计一次。分数范围为30–90，分数越高，表示这次观察到的睡眠困扰越多。第7、12项各涉及两个领域，计算总分时各只计一次。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "选一个平常的星期，把上床、夜醒和白天精神情况简要记下来。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "bedtime",
+            "scoreLabel": "就寝抗拒",
+            "headline": "就寝抗拒",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一栏汇总与就寝抗拒有关的5项观察，范围为5–15分。分数越高，表示这方面的表现越突出。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "观察孩子在哪一个就寝环节开始不愿配合，记下当时发生了什么。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "onset",
+            "scoreLabel": "入睡延迟",
+            "headline": "入睡延迟",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一栏汇总与入睡延迟有关的1项观察，范围为1–3分。分数越高，表示这方面的表现越突出。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "选几个普通晚上，分别记下上床时间和大约睡着的时间。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "duration",
+            "scoreLabel": "睡眠时长方面的困扰",
+            "headline": "睡眠时长方面的困扰",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一栏汇总与睡眠时长方面的困扰有关的3项观察，范围为3–9分。分数越高，表示这方面的表现越突出。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "可以把上学日和休息日的入睡、起床时间并排记录。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "anxiety",
+            "scoreLabel": "睡眠焦虑",
+            "headline": "睡眠焦虑",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一栏汇总与睡眠焦虑有关的4项观察，范围为4–12分。分数越高，表示这方面的表现越突出。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "白天找个轻松的时刻，听听孩子对关灯、独处或离家过夜有什么感受。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "waking",
+            "scoreLabel": "夜间醒来",
+            "headline": "夜间醒来",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一栏汇总与夜间醒来有关的3项观察，范围为3–9分。分数越高，表示这方面的表现越突出。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "孩子醒来时，留意醒了几次，以及怎样又睡着了。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "parasomnias",
+            "scoreLabel": "睡眠中的异常表现",
+            "headline": "睡眠中的异常表现",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一栏汇总与睡眠中的异常表现有关的7项观察，范围为7–21分。分数越高，表示这方面的表现越突出。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "如果看到了不同寻常的睡眠表现，记下发生时间和具体经过。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "breathing",
+            "scoreLabel": "睡眠呼吸表现",
+            "headline": "睡眠呼吸表现",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一栏汇总与睡眠呼吸表现有关的3项观察，范围为3–9分。分数越高，表示这方面的表现越突出。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "留意打鼾、喘气或呼吸停顿出现的情形。若反复出现，可带着观察记录咨询儿科医生。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "daytime",
+            "scoreLabel": "白天困倦",
+            "headline": "白天困倦",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一栏汇总与白天困倦有关的6项观察，范围为6–18分。分数越高，表示这方面的表现越突出。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想孩子是只在安静活动时犯困，还是在原本活跃的时候也会突然睡着。"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "本研究重建版用连续原始分描述一次家长观察。正式中文版的临床分界没有移植到本版。",
+          "若持续发现孩子睡眠中有呼吸暂停、喘不过气等表现，可向儿科医生描述具体情况。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "PARENT_REPORT",
+          "audience": "parent",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

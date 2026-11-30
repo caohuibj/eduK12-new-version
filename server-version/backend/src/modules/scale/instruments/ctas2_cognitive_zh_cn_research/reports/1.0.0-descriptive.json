@@ -1,0 +1,108 @@
+{
+  "toolKey": "ctas2_cognitive_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-descriptive",
+  "report": {
+    "reportVersion": "1.0.0-descriptive",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "primaryScoreKeys": [
+      "cognitive_test_anxiety"
+    ],
+    "scoreOrder": [
+      "cognitive_test_anxiety"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "cognitive_test_anxiety",
+        "headline": "认知测验焦虑原始总分（24–96）",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份问卷汇总了备考、作答和考试结束时与担忧、记忆和自我判断有关的感受。得分越高，表示本次自评报告的认知测验焦虑体验越突出。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "试着回想一次考试的三个时点。担心主要发生在复习时、刚拿到试卷时，还是交卷以后？记录具体情境，便于与信任的同学或专业人员讨论。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "24 题各计 1–4 分，答全后求总分。该简中工作译本保留原题序，英语大学生分档未转用。",
+      "适用于成年大学生研究，分数描述自评的考试体验。具体结果不得用于诊断、升学或能力推断。"
+    ],
+    "disclaimer": "这是描述性研究报告。结果需要结合实际情境，不作诊断、人群排名或高风险决策。",
+    "artworkKey": "ctas2_cognitive_zh_cn_research/1.0.0/1.0.0-descriptive"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "template": {
+    "title": "认知测验焦虑量表 · CTAS-2 成人大学生24题（简中研究稿）",
+    "artworkKey": "ctas2_cognitive_zh_cn_research/1.0.0/1.0.0-descriptive",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "cognitive_test_anxiety",
+        "label": "认知测验焦虑原始总分（24–96）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这份问卷汇总了备考、作答和考试结束时与担忧、记忆和自我判断有关的感受。得分越高，表示本次自评报告的认知测验焦虑体验越突出。"
+      },
+      {
+        "type": "TEXT",
+        "text": "试着回想一次考试的三个时点。担心主要发生在复习时、刚拿到试卷时，还是交卷以后？记录具体情境，便于与信任的同学或专业人员讨论。"
+      }
+    ],
+    "limitations": [
+      "24 题各计 1–4 分，答全后求总分。该简中工作译本保留原题序，英语大学生分档未转用。",
+      "适用于成年大学生研究，分数描述自评的考试体验。具体结果不得用于诊断、升学或能力推断。"
+    ],
+    "disclaimer": "这是描述性研究报告。结果需要结合实际情境，不作诊断、人群排名或高风险决策。"
+  }
+}

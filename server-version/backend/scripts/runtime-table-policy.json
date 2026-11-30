@@ -73,6 +73,8 @@
     "classrooms": "RUNTIME_RW",
     "cognitive_access_tokens": "RUNTIME_RW",
     "cognitive_assignments": "RUNTIME_RW",
+    "cognitive_fluency_reviews": "RUNTIME_RW",
+    "cognitive_motor_visit_clocks": "RUNTIME_RW",
     "cognitive_raw_submissions": "RUNTIME_RW",
     "cognitive_sessions": "RUNTIME_RW",
     "cognitive_test_configs": "RUNTIME_RW",

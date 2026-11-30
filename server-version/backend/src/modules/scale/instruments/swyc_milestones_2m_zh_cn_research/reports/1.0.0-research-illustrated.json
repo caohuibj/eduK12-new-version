@@ -1,0 +1,80 @@
+{
+  "toolKey": "swyc_milestones_2m_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "2月龄：孩子最近学会了什么",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "swyc_milestones_2m_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "milestones"
+    ],
+    "scoreOrder": [
+      "milestones"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "milestones",
+        "scoreLabel": "发展里程碑总分",
+        "headline": "发展里程碑总分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "10项合计0–20分，分数越高表示观察到的技能越多。原作者尚未为该月龄题本建立总分界值。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "早产且未满24个月时，请先按原工具的早产校正规则确认适用月龄，再选择题本。",
+      "不同年龄题本的总分不可直接相减。本表没有作者界值。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

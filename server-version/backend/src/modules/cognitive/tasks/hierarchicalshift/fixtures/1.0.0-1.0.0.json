@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "hierarchicalshift",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent BigInt schedule and recursive Euler traversal. Four transitions per level pair. Correct-button repetitions add 25 ms to both comparison conditions; global switching subtracts 30 ms and local switching adds 80 ms.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 17,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "manual-transition-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "b0t0-1-0",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1176,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 475,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "itemId": "b0t1-1-0",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1176,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 475,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "itemId": "b0t2-3-0",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1306,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 605,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "itemId": "b0t3-0-1",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1121,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 420,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "itemId": "b0t4-1-1",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1151,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 450,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "itemId": "b0t5-2-1",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1281,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 580,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "itemId": "b0t6-0-0",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1146,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 445,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "itemId": "b0t7-0-1",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1176,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 475,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "itemId": "b0t8-3-0",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1281,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 580,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "itemId": "b0t9-3-1",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1226,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 525,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 10,
+            "payload": {
+              "itemId": "b0t10-1-1",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1146,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 445,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 11,
+            "payload": {
+              "itemId": "b0t11-0-0",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1151,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 450,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 12,
+            "payload": {
+              "itemId": "b0t12-2-1",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1306,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 605,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 13,
+            "payload": {
+              "itemId": "b0t13-2-0",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1226,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 525,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 14,
+            "payload": {
+              "itemId": "b0t14-3-0",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1201,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 500,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 15,
+            "payload": {
+              "itemId": "b0t15-2-1",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1201,
+              "choice": 0,
+              "input": "keyboard",
+              "rtMs": 500,
+              "premature": false,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 16,
+            "payload": {
+              "itemId": "b0t16-1-0",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1121,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 420,
+              "premature": false,
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "toGlobalCostMs": -30,
+          "toLocalCostMs": 80,
+          "priorExcluded": 0,
+          "interruptions": 0,
+          "early": 0,
+          "timingFailures": 0,
+          "omissions": 0,
+          "globalRepeatAccuracy": 1,
+          "globalRepeatValid": 4,
+          "globalRepeatCorrect": 4,
+          "globalSwitchAccuracy": 1,
+          "globalSwitchValid": 4,
+          "globalSwitchCorrect": 4,
+          "localRepeatAccuracy": 1,
+          "localRepeatValid": 4,
+          "localRepeatCorrect": 4,
+          "localSwitchAccuracy": 1,
+          "localSwitchValid": 4,
+          "localSwitchCorrect": 4
+        },
+        "qualityFlags": {
+          "noUsable": false,
+          "globalCostMissing": false,
+          "localCostMissing": false,
+          "interrupted": false,
+          "previousUnavailable": false,
+          "timingLimited": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 17,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "manual-transition-v1",
+        "trials": []
+      },
+      "expectedError": "缺少冻结种子或正式记录数不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 17,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "manual-transition-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "b0t0-1-0",
+              "cueOnMs": 300,
+              "cueOffMs": 700,
+              "targetOnMs": 700,
+              "targetOffMs": 1176,
+              "choice": 1,
+              "input": "keyboard",
+              "rtMs": 475,
+              "premature": false,
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expectedError": "缺少冻结种子或正式记录数不符"
+    }
+  ]
+}

@@ -1,11 +1,12 @@
 import {mkdtempSync, mkdirSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
-import {join} from 'node:path'
+import {join, resolve} from 'node:path'
 import {afterEach, beforeEach, describe, expect, it} from 'vitest'
 import {checkDeclaredScaleReleases} from '../../modules/scale/declarative/check'
-import {loadDeclaredScaleReleases} from '../../modules/scale/declarative/load'
+import {loadDeclaredScaleAssets, loadDeclaredScaleReleases} from '../../modules/scale/declarative/load'
 import {assertLiveScaleReportArtwork} from '../../modules/scale/declarative/live-artwork'
 import type {AssessmentReferenceSetDefinition} from '../../modules/assessment-reference/reference'
+import {computeDeclaredStandardTrial} from '../../modules/survey/standard-triplet.trial'
 import {sourceParts, type Part} from '../../modules/survey/standard-triplet.model'
 import type {ScaleDefinitionV2} from '../../modules/scale/scale-definition'
 
@@ -119,4 +120,19 @@ describe('Scale content directories', () => {
     expect(() => assertLiveScaleReportArtwork(root, releases)).not.toThrow()
     expect(() => assertLiveScaleReportArtwork('/irrelevant', releases.map(item => ({...item, state: 'WITHDRAWN'})))).not.toThrow()
   })
+})
+
+it.each([
+  ['cats2_self_zh_cn_research', '1.0.0-source-research', '1.0.1-research-illustrated'],
+  ['crafft21_adolescent_zh_cn_research', '1.0.0-source-research', '1.0.0-research-illustrated'],
+  ['esq12_child_zh_cn_research', 'none-v1', '1.0.0-research-illustrated'],
+])('checks research reports using the valid response paths for %s', (key, p, r) => {
+  const root = resolve(__dirname, '../../modules/scale/instruments')
+  expect(checkDeclaredScaleReleases(root, { toolKeys: [key] })).toEqual([])
+  const selected = loadDeclaredScaleAssets(root, [key]).candidates.find(triplet =>
+    triplet.instrumentVersion === '1.0.0'
+      && triplet.parts.PARAMETERS.version === p && triplet.parts.REPORT.version === r,
+  )
+  expect(selected).toBeDefined()
+  expect(() => computeDeclaredStandardTrial(selected!)).toThrow('试运行未产生完整有效分数')
 })

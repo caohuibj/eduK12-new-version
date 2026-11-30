@@ -1,0 +1,818 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "uwes9_2004_zh_cn",
+    "instrumentVersion": "1.1.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "乌特勒支工作投入量表（UWES-9，作者简体中文版）",
+      "abbreviation": "UWES-9",
+      "instrumentFamily": "Utrecht Work Engagement Scale, short Chinese form"
+    },
+    "construct": {
+      "primaryDomain": "ENGAGEMENT",
+      "secondaryDomains": [],
+      "constructDefinition": "观察工作投入的整体频率，以及活力、奉献和专注的表现。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "uwes9"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "18岁及以上在职人员自评。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 9,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "当前或通常的工作体验",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据作者中文短版与手册简体星标题逐项对照，保留0–6档。三维度题序按照短卷，漏答时完整维度仍可计分。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "uwes9_2004_zh_cn-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Schaufeli & Bakker (2004). UWES manual version 1.1, pp. 33, 59; authors’ UWES-9 Chinese form.",
+        "url": "https://www.wilmarschaufeli.nl/publications/Schaufeli/Tests/UWES_CN_9.pdf",
+        "locale": "zh-CN",
+        "territory": "NL",
+        "population": "18岁及以上在职人员自评。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据作者中文短版与手册简体星标题逐项对照，保留0–6档。三维度题序按照短卷，漏答时完整维度仍可计分。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.1.0",
+    "translationSource": "https://www.wilmarschaufeli.nl/publications/Schaufeli/Tests/UWES_CN_9.pdf",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据作者中文短版与手册简体星标题逐项对照，保留0–6档。三维度题序按照短卷，漏答时完整维度仍可计分。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请读一读下面九句话，想想自己在工作中多久会有这样的感受。从来没有过请选择0，曾经有过请选择最贴近频率的选项。",
+    "language": "zh-CN",
+    "version": "1.1.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 0
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 0
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "engagement": 0.0,
+            "vigor": 0.0,
+            "dedication": 0.0,
+            "absorption": 0.0
+          },
+          "totalScoreKeys": [
+            "engagement",
+            "vigor",
+            "dedication",
+            "absorption"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 6
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "engagement": 6.0,
+            "vigor": 6.0,
+            "dedication": 6.0,
+            "absorption": 6.0
+          },
+          "totalScoreKeys": [
+            "engagement",
+            "vigor",
+            "dedication",
+            "absorption"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "engagement": 2.7777777777777777,
+            "vigor": 1.6666666666666667,
+            "dedication": 2.6666666666666665,
+            "absorption": 4.0
+          },
+          "totalScoreKeys": [
+            "engagement",
+            "vigor",
+            "dedication",
+            "absorption"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "engagement": null,
+            "vigor": null,
+            "dedication": 2.6666666666666665,
+            "absorption": 4.0
+          },
+          "totalScoreKeys": [
+            "engagement",
+            "vigor",
+            "dedication",
+            "absorption"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "uwes9_2004_zh_cn",
+        "locale": "zh-CN",
+        "localizationVersion": "1.1.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Utrecht Work Engagement Scale, short Chinese form",
+        "citation": "Schaufeli & Bakker (2004). UWES manual version 1.1, pp. 33, 59; authors’ UWES-9 Chinese form.",
+        "url": "https://www.wilmarschaufeli.nl/publications/Schaufeli/Tests/UWES_CN_9.pdf",
+        "publicationYear": 2004
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "frequency",
+          "options": [
+            {
+              "value": 0,
+              "label": "从来没有",
+              "score": 0
+            },
+            {
+              "value": 1,
+              "label": "几乎没有过（一年几次或更少）",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "很少（一个月一次或更少）",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "有时（一个月几次）",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "经常（一周一次）",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "十分频繁（一周几次）",
+              "score": 5
+            },
+            {
+              "value": 6,
+              "label": "总是（每天）",
+              "score": 6
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "在工作中，我感到自己迸发出能量。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "工作时，我感到自己强大并且充满活力。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "我对工作富有热情。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "工作激发了我的灵感。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "早上一起床，我就想要去工作。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "当工作紧张的时候，我会感到快乐。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "我为自己所从事的工作感到自豪。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "我沉浸于我的工作当中。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "我在工作时会达到忘我的境界。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "frequency",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "engagement",
+            "type": "total",
+            "label": "整体工作投入",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "vigor",
+            "type": "dimension",
+            "label": "活力",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "dedication",
+            "type": "dimension",
+            "label": "奉献",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                }
+              ]
+            }
+          },
+          {
+            "key": "absorption",
+            "type": "dimension",
+            "label": "专注",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "uwes9_2004_zh_cn/1.1.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "engagement"
+        ],
+        "scoreOrder": [
+          "engagement",
+          "vigor",
+          "dedication",
+          "absorption"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "engagement",
+            "scoreLabel": "整体工作投入",
+            "headline": "整体工作投入",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "九题均分0–6，表示在工作中感到活力、奉献和专注的整体频率。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "比较两段工作经历，哪些条件让你更容易投入？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "vigor",
+            "scoreLabel": "活力",
+            "headline": "活力",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "三题均分0–6。分数越高，表示工作时越经常感到有精神、有动力。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想一想上周什么时候最有精神，当时你在做什么？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "dedication",
+            "scoreLabel": "奉献",
+            "headline": "奉献",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "三题均分0–6。分数越高，表示工作时越经常体验热情、灵感与自豪。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "哪一项工作让你觉得自豪，或重新发现了它的意义？"
+              }
+            ]
+          },
+          {
+            "scoreKey": "absorption",
+            "scoreLabel": "专注",
+            "headline": "专注",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "三题均分0–6。分数越高，表示工作时越经常投入其中并沉浸在工作里。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回忆一次工作中忘记时间的经历，当时有哪些条件帮助你专注？"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "正式中文版仍需核对具体行业、人群以及研究用途。",
+          "原始频率均分用于研究描述。请勿单凭得分判断教师工作表现。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "teacher",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

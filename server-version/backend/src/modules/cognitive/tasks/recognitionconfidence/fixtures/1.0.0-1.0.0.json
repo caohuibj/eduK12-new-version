@@ -1,0 +1,628 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "recognitionconfidence",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent display-based synthetic participant, fixed staged trace and hand-specified expected outcomes, separate from the production scorer.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "recognitionconfidence-words-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "recognitionconfidence-audit-1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "study0",
+                  "stimulus": "[\"记住这个词\",\"炉灶\",\"\",[],1600]",
+                  "value": "",
+                  "shown": 100,
+                  "responded": null,
+                  "ended": 1700,
+                  "interrupted": false
+                },
+                {
+                  "id": "study1",
+                  "stimulus": "[\"记住这个词\",\"图钉\",\"\",[],1600]",
+                  "value": "",
+                  "shown": 1720,
+                  "responded": null,
+                  "ended": 3320,
+                  "interrupted": false
+                },
+                {
+                  "id": "study2",
+                  "stimulus": "[\"记住这个词\",\"车轮\",\"\",[],1600]",
+                  "value": "",
+                  "shown": 3340,
+                  "responded": null,
+                  "ended": 4940,
+                  "interrupted": false
+                },
+                {
+                  "id": "study3",
+                  "stimulus": "[\"记住这个词\",\"火炉\",\"\",[],1600]",
+                  "value": "",
+                  "shown": 4960,
+                  "responded": null,
+                  "ended": 6560,
+                  "interrupted": false
+                },
+                {
+                  "id": "study4",
+                  "stimulus": "[\"记住这个词\",\"蝴蝶\",\"\",[],1600]",
+                  "value": "",
+                  "shown": 6580,
+                  "responded": null,
+                  "ended": 8180,
+                  "interrupted": false
+                },
+                {
+                  "id": "study5",
+                  "stimulus": "[\"记住这个词\",\"纸船\",\"\",[],1600]",
+                  "value": "",
+                  "shown": 8200,
+                  "responded": null,
+                  "ended": 9800,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe0",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"炉灶\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 9820,
+                  "responded": 10170,
+                  "ended": 10170,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence0",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "0",
+                  "shown": 10190,
+                  "responded": 10540,
+                  "ended": 10540,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe1",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"铃铛\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 10560,
+                  "responded": 10910,
+                  "ended": 10910,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence1",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 10930,
+                  "responded": 11280,
+                  "ended": 11280,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe2",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"火柴\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 11300,
+                  "responded": 11650,
+                  "ended": 11650,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence2",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 11670,
+                  "responded": 12020,
+                  "ended": 12020,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe3",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"毛衣\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 12040,
+                  "responded": 12390,
+                  "ended": 12390,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence3",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "0",
+                  "shown": 12410,
+                  "responded": 12760,
+                  "ended": 12760,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe4",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"蝴蝶\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 12780,
+                  "responded": 13130,
+                  "ended": 13130,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence4",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 13150,
+                  "responded": 13500,
+                  "ended": 13500,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe5",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"田野\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 13520,
+                  "responded": 13870,
+                  "ended": 13870,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence5",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 13890,
+                  "responded": 14240,
+                  "ended": 14240,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe6",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"砂糖\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 14260,
+                  "responded": 14610,
+                  "ended": 14610,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence6",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "0",
+                  "shown": 14630,
+                  "responded": 14980,
+                  "ended": 14980,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe7",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"图钉\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 15000,
+                  "responded": 15350,
+                  "ended": 15350,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence7",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 15370,
+                  "responded": 15720,
+                  "ended": 15720,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe8",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"纸船\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 15740,
+                  "responded": 16090,
+                  "ended": 16090,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence8",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 16110,
+                  "responded": 16460,
+                  "ended": 16460,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe9",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"车轮\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 16480,
+                  "responded": 16830,
+                  "ended": 16830,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence9",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "0",
+                  "shown": 16850,
+                  "responded": 17200,
+                  "ended": 17200,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe10",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"信封\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 17220,
+                  "responded": 17570,
+                  "ended": 17570,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence10",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 17590,
+                  "responded": 17940,
+                  "ended": 17940,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe11",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"火炉\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 17960,
+                  "responded": 18310,
+                  "ended": 18310,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence11",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 18330,
+                  "responded": 18680,
+                  "ended": 18680,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "judgments": 12,
+          "hits": 4,
+          "falseAlarms": 2,
+          "accuracy": 0.6666666666666666,
+          "correctRated": 8,
+          "errorRated": 4,
+          "missingConfidence": 0,
+          "type2Auc": 1,
+          "validBlocks": 1,
+          "excludedBlocks": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "sparse": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "recognitionconfidence-words-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "recognitionconfidence-audit-1",
+        "trials": []
+      },
+      "expectedError": "区组数、版本或种子不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "recognitionconfidence-words-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "recognitionconfidence-audit-1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "block": 0,
+              "events": [
+                {
+                  "id": "study0",
+                  "stimulus": "[\"记住这个词\",\"炉灶\",\"\",[],1600]",
+                  "value": "",
+                  "shown": 100,
+                  "responded": null,
+                  "ended": 1700,
+                  "interrupted": false
+                },
+                {
+                  "id": "study1",
+                  "stimulus": "[\"记住这个词\",\"图钉\",\"\",[],1600]",
+                  "value": "",
+                  "shown": 1720,
+                  "responded": null,
+                  "ended": 3320,
+                  "interrupted": false
+                },
+                {
+                  "id": "study2",
+                  "stimulus": "[\"记住这个词\",\"车轮\",\"\",[],1600]",
+                  "value": "",
+                  "shown": 3340,
+                  "responded": null,
+                  "ended": 4940,
+                  "interrupted": false
+                },
+                {
+                  "id": "study3",
+                  "stimulus": "[\"记住这个词\",\"火炉\",\"\",[],1600]",
+                  "value": "",
+                  "shown": 4960,
+                  "responded": null,
+                  "ended": 6560,
+                  "interrupted": false
+                },
+                {
+                  "id": "study4",
+                  "stimulus": "[\"记住这个词\",\"蝴蝶\",\"\",[],1600]",
+                  "value": "",
+                  "shown": 6580,
+                  "responded": null,
+                  "ended": 8180,
+                  "interrupted": false
+                },
+                {
+                  "id": "study5",
+                  "stimulus": "[\"记住这个词\",\"纸船\",\"\",[],1600]",
+                  "value": "",
+                  "shown": 8200,
+                  "responded": null,
+                  "ended": 9800,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe0",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"炉灶\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 9820,
+                  "responded": 10170,
+                  "ended": 10170,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence0",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "0",
+                  "shown": 10190,
+                  "responded": 10540,
+                  "ended": 10540,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe1",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"铃铛\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 10560,
+                  "responded": 10910,
+                  "ended": 10910,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence1",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 10930,
+                  "responded": 11280,
+                  "ended": 11280,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe2",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"火柴\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 11300,
+                  "responded": 11650,
+                  "ended": 11650,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence2",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 11670,
+                  "responded": 12020,
+                  "ended": 12020,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe3",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"毛衣\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 12040,
+                  "responded": 12390,
+                  "ended": 12390,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence3",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "0",
+                  "shown": 12410,
+                  "responded": 12760,
+                  "ended": 12760,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe4",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"蝴蝶\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 12780,
+                  "responded": 13130,
+                  "ended": 13130,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence4",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 13150,
+                  "responded": 13500,
+                  "ended": 13500,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe5",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"田野\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 13520,
+                  "responded": 13870,
+                  "ended": 13870,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence5",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 13890,
+                  "responded": 14240,
+                  "ended": 14240,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe6",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"砂糖\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 14260,
+                  "responded": 14610,
+                  "ended": 14610,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence6",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "0",
+                  "shown": 14630,
+                  "responded": 14980,
+                  "ended": 14980,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe7",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"图钉\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 15000,
+                  "responded": 15350,
+                  "ended": 15350,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence7",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 15370,
+                  "responded": 15720,
+                  "ended": 15720,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe8",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"纸船\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 15740,
+                  "responded": 16090,
+                  "ended": 16090,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence8",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 16110,
+                  "responded": 16460,
+                  "ended": 16460,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe9",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"车轮\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 16480,
+                  "responded": 16830,
+                  "ended": 16830,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence9",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "0",
+                  "shown": 16850,
+                  "responded": 17200,
+                  "ended": 17200,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe10",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"信封\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "no",
+                  "shown": 17220,
+                  "responded": 17570,
+                  "ended": 17570,
+                  "interrupted": false
+                },
+                {
+                  "id": "confidence10",
+                  "stimulus": "[\"刚才的判断，你有多大把握？\",\"\",\"\",[[\"0\",\"很没把握\"],[\"1\",\"不太有把握\"],[\"2\",\"比较有把握\"],[\"3\",\"很有把握\"],[\"?\",\"跳过信心判断\"]],0]",
+                  "value": "3",
+                  "shown": 17590,
+                  "responded": 17940,
+                  "ended": 17940,
+                  "interrupted": false
+                },
+                {
+                  "id": "probe11",
+                  "stimulus": "[\"本组学习时见过这个词吗？\",\"火炉\",\"\",[[\"yes\",\"见过\"],[\"no\",\"没见过\"]],0]",
+                  "value": "yes",
+                  "shown": 17960,
+                  "responded": 18310,
+                  "ended": 18310,
+                  "interrupted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "区组尚未完成"
+    }
+  ]
+}

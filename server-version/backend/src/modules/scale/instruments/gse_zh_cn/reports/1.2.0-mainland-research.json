@@ -1,0 +1,108 @@
+{
+  "toolKey": "gse_zh_cn",
+  "contentVersion": "1.2.0",
+  "parameterVersion": "default",
+  "version": "1.2.0-mainland-research",
+  "title": "遇到困难可以怎么办",
+  "report": {
+    "reportVersion": "1.2.0-mainland-research",
+    "artworkKey": "gse_zh_cn/1.2.0/1.2.0-mainland-research",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "primaryScoreKeys": [
+      "general_self_efficacy"
+    ],
+    "scoreOrder": [
+      "general_self_efficacy"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "general_self_efficacy",
+        "scoreLabel": "一般自我效能自评总分（10–40）",
+        "headline": "遇到难题时，你相信自己能想出办法吗？",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这个分数来自十道题的回答。分数越高，表示你在这次填写时越相信自己可以想办法应对困难或变化。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "想起一件卡住的小事，先列出两种应对方式，再选一个现在最容易试的。也可以先请别人帮忙想。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这十题了解你对自己应对困难的看法。",
+      "只有十题都回答才算总分。报告没有常模或能力等级。",
+      "本项目以作者资料库收录的 Zhang 与 Schwarzer 中文版为底本，按大陆学生日常用语调整题目、选项和指导语。新的用词仍需目标学生认知访谈和跨版本等值性验证。"
+    ],
+    "disclaimer": "相信自己与眼前做成一件事是两种体验。可以给自己时间试一试，也可向信任的人寻求支持。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-mainland-research",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "template": {
+    "title": "遇到困难可以怎么办",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "general_self_efficacy",
+        "label": "一般自我效能自评总分（10–40）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这个分数来自十道题的回答。分数越高，表示你在这次填写时越相信自己可以想办法应对困难或变化。"
+      }
+    ],
+    "limitations": [
+      "这十题了解你对自己应对困难的看法。",
+      "只有十题都回答才算总分。报告没有常模或能力等级。",
+      "本项目以作者资料库收录的 Zhang 与 Schwarzer 中文版为底本，按大陆学生日常用语调整题目、选项和指导语。新的用词仍需目标学生认知访谈和跨版本等值性验证。"
+    ],
+    "disclaimer": "相信自己与眼前做成一件事是两种体验。可以给自己时间试一试，也可向信任的人寻求支持。",
+    "artworkKey": "gse_zh_cn/1.2.0/1.2.0-mainland-research"
+  }
+}

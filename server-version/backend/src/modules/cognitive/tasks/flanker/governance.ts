@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
     testType: 'flanker',
+    taxonomy: {
+      label: "侧翼箭头干扰",
+      primary: "07.03",
+      secondary: ["03.03"],
+      aliases: ["Flanker", "侧翼干扰", "侧翼任务", "箭头干扰"],
+      rationale: "判断中央箭头并忽略两侧箭头，比较一致与冲突条件下的反应。",
+      metrics: ["flankerEffectMs", "incongruentAccuracy"],
+      reviewedVersions: {
+        "1.0.0/1.0.0": null,
+      },
+    },
     educationalPurpose: '忽略两边箭头的干扰，只判断中间箭头的方向。',
     plainAbilityHint: '干扰中的方向判断',
     interactionFamily: 'button_choice',

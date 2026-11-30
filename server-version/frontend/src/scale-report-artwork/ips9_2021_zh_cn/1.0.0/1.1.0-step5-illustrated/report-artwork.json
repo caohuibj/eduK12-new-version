@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "ips9_2021_zh_cn/1.0.0/1.1.0-step5-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "width": 960,
+    "height": 570,
+    "alt": "本想开始，却推迟了。回想一次具体的推迟；当时原本打算做什么；什么帮助你重新开始。"
+  },
+  "bands": []
+}

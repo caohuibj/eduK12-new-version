@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "hanziwordreading",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic teacher ratings manually enumerated. 2 first-correct, 1 spontaneous correction, 1 tone error, 1 explicit nonresponse, 1 uncertain: 3/5. All uncertain has no denominator. Seeded sequence reproduced independently in Python.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "gradeBand": "g1-2",
+          "form": "A",
+          "bankVersion": "mandarin-oral-word-identification-r1",
+          "profile": "experience",
+          "totalTrials": 6,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "oral-fixed-hand-graded",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "phase": "test",
+              "itemId": "g1-2A07",
+              "gradeBand": "g1-2",
+              "form": "A",
+              "bankVersion": "mandarin-oral-word-identification-r1",
+              "outcome": "correct",
+              "acceptedReading": 0,
+              "errorKind": null,
+              "background": {
+                "mandarinExposure": "regular",
+                "priorForm": "first"
+              }
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "phase": "test",
+              "itemId": "g1-2A04",
+              "gradeBand": "g1-2",
+              "form": "A",
+              "bankVersion": "mandarin-oral-word-identification-r1",
+              "outcome": "self_corrected",
+              "acceptedReading": 0,
+              "errorKind": null,
+              "background": {
+                "mandarinExposure": "regular",
+                "priorForm": "first"
+              }
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "phase": "test",
+              "itemId": "g1-2A09",
+              "gradeBand": "g1-2",
+              "form": "A",
+              "bankVersion": "mandarin-oral-word-identification-r1",
+              "outcome": "error",
+              "acceptedReading": null,
+              "errorKind": "tone",
+              "background": {
+                "mandarinExposure": "regular",
+                "priorForm": "first"
+              }
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "phase": "test",
+              "itemId": "g1-2A12",
+              "gradeBand": "g1-2",
+              "form": "A",
+              "bankVersion": "mandarin-oral-word-identification-r1",
+              "outcome": "no_response",
+              "acceptedReading": null,
+              "errorKind": null,
+              "background": {
+                "mandarinExposure": "regular",
+                "priorForm": "first"
+              }
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "phase": "test",
+              "itemId": "g1-2A06",
+              "gradeBand": "g1-2",
+              "form": "A",
+              "bankVersion": "mandarin-oral-word-identification-r1",
+              "outcome": "uncertain",
+              "acceptedReading": null,
+              "errorKind": null,
+              "background": {
+                "mandarinExposure": "regular",
+                "priorForm": "first"
+              }
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "phase": "test",
+              "itemId": "g1-2A03",
+              "gradeBand": "g1-2",
+              "form": "A",
+              "bankVersion": "mandarin-oral-word-identification-r1",
+              "outcome": "correct",
+              "acceptedReading": 0,
+              "errorKind": null,
+              "background": {
+                "mandarinExposure": "regular",
+                "priorForm": "first"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "acceptedRate": 0.6,
+          "acceptedCount": 3,
+          "firstCorrectCount": 2,
+          "selfCorrectedCount": 1,
+          "errorCount": 1,
+          "noResponseCount": 1,
+          "uncertainCount": 1,
+          "countableCount": 5,
+          "characterCorrect": 2,
+          "characterDenominator": 2,
+          "wordCorrect": 1,
+          "wordDenominator": 3
+        },
+        "qualityFlags": {
+          "noOralResponses": false,
+          "uncertainRatings": true,
+          "previouslyExposed": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "gradeBand": "g1-2",
+          "form": "A",
+          "bankVersion": "mandarin-oral-word-identification-r1",
+          "profile": "experience",
+          "totalTrials": 6,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "oral-fixed-hand-graded",
+        "trials": []
+      },
+      "expectedError": "认读需要全部 6 张正式字卡的现场记录"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "gradeBand": "g1-2",
+          "form": "A",
+          "bankVersion": "mandarin-oral-word-identification-r1",
+          "profile": "experience",
+          "totalTrials": 6,
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "oral-fixed-hand-graded",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "phase": "test",
+              "itemId": "g1-2A07",
+              "gradeBand": "g1-2",
+              "form": "A",
+              "bankVersion": "mandarin-oral-word-identification-r1",
+              "outcome": "uncertain",
+              "acceptedReading": null,
+              "errorKind": null,
+              "background": {
+                "mandarinExposure": "regular",
+                "priorForm": "first"
+              }
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "phase": "test",
+              "itemId": "g1-2A04",
+              "gradeBand": "g1-2",
+              "form": "A",
+              "bankVersion": "mandarin-oral-word-identification-r1",
+              "outcome": "uncertain",
+              "acceptedReading": null,
+              "errorKind": null,
+              "background": {
+                "mandarinExposure": "regular",
+                "priorForm": "first"
+              }
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "phase": "test",
+              "itemId": "g1-2A09",
+              "gradeBand": "g1-2",
+              "form": "A",
+              "bankVersion": "mandarin-oral-word-identification-r1",
+              "outcome": "uncertain",
+              "acceptedReading": null,
+              "errorKind": null,
+              "background": {
+                "mandarinExposure": "regular",
+                "priorForm": "first"
+              }
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "phase": "test",
+              "itemId": "g1-2A12",
+              "gradeBand": "g1-2",
+              "form": "A",
+              "bankVersion": "mandarin-oral-word-identification-r1",
+              "outcome": "uncertain",
+              "acceptedReading": null,
+              "errorKind": null,
+              "background": {
+                "mandarinExposure": "regular",
+                "priorForm": "first"
+              }
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "phase": "test",
+              "itemId": "g1-2A06",
+              "gradeBand": "g1-2",
+              "form": "A",
+              "bankVersion": "mandarin-oral-word-identification-r1",
+              "outcome": "uncertain",
+              "acceptedReading": null,
+              "errorKind": null,
+              "background": {
+                "mandarinExposure": "regular",
+                "priorForm": "first"
+              }
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "phase": "test",
+              "itemId": "g1-2A03",
+              "gradeBand": "g1-2",
+              "form": "A",
+              "bankVersion": "mandarin-oral-word-identification-r1",
+              "outcome": "uncertain",
+              "acceptedReading": null,
+              "errorKind": null,
+              "background": {
+                "mandarinExposure": "regular",
+                "priorForm": "first"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "acceptedRate": null,
+          "acceptedCount": 0,
+          "firstCorrectCount": 0,
+          "selfCorrectedCount": 0,
+          "errorCount": 0,
+          "noResponseCount": 0,
+          "uncertainCount": 6,
+          "countableCount": 0,
+          "characterCorrect": 0,
+          "characterDenominator": 0,
+          "wordCorrect": 0,
+          "wordDenominator": 0
+        },
+        "qualityFlags": {
+          "noOralResponses": true,
+          "uncertainRatings": true,
+          "previouslyExposed": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "toolKey": "srq_a32_en",
+  "contentVersion": "1.0.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.0.0-no-reference",
+  "referencePolicy": {
+    "type": "none"
+  },
+  "references": []
+}

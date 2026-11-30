@@ -1,0 +1,91 @@
+{
+  "toolKey": "ipip_emotion_based_decision9_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "情绪怎样参与决定",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "ipip_emotion_based_decision9"
+    ],
+    "scoreOrder": [
+      "ipip_emotion_based_decision9"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "ipip_emotion_based_decision9",
+        "headline": "做选择时，让感受与事实都被说清楚",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "可以带走的一点：听见自己的感受，也给事实一次核对的机会。\n\n这九题关注做决定时，相较于逻辑推理与事实，你通常多大程度依赖感受或灵感。统一方向后总分范围9–45；数值越大，表示整体更认可相对依赖感受的描述。它不是决策水平的考试，也不能说明你一定冲动，或用了某种方式就一定会选得对。\n\n例如，面对一个聚会邀请，你心里不太想去，同时也担心拒绝会影响关系。感受可以告诉你当下的偏好；聚会时间、是否必须参加、对方实际说了什么，则需要另外核实。感受与事实可能一致，也可能指向不同方向。\n\n如果你习惯从感受出发，可以保留这条信息并补上关键事实；若你习惯列理由，也可以看看自己的真实意愿是否被漏掉。下面的例子不是系统已从总分判断你该换一种决策方式。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "把三件事分别写清：我有什么感受或偏好、已经确认哪些事实、哪些只是自己的预测。例如“担心对方不高兴”和“对方说必须参加”不是同一条信息。"
+          },
+          {
+            "category": "strategy",
+            "text": "核实一个最影响选择的未知条件：先问清时间、要求或可选范围，不用一遍遍猜测代替信息，也不要求把所有感受都消掉。"
+          },
+          {
+            "category": "strategy",
+            "text": "给非紧急选择留一个回看点：信息更清楚后，再看看原来的偏好和理由是否仍适用。目标是理解这个选择，不是把自己练成只凭感觉或只凭逻辑的人。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这份中文版本还在研究完善，没有可用的人群分档或排名；偏好不等于决策质量。九题需答完整才计算，漏答不是0分。"
+    ],
+    "disclaimer": "仅供成人研究和描述性自我了解，不用于心理诊断、能力鉴定或高风险决策。",
+    "artworkKey": "ipip_emotion_based_decision9_zh_cn_research/1.0.1/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

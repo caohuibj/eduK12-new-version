@@ -1,0 +1,231 @@
+{
+  "toolKey": "wihic56_actual_zh_cn_lower_secondary_student",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-student-illustrated",
+  "title": "在这门课里，我经历了什么？",
+  "report": {
+    "reportVersion": "1.0.0-student-illustrated",
+    "primaryScoreKeys": [
+      "student_cohesiveness",
+      "teacher_support",
+      "involvement",
+      "investigation",
+      "task_orientation",
+      "cooperation",
+      "equity"
+    ],
+    "scoreOrder": [
+      "student_cohesiveness",
+      "teacher_support",
+      "involvement",
+      "investigation",
+      "task_orientation",
+      "cooperation",
+      "equity"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "student_cohesiveness",
+        "headline": "熟悉感从一次小互助开始",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "一次小组活动里，有人第一次主动把笔记借给你。下次遇到难题，你也问了一句“要不要一起看看？”班里的熟悉感、友好和互助，常常就是这样一点点长出来的。\n\n这组回答记录了你在这门课里与同学熟悉、友好相处、一起做事及相互帮忙的经历。有些人和少数同学慢慢熟悉，有些人在更多活动中容易找到伙伴。参与机会也会随着座位、活动和分组安排改变。\n\n借一张笔记、一起检查一个答案，都能给还不熟的同学一个自然的接触机会。座位、活动类型和分组都可能改变这种感觉。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "挑一个低压力的小合作，例如课前交换一个问题，或课后邀请同桌一起对一题答案。留意哪种互动最容易继续。"
+          },
+          {
+            "category": "support",
+            "text": "若你经常找不到可以合作或求助的同学，可以把遇到的具体情况告诉一位可信任的老师，请他帮你找到更容易加入的活动。"
+          }
+        ],
+        "scoreLabel": "同学凝聚（1–5 平均）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "teacher_support",
+        "headline": "说清卡在哪里，才容易得到帮助",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "有时老师走到桌边问一句“你做到哪一步了？”，学生才把自己卡住的地方讲清楚。一次能继续做下去的对话，可能比一句笼统的“再想想”更有帮助。\n\n这组回答关注你是否经常从这门课的老师那里感受到关心、交流与帮助。有人容易在全班讨论时获得支持，也有人更适合用课后交流、纸条或作业反馈说清需要。\n\n同一句“不会做”，背后可能是看不懂要求，也可能是不知道手里哪条线索能用。一个具体问题通常更容易得到具体帮助。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "向老师求助时，试着说出已做的一步、卡住的一处和想核对的一件事。你也可以用便条或课后对话表达。"
+          },
+          {
+            "category": "support",
+            "text": "如果有一段时间难以开口或得不到需要的帮助，可以找一位可信任的成年人，一起商量可行的求助途径。"
+          }
+        ],
+        "scoreLabel": "教师支持（1–5 平均）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "involvement",
+        "headline": "找到自己愿意进入讨论的方式",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "课堂讨论里，有人马上举手，有人先写两笔，等同桌问起来才把理由讲清楚。当课堂能接住这些不同的表达方式，更多想法才有机会进入讨论。\n\n这组回答描述自己在这门课里提问、表达、被问到和交流解题思路的机会。发言和讨论的多少，也受活动方式、准备时间及老师同学是否给予回应影响。\n\n有的人先讲，有的人需要动笔，还有的人等同桌问一句才说清理由。有机会选方式，可以让不同想法都留在课堂里。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "如果开口有点难，可以先在纸上写一个问题，课上跟同桌说，或在下课前写一句交给老师。"
+          },
+          {
+            "category": "support",
+            "text": "如果你很想加入讨论，可以把什么时候最难开口告诉一位可信任的老师，请老师和你一起找机会。"
+          }
+        ],
+        "scoreLabel": "课堂参与（1–5 平均）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "investigation",
+        "headline": "有了依据，观点才能一起讨论",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "两个人对图里的趋势有不同看法。把横轴纵轴说清楚，再找一个实际点来对照，争论就有了可以一起检查的依据。探究往往从这样的一小步开始。\n\n这组回答关注这门课是否常给你机会提出问题、检查证据、解释图表和动手验证。课堂主题和任务安排会影响这些机会的多少。\n\n看到图里两个人的结论不一样，可以回到同一条数据或同一次观察。能指出一条证据，会让想法更容易被别人理解。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "这周遇到一个要验证的说法，先写“什么能让我改变看法”，再和同伴决定可以查哪一个数据或做哪一次观察。"
+          },
+          {
+            "category": "support",
+            "text": "如果需要材料或不知道可以怎么查，先和同伴或老师讨论一条在现有条件下可行的验证办法。"
+          }
+        ],
+        "scoreLabel": "探究活动（1–5 平均）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "task_orientation",
+        "headline": "从认得出的第一步开始",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "翻开作业页面时，全部要求混在一起，容易不知道从哪开始。给自己写下“先读一遍材料，再圈出题目要求”这样的第一步，任务就变得更容易着手。\n\n这组回答关注你在这门课里是否常知道目标和任务量，能否做好准备、集中注意并按计划完成。遇到陌生内容或要求不清时，感受也会变化。\n\n清楚自己该做到哪里，开始就会容易一点。有时困难来自题目的要求太多，也可能来自活动时间不够。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "把近期一个任务分成“先做、再做、交前检查”三步，如果仍不确定，给老师看你写下的第一步并请对方确认。"
+          },
+          {
+            "category": "support",
+            "text": "如果经常不清楚要求，带一个具体例子向老师确认第一步和提交前要检查的地方。"
+          }
+        ],
+        "scoreLabel": "任务导向（1–5 平均）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "cooperation",
+        "headline": "分工以后，记得把想法拼起来",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "小组里一个人查资料、一个人画图、另一个人想到了反例。等每个人都说清楚自己的发现，作品就有机会融合不同的思路。\n\n这组回答描述你在作业、课堂活动和项目里与同学一起做事、分享资源、互相学习的经历。分到一组只是开始，大家能否一起解决问题，还受任务设计和角色安排影响。\n\n小组中有人的草图、有人的观察和别人的反例。互相说一遍各自为什么这样做，作品才更容易把几个人的发现连起来。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "下次小组活动留一分钟，请每个人说一句自己的发现和一句仍想问的问题，然后再决定怎样合到一起。"
+          },
+          {
+            "category": "support",
+            "text": "如果分工容易落在一两个人身上，可以请老师帮助换一种分配角色或交流的方式。"
+          }
+        ],
+        "scoreLabel": "同伴合作（1–5 平均）",
+        "provisional": true
+      },
+      {
+        "scoreKey": "equity",
+        "headline": "看看身边有哪些发言机会",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "有人很快喊出答案时，其他人还在想。后来老师留了一小段时间给大家写下想法，再邀请不同位置的同学说一说。一个安排的改变，能让更多人有机会被听见。\n\n这组回答描述你感觉自己在这门课上获得的提问、答题、帮助和鼓励的机会，与其他同学是否相当。反复遇到类似情形值得和可信任的成年人谈一谈。\n\n当课堂留出一点等候时间，原来还在想的同学也可能愿意说一说。你能从老师怎样邀请、回应和支持人来观察课堂里的公平机会。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "挑一个让你感觉被听见或没来得及表达的场景，记下谁做了什么。需要帮助时，带着这一个例子找可信任的老师。"
+          },
+          {
+            "category": "support",
+            "text": "如果你反复觉得没有机会被听见，可以选择一位在校可信任的成年人，私下说一个例子或写下来。不需要独自想办法解决。"
+          }
+        ],
+        "scoreLabel": "课堂公平（1–5 平均）",
+        "provisional": true
+      }
+    ],
+    "limitations": [
+      "七组分数各由八题计算。每组答全才有平均分，范围是 1 到 5。较高表示你在这门课中更常遇到这组题目描述的情况。",
+      "七组分数分别读，没有总分、常模或分档。请结合这门课的典型经历来理解。分数只供个人回顾。",
+      "简体中文译稿的试用范围为 12 至 15 岁、七至九年级学生本人。该范围由项目设定。译校、理解访谈和本地效度验证尚待完成。",
+      "本译稿使用 Fraser 2023 附录 A 的 56 项实际课堂版。中国学生 52 项修订版另有题本与计分证据。",
+      "© Barry J. Fraser 2023。原题及五级频率选项来自论文附录 A 表 A1（第 7–8 页）。采用 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。来源：https://doi.org/10.3390/educsci13030257。项目改动包括简体中文直译、数字施测指导语、需答全各维八题的均分规则和学生反馈。"
+    ],
+    "disclaimer": "记录你在这门课的实际经历。遇到困扰时，可以向信任的成年人求助。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "wihic56_actual_zh_cn_lower_secondary_student/1.0.0/1.0.0-student-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-student-illustrated",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

@@ -92,6 +92,7 @@ describe('catalog single-source-of-truth boundaries', () => {
   it('catalog entries carry only catalog-owned metadata (no second domain/metric/publication/reference truth)', () => {
     const allowedKeys = new Set([
       'testType',
+      'taxonomy', // Directory classification used for finding tools.
       'educationalPurpose',
       'plainAbilityHint',
       'interactionFamily',
@@ -185,6 +186,26 @@ describe('catalog single-source-of-truth boundaries', () => {
       if (file === path.join(SRC_DIR, 'src/modules/measurement-content/cognitive.ts')) {
         expect(fs.readFileSync(file, 'utf8').match(/from\s+['"][^'"]*cognitive\/library[^'"]*/g))
           .toEqual(["from '../cognitive/library/product-readiness"]); return false
+      }
+      // The offline documentation exporter reads classification labels and mappings.
+      if (file === path.join(SRC_DIR, 'src/scripts/export-cognitive-taxonomy.ts')) {
+        const content = fs.readFileSync(file, 'utf8')
+        expect(content.match(/from\s+['"][^'"]*cognitive\/library[^'"]*['"]/g)?.sort()).toEqual([
+          "from '../modules/cognitive/library/native-taxonomy'",
+          "from '../modules/cognitive/library/taxonomy'",
+        ])
+        return false
+      }
+      // Authorization search reads the reviewed discovery facets only; issuance, scoring
+      // and report-evidence paths still pass through the general import guard below.
+      if (file === path.join(SRC_DIR, 'src/modules/tool-licensing/taxonomy-directory.ts')) {
+        const content = fs.readFileSync(file, 'utf8')
+        expect(content.match(/from\s+['"][^'"]*cognitive\/library[^'"]*['"]/g)?.sort()).toEqual([
+          "from '../cognitive/library/native-taxonomy'",
+          "from '../cognitive/library/non-native-taxonomy'",
+          "from '../cognitive/library/taxonomy'",
+        ])
+        return false
       }
       // Discovery is a read-only catalog consumer, not a runtime/scorer/hash path.
       // Admit only this exact metadata derivation import, never the whole Survey tree.

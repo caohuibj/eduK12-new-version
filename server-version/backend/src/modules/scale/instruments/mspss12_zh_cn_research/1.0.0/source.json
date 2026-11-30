@@ -1,0 +1,1049 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "mspss12_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 2,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "多维感知社会支持量表（MSPSS-12，简体中文研究试测版）",
+      "abbreviation": "MSPSS-12",
+      "instrumentFamily": "Multidimensional Scale of Perceived Social Support"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "本人感受到的家庭、朋友及一位对自己重要的人提供的支持。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "perceived_social_support",
+        "student_self_report",
+        "research",
+        "working_translation",
+        "non_diagnostic"
+      ]
+    },
+    "population": {
+      "populationNotes": "暂定义为满12岁、未满19岁且7–12年级学生本人进行受控试测。该年龄/学段是项目试测范围，参照已发表青少年证据，不构成本简体译稿验证。应具备符合年龄的简体中文理解能力。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL",
+      "minAge": 12,
+      "maxAge": 18,
+      "gradeRange": {
+        "minGrade": 7,
+        "maxGrade": 12
+      }
+    },
+    "administration": {
+      "itemCount": 12,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "DIGITAL_SUPERVISED"
+      ],
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保留作者英文原表12个题位、顺序和逐级同意度；题文及指导语采用本站简体工作译稿。",
+        "本人逐项作答；未配置虚拟题、随机选项或反向题。"
+      ],
+      "timeFrame": "作者题本未指定回顾期"
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "原工具有大学生、青少年证据。当前独立简体翻译待人工译审、认知访谈和本地验证；平台施测及再分发许可另核。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "mspss-original-1988",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "英语大学生，原量表开发",
+        "locale": "en",
+        "territory": "US",
+        "rating": "SUFFICIENT",
+        "citation": "Zimet GD, Dahlem NW, Zimet SG, Farley GK. The Multidimensional Scale of Perceived Social Support. Journal of Personality Assessment. 1988;52(1):30–41. doi:10.1207/s15327752jpa5201_2.",
+        "doi": "10.1207/s15327752jpa5201_2",
+        "studyDesign": "量表开发与因素分析"
+      },
+      {
+        "evidenceId": "mspss-hk-adolescent-2020",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "population": "中国香港南亚少数族裔青少年，填写英语版",
+        "territory": "HK",
+        "rating": "MIXED",
+        "citation": "Ma CMS. Measurement Invariance of the Multidimensional Scale of Perceived Social Support Among Chinese and South Asian Ethnic Minority Adolescents in Hong Kong. Frontiers in Psychology. 2020;11:596737.",
+        "doi": "10.3389/fpsyg.2020.596737",
+        "notes": "英语证据限该香港样本。论文另有350名12–18岁华裔青少年填写研究团队中译。该译本不能代表拟用简体题本。",
+        "locale": "en",
+        "studyDesign": "中文版与英文版青少年样本的多组验证性因素分析",
+        "ageRange": "11–18 岁",
+        "sampleSize": 350
+      },
+      {
+        "evidenceId": "mspss-hk-zh-adolescent-2020",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "香港12–18岁华裔青少年，使用研究团队中文译本",
+        "ageRange": "12–18岁",
+        "sampleSize": 350,
+        "locale": "zh-HK",
+        "territory": "HK",
+        "studyDesign": "横断面因子结构及多组测量等值性检验",
+        "rating": "MIXED",
+        "citation": "Ma CMS. Front Psychol. 2020;11:596737.",
+        "url": "https://doi.org/10.3389/fpsyg.2020.596737",
+        "doi": "10.3389/fpsyg.2020.596737",
+        "notes": "香港团队另行中译，三因素结构有初步支持，不可等同于本简体工作译稿。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "平台以Zimet作者官网12题英表独立简体翻译，以作者网站链接的MHPSS中文资料逐项复核语义；未采用第三方题本作标准译本。https://12fab08f-d2d3-ce70-6d1a-9d3fa0d8a67b.filesusr.com/ugd/5119f9_2f88fadcd382463daf5821e8af94a865.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "reviewStatus": "PENDING",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "notes": "保留同一题位、量尺强度和计分。独立简体内部工作译稿，未经作者、中文心理测量专家确认，不主张与已发表中译或地区版本等值。中文参照：https://app.mhpss.net/resource/simplified-chinese-version-multidimensional-scale-of-perceived-social-support-mspss"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "mspss12_zh_cn_research-1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [
+      "birthYearMonth",
+      "gradeLevel"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 144,
+        "maxExclusive": 228
+      },
+      "grades": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ]
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "mspss12_zh_cn_research-1.0.0",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "text": "请逐句阅读，按你自己的感受为每句话选择一个最符合的选项。",
+    "source": "按作者英文原表说明转换为中文数字施测，保留原题无指定回顾期及7级同意度。https://12fab08f-d2d3-ce70-6d1a-9d3fa0d8a67b.filesusr.com/ugd/5119f9_2f88fadcd382463daf5821e8af94a865.pdf"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "mspss12_zh_cn_research-1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "作者官网可免费使用并要求注明原著，通用函明确研究许可。当前开发、内部预览与合成试算按项目要求执行。面向参与者的第三方平台使用、中文改编和再分发须核实独立授权。",
+      "https://12fab08f-d2d3-ce70-6d1a-9d3fa0d8a67b.filesusr.com/ugd/5119f9_664dc96d5f564c34b441b310c9392446.pdf",
+      "https://app.mhpss.net/resource/simplified-chinese-version-multidimensional-scale-of-perceived-social-support-mspss"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "mspss12",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "SELF",
+      "source": {
+        "title": "Author's English MSPSS 12-item form and scoring instructions",
+        "citation": "Zimet GD, Dahlem NW, Zimet SG, Farley GK. The Multidimensional Scale of Perceived Social Support. Journal of Personality Assessment. 1988;52(1):30–41. doi:10.1207/s15327752jpa5201_2.",
+        "url": "https://12fab08f-d2d3-ce70-6d1a-9d3fa0d8a67b.filesusr.com/ugd/5119f9_2f88fadcd382463daf5821e8af94a865.pdf",
+        "publicationYear": 1988
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "原作者免费研究许可及引用要求可查。简体工作译稿及平台上架、数字施测和再分发权限未核。本地内部测试阶段。https://12fab08f-d2d3-ce70-6d1a-9d3fa0d8a67b.filesusr.com/ugd/5119f9_664dc96d5f564c34b441b310c9392446.pdf"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "mspss12_zh_cn_agreement_1_7",
+          "options": [
+            {
+              "value": "1",
+              "label": "非常强烈地不同意",
+              "score": 1
+            },
+            {
+              "value": "2",
+              "label": "强烈不同意",
+              "score": 2
+            },
+            {
+              "value": "3",
+              "label": "有些不同意",
+              "score": 3
+            },
+            {
+              "value": "4",
+              "label": "不偏向同意或不同意",
+              "score": 4
+            },
+            {
+              "value": "5",
+              "label": "有些同意",
+              "score": 5
+            },
+            {
+              "value": "6",
+              "label": "强烈同意",
+              "score": 6
+            },
+            {
+              "value": "7",
+              "label": "非常强烈地同意",
+              "score": 7
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "MSPSS_01",
+          "content": "需要的时候，有一位对我很重要的人会在我身边。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "mspss12_zh_cn_agreement_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "MSPSS_02",
+          "content": "有一位对我很重要的人，我可以和对方分享开心或难过的事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "mspss12_zh_cn_agreement_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "MSPSS_03",
+          "content": "我的家人真的会尽力帮助我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "mspss12_zh_cn_agreement_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "MSPSS_04",
+          "content": "我能从家人那里得到自己需要的情感帮助和支持。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "mspss12_zh_cn_agreement_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "MSPSS_05",
+          "content": "有一位对我很重要的人，能真正给我安慰。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "mspss12_zh_cn_agreement_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "MSPSS_06",
+          "content": "我的朋友真的会尽力帮助我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "mspss12_zh_cn_agreement_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "MSPSS_07",
+          "content": "事情不顺利的时候，我可以依靠我的朋友。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "mspss12_zh_cn_agreement_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "MSPSS_08",
+          "content": "我可以和家人谈谈自己遇到的问题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "mspss12_zh_cn_agreement_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "MSPSS_09",
+          "content": "我有朋友，可以和他们分享自己开心或难过的事。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "mspss12_zh_cn_agreement_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "MSPSS_10",
+          "content": "我的生活中有一位对我很重要的人关心我的感受。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "mspss12_zh_cn_agreement_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "MSPSS_11",
+          "content": "当我要做决定时，家人愿意帮助我。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "mspss12_zh_cn_agreement_1_7",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "MSPSS_12",
+          "content": "我可以和朋友谈谈自己遇到的问题。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "mspss12_zh_cn_agreement_1_7",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "MSPSS_01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "MSPSS_02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "MSPSS_03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "MSPSS_04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "MSPSS_05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "MSPSS_06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "MSPSS_07",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "MSPSS_08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "MSPSS_09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "MSPSS_10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "MSPSS_11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "MSPSS_12",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "support_total",
+            "type": "total",
+            "label": "整体感受到的支持",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "MSPSS_01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_12",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "family_support",
+            "type": "dimension",
+            "label": "来自家人的支持",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "MSPSS_03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_11",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "friends_support",
+            "type": "dimension",
+            "label": "来自朋友的支持",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "MSPSS_06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_12",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          },
+          {
+            "key": "significant_other_support",
+            "type": "dimension",
+            "label": "来自一位对你重要的人的支持",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "MSPSS_01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "MSPSS_10",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-preview",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN",
+          "qcReview": {
+            "reviewer": "Codex 内容初审",
+            "reviewedAt": "2026-11-29T00:00:00Z",
+            "basis": "原英题与作者转引的中文资料逐题对照；计分按作者说明，文字和配图原创，仅对描述分作解释。此为编辑初审和内部试测稿，尚未做本地效度和专家译审。"
+          }
+        },
+        "primaryScoreKeys": [
+          "support_total"
+        ],
+        "scoreOrder": [
+          "support_total",
+          "family_support",
+          "friends_support",
+          "significant_other_support"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "support_total",
+            "headline": "整体感受到的支持",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "均分1–7。数值越高表示对该来源支持的认同越强。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "family_support",
+            "headline": "来自家人的支持",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "均分1–7。数值越高表示对该来源支持的认同越强。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "friends_support",
+            "headline": "来自朋友的支持",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "均分1–7。数值越高表示对该来源支持的认同越强。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "significant_other_support",
+            "headline": "来自一位对你重要的人的支持",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "均分1–7。数值越高表示对该来源支持的认同越强。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "文字仅供内部核对计分。学生完整图文报告由独立报告组件配置。"
+        ],
+        "disclaimer": "本组合处于内部试测准备，分数不对应常模、等级或诊断。"
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    },
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "minimum",
+        "answers": [
+          {
+            "itemCode": "MSPSS_01",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "MSPSS_02",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "MSPSS_03",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "MSPSS_04",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "MSPSS_05",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "MSPSS_06",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "MSPSS_07",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "MSPSS_08",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "MSPSS_09",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "MSPSS_10",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "MSPSS_11",
+            "responseValue": "1"
+          },
+          {
+            "itemCode": "MSPSS_12",
+            "responseValue": "1"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "support_total": 1,
+            "family_support": 1,
+            "friends_support": 1,
+            "significant_other_support": 1
+          },
+          "totalScoreKeys": [
+            "support_total",
+            "family_support",
+            "friends_support",
+            "significant_other_support"
+          ]
+        }
+      },
+      {
+        "name": "midpoint",
+        "answers": [
+          {
+            "itemCode": "MSPSS_01",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "MSPSS_02",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "MSPSS_03",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "MSPSS_04",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "MSPSS_05",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "MSPSS_06",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "MSPSS_07",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "MSPSS_08",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "MSPSS_09",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "MSPSS_10",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "MSPSS_11",
+            "responseValue": "4"
+          },
+          {
+            "itemCode": "MSPSS_12",
+            "responseValue": "4"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "support_total": 4,
+            "family_support": 4,
+            "friends_support": 4,
+            "significant_other_support": 4
+          },
+          "totalScoreKeys": [
+            "support_total",
+            "family_support",
+            "friends_support",
+            "significant_other_support"
+          ]
+        }
+      },
+      {
+        "name": "maximum",
+        "answers": [
+          {
+            "itemCode": "MSPSS_01",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_02",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_03",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_04",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_05",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_06",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_07",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_08",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_09",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_10",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_11",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_12",
+            "responseValue": "7"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "support_total": 7,
+            "family_support": 7,
+            "friends_support": 7,
+            "significant_other_support": 7
+          },
+          "totalScoreKeys": [
+            "support_total",
+            "family_support",
+            "friends_support",
+            "significant_other_support"
+          ]
+        }
+      },
+      {
+        "name": "mixed_dimensions",
+        "answers": [
+          {
+            "itemCode": "MSPSS_01",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "MSPSS_02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "MSPSS_03",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "MSPSS_04",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "MSPSS_05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "MSPSS_06",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_07",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_08",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "MSPSS_09",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_10",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "MSPSS_11",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "MSPSS_12",
+            "responseValue": "7"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "support_total": 4.666666666666667,
+            "family_support": 2,
+            "friends_support": 7,
+            "significant_other_support": 5
+          },
+          "totalScoreKeys": [
+            "support_total",
+            "family_support",
+            "friends_support",
+            "significant_other_support"
+          ]
+        }
+      },
+      {
+        "name": "missing_family_item",
+        "answers": [
+          {
+            "itemCode": "MSPSS_01",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "MSPSS_02",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "MSPSS_04",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "MSPSS_05",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "MSPSS_06",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_07",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_08",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "MSPSS_09",
+            "responseValue": "7"
+          },
+          {
+            "itemCode": "MSPSS_10",
+            "responseValue": "5"
+          },
+          {
+            "itemCode": "MSPSS_11",
+            "responseValue": "2"
+          },
+          {
+            "itemCode": "MSPSS_12",
+            "responseValue": "7"
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "support_total": null,
+            "family_support": null,
+            "friends_support": 7,
+            "significant_other_support": 5
+          },
+          "totalScoreKeys": [
+            "support_total",
+            "family_support",
+            "friends_support",
+            "significant_other_support"
+          ]
+        }
+      }
+    ]
+  }
+}

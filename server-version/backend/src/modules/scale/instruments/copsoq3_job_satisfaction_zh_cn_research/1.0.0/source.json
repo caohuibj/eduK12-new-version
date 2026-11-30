@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "copsoq3_job_satisfaction_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "工作满意度 · COPSOQ III 国际中版（简中研究稿）",
+      "abbreviation": "COPSOQ-III JS",
+      "instrumentFamily": "Copenhagen Psychosocial Questionnaire III"
+    },
+    "construct": {
+      "primaryDomain": "WELL_BEING",
+      "secondaryDomains": [
+        "ENGAGEMENT"
+      ],
+      "constructDefinition": "在职人员自评对工作前景、整份工作及工资的满意度。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "job_satisfaction",
+        "occupational_wellbeing",
+        "work_prospects",
+        "overall_job_satisfaction",
+        "salary_satisfaction"
+      ]
+    },
+    "population": {
+      "minAge": 18,
+      "populationNotes": "成人在职本人研究，以当前工作为参照。中国医疗联合体长版只能作当地研究背景；国际中版三项的简中工作译稿与教师岗位均待验证。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 3,
+      "estimatedMinutes": 2,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "DIGITAL_SUPERVISED",
+        "PAPER"
+      ],
+      "timeFrame": "以目前的整份工作为参照",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "保留本次简中研究稿的原版题序、响应档位与计分结构。",
+        "此版本用于内部研究试算，译审和拟用权利按确切项目核对。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "SUPPORTED"
+        },
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "经场景和权限核准后仅用于描述性回顾。"
+        },
+        {
+          "use": "PROGRESS_MONITORING",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "重复测量须保留同题本与情境，暂未建立变化阈值。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "copsoq3-burr-2019",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "Employees from Canada, Spain, France, Germany, Sweden and Turkey",
+        "locale": "en",
+        "territory": "DE",
+        "sampleSize": 23361,
+        "studyDesign": "International COPSOQ III middle-version reliability and psychometric evaluation across six countries.",
+        "rating": "SUFFICIENT",
+        "citation": "Burr H, Berthelsen H, Moncada S, et al. (2019). The Third Version of the Copenhagen Psychosocial Questionnaire. Safety and Health at Work, 10(4), 482–503.",
+        "doi": "10.1016/j.shaw.2019.10.002",
+        "url": "https://doi.org/10.1016/j.shaw.2019.10.002",
+        "notes": "Supports the international middle version and its multidimensional occupational psychosocial measurement framework. The study sample spans Canada, Spain, France, Germany, Sweden and Turkey; the single-territory schema field uses DE only as one included study territory and must not be interpreted as Germany-only evidence."
+      },
+      {
+        "evidenceId": "copsoq3-china-huang-2025",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "population": "Workers in a Chinese medical consortium",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "sampleSize": 1054,
+        "studyDesign": "Cross-sectional preliminary validation of the Chinese long version with item analysis, EFA/CFA, reliability and validity assessment.",
+        "rating": "MIXED",
+        "citation": "Huang Y, Zhang M, Wang F, et al. (2025). COPSOQ III in China: Preliminary Validation of an International Instrument to Measure Psychosocial Work Factors. Healthcare, 13(7), 825.",
+        "doi": "10.3390/healthcare13070825",
+        "url": "https://doi.org/10.3390/healthcare13070825",
+        "notes": "S1 含 JS1、JS4、JS5 同一中文词句和选项。论文工作满意度覆盖五题，不验证本文三题的独立适用性或教师人群。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "按国际英文中版保留 JS1、JS4、JS5。中文条目及五档锚逐项对照 Huang 等（2025）中国医疗长版 S1，其共同题引也已核对。中国医疗研究的工作满意度五项证据不能作本三项的独立验证。",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "S1 PDF SHA-256 b9e1d75d678b765739e57e60ef43afc409965ae1b90b72ff3f7968b889ecf822。采用集成到原国际中版题集的内部研究稿，暂无独立同版中文心理测量或教师等值证据。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "copsoq3_job_satisfaction_zh_cn_research-adult-v1",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 216
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "copsoq3_job_satisfaction_zh_cn_research-research-rights-v1",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "translation",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "COPSOQ 网络国际问卷依据 CC BY-NC-ND 4.0 及网络规则，研究内部草稿不作第三方再分发。向网络成员单独核验该中文工作译、抽取三项、第三方数字施测和拟使用范围。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "ADULT_SELF",
+      "source": {
+        "title": "工作满意度 · COPSOQ III 国际中版（简中研究稿）",
+        "citation": "Burr H, Berthelsen H, Moncada S, et al. (2019). The Third Version of the Copenhagen Psychosocial Questionnaire. 简中题文与响应对照 Huang 等（2025）补充表 S1，doi:10.3390/healthcare13070825。",
+        "url": "https://www.copsoq-network.org/licence-guidelines-and-questionnaire",
+        "publicationYear": 2019
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "COPSOQ 网络国际问卷依据 CC BY-NC-ND 4.0 及网络规则，研究内部草稿不作第三方再分发。向网络成员单独核验该中文工作译、抽取三项、第三方数字施测和拟使用范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "copsoq_satisfaction_0_100",
+          "options": [
+            {
+              "value": "very_satisfied",
+              "label": "非常满意",
+              "score": 100
+            },
+            {
+              "value": "satisfied",
+              "label": "满意",
+              "score": 75
+            },
+            {
+              "value": "neither_nor",
+              "label": "中立",
+              "score": 50
+            },
+            {
+              "value": "unsatisfied",
+              "label": "不满意",
+              "score": 25
+            },
+            {
+              "value": "very_unsatisfied",
+              "label": "非常不满意",
+              "score": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "COPSOQ-JS1",
+          "content": "您的工作前景？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "copsoq_satisfaction_0_100",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "COPSOQ-JS4",
+          "content": "将所有因素纳入考虑，您对整个工作满意吗？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "copsoq_satisfaction_0_100",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "COPSOQ-JS5",
+          "content": "您的工资？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "copsoq_satisfaction_0_100",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "COPSOQ-JS1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "COPSOQ-JS4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "COPSOQ-JS5",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "job_satisfaction",
+            "type": "total",
+            "label": "工作满意度（0–100）",
+            "description": "本次分数汇总了对工作前景、整体工作和工资三个方面的满意程度。得分越高，表示本次自评报告的满意度越高。",
+            "direction": "higher_is_better",
+            "canonical": true,
+            "displayPrecision": 1,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "COPSOQ-JS1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "COPSOQ-JS4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "COPSOQ-JS5",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "mean"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "ADULT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        },
+        "primaryScoreKeys": [
+          "job_satisfaction"
+        ],
+        "scoreOrder": [
+          "job_satisfaction"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "job_satisfaction",
+            "headline": "工作满意度（0–100）",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "本次分数汇总了对工作前景、整体工作和工资三个方面的满意程度。得分越高，表示本次自评报告的满意度越高。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "这三个方面可能感受不同。想一想，哪一项你最想继续保持？哪一项值得和同事或主管再谈谈？"
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "按三项的五档映射 100、75、50、25、0 取等权均分，三项答全才出分。0–100 是量表刻度，不是人群百分位。",
+          "当前结果仅为成人在职研究的描述信息，未经验证不与中国医疗长版或其他简中版本合并。"
+        ],
+        "disclaimer": "这是描述性研究报告。结果需要结合实际情境，不作诊断、人群排名或高风险决策。"
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    },
+    "goldenCases": [
+      {
+        "name": "第一档完整作答",
+        "answers": [
+          {
+            "itemCode": "COPSOQ-JS1",
+            "responseValue": "very_satisfied"
+          },
+          {
+            "itemCode": "COPSOQ-JS4",
+            "responseValue": "very_satisfied"
+          },
+          {
+            "itemCode": "COPSOQ-JS5",
+            "responseValue": "very_satisfied"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "job_satisfaction": 100.0
+          },
+          "totalScoreKeys": [
+            "job_satisfaction"
+          ]
+        }
+      },
+      {
+        "name": "最后一档完整作答",
+        "answers": [
+          {
+            "itemCode": "COPSOQ-JS1",
+            "responseValue": "very_unsatisfied"
+          },
+          {
+            "itemCode": "COPSOQ-JS4",
+            "responseValue": "very_unsatisfied"
+          },
+          {
+            "itemCode": "COPSOQ-JS5",
+            "responseValue": "very_unsatisfied"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "job_satisfaction": 0.0
+          },
+          "totalScoreKeys": [
+            "job_satisfaction"
+          ]
+        }
+      },
+      {
+        "name": "混合档位及维度区分",
+        "answers": [
+          {
+            "itemCode": "COPSOQ-JS1",
+            "responseValue": "very_satisfied"
+          },
+          {
+            "itemCode": "COPSOQ-JS4",
+            "responseValue": "satisfied"
+          },
+          {
+            "itemCode": "COPSOQ-JS5",
+            "responseValue": "neither_nor"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "job_satisfaction": 75.0
+          },
+          "totalScoreKeys": [
+            "job_satisfaction"
+          ]
+        }
+      },
+      {
+        "name": "缺少最后一题",
+        "answers": [
+          {
+            "itemCode": "COPSOQ-JS1",
+            "responseValue": "very_satisfied"
+          },
+          {
+            "itemCode": "COPSOQ-JS4",
+            "responseValue": "very_satisfied"
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "job_satisfaction": null
+          },
+          "totalScoreKeys": [
+            "job_satisfaction"
+          ]
+        }
+      }
+    ]
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "copsoq3_job_satisfaction_zh_cn_research-research-data-v1",
+    "audiences": {},
+    "unknownAudience": "DENY"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "对于工作总体而言，您有多满意？请选择下列各方面的满意程度。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "按国际英文中版保留 JS1、JS4、JS5。中文条目及五档锚逐项对照 Huang 等（2025）中国医疗长版 S1，其共同题引也已核对。中国医疗研究的工作满意度五项证据不能作本三项的独立验证。"
+  }
+}

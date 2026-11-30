@@ -6,12 +6,14 @@ import { error, success } from '../../utils/response'
 import { requireRecentAdminKey } from '../admin-permissions/guards'
 import { AdminPermissionError } from '../admin-permissions/service'
 import { toolLicenseDirectoryQuery, toolLicenseId, toolLicenseProductSchema, toolLicenseToolDirectoryQuery } from './contracts'
-import { listCurrentLicenseSet, listLicenseSubjects, listLicenseTools, requireLicenseSubject } from './directory'
+import { getLicenseToolDetails, listLicenseTaxonomy, listCurrentLicenseSet, listLicenseSubjects, listLicenseTools, requireLicenseSubject } from './directory'
 import {
   createToolLicense, editToolLicense, listToolLicenses, readToolLicense, readToolLicenseTerminationImpact, terminateToolLicense,
 } from './management'
 import { createToolLicenseBatch, previewToolLicenseBatch } from './batch'
 import { isExpandedToolLicensingEnabled, isToolLicensingEnabled } from './runtime'
+
+const toolLicenseToolMatchQuery = toolLicenseToolDirectoryQuery.omit({ page: true })
 
 const expandedFamilies = {
   SCHOOL: ['SCALE', 'FORM', 'COGNITIVE', 'SJT', 'BUNDLE'],
@@ -48,8 +50,16 @@ toolLicensesRouter.get('/tools', handler(req => {
   return listLicenseTools(prisma, product, query)
 }))
 toolLicensesRouter.get('/current-tools', handler(req => {
-  const { product } = z.object({ product: toolLicenseProductSchema }).strict().parse(req.query)
-  return listCurrentLicenseSet(prisma, product)
+  const { product, ...query } = toolLicenseToolMatchQuery.parse(req.query)
+  return listCurrentLicenseSet(prisma, product, query)
+}))
+toolLicensesRouter.get('/taxonomy', handler(req => {
+  const { product } = z.object({product:toolLicenseProductSchema}).strict().parse(req.query)
+  return listLicenseTaxonomy(prisma, product)
+}))
+toolLicensesRouter.get('/tool-details', handler(req => {
+  const { product, ...query } = toolLicenseToolMatchQuery.required({key:true}).parse(req.query)
+  return getLicenseToolDetails(prisma, product, query)
 }))
 toolLicensesRouter.get('/', handler(async req => {
   const enforcedProducts = toolLicenseProductSchema.options.filter(isToolLicensingEnabled)

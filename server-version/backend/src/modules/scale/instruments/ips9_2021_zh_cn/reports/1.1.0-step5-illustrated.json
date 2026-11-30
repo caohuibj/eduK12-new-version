@@ -1,0 +1,91 @@
+{
+  "toolKey": "ips9_2021_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "本想开始，却推迟了",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "irrational_procrastination"
+    ],
+    "scoreOrder": [
+      "irrational_procrastination"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "irrational_procrastination",
+        "headline": "把拖延放回一次具体的时间选择",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "可以带走的一点：需要改期，就给自己一个新约定，不必加一个懒惰标签。\n\n这九题关注原本打算行动、也预见拖下去可能不利，却仍推迟的通常体验，以及时间使用和启动习惯。统一方向后总分9–45；数值越大，表示这次整体报告了更多题目所描述的拖延，不是拖延“严重程度”的诊断等级，也不是每次延期都不合理。\n\n例如，准备写作业前先看消息，之后又找了些次要事情，直到时间不够；另一种情况则是身体疲惫、材料未齐或必须处理更紧急的事。表面都叫推后，原因与可调整之处却不同，问卷不能从总分自动分清。\n\n如果你想改变某次没有必要的延后，可以回看原打算与实际发生了什么；若确实需要改期，也可以明确重新安排，而不是只对自己说“等会儿”。下面的选项不是系统已判断你为什么拖延。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "留一条时间线：原本打算开始什么，后来先做了什么，推后产生了哪些影响？区分真实优先事项与只是转移了注意，不急着给自己定性。"
+          },
+          {
+            "category": "strategy",
+            "text": "把“晚点”变成一次明确重约：若仍要做，确定一个可行的开始条件或时段；若条件不允许，先协商要求或期限，而不是重复许下做不到的保证。"
+          },
+          {
+            "category": "environment",
+            "text": "给返回原计划留一个提醒：例如在消息处理完前记下“回来先看哪一页”，并减少一个非必要提示。若反复受困或影响生活，可以讨论更具体的支持，不只靠责备自己。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "源中文证据与当前用途限18–22岁大学生，平台新增说明仍待完善，不提供高低等级或排名。九题需答完整才计算，漏答不是0分。"
+    ],
+    "disclaimer": "供限定年龄大学生回顾日常任务习惯；不能用于诊断、排名或评价个人价值。",
+    "artworkKey": "ips9_2021_zh_cn/1.0.0/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

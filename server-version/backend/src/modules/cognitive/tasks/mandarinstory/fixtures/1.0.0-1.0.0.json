@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "mandarinstory",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Original Mandarin scripts, fixed answer keys and hand-counted A form example; audio interruption counted separately.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 2,
+          "stimulusSetVersion": "mandarin-oral-story-a-b-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "story-golden-3",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "storyId": "A1",
+              "delivery": "complete",
+              "finishedClips": [
+                "A1",
+                "A1-1",
+                "A1-2",
+                "A1-3"
+              ],
+              "answers": [
+                {
+                  "itemId": "A1-1",
+                  "choice": "A"
+                },
+                {
+                  "itemId": "A1-2",
+                  "choice": null
+                },
+                {
+                  "itemId": "A1-3",
+                  "choice": "A"
+                }
+              ]
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "storyId": "A2",
+              "delivery": "complete",
+              "finishedClips": [
+                "A2",
+                "A2-1",
+                "A2-2",
+                "A2-3"
+              ],
+              "answers": [
+                {
+                  "itemId": "A2-1",
+                  "choice": "B"
+                },
+                {
+                  "itemId": "A2-2",
+                  "choice": "C"
+                },
+                {
+                  "itemId": "A2-3",
+                  "choice": "A"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "validStories": 2,
+          "excludedStories": 0,
+          "factPresented": 2,
+          "factAnswered": 2,
+          "factCorrect": 2,
+          "factOmitted": 0,
+          "goalPresented": 2,
+          "goalAnswered": 1,
+          "goalCorrect": 1,
+          "goalOmitted": 1,
+          "causePresented": 2,
+          "causeAnswered": 2,
+          "causeCorrect": 1,
+          "causeOmitted": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 2,
+          "stimulusSetVersion": "mandarin-oral-story-a-b-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "story-golden-3",
+        "trials": []
+      },
+      "expectedError": "故事配置、数量或分配种子不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 2,
+          "stimulusSetVersion": "mandarin-oral-story-a-b-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "story-golden-3",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "storyId": "A1",
+              "delivery": "interrupted",
+              "finishedClips": [],
+              "answers": []
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "storyId": "A2",
+              "delivery": "interrupted",
+              "finishedClips": [],
+              "answers": []
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "validStories": 0,
+          "excludedStories": 2,
+          "factPresented": 0,
+          "factAnswered": 0,
+          "factCorrect": 0,
+          "factOmitted": 0,
+          "goalPresented": 0,
+          "goalAnswered": 0,
+          "goalCorrect": 0,
+          "goalOmitted": 0,
+          "causePresented": 0,
+          "causeAnswered": 0,
+          "causeCorrect": 0,
+          "causeOmitted": 0
+        },
+        "qualityFlags": {
+          "noValid": true,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "name": "missing-audio",
+      "input": {
+        "config": {
+          "totalTrials": 2,
+          "stimulusSetVersion": "mandarin-oral-story-a-b-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "story-golden-3",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "storyId": "A1",
+              "delivery": "complete",
+              "finishedClips": [
+                "A1",
+                "A1-1",
+                "A1-2"
+              ],
+              "answers": [
+                {
+                  "itemId": "A1-1",
+                  "choice": "A"
+                },
+                {
+                  "itemId": "A1-2",
+                  "choice": null
+                },
+                {
+                  "itemId": "A1-3",
+                  "choice": "A"
+                }
+              ]
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "storyId": "A2",
+              "delivery": "complete",
+              "finishedClips": [
+                "A2",
+                "A2-1",
+                "A2-2",
+                "A2-3"
+              ],
+              "answers": [
+                {
+                  "itemId": "A2-1",
+                  "choice": "B"
+                },
+                {
+                  "itemId": "A2-2",
+                  "choice": "C"
+                },
+                {
+                  "itemId": "A2-3",
+                  "choice": "A"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "作答须对应本次分配及完整播放的题目"
+    }
+  ]
+}

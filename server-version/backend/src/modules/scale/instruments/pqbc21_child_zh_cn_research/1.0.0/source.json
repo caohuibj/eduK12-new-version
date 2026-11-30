@@ -1,0 +1,2102 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "pqbc21_child_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "儿童简式前驱体验问卷（PQ-BC，21题）",
+      "abbreviation": "PQ-BC",
+      "instrumentFamily": "Prodromal Questionnaire – Brief Child Version"
+    },
+    "construct": {
+      "primaryDomain": "SOCIAL_EMOTIONAL",
+      "secondaryDomains": [],
+      "constructDefinition": "记录儿童过去一个月报告的不寻常体验及伴随的困扰。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "pqbc21"
+      ]
+    },
+    "population": {
+      "minAge": 9,
+      "maxAge": 10,
+      "populationNotes": "与开发研究一致，本项目选用9–10岁儿童本人回应，研究人员读题。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "UNKNOWN"
+    },
+    "administration": {
+      "itemCount": 21,
+      "estimatedMinutes": 5,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "过去一个月",
+      "requiredTraining": true,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "pqbc21_child_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Karcher et al. (2018). Assessment of the Prodromal Questionnaire–Brief Child Version for Measurement of Self-reported Psychoticlike Experiences in Childhood. JAMA Psychiatry. eMethods and eFigure 1.",
+        "url": "https://www.psychosisscreening.org/uploads/1/2/3/9/123971055/pqbc_questions.pdf",
+        "locale": "en",
+        "territory": "US",
+        "population": "与开发研究一致，本项目选用9–10岁儿童本人回应，研究人员读题。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.psychosisscreening.org/uploads/1/2/3/9/123971055/pqbc_questions.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "据所列原版逐题核对题序、填写者和计分方向，整理为项目简体中文研究稿。当前为项目译稿。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请和研究人员一起回想过去一个月。研究人员可先用一个熟悉的日期帮助孩子确定起点，再逐题读出。每题先问有没有这种体验，再问当时是否困扰及困扰程度。只在服药、饮酒或使用其他物质时出现的体验不计。可结合原版图示作答。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 108,
+        "maxExclusive": 132
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "专业储备，当前仅以合成答卷在隔离管理员环境验收。实际施测及个体解释需要相应服务角色、合适的专业人员与已核实的中文版本。"
+    ],
+    "allowedDeploymentModes": [
+      "STANDALONE"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "全部首档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "endorsed": 0,
+            "distress": 0,
+            "salient": 0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "endorsed",
+            "distress",
+            "salient"
+          ]
+        }
+      },
+      {
+        "name": "全部末档",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 7
+          }
+        ],
+        "expected": {
+          "scores": {
+            "endorsed": 21,
+            "distress": 126,
+            "salient": 21
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "endorsed",
+            "distress",
+            "salient"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "scores": {
+            "endorsed": 19,
+            "distress": 58,
+            "salient": 7
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "endorsed",
+            "distress",
+            "salient"
+          ]
+        }
+      },
+      {
+        "name": "漏答一题",
+        "answers": [
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "scores": {
+            "endorsed": null,
+            "distress": null,
+            "salient": null
+          },
+          "quality": "invalid",
+          "totalScoreKeys": [
+            "endorsed",
+            "distress",
+            "salient"
+          ]
+        }
+      },
+      {
+        "name": "困扰选项1",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "scores": {
+            "endorsed": 0,
+            "distress": 0,
+            "salient": 0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "endorsed",
+            "distress",
+            "salient"
+          ]
+        }
+      },
+      {
+        "name": "困扰选项2",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "scores": {
+            "endorsed": 21,
+            "distress": 21,
+            "salient": 0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "endorsed",
+            "distress",
+            "salient"
+          ]
+        }
+      },
+      {
+        "name": "困扰选项3",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "scores": {
+            "endorsed": 21,
+            "distress": 42,
+            "salient": 0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "endorsed",
+            "distress",
+            "salient"
+          ]
+        }
+      },
+      {
+        "name": "困扰选项4",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 4
+          }
+        ],
+        "expected": {
+          "scores": {
+            "endorsed": 21,
+            "distress": 63,
+            "salient": 0
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "endorsed",
+            "distress",
+            "salient"
+          ]
+        }
+      },
+      {
+        "name": "困扰选项5",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "scores": {
+            "endorsed": 21,
+            "distress": 84,
+            "salient": 21
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "endorsed",
+            "distress",
+            "salient"
+          ]
+        }
+      },
+      {
+        "name": "困扰选项6",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 6
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 6
+          }
+        ],
+        "expected": {
+          "scores": {
+            "endorsed": 21,
+            "distress": 105,
+            "salient": 21
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "endorsed",
+            "distress",
+            "salient"
+          ]
+        }
+      },
+      {
+        "name": "困扰选项7",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 7
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 7
+          }
+        ],
+        "expected": {
+          "scores": {
+            "endorsed": 21,
+            "distress": 126,
+            "salient": 21
+          },
+          "quality": "interpretable",
+          "totalScoreKeys": [
+            "endorsed",
+            "distress",
+            "salient"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "pqbc21_child_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "Prodromal Questionnaire – Brief Child Version",
+        "citation": "Karcher et al. (2018). Assessment of the Prodromal Questionnaire–Brief Child Version for Measurement of Self-reported Psychoticlike Experiences in Childhood. JAMA Psychiatry. eMethods and eFigure 1.",
+        "url": "https://www.psychosisscreening.org/uploads/1/2/3/9/123971055/pqbc_questions.pdf",
+        "publicationYear": 2018
+      },
+      "license": {
+        "status": "unknown",
+        "redistribution": "restricted",
+        "note": "教育研究内部加工。逐份登记权利方并在实际发放前核对许可范围。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "r",
+          "options": [
+            {
+              "value": 1,
+              "label": "没有这种体验",
+              "score": 0
+            },
+            {
+              "value": 2,
+              "label": "有，但没有困扰",
+              "score": 1
+            },
+            {
+              "value": 3,
+              "label": "有，困扰程度1（最轻）",
+              "score": 2
+            },
+            {
+              "value": 4,
+              "label": "有，困扰程度2",
+              "score": 3
+            },
+            {
+              "value": 5,
+              "label": "有，困扰程度3",
+              "score": 4
+            },
+            {
+              "value": 6,
+              "label": "有，困扰程度4",
+              "score": 5
+            },
+            {
+              "value": 7,
+              "label": "有，困扰程度5（最重）",
+              "score": 6
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "你很熟悉的地方，比如卧室、教室或校园，有没有突然变得陌生、奇怪或让你困惑，好像不是真实的世界？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "你有没有听到以前没注意过的奇怪声音，比如敲击声、咔嗒声、嘶嘶声、拍手声或耳边的铃声？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "你看到的东西有没有显得和平常不一样，比如更亮、更暗、更大、更小，或有了别的变化？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "你有没有觉得自己有特别的力量，比如能用魔法让事情发生、知道别人在想什么，或知道别人无法预知的未来？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "你有没有觉得有别人能控制你脑海里本该只有自己知道的想法或感受？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "你有没有突然觉得，很难又快又顺地把话说出来，让别人明白你的意思？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "你有没有非常确信自己拥有别人没有的、特别的能力或魔法天赋？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "你有没有突然觉得无法相信别人，好像他们在盯着你看，或在不友善地议论你？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "你的皮肤表面或皮肤下面有没有突然出现奇怪的感觉，比如好像有小虫在爬？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "你有没有因为注意到平时听不到的远处声音，而没法集中注意力？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "即使什么人或东西都没看见，你有没有突然觉得身边有看不见的能量、生物或某个人？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "你有没有开始担心，有时自己的脑子好像在捉弄自己，或是运转得不太对？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "你有没有觉得世界不是真的、自己不是真的，或觉得自己已经死了？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "你有没有因为经历的事情显得不真实，或像是自己想象出来的，而感到困惑？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "你有没有真心相信过一些别人会觉得不寻常或奇怪的事？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "你有没有觉得身体某部分突然变了，或和以前用起来不一样，比如腿好像变成别的东西，或鼻子突然能闻到以前从没闻到过的味道？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "你有没有觉得自己的想法有时特别强烈，几乎能听见它们，就像另一个人在说这些话？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "你有没有觉得别人可能希望坏事发生在你身上，或觉得别人不可信？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "你有没有突然开始看见以前从没见过的不寻常的东西，比如闪光、火焰、刺眼的亮光，或眼前漂浮的形状？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "你有没有突然开始看见别人看不见、或好像没有看见的东西？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "你有没有突然注意到，别人有时听不懂你在说什么，可他们以前明明听得懂？",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "r",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "endorsed",
+            "type": "dimension",
+            "label": "报告过的体验数",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 21
+            }
+          },
+          {
+            "key": "distress",
+            "type": "total",
+            "label": "困扰加权分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 126
+            }
+          },
+          {
+            "key": "salient",
+            "type": "dimension",
+            "label": "困扰等级3–5的体验数",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 0,
+            "source": {
+              "type": "items",
+              "aggregation": "sum",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 21
+            }
+          }
+        ],
+        "scorerKey": "pqbc.child.distress"
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "pqbc21_child_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "distress"
+        ],
+        "scoreOrder": [
+          "endorsed",
+          "distress",
+          "salient"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "endorsed",
+            "scoreLabel": "报告过的体验数",
+            "headline": "报告过的体验数",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "每项回答有记1，最多21项。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "distress",
+            "scoreLabel": "困扰加权分",
+            "headline": "困扰加权分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "无体验记0，有体验但无困扰记1，有困扰按1加困扰等级记2–6，总分0–126。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "salient",
+            "scoreLabel": "困扰等级3–5的体验数",
+            "headline": "困扰等级3–5的体验数",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "仅计算困扰程度达到3、4或5的体验，0–21项。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "单个体验在儿童中可有多种解释，没有适用于本项目的诊断界值。",
+          "本项目保留缺答。原研究分析将缺答编码为否，合并数据时需说明差异。"
+        ],
+        "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false,
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false
+      }
+    }
+  }
+}

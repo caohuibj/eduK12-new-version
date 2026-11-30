@@ -1,0 +1,151 @@
+{
+  "toolKey": "ffmq15_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "一次有意识的观察",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "observe",
+      "describe",
+      "act_aware",
+      "nonjudge",
+      "nonreact"
+    ],
+    "scoreOrder": [
+      "observe",
+      "describe",
+      "act_aware",
+      "nonjudge",
+      "nonreact"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "observe",
+        "headline": "观察感觉：看见不等于必须更放松",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份报告带走一句话：把五个侧面当回顾问题，不把正念变成能力排名。\n\n每侧面三题统一方向后求和3–15，分别看，没有总分。问的是平时习惯或看法，无固定一周或一月窗口；例子不是系统已观察到的个人情况。\n\n观察分越大，表示更常自述留意身体、食物饮料带来的体验及风或阳光等感觉。例如，洗澡时注意到水的温度，只是一种留意，不证明更健康或更放松。已有合适方式可以保留，不需要为了注意更多而持续盯着身体。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "愿意且安全时，短暂留意一个中性的触感或周围感觉，再回到原来的事。不舒服就停或换一个外在对象，不要求自己坚持更久。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "describe",
+        "headline": "描述感受：找到词语，不等于必须说给别人",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题统一计分方向后相加为3–15；越大表示更常自述能找到词语表达感受，不是语言能力考试或情绪都很清楚。\n\n例如，只知道“有点不舒服”，还分不清烦躁与委屈，可以先这样记录。这个例子不意味着问卷已判断你表达困难。\n\n已有的词语可以继续用，暂时说不准也可留空或用近似词；描述自己并不要求向不安全或不愿意面对的人公开。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "先用一个大致感受词，再补一句“我目前需要什么”。不必一次准确，也不把找不到词当成又一个需要责备自己的问题。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "act_aware",
+        "headline": "觉察行动：高分是较少自动分心",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题统一计分方向后相加为3–15。越大表示较少报告走神、自动做事或没留意当前任务，不是分心更严重，也不等于客观注意能力更强。\n\n例如，收拾完才不记得刚才做了哪一步，可以回顾当时任务、疲惫和干扰，而不只责怪自己。例子并非个人结论。\n\n已有让行动清楚的小安排可以保留；并不需要一直专注，或用每次走神证明自己不够认真。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一件普通任务，先看清当前一步。发现分心后从能接续的地方回来；确实疲劳、负担过大或要求不清时，先调整条件，不强迫自己靠意志撑住。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "nonjudge",
+        "headline": "少评判内心：承认感受，不免除行为责任",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题统一计分方向后相加为3–15；越大表示较少自述批评自己的想法、认为不该有某种情绪。不是评判更多，也不是所有想法都真实或所有行为都合理。\n\n例如，生气后又责怪“我不该生气”，会出现第二层自责。这里是帮助回顾的场景，不是系统认定你的情绪。\n\n可以承认已经有这个感受，同时仍选择不伤害自己或别人；不要求把不喜欢的念头改成积极的。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "试把“我不该这样”改成“我现在有这个感受”，再看下一步怎样更合适。需要修正行为或处理现实问题时照样处理，不用先审判整个人。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "nonreact",
+        "headline": "不马上反应：让念头经过，不是把它关掉",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题和分3–15，越大表示更常自述能注意到令人苦恼的想法或画面，不立即被它带走，或让它经过。它不是从此没有困扰，也不要求把念头压住。\n\n例如，担心一句话说错，想立刻反复解释，可以先辨认担心，再决定是否需要回应。这是例子，不代表实际行为判断。\n\n已有能停一下的方式可以保留；如果困难很强，也可以先找支持，不必独自证明自己能把所有念头处理好。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "support",
+            "text": "在安全且不耽误必要行动时，给一个念头留短暂停顿，问“眼下需要做什么”。不舒服或反而更纠缠时可停止、换方法或求助，不把不反应等同于忽略实际风险。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "每侧面仅3题，来源样本有限，本中文尚未验证；五项不排能力强弱，也不判断练习疗效。"
+    ],
+    "disclaimer": "供成年人回顾个人体验和习惯，不是考试，也不能用于诊断或证明干预效果。中文为平台工作译稿。",
+    "artworkKey": "ffmq15_zh_cn_research/1.0.1/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

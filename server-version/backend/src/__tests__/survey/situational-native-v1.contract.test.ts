@@ -55,6 +55,20 @@ describe('Survey native V1 TEXT uses the existing scientific contract',()=>{
       expect(hasSurveyStagedSituationalNotice(altered)).toBe(false)
     }
   })
+  it('discloses the frozen native cognitive titles and retains combined SJT notices',()=>{
+    for(const title of ['数字倒背','Corsi 方块广度']){
+      const notice=freezeSurveyMeasurementNotice({cognitive:true,nativeCognitiveTitles:[title],stagedSituational:false})!
+      const consent=disclosedSurveyConsent('Consent',{measurementNotice:notice})
+      expect(consent).toContain(title)
+      expect(consent).toContain('键盘、鼠标或屏幕按钮')
+      expect(consent).not.toContain('Go/No-Go')
+    }
+    const mixed=freezeSurveyMeasurementNotice({cognitive:true,nativeCognitiveTitles:['Corsi 方块广度'],
+      stagedSituational:true,linearSituational:true})!
+    expect(hasSurveyStagedSituationalNotice(mixed)).toBe(true)
+    expect(hasSurveyLinearSituationalNotice(mixed)).toBe(true)
+    expect(disclosedSurveyConsent('Consent',{measurementNotice:mixed})).toBe('Consent\n\n'+mixed.text)
+  })
   it('retains unsupported media, disguised flow and research-allocation guards',()=>{
     for(const extra of [{flow:{}},{researchAssignment:{}},{researchAssignment:null}]){
       expect(()=>assertSurveyNativeSituationalDefinition({...pkg.definition,...extra} as never)).toThrow()

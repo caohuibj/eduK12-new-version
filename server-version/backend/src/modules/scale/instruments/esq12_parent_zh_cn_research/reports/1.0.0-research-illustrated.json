@@ -1,0 +1,93 @@
+{
+  "toolKey": "esq12_parent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "怎样了解一次服务的体验",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "esq12_parent_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "care",
+      "environment"
+    ],
+    "scoreOrder": [
+      "care",
+      "environment"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "care",
+        "scoreLabel": "服务过程满意度",
+        "headline": "服务过程满意度",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "采用CORC+方向。9项实质回答相加，9–27分，较高表示对服务体验更满意。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "environment",
+        "scoreLabel": "服务环境满意度",
+        "headline": "服务环境满意度",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "3项实质回答相加，3–9分。包括场所舒适度、时间安排和到达的便利程度。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "“不知道”和空白均不计分。某领域缺少实质回答时保留原始意见，该领域不输出完整总分。",
+      "开放意见供服务改善，单独保管。三种填写者和CORC+计分方向应随数据记录。"
+    ],
+    "disclaimer": "管理员合成答卷预览。实际研究须按登记版本、适用人群及专业流程解释。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

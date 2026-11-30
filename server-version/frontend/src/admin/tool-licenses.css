@@ -32,3 +32,19 @@
 .tool-license-selection li button { margin-inline-start:10px; }
 .tool-batch-preview li { margin-block:5px; overflow-wrap:anywhere; }
 .tool-batch-preview:focus { outline:2px solid var(--system-accent,#886344); outline-offset:2px; }
+
+.license-category-browser { margin-block:8px; }
+.license-category-browser summary,.license-version-details summary { cursor:pointer; width:fit-content; }
+.license-category-browser fieldset { min-width:0; margin:8px 0; padding:0; border:0; }
+.license-category-browser label { display:flex; align-items:center; gap:6px; width:fit-content; min-height:32px; cursor:pointer; }
+.license-category-browser input[type="checkbox"] { width:16px; min-width:16px; height:16px; min-height:16px; }
+.license-category-list { display:grid; gap:4px; padding-block:8px; }
+.license-category-list span,.license-category-all,.license-version-details { color:var(--system-muted,#536475); }
+.license-category-children { padding-inline-start:16px; border-inline-start:2px solid var(--system-line,#d8e0e6); margin:4px 0 8px 6px; }
+.tool-license-options .tool-license-result { display:block; }
+.license-version-details { padding-inline-start:30px; font-size:.9em; }
+.license-version-details p { margin:4px 0; }
+.license-version-details dl { margin:8px 0; }
+.license-version-details dt { font-weight:600; }
+.license-version-details dd { margin:4px 0 4px 12px; }
+.license-version-details dl>div+div { margin-top:10px; }

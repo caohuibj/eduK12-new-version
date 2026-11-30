@@ -403,9 +403,309 @@
       "scoringVersion": "1.1.0"
     },
     {
+      "testType": "alertingcue",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "alternativeuses",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ant",
+      "engineVersion": "2.0.0",
+      "scoringVersion": "2.0.0"
+    },
+    {
+      "testType": "axcpt",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "bart",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.1.0"
+    },
+    {
+      "testType": "beliefaccess",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "causalcontrols",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "choicert",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "countingspan",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "creativerevision",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "delayedjudgment",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "dotratiocomparison",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "dynamicworld",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "effortdiscount",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "endstategrip",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "enumeration",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "errorawareness",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "eventprospective",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "faceidentity",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "factrecall",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "fractionrelations",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "fragmentedobjects",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "gestureimitation",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "gradcpt",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "gratingorientation",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "hanziwordreading",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "hierarchicalshift",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "mandarinphonology",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "mandarinstory",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "modelconstruction",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "mot",
+      "engineVersion": "2.0.0",
+      "scoringVersion": "2.0.0"
+    },
+    {
+      "testType": "motorretention",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "nineholepeg",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "orthographicposition",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "perceptual-confidence",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "personorientation",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "picturenarration",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "picturesource",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "picturewriting",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "pitchdiscrimination",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "placeorientation",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "posterroradjustment",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "rapidnaming",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "recognitionconfidence",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "referentialcommunication",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "repetitionpriming",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "revealedpreference",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "rhythmtapping",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "rotationadapt",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "sceneperspective",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "selectiverestudy",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "semanticfluency",
+      "engineVersion": "1.1.0",
+      "scoringVersion": "1.1.0"
+    },
+    {
+      "testType": "sentencereadingfluency",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "smelltasteid",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "soundflash",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "symbolquantity",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "timedarithmetic",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "timeorientation",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "tonedelaymatch",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "trailmaking",
+      "engineVersion": "1.1.0",
+      "scoringVersion": "1.1.0"
+    },
+    {
+      "testType": "voiceemotion",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
     }
   ],
   "runners": [
@@ -492,6 +792,10 @@
     {
       "testType": "trailmaking",
       "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "trailmaking",
+      "engineVersion": "1.1.0"
     },
     {
       "testType": "reversallearning",
@@ -606,6 +910,10 @@
       "engineVersion": "1.0.1"
     },
     {
+      "testType": "semanticfluency",
+      "engineVersion": "1.1.0"
+    },
+    {
       "testType": "wordproblem",
       "engineVersion": "1.0.0"
     },
@@ -716,6 +1024,238 @@
     {
       "testType": "auditorynback",
       "engineVersion": "1.1.0"
+    },
+    {
+      "testType": "alertingcue",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "alternativeuses",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ant",
+      "engineVersion": "2.0.0"
+    },
+    {
+      "testType": "axcpt",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "beliefaccess",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "causalcontrols",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "choicert",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "countingspan",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "creativerevision",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "delayedjudgment",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "dotratiocomparison",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "dynamicworld",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "effortdiscount",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "endstategrip",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "enumeration",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "errorawareness",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "eventprospective",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "faceidentity",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "factrecall",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "fractionrelations",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "fragmentedobjects",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "gestureimitation",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "gradcpt",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "gratingorientation",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "hanziwordreading",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "hierarchicalshift",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "mandarinphonology",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "mandarinstory",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "modelconstruction",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "mot",
+      "engineVersion": "2.0.0"
+    },
+    {
+      "testType": "motorretention",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "nineholepeg",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "orthographicposition",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "perceptual-confidence",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "personorientation",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "picturenarration",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "picturesource",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "picturewriting",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "pitchdiscrimination",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "placeorientation",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "posterroradjustment",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "rapidnaming",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "recognitionconfidence",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "referentialcommunication",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "repetitionpriming",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "revealedpreference",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "rhythmtapping",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "rotationadapt",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "sceneperspective",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "selectiverestudy",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "sentencereadingfluency",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "smelltasteid",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "soundflash",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "symbolquantity",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "timedarithmetic",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "timeorientation",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "tonedelaymatch",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "voiceemotion",
+      "engineVersion": "1.0.0"
     }
   ]
 }

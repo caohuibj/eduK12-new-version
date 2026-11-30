@@ -1,0 +1,128 @@
+{
+  "toolKey": "erq_ca10_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "none-v1",
+  "version": "1.0.0-zh-cn-descriptive",
+  "title": "我怎样调节情绪",
+  "report": {
+    "reportVersion": "1.0.0-zh-cn-descriptive",
+    "primaryScoreKeys": [
+      "reappraisal",
+      "suppression"
+    ],
+    "scoreOrder": [
+      "reappraisal",
+      "suppression"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "reappraisal",
+        "headline": "认知重评",
+        "scoreLabel": "认知重评",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这六项问你平时会不会调整自己看事情的角度，来改变感受。分数越高，表示你越认同这类做法。",
+        "bands": [],
+        "guidance": []
+      },
+      {
+        "scoreKey": "suppression",
+        "headline": "表达抑制",
+        "scoreLabel": "表达抑制",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四项问你平时会不会把情绪留在心里、少表现出来。分数越高，表示你越认同这类做法。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "每个维度的题数不同，比较时看各自的分数范围。每个维度须完整作答，两项不合并成总分。",
+      "不同情境适合的做法也会不同。现有报告没有个体常模和临床分界。"
+    ],
+    "disclaimer": "你可以回想具体的一次经历，看看当时的做法怎样影响了你的感受。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "erq_ca10_zh_cn_research/1.0.0/1.0.0-zh-cn-descriptive"
+  },
+  "template": {
+    "title": "我怎样调节情绪",
+    "artworkKey": "erq_ca10_zh_cn_research/1.0.0/1.0.0-zh-cn-descriptive",
+    "limitations": [
+      "每个维度的题数不同，比较时看各自的分数范围。每个维度须完整作答，两项不合并成总分。",
+      "不同情境适合的做法也会不同。现有报告没有个体常模和临床分界。"
+    ],
+    "disclaimer": "你可以回想具体的一次经历，看看当时的做法怎样影响了你的感受。",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "有时我们换个角度看事情，有时把感受留在心里。两个得分分别描述你对这些做法的认同程度。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "reappraisal",
+        "label": "认知重评",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这六项问你平时会不会调整自己看事情的角度，来改变感受。分数越高，表示你越认同这类做法。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "suppression",
+        "label": "表达抑制",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "这四项问你平时会不会把情绪留在心里、少表现出来。分数越高，表示你越认同这类做法。"
+      }
+    ]
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-zh-cn-descriptive",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    },
+    "unknownAudience": "DENY"
+  }
+}

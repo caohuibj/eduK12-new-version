@@ -7,6 +7,7 @@ import {createSessionConfigSnapshot,parseSessionConfigSnapshot} from '../cogniti
 import type {TaskDefinition,SessionConfigSnapshot} from '../cognitive/v2/types'
 import {prepareRelease,type ReleaseInput} from '../measurement-content/release'
 import type {StoredRelease} from '../measurement-content/repository'
+import {isSurveyCognitiveProfileReady} from './cognitive-profile-readiness'
 const hash=z.string().regex(/^[a-f0-9]{64}$/)
 export const SURVEY_COGNITIVE_PROFILE_TEMPLATE='native-profile-v1' as const
 export const surveyCognitiveProfileDraftSchema=z.object({schemaVersion:z.literal(2),templateKey:z.literal(SURVEY_COGNITIVE_PROFILE_TEMPLATE),artifactHash:hash}).strict()
@@ -18,12 +19,9 @@ export type FrozenSurveyCognitiveProfile={schemaVersion:2;templateKey:typeof SUR
  timingPolicy:'NATIVE_PROFILE_V1';devicePolicy:'DESKTOP_KEYBOARD';restartLimit:1;maturity:'PILOT';referenceMode:'frozen-profile';partialRetentionDays:30;
  feedback:{policyVersion:'SURVEY_DESCRIPTIVE_V1';mode:'GENERAL';metricKeys:[];release:'AFTER_FINAL'}}
 function fail(message='Survey 精确 profile 冻结定义不一致'):never{throw new Error(message)}
-/** The first explicit adapter admits existing text/native reaction and gonogo
- * and span kernels only. Existing span runners and scorers retain stopping rules;
- * no renderer, media authority or norm transfer is introduced. */
+/** This adapter consumes the approved screen-based native runners for Survey. */
 export function assertSurveyCognitiveProfileExecutable(artifact:CognitiveProfileArtifact){
- if(artifact.schemaVersion!==2||!artifact.execution||!['reaction','gonogo','digitbackward','corsi'].includes(artifact.identity.testType)
-  ||artifact.execution.presentation!==null||artifact.execution.referenceDefinitions.length||artifact.execution.compiledRuntime.referenceBindingDefinition.selections.length)
+ if(!isSurveyCognitiveProfileReady(artifact))
   fail('此精确 profile 尚无已验证的 Survey 原生/媒体/参考适配，暂不可选')
 }
 /** Exact versioned kernel only; all serializable scientific/report declarations

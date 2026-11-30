@@ -8,6 +8,8 @@ import {success,error} from '../../utils/response'
 import {prisma} from '../../config/database'
 import {createRedisRateLimiter} from '../../middleware/redisRateLimit'
 import * as service from './standard-triplet.service'
+import { readStandardCatalogIndex } from './standard-catalog-index'
+import scaleCatalogAssignments from './scale-catalog-assignments.json'
 import {MANAGEMENT_DESIGN} from './tool-management-policy'
 import {libraryPreflight,libraryPreflightBatch} from './library-preflight.service'
 import {scaleComponentImportRouter} from '../scale/component-import/routes'
@@ -22,7 +24,14 @@ surveyStandardTripletRouter.get('/management-design',handle(async()=>MANAGEMENT_
 surveyStandardTripletRouter.get('/onboarding-status',handle(async(req)=>(await import('../scale/onboarding/status')).listStandardOnboardingStatus(prisma,req.query)))
 const hash=z.string().regex(/^[a-f0-9]{64}$/),text=z.string().trim().min(1).max(300),reason=z.string().trim().min(1).max(1000)
 const selection=z.object({toolKey:text,CONTENT:hash,PARAMETERS:hash,REPORT:hash}).strict()
-surveyStandardTripletRouter.get('/catalog',handle(req=>{const {page,...filters}=z.object({page:z.coerce.number().int().min(1).max(10000).default(1),...catalogDiscoveryQueryFields}).parse(req.query);return service.standardTripletCatalog(req.user!.userId,page,filters)}))
+surveyStandardTripletRouter.get('/catalog/index',handle(()=>readStandardCatalogIndex(prisma)))
+surveyStandardTripletRouter.get('/catalog/classifications',handle(async()=>{
+  const workbookId=process.env.SCALE_CATALOG_REVIEW_WORKBOOK_ID?.trim()
+  const reviewWorkbookUrl=workbookId&&/^[A-Za-z0-9_-]{20,128}$/.test(workbookId)
+    ? `https://docs.google.com/spreadsheets/d/${workbookId}/edit` : null
+  return {...scaleCatalogAssignments,reviewWorkbookUrl}
+}))
+surveyStandardTripletRouter.get('/catalog',handle(req=>{const {page,...filters}=z.object({page:z.coerce.number().int().min(1).max(10000).default(1),exactToolKey:text.optional(),exactInstrumentVersion:text.optional(),...catalogDiscoveryQueryFields}).parse(req.query);return service.standardTripletCatalog(req.user!.userId,page,filters)}))
 surveyStandardTripletRouter.get('/candidate/:key/:version',handle(req=>service.standardTripletDetail(req.user!.userId,text.parse(req.params.key),text.parse(req.params.version))))
 surveyStandardTripletRouter.get('/preflight/:key/:version',handle(req=>libraryPreflight(req.user!.userId,text.parse(req.params.key),text.parse(req.params.version))))
 surveyStandardTripletRouter.post('/preflight',handle(req=>libraryPreflightBatch(req.user!.userId,z.object({identities:z.array(z.object({instrumentKey:text,instrumentVersion:text}).strict()).min(1).max(10)}).strict().parse(req.body).identities)))

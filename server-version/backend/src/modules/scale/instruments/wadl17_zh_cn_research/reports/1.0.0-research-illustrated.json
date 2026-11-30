@@ -1,0 +1,80 @@
+{
+  "toolKey": "wadl17_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "哪些日常活动还需要支持",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "wadl17_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "daily"
+    ],
+    "scoreOrder": [
+      "daily"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "daily",
+        "scoreLabel": "日常生活独立性",
+        "headline": "日常生活独立性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "17项合计0–34分。分数越高，表示照顾者观察到能独立完成的日常活动更多。",
+        "bands": [],
+        "guidance": []
+      }
+    ],
+    "limitations": [
+      "机会和家庭分工会影响实际参与；对年龄较小的儿童尤其需要结合情境。",
+      "本分数不换算为文兰日常生活标准分，不据此判定独立生活资格。"
+    ],
+    "disclaimer": "本次结果用于教育研究。读报告时请结合具体生活情境、年龄和填写人的观察。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "PARENT_REPORT",
+      "audience": "parent",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "scoreDerivedLabels": false,
+        "artwork": false
+      }
+    }
+  }
+}

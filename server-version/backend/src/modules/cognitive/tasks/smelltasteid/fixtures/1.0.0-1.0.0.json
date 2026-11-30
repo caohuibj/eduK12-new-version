@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "smelltasteid",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic onsite records for deterministic software acceptance. No real kit, examiner, student, normative or reliability evidence.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "smelltasteid-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 1,
+              "setup": {
+                "kit": "QA-KIT-01",
+                "tasteLot": "QA-TASTE",
+                "forceMilliNewton": null,
+                "hand": "右",
+                "purpose": "现场表现测量",
+                "verified": true,
+                "observedAt": "2026-04-05T16:15:00.000Z",
+                "zone": "Asia/Shanghai",
+                "primary": "QA-A",
+                "secondary": null
+              },
+              "status": "observed",
+              "entries": [
+                {
+                  "id": "气味3",
+                  "status": "observed",
+                  "values": [
+                    "玫瑰"
+                  ]
+                },
+                {
+                  "id": "气味2",
+                  "status": "observed",
+                  "values": [
+                    "咖啡"
+                  ]
+                },
+                {
+                  "id": "气味1",
+                  "status": "observed",
+                  "values": [
+                    "薄荷"
+                  ]
+                },
+                {
+                  "id": "气味0",
+                  "status": "observed",
+                  "values": [
+                    "薄荷"
+                  ]
+                },
+                {
+                  "id": "味质3",
+                  "status": "observed",
+                  "values": [
+                    "苦"
+                  ]
+                },
+                {
+                  "id": "味质2",
+                  "status": "observed",
+                  "values": [
+                    "酸"
+                  ]
+                },
+                {
+                  "id": "味质1",
+                  "status": "observed",
+                  "values": [
+                    "咸"
+                  ]
+                },
+                {
+                  "id": "味质0",
+                  "status": "observed",
+                  "values": [
+                    "甜"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "odorAccuracy": 0.75,
+          "tasteAccuracy": 1,
+          "odorN": 4,
+          "tasteN": 4,
+          "validItems": 8,
+          "unavailable": 0,
+          "interrupted": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "smelltasteid-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": []
+      },
+      "expectedError": "冻结版本、种子或记录数不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "smelltasteid-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 1,
+              "setup": {
+                "kit": "QA-KIT-01",
+                "tasteLot": "QA-TASTE",
+                "forceMilliNewton": null,
+                "hand": "右",
+                "purpose": "现场表现测量",
+                "verified": true,
+                "observedAt": "2026-04-05T16:15:00.000Z",
+                "zone": "Asia/Shanghai",
+                "primary": "QA-A",
+                "secondary": null
+              },
+              "status": "observed",
+              "entries": [
+                {
+                  "id": "气味3",
+                  "status": "observed",
+                  "values": [
+                    "玫瑰"
+                  ]
+                },
+                {
+                  "id": "气味2",
+                  "status": "observed",
+                  "values": [
+                    "咖啡"
+                  ]
+                },
+                {
+                  "id": "气味1",
+                  "status": "observed",
+                  "values": [
+                    "薄荷"
+                  ]
+                },
+                {
+                  "id": "气味0",
+                  "status": "observed",
+                  "values": [
+                    "薄荷"
+                  ]
+                },
+                {
+                  "id": "味质3",
+                  "status": "observed",
+                  "values": [
+                    "苦"
+                  ]
+                },
+                {
+                  "id": "味质2",
+                  "status": "observed",
+                  "values": [
+                    "酸"
+                  ]
+                },
+                {
+                  "id": "味质1",
+                  "status": "observed",
+                  "values": [
+                    "咸"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "缺少或多出逐项观察"
+    },
+    {
+      "name": "unobservable",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "smelltasteid-onsite-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-onsite-protocol",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 1,
+              "setup": {
+                "kit": "QA-KIT-01",
+                "tasteLot": "QA-TASTE",
+                "forceMilliNewton": null,
+                "hand": "右",
+                "purpose": "现场表现测量",
+                "verified": true,
+                "observedAt": "2026-04-05T16:15:00.000Z",
+                "zone": "Asia/Shanghai",
+                "primary": "QA-A",
+                "secondary": null
+              },
+              "status": "observed",
+              "entries": [
+                {
+                  "id": "气味3",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "气味2",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "气味1",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "气味0",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "味质3",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "味质2",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "味质1",
+                  "status": "unavailable",
+                  "values": []
+                },
+                {
+                  "id": "味质0",
+                  "status": "unavailable",
+                  "values": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "odorAccuracy": null,
+          "tasteAccuracy": null,
+          "odorN": 0,
+          "tasteN": 0,
+          "validItems": 0,
+          "unavailable": 8,
+          "interrupted": 0
+        },
+        "qualityFlags": {
+          "noValid": true,
+          "excluded": true
+        }
+      }
+    }
+  ]
+}

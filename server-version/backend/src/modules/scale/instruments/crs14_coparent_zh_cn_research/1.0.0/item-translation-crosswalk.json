@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "instrumentKey": "crs14_coparent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3499623/",
+    "referenceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3499623/",
+    "sha256": "d56c16101e0aa54b51247c263384bcb7670c8dfcac80c471c9ce8d37867f8fa1",
+    "description": "Feinberg、Brown 与 Kan，A Multi-Domain Self-Report Measure of Coparenting，2012。取原著附录明确选择的14个全版题位。"
+  },
+  "translationNote": "保留两类作答。前12题描述养育伴侣配合情况，后2题描述三人同在、以通常一周为判断范围的冲突。原表中间奇数字档没有文字，保留为数字。",
+  "responseSets": [
+    {
+      "key": "agreement",
+      "labelsInOrder": [
+        "完全不符合我们的情况",
+        "1",
+        "有一点符合",
+        "3",
+        "比较符合",
+        "5",
+        "非常符合我们的情况"
+      ],
+      "pointsInOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "key": "frequency",
+      "labelsInOrder": [
+        "从不",
+        "1",
+        "有时（一周一两次）",
+        "3",
+        "经常（每天一次）",
+        "5",
+        "非常经常（每天好几次）"
+      ],
+      "pointsInOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "itemCode": "q01",
+      "sourcePosition": "1",
+      "sourceText": "I believe my partner is a good parent.",
+      "zhCN": "我认为我的伴侣是个好家长。",
+      "responseSet": "agreement",
+      "reversed": false,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q02",
+      "sourcePosition": "2",
+      "sourceText": "My relationship with my partner is stronger now than before we had a child.",
+      "zhCN": "与有孩子之前相比，我和伴侣现在的关系更紧密。",
+      "responseSet": "agreement",
+      "reversed": false,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q03",
+      "sourcePosition": "4",
+      "sourceText": "My partner pays a great deal of attention to our child.",
+      "zhCN": "我的伴侣很关注我们的孩子。",
+      "responseSet": "agreement",
+      "reversed": false,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q04",
+      "sourcePosition": "5",
+      "sourceText": "My partner likes to play with our child and then leave dirty work to me.",
+      "zhCN": "我的伴侣喜欢和孩子玩，却把脏活累活留给我。",
+      "responseSet": "agreement",
+      "reversed": true,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q05",
+      "sourcePosition": "6",
+      "sourceText": "My partner and I have the same goals for our child.",
+      "zhCN": "我和伴侣对孩子有一致的养育目标。",
+      "responseSet": "agreement",
+      "reversed": false,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q06",
+      "sourcePosition": "9",
+      "sourceText": "My partner and I have different ideas about how to raise our child.",
+      "zhCN": "我和伴侣在怎样养育孩子这件事上有不同想法。",
+      "responseSet": "agreement",
+      "reversed": true,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q07",
+      "sourcePosition": "16",
+      "sourceText": "My partner tries to show that she or he is better than me at caring for our child.",
+      "zhCN": "我的伴侣会试图表现得比我更会照顾孩子。",
+      "responseSet": "agreement",
+      "reversed": true,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q08",
+      "sourcePosition": "20",
+      "sourceText": "My partner does not carry his or her fair share of the parenting work.",
+      "zhCN": "我的伴侣没有承担自己应分担的养育工作。",
+      "responseSet": "agreement",
+      "reversed": true,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q09",
+      "sourcePosition": "22",
+      "sourceText": "My partner undermines my parenting.",
+      "zhCN": "我的伴侣会妨碍我照顾和教育孩子。",
+      "responseSet": "agreement",
+      "reversed": true,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q10",
+      "sourcePosition": "24",
+      "sourceText": "We are growing and maturing together through experiences as parents.",
+      "zhCN": "在共同当家长的过程中，我们一起成长，变得更成熟。",
+      "responseSet": "agreement",
+      "reversed": false,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q11",
+      "sourcePosition": "25",
+      "sourceText": "My partner appreciates how hard I work at being a good parent.",
+      "zhCN": "我的伴侣认可我为做好家长付出的努力。",
+      "responseSet": "agreement",
+      "reversed": false,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q12",
+      "sourcePosition": "27",
+      "sourceText": "My partner makes me feel like I'm best possible parent for our child.",
+      "zhCN": "我的伴侣让我觉得，对我们的孩子来说，我是最好的家长。",
+      "responseSet": "agreement",
+      "reversed": false,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q13",
+      "sourcePosition": "33",
+      "sourceText": "Argue about your relationship or marital issues unrelated to your child , in the child’s presence?",
+      "zhCN": "我和伴侣会当着孩子的面，为与孩子无关的伴侣关系或婚姻问题争吵。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    },
+    {
+      "itemCode": "q14",
+      "sourcePosition": "34",
+      "sourceText": "One or both of you say cruel or hurtful things to each other in front of the child?",
+      "zhCN": "在孩子面前，我和伴侣中有一人或两人会对彼此说刻薄或伤人的话。",
+      "responseSet": "frequency",
+      "reversed": true,
+      "scoreKeys": [
+        "coparenting_mean"
+      ]
+    }
+  ]
+}

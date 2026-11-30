@@ -30,10 +30,61 @@ it('queries status and type on the server and adds tools outside the current cat
  fireEvent.change(screen.getByLabelText('许可状态'),{target:{value:'EXPIRING'}})
  fireEvent.change(screen.getByLabelText('许可工具类型'),{target:{value:'FORM'}})
  await waitFor(()=>expect(client.get).toHaveBeenCalledWith(base+'?product=SCHOOL&page=1&status=EXPIRING&family=FORM'))
- fireEvent.click(screen.getByRole('button',{name:'加入本入口全部可授权工具'}))
+ fireEvent.click(screen.getByRole('button',{name:'加入全部匹配工具'}))
  expect(await screen.findByLabelText('额度 · 其他页表单')).toBeVisible()
  expect(client.get).toHaveBeenCalledWith(base+'/current-tools?product=SCHOOL')
  expect(client.post).not.toHaveBeenCalled()
+})
+it.each([false,true])('uses submitted keywords for cross-page selection with tag=%s',async tagged=>{
+ const catalog='/admin/tool-catalog-tags'
+ const matchPath=base+'/current-tools'
+ const matching={key:'SCALE:match-next',name:'匹配词 · 其他页',family:'SCALE'}
+ const unrelated={key:'FORM:unrelated',name:'未匹配的表单',family:'FORM'}
+ client.get.mockImplementation(async(path:string)=>{
+  const url=new URL(path,'http://local.test')
+  if(url.pathname===catalog+'/labels')return reply({availableTags:['学期重点']})
+  if(url.pathname===matchPath)return reply({list:url.searchParams.get('q')==='匹配词'&&(!tagged||url.searchParams.get('tag')==='学期重点')
+   ?[scale,matching,matching]:[scale,matching,unrelated]})
+  if(url.pathname===base+'/tools')return reply({list:[scale],hasMore:true})
+  return read(path)
+ })
+ renderLicenses()
+ const region=within(screen.getByRole('region',{name:'查找许可工具'}))
+ if(tagged){
+  const tags=region.getByText('更多筛选').closest('details')!
+  tags.open=true;fireEvent(tags,new Event('toggle'))
+  await region.findByRole('option',{name:'学期重点'})
+  fireEvent.change(region.getByRole('combobox',{name:'工具标签'}),{target:{value:'学期重点'}})
+ }
+ const tool=await region.findByRole('checkbox',{name:scale.name+' 量表'})
+ fireEvent.click(tool)
+ fireEvent.change(screen.getByRole('searchbox',{name:'搜索许可工具'}),{target:{value:'  匹配词  '}})
+ expect(region.getByRole('button',{name:'加入全部匹配工具'})).toBeDisabled()
+ expect(region.getByRole('button',{name:'选择当前页全部工具'})).toBeDisabled()
+ fireEvent.click(region.getByRole('button',{name:'搜索工具'}))
+ await waitFor(()=>expect(region.getByRole('button',{name:'加入全部匹配工具'})).toBeEnabled())
+ fireEvent.click(region.getByRole('button',{name:'加入全部匹配工具'}))
+ expect(await screen.findByLabelText('额度 · '+matching.name)).toBeVisible()
+ expect(screen.getAllByLabelText('额度 · '+scale.name)).toHaveLength(1)
+ expect(screen.queryByLabelText('额度 · '+unrelated.name)).not.toBeInTheDocument()
+ expect(client.get).toHaveBeenCalledWith(matchPath+'?'+new URLSearchParams({
+  product:'SCHOOL',q:'匹配词',...(tagged?{tag:'学期重点'}:{}),
+ }))
+ expect(client.post).not.toHaveBeenCalled()
+})
+it('keeps all-selection inside the stable tool identity brought in by a details link',async()=>{
+ const key='SCALE:fixture'
+ client.get.mockImplementation(async(path:string)=>{
+  const url=new URL(path,'http://local.test')
+  if(url.pathname===base+'/current-tools')return reply({list:url.searchParams.get('key')===key?[{...scale,key}]:[scale,form]})
+  return read(path)
+ })
+ render(<MemoryRouter><AdminToolLicenses actorId="system" focus={{product:'SCHOOL',toolKey:key}}/></MemoryRouter>)
+ await waitFor(()=>expect(screen.getByRole('button',{name:'加入当前工具'})).toBeEnabled())
+ fireEvent.click(screen.getByRole('button',{name:'加入当前工具'}))
+ expect(await screen.findByLabelText('额度 · '+scale.name)).toBeVisible()
+ expect(screen.queryByLabelText('额度 · '+form.name)).not.toBeInTheDocument()
+ expect(client.get).toHaveBeenCalledWith(base+'/current-tools?'+new URLSearchParams({product:'SCHOOL',key}))
 })
 async function choose(){
  fireEvent.click(await screen.findByRole('button',{name:'选择 '+subject.label}))
@@ -245,8 +296,8 @@ function mockBatch(conflicts:Array<{subjectId:string;label:string;reason:string}
   const url=new URL(path,'http://local.test')
   if(url.pathname===base+'/subjects')return reply({list:[subject,secondSubject],hasMore:false})
   if(url.pathname===tagApi+'/labels')return reply({availableTags:['学期重点']})
-  if(url.pathname===tagApi)return reply({list:[scale],hasMore:true})
-  if(url.pathname===tagApi+'/matches')return reply({list:[scale,otherPageTool]})
+  if(url.pathname===base+'/tools'&&url.searchParams.get('tag'))return reply({list:[scale],hasMore:true})
+  if(url.pathname===base+'/current-tools'&&url.searchParams.get('tag'))return reply({list:[scale,otherPageTool]})
   return read(path)
  })
  client.post.mockImplementation(async(path:string,body:any)=>{
@@ -266,11 +317,12 @@ async function previewBatch(){
  fireEvent.click(screen.getByRole('checkbox',{name:'批量签发给多个学校'}))
  fireEvent.click(await screen.findByRole('button',{name:'选择 '+subject.label}))
  fireEvent.click(screen.getByRole('button',{name:'选择 '+secondSubject.label}))
- const tags=screen.getByText('按标签筛选工具').closest('details')!
+ const tags=screen.getByText('更多筛选').closest('details')!
  tags.open=true;fireEvent(tags,new Event('toggle'))
  await screen.findByRole('option',{name:'学期重点'})
  fireEvent.change(screen.getByRole('combobox',{name:'工具标签'}),{target:{value:'学期重点'}})
- fireEvent.click(screen.getByRole('button',{name:'加入该标签下全部可授权工具'}))
+ await waitFor(()=>expect(screen.getByRole('button',{name:'加入全部匹配工具'})).toBeEnabled())
+ fireEvent.click(screen.getByRole('button',{name:'加入全部匹配工具'}))
  await screen.findByLabelText('额度 · '+otherPageTool.name)
  fireEvent.change(screen.getByLabelText('额度 · '+scale.name),{target:{value:'12'}})
  fireEvent.change(screen.getByLabelText('生效时间（本地时间）'),{target:{value:'2027-01-31T10:30'}})
@@ -287,7 +339,7 @@ it('previews all named subjects and all tagged tools before issuing one atomic b
  expect(within(preview).getByText(scale.name+' · 12 次')).toBeVisible()
  expect(within(preview).getByText(otherPageTool.name+' · 不限次数')).toBeVisible()
  expect(client.post).toHaveBeenCalledTimes(1)
- expect(client.get).toHaveBeenCalledWith('/admin/tool-catalog-tags/matches?product=SCHOOL&tag='+encodeURIComponent('学期重点'))
+ expect(client.get).toHaveBeenCalledWith(base+'/current-tools?product=SCHOOL&tag='+encodeURIComponent('学期重点'))
  fireEvent.click(within(preview).getByRole('button',{name:'确认批量签发 2 份许可'}))
  expect(await screen.findByRole('region',{name:'批量签发回执'})).toHaveTextContent('已签发 2 份许可')
  expect(client.post).toHaveBeenLastCalledWith(base+'/batches',expect.objectContaining({
@@ -340,4 +392,58 @@ it('loads audit history on demand and carries the licensed school and tool to th
  fireEvent.click(list.getByText('查看变更历史'))
  expect(await list.findByText('AUDIT 合成量表 额度 20 → 10')).toBeVisible()
  expect(client.get).toHaveBeenCalledWith(path)
+})
+
+it('uses the same name, construct, domain and suite selection for pages, details and matching tool keys', async () => {
+ const taxonomy = {
+  domains: [
+   {key:'05',label:'短时记忆与工作记忆',count:1,constructs:[{key:'05.05',label:'工作记忆更新',count:1}]},
+   {key:'07',label:'执行控制',count:1,constructs:[{key:'07.03',label:'干扰控制',count:1}]},
+   {key:'16',label:'定向功能',count:0,constructs:[]},
+  ],suiteCount:1,suitePurposes:[{key:'developmental-battery',label:'多域发展评估',count:1}],
+ }
+ const tool={key:'BUNDLE:example',name:'示例整包',family:'BUNDLE',
+  taxonomy:{label:'发展测评',primaryPath:'综合测量工具',scope:'整套',matchReason:'覆盖工作记忆更新'}}
+ const source={name:'示例整包',version:'1.0.0',primaryPath:'综合测量工具',rationale:'综合评估多项能力',metrics:['测量指标'],matched:true}
+ client.get.mockImplementation(async(path:string)=>{
+  const url=new URL(path,'http://local.test')
+  if(url.pathname===base+'/taxonomy')return reply(taxonomy)
+  if(url.pathname===base+'/tool-details')return reply({versions:[source]})
+  if(url.pathname===base+'/tools'&&url.searchParams.has('q'))return reply({list:[tool],hasMore:true})
+  if(url.pathname===base+'/current-tools')return reply({list:[tool]})
+  return read(path)
+ })
+ renderLicenses()
+ fireEvent.click(await screen.findByRole('checkbox',{name:scale.name+' 量表'}))
+ const input=screen.getByRole('searchbox',{name:'搜索许可工具'})
+ fireEvent.change(input,{target:{value:'配置别名'}})
+ expect(screen.getByRole('button',{name:'加入全部匹配工具'})).toBeDisabled()
+ fireEvent.submit(input.closest('form')!)
+ expect(await screen.findByText('发展测评')).toBeVisible()
+ expect(client.get).not.toHaveBeenCalledWith(base+'/taxonomy?product=SCHOOL')
+ fireEvent.click(screen.getByText('按认知功能浏览'))
+ fireEvent.click(await screen.findByRole('checkbox',{name:/短时记忆与工作记忆/}))
+ expect(await screen.findByRole('checkbox',{name:/工作记忆更新 \(/})).toBeVisible()
+ expect(screen.queryByRole('checkbox',{name:/定向功能/})).toBeNull()
+ fireEvent.click(screen.getByRole('checkbox',{name:'查看完整分类'}))
+ expect(screen.getByRole('checkbox',{name:/定向功能/})).toBeVisible()
+ fireEvent.click(screen.getByRole('checkbox',{name:/工作记忆更新 \(/}))
+ fireEvent.click(screen.getByRole('checkbox',{name:/执行控制/}))
+ fireEvent.click(screen.getByRole('checkbox',{name:/综合测量工具 \(/}))
+ fireEvent.change(screen.getByRole('combobox',{name:'整套用途'}),{target:{value:'developmental-battery'}})
+ const expected=new URLSearchParams({product:'SCHOOL',q:'配置别名',domains:'07',constructs:'05.05',suite:'developmental-battery'})
+ await waitFor(()=>expect(client.get).toHaveBeenCalledWith(base+'/tools?'+expected+'&page=1'))
+ fireEvent.click(screen.getByRole('button',{name:'下一页工具'}))
+ await waitFor(()=>expect(client.get).toHaveBeenCalledWith(base+'/tools?'+expected+'&page=2'))
+ fireEvent.click(await screen.findByText('版本与分类依据'))
+ expect(await screen.findByText('综合评估多项能力')).toBeVisible()
+ expect(client.get).toHaveBeenCalledWith(base+'/tool-details?'+expected+'&key=BUNDLE%3Aexample')
+ fireEvent.click(screen.getByRole('button',{name:'加入全部匹配工具'}))
+ expect(await screen.findByLabelText('额度 · '+tool.name)).toBeVisible()
+ expect(client.get).toHaveBeenCalledWith(base+'/current-tools?'+expected)
+ fireEvent.click(screen.getByRole('button',{name:'清除筛选'}))
+ expect(screen.getByLabelText('额度 · '+tool.name)).toBeVisible()
+ expect(screen.getByLabelText('额度 · '+scale.name)).toBeVisible()
+ expect(input).toHaveValue('')
+ expect(client.post).not.toHaveBeenCalled()
 })

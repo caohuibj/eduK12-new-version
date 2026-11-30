@@ -1,0 +1,134 @@
+{
+  "toolKey": "jss8_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "同一件不公平的事",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "victim",
+      "observer",
+      "beneficiary",
+      "perpetrator"
+    ],
+    "scoreOrder": [
+      "victim",
+      "observer",
+      "beneficiary",
+      "perpetrator"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "victim",
+        "headline": "自己吃亏时：先分清事实、感受和需要",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份报告带走一句话：先看自己站在哪个位置，再想需要什么信息和行动，不把感受加成人品分。\n\nJSS-8记录四个视角中的自述或想象反应，不是遭遇次数；没经历过的情境也可能按想象回答。四项各两题均分1–6，分别看，不合成总分，也没有中文高低界线。它不能证明某件事确实不公，或你实际会怎样做。\n\n自己处于不利位置这一项，越大表示这次更认可面对无正当理由的差别待遇时，会生气或感到困扰。例如，同样投入却获得不同机会，可能让人想问规则是什么。这是情境例子，不是系统确认你遭受了什么。\n\n如果你已有核实信息、表达需要的方式，可以保留；如果反应强烈，也可以先给自己一点整理空间。感受值得听见，但事实、差异原因和可行途径仍需分别了解，不用靠争辩强弱证明是否公平。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一件愿意回顾的小事，分开写已知事实、尚不清楚的规则、自己的感受与希望。合适且安全时提出一个具体问题，如“这个安排按什么标准决定？”不把想象补成事实，也不要求立即当面对质。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "observer",
+        "headline": "旁观他人吃亏时：受到触动不等于已经帮助",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这两题均分1–6。越大表示这次更认可自己看到或得知别人受到不公平待遇时，会难受或受困扰；不是你目睹过多少次，更不是实际帮助能力。\n\n例如，在合作中得知某人的贡献没有被看见，你可能在意其处境。但目前知道多少信息、当事人希望怎样处理，都不能由这个分数回答。例子不是系统已看见的事件。\n\n若你愿意支持别人，可以保留尊重对方意愿的做法；若一时不知道怎么办，也不必靠激烈表态证明关心。先了解需要、再决定自己能安全地做什么。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "support",
+            "text": "在合适时问当事人是否需要倾听、信息或协助，先征得同意再代为表达或公开细节。自己能力有限时也可说明，寻找合适渠道，不把所有解决责任揽到身上。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "beneficiary",
+        "headline": "自己被动获益时：不安不是有错的证明",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这两题均分1–6。越大表示这次更认可在结果对自己有利、对他人不利时，会感到内疚或不安。它描述被动获益的视角，不等于你主动造成不公，也不证明你曾经历或实施了某种行为。\n\n例如，某项默认安排让你更容易得到资源，你可能想知道条件是否一致。不同结果是否缺乏正当理由，还要看规则和实际情况，不能只由内疚感决定。这里是例子，不是对你的指控。\n\n可以认真了解他人的处境，也不必把所有差别都当成自己的过错。若确有不合理之处，再在自己权限和现实条件内考虑怎样改进，而不是用持续责备替代处理。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "先核对一项具体安排的标准、自己知道的信息和别人实际受影响的部分。有不清楚的先询问；若确认存在不合理，可选择说明情况或向合适渠道提出调整，不为缓解内疚而替他人作决定。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "perpetrator",
+        "headline": "自己造成不公的想象：看反应，不先给自己定性",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这两题均分1–6。越大表示这次更认可如果自己以他人为代价获利、靠手段取得优势，会内疚或不安；不表示你做这种事更多，也不构成事件证据或道德鉴定。\n\n例如，把共同成果说成主要由自己完成，可能涉及对他人贡献的忽视。这是用来理解视角的例子，报告并没有指认你这样做过。感到内疚也不自动代表已经作出补救。\n\n如果现实中确有不妥，可以把注意力放到停止、澄清与修复；如果只是想象作答，不必把假设当成自己的罪证。反应强弱与具体责任需要分开看。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "只在确有具体事实时，核对自己做了什么、谁受影响、能停止或纠正哪一部分，例如准确补充贡献归属。倾听受影响者的需要，不要求对方立即原谅或安慰你；不要仅凭问卷分数向自己或他人定罪。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "独立中文成人工作稿尚未验证；四项为自述或想象反应，不证明事件、实际行为或道德高低。"
+    ],
+    "disclaimer": "仅供成人研究与自我了解，不用于心理诊断、录取、人事决策或道德评价。",
+    "artworkKey": "jss8_zh_cn_research/1.0.1/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

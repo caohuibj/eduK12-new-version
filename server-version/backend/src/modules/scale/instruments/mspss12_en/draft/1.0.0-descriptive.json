@@ -1,0 +1,10 @@
+{
+  "toolKey": "mspss12_en",
+  "contentVersion": "1.0.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.0.0-descriptive",
+  "referencePolicy": {
+    "type": "none"
+  },
+  "references": []
+}

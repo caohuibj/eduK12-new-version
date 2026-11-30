@@ -1,0 +1,168 @@
+{
+  "toolKey": "socs_s20_2023_zh_cn",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.0-step5-illustrated",
+  "title": "遇到困难时怎样对待自己",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-step5-illustrated",
+    "primaryScoreKeys": [
+      "recognizing_suffering",
+      "understanding_universality",
+      "feeling_for_self",
+      "tolerating_feelings",
+      "acting_to_alleviate",
+      "total"
+    ],
+    "scoreOrder": [
+      "recognizing_suffering",
+      "understanding_universality",
+      "feeling_for_self",
+      "tolerating_feelings",
+      "acting_to_alleviate",
+      "total"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "recognizing_suffering",
+        "headline": "识别痛苦：先看见，不要求马上解释清楚",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份报告带走一句话：关怀自己从辨认需要开始，不以马上好起来为合格标准。\n\n本版五个方面各四题均分、整体二十题均分，范围均1–5；越大表示更认可相应关怀方式，不是痛苦更严重。问一般自我描述，没有固定一周或一月窗口。下面例子供回顾，不是从答案得出的个人画像。\n\n识别这一项越大，表示更认同自己能注意到痛苦及其早期迹象。例如，忙完才发现一直紧绷，可以先知道自己需要缓一缓，不必立刻说清原因。已有辨认方式可以保留，暂时顾不上也不等于不够敏感。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一个愿意回顾的小片段，用一个普通词描述感受，再看有没有一个需要。说不清也可以，不用反复扫描自己或强迫继续回忆。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "understanding_universality",
+        "headline": "共同经历：不孤单，不等于你的困难不重要",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "四题均分1–5，越大表示更认同每个人都会在某些阶段经历痛苦、挣扎或不顺。它不是比较谁更惨，也不证明所有处境一样。\n\n例如，一次失误后觉得只有自己会这样，听见可信的人有相似经验，可能提供另一种看法；这只是例子，不要求你去寻找别人证明自己正常。\n\n可以保留有帮助的连接，也不必用“人人都这样”压下自己的需要。独特的损失、资源差异和现实支持仍值得认真了解。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "support",
+            "text": "愿意时，向一个安全、能尊重边界的人说一件具体困难，或先阅读一个可靠的相关经历。只借一点理解，不比赛痛苦，也不要求对方或自己立刻积极起来。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "feeling_for_self",
+        "headline": "关怀自己：可以承认失望，也保留照顾",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "四题均分1–5，越大表示更认同遇到困难或对自己失望时仍愿意善待、关心自己，并尝试照顾感受。它不要求感受立刻变好，也不证明客观能力。\n\n例如，事情未达预期，可以认真处理影响，同时不用恶劣语气对待自己。这个场景不是系统已认定你的经历。\n\n已有合适的关怀方式可以继续；一时难以做到，也不是另一项失败。调整感受不等于强压情绪或假装问题不存在。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "给自己一句既承认问题、又留有照顾空间的话，再选择一项实际支持。语气平实即可，不必夸自己；不能马上好受时，也不以此判断关怀有没有资格。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "tolerating_feelings",
+        "headline": "容纳感受：留一点选择，不是独自忍耐",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "四题均分1–5，越大表示更认同能与难受保持接触、不急于批判或被完全带走，给感受一点空间。它不是痛苦越多越好，也不是耐受力考试。\n\n例如，有点失落时知道它在，但仍能决定先休息或寻求帮助。这里只是温和情境的例子，不要求接触难以承受的经历。\n\n容纳不等于留在危险中、停止必要照护或承担所有责任。暂停、转移注意和现实支持都可以是选择。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "support",
+            "text": "只在轻微、愿意且安全时，先辨认感受，再选眼前适合的休息、求助或行动。若不舒服加重可以停止，不必用坚持来证明自己会关怀。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "acting_to_alleviate",
+        "headline": "行动照顾自己：从实际条件里选一步",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "四题均分1–5，越大表示更认同痛苦或不安时会尝试照顾自己、做有利于自己的事；不是已经解决了问题或行动越多越好。\n\n例如，在需要休息时减少一项可减少的任务，和找人问清困难一样，可能是你愿意考虑的小动作。例子不是针对分数开出的处方。\n\n如果已有适合的方法，可以保留；时间、经济和可用支持有限时，也需要调整现实条件，不把行动受限当成不重视自己。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一项确实可行的照顾，写清需要什么条件、能否有人协助。做后看是否贴近需要；没有帮助就调整，也可以先减少要求，不必继续加任务。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "total",
+        "headline": "整体描述：五种回应，不是一条必须走完的流程",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "二十题整体均分1–5，越大表示这次整体更认可识别痛苦、理解共同经历、关怀、容纳和照顾行动等描述。这是本平台明确使用的均分整理，不是能力、诊断或疗效等级。\n\n例如，容易注意到难受，但暂时没有行动资源，和别的组合可能得到相近均分。总数不能替你分辨具体处境，五个方面也不要求按顺序完成。\n\n可以保留已有支撑，只从一个当下最相关的需要开始。不必拿到更大分数，才值得获得关怀。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "在真实生活里选一个最想照顾的需要，只挑一个能承受的小动作或支持请求。之后看需要是否被回应，不只盯均分；不适合可以跳过或换方法。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "中文证据限职场样本；第9题平台勘误未单独验证，本版不作等级、诊断或疗效判断。"
+    ],
+    "disclaimer": "用于成人回顾面对痛苦时的自我关怀方式；不是诊断、筛查或疗效判断。",
+    "artworkKey": "socs_s20_2023_zh_cn/1.0.1/1.1.0-step5-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-step5-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

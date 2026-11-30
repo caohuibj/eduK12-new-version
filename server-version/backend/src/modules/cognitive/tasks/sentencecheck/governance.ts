@@ -2,6 +2,18 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'sentencecheck',
+  taxonomy: {
+    label: "句图核对",
+    primary: "09.05",
+    secondary: [],
+    aliases: ["句图验证推理", "句图匹配", "句子理解"],
+    rationale: "理解句子的含义并与图像事实核对，以匹配判断正确率描述句子理解。",
+    metrics: ["accuracy"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+      "1.1.0/1.1.0": null,
+    },
+  },
   educationalPurpose: '读一句关于图形的话，判断它和图片是否相符。',
   plainAbilityHint: '理解句子（含否定）并与事实核对',
   interactionFamily: 'button_choice',

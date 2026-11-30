@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
     testType: 'picturesequence',
+    taxonomy: {
+      label: "图片事件顺序记忆",
+      primary: "06.01",
+      secondary: [],
+      aliases: ["图片序列学习", "图片顺序回忆", "Picture Sequence"],
+      rationale: "学习并恢复图像事件的顺序，按正确相邻对及多次学习增益描述事件记忆。",
+      metrics: ["adjacentPairScore", "learningGain"],
+      reviewedVersions: {
+        "1.0.0/1.0.0": null,
+      },
+    },
     educationalPurpose: '记住一组图片事件的发生顺序并还原。',
     plainAbilityHint: '事件顺序的记忆',
     interactionFamily: 'item_ordering',

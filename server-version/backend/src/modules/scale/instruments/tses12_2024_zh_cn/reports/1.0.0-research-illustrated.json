@@ -1,0 +1,121 @@
+{
+  "toolKey": "tses12_2024_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "把教学中的把握感分开看",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "tses12_2024_zh_cn/1.1.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "engagement",
+      "instruction",
+      "management"
+    ],
+    "scoreOrder": [
+      "engagement",
+      "instruction",
+      "management"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "engagement",
+        "scoreLabel": "促进学生参与",
+        "headline": "促进学生参与",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "四题均分1–9。分数越高，表示你越有把握调动学生参与或与家庭合作。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回顾一次学生原本不愿意参与、后来愿意尝试的经历。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "instruction",
+        "scoreLabel": "使用教学策略",
+        "headline": "使用教学策略",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "四题均分1–9。分数越高，表示你越有把握运用提问、评价、解释和替代方法。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想最近一次重新解释难点时，你换用了什么例子。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "management",
+        "scoreLabel": "课堂管理",
+        "headline": "课堂管理",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "四题均分1–9。分数越高，表示你越有把握维持适合学习的课堂秩序。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回顾一次课堂受干扰的情况，哪一步帮助学生回到了任务上？"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "三个维度各自反映这次作答的把握程度。结合教学条件及经验解释。",
+      "研究样本的均值不作为个人评优标准。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

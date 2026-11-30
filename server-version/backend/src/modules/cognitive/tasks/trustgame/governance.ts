@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'trustgame',
+  taxonomy: {
+    label: "分配公平性回应",
+    primary: "13.06",
+    secondary: [],
+    aliases: ["最后通牒博弈", "信任与公平博弈", "Ultimatum Game", "公平判断"],
+    rationale: "对预设点数分配选择接受或拒绝，以不公平提议接受率及总接受率描述本次回应。",
+    metrics: ["unfairAcceptanceRate", "acceptanceRate"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '预设模拟方案提出点数分配，你决定接受还是拒绝；拒绝则双方都得零，没有实时同伴或真实交易。',
   plainAbilityHint: '对不公平分配的反应与取舍',
   interactionFamily: 'multi_option_selection',

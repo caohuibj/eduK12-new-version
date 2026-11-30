@@ -1,4 +1,5 @@
 import {SurveyReinterpretationStudio} from './SurveyReinterpretationStudio'
+import {formatDeclaredMetricValue} from '../modules/reporting/declaredMetricValue'
 import {ReportDetails} from '../modules/reporting/ReportPrimitives'
 import {ScaleReportArtworkHero,ScaleReportBandArtwork} from '../modules/reporting/ScaleReportArtwork'
 import type {ReactNode} from 'react'
@@ -13,16 +14,16 @@ type View={accessAudience:'researcher';intendedAudience:string;sourceFinalHash:s
 const reportStatus:Record<string,string>={READY:'可查看原报告',NOT_SELECTED:'提交时未选模板',NOT_RECORDED:'当时未记录报告状态',UNAVAILABLE:'原报告暂不可用'}
 const text=(value:unknown)=>typeof value==='string'?value:''
 const record=(value:unknown):Record<string,unknown>=>value&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:{}
-const valueText=(value:unknown)=>typeof value==='number'&&Number.isFinite(value)?String(value):'不可用'
+const valueText=(metric:Record<string,unknown>)=>formatDeclaredMetricValue(metric.value,metric.displayPrecision)??'不可用'
 function Block({value}:{value:unknown}){
   const block=record(value)
   if(block.type==='TEXT')return <p className="whitespace-pre-wrap">{text(block.text)}</p>
   if(block.type==='REFERENCE_BAND')return <section><p className="whitespace-pre-wrap">{text(block.text)}</p>
     {Array.isArray(block.guidance)&&block.guidance.map((line,index)=><p key={index}>{text(line)}</p>)}</section>
-  if(block.type==='METRIC')return <p>{text(block.label)||text(block.metricKey)}：{valueText(block.value)} {text(block.unit)}
+  if(block.type==='METRIC')return <p>{text(block.label)||text(block.metricKey)}：{valueText(block)} {text(block.unit)}
     {Array.isArray(block.referenceStatus)&&block.referenceStatus.map((ref,index)=>{const r=record(ref);return <span key={index}> · {text(r.referenceKind)}：{text(r.status)}</span>})}</p>
   if(block.type==='CHART')return <figure><figcaption>{text(block.caption)||'冻结指标表'}</figcaption><table className="w-full text-sm"><thead><tr><th>指标</th><th>值</th><th>单位</th></tr></thead>
-    <tbody>{Array.isArray(block.metrics)&&block.metrics.map((entry,index)=>{const metric=record(entry);return <tr key={index}><th>{text(metric.metricKey)}</th><td>{valueText(metric.value)}</td><td>{text(metric.unit)}</td></tr>})}</tbody></table></figure>
+    <tbody>{Array.isArray(block.metrics)&&block.metrics.map((entry,index)=>{const metric=record(entry);return <tr key={index}><th>{text(metric.metricKey)}</th><td>{valueText(metric)}</td><td>{text(metric.unit)}</td></tr>})}</tbody></table></figure>
   if(block.type==='ASSET')return <p>附件：{text(block.alt)}（未取得独立附件访问链接，不加载资源）</p>
   return null
 }

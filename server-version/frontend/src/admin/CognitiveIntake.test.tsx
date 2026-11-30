@@ -14,7 +14,7 @@ const selection={schemaVersion:1,items:[choice]}
 const plan={...choice,action:'CREATE_DRAFT',reasons:[],sourceHash:'same-source'}
 const candidate={...choice,name:'数字线估计',reportVersion:'1.0.1',
   profiles:[{key:'experience',estimatedMinutes:[2,2]},{key:'research',estimatedMinutes:[6,9]}],reportMetrics:['paePercent','biasPercent'],plan}
-const catalog={schemaVersion:1,registered:[candidate,{...candidate,testType:'symbolmatch',name:'符号数字配对',plan:{...plan,testType:'symbolmatch'}}],
+const catalog={schemaVersion:1,registered:[candidate,{...candidate,testType:'symbolmatch',name:'符号数字配对',taxonomy:{label:'符号数字匹配',primaryPath:'加工速度与反应时 → 符号编码与匹配速度',aliases:['查表配对']},plan:{...plan,testType:'symbolmatch'}}],
   pending:[{testType:'wordproblem',sourcePR:441,reasons:['科研版所需题量超过现有独立材料，待审核。']}]}
 const response=(data:unknown)=>({code:0,message:'ok',data})
 const operation=(row:unknown,mode='PREVIEW')=>response({schemaVersion:1,mode,rows:[row],hasBlocked:false})
@@ -119,9 +119,11 @@ it('isolates state by the current system administrator and ignores a late respon
 
 it('filters registered candidates and focuses the selected operation panel',async()=>{
  render(<CognitiveIntake/>);await screen.findByText('数字线估计',{selector:'strong'})
- fireEvent.change(screen.getByRole('searchbox',{name:'检索认知候选'}),{target:{value:'symbolmatch'}})
- expect(screen.queryByText('数字线估计',{selector:'strong'})).toBeNull()
- expect(screen.getByText('符号数字配对',{selector:'strong'})).toBeVisible()
+ for(const term of ['symbolmatch','查表配对','加工速度与反应时']){
+   fireEvent.change(screen.getByRole('searchbox',{name:'检索认知候选'}),{target:{value:term}})
+   expect(screen.queryByText('数字线估计',{selector:'strong'})).toBeNull()
+   expect(screen.getByText('符号数字配对',{selector:'strong'})).toBeVisible()
+ }
  choose('符号数字配对')
  expect(screen.getByRole('region',{name:'本次认知配置选择'})).toHaveFocus()
  expect(screen.getByRole('button',{name:'预览所选配置'})).toBeVisible()
@@ -243,4 +245,17 @@ it('saves a report pending independent approval and opens the exact profile with
  expect(mock.post).toHaveBeenLastCalledWith(profilePath+'/approve',{
   requestId:expect.any(String),expectedArtifactHash:hash,allowedProducts:['SCHOOL'],reason:'审核通过',
  })
+})
+
+it('keeps examiner profiles discoverable and requires explicit selection of their only supported product',async()=>{
+ const name='汉字字词认读',published={...plan,testType:'hanziwordreading',action:'ALREADY_PRESENT',configId:'oral-config',status:'PUBLISHED'}
+ mock.get.mockImplementation(async(path:string)=>path.startsWith(root)
+   ?response({...catalog,registered:[{...candidate,testType:'hanziwordreading',name,plan:published}]})
+   :response({configId:'oral-config',profile:'experience',title:name,artifactHash:'a'.repeat(64),approvedProducts:[],eligibleProducts:['SCHOOL']}))
+ render(<CognitiveIntake/>);await screen.findByText(name,{selector:'strong'});choose(name)
+ fireEvent.click(screen.getByRole('button',{name:'预览 Profile 摘要'}))
+ expect(await screen.findByRole('checkbox',{name:'SCHOOL'})).not.toBeChecked()
+ for(const product of ['SURVEY','TRAINING','TEACHER'])expect(screen.queryByRole('checkbox',{name:product})).toBeNull()
+ expect(screen.getByRole('button',{name:'批准并启用此 Profile'})).toBeDisabled()
+ expect(mock.post).not.toHaveBeenCalled()
 })

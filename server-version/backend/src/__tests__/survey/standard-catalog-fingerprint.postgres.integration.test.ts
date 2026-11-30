@@ -61,5 +61,6 @@ suite('SDQ and original shared Scale coexist in the actual Survey admin director
   expect(accepted.status).toBe(200)
   expect((await call('/policies',{...sdq.policyIdentity,fingerprint:'0'.repeat(64),expectedVersion:1,decision:'APPROVED',paused:false,reason:'Synthetic altered identity'})).status).toBe(409)
   expect((await call('/policies',{resourceKey:'standard:sdq_teacher_zh_cn:synthetic-not-a-release',fingerprint:sdq.policyIdentity.fingerprint,expectedVersion:0,decision:'APPROVED',paused:false,reason:'Synthetic wrong version'})).status).toBe(409)
- })
+ // The complete traversal exercises every 25-row page over HTTP with real PostgreSQL.
+ },30_000)
 })

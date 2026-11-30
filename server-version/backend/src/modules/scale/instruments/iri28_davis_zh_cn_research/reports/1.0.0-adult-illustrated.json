@@ -1,0 +1,206 @@
+{
+  "toolKey": "iri28_davis_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-adult-illustrated",
+  "title": "IRI-28｜理解他人时的不同反应",
+  "report": {
+    "reportVersion": "1.0.0-adult-illustrated",
+    "artworkKey": "iri28_davis_zh_cn_research/1.0.0/1.0.0-adult-illustrated",
+    "primaryScoreKeys": [
+      "perspective_taking",
+      "empathic_concern",
+      "fantasy",
+      "personal_distress"
+    ],
+    "scoreOrder": [
+      "perspective_taking",
+      "empathic_concern",
+      "fantasy",
+      "personal_distress"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "perspective_taking",
+        "headline": "观点采择",
+        "summary": "分数描述你报告的站在别人的角度理解情境的倾向。它反映自评习惯，与读心或准确判断他人感受不同。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "观点采择（0–28）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次有分歧的谈话。先试着用自己的话复述对方的观点，再问对方你听得是否准确。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "empathic_concern",
+        "headline": "同理关怀",
+        "summary": "分数描述你看到别人遇到难处时报告的牵挂与保护倾向。它与实际能提供的帮助需要分开看。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "同理关怀（0–28）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "遇到别人有难处，可以从一句询问开始，例如问对方希望有人陪、被倾听，还是需要具体帮助。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "fantasy",
+        "headline": "投入虚构情境",
+        "summary": "分数描述你读小说、看戏或看电影时，报告的把自己放进情境或跟随角色感受的倾向。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "投入虚构情境（0–28）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一段你印象深刻的故事。试着区分角色的感受、你推测其他角色的看法，以及你自己的感受。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "personal_distress",
+        "headline": "自身情绪困扰",
+        "summary": "分数描述你在紧张、情绪强烈或突发情境里报告的自身不安。它与对他人的关怀是不同的感受。",
+        "source": {
+          "type": "score_only"
+        },
+        "scoreLabel": "自身情绪困扰（0–28）",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "有强烈紧张时，可以先停一下、确认眼前最需要处理的事，再选择是否需要他人接手或帮助。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "四项分数反映不同情境里的自我感受。可以分别结合一个生活例子来读，没有用于评价你的总分。",
+      "每项使用对应七题，答全才显示。这份报告只帮助回顾自己的反应和经验。"
+    ],
+    "disclaimer": "这是根据这一次自评生成的研究试算结果。它可帮助回顾经历，不能用于诊断、排名或选拔。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-adult-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  },
+  "template": {
+    "title": "IRI-28｜理解他人时的不同反应",
+    "artworkKey": "iri28_davis_zh_cn_research/1.0.0/1.0.0-adult-illustrated",
+    "blocks": [
+      {
+        "type": "METRIC",
+        "metricKey": "perspective_taking",
+        "label": "观点采择（0–28）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "分数描述你报告的站在别人的角度理解情境的倾向。它反映自评习惯，与读心或准确判断他人感受不同。"
+      },
+      {
+        "type": "TEXT",
+        "text": "回想一次有分歧的谈话。先试着用自己的话复述对方的观点，再问对方你听得是否准确。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "empathic_concern",
+        "label": "同理关怀（0–28）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "分数描述你看到别人遇到难处时报告的牵挂与保护倾向。它与实际能提供的帮助需要分开看。"
+      },
+      {
+        "type": "TEXT",
+        "text": "遇到别人有难处，可以从一句询问开始，例如问对方希望有人陪、被倾听，还是需要具体帮助。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "fantasy",
+        "label": "投入虚构情境（0–28）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "分数描述你读小说、看戏或看电影时，报告的把自己放进情境或跟随角色感受的倾向。"
+      },
+      {
+        "type": "TEXT",
+        "text": "想一段你印象深刻的故事。试着区分角色的感受、你推测其他角色的看法，以及你自己的感受。"
+      },
+      {
+        "type": "METRIC",
+        "metricKey": "personal_distress",
+        "label": "自身情绪困扰（0–28）",
+        "display": "RAW"
+      },
+      {
+        "type": "TEXT",
+        "text": "分数描述你在紧张、情绪强烈或突发情境里报告的自身不安。它与对他人的关怀是不同的感受。"
+      },
+      {
+        "type": "TEXT",
+        "text": "有强烈紧张时，可以先停一下、确认眼前最需要处理的事，再选择是否需要他人接手或帮助。"
+      }
+    ],
+    "limitations": [
+      "四项分数反映不同情境里的自我感受。可以分别结合一个生活例子来读，没有用于评价你的总分。",
+      "每项使用对应七题，答全才显示。这份报告只帮助回顾自己的反应和经验。"
+    ],
+    "disclaimer": "这是根据这一次自评生成的研究试算结果。它可帮助回顾经历，不能用于诊断、排名或选拔。"
+  }
+}

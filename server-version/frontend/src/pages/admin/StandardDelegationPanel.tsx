@@ -19,7 +19,7 @@ type Pending=(
  {kind:'ISSUE';request:Issue;school:Choice;administrator:Choice;cover:Cover}|
  {kind:'REVOKE';grantId:string;request:{expectedVersion:number;reason:string};schoolName:string;adminName:string;expectedResourceKey?:string}
 )&{hadUnknown:boolean}
-type Props={actorId:string;combination:Combination;onClose:()=>void;initialProduct?:Product}
+type Props={actorId:string;combination:Combination;onClose:()=>void;initialProduct?:Product;exactEntryOnly?:boolean}
 const labels={SCHOOL:'School',TEACHER:'Teacher'}
 const states={SCHEDULED:'待生效',ACTIVE:'生效中',EXPIRED:'已到期',REVOKED:'已撤销'}
 const futureScope='这是该测量版本在本入口当前可分发的组合；同一测量版本今后新获准组合也在这笔委托范围内，直到到期或撤销。'
@@ -57,19 +57,21 @@ export default function StandardDelegationPanel(props:Props){
  const [product,setProduct]=useState<Product>(props.initialProduct??'SCHOOL'),[locked,setLocked]=useState(false),[dirty,setDirty]=useState(false)
  return <section className="standard-delegation" aria-label="组合分配权限">
   <header className="sys-section-heading"><div><h3>分配权限 · {props.combination.title}</h3><p>{versions(props.combination)}</p></div><button type="button" disabled={locked} onClick={()=>{if(!dirty||window.confirm('关闭当前分配面板？未提交的选择将清除。'))props.onClose()}}>关闭分配面板</button></header>
-  <label className="system-field">分发入口<select value={product} disabled={locked} onChange={event=>{
+  <label className="system-field">分发入口<select value={product} disabled={locked||props.exactEntryOnly} onChange={event=>{
    if(dirty&&!window.confirm('切换入口会清除未提交的选择，确认继续？'))return
    setDirty(false);setProduct(event.target.value as Product)
   }}><option value="SCHOOL">School</option><option value="TEACHER">Teacher</option></select></label>
   <DelegationSession key={props.actorId+':'+props.combination.id+':'+product} {...props} product={product} onLocked={setLocked} onDirty={setDirty}/>
  </section>
 }
-function DelegationSession({actorId,combination,product,onLocked,onDirty}:{actorId:string;combination:Combination;product:Product;onLocked:(value:boolean)=>void;onDirty:(value:boolean)=>void}){
+function DelegationSession({actorId,combination,product,onLocked,onDirty,exactEntryOnly}:{exactEntryOnly?:boolean;actorId:string;combination:Combination;product:Product;onLocked:(value:boolean)=>void;onDirty:(value:boolean)=>void}){
  const releaseId=combination.id,base='/admin/permissions/standard-delegations/'+encodeURIComponent(releaseId)
  const storageKey='standard-delegation-pending:'+actorId+':'+releaseId+':'+product
  const [initial]=useState(()=>restore(storageKey,actorId,releaseId,product))
  const [pending,setPending]=useState<Pending|null>(initial.pending),[storageError,setStorageError]=useState(initial.error)
- const [scope,setScope]=useState<Scope>(initial.pending?.kind==='ISSUE'?initial.pending.request.scope??'MEASUREMENT':'MEASUREMENT')
+ const [selectedScope,setScope]=useState<Scope>(initial.pending?.kind==='ISSUE'?initial.pending.request.scope??'MEASUREMENT':'MEASUREMENT')
+ const scope = pending?.kind==='ISSUE' ? pending.request.scope??'MEASUREMENT' : exactEntryOnly ? 'COMBINATION' : selectedScope
+ const priorWiderRequest = exactEntryOnly && pending?.kind==='ISSUE' && scope!=='COMBINATION'
  const [data,setData]=useState<Directory|null>(null),[loading,setLoading]=useState(true),[loadError,setLoadError]=useState(''),[reload,setReload]=useState(0)
  const [schoolInput,setSchoolInput]=useState(''),[schoolQuery,setSchoolQuery]=useState(''),[schoolPage,setSchoolPage]=useState(1),[school,setSchool]=useState<Choice|null>(null)
  const [adminInput,setAdminInput]=useState(''),[adminQuery,setAdminQuery]=useState(''),[adminPage,setAdminPage]=useState(1),[administrator,setAdministrator]=useState<Choice|null>(null)
@@ -188,7 +190,7 @@ function DelegationSession({actorId,combination,product,onLocked,onDirty}:{actor
   {loading&&<p role="status">正在读取本入口的完整组合范围及原委托…</p>}{loadError&&<p role="alert" className="sys-message sys-error">{loadError} 当前未展示旧列表。<button type="button" disabled={busy} onClick={()=>setReload(old=>old+1)}>重新读取分配范围</button></p>}
   {storageError&&<p role="alert" className="sys-message sys-error">{storageError}</p>}{error&&<p role="alert" className="sys-message sys-error">{error}</p>}{notice&&<p role="status" className="sys-message">{notice}</p>}
   {coverage&&<section className="standard-delegation-cover" aria-label="实际委托范围">
-   <label className="system-field">委托范围<select value={scope} disabled={formLocked} onChange={event=>setScope(event.target.value as Scope)}>
+   <label className="system-field">委托范围<select value={scope} disabled={formLocked||exactEntryOnly} onChange={event=>setScope(event.target.value as Scope)}>
     <option value="MEASUREMENT">{scopes.MEASUREMENT}</option><option value="COMBINATION"
       disabled={!coverage.combinationCoverageDigest||!combinationKeyMatches(coverage.combinationResourceKey,releaseId)}>{scopes.COMBINATION}</option>
    </select></label>
@@ -196,7 +198,7 @@ function DelegationSession({actorId,combination,product,onLocked,onDirty}:{actor
    <ul>{actualCombinations.map(row=><li key={row.id}>{versions(row)}</li>)}</ul><details><summary>精确来源标识</summary><code>{scopedKey(coverage,scope)}</code></details>
   </section>}
   {data&&!data.cover.assignable&&<p className="sys-message">当前选中组合不可新增分配。历史委托仍可在下方查询、核对和撤销。</p>}
-  {pending&&<section className="sys-message" aria-label="待核对分配请求"><h4>{pending.kind==='ISSUE'?'签发请求待核对':'撤销请求待核对'}</h4><p>{pending.kind==='ISSUE'?pending.school.label+' · '+pending.administrator.label:pending.schoolName+' · '+pending.adminName}。原入口、组合与请求已经锁定。</p><div className="system-actions"><button type="button" disabled={busy} onClick={()=>void operate(()=>send(pending))}>重试同一请求</button><button type="button" disabled={busy} onClick={readPending}>读取原委托当前状态</button>{verified&&(pending.kind==='ISSUE'||verified.revokedAt&&verified.version>pending.request.expectedVersion)&&<button type="button" disabled={busy} onClick={finishVerified}>按已读状态结束待核对</button>}</div><details><summary>原请求标识</summary><code>{pending.kind==='ISSUE'?pending.request.requestId:pending.grantId}</code></details></section>}
+  {pending&&<section className="sys-message" aria-label="待核对分配请求"><h4>{pending.kind==='ISSUE'?'签发请求待核对':'撤销请求待核对'}</h4><p>{pending.kind==='ISSUE'?pending.school.label+' · '+pending.administrator.label:pending.schoolName+' · '+pending.adminName}。原入口、组合与请求已经锁定。</p><div className="system-actions">{priorWiderRequest&&<p>此入口有先前的测量版本委托请求。可读取原记录，或前往版本治理页核对此请求。</p>}<button type="button" disabled={busy||priorWiderRequest} onClick={()=>void operate(()=>send(pending))}>重试同一请求</button><button type="button" disabled={busy} onClick={readPending}>读取原委托当前状态</button>{verified&&(pending.kind==='ISSUE'||verified.revokedAt&&verified.version>pending.request.expectedVersion)&&<button type="button" disabled={busy} onClick={finishVerified}>按已读状态结束待核对</button>}</div><details><summary>原请求标识</summary><code>{pending.kind==='ISSUE'?pending.request.requestId:pending.grantId}</code></details></section>}
   <div className="standard-delegation-grid">
    <section aria-label="搜索学校"><h4>选择学校</h4><form className="sys-search" onSubmit={event=>{event.preventDefault();setSchool(null);setSchoolPage(1);setSchoolQuery(schoolInput.trim());setReload(old=>old+1)}}><label><span className="sr-only">学校名称</span><input type="search" disabled={formLocked} maxLength={120} value={schoolInput} onChange={event=>setSchoolInput(event.target.value)} placeholder="搜索学校名称"/></label><button disabled={formLocked}>搜索学校</button></form><ul>{data?.schools.map(row=><li key={row.id}><div><strong>{row.label}</strong>{row.detail&&<small>{row.detail}</small>}</div><button type="button" disabled={formLocked} aria-pressed={school?.id===row.id} onClick={()=>setSchool(row)}>{school?.id===row.id?'已选':'选择'}学校 {row.label}</button></li>)}</ul>{data&&!data.schools.length&&<p>没有匹配的可用学校。</p>}<nav aria-label="学校候选分页"><button type="button" disabled={formLocked||schoolPage===1} onClick={()=>setSchoolPage(old=>old-1)}>上一页学校</button><span>第 {schoolPage} 页</span><button type="button" disabled={formLocked||!data?.moreSchools} onClick={()=>setSchoolPage(old=>old+1)}>下一页学校</button></nav></section>
    <section aria-label="搜索正式入口管理员"><h4>选择正式 {labels[product]} 入口管理员</h4><form className="sys-search" onSubmit={event=>{event.preventDefault();setAdministrator(null);setAdminPage(1);setAdminQuery(adminInput.trim());setReload(old=>old+1)}}><label><span className="sr-only">管理员姓名或账号</span><input type="search" disabled={formLocked} maxLength={120} value={adminInput} onChange={event=>setAdminInput(event.target.value)} placeholder="搜索姓名或账号"/></label><button disabled={formLocked}>搜索管理员</button></form><ul>{data?.administrators.map(row=><li key={row.id}><div><strong>{row.label}</strong>{row.detail&&<small>{row.detail}</small>}</div><button type="button" disabled={formLocked} aria-pressed={administrator?.id===row.id} onClick={()=>setAdministrator(row)}>{administrator?.id===row.id?'已选':'选择'}管理员 {row.label}</button></li>)}</ul>{data&&!data.administrators.length&&<p>没有匹配的当前正式入口管理员。校内业务账号不在此名单内。</p>}<nav aria-label="管理员候选分页"><button type="button" disabled={formLocked||adminPage===1} onClick={()=>setAdminPage(old=>old-1)}>上一页管理员</button><span>第 {adminPage} 页</span><button type="button" disabled={formLocked||!data?.moreAdministrators} onClick={()=>setAdminPage(old=>old+1)}>下一页管理员</button></nav></section>

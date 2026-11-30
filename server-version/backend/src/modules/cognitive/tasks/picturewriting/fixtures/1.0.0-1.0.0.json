@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "picturewriting",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "AI-authored synthetic work and scoring sheets for deterministic software QA only. No participant, real rater, norm or reliability estimate.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "picturewriting-mandarin-work-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-score-sheet",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 3,
+              "mode": "学生手写，主试照录",
+              "status": "rated",
+              "sample": "桥面盖着积雪。用扫帚把雪扫到两边。",
+              "elapsedMs": 44000,
+              "ratings": [
+                {
+                  "code": "QA-A",
+                  "scores": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "code": "QA-B",
+                  "scores": [
+                    2,
+                    2,
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "rated": 1,
+          "interrupted": 0,
+          "empty": 0,
+          "agreements": 1,
+          "compared": 3,
+          "disputed": 1,
+          "content": 1.5,
+          "contentCount": 1,
+          "organization": 2,
+          "organizationCount": 1,
+          "language": null,
+          "languageCount": 0
+        },
+        "qualityFlags": {
+          "noValid": false,
+          "excluded": false,
+          "disagreement": true
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "picturewriting-mandarin-work-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-score-sheet",
+        "trials": []
+      },
+      "expectedError": "版本、种子或作品数不符"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 1,
+          "stimulusSetVersion": "picturewriting-mandarin-work-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-score-sheet",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "item": 3,
+              "mode": "学生手写，主试照录",
+              "status": "rated",
+              "sample": "桥面盖着积雪。用扫帚把雪扫到两边。",
+              "elapsedMs": 44000,
+              "ratings": [
+                {
+                  "code": "QA-A",
+                  "scores": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expectedError": "完整作品和两份不同盲评记录是计分条件"
+    }
+  ]
+}

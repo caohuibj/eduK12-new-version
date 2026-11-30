@@ -1,0 +1,170 @@
+{
+  "toolKey": "cdse_sf25_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.0-research-illustrated",
+  "title": "把职业决策拆成具体任务",
+  "report": {
+    "reportVersion": "1.0.0-research-illustrated",
+    "artworkKey": "cdse_sf25_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+    "primaryScoreKeys": [
+      "decision"
+    ],
+    "scoreOrder": [
+      "decision",
+      "appraisal",
+      "information",
+      "selection",
+      "planning",
+      "solving"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "decision",
+        "scoreLabel": "职业决策自我效能均分",
+        "headline": "职业决策自我效能均分",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "25项平均为0–4分。分数越高，表示自己越有把握完成这些生涯决策任务。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "挑一项想完成的生涯任务，先定一个能在本周完成的步骤。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "appraisal",
+        "scoreLabel": "自我评估",
+        "headline": "自我评估",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这五项针对自我评估，均分范围为0–4分。可以结合某个近期要完成的具体任务理解。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次让你感到得心应手的经历，找出其中用到的能力。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "information",
+        "scoreLabel": "职业信息收集",
+        "headline": "职业信息收集",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这五项针对职业信息收集，均分范围为0–4分。可以结合某个近期要完成的具体任务理解。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "列出关于一个职业仍想弄清的一个问题。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "selection",
+        "scoreLabel": "目标选择",
+        "headline": "目标选择",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这五项针对目标选择，均分范围为0–4分。可以结合某个近期要完成的具体任务理解。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "把你考虑的两个方向放在一起，写下你最重视的选择条件。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "planning",
+        "scoreLabel": "制定计划",
+        "headline": "制定计划",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这五项针对制定计划，均分范围为0–4分。可以结合某个近期要完成的具体任务理解。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "为最想尝试的方向排出接下来两步。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "solving",
+        "scoreLabel": "解决问题",
+        "headline": "解决问题",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这五项针对解决问题，均分范围为0–4分。可以结合某个近期要完成的具体任务理解。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一想第一选择暂时走不通时，还有哪些现实的备选路径。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "各领域采用题均分。0–4与1–5、原十档本须区分记录。",
+      "部分中国研究把图书馆改为网络检索；两种表述需单独保留。"
+    ],
+    "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    }
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0-research-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

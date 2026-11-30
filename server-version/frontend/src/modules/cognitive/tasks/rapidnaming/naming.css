@@ -1,0 +1,20 @@
+.rapid-naming-sheet {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+  max-width: 47rem;
+  margin: 1rem auto;
+}
+.rapid-naming-sheet > div {
+  display: grid;
+  justify-items: center;
+  padding: 0.25rem;
+  border: 1px solid #d6dddf;
+}
+.rapid-naming-sheet svg {
+  max-width: 100%;
+}
+.rapid-naming-sheet select {
+  width: 100%;
+  max-width: 8rem;
+}

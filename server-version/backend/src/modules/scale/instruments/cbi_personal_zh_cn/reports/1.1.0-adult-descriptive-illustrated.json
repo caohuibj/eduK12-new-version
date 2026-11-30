@@ -1,0 +1,87 @@
+{
+  "toolKey": "cbi_personal_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.0-adult-descriptive-illustrated",
+  "title": "回顾最近的精力与疲惫",
+  "report": {
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "reportVersion": "1.1.0-adult-descriptive-illustrated",
+    "primaryScoreKeys": [
+      "personal_burnout"
+    ],
+    "scoreOrder": [
+      "personal_burnout"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "personal_burnout",
+        "headline": "整体疲惫：先看需要，不急着归因",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本次分数反映你自述的整体身体与情绪疲惫，并不只指教学工作。六题按0–100编码后，对可计分的已答题取均值，越大表示疲惫出现得更频繁；不是疲惫百分比或同龄排名。\n\n例如，备课后仍难恢复，也可能与睡眠、健康或生活照护任务交织。这只是帮助回顾的例子，不是系统确定的个人原因。带走一句话：疲惫值得被照顾，不必先证明自己足够累。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一次近期疲惫经历，写下当时的任务、休息条件和可用支持，区分能调整的安排与暂时无法改变的负担。"
+          },
+          {
+            "category": "support",
+            "text": "为下一个工作日争取一段不被事务打断的恢复时间，或请可信的人分担一项生活任务；持续影响日常生活时可寻求合适专业评估。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本独立中文工作稿尚未验证，无中国常模或诊断界值；至少回答3题才可计分，漏答不算零；有漏答时仅依据已答题，解释需谨慎。"
+    ],
+    "disclaimer": "这是一份待人工审校的中文工作稿，不是临床诊断，不评价教师能力，不用于绩效问责、录用或学校排名。结果反映这次自述体验；中文分数不能自动与国外样本比较。",
+    "artworkKey": "cbi_personal_zh_cn/1.0.0/1.1.0-adult-descriptive-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.0-adult-descriptive-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

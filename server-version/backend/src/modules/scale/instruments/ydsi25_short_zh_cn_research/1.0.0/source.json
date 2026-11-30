@@ -1,0 +1,1646 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "ydsi25_short_zh_cn_research",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "青少年数字技能指标（yDSI，25题简体研究译本）",
+      "abbreviation": "yDSI-25",
+      "instrumentFamily": "youth Digital Skills Indicator, short self-report"
+    },
+    "construct": {
+      "primaryDomain": "SELF_EFFICACY",
+      "secondaryDomains": [],
+      "constructDefinition": "测量能否独立完成数字技能活动的主观判断。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "ydsi25"
+      ]
+    },
+    "population": {
+      "minAge": 12,
+      "maxAge": 17,
+      "populationNotes": "项目用于12–17岁青少年。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 25,
+      "estimatedMinutes": 6,
+      "administrationModes": [
+        "DIGITAL_SELF_ADMINISTERED",
+        "PAPER"
+      ],
+      "timeFrame": "本次自评",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "逐题单选，题序及选项顺序固定。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "保留作者短版25项，编程单列。“不明白”依指南计0，“不愿回答”作为缺失；网页将两项特殊答案置于末尾，先拒答、后不理解。仅在该指标所需项目齐全时报告均分。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ydsi25_short_zh_cn_research-source",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "citation": "Helsper et al. (2021). The youth Digital Skills Indicator, section 8.3. CC BY-NC-SA 4.0. https://doi.org/10.5281/zenodo.4608010",
+        "url": "https://www.lse.ac.uk/asset-library/information/ydsi-questionnaire.pdf",
+        "locale": "en",
+        "territory": "ZZ",
+        "population": "ySKILLS欧洲青少年研究的自陈数字技能指标。",
+        "studyDesign": "题本结构或开发研究",
+        "rating": "MIXED",
+        "notes": "保留作者短版25项，编程单列。“不明白”依指南计0，“不愿回答”作为缺失；网页将两项特殊答案置于末尾，先拒答、后不理解。仅在该指标所需项目齐全时报告均分。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "zh-CN",
+    "localizationVersion": "1.0.0",
+    "translationSource": "https://www.lse.ac.uk/asset-library/information/ydsi-questionnaire.pdf",
+    "adaptationMethod": "DIRECT_TRANSLATION",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "reviewStatus": "PENDING",
+    "localEvidenceRefs": [],
+    "notes": "保留作者短版25项，编程单列。“不明白”依指南计0，“不愿回答”作为缺失；网页将两项特殊答案置于末尾，先拒答、后不理解。仅在该指标所需项目齐全时报告均分。 原作署名Helsper等，原作及本译文使用CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)。"
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "text": "请想想自己现在独立使用互联网、手机或电脑时能做到什么。每题选最符合自己的答案。看不懂题意可选“我不明白题目说的是什么”，不愿作答也可以单独选择。",
+    "language": "zh-CN",
+    "version": "1.0.0",
+    "source": "根据所列题本或论文整理的项目简体指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "requiredContextKeys": [],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 144,
+        "maxExclusive": 216
+      }
+    }
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "subject": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": true
+      },
+      "teacher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      },
+      "researcher": {
+        "rawAnswers": false,
+        "itemScores": false,
+        "methods": false,
+        "resultQualityDetails": false
+      }
+    }
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.0",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "display",
+      "scoring"
+    ],
+    "notes": [
+      "原版及本研究译文按 CC BY-NC-SA 4.0 署名、非商业、相同方式共享。中文版为本项目改译；出处、链接与名称见题本来源。"
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "不了解全部技能",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 66
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "overall": 0.0,
+            "technical": 0.0,
+            "programming": 0.0,
+            "information": 0.0,
+            "communication": 0.0,
+            "creation": 0.0
+          },
+          "totalScoreKeys": [
+            "overall",
+            "technical",
+            "programming",
+            "information",
+            "communication",
+            "creation"
+          ]
+        }
+      },
+      {
+        "name": "各项都很有把握",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 5
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "overall": 5.0,
+            "technical": 5.0,
+            "programming": 5.0,
+            "information": 5.0,
+            "communication": 5.0,
+            "creation": 5.0
+          },
+          "totalScoreKeys": [
+            "overall",
+            "technical",
+            "programming",
+            "information",
+            "communication",
+            "creation"
+          ]
+        }
+      },
+      {
+        "name": "混合作答",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 1
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 5
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 66
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 4
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 1
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "overall": 2.44,
+            "technical": 2.5,
+            "programming": 1.0,
+            "information": 2.5,
+            "communication": 2.5,
+            "creation": 2.5
+          },
+          "totalScoreKeys": [
+            "overall",
+            "technical",
+            "programming",
+            "information",
+            "communication",
+            "creation"
+          ]
+        }
+      },
+      {
+        "name": "拒答编程",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 99
+          },
+          {
+            "itemCode": "q8",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 3
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 3
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "overall": null,
+            "technical": 3.0,
+            "programming": null,
+            "information": 3.0,
+            "communication": 3.0,
+            "creation": 3.0
+          },
+          "totalScoreKeys": [
+            "overall",
+            "technical",
+            "programming",
+            "information",
+            "communication",
+            "creation"
+          ]
+        }
+      },
+      {
+        "name": "跳过信息题",
+        "answers": [
+          {
+            "itemCode": "q1",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q2",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q3",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q4",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q5",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q6",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q7",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q9",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q10",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q11",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q12",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q13",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q14",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q15",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q16",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q17",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q18",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q19",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q20",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q21",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q22",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q23",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q24",
+            "responseValue": 2
+          },
+          {
+            "itemCode": "q25",
+            "responseValue": 2
+          }
+        ],
+        "expected": {
+          "quality": "invalid",
+          "scores": {
+            "overall": null,
+            "technical": 2.0,
+            "programming": 2.0,
+            "information": null,
+            "communication": 2.0,
+            "creation": 2.0
+          },
+          "totalScoreKeys": [
+            "overall",
+            "technical",
+            "programming",
+            "information",
+            "communication",
+            "creation"
+          ]
+        }
+      }
+    ],
+    "definition": {
+      "schemaVersion": 2,
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "ydsi25_short_zh_cn_research",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.0"
+      },
+      "respondentType": "participant_self_report",
+      "source": {
+        "title": "youth Digital Skills Indicator, short self-report",
+        "citation": "Helsper et al. (2021). The youth Digital Skills Indicator, section 8.3. CC BY-NC-SA 4.0. https://doi.org/10.5281/zenodo.4608010",
+        "url": "https://www.lse.ac.uk/asset-library/information/ydsi-questionnaire.pdf",
+        "publicationYear": 2021
+      },
+      "license": {
+        "status": "verified",
+        "redistribution": "restricted",
+        "note": "原版及本研究译文按 CC BY-NC-SA 4.0 署名、非商业、相同方式共享。中文版为本项目改译；出处、链接与名称见题本来源。"
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "agreement",
+          "options": [
+            {
+              "value": 1,
+              "label": "完全不符合我",
+              "score": 1
+            },
+            {
+              "value": 2,
+              "label": "不太符合我",
+              "score": 2
+            },
+            {
+              "value": 3,
+              "label": "说不上符合或不符合",
+              "score": 3
+            },
+            {
+              "value": 4,
+              "label": "大多符合我",
+              "score": 4
+            },
+            {
+              "value": 5,
+              "label": "非常符合我",
+              "score": 5
+            },
+            {
+              "value": 99,
+              "label": "我不愿回答",
+              "score": -1
+            },
+            {
+              "value": 66,
+              "label": "我不明白题目说的是什么",
+              "score": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "q1",
+          "content": "我知道怎样调整隐私设置。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q2",
+          "content": "我知道怎样关闭移动设备的定位功能。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q3",
+          "content": "我知道怎样保护自己的设备，例如设置密码、解锁图案、指纹或面部识别。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q4",
+          "content": "我知道怎样把照片、文档或其他文件存到云端。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q5",
+          "content": "我知道怎样使用浏览器的无痕浏览功能。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q6",
+          "content": "我知道怎样拦截不想看到的弹窗或广告。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q7",
+          "content": "我知道怎样使用编程语言，例如Python。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q8",
+          "content": "我知道怎样选择合适的关键词来搜索网络信息。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q9",
+          "content": "我知道怎样找到以前浏览过的网站。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q10",
+          "content": "不管网站怎样布局，我都知道怎样在上面找到信息。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q11",
+          "content": "我知道怎样使用搜索引擎的高级搜索功能。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q12",
+          "content": "我知道怎样核查在网上找到的信息是否属实。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q13",
+          "content": "我知道怎样判断一个网站是否值得信任。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q14",
+          "content": "我知道怎样根据情况选择合适的沟通方式，例如打电话、发即时消息或电子邮件。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q15",
+          "content": "我知道在线交流时什么时候应当将麦克风静音或关闭摄像头。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q16",
+          "content": "我知道哪些自己的照片或信息适合在网上分享。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q17",
+          "content": "我知道什么时候适合或不适合使用表情符号、网络缩写或大写字母。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q18",
+          "content": "我知道怎样举报针对我或我所属群体的不友善内容。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q19",
+          "content": "我知道怎样辨别一个人是否正在网上受欺负。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q20",
+          "content": "我知道怎样把照片、音乐、视频或动图结合起来制作作品。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q21",
+          "content": "我知道怎样编辑已有的数字图片、音乐和视频。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q22",
+          "content": "我知道怎样让自己发布的内容被更多人看到。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q23",
+          "content": "我知道怎样根据别人的反应调整自己发布的内容。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q24",
+          "content": "我知道怎样区分网络上的赞助内容和非赞助内容，例如视频或社交媒体帖子。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "q25",
+          "content": "我知道怎样注明来源，并使用受版权保护的内容。",
+          "type": "single",
+          "required": true,
+          "sortOrder": 25,
+          "responseSetKey": "agreement",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "itemRules": [
+          {
+            "itemCode": "q1",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q2",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q3",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q4",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q5",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q6",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q7",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q8",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q9",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q11",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q14",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q21",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "q25",
+            "transform": {
+              "type": "identity"
+            }
+          }
+        ],
+        "scores": [
+          {
+            "key": "overall",
+            "type": "total",
+            "label": "数字技能自评总均分",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 5
+            }
+          },
+          {
+            "key": "technical",
+            "type": "dimension",
+            "label": "技术操作",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q1",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q2",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q3",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q4",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q5",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q6",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 5
+            }
+          },
+          {
+            "key": "programming",
+            "type": "dimension",
+            "label": "编程",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q7",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 5
+            }
+          },
+          {
+            "key": "information",
+            "type": "dimension",
+            "label": "信息查找与判断",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q8",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q9",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q13",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 5
+            }
+          },
+          {
+            "key": "communication",
+            "type": "dimension",
+            "label": "在线沟通与互动",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q19",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 5
+            }
+          },
+          {
+            "key": "creation",
+            "type": "dimension",
+            "label": "内容创作",
+            "direction": "higher_is_more",
+            "canonical": true,
+            "displayPrecision": 2,
+            "source": {
+              "type": "items",
+              "aggregation": "mean",
+              "items": [
+                {
+                  "itemCode": "q20",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q22",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q23",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q24",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "q25",
+                  "weight": 1
+                }
+              ]
+            },
+            "range": {
+              "min": 0,
+              "max": 5
+            }
+          }
+        ],
+        "scorerKey": "ydsi.short.v1"
+      },
+      "report": {
+        "reportVersion": "1.0.0-base",
+        "artworkKey": "ydsi25_short_zh_cn_research/1.0.0/1.0.0-research-illustrated",
+        "primaryScoreKeys": [
+          "overall"
+        ],
+        "scoreOrder": [
+          "overall",
+          "technical",
+          "programming",
+          "information",
+          "communication",
+          "creation"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "overall",
+            "scoreLabel": "数字技能自评总均分",
+            "headline": "数字技能自评总均分",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "25题平均为0–5分，包含独立编程题。分数越高，越认为自己能独立完成所列活动。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "区分做过、了解和仍想学习的事。"
+              }
+            ]
+          },
+          {
+            "scoreKey": "technical",
+            "scoreLabel": "技术操作",
+            "headline": "技术操作",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "本项为0–5分。分数越高，表示你越认为自己能独立完成这类活动。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "programming",
+            "scoreLabel": "编程",
+            "headline": "编程",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "本项为0–5分。分数越高，表示你越认为自己能独立完成这类活动。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "information",
+            "scoreLabel": "信息查找与判断",
+            "headline": "信息查找与判断",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "本项为0–5分。分数越高，表示你越认为自己能独立完成这类活动。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "communication",
+            "scoreLabel": "在线沟通与互动",
+            "headline": "在线沟通与互动",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "本项为0–5分。分数越高，表示你越认为自己能独立完成这类活动。",
+            "bands": [],
+            "guidance": []
+          },
+          {
+            "scoreKey": "creation",
+            "scoreLabel": "内容创作",
+            "headline": "内容创作",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "本项为0–5分。分数越高，表示你越认为自己能独立完成这类活动。",
+            "bands": [],
+            "guidance": []
+          }
+        ],
+        "limitations": [
+          "自评技能与实际操作技能可分别收集。",
+          "作者短版的四个领域各六项，编程一题仅进入其单项和全表均分。"
+        ],
+        "disclaimer": "本次结果供教育研究和本人回顾。请结合填写时的实际情况理解各项分数。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "STUDENT_SELF",
+          "audience": "student",
+          "locale": "zh-CN"
+        }
+      },
+      "referencePolicy": {
+        "type": "none"
+      }
+    }
+  }
+}

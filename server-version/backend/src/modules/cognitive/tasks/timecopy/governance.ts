@@ -2,6 +2,17 @@ import type { CognitiveLibraryCatalogEntry } from '../../library/catalog-contrac
 
 export const catalog: CognitiveLibraryCatalogEntry = {
   testType: 'timecopy',
+  taxonomy: {
+    label: "时距复现",
+    primary: "01.05",
+    secondary: [],
+    aliases: ["时间间隔复制", "时长复制", "Time Reproduction"],
+    rationale: "观察时距后再现相同时长，以复现误差相对于目标时长的比例描述时间知觉。",
+    metrics: ["meanAbsErrorRatio", "withinTwentyRate"],
+    reviewedVersions: {
+      "1.0.1/1.0.0": null,
+    },
+  },
   educationalPurpose: '先看一段光亮了多久，再用同样的时长复制出来。',
   plainAbilityHint: '对时间间隔的感知与复现',
   interactionFamily: 'incremental_button',

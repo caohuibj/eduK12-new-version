@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "symbolquantity",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Independent Python integer FNV1a/LCG, Fisher–Yates and 16-bit mask reconstruction. Number-to-dots targets: 2 skipped, 3 interrupted, 4 and 5 wrong, 6–9 correct (4/7 valid, 6 actual choices). Dots-to-number targets: 2 wrong, 3 and 4 skipped, 5–9 correct (5/8 valid, 6 choices).",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "totalTrials": 16,
+          "stimulusSetVersion": "dots-grid-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "arrays-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "test:dotsToNumber:5:546:equalArea:c488",
+              "answerIndex": 0,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 1,
+            "payload": {
+              "itemId": "test:dotsToNumber:8:789:fixedDot:3cb1",
+              "answerIndex": 1,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 2,
+            "payload": {
+              "itemId": "test:dotsToNumber:6:756:equalArea:1515",
+              "answerIndex": 2,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 3,
+            "payload": {
+              "itemId": "test:dotsToNumber:4:543:equalArea:4c01",
+              "answerIndex": null,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 4,
+            "payload": {
+              "itemId": "test:numberToDots:4:543:fixedDot:187-c101-8420",
+              "answerIndex": 2,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 5,
+            "payload": {
+              "itemId": "test:numberToDots:2:432:equalArea:1980-302-4080",
+              "answerIndex": null,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 6,
+            "payload": {
+              "itemId": "test:dotsToNumber:7:876:fixedDot:1e07",
+              "answerIndex": 1,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 7,
+            "payload": {
+              "itemId": "test:numberToDots:3:342:equalArea:2a0-630-8004",
+              "answerIndex": 0,
+              "interrupted": true
+            }
+          },
+          {
+            "trialIndex": 8,
+            "payload": {
+              "itemId": "test:dotsToNumber:3:342:fixedDot:1480",
+              "answerIndex": null,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 9,
+            "payload": {
+              "itemId": "test:numberToDots:9:789:fixedDot:7152-b196-15ed",
+              "answerIndex": 2,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 10,
+            "payload": {
+              "itemId": "test:numberToDots:5:546:fixedDot:5a1-4818-9132",
+              "answerIndex": 1,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 11,
+            "payload": {
+              "itemId": "test:numberToDots:7:678:equalArea:7848-60b6-84bd",
+              "answerIndex": 1,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 12,
+            "payload": {
+              "itemId": "test:numberToDots:8:879:fixedDot:a768-14e3-af34",
+              "answerIndex": 0,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 13,
+            "payload": {
+              "itemId": "test:numberToDots:6:765:equalArea:12a7-449c-5288",
+              "answerIndex": 1,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 14,
+            "payload": {
+              "itemId": "test:dotsToNumber:9:789:equalArea:d88f",
+              "answerIndex": 2,
+              "interrupted": false
+            }
+          },
+          {
+            "trialIndex": 15,
+            "payload": {
+              "itemId": "test:dotsToNumber:2:432:fixedDot:c0",
+              "answerIndex": 0,
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "scheduledTrials": 16,
+          "numberToDotsValid": 7,
+          "numberToDotsAnswered": 6,
+          "numberToDotsCorrect": 4,
+          "numberToDotsAccuracy": 0.5714285714285714,
+          "dotsToNumberValid": 8,
+          "dotsToNumberAnswered": 6,
+          "dotsToNumberCorrect": 5,
+          "dotsToNumberAccuracy": 0.625,
+          "interruptedTrials": 1,
+          "skippedTrials": 3
+        },
+        "qualityFlags": {
+          "noUsableAnswers": false,
+          "interruption": true,
+          "skipped": true,
+          "sparseNumberToDots": false,
+          "sparseDotsToNumber": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "totalTrials": 16,
+          "stimulusSetVersion": "dots-grid-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "arrays-golden",
+        "trials": []
+      },
+      "expectedError": "Symbol quantity expects 16 records, got 0"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "totalTrials": 16,
+          "stimulusSetVersion": "dots-grid-v1",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "arrays-golden",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "itemId": "test:dotsToNumber:5:546:equalArea:c488",
+              "answerIndex": 0,
+              "interrupted": false
+            }
+          }
+        ]
+      },
+      "expectedError": "Symbol quantity expects 16 records, got 1"
+    }
+  ]
+}

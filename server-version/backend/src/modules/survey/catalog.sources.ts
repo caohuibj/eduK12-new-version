@@ -1,4 +1,5 @@
 import {isSurveyCognitiveProfileRef,readSurveyCognitiveProfileSource,SURVEY_PROFILE_ADAPTER} from './cognitive-profile.source'
+import {surveyCognitiveProfileReadyHeader} from './cognitive-profile-readiness'
 import {resolveFrozenScaleInstructionForScale} from '../scale/onboarding/instrument-registry'
 import {catalogDiscoveryRecords,discoveryPageSql,jsonTagIds,sjtClassificationTags,sjtMetadataTagIds,discoveryFacets,discoveryJoin,discoverySqlFilter,governedDiscoveryIdentity} from './catalog-discovery'
 import {catalogTagFacets,matchesCatalogDiscovery,type CatalogClassificationTag,type CatalogDiscoveryFilters} from '../scale/library/catalog-discovery'
@@ -9,6 +10,7 @@ import { SURVEY_NATIVE_SJT_PROTOCOL,SurveySituationalProtocolError } from './sit
 import {isGovernedSource} from './governed-tool.model'
 import {readGovernedSource} from './governed-tool.service'
 import {isSurveyStandardSource,readOnlineStandardSnapshot} from './standard-triplet.catalog'
+import type {StandardAssignmentTarget} from '../measurement-content/standard-assignment-target'
 import {canonicalScalePresentation} from './catalog-scale.presentation'
 import { Prisma, PrismaClient } from '@prisma/client'
 import { prisma } from '../../config/database'
@@ -345,15 +347,15 @@ async function readCatalogSourceSnapshot(input:{actorUserId:string;ref:CatalogSo
   return snapshot(ref,row!.title,definition,definition,definition,null,{organizationId:ref.organizationId,revision:row!.revision,definitionDigest:row!.definitionDigest,createdByUserId:row!.createdByUserId})
 }
 /** Administrative caller owns authorization; omitted kind selects Scale, never a cross-product scan. */
-export async function listCatalogSources(input:{actorUserId:string;kind?:SurveyKind;organizationId?:string;page?:number;limit?:number;query?:string;includeGoverned?:boolean;discovery?:CatalogDiscoveryFilters},db:Database=prisma):Promise<CatalogSourcePage>{
-  const kind=input.kind??'SCALE'
+export async function listCatalogSources(input:{actorUserId:string;kind?:SurveyKind;organizationId?:string;page?:number;limit?:number;query?:string;includeGoverned?:boolean;discovery?:CatalogDiscoveryFilters;standardTarget?:StandardAssignmentTarget},db:Database=prisma):Promise<CatalogSourcePage>{
+  const kind=input.kind??'SCALE',target=input.standardTarget
   if(kind==='SJT'&&db===prisma)return prisma.$transaction(tx=>listCatalogSources(input,tx))
-  const limit=Math.min(25,Math.max(1,Math.floor(input.limit||25))),page=Math.max(1,Math.floor(input.page||1))
+  const limit=Math.min(25,Math.max(1,Math.floor(input.limit||25))),page=target?.releaseId?1:Math.max(1,Math.floor(input.page||1))
   if(page>CATALOG_MAX_PAGE)throw new CatalogSourceError('SOURCE_CATALOG_PAGE_LIMIT_EXCEEDED',400)
   let offset=(page-1)*limit
   const query=input.query?.trim()??'',pattern='%'+query.replace(/[\\%_]/g,'\\$&')+'%',contains={contains:query,mode:'insensitive' as const}
   const take=limit+1,refs:Array<{ref:CatalogSourceRef;title:string}>=[]
-  const records=catalogDiscoveryRecords(),filters=input.discovery??{},sourceTags=new Map<string,CatalogClassificationTag[]>()
+  const records=catalogDiscoveryRecords(),filters=target?.releaseId?{}:input.discovery??{},sourceTags=new Map<string,CatalogClassificationTag[]>()
   const sourceFacetTags:CatalogClassificationTag[]=[]
   const tagsForRef=(ref:CatalogSourceRef)=>sourceTags.get(ref.sourceId+':'+ref.sourceVersion)??sourceTags.get(ref.sourceId)
   const profileHeaders=new Map<string,{available:boolean;reason:string|null}>()
@@ -378,12 +380,13 @@ export async function listCatalogSources(input:{actorUserId:string;kind?:SurveyK
       FROM survey_standard_releases t
       ${discoveryJoin(records,{kind:Prisma.sql`'SCALE'`,key:Prisma.sql`t.tool_key`,version:Prisma.sql`t.snapshot->>'instrumentVersion'`,metadata:Prisma.sql`t.snapshot#>'{parts,CONTENT,reference,metadata}'`,locale:Prisma.sql`t.snapshot#>>'{definition,versionAxes,locale}'`,engine:Prisma.sql`NULL`,scoring:Prisma.sql`NULL`})}
       WHERE ${input.includeGoverned!==false} AND t.state='ONLINE'
-       AND (${query}='' OR t.tool_key ILIKE ${pattern} OR t.snapshot->>'title' ILIKE ${pattern} OR t.combination_hash ILIKE ${pattern})
+       ${target?Prisma.sql`AND t.tool_key=${target.toolKey}`:Prisma.empty}
+       ${target?.releaseId?Prisma.sql`AND t.id=${target.releaseId}`:Prisma.sql`AND (${query}='' OR t.tool_key ILIKE ${pattern} OR t.snapshot->>'title' ILIKE ${pattern} OR t.combination_hash ILIKE ${pattern})`}
       UNION ALL
       SELECT 1,s.id,NULL,s.id,s.id,s.instrument_version,s.name,s.id,discovery.ids,discovery.terms,discovery.tags
       FROM scales s
       ${discoveryJoin(records,{kind:Prisma.sql`'SCALE'`,key:Prisma.sql`s.code`,version:Prisma.sql`s.instrument_version`,engine:Prisma.sql`NULL`,scoring:Prisma.sql`NULL`},Prisma.sql`to_jsonb(s.tags)`)}
-      WHERE s.status='PUBLISHED' AND s.instrument_class='STANDARD' AND s.standard_source_kind='CODE_PACKAGE'
+      WHERE ${!target} AND s.status='PUBLISHED' AND s.instrument_class='STANDARD' AND s.standard_source_kind='CODE_PACKAGE'
        AND (${query}='' OR s.name ILIKE ${pattern} OR s.code ILIKE ${pattern})
        AND NOT EXISTS(SELECT 1 FROM survey_standard_releases online WHERE ${input.includeGoverned!==false} AND online.state='ONLINE' AND online.tool_key=s.code)
       `,filters,text:[Prisma.sql`v.title`,Prisma.sql`v.sort_key`,Prisma.sql`v."sourceVersion"`],order:Prisma.sql`v.tier,v.sort_key,v.sort_date,v.sort_id`,limit:take,offset}))
@@ -415,7 +418,7 @@ export async function listCatalogSources(input:{actorUserId:string;kind?:SurveyK
     if(input.includeGoverned!==false){
      const [header]=await db.$queryRaw<Array<{total:number;facetTags:CatalogClassificationTag[];list:Array<{id:string;name:string;profile:string;hash:string;available:boolean;classification_tags:CatalogClassificationTag[]}>}>>(Prisma.sql`WITH profiles AS MATERIALIZED (
       SELECT c.id,c.name,c.test_type,e.metadata#>>'{configuration,profile}' AS profile,p.fingerprint AS hash,(jsonb_agg(discovery.tags)->0) AS classification_tags,(jsonb_agg(discovery.ids)->0) AS ids,max(discovery.terms) AS terms,
-       bool_or(c.status='PUBLISHED' AND m.status='PUBLISHED' AND c.test_type IN ('reaction','gonogo') AND m.content#>'{executable,presentation}'='null'::jsonb AND t.template_hash IS NOT NULL AND e.metadata#>>'{executionRequirements,hasPresentation}'='false' AND e.metadata#>>'{executionRequirements,referenceCount}'='0') AS available
+       bool_or(${surveyCognitiveProfileReadyHeader}) AS available
       FROM survey_tool_policies p JOIN assessment_management_events e ON e.action='COGNITIVE_PROFILE_APPROVED' AND e.metadata->>'artifactFormatVersion'='2' AND e.metadata->>'artifactHash'=p.fingerprint
        JOIN cognitive_test_configs c ON c.id=e.resource_id
        LEFT JOIN measurement_content_releases m ON m.id=c.measurement_release_id AND m.id=e.metadata#>>'{configuration,measurement,releaseId}' AND m.content_hash=e.metadata#>>'{configuration,measurement,contentHash}'

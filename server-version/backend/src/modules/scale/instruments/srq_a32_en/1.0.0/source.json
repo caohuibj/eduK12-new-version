@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "srq_a32_en",
+    "instrumentVersion": "1.0.0"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "学业自我调节问卷（SRQ-A，32题正式英文版）",
+      "abbreviation": "SRQ-A 32",
+      "instrumentFamily": "Academic Self-Regulation Questionnaire"
+    },
+    "construct": {
+      "primaryDomain": "MOTIVATION",
+      "secondaryDomains": [
+        "SELF_REGULATION"
+      ],
+      "constructDefinition": "学生陈述开展学业活动的理由，涉及外在调节、内摄调节、认同调节和内在动机。",
+      "constructLevel": "SPECIFIC_CONSTRUCT",
+      "constructOverlapTags": [
+        "academic_motivation",
+        "autonomous_controlled_motivation"
+      ]
+    },
+    "population": {
+      "populationNotes": "小学高年级及初中学生本人。这里备案英文标准版，不包含学习困难学生17题另版。",
+      "respondentTypes": [
+        "SELF"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 32,
+      "estimatedMinutes": 10,
+      "administrationModes": [
+        "PAPER"
+      ],
+      "timeFrame": "平时参与四类学校任务的理由，无固定回顾天数。",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": [
+        "用时10分钟为项目准备时的估计。四组题干保持与各自理由配对，32个回答均采用由强至弱的四档属实程度。",
+        "标准版分组依次为家庭作业（1–8）、课内学习（9–16）、课堂难题（17–24）、学校整体表现（25–32）。四组都是同一套真切程度锚点，从左至右计4、3、2、1分；32题均无反向题。17题学习困难学生版采用不同题号与频率锚点。",
+        "原始定本与计分键：https://selfdeterminationtheory.org/wp-content/uploads/2022/02/SRQ-A_17item.pdf（标准版为前半部分）。"
+      ]
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "SUPPORTED"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "ryan-connell-1989",
+        "evidenceType": "STRUCTURAL_VALIDITY",
+        "population": "School children reporting reasons for academic behaviour",
+        "locale": "en",
+        "territory": "US",
+        "studyDesign": "Original research on perceived locus of causality and the ordering of different reasons for acting.",
+        "rating": "SUFFICIENT",
+        "citation": "Ryan RM, Connell JP. Perceived locus of causality and internalization: examining reasons for acting in two domains. J Pers Soc Psychol. 1989;57(5):749–761.",
+        "doi": "10.1037/0022-3514.57.5.749",
+        "url": "https://doi.org/10.1037/0022-3514.57.5.749",
+        "notes": "用于英文学校动机测量来源。不能由此确定简中学生常模或学校比较阈值。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "research-only-v1",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "allowedCommercialNatures": [
+      "NON_COMMERCIAL"
+    ],
+    "notes": [
+      "官方许可限非营利研究，商业使用及任何线上发布均须事先取得书面许可，第1条限制向第三方分发材料。平台嵌入与题本分发须另有适用书面权利凭证。",
+      "许可条款第1条见 https://selfdeterminationtheory.org/terms-and-conditions/ 。问卷入口见 https://selfdeterminationtheory.org/questionnaires/ 。",
+      "标准32题英文C应绑定英文报告1.0.0-descriptive-en。中文报告1.0.0-descriptive供团队审读。"
+    ]
+  },
+  "candidatePreview": {
+    "status": "CATALOG_ONLY",
+    "source": {
+      "title": "Center for Self-Determination Theory: Academic Self-Regulation Questionnaire, standard form",
+      "url": "https://selfdeterminationtheory.org/self-regulation-questionnaires/",
+      "citation": "Ryan & Connell (1989). Standard 32-item SRQ-A. Official manual includes a separate 17-item version for students with learning disabilities.",
+      "publicationYear": 1989
+    },
+    "reportPlan": {
+      "dimensionLabels": [
+        "外在调节",
+        "内摄调节",
+        "认同调节",
+        "内在动机",
+        "相对自主指数"
+      ],
+      "limitations": [
+        "标准32题原版以英文施测，针对小学高年级及初中。本项目备有英文学生报告和用于内部审读的中文报告。",
+        "各维度完整作答才展示均分；任何维度缺失时，相对自主指数留空。未采用本地常模、分档或诊断阈值。"
+      ],
+      "disclaimer": "本报告用于讨论学习动机。相对自主指数不代表学习能力、努力程度或学业成绩。"
+    },
+    "blockers": [
+      "EXECUTABLE_NOT_REGISTERED",
+      "官方许可第1条限制向第三方分发，线上发布须事先书面同意；尚缺适用本平台的书面凭证。"
+    ]
+  },
+  "localization": {
+    "schemaVersion": 1,
+    "sourceLocale": "en",
+    "targetLocale": "en",
+    "localizationVersion": "1.0.0",
+    "translationSource": "Center for Self-Determination Theory 标准32题英文本。目录引用官方来源。",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "reviewStatus": "PENDING",
+    "notes": "备案为原版英文。英文报告和中文内审读稿是项目独立撰写的解释；本条目没有中文题本。"
+  }
+}

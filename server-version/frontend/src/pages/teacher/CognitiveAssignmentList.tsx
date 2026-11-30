@@ -81,6 +81,8 @@ const CognitiveAssignmentList: React.FC = () => {
       && test.scoringVersion === selectedConfig.scoringVersion
     )
     : undefined
+  const profiles = selectedTest?.profiles ?? []
+  const selectedProfile = profiles.find(({ profile }) => profile === form.profile)?.profile ?? profiles[0]?.profile
   const precise=selectedConfig?.authorizationMode==='PRECISE'
   const preciseReady=Boolean(precise&&selectedConfig?.available===true&&selectedConfig.fixedProfile&&selectedConfig.configurationName&&selectedConfig.selectedBinding)
   const catalogMismatch = Boolean(selectedConfig) && !precise && !selectedTest
@@ -134,6 +136,7 @@ const CognitiveAssignmentList: React.FC = () => {
   const create = async () => {
     try {
       if(precise&&!preciseReady)throw Error(selectedConfig?.unavailableReason||'固定配置不可用，请管理员核对')
+      if (!precise && !selectedProfile) throw Error('所选版本没有可用测验档位，请重新选择任务类型。')
       setSaving(true)
       setError(null)
       const response = await cognitiveApi.createAssignment({
@@ -142,7 +145,7 @@ const CognitiveAssignmentList: React.FC = () => {
         configId: form.configId,
         instruction: form.instruction || undefined,
         maxAttempts: Number(form.maxAttempts) || 1,
-        ...(precise?{selectedBinding:selectedConfig!.selectedBinding!}:{profile:form.profile}),
+        ...(precise?{selectedBinding:selectedConfig!.selectedBinding!}:{ profile: selectedProfile }),
       })
       if (response.code !== 0 || !response.data) throw new Error(response.message || '创建失败')
       navigate(`/cognitive-assignments/${response.data.id}`)
@@ -253,11 +256,11 @@ const CognitiveAssignmentList: React.FC = () => {
               测验档位
               <select
                 className="mt-1 w-full border rounded px-3 py-2"
-                value={form.profile}
-                disabled={!selectedTest}
+                value={selectedProfile ?? ''}
+                disabled={!selectedProfile}
                 onChange={(e) => setForm({ ...form, profile: e.target.value as 'experience' | 'standard' | 'research' })}
               >
-                {(selectedTest?.profiles || []).map((profile) => (
+                {profiles.map((profile) => (
                   <option key={profile.profile} value={profile.profile}>
                     {profile.profile === 'experience' ? '体验版' : profile.profile === 'research' ? '科研版' : '正式版'}
                   </option>
@@ -268,7 +271,7 @@ const CognitiveAssignmentList: React.FC = () => {
               最大次数
               <input type="number" min={1} className="mt-1 w-full border rounded px-3 py-2" value={form.maxAttempts} onChange={(e) => setForm({ ...form, maxAttempts: Number(e.target.value) })} />
             </label>
-            {(precise?selectedConfig?.fixedProfile:form.profile) === 'experience' && (
+            {(precise ? selectedConfig?.fixedProfile : selectedProfile) === 'experience' && (
               <p className="text-xs text-amber-600 md:col-span-2">体验版，结果仅供体验。</p>
             )}
             <label className="md:col-span-2 text-sm text-gray-700">
@@ -282,8 +285,11 @@ const CognitiveAssignmentList: React.FC = () => {
           {catalogMismatch && (
             <p className="text-xs text-red-600 mt-3">任务配置与 Catalog 版本不一致，无法选择 Profile。请重新选择匹配 engineVersion / scoringVersion 的任务类型。</p>
           )}
+          {!precise && selectedTest && !selectedProfile && (
+            <p className="text-xs text-red-600 mt-3">所选版本没有可用测验档位，请重新选择任务类型。</p>
+          )}
           <div className="mt-4 flex flex-wrap gap-2">
-            <button onClick={() => void create()} disabled={saving || !form.title || !form.courseId || !form.configId || (precise?!preciseReady:!selectedTest)} className="hui-button hui-button--primary">{saving ? '保存中...' : '保存草稿'}</button>
+            <button onClick={() => void create()} disabled={saving || !form.title || !form.courseId || !form.configId || (precise ? !preciseReady : !selectedProfile)} className="hui-button hui-button--primary">{saving ? '保存中...' : '保存草稿'}</button>
             <button type="button" onClick={() => setShowForm(false)} className="hui-button hui-button--secondary">取消</button>
           </div>
         </section>

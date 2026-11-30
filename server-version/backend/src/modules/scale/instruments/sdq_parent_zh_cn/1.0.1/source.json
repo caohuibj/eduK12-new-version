@@ -1,0 +1,1362 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "instrumentKey": "sdq_parent_zh_cn",
+    "instrumentVersion": "1.0.1"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogManifestVersion": 1,
+    "catalogStatus": "CANDIDATE",
+    "scientificMaturity": "PILOT",
+    "identity": {
+      "canonicalName": "长处与困难调查表（SDQ，家长版）",
+      "abbreviation": "SDQ Parent",
+      "instrumentFamily": "Strengths and Difficulties Questionnaire"
+    },
+    "construct": {
+      "primaryDomain": "BEHAVIORAL_DIFFICULTIES",
+      "secondaryDomains": [
+        "SOCIAL_EMOTIONAL",
+        "PARENT_OBSERVATION"
+      ],
+      "constructDefinition": "家长对儿童或青少年情绪、行为、注意、同伴关系与亲社会行为的观察描述。",
+      "constructLevel": "BROAD_DOMAIN",
+      "constructOverlapTags": [
+        "sdq",
+        "parent_report",
+        "multi_domain_observation"
+      ]
+    },
+    "population": {
+      "minAge": 4,
+      "maxAge": 17,
+      "populationNotes": "家长观察版本；年龄边界来自既有产品入口与来源工具说明。",
+      "respondentTypes": [
+        "PARENT"
+      ],
+      "developmentalEvidence": "PARTIAL"
+    },
+    "administration": {
+      "itemCount": 25,
+      "estimatedMinutes": 8,
+      "administrationModes": [
+        "DIGITAL_SUPERVISED"
+      ],
+      "timeFrame": "过去六个月或本学年",
+      "requiredTraining": false,
+      "itemOrderLocked": true,
+      "responseFormatLocked": true,
+      "layoutConstraints": []
+    },
+    "intendedUse": {
+      "intendedUses": [
+        {
+          "use": "RESEARCH",
+          "evidenceStatus": "SUPPORTED"
+        },
+        {
+          "use": "INDIVIDUAL_REFLECTION",
+          "evidenceStatus": "SUPPORTED"
+        },
+        {
+          "use": "PROGRESS_MONITORING",
+          "evidenceStatus": "EVIDENCE_UNKNOWN",
+          "notes": "需要结合重复测量设计解释，不作群体比较。"
+        }
+      ],
+      "forbiddenUses": [
+        "DIAGNOSIS",
+        "HIGH_STAKES_SELECTION",
+        "SCHOOL_RANKING",
+        "TEACHER_ACCOUNTABILITY",
+        "UNSUPPORTED_GROUP_COMPARISON"
+      ]
+    },
+    "evidence": [
+      {
+        "evidenceId": "sdq-cn-du-2008",
+        "evidenceType": "CROSS_CULTURAL_VALIDITY",
+        "population": "上海 12 个行政区幼儿园、小学和中学的 3–17 岁儿童青少年；家长、教师及 11–17 岁自评",
+        "ageRange": "3–17 years; self-report 11–17 years",
+        "locale": "zh-CN",
+        "territory": "CN",
+        "sampleSize": 1965,
+        "studyDesign": "Community epidemiological psychometric study; parent/teacher/self-report reliability, factor structure, convergent/discriminant validity and local descriptive norms",
+        "rating": "MIXED",
+        "citation": "Du Y, Kou J, Coghill D. (2008). The validity, reliability and normative scores of the parent, teacher and self report versions of the Strengths and Difficulties Questionnaire in China. Child and Adolescent Psychiatry and Mental Health, 2, 8.",
+        "doi": "10.1186/1753-2000-2-8",
+        "url": "https://doi.org/10.1186/1753-2000-2-8",
+        "notes": "家长/教师完整数据 n=1,965，自评完整三方数据 n=690。五因子结构仅部分复现；该证据不自动激活平台 banding/cut-off 或当前英文 Teacher runtime 的中文 exact-form 声称。"
+      }
+    ],
+    "referenceApplicability": []
+  },
+  "localization": {
+    "sourceLocale": "zh-CN",
+    "targetLocale": "zh-CN",
+    "translationSource": "已授权 SDQ Chinese Simplified parent source",
+    "adaptationMethod": "ORIGINAL_SOURCE",
+    "expertReviewStatus": "PENDING",
+    "cognitiveDebriefStatus": "NOT_ESTABLISHED",
+    "localEvidenceRefs": [],
+    "schemaVersion": 1,
+    "localizationVersion": "1.0.1",
+    "reviewStatus": "PENDING",
+    "reviewedAt": "2026-09-01T00:00:00Z",
+    "notes": "保留原题及作答锚点，单独登记本研究版的电子指导语。"
+  },
+  "applicability": {
+    "schemaVersion": 1,
+    "policyVersion": "pr4-migrated-v1",
+    "respondentTypes": [
+      "PARENT"
+    ],
+    "subject": {
+      "ageMonths": {
+        "minInclusive": 48,
+        "maxExclusive": 216
+      }
+    },
+    "requiredContextKeys": []
+  },
+  "disclosure": {
+    "schemaVersion": 1,
+    "policyVersion": "legacy-migrated-v1",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": true,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": true,
+        "methods": true,
+        "educationalContent": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": true,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": true,
+        "methods": true,
+        "educationalContent": true
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": true,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": true,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": true,
+        "methods": true,
+        "educationalContent": true
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": true,
+        "individualInterpretations": true,
+        "scoreDerivedLabels": true,
+        "resultQualityDetails": true,
+        "rawAnswers": false,
+        "itemScores": true,
+        "methods": true,
+        "educationalContent": true
+      }
+    },
+    "unknownAudience": "DENY"
+  },
+  "usageRequirements": {
+    "schemaVersion": 1,
+    "policyVersion": "pr4-migrated-v1",
+    "requiredRightsActions": [
+      "electronicAdministration",
+      "scoring",
+      "display"
+    ],
+    "notes": [
+      "Migrated from reviewed legacy deployment gates; durable grants remain in InstrumentAuthorization."
+    ]
+  },
+  "executable": {
+    "releaseStatus": "DRAFT",
+    "contentLocale": "zh-CN",
+    "definition": {
+      "schemaVersion": 2,
+      "respondentType": "parent_observer",
+      "source": {
+        "title": "长处与困难调查表（家长）— SDQ Chinese Simplified",
+        "citation": "Goodman R. Strengths and Difficulties Questionnaire © 2005. Chinese Simplified parent form transcribed from authorized PDF sdq-parent-zh-hans.pdf. Scoring: Goodman published instructions (sdqinfo.org). UK 4-band cut-points cited descriptively only.",
+        "url": "https://www.sdqinfo.org/py/sdqinfo/c0.py",
+        "publicationYear": 2005
+      },
+      "license": {
+        "status": "authorized",
+        "redistribution": "restricted",
+        "note": "Electronic administration + scoring require APPROVED InstrumentAuthorization (electronicAdministration+scoring). User authorized electronic use of attached official source PDF for this deployment."
+      },
+      "display": {
+        "randomizeItems": false
+      },
+      "responseSets": [
+        {
+          "key": "sdq_not_somewhat_certainly_zh",
+          "options": [
+            {
+              "value": "not_true",
+              "label": "不真实",
+              "score": 0
+            },
+            {
+              "value": "somewhat_true",
+              "label": "有点真实",
+              "score": 1
+            },
+            {
+              "value": "certainly_true",
+              "label": "完全真实",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "itemCode": "SDQ-01",
+          "content": "能体谅到别人的感受",
+          "type": "single",
+          "required": true,
+          "sortOrder": 0,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-02",
+          "content": "不安定、过分活跃、不能长久静止",
+          "type": "single",
+          "required": true,
+          "sortOrder": 1,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-03",
+          "content": "经常抱怨头痛、肚子痛或恶心",
+          "type": "single",
+          "required": true,
+          "sortOrder": 2,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-04",
+          "content": "很乐意与别的小孩分享东西（糖果、玩具、笔等等）",
+          "type": "single",
+          "required": true,
+          "sortOrder": 3,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-05",
+          "content": "经常发脾气，易怒",
+          "type": "single",
+          "required": true,
+          "sortOrder": 4,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-06",
+          "content": "颇孤独，比较多自己玩",
+          "type": "single",
+          "required": true,
+          "sortOrder": 5,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-07",
+          "content": "一般来说比较顺从，通常是成年人要求要做的都肯做",
+          "type": "single",
+          "required": true,
+          "sortOrder": 6,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-08",
+          "content": "有很多担忧，经常表现出忧虑",
+          "type": "single",
+          "required": true,
+          "sortOrder": 7,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-09",
+          "content": "如果有人受伤、沮丧或是生病，都很乐意提供帮助",
+          "type": "single",
+          "required": true,
+          "sortOrder": 8,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-10",
+          "content": "当坐着时，会持续不断地摆弄手脚或扭动身子",
+          "type": "single",
+          "required": true,
+          "sortOrder": 9,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-11",
+          "content": "至少有一个好朋友",
+          "type": "single",
+          "required": true,
+          "sortOrder": 10,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-12",
+          "content": "经常与别的小孩吵架或欺负他们",
+          "type": "single",
+          "required": true,
+          "sortOrder": 11,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-13",
+          "content": "经常不高兴、情绪低落或哭泣",
+          "type": "single",
+          "required": true,
+          "sortOrder": 12,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-14",
+          "content": "一般来说，受别的小孩所喜欢",
+          "type": "single",
+          "required": true,
+          "sortOrder": 13,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-15",
+          "content": "容易分心，不能全神贯注",
+          "type": "single",
+          "required": true,
+          "sortOrder": 14,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-16",
+          "content": "在新的情况下，会紧张或爱粘人，容易失去信心",
+          "type": "single",
+          "required": true,
+          "sortOrder": 15,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-17",
+          "content": "对年纪小的小孩和善",
+          "type": "single",
+          "required": true,
+          "sortOrder": 16,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-18",
+          "content": "经常撒谎或欺骗",
+          "type": "single",
+          "required": true,
+          "sortOrder": 17,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-19",
+          "content": "受别的小孩作弄或欺负",
+          "type": "single",
+          "required": true,
+          "sortOrder": 18,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-20",
+          "content": "经常自愿地帮助别人（父母、老师或其他小孩）",
+          "type": "single",
+          "required": true,
+          "sortOrder": 19,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-21",
+          "content": "做事前会思考",
+          "type": "single",
+          "required": true,
+          "sortOrder": 20,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-22",
+          "content": "从家里、学校或其他地方偷东西",
+          "type": "single",
+          "required": true,
+          "sortOrder": 21,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-23",
+          "content": "跟成年人相处比跟小孩相处融洽",
+          "type": "single",
+          "required": true,
+          "sortOrder": 22,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-24",
+          "content": "对很多事物感到害怕，容易受惊吓",
+          "type": "single",
+          "required": true,
+          "sortOrder": 23,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        },
+        {
+          "itemCode": "SDQ-25",
+          "content": "做事情能做到底，注意力持久",
+          "type": "single",
+          "required": true,
+          "sortOrder": 24,
+          "responseSetKey": "sdq_not_somewhat_certainly_zh",
+          "randomizeOptions": false
+        }
+      ],
+      "scoring": {
+        "scoringVersion": "1.0.0",
+        "itemRules": [
+          {
+            "itemCode": "SDQ-01",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-02",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-03",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-04",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-05",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-06",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-07",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "SDQ-08",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-09",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-10",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-11",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "SDQ-12",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-13",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-14",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "SDQ-15",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-16",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-17",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-18",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-19",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-20",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-21",
+            "transform": {
+              "type": "reverse"
+            }
+          },
+          {
+            "itemCode": "SDQ-22",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-23",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-24",
+            "transform": {
+              "type": "identity"
+            }
+          },
+          {
+            "itemCode": "SDQ-25",
+            "transform": {
+              "type": "reverse"
+            }
+          }
+        ],
+        "defaultMissingPolicy": {
+          "type": "complete_required"
+        },
+        "scores": [
+          {
+            "key": "emotional",
+            "type": "dimension",
+            "label": "情绪症状",
+            "description": "Goodman Emotional symptoms scale (items 3,8,13,16,24); range 0–10.",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "SDQ-03",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-08",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-13",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-16",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-24",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "conduct",
+            "type": "dimension",
+            "label": "品行问题",
+            "description": "Goodman Conduct problems scale (items 5,7R,12,18,22); range 0–10.",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "SDQ-05",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-07",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-12",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-18",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-22",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "hyperactivity",
+            "type": "dimension",
+            "label": "多动/注意",
+            "description": "Goodman Hyperactivity/inattention scale (items 2,10,15,21R,25R); range 0–10.",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "SDQ-02",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-10",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-15",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-21",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-25",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "peer",
+            "type": "dimension",
+            "label": "同伴关系问题",
+            "description": "Goodman Peer relationship problems scale (items 6,11R,14R,19,23); range 0–10.",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "SDQ-06",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-11",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-14",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-19",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-23",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "prosocial",
+            "type": "dimension",
+            "label": "亲社会行为",
+            "description": "Goodman Prosocial behaviour scale (items 1,4,9,17,20); range 0–10; not included in total difficulties.",
+            "direction": "higher_is_better",
+            "canonical": false,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "items",
+              "items": [
+                {
+                  "itemCode": "SDQ-01",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-04",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-09",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-17",
+                  "weight": 1
+                },
+                {
+                  "itemCode": "SDQ-20",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          },
+          {
+            "key": "total_difficulties",
+            "type": "total",
+            "label": "困难总分",
+            "description": "Sum of emotional+conduct+hyperactivity+peer (exclude prosocial); range 0–40 (Goodman).",
+            "direction": "higher_is_worse",
+            "canonical": true,
+            "displayPrecision": 0,
+            "missingPolicy": {
+              "type": "complete_required"
+            },
+            "source": {
+              "type": "scores",
+              "scores": [
+                {
+                  "scoreKey": "emotional",
+                  "weight": 1
+                },
+                {
+                  "scoreKey": "conduct",
+                  "weight": 1
+                },
+                {
+                  "scoreKey": "hyperactivity",
+                  "weight": 1
+                },
+                {
+                  "scoreKey": "peer",
+                  "weight": 1
+                }
+              ],
+              "aggregation": "sum"
+            }
+          }
+        ]
+      },
+      "report": {
+        "reportVersion": "1.0.1-base",
+        "primaryScoreKeys": [
+          "total_difficulties",
+          "emotional",
+          "conduct",
+          "hyperactivity",
+          "peer",
+          "prosocial"
+        ],
+        "scoreOrder": [
+          "total_difficulties",
+          "emotional",
+          "conduct",
+          "hyperactivity",
+          "peer",
+          "prosocial"
+        ],
+        "interpretations": [
+          {
+            "scoreKey": "total_difficulties",
+            "headline": "先比较两个成长场景",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "过去六个月或本学年，家长观察到的情绪、日常行为、注意或活动及同伴相处四方面合成困难总分。分数越高，表示这些困难在这次家庭观察中报告得越多。助人、分享等长处单独查看。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "挑一个近来反复遇到的场景，写下发生前在做什么、孩子如何回应、什么帮助他恢复。再找一个相似却比较顺利的场景，比较两次的安排或支持。"
+              }
+            ],
+            "scoreLabel": "家庭观察｜困难总分（0–40）"
+          },
+          {
+            "scoreKey": "emotional",
+            "headline": "留意变化出现的时点",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一项反映照顾者看见的担心、低落或紧张等表现。分数越高，表示这些表现被观察得越多。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想想孩子在哪些场合最容易紧张，哪些人或活动能让他安心。挑一个轻松时段，问他当时最希望得到什么帮助。"
+              }
+            ],
+            "scoreLabel": "情绪体验（0–10）"
+          },
+          {
+            "scoreKey": "conduct",
+            "headline": "从最近一次冲突回看",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一项整理家中遇到的冲突和规则相关行为，分数越高，表示这类困难在本次观察中较多。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "从一次具体事件入手，区分孩子当时理解的要求、情绪状态和后续发生的事。下一次可以先把安排说清楚，再观察反应。"
+              }
+            ],
+            "scoreLabel": "日常行为与冲突（0–10）"
+          },
+          {
+            "scoreKey": "hyperactivity",
+            "headline": "看任务怎样影响专注",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一项描述维持注意和调节活动时的表现。结果会随任务难度、时间安排和周边环境变化。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "比较一段孩子偏爱的活动和一段需要久坐的任务。任选一种支持试一周，例如缩短第一步、在两步之间安排短暂停顿。"
+              }
+            ],
+            "scoreLabel": "注意与活动（0–10）"
+          },
+          {
+            "scoreKey": "peer",
+            "headline": "识别较顺利的交往机会",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一项是在家庭能够观察到的范围内记录同伴相处困难。孩子独处时的感受、联系同伴的机会以及是否安全，也值得一并问清。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "从孩子愿意说起的一次同伴相处入手，问他什么时候感觉被接纳，什么时候需要大人帮忙。"
+              }
+            ],
+            "scoreLabel": "同伴相处（0–10）"
+          },
+          {
+            "scoreKey": "prosocial",
+            "headline": "把看见的长处说出来",
+            "source": {
+              "type": "score_only"
+            },
+            "summary": "这一项单独记录关心、分享和助人的表现。分数越高，表示家长观察到的这类积极行为越多。",
+            "bands": [],
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "找一次具体的积极互动，告诉孩子你看见了什么。再想想怎样提供类似的机会，例如与家人共做一件小事。"
+              }
+            ],
+            "scoreLabel": "关心与助人（0–10）"
+          }
+        ],
+        "limitations": [
+          "适用于此简体单页 25 题家长观察版本。原题观察窗口为过去六个月或本学年；家长只根据亲眼见过、能够判断的场景回答。",
+          "分数为本次原始观测，采用现有实现的完整计分策略，缺少所属题项时不给该部分结果。无影响补充页，也无影响分。没有配置大陆常模，未套用英国阈值。",
+          "不同观察者和场景的回答应各自阅读。涉及孩子长期明显不适或日常受影响时，可以将观察记录带给合适的专业人员讨论。"
+        ],
+        "disclaimer": "这份报告帮助照顾者理解一次观察，并从具体场景中寻找支持。结果仅供沟通和后续评估参考。",
+        "audienceContract": {
+          "schemaVersion": 1,
+          "respondent": "PARENT_REPORT",
+          "audience": "parent",
+          "locale": "zh-CN"
+        },
+        "artworkKey": "sdq_parent_zh_cn/1.0.1/1.1.0-family-observation"
+      },
+      "referencePolicy": {
+        "type": "none"
+      },
+      "versionAxes": {
+        "schemaVersion": 1,
+        "subjectKey": "sdq_parent_zh_cn",
+        "locale": "zh-CN",
+        "localizationVersion": "1.0.1"
+      }
+    },
+    "references": [],
+    "goldenCases": [
+      {
+        "name": "all-certainly-true",
+        "answers": [
+          {
+            "itemCode": "SDQ-01",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-02",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-03",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-04",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-05",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-06",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-07",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-08",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-09",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-10",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-11",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-12",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-13",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-14",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-15",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-16",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-17",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-18",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-19",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-20",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-21",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-22",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-23",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-24",
+            "responseValue": "certainly_true"
+          },
+          {
+            "itemCode": "SDQ-25",
+            "responseValue": "certainly_true"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "emotional": 10,
+            "conduct": 8,
+            "hyperactivity": 6,
+            "peer": 6,
+            "prosocial": 10,
+            "total_difficulties": 30
+          },
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "total_difficulties"
+          ]
+        }
+      },
+      {
+        "name": "all-not-true",
+        "answers": [
+          {
+            "itemCode": "SDQ-01",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-02",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-03",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-04",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-05",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-06",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-07",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-08",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-09",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-10",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-11",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-12",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-13",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-14",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-15",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-16",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-17",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-18",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-19",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-20",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-21",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-22",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-23",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-24",
+            "responseValue": "not_true"
+          },
+          {
+            "itemCode": "SDQ-25",
+            "responseValue": "not_true"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "emotional": 0,
+            "conduct": 2,
+            "hyperactivity": 4,
+            "peer": 4,
+            "prosocial": 0,
+            "total_difficulties": 10
+          },
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "total_difficulties"
+          ]
+        }
+      },
+      {
+        "name": "all-somewhat-true",
+        "answers": [
+          {
+            "itemCode": "SDQ-01",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-02",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-03",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-04",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-05",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-06",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-07",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-08",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-09",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-10",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-11",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-12",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-13",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-14",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-15",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-16",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-17",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-18",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-19",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-20",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-21",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-22",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-23",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-24",
+            "responseValue": "somewhat_true"
+          },
+          {
+            "itemCode": "SDQ-25",
+            "responseValue": "somewhat_true"
+          }
+        ],
+        "expected": {
+          "quality": "interpretable",
+          "scores": {
+            "emotional": 5,
+            "conduct": 5,
+            "hyperactivity": 5,
+            "peer": 5,
+            "prosocial": 5,
+            "total_difficulties": 20
+          },
+          "totalScoreKeys": [
+            "emotional",
+            "conduct",
+            "hyperactivity",
+            "peer",
+            "prosocial",
+            "total_difficulties"
+          ]
+        }
+      }
+    ]
+  },
+  "instruction": {
+    "schemaVersion": 1,
+    "version": "1.0.1",
+    "language": "zh-CN",
+    "text": "请根据孩子过去六个月或本学年的表现，判断每句话与孩子的情况有多符合。每题选一项；即使拿不准，也请尽量回答。",
+    "source": "据 Youthinmind 简体家长原卷整理。原件见 docs/unified-assessment-bundle-v1/source-instruments/sdq-parent-zh-hans.pdf。"
+  }
+}
