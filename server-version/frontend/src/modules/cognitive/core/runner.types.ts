@@ -1,3 +1,5 @@
+import type { ComponentProps } from 'react'
+import type { LearningExperimentTask } from '../tasks/shared/LearningExperimentTask'
 import type { AssessmentVideoCapabilitySources } from '../../assessment-media/types'
 import type { CognitivePresentationDefinitionV1, CognitiveResult, CognitiveSession } from '../types'
 
@@ -28,6 +30,7 @@ export interface CognitiveTaskContext {
 /** Task Runner 组件契约：渲染当前 trial，提交 raw trial payload。 */
 export interface CognitiveTaskProps {
   taskContext: CognitiveTaskContext
+  learningExperiment?: Omit<ComponentProps<typeof LearningExperimentTask>, 'task'>
   /** Preloaded immutable image ObjectURLs keyed by frozen assetId. */
   imageAssetUrls?: Readonly<Record<string, string>>
   /** Short-lived MEDIA-4 capability sources keyed by frozen Cognitive video slot key. */

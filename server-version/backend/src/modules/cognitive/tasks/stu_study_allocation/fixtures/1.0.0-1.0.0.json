@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "stu_study_allocation",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic stop before formal observation with no private item responses. Frozen behavior goldens with the original private bank are validated separately by the student-development scorer suite.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "band": "G46",
+          "form": "A",
+          "materialDigest": "c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889",
+          "feedbackPolicyHash": "c0a3f8532bd8d8b4e7f85b0e3232d5b9fe9e882a3b78570e312e14e8272a79ad",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-stopped-at-practice",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "STUDENT_DEVELOPMENT_LEARNING_V1",
+              "task": "M04",
+              "state": {
+                "phase": "finished",
+                "planHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "endReason": "EXITED",
+                "rounds": []
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "gainDifferencePP": null,
+          "selectedPre": null,
+          "selectedPost": null,
+          "selectedGainPP": null,
+          "selectedPairs": null,
+          "assignedPre": null,
+          "assignedPost": null,
+          "assignedGainPP": null,
+          "assignedPairs": null,
+          "availableWeakCount": null,
+          "selectedWeakRate": null,
+          "selectedWeakCoverage": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "band": "G46",
+          "form": "A",
+          "materialDigest": "c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889",
+          "feedbackPolicyHash": "c0a3f8532bd8d8b4e7f85b0e3232d5b9fe9e882a3b78570e312e14e8272a79ad",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-stopped-at-practice",
+        "trials": []
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "gainDifferencePP": null,
+          "selectedPre": null,
+          "selectedPost": null,
+          "selectedGainPP": null,
+          "selectedPairs": null,
+          "assignedPre": null,
+          "assignedPost": null,
+          "assignedGainPP": null,
+          "assignedPairs": null,
+          "availableWeakCount": null,
+          "selectedWeakRate": null,
+          "selectedWeakCoverage": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true
+        }
+      }
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "band": "G46",
+          "form": "A",
+          "materialDigest": "c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889",
+          "feedbackPolicyHash": "c0a3f8532bd8d8b4e7f85b0e3232d5b9fe9e882a3b78570e312e14e8272a79ad",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-stopped-at-practice",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "STUDENT_DEVELOPMENT_LEARNING_V1",
+              "task": "M04",
+              "state": {
+                "phase": "finished",
+                "planHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "endReason": "PRACTICE_NOT_UNDERSTOOD",
+                "rounds": []
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "gainDifferencePP": null,
+          "selectedPre": null,
+          "selectedPost": null,
+          "selectedGainPP": null,
+          "selectedPairs": null,
+          "assignedPre": null,
+          "assignedPost": null,
+          "assignedGainPP": null,
+          "assignedPairs": null,
+          "availableWeakCount": null,
+          "selectedWeakRate": null,
+          "selectedWeakCoverage": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true
+        }
+      }
+    }
+  ]
+}

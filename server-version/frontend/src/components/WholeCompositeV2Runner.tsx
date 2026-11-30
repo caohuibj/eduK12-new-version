@@ -13,6 +13,7 @@ import { TrainingMaterials } from '../modules/assessment-media/TrainingMaterials
 import { assessmentImageItems, assessmentOptionImageItems } from '../modules/assessment-media/adapter'
 import { formOptionVideoPresentations, scaleItemVideoPresentation } from '../modules/assessment-media/video-adapter'
 import type { PublicMaterial } from '../modules/assessment-media/material'
+import { learningTaskForUnit } from '../modules/cognitive/tasks/shared/learning-slot'
 import { createWholeCognitiveSessionApi } from '../modules/composite/whole-cognitive-adapter'
 import { createWholeSituationalRunnerClient } from '../modules/composite/whole-situational-adapter'
 import type { CognitiveSessionApi } from '../modules/cognitive/api'
@@ -39,6 +40,9 @@ import {
 } from '../modules/scale/item-timing'
 import { TrainingTimingBoundary } from '../modules/scale/TrainingTimingBoundary'
 
+const LazyLearningExperimentTask = deferredPage(async () => ({
+  default: (await import('../modules/cognitive/tasks/shared/LearningExperimentTask')).LearningExperimentTask,
+}))
 const LazyCognitiveRunner = deferredPage(async () => ({
   default: (await import('../modules/cognitive/pages/CognitiveRunner')).CognitiveRunner,
 }))
@@ -987,6 +991,7 @@ export function WholeCompositeV2Runner({
             }
             continue
           }
+          if (learningTaskForUnit(unit)) continue
           unitsPayload[unit.slotKey] = {
             unitType: 'COGNITIVE',
             definitionHash: unit.definitionHash,
@@ -1085,9 +1090,10 @@ export function WholeCompositeV2Runner({
   }, [client])
 
   const current = steps[index]
+  const learningTask = current?.kind === 'COGNITIVE_UNIT' ? learningTaskForUnit(current.unit) : undefined
 
   const activeCognitiveApi = useMemo<CognitiveSessionApi | null>(() => {
-    if (!meta || current?.kind !== 'COGNITIVE_UNIT') return null
+    if (!meta || current?.kind !== 'COGNITIVE_UNIT' || learningTaskForUnit(current.unit)) return null
     const seed = meta.unitSeeds?.[current.slotKey]
     if (!seed) return null
     return createWholeCognitiveSessionApi({
@@ -1454,6 +1460,20 @@ export function WholeCompositeV2Runner({
                 )}
               </div>
             </div>
+          ) : learningTask && client.advanceLearningStep ? (
+            <LazyLearningExperimentTask key={current.slotKey} task={learningTask} initialRevision={revision}
+              advance={async (action, expectedRevision) => {
+                const result = await client.advanceLearningStep!(current.slotKey, { action, expectedRevision, attemptEpoch: meta.attemptEpoch })
+                setRevision(result.revision)
+                return result
+              }}
+              onLocked={async () => {
+                const { data } = await client.readCheckpoint()
+                if (!data?.envelope?.lockedUnits[current.slotKey]) throw new Error('服务端锁定记录暂未确认')
+                setLockedUnits(data.envelope.lockedUnits)
+                setRevision(data.revision)
+                advanceAfterUnitComplete()
+              }} />
           ) : activeCognitiveApi ? (
             renderCognitive ? (
               renderCognitive({

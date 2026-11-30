@@ -199,7 +199,7 @@ export function SchoolCompositeRunner({api,execution,onExit,onFinished,onParentC
   const consentVisibility=observer&&execution.consentVisibility&&observerVisibility[execution.consentVisibility]
     ||execution.consentVisibility||'仅限经授权人员'
   const v2Client=useMemo(
-    ()=>state?createEducationWholeV2Client(api,'/composite-attempts/'+encodeURIComponent(state.id)):undefined,
+    ()=>state?createEducationWholeV2Client(api,'/composite-attempts/'+encodeURIComponent(state.id), { schoolLearningSteps: true }):undefined,
     [api,state?.id],
   )
   const wholeApi=useMemo(():WholeQuestionnaireApi=>({

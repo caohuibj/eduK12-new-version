@@ -47,6 +47,22 @@ export interface CognitiveResearchCaptureDeclaration {
 }
 
 const SCORING_DECLARATIONS: Record<string, CognitiveScoringContractDeclaration> = {
+  stu_challenge_choice: {
+    testType: 'stu_challenge_choice', clientObservedFacts: ['确认的算式选择、实际较难档选择、跳过和中断'],
+    runtimeReconstructableFacts: ['校准及正式题号、奖励比、左右位置'], serverDerivedFacts: ['各档校准正确率、实际选择率和执行正确率'],
+  },
+  stu_motive_reengage: {
+    testType: 'stu_motive_reengage', clientObservedFacts: ['原次与后续选项、错误后的下一步选择、跳过和中断'],
+    runtimeReconstructableFacts: ['冻结难度校准、依选择生成的下一题与提示阶段'], serverDerivedFacts: ['真实错误机会、再投入比例及分策略正确率'],
+  },
+  stu_learning_judgment: {
+    testType: 'stu_learning_judgment', clientObservedFacts: ['五档学习判断、识别选项、学习中断和跳过'],
+    runtimeReconstructableFacts: ['冻结配对材料与学习、判断及识别次序'], serverDerivedFacts: ['识别正确率、校准偏差、Brier 和信心辨别 AUC'],
+  },
+  stu_study_allocation: {
+    testType: 'stu_study_allocation', clientObservedFacts: ['前后测选项与判断、自选重学次序、已查看的反馈项目'],
+    runtimeReconstructableFacts: ['冻结 X/Y、条件顺序、系统指定项目与反馈许可'], serverDerivedFacts: ['前后配对增益、两条件差和自选弱项覆盖率'],
+  },
   fragmentedobjects: {
     testType: 'fragmentedobjects',
     clientObservedFacts: ['逐级补全的自由命名、作答方式及整图基线'],
@@ -595,6 +611,22 @@ const COMMON_CURRENT_CAPTURE = [
 ]
 
 const RESEARCH_CAPTURE_DECLARATIONS: Record<string, CognitiveResearchCaptureDeclaration> = {
+  stu_challenge_choice: {
+    testType: 'stu_challenge_choice', currentlyAvailableFacts: ['精确题本与冻结种子', '校准与执行选项、选择区组、结束原因'],
+    futureCaptureFacts: ['独立批准试测中的设备及实际输入方式（input modality）'],
+  },
+  stu_motive_reengage: {
+    testType: 'stu_motive_reengage', currentlyAvailableFacts: ['精确题本与冻结种子', '初次作答、提示或重试选择、后续作答、结束原因'],
+    futureCaptureFacts: ['独立批准试测中的设备及实际输入方式（input modality）'],
+  },
+  stu_learning_judgment: {
+    testType: 'stu_learning_judgment', currentlyAvailableFacts: ['精确题本与冻结种子', '判断与识别的对应题号、概率、选项、中断'],
+    futureCaptureFacts: ['独立批准试测中的设备及实际输入方式（input modality）'],
+  },
+  stu_study_allocation: {
+    testType: 'stu_study_allocation', currentlyAvailableFacts: ['精确题本与冻结种子', '前后测、条件顺序、自选和指定项目、反馈打开记录'],
+    futureCaptureFacts: ['独立批准试测中的设备及实际输入方式（input modality）'],
+  },
   fragmentedobjects: {
     testType: 'fragmentedobjects',
     currentlyAvailableFacts: [...COMMON_CURRENT_CAPTURE, '逐级补全的自由命名、作答方式及整图基线'],

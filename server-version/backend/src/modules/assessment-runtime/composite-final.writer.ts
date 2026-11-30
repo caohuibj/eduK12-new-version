@@ -1,3 +1,4 @@
+import { learningTaskFromIdentity } from '../student-development/learning/identity'
 import { prisma } from '../../config/database'
 import { captureFinalAuthorityReads, DynamicFinalAuthorityRead } from './prepared-final-authority'
 import { Prisma } from '@prisma/client'
@@ -220,6 +221,9 @@ export function validateCompositeCheckpointLockUnit(input: {
     throw new InstrumentFinalSubmitError('DEFINITION_MISMATCH', `锁定单元类型与冻结槽位不匹配：${input.slotKey}`, 409)
   }
   if (slot.unitType === 'COGNITIVE' && input.unit.unitType === 'COGNITIVE') {
+    if (learningTaskFromIdentity(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)) {
+      throw new InstrumentFinalSubmitError('DEFINITION_MISMATCH', '学校试测仅接受服务端步骤记录', 409)
+    }
     if (slot.itemId !== input.unit.itemId) {
       throw new InstrumentFinalSubmitError('DEFINITION_MISMATCH', `锁定认知单元标识不匹配：${input.slotKey}`, 409)
     }
@@ -1135,6 +1139,11 @@ function mergeLockedCompositeUnits(plan: CompositePublicationPlanV1, submit: Who
   lockedUnits: Awaited<ReturnType<typeof readLockedUnitsForSubmit>>) {
   const slotByKey = new Map(plan.slots.map(slot => [slot.slotKey, slot]))
   const effectiveUnits: Record<string, WholeV2UnitSubmitPayload> = { ...submit.units }
+  for (const slot of plan.slots) {
+    if (slot.unitType === 'COGNITIVE' && submit.units[slot.slotKey] && learningTaskFromIdentity(
+      slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion,
+    )) throw new InstrumentFinalSubmitError('DEFINITION_MISMATCH', '学校试测仅接受服务端锁定的原始记录', 409)
+  }
 
   for (const [slotKey, locked] of Object.entries(lockedUnits)) {
     const slot = slotByKey.get(slotKey)

@@ -109,11 +109,15 @@ import { executionEntries as task106 } from '../tasks/selectiverestudy/package'
 import { executionEntries as task107 } from '../tasks/sentencereadingfluency/package'
 import { executionEntries as task108 } from '../tasks/smelltasteid/package'
 import { executionEntries as task109 } from '../tasks/soundflash/package'
-import { executionEntries as task110 } from '../tasks/symbolquantity/package'
-import { executionEntries as task111 } from '../tasks/timedarithmetic/package'
-import { executionEntries as task112 } from '../tasks/timeorientation/package'
-import { executionEntries as task113 } from '../tasks/tonedelaymatch/package'
-import { executionEntries as task114 } from '../tasks/voiceemotion/package'
+import { executionEntries as task110 } from '../tasks/stu_challenge_choice/package'
+import { executionEntries as task111 } from '../tasks/stu_learning_judgment/package'
+import { executionEntries as task112 } from '../tasks/stu_motive_reengage/package'
+import { executionEntries as task113 } from '../tasks/stu_study_allocation/package'
+import { executionEntries as task114 } from '../tasks/symbolquantity/package'
+import { executionEntries as task115 } from '../tasks/timedarithmetic/package'
+import { executionEntries as task116 } from '../tasks/timeorientation/package'
+import { executionEntries as task117 } from '../tasks/tonedelaymatch/package'
+import { executionEntries as task118 } from '../tasks/voiceemotion/package'
 export const cognitiveExecutionEntries = [
   task0[0],
   task1[0],
@@ -254,6 +258,10 @@ export const cognitiveExecutionEntries = [
   task111[0],
   task112[0],
   task113[0],
-  task19[1],
   task114[0],
+  task115[0],
+  task116[0],
+  task117[0],
+  task19[1],
+  task118[0],
 ]

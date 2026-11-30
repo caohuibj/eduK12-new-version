@@ -1,3 +1,4 @@
+import type { LearningStepResponse } from '../cognitive/tasks/shared/LearningExperimentTask'
 import apiClient, { sessionFetch } from '../../api/client'
 import type { ApiResponse } from '../../types'
 import type { AssessmentVideoCapabilitySources } from '../assessment-media/types'
@@ -86,8 +87,13 @@ export function createTrainingWholeV2Client(
 export function createEducationWholeV2Client(
   api: EducationRawApi,
   attemptBasePath: string,
+  options?: { schoolLearningSteps?: boolean },
 ): WholeV2Client {
   return {
+    ...(options?.schoolLearningSteps === true ? {
+      advanceLearningStep: (slotKey: string, request: Parameters<NonNullable<WholeV2Client['advanceLearningStep']>>[1]) =>
+        api<LearningStepResponse>(`${attemptBasePath}/v2/learning/${encodeURIComponent(slotKey)}`, 'POST', request),
+    } : {}),
     loadMeta: async () => wrapped(await api<WholeV2Meta>(`${attemptBasePath}/v2/whole`)),
     loadTemplate: async (templateHash: string) => {
       const cached = templateCache.get(templateHash)

@@ -1,0 +1,912 @@
+{
+  "schemaVersion": 1,
+  "scope": "synthetic arithmetic golden cases; full E01-E25 integration required",
+  "cases": [
+    {
+      "id": "rate_12",
+      "scorer": "rate",
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        10
+      ],
+      "expected": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666
+      }
+    },
+    {
+      "id": "all_wrong",
+      "scorer": "rate",
+      "args": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        10
+      ],
+      "expected": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0
+      }
+    },
+    {
+      "id": "too_few",
+      "scorer": "rate",
+      "args": [
+        [
+          1,
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        10
+      ],
+      "expected": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": null
+      }
+    },
+    {
+      "id": "empty",
+      "scorer": "rate",
+      "args": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        10
+      ],
+      "expected": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    },
+    {
+      "id": "scale_missing",
+      "scorer": "scale",
+      "args": [
+        [
+          5,
+          4,
+          3,
+          null
+        ]
+      ],
+      "expected": {
+        "sum": 12,
+        "n": 3,
+        "value": 4
+      }
+    },
+    {
+      "id": "scale_insufficient",
+      "scorer": "scale",
+      "args": [
+        [
+          5,
+          4,
+          null,
+          null
+        ]
+      ],
+      "expected": {
+        "sum": 9,
+        "n": 2,
+        "value": null
+      }
+    },
+    {
+      "id": "scale_reverse",
+      "scorer": "scale",
+      "args": [
+        [
+          1,
+          5,
+          3,
+          2
+        ],
+        [
+          true,
+          false,
+          false,
+          false
+        ]
+      ],
+      "expected": {
+        "sum": 15,
+        "n": 4,
+        "value": 3.75
+      }
+    },
+    {
+      "id": "dynamic_missed",
+      "scorer": "dynamic",
+      "args": [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        false
+      ],
+      "expected": {
+        "pre": 0.5,
+        "near": 0.8333333333333334,
+        "far": 0.6666666666666666,
+        "delay": null,
+        "nearMinusPrePP": 33.333333333333336,
+        "delayMinusNearPP": null,
+        "hintMean": 1.5
+      }
+    },
+    {
+      "id": "dynamic_linked",
+      "scorer": "dynamic",
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          null
+        ],
+        true
+      ],
+      "expected": {
+        "pre": 0.8333333333333334,
+        "near": 1,
+        "far": 0.6666666666666666,
+        "delay": 0.5,
+        "nearMinusPrePP": 16.666666666666668,
+        "delayMinusNearPP": -50,
+        "hintMean": 0.3333333333333333
+      }
+    },
+    {
+      "id": "calib_ceiling",
+      "scorer": "calibration",
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "rates": [
+          1,
+          1,
+          1
+        ],
+        "hardLevel": null
+      }
+    },
+    {
+      "id": "calib_hard",
+      "scorer": "calibration",
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": {
+        "rates": [
+          1,
+          0.875,
+          0.625
+        ],
+        "hardLevel": 3
+      }
+    },
+    {
+      "id": "m01_balanced",
+      "scorer": "m01",
+      "args": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        true
+      ],
+      "expected": {
+        "overall": {
+          "numerator": 6,
+          "denominator": 12,
+          "value": 0.5
+        },
+        "byReward": {
+          "1": {
+            "numerator": 2,
+            "denominator": 4,
+            "value": 0.5
+          },
+          "2": {
+            "numerator": 2,
+            "denominator": 4,
+            "value": 0.5
+          },
+          "3": {
+            "numerator": 2,
+            "denominator": 4,
+            "value": 0.5
+          }
+        }
+      }
+    },
+    {
+      "id": "m02_no_error",
+      "scorer": "m02",
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "expected": {
+        "wrongN": 0,
+        "choices": {
+          "retry": 0,
+          "hint": 0,
+          "switch": 0,
+          "stop": 0,
+          "missing": 0
+        },
+        "reengageRate": null
+      }
+    },
+    {
+      "id": "m02_choice",
+      "scorer": "m02",
+      "args": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "retry",
+          "hint",
+          "switch",
+          "stop"
+        ]
+      ],
+      "expected": {
+        "wrongN": 4,
+        "choices": {
+          "retry": 1,
+          "hint": 1,
+          "switch": 1,
+          "stop": 1,
+          "missing": 0
+        },
+        "reengageRate": 0.75
+      }
+    },
+    {
+      "id": "m03_perfect",
+      "scorer": "m03",
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "accuracy": 1,
+        "pairs": 24,
+        "biasPP": 0,
+        "brier": 0,
+        "auc": null
+      }
+    },
+    {
+      "id": "m03_example",
+      "scorer": "m03",
+      "args": [
+        [
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": {
+        "accuracy": 0.8333333333333334,
+        "pairs": 24,
+        "biasPP": -8.333333333333334,
+        "brier": 0.14583333333333334,
+        "auc": null
+      }
+    },
+    {
+      "id": "m03_auc",
+      "scorer": "m03",
+      "args": [
+        [
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": {
+        "accuracy": 0.5,
+        "pairs": 20,
+        "biasPP": 0,
+        "brier": 0.0625,
+        "auc": 1
+      }
+    },
+    {
+      "id": "m04_example",
+      "scorer": "m04",
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          null,
+          null
+        ],
+        [
+          0,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          null,
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          null,
+          null
+        ]
+      ],
+      "expected": {
+        "selectedGainPP": 30,
+        "assignedGainPP": 20,
+        "differencePP": 10,
+        "selectedWeakRate": 0.8333333333333334,
+        "weakCoverage": 1,
+        "weakN": 5
+      }
+    },
+    {
+      "id": "m04_no_weak",
+      "scorer": "m04",
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "selectedGainPP": 0,
+        "assignedGainPP": 0,
+        "differencePP": 0,
+        "selectedWeakRate": 0,
+        "weakCoverage": null,
+        "weakN": 0
+      }
+    },
+    {
+      "id": "review_pending",
+      "scorer": "rating",
+      "args": [
+        1,
+        0,
+        null
+      ],
+      "expected": null
+    },
+    {
+      "id": "review_resolved",
+      "scorer": "rating",
+      "args": [
+        1,
+        0,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "id": "who5_example",
+      "scorer": "who5",
+      "args": [
+        [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "expected": {
+        "raw": 15,
+        "transformed": 60
+      }
+    },
+    {
+      "id": "who5_missing",
+      "scorer": "who5",
+      "args": [
+        [
+          5,
+          4,
+          3,
+          2,
+          null
+        ]
+      ],
+      "expected": null
+    }
+  ]
+}

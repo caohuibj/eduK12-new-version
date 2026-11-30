@@ -34,10 +34,15 @@ interface Plan {
   annualLimit: number | null
   blockers: string[]
 }
+type PreviewMaterial =
+  | { releaseState: 'HOLD'; itemCount: number;
+      identity: { contentVersion: string; parameterVersion?: string; reportVersion: string } }
+  | { releaseState: 'DRAFT_PILOT'; identity: { testType: string; engineVersion: string; scoringVersion: string; reportVersion: string };
+      configurations: Array<{ form: 'A' | 'B'; configVersion: string }> }
+
 interface Preview {
   slots: Array<{ slotKey: string; logicalTool: string; family: string; requiredForReport: boolean;
-    material?: { identity: { contentVersion: string; parameterVersion?: string; reportVersion: string };
-      releaseState: 'HOLD'; itemCount: number } }>
+    material?: PreviewMaterial }>
 }
 
 export default function StudentDevelopmentPlans() {
@@ -114,7 +119,12 @@ export default function StudentDevelopmentPlans() {
             <thead><tr><th scope="col">工具编号</th><th scope="col">类别</th><th scope="col">报告要求</th><th scope="col">已准备的材料</th></tr></thead>
             <tbody>{preview.slots.map(slot => <tr key={slot.slotKey}>
               <td>{slot.logicalTool}</td><td>{familyNames[slot.family]}</td><td>{slot.requiredForReport ? '必需' : '可选'}</td>
-              <td>{slot.material ? <>
+              <td>{slot.material?.releaseState === 'DRAFT_PILOT' ? <>
+                <span>{slot.material.identity.testType} · DRAFT / PILOT</span><br />
+                <span>引擎 {slot.material.identity.engineVersion} · 计分 {slot.material.identity.scoringVersion} · 报告 {slot.material.identity.reportVersion}</span>
+                <ul>{slot.material.configurations.map(config =>
+                  <li key={config.form}>{config.form} 卷 · 配置 {config.configVersion}</li>)}</ul>
+              </> : slot.material ? <>
                 <span>{slot.material.itemCount} 项 · HOLD</span><br />
                 <span>题本 {slot.material.identity.contentVersion}
                   {slot.material.identity.parameterVersion && ` · 参数 ${slot.material.identity.parameterVersion}`}
