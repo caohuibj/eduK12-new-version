@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "ctqi_p_g05_mat_full",
+  "releases": [
+    {
+      "releaseKey": "0.2.0",
+      "contentVersion": "0.2.0",
+      "reportVersion": "0.2.0",
+      "contentHash": "3a0b88fa08f34e3e78d1730d050aec133d1594f5a704e3df5b3c3b0a963c45e5",
+      "reportHash": "c1c3d7468aeea456bce630650aad0f02e59a25a59694521b93f05ec325b65b7c",
+      "state": "HOLD",
+      "allowedEntries": [
+        "TEACHER"
+      ]
+    }
+  ]
+}

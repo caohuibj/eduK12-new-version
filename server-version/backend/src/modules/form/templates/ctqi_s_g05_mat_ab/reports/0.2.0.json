@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "ctqi_s_g05_mat_ab",
+  "version": "0.2.0",
+  "contentVersion": "0.2.0",
+  "contentHash": "e1a3ed300c6378f179aecf9edfe7b038ab66adf454b17385e3ed525f30970116",
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "0.2.0",
+    "audiences": {},
+    "unknownAudience": "DENY"
+  },
+  "template": {
+    "title": "已提交课堂反馈",
+    "blocks": [
+      {
+        "type": "TEXT",
+        "text": "本次填写已完成。"
+      }
+    ],
+    "limitations": []
+  }
+}

@@ -2,10 +2,10 @@ import {z} from 'zod'
 import {canonicalHash} from '../assessment-runtime/canonical'
 import {educationCompositionOriginSchema,educationCompositionKey,educationCompositionRuntimeAnchorSchema} from '../education-tools/private-tool.composition-contracts'
 
-export const fieldAssessmentRefSchema=z.object({schemaVersion:z.literal(1),kind:z.literal('COMPOSITION'),compositeId:z.string().guid(),resourceKey:z.string(),
+export const fieldAssessmentRefSchema=z.object({schemaVersion:z.literal(1),kind:z.literal('COMPOSITION'),observerRole:z.literal('PEER').optional(),compositeId:z.string().guid(),resourceKey:z.string(),
  resourceVersion:z.literal('2.0.0'),manifestHash:z.string().regex(/^[a-f0-9]{64}$/),origin:educationCompositionOriginSchema}).strict().superRefine((value,ctx)=>{
  if(value.origin.variantKey!=='TEACHER:EXPERT_REPORT'||value.origin.adapterVersion!=='2.0.0'||value.origin.entry!=='TEACHER'
-  ||value.resourceKey!==educationCompositionKey(value.origin))ctx.addIssue({code:'custom',message:'现场观察必须绑定明确专家适用的固定问卷'})
+  ||value.observerRole==='PEER'&&value.origin.targetKind!=='PERSON'||value.resourceKey!==educationCompositionKey(value.origin))ctx.addIssue({code:'custom',message:'现场观察必须绑定明确专家适用的固定问卷'})
 })
 export type FieldAssessmentRef=z.infer<typeof fieldAssessmentRefSchema>
 export const isFieldCompositionKey=(key:string|null|undefined)=>Boolean(key&&/^education-composition:TEACHER:[a-f0-9-]{36}:TEACHER:EXPERT_REPORT:2\.0\.0$/.test(key))

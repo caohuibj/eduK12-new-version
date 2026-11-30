@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { PlatformRole, PrismaClient, UserRole } from '@prisma/client'
+import { PlatformRole, Prisma, PrismaClient, UserRole } from '@prisma/client'
 import { integrationDatabaseUrl, requireIsolatedReleaseDatabase } from './integration-env'
-import { createMembership, denyOrganizationAccess, grantPersona } from '../../modules/organization/service'
+import { createMembership, denyOrganizationAccess, grantPersona, liftOrganizationAccessDeny } from '../../modules/organization/service'
 import { createOrganizationUnit } from '../../modules/organization/structure'
 import { assignStaffToClass, assignStudentToClass } from '../../modules/organization/classRelationships'
 import { addAssessmentRunTrackDraft } from '../../modules/assessment-run/repository'
@@ -11,7 +11,6 @@ import { decodeRunTaskCursor, encodeRunTaskCursor, listAssignedRunTasks } from '
 import { RunResourceAuthorityRegistry, type RunResourceAuthorityAdapter } from '../../modules/assessment-run/resourceAuthority'
 import { canonicalHash } from '../../modules/assessment-runtime/canonical'
 import { createCampusActivity, changeCampusActivityStatus } from '../../modules/campus/activity.service'
-import { allocateCampusActivityParticipants } from '../../modules/campus/activity.allocation'
 import { createCampusActivityRunDraft } from '../../modules/campus/activity.runs'
 import { listCampusTeacherRunTasks } from '../../modules/campus/teacher-tasks'
 import { listMyAssessments } from '../../modules/assessment-policy/inbox.routes'
@@ -23,7 +22,7 @@ const DB_URL = integrationDatabaseUrl(
   'PR26_INTEGRATION_DATABASE_URL',
   'COGNITIVE_INTEGRATION_DB_URL',
 )
-const suite = DB_URL ? describe : describe.skip
+const suite = DB_URL ? describe.sequential : describe.skip
 let db: PrismaClient
 const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
 const key = (label: string) => `teacher-slot-${label}-${suffix}-${randomUUID()}`
@@ -114,6 +113,8 @@ suite('Teacher task slot competition (real PostgreSQL)', () => {
   let prevCampusEligibilityHmacKey: string | undefined
   let hadCampusEligibilityHmacKey = false
   let sharedSeed: Awaited<ReturnType<typeof seedTeacherSlotRun>> | null = null
+  let staggeredSeed: Promise<Awaited<ReturnType<typeof seedTeacherSlotRun>>> | undefined
+  const getStaggeredSeed = () => staggeredSeed ??= seedTeacherSlotRun(true)
 
   beforeAll(async () => {
     requireIsolatedReleaseDatabase(DB_URL!)
@@ -129,7 +130,7 @@ suite('Teacher task slot competition (real PostgreSQL)', () => {
     // One shared unstaggered seed for the new tests: publish inserts all 101
     // executions in one transaction, so they share a single microsecond
     // timestamp — the production shape the keyset cursor must handle.
-    sharedSeed = await seedTeacherSlotRun(false, false)
+    sharedSeed = await seedTeacherSlotRun(false)
   }, 240_000)
   afterAll(async () => {
     try { if (db) await db.$disconnect() }
@@ -145,7 +146,7 @@ suite('Teacher task slot competition (real PostgreSQL)', () => {
   // staggerCreatedAt=false keeps the publish-time timestamps untouched: all
   // 101 rows share the single transaction-start timestamp, the production
   // shape for the keyset cursor.
-  async function seedTeacherSlotRun(denyLast: boolean, staggerCreatedAt = true) {
+  async function seedTeacherSlotRun(staggerCreatedAt: boolean) {
     const seed = `${suffix}-${randomUUID().slice(0, 8)}`
     const owner = await createUser('owner', UserRole.TEACHER)
     const teacher = await createUser('teacher', UserRole.TEACHER)
@@ -195,13 +196,20 @@ suite('Teacher task slot competition (real PostgreSQL)', () => {
     })
     const participants = students.slice(0, 100)
     const extra = students[100]
-    const allocated = await allocateCampusActivityParticipants({
-      actor: ownerPrincipal, organizationId, courseId: activity.id,
-      classUnitIds: [classroom.id],
-      membershipIds: memberships.map((member) => member.id),
-      requestKey: `slot-alloc-${seed}`, expectedVersion: 1,
-    })
-    expect(allocated.selected).toBe(101)
+    // This suite starts from an already allocated cohort. The allocation
+    // command (including educator scope and replay) is covered separately
+    // in campusActivity.postgres.integration.test.ts. Avoid repeating that
+    // unrelated transaction here while retaining real lifecycle, publish,
+    // permission filtering and pagination against PostgreSQL.
+    const selected = memberships.map((member) => Prisma.sql`(
+      ${activity.id}, ${organizationId}, ${member.id}, ${owner.id}
+    )`)
+    const inserted = await db.$executeRaw(Prisma.sql`
+      INSERT INTO "campus_activity_participants"
+        ("course_id", "organization_id", "membership_id", "selected_by_user_id")
+      VALUES ${Prisma.join(selected)}
+    `)
+    expect(inserted).toBe(101)
 
     const run = await createCampusActivityRunDraft({
       actor: ownerPrincipal, organizationId, courseId: activity.id, name: `Slot run ${seed}`,
@@ -224,24 +232,6 @@ suite('Teacher task slot competition (real PostgreSQL)', () => {
       organizationId, runId: run.id, actorUserId: owner.id, expectedVersion: 2, resourceRegistry: registry,
     })
 
-    if (denyLast) {
-      // Publish scopes a campus run to its selected participants, and the
-      // generic reader rechecks the same campus authority, so a revoked
-      // participant or enrollment cannot steal a reader slot — both sides
-      // exclude it. The real divergence is the access-deny vocabulary: the
-      // teacher candidate query refuses executions whose teacher OR student
-      // carries an ACTIVITY_READ deny, while listAssignedRunTasks only checks
-      // RUN_START denies. An ACTIVITY_READ deny is a genuine production state
-      // (denyOrganizationAccess), so the denied student's execution stays in
-      // the run and in the reader's newest 100, but is no longer an eligible
-      // teacher task — while still consuming a reader slot.
-      await denyOrganizationAccess({
-        organizationId, userId: extra.id, permission: 'ACTIVITY_READ',
-        reason: 'slot-competition counterexample',
-        meta: { actorUserId: owner.id, commandKey: key('deny') },
-      })
-    }
-
     // Deterministic ordering: the 101st execution is newest, the other 100
     // are older, staggered by seed order. Skipped when staggerCreatedAt is
     // false: the publish-time timestamps are then all identical, which is
@@ -256,28 +246,49 @@ suite('Teacher task slot competition (real PostgreSQL)', () => {
     const bySubject = new Map(executions.map((row) => [row.subjectUserId, row.id]))
     if (staggerCreatedAt) {
       const now = Date.now()
-      for (let i = 0; i < participants.length; i++) {
-        await db.$executeRaw`UPDATE "assessment_run_executions" SET "created_at" = ${new Date(now - (101 - i) * 60_000)} WHERE "id" = ${bySubject.get(participants[i].id)!}`
-      }
-      await db.$executeRaw`UPDATE "assessment_run_executions" SET "created_at" = ${new Date(now)} WHERE "id" = ${bySubject.get(extra.id)!}`
+      const rows = [...participants, extra].map((student, i) => Prisma.sql`(
+        ${bySubject.get(student.id)!}::text, ${new Date(student.id === extra.id ? now : now - (101 - i) * 60_000)}::timestamptz
+      )`)
+      const updated = await db.$executeRaw(Prisma.sql`
+        UPDATE "assessment_run_executions" AS e
+        SET "created_at" = fixture.created_at
+        FROM (VALUES ${Prisma.join(rows)}) AS fixture(id, created_at)
+        WHERE e."run_id" = ${run.id} AND e."id" = fixture.id
+      `)
+      expect(updated).toBe(101)
     }
     return {
-      organizationId, teacher, runId: run.id, bySubject, participants, extra,
+      organizationId, owner, teacher, runId: run.id, bySubject, participants, extra,
       oldestEligibleId: bySubject.get(participants[0].id)!,
     }
   }
 
   it('does not drop an eligible task when a newer denied-student execution shares the run', async () => {
-    const { organizationId, teacher, bySubject, extra, oldestEligibleId } = await seedTeacherSlotRun(true)
-    const result = await listCampusTeacherRunTasks(principal(teacher), organizationId)
-    expect(result.list).toHaveLength(100)
-    expect(result.list.map((row) => row.executionId)).toContain(oldestEligibleId)
-    expect(result.list.map((row) => row.executionId)).not.toContain(bySubject.get(extra.id))
-    expect(result.truncated).toBe(false)
+    const { organizationId, owner, teacher, bySubject, extra, oldestEligibleId } = await getStaggeredSeed()
+    // ACTIVITY_READ excludes this student from the teacher list but not
+    // from the generic reader's RUN_START scope, where it occupies a slot.
+    await denyOrganizationAccess({
+      organizationId, userId: extra.id, permission: 'ACTIVITY_READ',
+      reason: 'slot-competition counterexample',
+      meta: { actorUserId: owner.id, commandKey: key('deny') },
+    })
+    try {
+      const result = await listCampusTeacherRunTasks(principal(teacher), organizationId)
+      expect(result.list).toHaveLength(100)
+      expect(result.list.map((row) => row.executionId)).toContain(oldestEligibleId)
+      expect(result.list.map((row) => row.executionId)).not.toContain(bySubject.get(extra.id))
+      expect(result.truncated).toBe(false)
+    } finally {
+      // The staggered pagination case reuses this run in its original scope.
+      await liftOrganizationAccessDeny({
+        organizationId, userId: extra.id, permission: 'ACTIVITY_READ',
+        meta: { actorUserId: owner.id, commandKey: key('lift-deny') },
+      })
+    }
   }, 180_000)
 
   it('pages run tasks by (created_at, id) keyset without loss or duplication', async () => {
-    const { teacher, bySubject, participants, extra } = await seedTeacherSlotRun(false)
+    const { teacher, bySubject, participants, extra } = await getStaggeredSeed()
     // Default page: 100 of 101, truncated, with a cursor to the last row.
     const first = await listAssignedRunTasks(teacher.id, {})
     expect(first.list).toHaveLength(100)

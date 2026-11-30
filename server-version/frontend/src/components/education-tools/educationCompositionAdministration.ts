@@ -13,5 +13,5 @@ export function compositionAdministrationForEntry(value:unknown,entry:'SCHOOL'|'
  return population==='STUDENT'&&(responseMode==='SELF'||responseMode==='PARENT_REPORT'||responseMode==='TEACHER_REPORT')?{population,responseMode}:null
 }
 export function compositionAdministrationLabel(value:CompositionAdministration|undefined){
- return !value?'作答方式不可读取':value.population==='TEACHER'?(value.responseMode==='EXPERT_REPORT'?'受邀专家观察 · '+value.targetKind:value.responseMode==='STUDENT_REPORT'?'学生评价教师':'教师自评'):value.responseMode==='SELF'?'学生自评':value.responseMode==='PARENT_REPORT'?'家长观察学生':'教师观察学生'
+ return !value?'作答方式不可读取':value.population==='TEACHER'?(value.responseMode==='EXPERT_REPORT'?(value.targetKind==='PERSON'?'专家或同行观察':'受邀专家观察')+' · '+value.targetKind:value.responseMode==='STUDENT_REPORT'?'学生评价教师':'教师自评'):value.responseMode==='SELF'?'学生自评':value.responseMode==='PARENT_REPORT'?'家长观察学生':'教师观察学生'
 }
