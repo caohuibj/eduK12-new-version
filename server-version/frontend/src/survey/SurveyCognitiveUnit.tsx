@@ -16,8 +16,8 @@ async function hasMatchingSealedFinal(session:SurveyCognitiveSession){
     &&local.definitionHash===session.definitionHash
     &&local.contextSnapshotHash===(session.contextSnapshotHash??null)
 }
-export function SurveyCognitiveUnit({publicId,attemptId,instrumentKey,title,proof,request,priorAnswers,existing,
-  onStarted,onCommitted,onRunningChange}:{publicId:string;attemptId:string;instrumentKey:string;title:string;
+export function SurveyCognitiveUnit({publicId,attemptId,instrumentKey,title,proof,request,priorAnswers,existing,serverControlled=false,
+  onStarted,onCommitted,onRunningChange}:{publicId:string;attemptId:string;instrumentKey:string;title:string;serverControlled?:boolean;
   proof:SurveyCredential;request:SurveyCognitiveRequest;priorAnswers:Record<string,Record<string,unknown>>;
   existing?:SurveyCognitiveSessionInfo;onStarted:(info:SurveyCognitiveSessionInfo,lockedPriorAnswers?:Record<string,Record<string,unknown>>)=>void;
   onCommitted:(reference:SurveyCognitiveReference)=>void;onRunningChange:(running:boolean)=>void}){
@@ -28,6 +28,7 @@ export function SurveyCognitiveUnit({publicId,attemptId,instrumentKey,title,proo
   const [error,setError]=useState(''),[busy,setBusy]=useState(false),[reload,setReload]=useState(0)
   const enteredHere=useRef(false),restartPending=useRef(false),inFlight=useRef(false)
   const startPending=useRef<Record<string,unknown>|null>(null),activeSessionId=useRef(existing?.sessionId??'')
+  const restoredClock=useRef<{sessionId:string;itemId:string}|null>(null)
   const mounted=useRef(true),generation=useRef(0)
   const draftLease=useRef<{id:string;controller:AbortController;ready:Promise<void>}|null>(null)
   const releaseDraft=()=>{draftLease.current?.controller.abort();draftLease.current=null}
@@ -47,10 +48,10 @@ export function SurveyCognitiveUnit({publicId,attemptId,instrumentKey,title,proo
     const token=generation.current
     if(id&&!await clearSurveyCognitiveSession(publicId,id)&&isCurrent(token))setError('服务器状态已确认，但本机试次清理失败。请关闭本研究页面并清理本网站存储。')
   },[publicId])
-  const accept=useCallback((reference:SurveyCognitiveReference)=>{
+  const accept=useCallback((reference:SurveyCognitiveReference,fromServerControlled=false)=>{
     if(!mounted.current)return
     releaseDraft()
-    void cleanup(activeSessionId.current)
+    if(!fromServerControlled)void cleanup(activeSessionId.current)
     setCommitted(reference);callbacks.current.onCommitted(reference);callbacks.current.onRunningChange(false)
   },[cleanup])
   const api=useMemo(()=>createSurveyCognitiveApi(request,path,proof,accept),[request,path,proof.accessCredential,proof.researchCode,accept])
@@ -64,10 +65,11 @@ export function SurveyCognitiveUnit({publicId,attemptId,instrumentKey,title,proo
   }
   const admit=async(session:SurveyCognitiveSession,allowFresh:boolean,token=generation.current)=>{
     if(!isCurrent(token))return false
-    await holdDraft(session.sessionId)
+    if(session.controlledMatrix)releaseDraft()
+    else await holdDraft(session.sessionId)
     if(!isCurrent(token))return false
     setRecovery(true);recordSession(session)
-    if(session.status==='COMPLETED'&&session.resultReference){accept(session.resultReference);return false}
+    if(session.status==='COMPLETED'&&session.resultReference){accept(session.resultReference,session.controlledMatrix);return false}
     // Server allocation is the one-use fresh admission. Replayed starts and
     // restarts may only submit an exactly matching sealed FINAL, never rerun trials.
     const runnable=session.controlledMatrix===true||(allowFresh&&session.freshAdmission===true)||await hasMatchingSealedFinal(session)
@@ -88,7 +90,7 @@ export function SurveyCognitiveUnit({publicId,attemptId,instrumentKey,title,proo
     const token=generation.current
     void (async()=>{
       try{
-        await holdDraft(existing.sessionId)
+        if(!serverControlled)await holdDraft(existing.sessionId)
         if(!alive||!isCurrent(token))return
         const current=await request<SurveyCognitiveSession>(path+'/'+encodeURIComponent(existing.sessionId)+'/read','POST',proof)
         if(!alive||!isCurrent(token))return
@@ -97,7 +99,7 @@ export function SurveyCognitiveUnit({publicId,attemptId,instrumentKey,title,proo
       finally{if(alive&&isCurrent(token))setChecking(false)}
     })()
     return()=>{alive=false}
-  },[existing?.sessionId,path,reload])
+  },[existing?.sessionId,path,reload,serverControlled])
   const enter=async()=>{
     if(!mounted.current||inFlight.current)return
     const token=generation.current
@@ -163,26 +165,46 @@ export function SurveyCognitiveUnit({publicId,attemptId,instrumentKey,title,proo
       recovery?<div className="space-y-3"><p>此前任务未确认完成。不会混入旧试次或从中间续测；先查询已封存提交，再按冻结规则整单元重做。</p>
         <p className="text-sm">已用尝试：{epoch} / 2。之前的普通问卷答案保持锁定。</p>
         <button type="button" className="btn-secondary" disabled={busy} onClick={()=>void readThenRestart()}>{epoch>=2?'仅核对已封存提交':'核对提交并处理整单元重做'}</button></div>:
-      sessionId&&controlledMatrix?<MatrixControlledTask key={sessionId} initialRevision={0}
+      sessionId&&controlledMatrix?(error?null:<MatrixControlledTask key={sessionId} initialRevision={0}
         advance={async(action:MatrixStepRequest['action'],expectedRevision:number)=>{
+          const token=generation.current
+          const ownsResponse=()=>isCurrent(token)&&activeSessionId.current===sessionId
           const endpoint=path+'/'+encodeURIComponent(sessionId)+'/controlled'
           type ControlledResult=MatrixStepResponse&{resultReference?:SurveyCognitiveReference|null}
-          const run=(next:MatrixStepRequest['action'],revision:number)=>request<ControlledResult>(endpoint,'POST',{
-            ...proof,attemptEpoch:epoch,action:next,expectedRevision:revision,
-          })
+          const run=async(next:MatrixStepRequest['action'],revision:number)=>{
+            const clock=restoredClock.current
+            const outbound=next.type==='commit'&&next.command.type==='answer'&&clock?.sessionId===sessionId
+              &&clock.itemId===next.command.answer.itemId
+              ?{...next,command:{...next.command,elapsedMs:null}}:next
+            try{
+              return await request<ControlledResult>(endpoint,'POST',{
+                ...proof,attemptEpoch:epoch,action:outbound,expectedRevision:revision,
+              })
+            }catch(cause){
+              if(ownsResponse()&&cause instanceof Error&&(cause as Error&{status?:number}).status===403){
+                setError(cause.message);callbacks.current.onRunningChange(false)
+              }
+              throw cause
+            }
+          }
           let result=await run(action,expectedRevision)
-          if(action.type==='refresh'&&result.status==='ACTIVE'&&!result.view&&result.revision===0)
+          if(ownsResponse()&&action.type==='refresh'&&result.status==='ACTIVE'&&!result.view&&result.revision===0)
             result=await run({type:'start'},0)
-          if(result.resultReference)accept(result.resultReference)
+          if(ownsResponse()){
+            // A restored item may already have been seen before this browser clock began.
+            const itemId=action.type==='refresh'&&result.view?.phase==='formal'?result.view.item?.itemId:undefined
+            restoredClock.current=itemId?{sessionId,itemId}:null
+            if(result.resultReference)accept(result.resultReference,true)
+          }
           return result
-        }} onLocked={async()=>{}}/>:
+        }} onLocked={async()=>{}}/>):
       sessionId?<MemoryRouter><CognitiveRunner key={sessionId} embedded={{sessionId,api,
         requiredInput:'KEYBOARD',failClosedOnTrialPersistence:true,submitLabel:'保存认知任务结果',completionTitle:'认知任务已保存',completionAction:'确认任务回执，继续研究',
         completionNotice:'单个任务已持久化；整轮研究尚需最终提交。',
         onCompleted:()=>{const token=generation.current;void api.getSession(sessionId).catch(e=>{if(isCurrent(token))setError(e instanceof Error?e.message:'回执读取失败')})},
         onExit:()=>{releaseDraft();setRecovery(true);callbacks.current.onRunningChange(false)},
       }}/></MemoryRouter>:
-      !busy&&!error&&!startPending.current&&<SurveyCognitiveDeviceGate onReady={()=>void enter()}/>}
+      !busy&&!error&&!startPending.current&&<SurveyCognitiveDeviceGate serverControlled={serverControlled} onReady={()=>void enter()}/>}
     {busy&&<p role="status">正在核对认知任务…</p>}
     {error&&!sessionId&&<button type="button" className="btn-secondary" disabled={busy} onClick={()=>{if(startPending.current)void enter();else if(existing)setReload(n=>n+1);else setError('')}}>{startPending.current?'核对本次开始请求':'重新检查设备和任务'}</button>}
   </section>

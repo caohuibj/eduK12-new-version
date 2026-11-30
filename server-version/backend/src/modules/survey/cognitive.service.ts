@@ -19,7 +19,7 @@ import { createTrialEnvelope } from '../cognitive/v2/trial-envelope'
 import { matrixStepCommandSchema } from '../cognitive-ability/runtime/matrix-checkpoint'
 import { loadControlledMatrixMaterial } from '../cognitive-ability/runtime/matrix-material'
 import { readCognitiveAbilitySurveyGrant } from '../cognitive-ability/runtime/entry-admission-grants'
-import { assertSurveyControlledMatrixScope, readSurveyControlledMatrixBinding, requiresSurveyControlledCognitiveTransport } from './cognitive-matrix-control.definition'
+import { assertSurveyControlledMatrixScope, includesSurveyControlledMatrix, readSurveyControlledMatrixBinding, requiresSurveyControlledCognitiveTransport } from './cognitive-matrix-control.definition'
 import { advanceSurveyCognitiveAbilityMatrixCheckpoint, clearSurveyCognitiveAbilityMatrixCheckpoint } from './cognitive-ability-matrix-checkpoint'
 import { buildSurveyMatrixResearchLedger, readSurveyMatrixResearchRights } from './cognitive-matrix-research'
 import { verifiedSurveyAttempt } from './admission.service'
@@ -41,8 +41,8 @@ const assertDevice=(input:unknown):AdministrationProvenanceV1=>{
     cognitiveFail(400,'本试点只支持桌面或笔记本电脑键盘作答')
   return value
 }
-const lockAccess=(tx:Tx,proof:SurveyCognitiveProof,known:Known,allowCompleted=false)=>
-  lockSurveyTaskAccess(tx,proof,known,{kind:'COGNITIVE',allowCompleted,fail:cognitiveFail})
+const lockAccess=(tx:Tx,proof:SurveyCognitiveProof,known:Known,allowCompleted=false,requireLatestConsent=false)=>
+  lockSurveyTaskAccess(tx,proof,known,{kind:'COGNITIVE',allowCompleted,requireLatestConsent,fail:cognitiveFail})
 
 function assertNativeAdmission(snapshot:ResearchFrozenPublication,slotKey:string,session:SurveyCognitiveSession,startedAt:Date){
   if(!snapshot.governedPackages?.some(requiresSurveyNativeAdmission))return
@@ -95,7 +95,7 @@ export async function startSurveyCognitive(proof:SurveyCognitiveProof,slotKey:st
   const known=await verifiedSurveyAttempt(proof)
   const provenance=assertDevice(input.administrationProvenance)
   return prisma.$transaction(async tx=>{
-    const {attempt,snapshot}=await lockAccess(tx,proof,known)
+    const {attempt,snapshot}=await lockAccess(tx,proof,known,false,includesSurveyControlledMatrix(known.compiledSnapshot.units,slotKey))
     const frozen=frozenUnit(snapshot,slotKey)
     const existing=await latest(tx,known,slotKey)
     if(existing){assertNativeAdmission(snapshot,slotKey,existing,attempt.startedAt);return sessionView(tx,known,slotKey,existing,frozen)}
@@ -136,7 +136,7 @@ export async function startSurveyCognitive(proof:SurveyCognitiveProof,slotKey:st
 export async function readSurveyCognitive(proof:SurveyCognitiveProof,slotKey:string,sessionId:string){
   const known=await verifiedSurveyAttempt(proof)
   return prisma.$transaction(async tx=>{
-    const {attempt,snapshot}=await lockAccess(tx,proof,known,true)
+    const {attempt,snapshot}=await lockAccess(tx,proof,known,true,includesSurveyControlledMatrix(known.compiledSnapshot.units,slotKey))
     const frozen=frozenUnit(snapshot,slotKey),current=await boundSession(tx,known,slotKey,sessionId)
     assertNativeAdmission(snapshot,slotKey,current,attempt.startedAt)
     if(current.measurementDigest!==frozen.measurementDigest)cognitiveFail(409,'认知会话测量身份不匹配')
@@ -283,7 +283,7 @@ export async function advanceSurveyControlledMatrix(proof:SurveyCognitiveProof,s
   const known=await verifiedSurveyAttempt(proof)
   const action=matrixStepCommandSchema.parse(input.action)
   return withFinalOnlyCompletionTransaction(async tx=>{
-    const {attempt,snapshot:publication}=await lockAccess(tx,proof,known,true)
+    const {attempt,snapshot:publication}=await lockAccess(tx,proof,known,true,includesSurveyControlledMatrix(known.compiledSnapshot.units,slotKey))
     const found=frozenUnit(publication,slotKey)
     if(found.schemaVersion!==2||!found.controlledMatrixScope)return cognitiveFail(404,'当前研究认知任务没有受控作答协议')
     const frozen=found
@@ -291,6 +291,8 @@ export async function advanceSurveyControlledMatrix(proof:SurveyCognitiveProof,s
     if(current.measurementDigest!==frozen.measurementDigest)return cognitiveFail(409,'认知会话冻结身份不匹配')
     assertNativeAdmission(publication,slotKey,current,attempt.startedAt)
     const binding=readSurveyControlledMatrixBinding(frozen.sessionSnapshot,frozen.artifact)
+    if(binding.consentVersion!==String(attempt.wave.consentVersion))
+      return cognitiveFail(403,'当前研究同意版本与受控作答不匹配')
     if(current.result){
       if(action.type==='commit')return cognitiveFail(409,'认知作答已封存，请重新读取结果回执')
       return {revision:input.expectedRevision,status:'LOCKED' as const,view:null,
@@ -339,7 +341,7 @@ export async function readSurveyCognitiveProgress(proof:SurveyCognitiveProof){
 export async function readSurveyCognitiveProgressFromVerifiedAttempt(proof:SurveyCognitiveProof,known:Known){
   if(known.attemptId!==proof.attemptId)cognitiveFail(403,'研究作答不属于当前入口')
   return prisma.$transaction(async tx=>{
-    const {snapshot}=await lockAccess(tx,proof,known,true)
+    const {snapshot}=await lockAccess(tx,proof,known,true,includesSurveyControlledMatrix(known.compiledSnapshot.units))
     const cognitiveSessions=await listSurveyCognitiveSessions(tx,known.attemptId)
     const lockedPriorAnswers=await readSurveyCognitiveLockedAnswers(tx,{projectId:known.projectId,waveId:known.waveId,
       attemptId:known.attemptId,publicationId:known.publicationId})

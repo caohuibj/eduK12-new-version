@@ -333,9 +333,11 @@ function frozenScoreColumns(projectId:string,waveId:string,ordinal:number,frozen
   }))
 }
 function frozenSourceMetadata(frozen:ResearchFrozenUnit){
-  const source=frozen
-  return {...(source.sourceProvenance?{sourceProvenance:source.sourceProvenance}:{}),
-    ...(source.sourceAnswerMapping?{sourceAnswerMapping:source.sourceAnswerMapping}:{})}
+  const {sourceProvenance,sourceAnswerMapping}=frozen
+  const publicProvenance=sourceProvenance&&{...sourceProvenance}
+  if(publicProvenance)delete publicProvenance.cognitiveAbilityResearchExport
+  return {...(publicProvenance?{sourceProvenance:publicProvenance}:{}),
+    ...(sourceAnswerMapping?{sourceAnswerMapping}:{})}
 }
 const codeKey=(waveOrdinal:number,instrumentKey:string,itemKey:string,hash:string)=>
   'W'+String(waveOrdinal).padStart(3,'0')+'__'

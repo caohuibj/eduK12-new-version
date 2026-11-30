@@ -21,6 +21,14 @@ export const surveyControlledMatrixScopeSchema = z.object({
 }).strict()
 export type SurveyControlledMatrixScope = z.infer<typeof surveyControlledMatrixScopeSchema>
 
+export function includesSurveyControlledMatrix(units: ResearchFrozenPublication['units'], slotKey?: string) {
+  return units.some(unit => {
+    if (unit.kind !== 'COGNITIVE' || (slotKey !== undefined && unit.instrumentKey !== slotKey)) return false
+    const frozen = unit.compiledDefinition as { schemaVersion?: unknown; controlledMatrixScope?: unknown } | null
+    return frozen?.schemaVersion === 2 && Boolean(frozen.controlledMatrixScope)
+  })
+}
+
 /** Controlled scorers accept server transcripts and never join the legacy raw
  * recipient transport, including configurations selected by direct API callers. */
 export function requiresSurveyControlledCognitiveTransport(testType: string) {

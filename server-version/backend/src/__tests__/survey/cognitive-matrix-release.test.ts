@@ -20,9 +20,11 @@ import {
 import { parseFrozenSurveyCognitiveProfile } from '../../modules/survey/cognitive-profile.definition'
 import { compileSurveyFlow, type SurveyFlowDraft } from '../../modules/survey/flow.definition'
 import type { ResearchFrozenPublication, ResearchFrozenUnit } from '../../modules/survey/publication.service'
-import { advanceSurveyControlledMatrix, startSurveyCognitive } from '../../modules/survey/cognitive.service'
+import { advanceSurveyControlledMatrix, readSurveyCognitive, startSurveyCognitive } from '../../modules/survey/cognitive.service'
 import type { SurveyCognitiveStoredResult } from '../../modules/survey/cognitive.results'
 import { hashResearchCredential } from '../../modules/survey/identity.service'
+import { getOwnResearchTask } from '../../modules/survey/task.public'
+import { submitResearchFinal } from '../../modules/survey/final.service'
 import type { MatrixStepCommand } from '../../modules/cognitive-ability/runtime/matrix-checkpoint'
 import { loadControlledMatrixMaterial } from '../../modules/cognitive-ability/runtime/matrix-material'
 import { requireIsolatedReleaseDatabase } from '../integration/integration-env'
@@ -245,12 +247,12 @@ describe('Survey R01 reviewed source publishing', () => {
     vi.stubEnv('DATA_ENCRYPTION_KEY', 'ab'.repeat(32))
     const clock = Date.now(), opensAt = new Date(clock - 60_000), closesAt = new Date(clock + 3_600_000)
     const validity = { validFrom: opensAt.toISOString(), validUntil: closesAt.toISOString() }
-    const [answered, , unreached] = fixture.form.orderedItemIds
+    const [answered, restored, , unreached] = fixture.form.orderedItemIds
     const runtimeScope = { ...scope, projectId: randomUUID(), waveId: randomUUID() }
     path = join(directory, 'survey-' + runtimeScope.waveId + '-' + runtimeScope.draftId + '.json')
     const reviewed = {
       ...fixture.payload, ...runtimeScope, ...validity, rightsApproval: { ...fixture.payload.rightsApproval, ...validity },
-      researchExport: { allowedItemIds: [answered, unreached], responseItemIds: [answered] },
+      researchExport: { allowedItemIds: [answered, restored, unreached], responseItemIds: [answered] },
     }
     writeReview(reviewed)
     try {
@@ -292,6 +294,11 @@ describe('Survey R01 reviewed source publishing', () => {
         administrationProvenance: { schemaVersion: 1, deviceClass: 'DESKTOP_LAPTOP', administrationMode: 'KEYBOARD_MOUSE' },
       })
       expect(session).toMatchObject({ controlledMatrix: true, randomSeed: '', config: {} })
+      const publicTask = await getOwnResearchTask(proof)
+      const publicUnit = publicTask.units.find(unit => unit.instrumentKey === 'matrix')
+      expect(publicUnit).toMatchObject({ controlledMatrix: true, kind: 'COGNITIVE' })
+      expect(JSON.stringify(publicUnit)).not.toMatch(/materialSha256|cognitiveAbilityBinding|cognitiveAbilityResearchExport/)
+      expect(JSON.stringify(publicUnit)).not.toContain(answered)
       const step = (expectedRevision: number, action: MatrixStepCommand) => advanceSurveyControlledMatrix(
         proof, 'matrix', session.sessionId, { expectedRevision, attemptEpoch: session.attemptEpoch, action },
       )
@@ -305,6 +312,13 @@ describe('Survey R01 reviewed source publishing', () => {
           type: 'answer', answer: { itemId, optionId: item.key }, elapsedMs: 7,
         } })
       }
+      current = await step(0, { type: 'refresh' })
+      expect(current.view?.item?.itemId).toBe(restored)
+      const restoredChoice = material.items.get(restored)
+      if (restoredChoice?.mode !== 'choice') throw new Error('Expected a restored synthetic choice')
+      current = await step(current.revision, { type: 'commit', command: {
+        type: 'answer', answer: { itemId: restored, optionId: restoredChoice.key }, elapsedMs: null,
+      } })
       const final = await step(current.revision, { type: 'commit', command: { type: 'withdraw' } })
       expect(final).toMatchObject({ status: 'LOCKED', view: null, resultReference: { slotKey: 'matrix', epoch: 1 } })
       const retry = await step(0, { type: 'refresh' })
@@ -315,10 +329,11 @@ describe('Survey R01 reviewed source publishing', () => {
       expect(result.trialCount).toBe(1)
       const stored = decryptUnifiedRuntimePayload<SurveyCognitiveStoredResult>(result.resultCipher)
       expect(canonicalHash(stored)).toBe(result.resultHash)
-      expect(stored).toMatchObject({ referenceMode: 'none', metrics: { correct: 1, valid: 1, presented: 2 },
+      expect(stored).toMatchObject({ referenceMode: 'none', metrics: { correct: 2, valid: 2, presented: 3, medianRtMs: 7 },
         cognitiveAbilityResearch: { trials: [
           { itemId: answered, sequenceIndex: 0, itemStatus: 'VALID', rawPoints: 1, responseMs: 7 },
-          { itemId: unreached, sequenceIndex: 2, itemStatus: 'NOT_PRESENTED', rawPoints: null },
+          { itemId: restored, sequenceIndex: 1, itemStatus: 'VALID', rawPoints: 1, responseMs: null },
+          { itemId: unreached, sequenceIndex: 3, itemStatus: 'NOT_PRESENTED', rawPoints: null },
         ] } })
       const raw = decryptUnifiedRuntimePayload(result.rawCipher)
       expect(canonicalHash(raw)).toBe(result.rawHash)
@@ -328,6 +343,20 @@ describe('Survey R01 reviewed source publishing', () => {
         SELECT COUNT(*)::integer AS count FROM survey_cognitive_ability_matrix_checkpoints WHERE session_id = ${session.sessionId}
       `
       expect(checkpoints[0].count).toBe(0)
+      await db.surveyConsent.create({ data: { id: randomUUID(), projectId: runtimeScope.projectId, waveId: runtimeScope.waveId,
+        attemptId, consentVersion: consent.version, accepted: false, createdAt: new Date(Date.now() + 1000) } })
+      const consentDenied = { statusCode: 403, message: expect.stringMatching(/知情同意/) }
+      await expect(step(0, { type: 'refresh' })).rejects.toMatchObject(consentDenied)
+      await expect(readSurveyCognitive(proof, 'matrix', session.sessionId)).rejects.toMatchObject(consentDenied)
+      await expect(getOwnResearchTask(proof)).rejects.toMatchObject(consentDenied)
+      await expect(submitResearchFinal({ ...proof, submissionId: randomUUID(),
+        answers: { eligibility: { age_band: ageQuestion.optionKey }, matrix: {} },
+        cognitiveReferences: [final.resultReference!], presentation: { shownBlocks: ['eligibility', 'matrix'] },
+      })).rejects.toMatchObject(consentDenied)
+      await expect(startSurveyCognitive(proof, 'matrix', {
+        priorAnswers: { eligibility: { age_band: ageQuestion.optionKey } },
+        administrationProvenance: { schemaVersion: 1, deviceClass: 'DESKTOP_LAPTOP', administrationMode: 'KEYBOARD_MOUSE' },
+      })).rejects.toMatchObject(consentDenied)
     } finally {
       await db.$disconnect()
     }

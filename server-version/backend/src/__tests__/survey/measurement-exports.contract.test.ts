@@ -193,7 +193,8 @@ describe('SJT v2 and authoritative cognitive measurement exports',()=>{
     const matrixId='77777777-7777-4777-8777-777777777777'
     const matrixDefinition={...parseFrozenSurveyCognitive(f.unit.compiledDefinition),schemaVersion:2 as const,
       controlledMatrixScope:{schemaVersion:1},syntheticMatrix:true}
-    f.snapshot.units.push({...f.unit,instrumentKey:'matrix',compiledDefinition:matrixDefinition})
+    f.snapshot.units.push({...f.unit,instrumentKey:'matrix',compiledDefinition:matrixDefinition,
+      sourceProvenance:{sourceId:'reviewed-matrix',cognitiveAbilityResearchExport:{allowedItemIds:['private-item-id']}}})
     const matrixStored={...f.child.result,sessionId:'matrix-session',slotKey:'matrix',audit:{trialCount:1},
       profileArtifactHash:canonicalHash('matrix test profile'),maxTrials:1}
     const matrixRef={...f.child.reference,slotKey:'matrix',resultId:matrixId,resultHash:canonicalHash(matrixStored)}
@@ -220,6 +221,8 @@ describe('SJT v2 and authoritative cognitive measurement exports',()=>{
     expect(source.cognitiveTrials).toHaveLength(120)
     expect(new Set(source.cognitiveTrials?.map(trial=>trial.instrumentKey))).toEqual(new Set(['tool']))
     expect(new Set(source.scores.map(score=>score.measurement.instrumentKey))).toEqual(new Set(['tool','matrix']))
+    expect(source.sourceVersions?.find(version=>version.instrumentKey==='matrix')?.sourceProvenance).toEqual({sourceId:'reviewed-matrix'})
+    expect(JSON.stringify(source)).not.toContain('private-item-id')
     const childReads=f.tx.surveyCognitiveResult.findMany.mock.calls as unknown as Array<[
       {where:{id:{in:string[]}};select:Record<string,unknown>}]>
     expect(childReads.map(([args])=>[args.where.id.in,args.select.rawCipher])).toEqual([

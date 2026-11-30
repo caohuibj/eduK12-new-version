@@ -118,6 +118,7 @@ export async function getOwnResearchTask(input:{
       return {kind:'COGNITIVE',instrumentKey:unit.instrumentKey,title:unit.title,...publicMaterials,
         templateKey:frozen.templateKey,measurementDigest:frozen.measurementDigest,
         devicePolicy:frozen.devicePolicy,timingPolicy:frozen.timingPolicy,
+        ...(frozen.schemaVersion===2&&frozen.controlledMatrixScope?{controlledMatrix:true as const}:{}),
         maturity:frozen.maturity,restartLimit:frozen.restartLimit,
         totalTrials:frozen.schemaVersion===2?frozen.maxTrials:120,...(frozen.schemaVersion===1?{estimatedDurationSeconds:180}:{}),
         feedback:{mode:frozen.feedback.mode,release:frozen.feedback.release},

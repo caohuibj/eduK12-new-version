@@ -6,13 +6,26 @@ import { ensureSurveyFlowAssignment,assignedSurveySnapshot } from './flow.assign
 import type { ResearchFrozenPublication } from './publication.service'
 export type SurveyTaskProof={publicId:string;attemptId:string;accessCredential:string;researchCode?:string}
 export type VerifiedSurveyTask=Awaited<ReturnType<typeof verifiedSurveyAttempt>>
+export async function hasSurveyAttemptConsent(tx:Prisma.TransactionClient,input:{
+  projectId:string;waveId:string;attemptId:string;participantId:string|null;consentVersion:number
+},requireLatest=false){
+  const {participantId,consentVersion,...scope}=input
+  if(requireLatest){
+    const latest=await tx.surveyConsent.findFirst({
+      where:{...scope,participantId},orderBy:[{createdAt:'desc'},{id:'desc'}],
+      select:{accepted:true,consentVersion:true},
+    })
+    return latest?.accepted===true&&latest.consentVersion===consentVersion
+  }
+  return !!await tx.surveyConsent.findFirst({where:{...scope,accepted:true,consentVersion},select:{id:true}})
+}
 /** Host authority only. Tool-specific eligibility, disclosure and frozen scientific
  * protocol must be checked by the caller before child admission. */
 /** All mutating and participant-read paths share the existing Survey lock order.
  * The Project SHARE serializes revocation/withdrawal; Wave SHARE stabilizes the completion window.
  * Holding Attempt UPDATE serializes starts, restarts, child FINAL and parent FINAL. */
 export async function lockSurveyTaskAccess(tx:Prisma.TransactionClient,proof:SurveyTaskProof,known:VerifiedSurveyTask,
-  policy:{kind:'COGNITIVE'|'SITUATIONAL';allowCompleted:boolean;fail:(status:number,message:string)=>never}){
+  policy:{kind:'COGNITIVE'|'SITUATIONAL';allowCompleted:boolean;requireLatestConsent?:boolean;fail:(status:number,message:string)=>never}){
   const {allowCompleted,fail}=policy
   const tool=policy.kind==='COGNITIVE'?'认知任务':'情境化测评'
   await tx.$queryRaw`SELECT id FROM survey_projects WHERE id=${known.projectId} FOR SHARE`
@@ -42,10 +55,10 @@ export async function lockSurveyTaskAccess(tx:Prisma.TransactionClient,proof:Sur
     },select:{id:true}})
     if(!participant)fail(403,'研究参与凭证已撤回或失效')
   }else if(attempt!.sessionHash!==hash)fail(403,'研究参与凭证无效')
-  const consent=await tx.surveyConsent.findFirst({where:{
+  const consent=await hasSurveyAttemptConsent(tx,{
     projectId:known.projectId,waveId:known.waveId,attemptId:known.attemptId,
-    accepted:true,consentVersion:wave.consentVersion,
-  },select:{id:true}})
+    participantId:attempt!.participantId,consentVersion:wave.consentVersion,
+  },policy.requireLatestConsent)
   if(!consent)fail(403,'当前研究缺少有效的知情同意记录')
   const snapshot=publication!.compiledSnapshot as unknown as ResearchFrozenPublication
   const assignment=policy.kind==='COGNITIVE'&&snapshot.flow?.experiment?.mode==='QUESTIONNAIRE_VARIANTS'
