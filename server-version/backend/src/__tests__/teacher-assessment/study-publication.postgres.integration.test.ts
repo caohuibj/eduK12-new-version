@@ -505,7 +505,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       for (const scenario of ['A','B','C'] as const) {
         release={publication:loadPublicationCatalog(root,scenario),delivery:loadPracticeCatalog(root,scenario)}
         if (scenario==='C') {
-          const now=Date.now(), end=new Date(now-3600000).toISOString(), start=new Date(now-86400000).toISOString()
+          const now=Date.now(), end=new Date(now-20*86400000).toISOString(), start=new Date(now-21*86400000).toISOString()
           await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[{...schedule,actualStart:start,actualEnd:end}]}})
         }
         const {path}=await activeTeacherStudy({...draft,scenario,selectedModules:[...release.publication.required]})
@@ -520,6 +520,38 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         expect(data.data.items).toHaveLength(1)
         expect(data.data.items[0]).toMatchObject({type:'PRACTICE_CHOICE',moduleId:first.moduleId,unlockedTeachingText:''})
         expect((await fetch(url+second.moduleId+'/delivery',{headers:actor.headers})).status).toBe(409)
+        if (scenario==='C') {
+          const confirm=async(prefix:string,page:{data:{items:{itemId:string}[]};revision:number})=>{
+            const result=await post(prefix+'/practice',{action:'CONFIRM_PAGE',revision:page.revision,pageId:page.data.items[0].itemId},randomUUID(),actor.headers)
+            expect(result.status).toBe(200)
+          }
+          const live=async(prefix:string)=>{
+            const response=await fetch(origin+prefix+'/delivery',{headers:actor.headers})
+            expect(response.status).toBe(200)
+            return response.json()
+          }
+          const open=async(wave:string)=>{
+            const result=await post('/enrollments/'+actor.id+'/attempts',{wave,resume:true},randomUUID(),actor.headers)
+            expect(result.status).toBe(200)
+            return '/attempts/'+result.data.attemptId+'/modules/'+result.data.modules[0].moduleId
+          }
+          const t1='/attempts/'+started.data.attemptId+'/modules/'+first.moduleId
+          await confirm(t1,data)
+          const partial=await live(t1)
+          const t0=await open('T0')
+          let baseline=await live(t0)
+          for (let i=0;i<16 && baseline.data.items[0].type!=='MODULE_INSTRUCTION';i++) {
+            await confirm(t0,baseline)
+            baseline=await live(t0)
+          }
+          expect(baseline.data.items[0].type).toBe('MODULE_INSTRUCTION')
+          expect((await live(t1)).data.items).toEqual(partial.data.items)
+          await confirm(t1,partial)
+          expect((await live(t1)).data.items[0].type).toBe('MODULE_INSTRUCTION')
+          expect((await post(t0+'/practice',{action:'REPEAT_PRACTICE',pageId:baseline.data.items[0].itemId,revision:baseline.revision},randomUUID(),actor.headers)).status).toBe(200)
+          expect((await live(t0)).data.items[0].type).toBe('PRACTICE_CHOICE')
+          expect((await live(await open('T2'))).data.items[0].type).toBe('MODULE_INSTRUCTION')
+        }
       }
     } finally {release=undefined}
   },60000)

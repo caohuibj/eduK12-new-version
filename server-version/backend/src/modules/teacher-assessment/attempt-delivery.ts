@@ -6,8 +6,9 @@ import { attemptManifest } from './attempt-plan'
 import { allowTeacherResume } from './attempt-start'
 import { denyAttempt, participantAttemptAccess, verifyAttemptExpiry, type ActorProof } from './attempt-access'
 import { assertTeacherEnrollmentNotErased } from './withdrawal-index'
-import { currentPractice, publicPracticeItem, savedPracticeState, type PracticeCatalog } from './practice-delivery'
+import { currentPractice, publicPracticeItem, savedPracticeState, verifyPracticeVersion, type PracticeCatalog } from './practice-delivery'
 import { StudyCommandError } from './study-service'
+import type { PracticeInteraction } from './practice'
 import type { TeacherScenario } from './release.manifest'
 
 type Tx=Prisma.TransactionClient
@@ -31,23 +32,34 @@ async function loadAttempt(tx:Tx,request:ParticipantRequest) {
   return {access,attempt,manifest}
 }
 
-function deliveryFor(context:Awaited<ReturnType<typeof loadAttempt>>,moduleId:string,provider:DeliveryProvider) {
+async function deliveryFor(tx:Tx,context:Awaited<ReturnType<typeof loadAttempt>>,moduleId:string,provider:DeliveryProvider) {
   const {attempt,manifest}=context
   const online=new Set(manifest.moduleBindings.filter(b=>b.kind==='PARTICIPANT_RUNTIME').map(b=>b.moduleId))
   if (!attempt.moduleOrder.includes(moduleId) || !online.has(moduleId)) return denyAttempt()
   // The first online slot is current until its native submission is bound by the host.
   if (attempt.moduleOrder.find(id=>online.has(id))!==moduleId) return conflict('MODULE_LOCKED','此模块尚未开放')
   const catalog=provider(manifest.scenario)
+  verifyPracticeVersion(manifest,context.access.manifest.publicationTerms,catalog.practice.contentHash)
   const session={attemptId:attempt.id,attemptEpoch:attempt.attemptEpoch,formalStarted:false}
   const state=savedPracticeState(attempt.practiceState,catalog.practice)
-  const current=currentPractice(catalog,manifest,moduleId,attempt.moduleOrder,session,state)
+  const earlier=new Set<PracticeInteraction>()
+  if (manifest.scenario==='C') {
+    const peers=await tx.teacherAttempt.findMany({where:{enrollmentId:attempt.enrollmentId,manifestId:attempt.manifestId,
+      id:{not:attempt.id},practiceState:{not:Prisma.DbNull}},select:{id:true,attemptEpoch:true,practiceState:true}})
+    for (const peer of peers) {
+      const records=savedPracticeState(peer.practiceState,catalog.practice)
+      const known=catalog.practice.completedInteractions({attemptId:peer.id,attemptEpoch:peer.attemptEpoch,formalStarted:false},records.everCompleted)
+      for (const kind of known) earlier.add(kind)
+    }
+  }
+  const current=currentPractice(catalog,manifest,moduleId,attempt.moduleOrder,session,state,earlier)
   return {...current,session,state,practice:catalog.practice,item:publicPracticeItem(moduleId,current.page)}
 }
 
 export async function readTeacherDelivery(db:PrismaClient,request:ParticipantRequest,provider:DeliveryProvider) {
   return db.$transaction(async tx=>{
     const ctx=await loadAttempt(tx,request)
-    const {slot,item}=deliveryFor(ctx,request.moduleId,provider)
+    const {slot,item}=await deliveryFor(tx,ctx,request.moduleId,provider)
     if (ctx.access.study.status==='CLOSED') await allowTeacherResume(tx,ctx.access,ctx.attempt)
     await verifyAttemptExpiry(tx,ctx.access)
     return {revision:ctx.attempt.revision,data:{attemptId:ctx.attempt.id,moduleId:request.moduleId,
@@ -73,7 +85,7 @@ export async function saveTeacherNavigation(db:PrismaClient,request:CommandReque
     }
     if (input.revision!==attempt.revision || (request.matchRevision!==undefined && request.matchRevision!==attempt.revision))
       throw new StudyCommandError(409,'REVISION_CONFLICT','作答版本已更新',[{path:'revision',currentRevision:attempt.revision}])
-    const current=deliveryFor(ctx,moduleId,provider)
+    const current=await deliveryFor(tx,ctx,moduleId,provider)
     const nodeKey='currentNodeKey' in input ? input.currentNodeKey : input.pageId
     if (nodeKey!==current.item.itemId) return conflict('STAGE_LOCKED','仅可确认或暂存当前开放的页面')
     const [clock]=await tx.$queryRaw<{savedAt:Date}[]>`SELECT clock_timestamp() AS "savedAt"`
@@ -87,11 +99,17 @@ export async function saveTeacherNavigation(db:PrismaClient,request:CommandReque
       if (input.action==='REPEAT_PRACTICE') {
         state.confirmed=[]
         state.completed=[]
+        state.activeKind=null
+        state.repeat=true
       } else {
         if (!next || !current.page) return conflict('STAGE_LOCKED','正式模块需要独立的开始确认')
+        state.activeKind=next.kind
         state.confirmed.push(current.page.pageId)
         if (!practice.currentPage(next.kind,session,state.confirmed,state.completed)) {
-          state.completed.push(practice.confirmCompletion(next.kind,session,state.confirmed,state.completed))
+          const receipt=practice.confirmCompletion(next.kind,session,state.confirmed,state.completed)
+          state.completed.push(receipt)
+          if (!state.everCompleted.includes(receipt)) state.everCompleted.push(receipt)
+          state.activeKind=null
           state.confirmed=[]
         }
       }

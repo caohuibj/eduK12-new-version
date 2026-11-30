@@ -48,6 +48,12 @@ describe('teacher study publication contract',() => {
     expect(draw([3,0,0,0]).groupIndex).toBe(3)
     expect(draw([0,2,2,2]).groupIndex).toBe(0)
   })
+  it('requires a new publication approval when only the practice content changes',()=>{
+    const current=previewStudyPublication(draft,catalog,authority)
+    const changed=previewStudyPublication(draft,{...catalog,practiceHash:'b'.repeat(64)},authority)
+    expect(changed.frozenManifestPreview.wavePlanRef).not.toBe(current.frozenManifestPreview.wavePlanRef)
+    expect(changed.manifestHash).not.toBe(current.manifestHash)
+  })
   it('rejects unknown authoring fields, duplicate modules and invalid IANA zones',() => {
     for (const change of [{score:0},{ownerId:'other'},{selectedModules:['same','same']},{timezone:'test/not-a-zone'},{retentionDays:366}])
       expect(studyCreateSchema.safeParse({...draft,...change}).success).toBe(false)

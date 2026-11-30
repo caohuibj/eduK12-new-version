@@ -63,7 +63,7 @@ export function loadPublicationCatalog(root: string, scenario: TeacherScenario) 
       compiledRuntimeHash: m.runtime.compiledRuntimeHash }
   }
   return retainImmutableCanonicalValue({ scenario, bankId: bank.bankId, bankHash: bank.bankHash, versions: policy.versions, specVersion:policy.versions.spec, sourceCommit: policy.sourceCommit,
-    required, wavePlan:teacherWavePlan(scenario,required,bank.longitudinal), bindings: bank.bindings, runtimes, external: external.records, feedbackPolicy: feedbackDigest })
+    required, practiceHash:bank.practice.contentHash, wavePlan:teacherWavePlan(scenario,required,bank.longitudinal), bindings: bank.bindings, runtimes, external: external.records, feedbackPolicy: feedbackDigest })
 }
 export type PublicationCatalog = ReturnType<typeof loadPublicationCatalog>
 
@@ -103,7 +103,7 @@ export function previewStudyPublication(rawDraft: unknown, catalog: PublicationC
   receipts.sort((a,b) => a.bindingId < b.bindingId ? -1 : a.bindingId > b.bindingId ? 1 : 0)
   const frozenManifestPreview = retainImmutableCanonicalValue({ manifestId: authority.manifestId, scenario: draft.scenario,
     bankId: catalog.bankId, bankHash: catalog.bankHash, sourceCommit: catalog.sourceCommit, contentVersion: catalog.versions.content,
-    teacherScoringVersion: catalog.versions.scoring, reportVersion: catalog.versions.report, moduleBindings, wavePlanRef: frozenWavePlan(authority.wavePlanRef,catalog.wavePlan,authority.cohortPlan).ref,
+    teacherScoringVersion: catalog.versions.scoring, reportVersion: catalog.versions.report, moduleBindings, wavePlanRef: frozenWavePlan(authority.wavePlanRef,catalog.wavePlan,authority.cohortPlan,catalog.practiceHash).ref,
     feedbackPolicy: catalog.feedbackPolicy, audiencePolicyHash: canonicalHash({ organizationId: authority.organizationId, policy: authority.audiencePolicyHash, specVersion:catalog.specVersion, purpose: draft.purpose, mode: draft.mode, consentVersion: draft.consentVersion, retentionDays: draft.retentionDays, timezone: draft.timezone, receipts }),
     optionalScaleBindingIds: receipts.map(r => r.bindingId) })
   return { blockingErrors, warnings: [] as Issue[], frozenManifestPreview, manifestHash: canonicalHash(frozenManifestPreview) }

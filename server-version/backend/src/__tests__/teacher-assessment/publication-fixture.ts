@@ -1,10 +1,12 @@
+import { practiceSeeds,localPractice } from './practice-fixture'
+import { compilePractice } from '../../modules/teacher-assessment/practice'
 import { teacherWavePlan } from '../../modules/teacher-assessment/wave-plan'
 import type { PublicationCatalog, TeacherPublicationAuthority, TeacherStudyDraft } from '../../modules/teacher-assessment/study-publication'
 export const digest = 'a'.repeat(64)
 const versions = {spec:'1.0.0',content:'1.0.0', scoring:'1.0.0', report:'1.0.0'} as const
 const base = {bankHash:digest,contentHash:digest,contentVersion:versions.content,scoringVersion:versions.scoring,reportVersion:versions.report}
 export const catalog: PublicationCatalog = {
-  scenario:'A',specVersion:'1.0.0',bankId:'synthetic-bank',bankHash:digest,sourceCommit:'a'.repeat(40),versions,wavePlan:{scenario:'A',waves:{CORE:['test-core']}},required:['test-core'],feedbackPolicy:digest,
+  scenario:'A',practiceHash:compilePractice('A',practiceSeeds,localPractice,digest).contentHash,specVersion:'1.0.0',bankId:'synthetic-bank',bankHash:digest,sourceCommit:'a'.repeat(40),versions,wavePlan:{scenario:'A',waves:{CORE:['test-core']}},required:['test-core'],feedbackPolicy:digest,
   bindings:[
     {...base,moduleId:'test-core',kind:'PARTICIPANT_RUNTIME',itemIds:['test-1']},
     {...base,moduleId:'test-human',kind:'HUMAN_EVIDENCE',itemIds:['test-2']},
@@ -17,7 +19,7 @@ const forms = ['A','B','C','D']
 const testWindow = {anchor:'trainingCompletedAt',startHours:0,endHours:24}
 const testCondition = {order:['C-L02','C-L01'],SELF:'C-L02',ASSIGNED:'C-L01'}
 const cModules=[...forms.map(id=>'C-FORM-'+id),'C-RESOURCES','C-REVISION','C-PRACTICE']
-export const cohortCatalog: PublicationCatalog = {...catalog,scenario:'C',required:cModules,
+export const cohortCatalog: PublicationCatalog = {...catalog,scenario:'C',practiceHash:compilePractice('C',practiceSeeds,null,digest).contentHash,required:cModules,
   bindings:cModules.map(moduleId=>({...base,moduleId,itemIds:['private-item'],kind:moduleId==='C-PRACTICE'?'HUMAN_EVIDENCE':'PARTICIPANT_RUNTIME'})),
   runtimes:Object.fromEntries(cModules.filter(id=>id!=='C-PRACTICE').map(id=>[id,catalog.runtimes['test-core']])),
   wavePlan:teacherWavePlan('C',cModules,{

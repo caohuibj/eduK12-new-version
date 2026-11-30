@@ -38,7 +38,7 @@ export function teacherWavePlan(scenario:'A'|'B'|'C', required:string[], longitu
   })
   return {scenario,waves, rules, formsDeliveredPerWave:1} as const
 }
-export function frozenWavePlan(scopeRef:string,rules:ReturnType<typeof teacherWavePlan>,cohortPlan?:CohortPlan) {
-  const payload = {scopeRef,rules,...(rules.scenario === 'C' && cohortPlan ? {cohortPlan} : {})}
+export function frozenWavePlan(scopeRef:string,rules:ReturnType<typeof teacherWavePlan>,cohortPlan?:CohortPlan,practiceHash?:string) {
+  const payload = {scopeRef,rules,...(practiceHash ? {practiceHash} : {}),...(rules.scenario === 'C' && cohortPlan ? {cohortPlan} : {})}
   return {ref:'sha256:'+canonicalHash(payload),payload}
 }
