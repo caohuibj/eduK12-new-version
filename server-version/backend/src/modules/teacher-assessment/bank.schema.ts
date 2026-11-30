@@ -50,5 +50,5 @@ export const bankEnvelope = z.object({
   reportVersion: z.literal('1.0.0'), audience: z.literal('ADULT_TEACHER'), purpose: z.literal('RESEARCH_AND_DEVELOPMENT'),
   studyEnabled: z.literal(false), bankId: id,
   modules: z.array(z.object({ moduleId: id, title: text, assignedCount: z.number().int().positive(), itemIds: z.array(id), materials: z.unknown().optional() })),
-  items: z.array(itemHeader.passthrough()),
+  items: z.array(itemHeader.passthrough()), practiceItems: z.array(z.unknown()).optional(),
 })

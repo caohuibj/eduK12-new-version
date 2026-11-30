@@ -31,7 +31,7 @@ export function validateSituationalResearchCapture(input: {
 }): SituationalResearchCapture | undefined {
   const { definition, responses } = input
   const staged = definition.schemaVersion === 2 && definition.flow.nodes.some(n => n.nodeType === 'SCENE' && n.responseStages)
-  const sequential = definition.schemaVersion === 2 && definition.flow.confirmationOrder === 'SEQUENTIAL'
+  const sequential = definition.schemaVersion === 2 && Boolean(definition.flow.confirmationOrder)
   if (!input.capture) { if (sequential || staged || definition.schemaVersion === 2 && definition.researchAssignment) throw new Error('Frozen research design requires capture evidence'); return undefined }
   const capture = researchCaptureSchema.parse(input.capture)
   if (capture.definitionHash !== input.definitionHash || capture.assignmentIdentity !== input.assignment.assignmentIdentity) throw new Error('Research capture frozen identity mismatch')

@@ -94,7 +94,7 @@ export type SituationalBranchSceneNode = z.infer<typeof situationalBranchSceneNo
 export const situationalBranchFlowSchema = z.object({
   strategy: z.literal('BRANCHING_DAG_V1'),
   entryNodeKey: situationalOpaqueKeySchema,
-  confirmationOrder: z.literal('SEQUENTIAL').optional(),
+  confirmationOrder: z.enum(['SEQUENTIAL', 'CONFIRMED_PATH']).optional(),
   nodes: z.array(situationalBranchFlowNodeSchema).min(2),
 }).strict()
 export type SituationalBranchFlow = z.infer<typeof situationalBranchFlowSchema>
@@ -238,7 +238,7 @@ export const validateBranchingSituationDefinition = (
     commonValidation.issues = commonValidation.issues.filter(i => !(i.path.startsWith('scoring.choiceScores') || i.path.startsWith('scoring.publishedMetrics') && !i.path.endsWith('.key') || /scenes\.\d+\.channels/.test(i.path)))
   }
   const issues: DefinitionIssue[] = [...commonValidation.issues, ...validateSituationalScientificDesign(definition)]
-  if (definition.flow.confirmationOrder === 'SEQUENTIAL' && !captureOnly) {
+  if (definition.flow.confirmationOrder && !captureOnly) {
     issues.push(issue('flow.confirmationOrder', 'Sequential confirmation requires the capture-only model'))
   }
   const nodeIndexByKey = new Map<string, number>()

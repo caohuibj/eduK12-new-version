@@ -7,12 +7,15 @@ const round = z.object({ nodeId: text, round: z.number().int(), title: text, com
   actions: z.array(action).min(2), maxScore: z.literal(3), allowSkip: z.literal(true),
   allowStopCase: z.literal(true), skipNextNodeId: text })
 const dynamicItem = z.object({ itemId: text, moduleId: z.literal('B-DYN'), type: z.literal('DYNAMIC_THREE_ROUND'),
-  title: text, stem: text, stimulus: z.object({ entryNodeId: text, terminalNodeId: text, rounds: z.array(round).length(3) }) })
+  title: text, stem: text, targetSeconds: z.number().int().positive().optional(), stimulus: z.object({ entryNodeId: text, terminalNodeId: text, rounds: z.array(round).length(3) }) })
 type DynamicCase = z.infer<typeof dynamicItem>
 
 export function compileDynamicCase(raw: unknown) {
   const item = dynamicItem.parse(raw)
   const { entryNodeId, terminalNodeId, rounds } = item.stimulus
+  const official = z.object({ key: z.record(text, z.record(text, z.number().int())).optional() }).parse(raw).key
+  if (official && (Object.keys(official).length !== rounds.length || rounds.some(r => !official[r.nodeId] ||
+      Object.keys(official[r.nodeId]).length !== r.actions.length || r.actions.some(a => official[r.nodeId][a.optionId] !== a.score)))) throw new Error('Invalid dynamic scoring key')
   const nodes = new Set([terminalNodeId, ...rounds.map(r => r.nodeId)])
   if (nodes.size !== 4 || entryNodeId !== rounds[0].nodeId) throw new Error('INVALID_DYNAMIC_GRAPH: ' + item.itemId)
   for (const [index, node] of rounds.entries()) {

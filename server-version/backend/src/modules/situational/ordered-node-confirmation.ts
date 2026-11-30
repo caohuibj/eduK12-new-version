@@ -5,7 +5,7 @@ import type { SituationalResearchCapture } from './situation-scientific-contract
 // including frozen assignment, answer values, revisions, history identities and exposure times.
 export function currentOrderedNode(definition: SituationDefinitionV2, events: SituationalResearchCapture['events'],
   unansweredReasons: SituationalResearchCapture['unansweredReasons'] = []): string | null {
-  if (definition.flow.confirmationOrder !== 'SEQUENTIAL') throw new Error('Definition has no sequential confirmation policy')
+  if (!definition.flow.confirmationOrder) throw new Error('Definition has no sequential confirmation policy')
   const nodes = new Map(definition.flow.nodes.map(n => [n.nodeKey, n]))
   const scenes = new Map(definition.scenes.map(s => [s.sceneKey, s]))
   const missing = new Set(unansweredReasons.filter(r => r.reason === 'PARTICIPANT_SKIPPED' || r.reason === 'TECHNICAL_FAILURE').map(r => r.nodeKey + ':' + r.channelKey))
@@ -23,7 +23,7 @@ export function currentOrderedNode(definition: SituationDefinitionV2, events: Si
     }
     if (event.type !== 'NODE_CONFIRMED') continue
     const scene = scenes.get(node.sceneKey)
-    if (!scene || node.transition.type !== 'NEXT') throw new Error('Invalid sequential definition')
+    if (!scene) throw new Error('Invalid confirmation scene')
     for (const channel of scene.channels) {
       const policy = node.channelPolicies?.find(p => p.channelKey === channel.channelKey)
       const value = values.get(channel.channelKey)
@@ -41,7 +41,14 @@ export function currentOrderedNode(definition: SituationDefinitionV2, events: Si
       if (value === undefined || (channel.responseType === 'SINGLE_CHOICE' &&
         !channel.options.some(o => o.optionKey === value && !o.nonanswerReason))) throw new Error('Missing stage confirmation response')
     }
-    currentKey = node.transition.nextNodeKey
+    const transition = node.transition
+    if (transition.type === 'NEXT') currentKey = transition.nextNodeKey
+    else {
+      if (definition.flow.confirmationOrder !== 'CONFIRMED_PATH') throw new Error('Invalid sequential definition')
+      const branch = transition.branches.find(b => b.optionKey === values.get(transition.channelKey))
+      if (!branch) throw new Error('Missing confirmed routing choice')
+      currentKey = branch.nextNodeKey
+    }
     exposed = false
     values.clear()
   }

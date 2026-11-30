@@ -1,5 +1,5 @@
 import { compileSituationRuntime } from '../assessment-runtime/compiler'
-import { canonicalHash } from '../assessment-runtime/canonical'
+import { canonicalHash, retainImmutableCanonicalValue } from '../assessment-runtime/canonical'
 import { situationDefinitionV2Schema, type SituationalBranchSceneNode } from '../situational/situation-branching'
 import type { SituationalChannelDefinition } from '../situational/situation-definition'
 import { SUPPORTED_SITUATIONAL_MODEL_VERSIONS } from '../situational/situation-model-resolver'
@@ -15,8 +15,9 @@ export function compileEvidenceModule(module: { moduleId: string; title: string;
   return compileCaptureStages(module, stages, bankHash, sequential)
 }
 
-export function compileCaptureStages(module: { moduleId: string; title: string }, stages: EvidenceStage[], bankHash: string, sequential: boolean) {
-  const byNode = new Map(stages.map(s => [s.nodeKey, s]))
+export function compileCaptureStages(module: { moduleId: string; title: string }, stages: EvidenceStage[], bankHash: string, sequential: boolean,
+  transitions?: ReadonlyMap<string, SituationalBranchSceneNode['transition']>) {
+  const byNode = new Map(structuredClone(stages).map(s => [s.nodeKey, s]))
   const terminal = module.moduleId + '-END'
   // Native raw storage needs field identities and constraints. The teacher delivery projection
   // owns authored prompts, materials and feedback. Even the full generic runner lacks that content.
@@ -34,19 +35,22 @@ export function compileCaptureStages(module: { moduleId: string; title: string }
   const nodes: SituationalBranchSceneNode[] = stages.map((s, i) => ({
     nodeType: 'SCENE', nodeKey: s.nodeKey, sceneKey: s.nodeKey, motherSceneKey: s.itemId, roundKey: s.stageId, stepKey: 'response',
     channelPolicies: s.responseFields.map(f => ({ channelKey: f.fieldId, required: f.type === 'CHOICE' && f.required === true,
-      ...(f.requireAnswerOrReason ? { requireAnswerOrReason: true } : {}), interactionRole: 'DIAGNOSTIC', measurementRole: 'RAW_ONLY' })),
-    transition: { type: 'NEXT', nextNodeKey: stages[i + 1]?.nodeKey ?? terminal },
+      ...(f.requireAnswerOrReason ? { requireAnswerOrReason: true } : {}), interactionRole: transitions?.get(s.nodeKey)?.type === 'DECISION' ? 'DECISION' : 'DIAGNOSTIC', measurementRole: 'RAW_ONLY' })),
+    transition: transitions?.get(s.nodeKey) ?? { type: 'NEXT', nextNodeKey: stages[i + 1]?.nodeKey ?? terminal },
   }))
   const definition = situationDefinitionV2Schema.parse({
     schemaVersion: 2, respondentType: 'ADULT_TEACHER', license: { status: 'self_authored', redistribution: 'restricted' },
     source: { title: module.title, citation: canonicalHash({ bankHash, stages }) }, sampling: { strategy: 'BRANCH_REACHABLE' },
-    scenes, flow: { strategy: 'BRANCHING_DAG_V1', entryNodeKey: stages[0].nodeKey, ...(sequential ? { confirmationOrder: 'SEQUENTIAL' } : {}),
+    scenes, flow: { strategy: 'BRANCHING_DAG_V1', entryNodeKey: stages[0].nodeKey, ...(sequential ? { confirmationOrder: transitions ? 'CONFIRMED_PATH' : 'SEQUENTIAL' } : {}),
       nodes: [...nodes, { nodeType: 'TERMINAL', nodeKey: terminal }] },
     scoring: { scoringVersion: '1.0.0', publishedMetrics: [], model: { contractVersion: 'situational-model-v1',
       modelKey: 'RAW_CAPTURE', modelVersion: SUPPORTED_SITUATIONAL_MODEL_VERSIONS.RAW_CAPTURE } },
     report: { reportVersion: '1.0.0', primaryMetricKeys: [], metricOrder: [], disclaimer: '本模块保存原始证据。' }, referencePolicy: { type: 'none' },
   })
   const runtime = compileSituationRuntime({ instrumentKey: module.moduleId, instrumentVersion: '1.0.0', definition })
+
+  retainImmutableCanonicalValue(definition)
+  retainImmutableCanonicalValue(runtime)
 
   // The caller binds the attempt and assignment before providing its saved native event prefix.
   function currentStage(events: SituationalResearchCapture['events'], unansweredReasons?: SituationalResearchCapture['unansweredReasons']): EvidenceStage | null {

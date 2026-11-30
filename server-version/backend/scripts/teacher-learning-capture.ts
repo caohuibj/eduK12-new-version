@@ -6,15 +6,17 @@ import type { compileNewTeacherLearning } from '../src/modules/teacher-assessmen
 import type { EvidenceStage } from '../src/modules/teacher-assessment/evidence-stages'
 
 // Build native exposure and response history from a simulated administration for offline acceptance.
-export function learningCapture(module: ReturnType<typeof compileNewTeacherLearning>, attemptId: string,
+export function learningCapture(module: Pick<ReturnType<typeof compileNewTeacherLearning>, 'definition' | 'runtime' | 'currentStage'>, attemptId: string,
   choose: (stage: EvidenceStage, field: EvidenceStage['responseFields'][number]) => string | { reason: 'PARTICIPANT_SKIPPED' | 'TECHNICAL_FAILURE' }) {
   const definitionHash = module.runtime.sourceDefinitionHash
   const responses: SituationalRawSubmissionPayloadV1['responses'] = []
   const events: SituationalResearchCapture['events'] = [], unansweredReasons: NonNullable<SituationalResearchCapture['unansweredReasons']> = []
-  for (const scene of module.definition.scenes) {
-    const stage = module.currentStage(events, unansweredReasons)
-    if (!stage || stage.nodeKey !== scene.sceneKey) throw new Error('Out of order learning stage')
-    const historyIdentity = situationalResponseHistoryIdentities(module.definition, responses).get(scene.sceneKey)!
+  const visited = new Set<string>()
+  let stage
+  while ((stage = module.currentStage(events, unansweredReasons)) !== null) {
+    if (visited.has(stage.nodeKey) || visited.size >= module.definition.scenes.length) throw new Error('Repeated or invalid native node')
+    visited.add(stage.nodeKey)
+    const historyIdentity = situationalResponseHistoryIdentities(module.definition, responses).get(stage.nodeKey)!
     const base = { nodeKey: stage.nodeKey, historyIdentity }
     events.push({ ...base, type: 'NODE_EXPOSED', relativeTimeMs: events.length })
     for (const field of stage.responseFields) {

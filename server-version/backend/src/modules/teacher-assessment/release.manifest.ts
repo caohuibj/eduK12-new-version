@@ -1,10 +1,15 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { bindTeacherModules, verifyAuthoredScoringMaterial } from './release-bindings'
+import { compilePractice } from './practice'
+import { compileHumanMaterial } from './human-material'
 import { compileEvidenceModule, evidenceModuleIds } from './evidence-module'
 import { compileDevelopmentLesson } from './learning-c'
 import { compileNewTeacherLearning } from './learning-a'
+import { compileStoryboardAssets } from './storyboard-asset'
 import { projectStoryboard } from './storyboard'
+import { compileDynamicModule } from './dynamic-native'
 import { compileDynamicCase } from './dynamic-case'
 import { bankEnvelope, parseChoiceItem } from './bank.schema'
 
@@ -18,6 +23,12 @@ export const teacherBankReleases = {
     fixedModules: ['C-FORM-A', 'C-FORM-B', 'C-FORM-C', 'C-FORM-D'] },
 } as const
 export type TeacherScenario = keyof typeof teacherBankReleases
+
+function pinnedText(root: string, relative: string, digest: string) {
+  const bytes = readFileSync(join(root, relative))
+  if (createHash('sha256').update(bytes).digest('hex') !== digest) throw new Error('Teacher material digest mismatch: ' + relative)
+  return bytes.toString('utf8')
+}
 
 export function loadTeacherBank(root: string, scenario: TeacherScenario) {
   const release = teacherBankReleases[scenario]
@@ -34,6 +45,7 @@ export function loadTeacherBank(root: string, scenario: TeacherScenario) {
       bank.modules.some(m => m.assignedCount !== m.itemIds.length || m.itemIds.some(id => items.get(id)?.moduleId !== m.moduleId))) {
     throw new Error(`Invalid teacher bank membership: ${scenario}`)
   }
+  bank.items.forEach(verifyAuthoredScoringMaterial)
   const fixedModules = release.fixedModules.map(moduleId => {
     const module = bank.modules.find(m => m.moduleId === moduleId)
     if (!module) throw new Error(`Missing teacher module: ${moduleId}`)
@@ -42,6 +54,8 @@ export function loadTeacherBank(root: string, scenario: TeacherScenario) {
       items: module.itemIds.map(id => parseChoiceItem(items.get(id))) }
   })
   const dynamicCases = bank.items.filter(item => item.type === 'DYNAMIC_THREE_ROUND').map(compileDynamicCase)
+  const dynamic = bank.modules.find(m => m.moduleId === 'B-DYN')
+  const dynamicModule = dynamic ? compileDynamicModule(dynamic, dynamic.itemIds.map(id => dynamicCases.find(c => c.itemId === id)!), release.sha256) : null
   const storyboards = bank.items.filter(item => item.type === 'FRAME_SEQUENCE_OPEN').map(projectStoryboard)
   const evidenceModules = bank.modules.filter(m => evidenceModuleIds.some(id => id === m.moduleId)).map(m =>
     compileEvidenceModule({ ...m, items: m.itemIds.map(id => items.get(id)) }, release.sha256))
@@ -50,6 +64,17 @@ export function loadTeacherBank(root: string, scenario: TeacherScenario) {
     { ...learning, items: learning.itemIds.map(id => items.get(id)) }, release.sha256) : null
   const developmentLessons = bank.modules.filter(m => scenario === 'C' && ['C-L01', 'C-L02'].includes(m.moduleId)).map(m =>
     compileDevelopmentLesson(m, m.itemIds.map(id => items.get(id)), release.sha256))
-  return { developmentLessons, newTeacherLearning, evidenceModules, storyboards, dynamicCases, bankId: bank.bankId, bankHash: release.sha256, studyEnabled: bank.studyEnabled, itemCount: items.size, fixedModules }
+  const humanMaterials = bank.items.filter(i => ['INTERVIEW', 'MICROTEACH', 'OBSERVATION_RUBRIC'].includes(i.type)).map(i => compileHumanMaterial(i, release.sha256))
+  const shared = JSON.parse(pinnedText(root, 'seeds/shared_practice.json', 'ffd8a5844103f1619519572d5b102f1d58bc426b57de85bbf42a593ea8974454'))
+  const local = scenario === 'B' ? pinnedText(root, 'docs/04_B_professional_competence.md', '1a9f82494245d5028c5e98fdef1d66f2410313d659b06e80c7933cda73a67167') : bank.practiceItems
+  const practice = compilePractice(scenario, shared, local, release.sha256)
+  const obs = evidenceModules.find(m => m.moduleId === 'B-OBS')
+  const storyboardAssets = obs ? compileStoryboardAssets(root, storyboards, obs.runtime.compiledRuntimeHash) : null
+  const participant = [...fixedModules, ...evidenceModules].map(m => m.moduleId)
+  if (newTeacherLearning) participant.push(newTeacherLearning.moduleId)
+  if (dynamicModule) participant.push(dynamicModule.moduleId)
+  participant.push(...developmentLessons.map(l => l.caseId))
+  const bindings = bindTeacherModules(bank, release.sha256, participant, humanMaterials.map(m => m.moduleId))
+  return { bindings, storyboardAssets, dynamicModule, practice, humanMaterials, developmentLessons, newTeacherLearning, evidenceModules, storyboards, dynamicCases, bankId: bank.bankId, bankHash: release.sha256, studyEnabled: bank.studyEnabled, itemCount: items.size, fixedModules }
 }
 export type FixedChoiceModule = ReturnType<typeof loadTeacherBank>['fixedModules'][number]

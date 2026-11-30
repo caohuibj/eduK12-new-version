@@ -19,6 +19,8 @@ import { evidenceModuleIds } from '../src/modules/teacher-assessment/evidence-mo
 
 import { checkNewTeacherLearning, checkDevelopmentLearning } from './check-teacher-learning'
 
+import { verifySupplementary, verifyNativeDecisions } from './check-teacher-remaining-content'
+
 const root = process.argv[2]
 if (!root) throw new Error('Pass the extracted private teacher_assessment_devkit directory.')
 const manifestBytes = readFileSync(join(root, 'manifest.json'))
@@ -55,7 +57,7 @@ function verifyFrozen(moduleId: string, compiled: CompiledModule) {
 }
 const rawItems = new Set<string>()
 let fixedKeyChecks = 0
-let developmentLessonPaths = 0
+let developmentLessonPaths = 0, nativeDecisionPaths = 0, humanEvidenceItems = 0
 let branchPaths = 0
 let frameCount = 0
 for (const scenario of ['A', 'B', 'C'] as const) {
@@ -127,10 +129,17 @@ for (const scenario of ['A', 'B', 'C'] as const) {
     if (sequential) assert.equal(module.currentStage(events), null)
   }
   for (const storyboard of bank.storyboards) {
+    const slot = { studyId: 's', subjectUserId: 'owner', attemptId: 'a', attemptEpoch: 1, moduleId: 'B-OBS' as const,
+      compiledRuntimeHash: bank.evidenceModules.find(m => m.moduleId === 'B-OBS')!.runtime.compiledRuntimeHash, itemId: storyboard.itemId }
+    const { subjectUserId, ...request } = slot
     assert.ok(storyboard.stimulus.altText.trim())
     assert.doesNotMatch(JSON.stringify(storyboard), /"(?:rubric|score|rationale|feedback|key)":/)
     for (const frame of storyboard.stimulus.frames) {
       assert.equal(hash(readFileSync(join(root, frame.asset))), manifest.files.find(f => f.path === frame.asset)?.sha256, frame.asset)
+      const delivered = bank.storyboardAssets!.readFrame(subjectUserId, slot, request, frame.frameId)
+      assert.equal(delivered.sha256, hash(delivered.data))
+      assert.throws(() => bank.storyboardAssets!.readFrame('other', slot, request, frame.frameId))
+      assert.throws(() => bank.storyboardAssets!.readFrame(subjectUserId, slot, { ...request, attemptEpoch: 2 }, frame.frameId))
       frameCount++
     }
   }
@@ -157,6 +166,11 @@ for (const scenario of ['A', 'B', 'C'] as const) {
     walk([])
   }
   const samples = cases(scenario)
+  humanEvidenceItems += verifySupplementary(bank, scenario, source, JSON.parse(readFileSync(join(root, 'seeds/shared_practice.json'), 'utf8')))
+  if (bank.dynamicModule) {
+    verifyFrozen(bank.dynamicModule.moduleId, bank.dynamicModule)
+    nativeDecisionPaths = verifyNativeDecisions(bank, samples)
+  }
   if (bank.newTeacherLearning) {
     verifyFrozen(bank.newTeacherLearning.moduleId, bank.newTeacherLearning)
     checkNewTeacherLearning(bank.newTeacherLearning, source, samples, checkFields)
@@ -172,9 +186,24 @@ for (const scenario of ['A', 'B', 'C'] as const) {
       if (fixture.expected.terminalNodeId) checkFields(id, facts, { terminalNodeId: fixture.expected.terminalNodeId })
     }
   }
+  const confidenceExamples = scenario === 'A' ? [19] : scenario === 'B' ? [12,13,14,15] : [3,4,5]
+  for (const number of confidenceExamples) {
+    const id = scenario + '-FX-' + String(number).padStart(2,'0')
+    const sample = samples.find((s: { caseId?: string; fixtureId?: string }) => (s.caseId ?? s.fixtureId)?.startsWith(id))!
+    const input = sample.input ?? sample.raw
+    const rawPairs = scenario === 'B' ? input.pairs : scenario === 'C'
+      ? input.confidence.map((confidence: number, i: number) => ({ confidence, y: input.correct[i] }))
+      : [...input.correctConfidence.map((confidence: number) => ({ confidence, y: 1 })),
+          ...input.incorrectConfidence.map((confidence: number) => ({ confidence, y: 0 }))]
+    const result = confidenceFacts(rawPairs.map((p: { confidence: number; y: number }) => ({ probability: p.confidence / 100, outcome: p.y })))
+    const visible = { ...result, errorCount: result.incorrectCount, meanConfidence: result.confidenceMean,
+      participantBrier: result.brierDisplayable ? result.brier : null, participantBias: result.brierDisplayable ? result.signedBias : null,
+      biasDisplayable: result.brierDisplayable, confidenceSummaryVisible: result.brierDisplayable, discriminationEligible: result.discriminationDisplayable }
+    checkFields(id, visible, Object.fromEntries(Object.entries(sample.expected).filter(([k]) => Object.hasOwn(visible,k))))
+  }
   // Explicit list of this tranche's facts. Report prose, downstream cards and APIs have separate acceptance.
   const checks: Record<string, Record<string, string[]>> = {
-    A: { '01': [], '02': [], '11': ['earned', 'validMax', 'brier', 'calibrationDisplayable'], '18': ['earned', 'validMax', 'validCount'] },
+    A: { '01': [], '02': [], '04': ['earned', 'validMax', 'validCount', 'assignedCount', 'percent', 'displayable'], '11': ['earned', 'validMax', 'brier', 'calibrationDisplayable'], '18': ['earned', 'validMax', 'validCount'] },
     B: {
       '01': ['assignedCount', 'validCount', 'earned', 'validMax', 'observedPercent', 'coverage'],
       '02': ['assignedCount', 'validCount', 'earned', 'validMax', 'observedPercent', 'coverage'],
@@ -246,10 +275,12 @@ for (const test of cases('common')) {
   }
 }
 assert.equal(developmentLessonPaths, 8)
-assert.equal(Object.keys(digests).length, 16)
+assert.equal(Object.keys(digests).length, 17)
+assert.equal(humanEvidenceItems, 10)
+assert.equal(nativeDecisionPaths, 312)
 for (const id of evidenceModuleIds) assert.ok(digests[id], id)
 assert.equal(rawItems.size, 31)
 assert.equal(fixedKeyChecks, 600)
 assert.equal(branchPaths, 128)
 assert.equal(frameCount, 24)
-console.log(JSON.stringify({ compiledRuntimeHashes: digests, developmentLessonPaths, nativeChoiceScoresChecked: fixedKeyChecks, rawEvidenceItems: rawItems.size, checkedFixtureIds: verified, completeDynamicPaths: branchPaths, storyboardFrames: frameCount }, null, 2))
+console.log(JSON.stringify({ compiledRuntimeHashes: digests, humanEvidenceItems, nativeDecisionPaths, developmentLessonPaths, nativeChoiceScoresChecked: fixedKeyChecks, rawEvidenceItems: rawItems.size, checkedFixtureIds: verified, completeDynamicPaths: branchPaths, storyboardFrames: frameCount }, null, 2))
