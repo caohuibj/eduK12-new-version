@@ -2,7 +2,7 @@ import {isCognitiveRuntimePath,verifyGitContentHistory} from './git-content-rele
 import {studentDiscoveryScope} from './student-discovery-scope.mjs';
 import {unitOnly} from './ci-qualification.mjs';
 import {readEdgeScope,edgeConfigOutputs} from './edge-config-scope.mjs';
-import {cognitiveProductPlan,cognitiveProductOutputs} from './cognitive-product-scope.mjs';
+import {cognitiveProductPlan,cognitiveProductOutputs,cognitiveProductRequirements} from './cognitive-product-scope.mjs';
 import {catalogDiscoveryScope,bundleRuntimeSelectionMatches,authoringPolishScope} from './catalog-discovery-scope.mjs';
 import {cognitiveMixedProductScope, acceptanceFor, classifyChanges, contentCodeqlRequired} from './content-scope.mjs';
 import {execFileSync} from 'node:child_process';
@@ -163,7 +163,7 @@ export function failedChecks(needs, draft) {
   if(scope.application_route==='edge-config'){if(draft||Object.entries(edgeConfigOutputs()).some(([k,v])=>scope[k]!==String(v)))failed.push('scope');return [...new Set(failed)];}
   if(scope.application_route==='cognitive-product'){
     try{const p=JSON.parse(scope.cognitive_product_plan);
-      if(p.schema!==1||p.route!=='cognitive-product'||!Array.isArray(p.files)||!p.files.length||!Array.isArray(p.required)||JSON.stringify(p.required)!==JSON.stringify(['cognitive-contracts','runner-scorer-freeze-intake','production-images','runtime-scans','sast'])||Object.entries(cognitiveProductOutputs(p)).some(([k,v])=>scope[k]!==String(v)))failed.push('scope');
+      if(p.schema!==1||p.route!=='cognitive-product'||!Array.isArray(p.files)||!p.files.length||!Array.isArray(p.required)||JSON.stringify(p.required)!==JSON.stringify(cognitiveProductRequirements(p.focus))||Object.entries(cognitiveProductOutputs(p)).some(([k,v])=>scope[k]!==String(v)))failed.push('scope');
     }catch{failed.push('scope');}
     return [...new Set(failed)];
   }
