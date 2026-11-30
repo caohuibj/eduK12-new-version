@@ -149,6 +149,16 @@ export const normalizeSituationalSubmission = (
     )
   }
 
+  if (isBranchingSituationDefinition(definition)) {
+    for (const node of definition.flow.nodes) {
+      if (node.nodeType !== 'SCENE') continue
+      for (const policy of node.channelPolicies ?? []) {
+        if (byPair.has(`${node.sceneKey}:${policy.channelKey}`)
+          && policy.showWhenAll?.some(match => byPair.get(`${node.sceneKey}:${match.channelKey}`)?.responseValue !== match.optionKey))
+          throw new InstrumentFinalSubmitError('SUBMISSION_PAYLOAD_CONFLICT', '当前选择没有补充回答入口', 400)
+      }
+    }
+  }
   const requiredKeys = requiredReachableSituationalResponseKeys(definition, trajectory)
   const missing = requiredKeys.filter((pairKey) => !byPair.has(pairKey))
   if (missing.length > 0 && !options.requiredValidated) {

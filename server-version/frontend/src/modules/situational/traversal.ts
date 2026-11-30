@@ -90,7 +90,10 @@ export const reachableSituationalScenes = (
   const sceneByKey = new Map(definition.scenes.map((scene) => [scene.sceneKey, scene] as const))
   return currentTrajectory.sceneKeys.flatMap((sceneKey) => {
     const scene = sceneByKey.get(sceneKey)
-    return scene ? [scene] : []
+    if (!scene) return []
+    const active = scene.channels.filter(channel => !channel.showWhenAll || channel.showWhenAll.every(match =>
+      responses[responseKey(scene.sceneKey, match.channelKey)]?.responseValue === match.optionKey))
+    return active.length === scene.channels.length ? [scene] : [{ ...scene, channels: active }]
   })
 }
 

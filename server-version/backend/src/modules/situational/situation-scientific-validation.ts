@@ -95,6 +95,14 @@ export function validateSituationalScientificDesign(definition: SituationDefinit
   }
   const model = definition.scoring.model
   if (!model) return issues
+  if (model.modelKey === 'AUTHOR_REFLECTION') {
+    if (definition.scoring.publishedMetrics.length || definition.scoring.choiceScores.length || model.expertKey || model.parameterSet
+      || definition.report.primaryMetricKeys.length || definition.report.metricOrder.length || definition.report.interpretations.length
+      || nodes.some(node => definition.scenes.find(scene => scene.sceneKey === node.sceneKey)?.channels.some(channel =>
+        !['RAW_ONLY', 'DESCRIPTIVE'].includes(node.channelPolicies?.find(policy => policy.channelKey === channel.channelKey)?.measurementRole ?? 'SCORED'))))
+      fail('scoring.model', 'Reflection retains authored responses without any numeric or calibrated score')
+    return issues
+  }
   if (model.modelKey === 'EXPERT_KEY' || model.modelKey === 'AUTHOR_KEY_SUM') {
     if (!model.expertKey?.length || model.parameterSet) fail('scoring.model', 'Expert scorer requires an explicit provisional key, without latent parameter set')
     const seen = new Set<string>(), metrics = new Set(definition.scoring.publishedMetrics.map(m => m.key))

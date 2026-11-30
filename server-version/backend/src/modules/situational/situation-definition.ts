@@ -283,6 +283,16 @@ export const situationDefinitionSchema = z.object({
 })
 export type SituationDefinitionV1 = z.infer<typeof situationDefinitionSchema>
 
+// V2-only reflection keeps source responses in the authenticated record. It
+// permits no numeric metrics, score keys, latent parameters, or references.
+export const situationReflectionScoringSchema = situationDefinitionSchema.shape.scoring.extend({
+  publishedMetrics: z.array(situationalMetricDefinitionSchema),
+})
+export const situationReflectionReportSchema = situationDefinitionSchema.shape.report.extend({
+  primaryMetricKeys: z.array(z.string().min(1)),
+  metricOrder: z.array(z.string().min(1)),
+})
+
 export interface DefinitionIssue {
   path: string
   message: string
@@ -302,7 +312,11 @@ export const validateSituationDefinition = (
   value: unknown,
   options: SituationDefinitionValidationOptions = {},
 ): { definition?: SituationDefinitionV1; issues: DefinitionIssue[] } => {
-  const schema = options.allowMeasurementBundle ? situationDefinitionSchema.extend({ scenes: z.array(situationalMeasurementSceneSchema).min(1) }) : situationDefinitionSchema
+  const schema = options.allowMeasurementBundle ? situationDefinitionSchema.extend({
+    scenes: z.array(situationalMeasurementSceneSchema).min(1),
+    scoring: situationReflectionScoringSchema,
+    report: situationReflectionReportSchema,
+  }) : situationDefinitionSchema
   const parsed = schema.safeParse(value)
   if (!parsed.success) {
     return {

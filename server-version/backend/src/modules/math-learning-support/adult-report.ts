@@ -3,6 +3,7 @@ import type { CompositeFinalFactsV1 } from '../assessment-runtime/composite-fina
 import type { CompositePublicationPlanV1 } from '../assessment-runtime/composite-publication-plan'
 import { readMathSupportOpportunity } from './adult-opportunity'
 import { MathSupportEpisodeError } from './episode.service'
+import type { mathSupportSituationalFacts } from './native-situation'
 import type { MathSupportMaterialBinding } from './material-bindings'
 import { readMathSupportDimensions, type MathSupportCard, type MathSupportSource } from './report-payload'
 import reportRules from './materials/report_rules.json'
@@ -41,9 +42,39 @@ export function buildPrivateAdultReport(input: {
   if (explanation) cards.push({ type: 'scope', text: explanation, sourceRefIndices: [contextRef] })
 
   let takeover: number | null = null
+  const proposedActions: string[] = []
   for (const binding of bindings) {
     const slot = plan.slots.find(item => item.slotKey === binding.slotKey)
     const fact = facts.units[binding.slotKey]
+    if (slot?.unitType === 'SITUATIONAL' && slot.mathSupportSituation && fact?.unitType === 'SITUATIONAL') {
+      const source = fact.scores.mathSupportSituation as ReturnType<typeof mathSupportSituationalFacts> | undefined
+      if (!source || source.identityHash !== slot.mathSupportSituation.identityHash) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+      const ref = addRef(binding, slot.definitionHash, fact.sourceResultHash)
+      const ratings = ['很不可能', '较不可能', '较可能', '很可能']
+      for (const scene of source.scenes) {
+        const definition = slot.definition.scenes.find(item => item.sceneKey === scene.scenarioId)
+        if (!definition) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+        if (scene.mode === 'single_choice') {
+          const text = scene.correct === null ? '本次没有对这道数学案例作出判断。'
+            : (scene.correct ? '本次选择符合这道案例的判断依据。' : '可以结合这道案例的依据再看一次。') + scene.feedback.rationale
+          cards.push({ type: 'self', text, sourceRefIndices: [ref] })
+          continue
+        }
+        const recorded = scene.ratings.filter(row => row.value !== null)
+        const summary = recorded.map(row => {
+          const channel = definition.channels.find(item => item.channelKey === row.optionId)
+          return (channel?.prompt ?? '本项做法') + '（' + ratings[row.value!] + '）'
+        })
+        const eligible = [...recorded].filter(row => row.value! >= 2).sort((a, b) => b.value! - a.value!)
+        for (const { actionId } of eligible) proposedActions.push(actionId)
+        cards.push({ type: 'self',
+          text: summary.length ? '本次情境选择。' + summary.join('。') + '。' + (eligible[0]?.feedback ?? '')
+            : '本次情境暂未记录可回看的评级。',
+          sourceRefIndices: [ref],
+        })
+      }
+      continue
+    }
     if (slot?.unitType !== 'SCALE' || fact?.unitType !== 'SCALE' || slot.mathSupportScale?.sourceType !== 'adult') continue
     const ref = addRef(binding, slot.definitionHash, fact.sourceResultHash)
     const isObserver = role === 'TEACHER_OBSERVER' || slot.instrumentKey.startsWith('math_parent_observer_')
@@ -60,13 +91,15 @@ export function buildPrivateAdultReport(input: {
 
   const rule = takeover !== null ? reportRules.rules.find(entry => entry.id === 'RF06') : null
   if (rule && takeover !== null) cards.push({ type: 'action', text: rule.shortText, sourceRefIndices: [takeover] })
+  const primaryActionIds = [...new Set([...(rule?.actionIds ?? []), ...proposedActions])].slice(0, reportRules.maximumPrimaryActions)
+  if (!primaryActionIds.length) primaryActionIds.push(reportRules.defaultActionWhenNoUsableEvidence)
   const body = {
     ...(role === 'TEACHER_CLASS' ? { classContextId: targetId } : { episodeId: targetId }), assignmentId, factsHash, generatedAt: facts.completedAt, ruleVersion: reportRules.version,
     report: {
       reportKey: reportRules.reportIdentity.key, reportVersion: reportRules.reportIdentity.version, revision: 1,
       audience: role === 'PARENT' ? 'PARENT' : role === 'TEACHER_CLASS' ? 'TEACHER_CLASS' : 'TEACHER_CASE',
       title: role === 'PARENT' ? '我的家庭数学学习支持记录' : role === 'TEACHER_CLASS' ? '我的课堂数学支持记录' : '我的学生数学学习观察记录',
-      primaryActionIds: rule?.actionIds ?? [reportRules.defaultActionWhenNoUsableEvidence],
+      primaryActionIds,
       cards, sourceRefs,
     },
   }

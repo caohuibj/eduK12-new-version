@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { pruneUnreachableSituationalResponses } from '../draft'
 import { deriveReachableTrajectory, reachableSituationalScenes } from '../traversal'
 import type { SituationalDraftAnswer, SituationalRunnerDefinition, SituationalRunnerDefinitionV2 } from '../types'
 
@@ -116,5 +117,22 @@ describe('Situational local branching traversal', () => {
     }
     expect(deriveReachableTrajectory(branchingDefinition, switchedToEarly).sceneKeys).toEqual(['S1'])
     expect(reachableSituationalScenes(branchingDefinition, switchedToEarly).map((item) => item.sceneKey)).toEqual(['S1'])
+  })
+
+  it('shows and prunes optional text from the exact independent rating anchors', () => {
+    const definition = structuredClone(branchingDefinition)
+    const first = definition.scenes[0]
+    first.channels = [1, 2, 3, 4].map(i => ({ channelKey: 'item' + i, prompt: '独立评级',
+      responseType: 'SINGLE_CHOICE', options: [{ optionKey: '0', label: '很不可能' }, { optionKey: '1', label: '较可能' }] }))
+    first.channels.push({ channelKey: 'other', prompt: '补充做法', responseType: 'FREE_TEXT', required: false, maxLength: 200,
+      showWhenAll: first.channels.map(channel => ({ channelKey: channel.channelKey, optionKey: '0' })) })
+    const entry = definition.flow.nodes[0]
+    if (entry.nodeType === 'SCENE') entry.transition = { type: 'NEXT', nextNodeKey: 'early' }
+    const zero = Object.fromEntries([1, 2, 3, 4].map(i => ['S1:item' + i, answer('0')]))
+    expect(reachableSituationalScenes(definition, { ...zero, 'S1:item4': answer('1') })[0].channels).toHaveLength(4)
+    expect(reachableSituationalScenes(definition, zero)[0].channels).toHaveLength(5)
+    const pruned = pruneUnreachableSituationalResponses(definition, { ...zero,
+      'S1:item4': answer('1'), 'S1:other': answer('先听孩子说') })
+    expect(pruned.staleKeys).toContain('S1:other')
   })
 })

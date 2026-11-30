@@ -16,6 +16,7 @@ import type { freezeMathSupportSelection } from './compile'
 import { bindPlannedMathSupportMaterial } from './material-bindings'
 import { mathSupportOpportunityBinding } from './adult-opportunity'
 import { getMathSupportScaleDraft, mathSupportFrozenScale } from './scale-materials'
+import { buildNativeMathSituationSlot } from './native-situation'
 import { buildMathSupportFormSlot } from './form-materials'
 import {
   getMathCoreType, mathCoreConfigVersion, mathCoreMaterialSha256, mathCoreVersion, type MathCoreConfig,
@@ -104,6 +105,8 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
         instrumentKey: tool.id, instrumentVersion: draft.identity.contentVersion, name: draft.title, title: draft.title,
         instruction: draft.instruction, position, required: false, definitionHash: draft.identity.definitionHash,
         definition: draft.definition, compiledRuntime: draft.runtime, referenceSets: [], mathSupportScale: mathSupportFrozenScale(draft) })
+    } else if (tool.kind === 'SITUATIONAL' && (role === 'PARENT' || role === 'TEACHER_CLASS')) {
+      slots.push(buildNativeMathSituationSlot({ toolId: tool.id, slotKey, band: materialBand, position }))
     } else if (tool.kind === 'COGNITIVE' && role === 'STUDENT') {
       const engine = tool.engineVersion
       const scoring = tool.scoringVersion

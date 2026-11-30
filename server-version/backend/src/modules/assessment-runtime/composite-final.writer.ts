@@ -68,6 +68,7 @@ import { InstrumentFinalSubmitError } from '../../services/instrumentFinalSubmit
 import type { StoredRelease } from '../measurement-content/repository'
 import type { TrainingFinalReceipt } from '../composite/training-content-final'
 import type { TrainingReferenceBinding } from '../composite/training-reference-binding'
+import { mathSupportSituationalFacts } from '../math-learning-support/native-situation'
 import { readMathSupportOpportunity } from '../math-learning-support/adult-opportunity'
 import { numericalMathSupportScaleAnswers } from '../math-learning-support/scale-responses'
 import { normalizeTrainingScaleTiming } from './training-scale-timing'
@@ -795,9 +796,13 @@ async function computeCompositeWholeFinal(
     if (!context || context.unitType !== 'FORM_SECTION' || context.typedValues[opportunity.itemId] == null) {
       throw new InstrumentFinalSubmitError('FORM_ANSWER_INVALID', '请先填写本次实际观察或教学机会', 400)
     }
-    if (readMathSupportOpportunity(opportunity, context.typedValues) === 'SKIPPED_NO_OPPORTUNITY'
-      && Object.keys(effectiveUnits).some(key => key !== opportunity.contextSlotKey)) {
-      throw new InstrumentFinalSubmitError('FORM_ANSWER_INVALID', '本次没有观察或教学机会，请只提交情境记录', 400)
+    if (readMathSupportOpportunity(opportunity, context.typedValues) === 'SKIPPED_NO_OPPORTUNITY') {
+      if (Object.keys(submit.units).some(key => key !== opportunity.contextSlotKey)) {
+        throw new InstrumentFinalSubmitError('FORM_ANSWER_INVALID', '本次没有观察或教学机会，请只提交情境记录', 400)
+      }
+      for (const key of Object.keys(effectiveUnits)) {
+        if (key !== opportunity.contextSlotKey) delete effectiveUnits[key]
+      }
     }
   }
 
@@ -977,14 +982,17 @@ async function computeCompositeWholeFinal(
       },
     })
     verifiedPayloads.push({ header: { slotKey: slot.slotKey }, envelope: sjtEnvelope })
+    const mathSupportSituation = slot.mathSupportSituation
+      ? mathSupportSituationalFacts(slot.mathSupportSituation, normalized.responses) : null
     const sjtFact: CompositeSituationalUnitFactV1 = {
       unitType: 'SITUATIONAL',
       itemId: slot.itemId,
       instrumentKey: slot.instrumentKey,
       instrumentVersion: slot.instrumentVersion,
       sourceDefinitionHash: slot.definitionHash,
-      sourceResultHash: canonicalHash(sjtResult),
-      scores: Object.fromEntries(sjtResult.metrics.map(m => [m.key, m.value])),
+      sourceResultHash: canonicalHash(mathSupportSituation ? { sjtResult, mathSupportSituation } : sjtResult),
+      scores: { ...Object.fromEntries(sjtResult.metrics.map(m => [m.key, m.value])),
+        ...(mathSupportSituation ? { mathSupportSituation } : {}) },
       ...(normalized.trajectory.nodeKeys.length > 0 ? { trajectory: normalized.trajectory.nodeKeys } : {}),
       quality: { status: sjtResult.quality.status, flags: [...sjtResult.quality.flags] },
       canonicalCore,

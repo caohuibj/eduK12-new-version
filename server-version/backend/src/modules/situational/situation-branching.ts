@@ -5,6 +5,8 @@ import { validateSituationalScientificDesign } from './situation-scientific-vali
 import {
   runnerSituationDefinition,
   situationDefinitionSchema,
+  situationReflectionReportSchema,
+  situationReflectionScoringSchema,
   situationalMeasurementSceneSchema,
   situationalOpaqueKeySchema,
   validateSituationDefinition,
@@ -29,6 +31,8 @@ export const situationalBranchChannelPolicySchema = z.object({
   measurementRole: situationalMeasurementRoleSchema.optional(),
   required: z.boolean().optional(),
   interactionRole: situationalInteractionRoleSchema.optional(),
+  showWhenAll: z.array(z.object({ channelKey: situationalOpaqueKeySchema, optionKey: situationalOpaqueKeySchema }).strict())
+    .min(1).max(5).optional(),
 }).strict()
 export type SituationalBranchChannelPolicy = z.infer<typeof situationalBranchChannelPolicySchema>
 
@@ -114,6 +118,8 @@ export const situationalBranchSamplingSchema = z.object({
 export const situationDefinitionV2Schema = situationDefinitionSchema.extend({
   schemaVersion: z.literal(2),
   scenes: z.array(situationalMeasurementSceneSchema).min(1).max(120),
+  scoring: situationReflectionScoringSchema,
+  report: situationReflectionReportSchema,
   sampling: situationalBranchSamplingSchema,
   flow: situationalBranchFlowSchema,
   researchAssignment: researchAssignmentSchema.optional(),
@@ -141,12 +147,14 @@ export const situationalBranchChannelPolicy = (
   definition: SituationDefinitionV2,
   sceneKey: string,
   channelKey: string,
-): { measurementRole: SituationalMeasurementRole; required: boolean } => {
+): { measurementRole: SituationalMeasurementRole; required: boolean;
+  showWhenAll?: SituationalBranchChannelPolicy['showWhenAll'] } => {
   const node = sceneNodeFor(definition, sceneKey)
   const policy = node?.channelPolicies?.find((candidate) => candidate.channelKey === channelKey)
   return {
     measurementRole: policy?.measurementRole ?? 'SCORED',
     required: policy?.required !== false,
+    ...(policy?.showWhenAll ? { showWhenAll: policy.showWhenAll } : {}),
   }
 }
 
@@ -209,12 +217,16 @@ export const validateBranchingSituationDefinition = (
   }
 
   const definition = parsed.data
-  const commonValidation = validateSituationDefinition(asScoredV1Definition(definition), { ...options, allowMeasurementBundle: true })
+  const reflection = definition.scoring.model?.modelKey === 'AUTHOR_REFLECTION'
+  const commonValidation = validateSituationDefinition(reflection ? asV1Definition(definition) : asScoredV1Definition(definition),
+    { ...options, allowMeasurementBundle: true })
   // Expert models own construct × response mappings; retain common report/media/identity gates.
   if (definition.scoring.model && definition.scoring.model.modelKey !== 'PROVISIONAL_SCALAR') {
     commonValidation.issues = commonValidation.issues.filter(i => !(i.path.startsWith('scoring.choiceScores') || i.path.startsWith('scoring.publishedMetrics') && !i.path.endsWith('.key') || /scenes\.\d+\.channels/.test(i.path)))
   }
   const issues: DefinitionIssue[] = [...commonValidation.issues, ...validateSituationalScientificDesign(definition)]
+  if (!reflection && (!definition.scoring.publishedMetrics.length || !definition.report.primaryMetricKeys.length
+    || !definition.report.metricOrder.length)) issues.push(issue('report', '声明至少一项主指标及报告展示顺序'))
   const nodeIndexByKey = new Map<string, number>()
   const nodeByKey = new Map<string, SituationalBranchFlowNode>()
   const sceneNodeIndexBySceneKey = new Map<string, number>()
@@ -333,6 +345,18 @@ export const validateBranchingSituationDefinition = (
           `flow.nodes.${nodeIndex}.channelPolicies.${policyIndex}.channelKey`,
           `channel policy 引用了不存在的场景通道：${node.sceneKey}:${policy.channelKey}`,
         ))
+      }
+      if (policy.showWhenAll) {
+        const own = channelByKey.get(policy.channelKey)
+        const dependencies = new Set(policy.showWhenAll.map(match => match.channelKey))
+        if (own?.responseType !== 'FREE_TEXT' || policy.measurementRole !== 'RAW_ONLY' || policy.required !== false
+          || dependencies.size !== policy.showWhenAll.length || policy.showWhenAll.some(match => {
+            const target = channelByKey.get(match.channelKey)
+            return target?.responseType !== 'SINGLE_CHOICE'
+              || !target.options.some(option => option.optionKey === match.optionKey && !option.nonanswerReason)
+              || node.channelPolicies?.some(candidate => candidate.channelKey === match.channelKey && candidate.showWhenAll)
+          })) issues.push(issue(`flow.nodes.${nodeIndex}.channelPolicies.${policyIndex}.showWhenAll`,
+            '条件显示仅限可选、不计分的补充文本，依赖同场景固定选择'))
       }
       if (policy.measurementRole && policy.measurementRole !== 'SCORED') {
         const hasContribution = definition.scoring.choiceScores.some((entry) => (
@@ -526,12 +550,14 @@ export const runnerBranchingSituationDefinition = (definition: SituationDefiniti
     sampling: definition.sampling,
     scenes: linearRunner.scenes.map((scene) => ({
       ...scene,
-      channels: scene.channels.map((channel) => ({
-        ...channel,
-        ...(situationalBranchChannelPolicy(definition, scene.sceneKey, channel.channelKey).required
-          ? {}
-          : { required: false as const }),
-      })),
+      channels: scene.channels.map((channel) => {
+        const policy = situationalBranchChannelPolicy(definition, scene.sceneKey, channel.channelKey)
+        return {
+          ...channel,
+          ...(policy.required ? {} : { required: false as const }),
+          ...(policy.showWhenAll ? { showWhenAll: policy.showWhenAll } : {}),
+        }
+      }),
     })),
     flow: {
       strategy: definition.flow.strategy,

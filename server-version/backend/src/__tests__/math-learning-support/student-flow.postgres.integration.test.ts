@@ -11,6 +11,7 @@ import { decodeCompositeFinalFacts, decodeCompositeFinalRaw } from '../../module
 import { getMathSupportScaleDraft } from '../../modules/math-learning-support/scale-materials'
 import { mathSupportMissingResponseValue } from '../../modules/math-learning-support/scale-responses'
 import { hasMathSupportClassSharing } from '../../modules/math-learning-support/class-sharing.service'
+import { loadMathSituationModule } from '../../modules/math-learning-support/situation-materials'
 import { loadMathCoreBank } from '../../modules/math-learning-support/core-materials'
 import { validateStorageKey } from '../../services/exportArtifactService'
 import { generateToken } from '../../utils/jwt'
@@ -149,6 +150,31 @@ suite('School math support assignment through student report in PostgreSQL', () 
     }
   }
 
+  async function lockSituation(actor: typeof pupil, runtime: string, template: any, selections: Record<string, string>) {
+    const slot = template.units.find((unit: any) => unit.unitType === 'SITUATIONAL')
+    expect(slot).toBeTruthy()
+    expect(JSON.stringify(slot)).not.toMatch(/expertKey|correct_option|rationale|structural_code/)
+    const projected = await request(actor, runtime + '/checkpoint', {
+      attemptEpoch: 1, expectedRevision: 0, drafts: {},
+      lockUnit: { slotKey: slot.slotKey, unit: { unitType: 'SITUATIONAL', itemId: slot.itemId, responses: selections } },
+    }, 'PUT')
+    expectOk(projected)
+    return slot
+  }
+
+  function situationAnswers(slot: any, teacherCase?: string) {
+    const answers: Record<string, string> = {}
+    for (const scene of slot.definition.scenes) {
+      for (const channel of scene.channels) {
+        const id = scene.sceneKey + ':' + channel.channelKey
+        if (channel.channelKey === 'choice' && teacherCase) answers[id] = teacherCase
+        else if (channel.responseType === 'SINGLE_CHOICE') answers[id] = 'rating_0'
+        else if (channel.showWhenAll) answers[id] = '可以先听孩子讲讲自己怎么看。'
+      }
+    }
+    return answers
+  }
+
   it('accepts a frozen school case, starts only with both consents, then materializes revision 1 from one FINAL', async () => {
     const episode = expectOk(await request(teacher, '/episodes', {
       subjectStudentId: pupil.id, classId, periodId, band: 'K', purpose: 'COMPREHENSIVE',
@@ -157,7 +183,8 @@ suite('School math support assignment through student report in PostgreSQL', () 
     const episodePath = '/episodes/' + episode.id
     const profile = listMathSupportProfiles().find(row => row.band === 'K' && row.form === episode.form)!
     const selectionFor = (selected: typeof profile) => ({
-      protocolKey: selected.protocolKey, form: selected.form, ageMonths: 60, accommodations: { neutralReadAloud: true, inputMode: 'SELF' },
+      protocolKey: selected.protocolKey, form: selected.form, ageMonths: 60,
+      includeParentSituations: true, includeTeacherSituations: true, accommodations: { neutralReadAloud: true, inputMode: 'SELF' },
       knowledgeStates: Object.fromEntries(selected.studentSegments.flat().map(id => [getMathSupportExposure(id)!.confirmationKey, 'TAUGHT'])),
     })
     const frozen = expectOk(await request(teacher, episodePath + '/compile', selectionFor(profile), 'POST', { 'If-Match': '1' }))
@@ -207,10 +234,18 @@ suite('School math support assignment through student report in PostgreSQL', () 
     expect(await request(teacher, classroomRuntime + '/whole/submit', { ...classAnswers, units: { ...classAnswers.units,
       [classScale.slotKey]: { unitType: 'SCALE', definitionHash: classScale.definitionHash, answers: [] },
     } })).toMatchObject({ code: 400 })
+    const classSituation = classTemplate.units.find((unit: any) => unit.unitType === 'SITUATIONAL')
+    const teacherBank = loadMathSituationModule(classSituation.instrumentKey, 'K')
+    const objective = teacherBank.scenes.find(scene => scene.response_type === 'single_choice')!
+    await lockSituation(teacher, classroomRuntime, classTemplate, situationAnswers(classSituation, objective.correct_option_id))
+    classAnswers.units[classForm.slotKey].answers[1].value = 3
     expectOk(await request(teacher, classroomRuntime + '/whole/submit', classAnswers))
     const classroomReport = expectOk(await request(teacher, classroomReportPath + '?revision=1'))
     expect(classroomReport.report).toMatchObject({ audience: 'TEACHER_CLASS', revision: 1,
-      cards: [{ type: 'scope', text: expect.stringContaining('没有相应的观察或教学'), sourceRefIndices: [0] }],
+      cards: expect.arrayContaining([
+        { type: 'scope', text: expect.stringContaining('情境有限'), sourceRefIndices: [0] },
+        expect.objectContaining({ type: 'self', text: expect.stringContaining('本次选择符合这道案例的判断依据') }),
+      ]),
     })
     expect(JSON.stringify(classroomReport)).not.toContain(pupil.id)
 
@@ -300,12 +335,14 @@ suite('School math support assignment through student report in PostgreSQL', () 
       const scaleUnit = (value: number | string) => ({ unitType: 'SCALE', definitionHash: scale.definitionHash,
         answers: dimension.items.map((itemCode, i) => ({ itemCode, responseValue: i === 0 ? value : 0 })),
       })
-      return { actor, assignment, adult, url, form, scale, dimension, body, scaleUnit }
+      const situation = publicTemplate.units.find((unit: any) => unit.unitType === 'SITUATIONAL')
+      if (actor !== teacher) await lockSituation(actor, url, publicTemplate, situationAnswers(situation))
+      return { actor, assignment, adult, url, form, scale, dimension, body, scaleUnit, situation }
     }))
     const [withoutOpportunity, limitedOpportunity, teacherObservation] = adultWork
     expect(await request(parent, '/roles/' + limitedOpportunity.assignment.id)).toMatchObject({ code: 404 })
     for (const work of adultWork) {
-      const { actor, adult, url, body, scale, form, dimension, scaleUnit } = work
+      const { actor, adult, url, body, scale, form, dimension, scaleUnit, situation } = work
       const submitWithScore = (value: string | number) => request(actor, url + '/whole/submit', {
         ...body, units: { ...body.units, [scale.slotKey]: scaleUnit(value) },
       })
@@ -330,7 +367,15 @@ suite('School math support assignment through student report in PostgreSQL', () 
         const card = own.cards.find((entry: any) => entry.text.includes(dimension.label))
         expect(card).toMatchObject({ type: actor === teacher ? 'observer' : 'self',
           metric: { value: 0, validN: dimension.items.length, plannedN: dimension.items.length, quality: 'complete' } })
-        if (actor === secondParent) expect(own.cards[0].text).toContain('情境有限')
+        if (actor === secondParent) {
+          expect(own.cards[0].text).toContain('情境有限')
+          const situationFact = decodeCompositeFinalFacts(final.factsCipher, final.factsHash).units[situation.slotKey]
+          expect(situationFact).toMatchObject({ unitType: 'SITUATIONAL', scores: { mathSupportSituation: {
+            scenes: expect.arrayContaining([expect.objectContaining({ otherWhenAllZero: true, hasOther: true,
+              ratings: Array.from({ length: 4 }, () => expect.objectContaining({ value: 0 })) })]),
+          } } })
+          expect(own.cards.filter((card: any) => card.text.includes('本次情境选择'))).toHaveLength(3)
+        }
       }
       expect(await request(actor, episodePath + '/report?audience=' + (actor === teacher ? 'PARENT' : 'TEACHER_CASE')))
         .toMatchObject({ code: 404 })

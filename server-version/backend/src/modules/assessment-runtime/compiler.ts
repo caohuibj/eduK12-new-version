@@ -307,7 +307,7 @@ export const compileSituationRuntime = (input: {
     runtimeCapabilities: {
       standalone: true,
       embedded: true,
-      aggregateEligible: true,
+      aggregateEligible: Object.keys(metricDefinitions).length > 0,
       collectionFacts: false,
       supported: true,
     },

@@ -16,6 +16,7 @@ import {
 import type { CognitiveProfile, SessionConfigSnapshot } from '../cognitive/v2/types'
 import { cognitiveRunnerConfig, type FrozenReportSnapshot } from '../cognitive/profile-freeze'
 import type { AssessmentStaticImageAssetIdentityV1 } from '../assessment-media/assessment-image'
+import type { MathSupportSituationBinding } from '../math-learning-support/native-situation'
 import type { MathSupportOpportunityBinding } from '../math-learning-support/adult-opportunity'
 import { mathSupportMissingResponseValue, type MathSupportFrozenScale } from '../math-learning-support/scale-responses'
 import type { AssessmentVideoPresentationV1 } from '../assessment-media/assessment-video'
@@ -83,6 +84,7 @@ export type CompositePublicationSituationalSlot = CompositeSlotMediaManifest & {
   definitionHash: string
   definition: SituationRuntimeDefinition
   compiledRuntime: CompiledInstrumentRuntimeV1
+  mathSupportSituation?: MathSupportSituationBinding
 }
 
 export type CompositePublicationCognitiveSlot = CompositeSlotMediaManifest & {

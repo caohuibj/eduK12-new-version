@@ -18,6 +18,7 @@ export interface SituationalRunnerChannel {
   prompt: string
   /** Omitted means required; only explicit false is projected by V2. */
   required?: false
+  showWhenAll?: Array<{ channelKey: string; optionKey: string }>
   options?: SituationalOption[]
   allowRefusal?: boolean
   minSelections?: number
