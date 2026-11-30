@@ -11,7 +11,8 @@ describe('teacher study publication contract',() => {
     expect(preview().blockingErrors.map(x => x.code)).toContain('COHORT_PLAN_REQUIRED')
     expect(preview([schedule]).blockingErrors).toEqual([])
     expect(preview([schedule]).manifestHash).not.toBe(preview([{...schedule,plannedEnd:'2030-01-03T00:00:00Z'}]).manifestHash)
-    for (const rows of [[schedule,schedule],[{...schedule,plannedEnd:'2029-12-01T00:00:00Z'}],[{...schedule,actualEnd:schedule.plannedEnd}]])
+    for (const rows of [[schedule,schedule],[{...schedule,plannedEnd:'2029-12-01T00:00:00Z'}],[{...schedule,actualEnd:schedule.plannedEnd}],
+      [{...schedule,plannedStart:'2030-01-01T00:00:00.123456Z',plannedEnd:'2030-01-01T00:00:00.123455Z'}]])
       expect(cohortPlanSchema.safeParse(rows).success).toBe(false)
   })
   it('breaks ties among only the least populated groups with the first HMAC byte',() => {

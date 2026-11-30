@@ -273,6 +273,12 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     const enroll=(index:number,key=randomUUID()) => post(path+'/enroll',body,key,people[index].headers)
     expect((await enroll(0)).error.code).toBe('COHORT_REQUIRED')
     expect(await db.teacherEnrollment.count({where:{studyId}})).toBe(0)
+    const orphan={studyId,cohortCode:'changed'}
+    await db.teacherAllocationCohort.create({data:orphan})
+    await db.teacherParticipantEligibility.update({where:{participantId_projectId:{projectId,participantId:people[0].person.id}},data:{cohortCode:'changed'}})
+    expect((await enroll(0)).error.code).toBe('COHORT_REQUIRED')
+    expect(await db.teacherEnrollment.count({where:{studyId}})).toBe(0)
+    await db.teacherAllocationCohort.delete({where:{studyId_cohortCode:orphan}})
     const key=randomUUID()
     const accepted=await Promise.all([enroll(1,key),enroll(2),enroll(3),enroll(4),enroll(5),enroll(1,key)])
     expect(accepted.map(r=>r.status)).toEqual([201,201,201,201,201,201])
@@ -304,6 +310,8 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     expect((await post(withdraw,{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),people[1].headers)).status).toBe(202)
     expect(await db.teacherFormAssignment.findUnique({where:{enrollmentId:id}})).toBeNull()
     expect((await enroll(1)).error.code).toBe('WITHDRAWN')
+    await db.teacherFormAssignment.delete({where:{enrollmentId:accepted[1].data.enrollmentId}})
+    expect((await enroll(2)).error.code).toBe('ALLOCATION_UNAVAILABLE')
     expect(await counters()).toEqual(totals)
   })
   it('rolls activation back when its project scope expires while waiting for approval',async() => {

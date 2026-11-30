@@ -83,8 +83,12 @@ export async function enrollTeacherParticipant(db:PrismaClient, request:z.infer<
       existingIdentityRef:scope.identityId,participantPseudonym:randomUUID(),...facts,eligibilityDigest:canonicalHash(profile),
       consentVersion:terms.draft.consentVersion,consentAt:new Date()}})
     if (terms.draft.scenario === 'C') {
-      if (scope.allocationKeyCipher) await assignTeacherForms(tx,row,profile.cohortCode,scope.terms,scope.allocationKeyCipher)
-      else if (!existing) throw new StudyCommandError(409,'COHORT_PLAN_REQUIRED','此研究发布时未冻结培训队列，请联系研究负责人')
+      if (!existing) {
+        if (!scope.allocationKeyCipher) throw new StudyCommandError(409,'COHORT_PLAN_REQUIRED','此研究发布时未冻结培训队列，请联系研究负责人')
+        await assignTeacherForms(tx,row,profile.cohortCode,scope.terms,scope.allocationKeyCipher)
+      } else if (scope.allocationKeyCipher && !await tx.teacherFormAssignment.findUnique({where:{enrollmentId:row.id},select:{enrollmentId:true}})) {
+        throw new StudyCommandError(409,'ALLOCATION_UNAVAILABLE','原分派记录不可用，请联系研究负责人')
+      }
     }
     const result:EnrollResult={data:{enrollmentId:row.id,adultEvidence:row.adultEvidence,allowedWaves:terms.draft.scenario==='C'?['T0','T1','T2','T3']:['SINGLE']},revision:row.revision}
     if (!receipt) await tx.teacherStudyCommand.create({data:{id:randomUUID(),actorId,idempotencyKey:key,studyId,requestHash,result}})
