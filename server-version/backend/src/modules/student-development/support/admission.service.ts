@@ -6,7 +6,9 @@ import { loadCompositePublicationPlan, type CompositePublicationPlanV1 } from '.
 import { publicTemplatesForDatabase } from '../../assessment-runtime/public-templates'
 import { resolveEducationProductMemberScope } from '../../organization/educationProductAccess'
 import { assertDevelopmentConsents, assertDevelopmentPilotUse, guardDevelopmentAnnualUse } from '../admission'
-import { selectStudentDevelopmentPlan, StudentDevelopmentError, studentDevelopmentManifestHash, studentDevelopmentSelection } from '../plans'
+import { selectStudentDevelopmentPlan, StudentDevelopmentError, studentDevelopmentManifest, studentDevelopmentManifestHash,
+  studentDevelopmentSelection } from '../plans'
+import { isStudentDevelopmentStepIdentity } from '../step-identity'
 import { supportDeadlines, supportPlanKey, supportPolicySchema, type SupportPlanKey, type SupportPolicy } from './policy'
 
 const id = z.string().min(1).max(160)
@@ -23,6 +25,8 @@ export const supportPolicyInput = z.object({ organizationId: id, policy: support
 type Tx = Prisma.TransactionClient
 type Code = 'PILOT_ONLY' | 'REPORT_RESTRICTED' | 'NO_SUPPORT_OWNER' | 'REFERENCE_MISMATCH' | 'ANNUAL_LIMIT'
 const harmPlans = new Set(['stu_school_wellbeing_v1', 'stu_school_context_v1', 'stu_support_function_t_v1', 'stu_support_function_p_v1'])
+const developmentScales = new Set(studentDevelopmentManifest.plans.flatMap(plan => plan.slots
+  .filter(slot => slot.family === 'SCALE').map(slot => slot.logicalTool)))
 export const stopSupport = (code: Code): never => { throw new StudentDevelopmentError(code) }
 
 export function studentDevelopmentRehearsalAvailable() {
@@ -166,15 +170,26 @@ export async function assertCaseConsents(tx: Tx, row: AuthorizedSupportCase, now
     ...row.authority, purpose, consentVersion: row.policy.consentVersion, disclosureHash: row.policy.disclosureHash }, now)
 }
 
-export async function assertStudentDevelopmentSupportStart(tx: Tx, input: {
+export async function assertStudentDevelopmentStart(tx: Tx, input: {
   plan: CompositePublicationPlanV1; episodeId?: string | null; subjectId?: string | null; entry?: string; now?: Date
 }) {
   const { plan, episodeId, subjectId, entry, now = new Date() } = input
+  const draft = plan.studentDevelopment || plan.studentDevelopmentReport || plan.slots.some(slot =>
+    slot.unitType === 'SCALE' ? developmentScales.has(slot.instrumentKey)
+      : slot.unitType === 'COGNITIVE' && isStudentDevelopmentStepIdentity(
+        slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion))
+  if (!draft) return
+  assertSupportRehearsal()
+  if (!episodeId || !subjectId || entry !== 'SCHOOL') return stopSupport('PILOT_ONLY')
+  if (plan.studentDevelopment) {
+    const { declarationHash, ...identity } = plan.studentDevelopment
+    const selection = studentDevelopmentSelection.safeParse(identity)
+    if (declarationHash !== studentDevelopmentManifestHash || !selection.success) return stopSupport('REFERENCE_MISMATCH')
+    if (selectStudentDevelopmentPlan(selection.data).plan.maturity === 'HOLD') return stopSupport('PILOT_ONLY')
+  }
   const identified = supportPlanKey.safeParse(plan.studentDevelopment?.planKey).success
   const containsHealthScale = plan.slots.some(slot => slot.unitType === 'SCALE' && harmPlans.has(slot.instrumentKey))
   if (!identified && !containsHealthScale) return
-  assertSupportRehearsal()
-  if (!episodeId || !subjectId || entry !== 'SCHOOL') return stopSupport('PILOT_ONLY')
   const declaration = supportDeclaration(plan)
   const row = await readSupportCase(tx, episodeId, true)
   if (row.publicationHash !== plan.publicationHash || row.subjectId !== subjectId || row.planKey !== declaration.planKey

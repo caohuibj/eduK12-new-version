@@ -127,6 +127,7 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
 
   beforeAll(async () => {
     requireIsolatedReleaseDatabase(url!)
+    vi.stubEnv('STUDENT_DEVELOPMENT_SUPPORT_REHEARSAL', 'true')
     await prisma.$transaction(async tx => {
       for (const id of [studentId, proctorId, adminId, ...raters]) {
         await tx.user.create({ data: { id, username: 's4-' + id, passwordHash: 'synthetic',
@@ -179,6 +180,7 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
     base = 'http://127.0.0.1:' + (server.address() as AddressInfo).port
   }, 15_000)
   afterAll(async () => {
+    vi.unstubAllEnvs()
     vi.useRealTimers()
     if (server) await new Promise<void>(resolve => server.close(() => resolve()))
   })

@@ -7,6 +7,9 @@ import { frozenReasoningVisits } from './reasoning/schedule'
 import { learningConfig } from './learning/binding'
 import { learningConfigVersion, learningIdentities, learningReportVersion, learningVersion } from './learning/identity'
 import { canonicalHash } from '../assessment-runtime/canonical'
+import { prisma } from '../../config/database'
+import { listDevelopmentStandardIntake } from './governance/standard-intake'
+import { developmentReleaseReview } from './governance/release-review'
 import { studentDevelopmentFormDraft } from './form-materials'
 import { studentDevelopmentScaleDraft } from './scale-materials'
 import { Router } from 'express'
@@ -30,17 +33,21 @@ studentDevelopmentAdminRouter.get('/', (_req, res) => success(res, {
   manifestHash: studentDevelopmentManifestHash,
   plans: listStudentDevelopmentPlans(),
 }))
+studentDevelopmentAdminRouter.get('/standard-tools', async (_req, res, next) => {
+  try {
+    return success(res, { tools: await listDevelopmentStandardIntake(prisma) })
+  } catch (cause) {
+    next(cause)
+  }
+})
 studentDevelopmentAdminRouter.get('/preview', (req, res, next) => {
   const selection = studentDevelopmentSelection.safeParse(req.query)
   if (!selection.success) return error(res, '请选择完整的方案版本、年段、学科和施测角色', -1, 400)
   try {
     const { plan, slots } = selectStudentDevelopmentPlan(selection.data)
     const visits = frozenReasoningVisits(plan.planKey, slots)
-    return success(res, {
-      ...(visits ? { visits } : {}),
-      selection: selection.data, maturity: plan.maturity, purpose: plan.purpose,
-      blockers: plan.blocked ?? ['PILOT_ONLY'],
-      slots: slots.map(slot => {
+    const preparedSlots = slots.map(
+      slot => {
         const { slotKey, logicalTool, family, phase, requiredForReport } = slot
         const base = { slotKey, logicalTool, family, phase, requiredForReport }
         if (family === 'SCALE') {
@@ -96,7 +103,14 @@ studentDevelopmentAdminRouter.get('/preview', (req, res, next) => {
           } }
         }
         return base
-      }),
+      },
+    )
+    return success(res, {
+      ...(visits ? { visits } : {}),
+      selection: selection.data, maturity: plan.maturity, purpose: plan.purpose,
+      blockers: plan.blocked ?? ['PILOT_ONLY'],
+      slots: preparedSlots,
+      releaseReview: developmentReleaseReview({ plan, selection: selection.data, slots: preparedSlots }),
     })
   } catch (cause) {
     if (cause instanceof StudentDevelopmentError) return instrumentError(res, cause.code, selectionMessages[cause.code] ?? '该方案组合不可用', 422)
