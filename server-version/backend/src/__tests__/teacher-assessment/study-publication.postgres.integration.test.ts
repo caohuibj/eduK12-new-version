@@ -1002,6 +1002,15 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       const planned=await post(endpoint,{...full,observationUnitId:randomUUID(),observedAt:date(-1),expectedRevision:0},randomUUID(),actor.headers)
       expect(planned.status).toBe(201)
       expect((await post('/evidence-artifacts/'+planned.data.artifactId+'/seal',{expectedRevision:1,faithfulAndDeidentified:true},randomUUID(),actor.headers)).status).toBe(422)
+      const instant='2026-01-01T00:00:00.123456Z'
+      const observed='2026-01-01T08:00:00.1234559+08:00'
+      const precision=await post(endpoint,{...full,observationUnitId:randomUUID(),observedAt:observed,expectedRevision:0},randomUUID(),actor.headers)
+      const {sealTeacherObservation}=await import('../../modules/teacher-assessment/self-observation-service')
+      await expect(runtime.$transaction(tx=>sealTeacherObservation(tx,precision.data.artifactId,1,observed,'2026-01-01T00:00:00.123455Z'))).rejects.toMatchObject({code:'INVALID_INPUT'})
+      await runtime.$transaction(tx=>sealTeacherObservation(tx,precision.data.artifactId,1,observed,instant))
+      const [auditClock]=await db.$queryRaw<{at:string}[]>`SELECT to_char(sealed_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS at
+        FROM teacher_evidence_artifacts WHERE id=${precision.data.artifactId}::uuid`
+      expect(auditClock.at).toBe(instant)
       const updated=await post(endpoint,full,randomUUID(),actor.headers)
       expect(updated.data).toMatchObject({state:'DRAFT',revision:2,fields})
       expect(updated.data.sourceHash).not.toBe(first.sourceHash)

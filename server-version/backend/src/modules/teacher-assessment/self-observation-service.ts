@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto'
-import { type PrismaClient, type TeacherEvidenceArtifact } from '@prisma/client'
+import { type Prisma, type PrismaClient, type TeacherEvidenceArtifact } from '@prisma/client'
 import { z } from 'zod'
 import { decryptField, encryptField } from '../../utils/encryption'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { loadAttempt, type DeliveryProvider } from './attempt-delivery'
+import { databaseTime } from './attempt-start'
 import { actorProof, denyAttempt, verifyAttemptExpiry, type ActorProof } from './attempt-access'
 import { assertTeacherEnrollmentNotErased, fingerprint, withdrawalKey } from './withdrawal-index'
 import { evidenceCreate, evidenceSeal, observationPayload, validateObservationFields, type ObservationPayload } from './observation-artifact'
@@ -22,6 +23,21 @@ function resultFor(secret: Buffer, row: TeacherEvidenceArtifact, payload: Observ
   if (row.sourceHash !== sourceHash(secret, row, payload)) return conflict('EVIDENCE_CONFLICT','观察记录未通过原文核对')
   return { revision: row.revision, data: { artifactId: row.id, itemId: row.itemId, sourceType: row.sourceType,
     observationUnitId: row.observationUnitId, revision: row.revision, state: row.state, sourceHash: row.sourceHash, fields: payload.fields } }
+}
+
+// The caller passes a trusted database UTC clock reading under the attempt and author locks.
+export async function sealTeacherObservation(tx: Prisma.TransactionClient, id: string, revision: number, observedAt: string, databaseAt: string) {
+  const millis = Date.parse(observedAt)
+  const subMillis = observedAt.match(/\.(\d+)/)?.[1].slice(3) ?? ''
+  const micros = Number(subMillis.slice(0,3).padEnd(3,'0')) + (/[1-9]/.test(subMillis.slice(3)) ? 1 : 0)
+  const [clock] = await tx.$queryRaw<{elapsed:boolean}[]>`SELECT extract(epoch FROM ${databaseAt}::timestamptz)*1000000 >=
+    ${millis}::bigint*1000 + ${micros}::int AS elapsed`
+  if (!clock.elapsed) throw new StudyCommandError(422,'INVALID_INPUT','尚未发生的课堂观察不能封存')
+  // Passing the same six-digit clock reading as text keeps PostgreSQL precision on the write.
+  const changed = await tx.$executeRaw`UPDATE teacher_evidence_artifacts SET state='SEALED', revision=revision+1, sealed_at=${databaseAt}::timestamptz
+    WHERE id=${id}::uuid AND revision=${revision} AND state='DRAFT'`
+  if (!changed) return conflict('REVISION_CONFLICT','观察记录版本已更新')
+  return tx.teacherEvidenceArtifact.findUniqueOrThrow({where:{id}})
 }
 
 export async function selfObservationCommand(db: PrismaClient, target: Target, proof: ActorProof, operation: Operation,
@@ -113,21 +129,11 @@ export async function selfObservationCommand(db: PrismaClient, target: Target, p
     let saved: TeacherEvidenceArtifact
     if (!row) {
       saved = await tx.teacherEvidenceArtifact.create({ data: { ...identity, sourceHash: hash, payloadCipher: encryptField(payload), state:'DRAFT', revision:1 } })
+    } else if (seal) {
+      saved = await sealTeacherObservation(tx,row.id,row.revision,payload.observedAt,await databaseTime(tx))
     } else {
-      let data: {state:'SEALED';sealedAt:Date} | {sourceHash:string;payloadCipher:string}
-      if (seal) {
-        // Keep the original offset and text in the encrypted record; compare the instant against a single database clock reading.
-        const millis = Date.parse(payload.observedAt)
-        const subMillis = payload.observedAt.match(/\.(\d+)/)?.[1].slice(3) ?? ''
-        const micros = Number(subMillis.slice(0,3).padEnd(3,'0')) + (/[1-9]/.test(subMillis.slice(3)) ? 1 : 0)
-        const [clock] = await tx.$queryRaw<{at:Date;elapsed:boolean}[]>`SELECT t AS at,
-          extract(epoch FROM t)*1000000 >= ${millis}::bigint*1000 + ${micros}::int AS elapsed FROM clock_timestamp() AS t`
-        if (!clock.elapsed) throw new StudyCommandError(422,'INVALID_INPUT','尚未发生的课堂观察不能封存')
-        data = {state:'SEALED',sealedAt:clock.at}
-      } else {
-        data = {sourceHash:hash,payloadCipher:encryptField(payload)}
-      }
-      saved = await tx.teacherEvidenceArtifact.update({ where:{id:row.id,revision:row.revision,state:'DRAFT'}, data:{...data,revision:{increment:1}} })
+      saved = await tx.teacherEvidenceArtifact.update({where:{id:row.id,revision:row.revision,state:'DRAFT'},
+        data:{sourceHash:hash,payloadCipher:encryptField(payload),revision:{increment:1}}})
     }
     const result = resultFor(secret, saved, payload)
     await tx.teacherStudyCommand.create({ data:{id:randomUUID(),actorId,idempotencyKey:key!,studyId:attempt.studyId,requestHash,
