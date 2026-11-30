@@ -307,19 +307,26 @@ export function createParentPortalService(db=prisma,readSource:(id:string)=>Prom
         return {revoked:true}
       })
     },
-    async reports(actor:Principal,childId:string,page:number,pageSize:number) {
+    async reports(actor:Principal,childId:string,page:number,pageSize:number,includePublishedTool=false) {
       expectRole(actor,'PARENT')
       const rows=await db.$queryRaw<ReportRow[]>(Prisma.sql`SELECT * FROM (SELECT DISTINCT ON (g.source_artifact_id) ${reportColumns} FROM ${reportJoins} WHERE (${reportScope(actor.userId,childId)}) ORDER BY g.source_artifact_id,g.valid_from DESC,g.id) visible ORDER BY "validFrom" DESC,id LIMIT ${pageSize+1} OFFSET ${(page-1)*pageSize}`)
-      const list=rows.slice(0,pageSize).map(row=>{const projection=verifiedProjection(row);return {id:row.sourceArtifactId,grantId:row.id,title:projection.title,mode:projection.policy.mode}})
+      const list=rows.slice(0,pageSize).map(row=>{const projection=verifiedProjection(row);return {id:row.sourceArtifactId,grantId:row.id,title:projection.title,mode:projection.policy.mode,
+        ...(includePublishedTool&&row.publicationId&&row.publicationHash&&projection.toolRef ? {publishedTool:projection.toolRef} : {})}})
       return {list,page,pageSize,hasMore:rows.length>pageSize}
     },
-    async readReport(actor:Principal,childId:string,artifactId:string) {
+    async readReport(actor:Principal,childId:string,artifactId:string,requiredPublishedBundleKeys?:readonly string[]) {
       expectRole(actor,'PARENT')
       return run(async tx=>{
         const rows=await tx.$queryRaw<ReportRow[]>(Prisma.sql`SELECT ${reportColumns} FROM ${reportJoins} WHERE (${reportScope(actor.userId,childId)}) AND g.source_artifact_id=${artifactId} ORDER BY g.valid_from DESC LIMIT 1 FOR SHARE OF r,g,consent,o,p,u`)
         if(!rows.length)return fail()
-        const projection=verifiedProjection(rows[0]);await assertParentToolCeiling(tx,projection);await audit(tx,actor.userId,'REPORT_READ',rows[0].relationshipId,artifactId)
-        return {schemaVersion:1,artifactId,relationshipId:rows[0].relationshipId,canRevoke:true,audience:'PARENT',mode:projection.policy.mode,title:projection.title,summary:projection.summary,blocks:projection.blocks}
+        const row=rows[0],projection=verifiedProjection(row)
+        if(requiredPublishedBundleKeys&&(!row.publicationId||!row.publicationHash||projection.toolRef?.family!=='BUNDLE'
+          ||!requiredPublishedBundleKeys.includes(projection.toolRef.key)))return fail()
+        await assertParentToolCeiling(tx,projection)
+        await audit(tx,actor.userId,'REPORT_READ',row.relationshipId,artifactId)
+        return {schemaVersion:1,artifactId,relationshipId:row.relationshipId,canRevoke:true,audience:'PARENT',mode:projection.policy.mode,
+          title:projection.title,summary:projection.summary,blocks:projection.blocks,
+          ...(requiredPublishedBundleKeys ? {publishedTool:projection.toolRef} : {})}
       })
     },
   }

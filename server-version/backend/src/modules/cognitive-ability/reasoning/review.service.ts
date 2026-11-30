@@ -10,7 +10,8 @@ import {
   type ReasoningRating, type ReasoningReviewTask, type ReviewPosition,
 } from './review-model'
 import {
-  completedReasoningReviewJoins, currentReasoningReviewAuthority, conflictReview, denyReview, inactiveReview,
+  authorizeReasoningReviewSlot, completedReasoningReviewJoins, currentReasoningReviewAuthority, conflictReview, denyReview, inactiveReview,
+  ReasoningReviewError,
   loadReasoningReviewFinal, readReasoningFinalAnchor, reasoningReviewScopeSchema, type ReasoningReviewScope,
 } from './review-source'
 
@@ -111,17 +112,32 @@ function reviewsFor(review: ReviewRow, records: readonly RatingRow[]) {
 
 export async function listReasoningReviewCandidates(tx: Prisma.TransactionClient, actorId: string, scope: ReasoningReviewScope) {
   await assertManager(tx, scope.organizationId, actorId)
-  const source = await loadReasoningReviewFinal(tx, scope)
+  const source = await loadReasoningReviewFinal(tx, scope, true)
   const assigned = await tx.$queryRaw<{ itemId: string }[]>`
     SELECT item_id AS "itemId" FROM cognitive_ability_reasoning_reviews
     WHERE attempt_id = ${scope.attemptId} AND organization_id = ${scope.organizationId}
       AND attempt_epoch = ${source.anchor.epoch} AND slot_key = ${scope.slotKey}
   `
   const assignedIds = new Set(assigned.map(row => row.itemId))
-  return source.candidates.map(({ item, response, artifactHash }) => ({
-    itemId: item.itemId, taskId: source.task, prompt: item.prompt, response,
-    sourceArtifactHash: artifactHash, assigned: assignedIds.has(item.itemId), ratersRequired: source.task === 'T03' ? 1 : 3,
-  }))
+  return source.candidates.map(({ item }) => ({ itemId: item.itemId, taskId: source.task, assigned: assignedIds.has(item.itemId) }))
+}
+
+export async function readReasoningReviewCandidate(
+  tx: Prisma.TransactionClient, actorId: string, scope: ReasoningReviewScope, itemId: string,
+) {
+  await assertManager(tx, scope.organizationId, actorId)
+  const source = await loadReasoningReviewFinal(tx, scope, true)
+  const candidate = source.candidates.find(({ item }) => item.itemId === itemId)
+  if (!candidate) return inactiveReview()
+  const [assigned] = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM cognitive_ability_reasoning_reviews
+    WHERE attempt_id = ${scope.attemptId} AND organization_id = ${scope.organizationId}
+      AND attempt_epoch = ${source.anchor.epoch} AND slot_key = ${scope.slotKey} AND item_id = ${itemId}
+    LIMIT 1
+  `
+  if (assigned) return inactiveReview()
+  return { itemId, taskId: source.task, prompt: candidate.item.prompt, response: candidate.response,
+    sourceArtifactHash: candidate.artifactHash, assigned: false as const, ratersRequired: source.task === 'T03' ? 1 as const : 3 as const }
 }
 
 export async function assignReasoningReview(tx: Prisma.TransactionClient, actorId: string, input: z.infer<typeof assignReasoningReviewSchema>) {
@@ -185,8 +201,23 @@ export async function listReasoningReviewQueue(tx: Prisma.TransactionClient, act
     LIMIT 51 OFFSET ${(page - 1) * 50}
   `
   const current = reviews.slice(0, 50)
-  const ratings = await readRatings(tx, current.map(review => review.id))
-  return { mayAssign, hasMore: reviews.length > 50, reviews: current.flatMap(review => {
+  const authorized = new Map<string, boolean>()
+  const sourceKey = (review: ReviewRow) => JSON.stringify([review.attemptId, review.slotKey, review.epoch, review.bindingHash, review.rawHash])
+  for (const review of [...current].sort((a, b) => sourceKey(a).localeCompare(sourceKey(b)))) {
+    const key = sourceKey(review)
+    if (authorized.has(key)) continue
+    try {
+      const anchor = await readReasoningFinalAnchor(tx, review, { raw: false, lock: true })
+      const { binding } = await authorizeReasoningReviewSlot(tx, review, anchor)
+      authorized.set(key, anchor.epoch === review.epoch && anchor.rawHash === review.rawHash && binding.bindingHash === review.bindingHash)
+    } catch (cause) {
+      if (!(cause instanceof ReasoningReviewError)) throw cause
+      authorized.set(key, false)
+    }
+  }
+  const eligible = current.filter(review => authorized.get(sourceKey(review)))
+  const ratings = await readRatings(tx, eligible.map(review => review.id))
+  return { mayAssign, hasMore: reviews.length > 50, reviews: eligible.flatMap(review => {
     const mine = ratingPosition(review, actorId)
     const scores = reviewsFor(review, ratings)
     if (mine === 3 && !reasoningAdjudication(scores).disputed) return []
@@ -200,14 +231,18 @@ async function scopedReview(tx: Prisma.TransactionClient, actorId: string, revie
     WHERE r.id = ${reviewId} AND ${actorId} IN (r.first_rater_id, r.second_rater_id, r.adjudicator_id)
   `
   if (!lookup || !await rater(tx, lookup.organizationId, actorId)) return denyReview()
-  const anchor = await readReasoningFinalAnchor(tx, lookup, { raw: false, lock })
+  // Hold the assignment and both consent rows through decryption and the response read.
+  const anchor = await readReasoningFinalAnchor(tx, lookup, { raw: false, lock: true })
   if (anchor.epoch !== lookup.epoch || anchor.rawHash !== lookup.rawHash
     || [anchor.studentId, anchor.examinerId, lookup.assignedBy].includes(actorId)) return conflictReview()
+  const { binding } = await authorizeReasoningReviewSlot(tx, lookup, anchor)
+  if (binding.bindingHash !== lookup.bindingHash) return conflictReview()
   const [review] = lock ? await tx.$queryRaw<ReviewRow[]>`
     SELECT ${columns} FROM cognitive_ability_reasoning_reviews r
     WHERE r.id = ${reviewId} FOR UPDATE
   ` : [lookup]
   if (!review || canonicalHash(review) !== canonicalHash(lookup)) return conflictReview()
+  if (!await rater(tx, review.organizationId, actorId)) return denyReview()
   const artifact = decodeArtifact(review)
   const scores = reviewsFor(review, await readRatings(tx, [review.id]))
   const position = ratingPosition(review, actorId)
@@ -248,7 +283,7 @@ function participantRating(actor: string | null, points: ReasoningRating | undef
 
 /** Existing report owners may call this only after establishing exact attempt/slot visibility. */
 export async function deriveReasoningReviewOutcome(tx: Prisma.TransactionClient, scope: ReasoningReviewScope) {
-  const source = await loadReasoningReviewFinal(tx, scope)
+  const source = await loadReasoningReviewFinal(tx, scope, true)
   const reviews = await tx.$queryRaw<ReviewRow[]>`
     SELECT ${columns} FROM cognitive_ability_reasoning_reviews r
     WHERE r.organization_id = ${scope.organizationId} AND r.attempt_id = ${scope.attemptId}

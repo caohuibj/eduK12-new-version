@@ -1,4 +1,6 @@
 import { PrismaClient } from '@prisma/client'
+import express from 'express'
+import type { Server } from 'node:http'
 import { createHash, randomUUID } from 'node:crypto'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -17,18 +19,37 @@ import { computeProtocolSignature } from '../../modules/cognitive/v2/canonical'
 import { getCognitiveV2TaskDefinition } from '../../modules/cognitive/v2/registry'
 import { createSessionConfigSnapshot } from '../../modules/cognitive/v2/session-snapshot'
 import { cognitiveAbilityFormDigest, freezeCognitiveAbilityBinding } from '../../modules/cognitive-ability/contract/freeze'
+import {
+  cognitiveAbilitySchoolConsentAcceptedAction, cognitiveAbilitySchoolConsentPurpose, cognitiveAbilitySchoolConsentScope,
+  cognitiveAbilitySchoolConsentVersion,
+} from '../../modules/cognitive-ability/contract/school-consent'
 import type { ReasoningStepCommand } from '../../modules/cognitive-ability/reasoning/checkpoint'
 import { compileReasoningBank } from '../../modules/cognitive-ability/reasoning/form'
-import { controlledReasoningIdentities, loadControlledReasoningMaterial } from '../../modules/cognitive-ability/reasoning/material'
+import { controlledReasoningIdentities } from '../../modules/cognitive-ability/reasoning/material'
 import {
-  assignReasoningReview, listReasoningReviewCandidates, listReasoningReviewQueue, readReasoningReview,
+  assignReasoningReview, listReasoningReviewCandidates, listReasoningReviewQueue, readReasoningReview, readReasoningReviewCandidate,
   readReasoningReviewOutcome, submitReasoningRating,
 } from '../../modules/cognitive-ability/reasoning/review.service'
-import { advanceReasoningCheckpoint } from '../../modules/cognitive-ability/reasoning/transport'
+import { assertCognitiveAbilityEducationGuardianCurrent } from '../../modules/cognitive-ability/runtime/entry-admission-guardian'
+import { listCampusCognitiveAbilityProfessionalReports, readCampusCognitiveAbilityProfessionalReport } from '../../modules/cognitive-ability/report/school-report'
+import { createOrganizationUnitInTransaction } from '../../modules/organization/structure'
+import type { AuthenticatedPrincipal } from '../../types'
+import { RelationalAssessmentError } from '../../modules/assessment-relational/errors'
+import { mountCompositeWholeV2Routes } from '../../modules/composite/whole-v2.routes'
 import { integrationDatabaseUrl, requireIsolatedReleaseDatabase } from '../integration/integration-env'
 
 // This School integration does not initialize Survey's administrative package catalog.
 vi.mock('../../modules/survey/governed-tool.service', () => ({}))
+
+const isolated = vi.hoisted(() => ({ db: undefined as PrismaClient | undefined }))
+vi.mock('../../config/database', () => ({
+  prisma: new Proxy({}, {
+    get(_target, field: keyof PrismaClient) {
+      const value = isolated.db?.[field]
+      return typeof value === 'function' ? value.bind(isolated.db) : value
+    },
+  }),
+}))
 
 const url = integrationDatabaseUrl('COGNITIVE_INTEGRATION_DB_URL')
 const suite = url ? describe : describe.skip
@@ -38,15 +59,19 @@ const version = '1.0.0'
 suite('School language review from immutable at-rest PostgreSQL FINAL', () => {
   let db: PrismaClient
   let directory: string
+  let server: Server | undefined
   beforeAll(async () => {
     requireIsolatedReleaseDatabase(url!)
     db = new PrismaClient({ datasources: { db: { url } } })
+    isolated.db = db
     directory = await mkdtemp(join(tmpdir(), 'ecab-review-test-'))
     vi.stubEnv('COGNITIVE_ABILITY_PRIVATE_REASONING_DIR', directory)
     vi.stubEnv('DATA_ENCRYPTION_KEY', 'a'.repeat(64))
     vi.stubEnv('DATA_PSEUDONYM_KEY', 'b'.repeat(64))
+    vi.stubEnv('CAMPUS_ELIGIBILITY_HMAC_KEY', 'c'.repeat(64))
   })
   afterAll(async () => {
+    if (server) await new Promise<void>((resolve, reject) => server!.close(error => error ? reject(error) : resolve()))
     await db?.$disconnect()
     if (directory) await rm(directory, { recursive: true, force: true })
     vi.unstubAllEnvs()
@@ -54,8 +79,22 @@ suite('School language review from immutable at-rest PostgreSQL FINAL', () => {
 
   it('authorizes current school counselors, serializes locked rating writes and derives scores without editing FINAL', async () => {
     const [admin, examiner, student, first, second, third, outsider, org, otherOrg, run, track, attemptId, itemId, compositeId,
-      executionId, assignmentId, consentRoot, consentId, studentSnap, examinerSnap, related] = Array.from({ length: 21 }, () => randomUUID())
+      executionId, assignmentId, consentRoot, consentId, studentSnap, examinerSnap, related, parent, relationshipId,
+      assentId, guardianId, membershipId, personaId, capabilityId] = Array.from({ length: 28 }, () => randomUUID())
+    const schoolScope = { organizationId: org, assignmentId, executionId, respondentId: examiner }
+    const examinerGrantHash = canonicalHash({ organizationId: org, assignmentId, subjectId: student, examinerId: examiner,
+      membershipId, personaId, capabilityId })
+    const assentHash = canonicalHash(assentId)
+    const guardianHash = canonicalHash(guardianId)
     const slotKey = compositeItemSlotKey(itemId, 'COGNITIVE')
+    const none = {mode:'NONE',metricKeys:[],longitudinalMetricKeys:[]}
+    const reportPolicy = { educationComposition: { origin: { variantKey: 'STUDENT:TEACHER_REPORT' } },
+      resultDisclosure: { schemaVersion: 1, policyKey: 'SYNTHETIC_AUTHORIZED_REPORT', minimumRespondents: null,
+        audiences: { RESPONDENT: none, SUBJECT: none, TEACHER: none, PARENT: none, ORGANIZATION: none, RESEARCH: none,
+          PROFESSIONAL: {mode:'INDIVIDUAL_SUMMARY',metricKeys:[slotKey+':numerator', slotKey+':denominator'], longitudinalMetricKeys:[]} } } }
+    const counselor = (id: string) => ({ userId: id, role: 'TEACHER', accountDomain: 'SCHOOL',
+      platformRole: 'STANDARD', tokenVersion: 0, username: 'synthetic', mustChangePassword: false } satisfies AuthenticatedPrincipal)
+    const reportScope = { organizationId: org, executionId }
     const { testType } = controlledReasoningIdentities.T01
     const definition = getCognitiveV2TaskDefinition(testType, version, version)!
     const entry = requireCognitiveRegistryEntry(testType, version, version)
@@ -87,7 +126,9 @@ suite('School language review from immutable at-rest PostgreSQL FINAL', () => {
       protocolVersion: { key: definition.protocol.key, version: definition.protocol.version, sha256: computeProtocolSignature(definition.protocol) },
       rightsVersion: ref('synthetic-rights'), rubricVersion: ref('synthetic-rubric'), calibrationVersion: null,
       normVersion: null, compositeVersion: null, reportVersion: { ...ref('synthetic-report'), sha256: canonicalHash(frozenReport) },
-      consentVersion: 'synthetic-consent', permissionHash: hash,
+      consentVersion: cognitiveAbilitySchoolConsentVersion, permissionHash: hash,
+      schoolParticipation: { consentId: assentId, consentHash: assentHash, examinerGrantHash },
+      guardianConsent: { consentId: guardianId, consentHash: guardianHash, relationshipId },
     })
     const snapshot = createSessionConfigSnapshot({ definition, configVersion: version, config, cognitiveAbilityBinding: frozen,
       runtime: { runtimeGeneration: 'UNIFIED_V1', compiledRuntime } })
@@ -105,19 +146,23 @@ suite('School language review from immutable at-rest PostgreSQL FINAL', () => {
         id, username: 'ecab-review-' + id, passwordHash: 'synthetic', role: id === student ? 'STUDENT' : 'TEACHER',
         accountDomain: 'SCHOOL', teacherApproved: id !== student,
       } })
+      await tx.user.create({ data: { id: parent, username: 'ecab-review-' + parent, passwordHash: 'synthetic',
+        role: 'PARENT', accountDomain: 'SCHOOL' } })
+      await tx.parentStudentRelationship.create({ data: { id: relationshipId, parentUserId: parent, studentUserId: student,
+        status: 'ACTIVE', approvedByUserId: admin, approvedAt: new Date() } })
       await tx.compositeAssessment.create({ data: { id: compositeId, code: 'review-' + compositeId, name: '合成言语复核', createdBy: admin } })
       await tx.organization.create({ data: { id: org, name: '合成学校 A', productDomain: 'SCHOOL', createdByUserId: admin } })
       await tx.organization.create({ data: { id: otherOrg, name: '合成学校 B', productDomain: 'SCHOOL', createdByUserId: outsider } })
       const members = new Map()
       for (const id of [admin, examiner, student, first, second, third, outsider]) {
         const tenant = id === outsider ? otherOrg : org
-        const membership = await tx.organizationMembership.create({ data: { id: randomUUID(), organizationId: tenant, userId: id, orgRole: 'MEMBER' } })
+        const membership = await tx.organizationMembership.create({ data: { id: id === examiner ? membershipId : randomUUID(), organizationId: tenant, userId: id, orgRole: 'MEMBER' } })
         members.set(id, membership.id)
         if ([examiner, first, second, third, outsider].includes(id)) {
           await tx.$executeRaw`INSERT INTO organization_persona_grants (id,organization_id,membership_id,persona,granted_by_user_id)
-            VALUES (${randomUUID()},${tenant},${membership.id},'COUNSELOR',${id === outsider ? outsider : admin})`
+            VALUES (${id === examiner ? personaId : randomUUID()},${tenant},${membership.id},'COUNSELOR',${id === outsider ? outsider : admin})`
           await tx.$executeRaw`INSERT INTO organization_capability_grants (id,organization_id,membership_id,capability,granted_by_user_id)
-            VALUES (${randomUUID()},${tenant},${membership.id},'PSYCHOLOGY_STAFF',${id === outsider ? outsider : admin})`
+            VALUES (${id === examiner ? capabilityId : randomUUID()},${tenant},${membership.id},'PSYCHOLOGY_STAFF',${id === outsider ? outsider : admin})`
         }
       }
       for (const [tenant, owner] of [[org, admin], [otherOrg, outsider]]) {
@@ -136,17 +181,43 @@ suite('School language review from immutable at-rest PostgreSQL FINAL', () => {
         VALUES (${course.id},${org},${members.get(admin)},'SCHOOL_CLIMATE','CLOSED',now())`
       await tx.$executeRaw`INSERT INTO campus_activity_runs (course_id,organization_id,run_id,bound_by_user_id)
         VALUES (${course.id},${org},${run},${admin})`
-      for (const [id, userId, role] of [[studentSnap, student, 'STUDENT'], [examinerSnap, examiner, 'TEACHER']]) {
+      const grade = await createOrganizationUnitInTransaction(tx, { organizationId: org, unitKind: 'GRADE', name: '合成年级' })
+      const classroom = await createOrganizationUnitInTransaction(tx, {
+        organizationId: org, unitKind: 'CLASS', parentUnitId: grade.id, name: '合成班级',
+      })
+      const studentPersona = randomUUID(), examinerPersona = randomUUID()
+      for (const [id, userId, role] of [[studentPersona,student,'STUDENT'], [examinerPersona,examiner,'TEACHER'], [randomUUID(),student,'CLIENT']]) {
+        await tx.$executeRaw`INSERT INTO organization_persona_grants (id,organization_id,membership_id,persona,granted_by_user_id)
+          VALUES (${id},${org},${members.get(userId)},${role},${admin})`
+      }
+      const studentClassAssignmentId = randomUUID(), staffClassAssignmentId = randomUUID(), eligibilityId = randomUUID()
+      await tx.$executeRaw`INSERT INTO organization_student_class_assignments (id,organization_id,membership_id,class_unit_id)
+        VALUES (${studentClassAssignmentId},${org},${members.get(student)},${classroom.id})`
+      await tx.$executeRaw`INSERT INTO organization_staff_class_assignments (id,organization_id,membership_id,class_unit_id,staff_role)
+        VALUES (${staffClassAssignmentId},${org},${members.get(examiner)},${classroom.id},'HOMEROOM')`
+      await tx.campusClassAdmission.create({ data: { organizationId: org, classUnitId: classroom.id, status: 'APPROVED',
+        rosterVersion: 1, rosterExpectedCount: 1, approvedAt: new Date(), approvedByUserId: admin } })
+      await tx.campusStudentEligibility.create({ data: { id: eligibilityId, organizationId: org, classUnitId: classroom.id,
+        studentNoDigest: hash, rosterVersion: 1, claimedUserId: student, status: 'VALID' } })
+      await tx.campusStudentEnrollment.create({ data: { userId: student, organizationId: org, classUnitId: classroom.id,
+        eligibilityId, rosterVersion: 1, status: 'APPROVED', approvedAt: new Date() } })
+      await tx.$executeRaw`INSERT INTO campus_activity_participants (course_id,organization_id,membership_id,selected_by_user_id)
+        VALUES (${course.id},${org},${members.get(student)},${admin})`
+      await tx.$executeRaw`INSERT INTO organization_counselor_client_relationships
+        (id,organization_id,counselor_membership_id,client_membership_id) VALUES (${randomUUID()},${org},${members.get(first)},${members.get(student)})`
+      for (const [id, userId, role, personaGrantId] of [[studentSnap, student, 'STUDENT', studentPersona], [examinerSnap, examiner, 'TEACHER', examinerPersona]]) {
         await tx.$executeRaw`INSERT INTO assessment_run_actor_snapshots
           (id,organization_id,run_id,provenance_kind,user_id,membership_id,actor_role,snapshot_payload,snapshot_hash)
-          VALUES (${id},${org},${run},'ORG_MEMBER',${userId},${members.get(userId)},${role},'{}'::jsonb,${hash})`
+          VALUES (${id},${org},${run},'ORG_MEMBER',${userId},${members.get(userId)},${role},${JSON.stringify({personaGrantId})}::jsonb,${hash})`
       }
       await tx.$executeRaw`INSERT INTO assessment_run_relationship_snapshots
         (id,organization_id,run_id,relationship_kind,subject_actor_snapshot_id,respondent_actor_snapshot_id,snapshot_payload,snapshot_hash)
-        VALUES (${related},${org},${run},'CLASS_TEACHER_STUDENT',${studentSnap},${examinerSnap},'{}'::jsonb,${hash})`
+        VALUES (${related},${org},${run},'CLASS_TEACHER_STUDENT',${studentSnap},${examinerSnap},
+          ${JSON.stringify({facts:{studentClassAssignmentId,staffClassAssignmentId}})}::jsonb,${hash})`
       await tx.$executeRaw`INSERT INTO assessment_run_tracks
         (id,organization_id,run_id,resource_family,resource_key,resource_version,subject_selector,respondent_selector,requested_policy,frozen_resource_policy,resource_policy_hash)
-        VALUES (${track},${org},${run},'BUNDLE',${compositeId},${version},'{}'::jsonb,'{}'::jsonb,'{}'::jsonb,'{}'::jsonb,${hash})`
+        VALUES (${track},${org},${run},'BUNDLE',${compositeId},${version},'{}'::jsonb,'{}'::jsonb,'{}'::jsonb,
+          ${JSON.stringify(reportPolicy)}::jsonb,${canonicalHash(reportPolicy)})`
       const { assessmentEpisodeId: episodeId } = await getOrCreateOrganizationEpisodeAllocationInTransaction(tx, {
         organizationId: org, runId: run, trackId: track, subjectActorSnapshotId: studentSnap, initiatedByUserId: admin,
       })
@@ -155,7 +226,7 @@ suite('School language review from immutable at-rest PostgreSQL FINAL', () => {
         visibilityScope: 'PRIVATE_RESPONDENT', shareTargetsJson: [],
       }
       await tx.assessmentAttemptConsent.create({ data: {
-        ...consent, id: consentRoot, consentHash: canonicalHash('issued'), acceptedAt: null,
+        ...consent, id: consentRoot, consentHash: canonicalHash('accepted'), acceptedAt: null,
       } })
       await tx.assessmentAttemptConsent.create({ data: {
         ...consent, id: consentId, priorConsentId: consentRoot, consentHash: canonicalHash('accepted'),
@@ -180,20 +251,71 @@ suite('School language review from immutable at-rest PostgreSQL FINAL', () => {
          relational_assignment_id,runtime_binding_kind,runtime_binding_ref,started_at)
         VALUES (${executionId},${org},${run},${track},${studentSnap},${examinerSnap},${related},'STARTED',
           ${assignmentId},'COMPOSITE',${attemptId},now())`
+      for (const [id, respondentUserId, respondentType, consentHash] of [
+        [assentId, student, 'SELF', assentHash], [guardianId, parent, 'PARENT', guardianHash],
+      ]) {
+        await tx.assessmentAttemptConsent.create({ data: { id, subjectUserId: student, respondentUserId, respondentType,
+          consentHash, consentVersion: cognitiveAbilitySchoolConsentVersion, purpose: cognitiveAbilitySchoolConsentPurpose(assignmentId),
+          visibilityScope: cognitiveAbilitySchoolConsentScope, shareTargetsJson: [], acceptedAt: new Date() } })
+        await tx.organizationGovernanceAudit.create({ data: { id, domainEventId: id, organizationId: org,
+          actorUserId: respondentUserId, action: cognitiveAbilitySchoolConsentAcceptedAction, targetType: 'AssessmentRunExecution',
+          targetId: executionId, payload: { assignmentId, consentId: id, relationshipId: respondentType === 'PARENT' ? relationshipId : null } } })
+      }
     })
-    const seed = unitSeeds.seeds[slotKey]
-    const material = loadControlledReasoningMaterial('T01', config)
-    const now = Date.now()
-    const binding = { slotKey, itemId, attemptId, attemptEpoch: 1, publicationHash: plan.publicationHash,
-      expiresAt: new Date(now + 120000), allowedSlotKeys: new Set([slotKey]) }
+    const app = express()
+    app.use(express.json())
+    const router = express.Router()
+    mountCompositeWholeV2Routes(router, {
+      cognitiveAbilityEntry: 'SCHOOL',
+      middleware: [async (req, _res, next) => {
+        // Supply fixture identity only; the real route rechecks examiner authority against PostgreSQL.
+        try {
+          const actor = await db.user.findUniqueOrThrow({ where: { id: req.get('fixture-actor') } })
+          req.user = { userId: actor.id, role: actor.role, accountDomain: actor.accountDomain } as NonNullable<typeof req.user>
+          next()
+        } catch (cause) { next(cause) }
+      }],
+      authorizeAttempt: async req => {
+        const attempt = await db.compositeAssessmentAttempt.findUniqueOrThrow({ where: { id: req.params.attemptId } })
+        return {
+          attempt: { ...attempt, organizationId: org, publicationHash: plan.publicationHash }, plan, audience: 'authenticated',
+          verifiedCognitiveAbilityEntry: 'SCHOOL', educationRun: { executionId, assignmentId },
+          verifyAuthorityInTx: async tx => {
+            const [active] = await tx.$queryRaw<{ id: string }[]>`
+              SELECT id FROM relational_assessment_assignments WHERE id=${assignmentId} AND respondent_user_id=${examiner}
+                AND subject_user_id=${student} AND status='STARTED' FOR SHARE
+            `
+            if (!active) throw new RelationalAssessmentError('STALE_ATTEMPT', '当前分配不可用')
+            await assertCognitiveAbilityEducationGuardianCurrent(tx, { plan, subjectId: student, consentId, schoolScope })
+          },
+        }
+      },
+    })
+    app.use(router)
+    const port = await new Promise<number>((resolve, reject) => {
+      server = app.listen(0, '127.0.0.1', () => {
+        const address = server!.address()
+        if (!address || typeof address === 'string') return reject(new Error('Expected local test HTTP server'))
+        resolve(address.port)
+      })
+      server.once('error', reject)
+    })
     let revision = 0
+    const request = (action: ReasoningStepCommand, actorId = examiner, attemptEpoch = 1) =>
+      fetch(`http://127.0.0.1:${port}/${attemptId}/v2/cognitive-ability/${encodeURIComponent(slotKey)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'fixture-actor': actorId },
+        body: JSON.stringify({ action, attemptEpoch, expectedRevision: revision }),
+      })
+    expect((await request({ type: 'start' }, student)).status).toBe(404)
+    expect((await request({ type: 'start' }, outsider)).status).toBe(404)
+    expect((await request({ type: 'start' }, examiner, 2)).status).toBe(409)
     const send = async (action: ReasoningStepCommand) => {
-      const reply = await db.$transaction(tx => advanceReasoningCheckpoint(tx, {
-        task: 'T01', reasoningBinding: frozen, material, binding, seed, action, expectedRevision: revision, now: new Date(now + revision),
-        verifiedExaminer: true,
-      }))
-      revision = reply.revision
-      return reply
+      const response = await request(action)
+      const { data, ...body } = await response.json()
+      expect(response.status, JSON.stringify(body)).toBe(200)
+      expect(response.headers.get('Cache-Control')).toBe('private, no-store')
+      revision = data.revision
+      return data
     }
     const observe = (itemId: string, answer: string, practice = false) => send({
       type: 'commit', command: { type: 'observe', observation: { status: 'ANSWER', itemId, answer },
@@ -214,8 +336,10 @@ suite('School language review from immutable at-rest PostgreSQL FINAL', () => {
 
     await expect(db.$transaction(tx => listReasoningReviewCandidates(tx, outsider, { ...scope, organizationId: otherOrg })))
       .rejects.toMatchObject({ code: 'REASONING_REVIEW_DENIED' })
-    const [candidate] = await db.$transaction(tx => listReasoningReviewCandidates(tx, admin, scope))
-    expect(candidate).toMatchObject({ assigned: false, ratersRequired: 3 })
+    const [summary] = await db.$transaction(tx => listReasoningReviewCandidates(tx, admin, scope))
+    expect(summary).toEqual({ assigned: false, taskId: 'T01', itemId: formalItemIds[0] })
+    const candidate = await db.$transaction(tx => readReasoningReviewCandidate(tx, admin, scope, summary.itemId))
+    expect(candidate).toMatchObject({ ratersRequired: 3 })
     const assign = () => db.$transaction(tx => assignReasoningReview(tx, admin, {
       ...scope, itemId: candidate.itemId, sourceArtifactHash: candidate.sourceArtifactHash, raters: [first, second, third],
       deidentified: true, redactions: [{ start: 0, end: 2 }],
@@ -230,6 +354,19 @@ suite('School language review from immutable at-rest PostgreSQL FINAL', () => {
     const rate = (actor: string, points: 0 | 1 | 2) => db.$transaction(tx => submitReasoningRating(tx, actor, assigned.reviewId, {
       artifactDigest: view.artifactDigest, rubricVersion: view.rubricVersion, points,
     }))
+    const rollback = new Error('Roll back independent withdrawal fixture')
+    for (const withdrawn of [assentId, guardianId]) {
+      await expect(db.$transaction(async tx => {
+        await tx.assessmentAttemptConsent.update({ where: { id: withdrawn }, data: { revokedAt: new Date() } })
+        await expect(listReasoningReviewQueue(tx, first, org, 1)).resolves.toMatchObject({ reviews: [] })
+        await expect(readReasoningReview(tx, first, assigned.reviewId)).rejects.toMatchObject({ code: 'REASONING_REVIEW_DENIED' })
+        await expect(submitReasoningRating(tx, first, assigned.reviewId, {
+          artifactDigest: view.artifactDigest, rubricVersion: view.rubricVersion, points: 2,
+        })).rejects.toMatchObject({ code: 'REASONING_REVIEW_DENIED' })
+        await expect(listReasoningReviewCandidates(tx, admin, scope)).rejects.toMatchObject({ code: 'REASONING_REVIEW_DENIED' })
+        throw rollback
+      })).rejects.toBe(rollback)
+    }
     const concurrent = await Promise.all([rate(first, 2), rate(first, 2)])
     expect(concurrent.filter(reply => reply.replayed)).toHaveLength(1)
     await expect(rate(first, 0)).rejects.toMatchObject({ code: 'REASONING_REVIEW_CONFLICT' })
@@ -242,6 +379,19 @@ suite('School language review from immutable at-rest PostgreSQL FINAL', () => {
     const result = await db.$transaction(tx => readReasoningReviewOutcome(tx, admin, scope))
     expect(result).toMatchObject({ numerator: 2, denominator: 2, missingItems: 17, status: 'VALID', sourceRawHash: saved.rawHash })
     expect((await db.compositeAttemptFinal.findFirstOrThrow({ where: { attemptId } })).rawHash).toBe(saved.rawHash)
+    const list = () => listCampusCognitiveAbilityProfessionalReports(counselor(first), org)
+    const readReport = () => readCampusCognitiveAbilityProfessionalReport(counselor(first), reportScope)
+    await expect(list()).resolves.toMatchObject({ list: [{ executionId, productId: 'ECAB', subjectAlias: expect.stringMatching(/^林-/) }] })
+    const professional = await readReport()
+    expect(professional).toMatchObject({ audience: 'professional', productId: 'ECAB', tasks: [{
+      taskId: 'T01', numerator: 2, denominator: 2, responseTimeMedianMs: null,
+    }] })
+    expect(JSON.stringify(professional)).not.toContain('署名都能帮助整理信息。')
+    await expect(listCampusCognitiveAbilityProfessionalReports(counselor(second), org)).resolves.toEqual({ list: [], hasMore: false })
+    await expect(readCampusCognitiveAbilityProfessionalReport(counselor(second), reportScope)).rejects.toMatchObject({statusCode: 404})
+    await db.assessmentAttemptConsent.update({ where: { id: guardianId }, data: { revokedAt: new Date() } })
+    await expect(list()).resolves.toEqual({ list: [], hasMore: false })
+    await expect(readReport()).rejects.toMatchObject({statusCode: 404})
     await db.assessmentAttemptConsent.update({ where: { id: consentRoot }, data: { revokedAt: new Date() } })
     await expect(read(first)).rejects.toMatchObject({ code: 'REASONING_REVIEW_DENIED' })
   }, 45_000)

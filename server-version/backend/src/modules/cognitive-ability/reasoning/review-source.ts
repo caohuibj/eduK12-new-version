@@ -6,6 +6,8 @@ import { loadCompositePublicationPlan } from '../../assessment-runtime/composite
 import { publicTemplatesForDatabase } from '../../assessment-runtime/public-templates'
 import { safeParseTrialEnvelope } from '../../cognitive/v2/trial-envelope'
 import { parseFrozenCognitiveAbilityBinding } from '../contract/freeze'
+import { CognitiveAbilityAdmissionError } from '../contract/admission'
+import { assertCognitiveAbilityEducationGuardianCurrent } from '../runtime/entry-admission-guardian'
 import { controlledReasoningTranscriptSchema, scoreControlledReasoningTranscript } from './checkpoint'
 import type { ReasoningItem } from './items'
 import { controlledReasoningForm, loadControlledReasoningMaterial, resolveControlledReasoningTask } from './material'
@@ -68,13 +70,15 @@ export async function readReasoningFinalAnchor(tx: Prisma.TransactionClient, sco
 ) {
   type Row = {
     epoch: number; publicationHash: string; seedEnvelope: string; bundleId: string; rawHash: string; rawCipher: string | null
-    studentId: string; examinerId: string; consentVersion: string
+    studentId: string; examinerId: string; consentVersion: string; consentId: string
+    assignmentId: string; executionId: string
   }
   const [row] = await tx.$queryRaw<Row[]>`
     SELECT p.attempt_epoch AS epoch, p.publication_hash AS "publicationHash", p.unit_seeds_encrypted AS "seedEnvelope",
       p.composite_assessment_id AS "bundleId", f.raw_hash AS "rawHash",
       CASE WHEN ${options.raw} THEN f.raw_cipher ELSE NULL END AS "rawCipher",
-      a.subject_user_id AS "studentId", a.respondent_user_id AS "examinerId", c.consent_version AS "consentVersion"
+      a.subject_user_id AS "studentId", a.respondent_user_id AS "examinerId", c.consent_version AS "consentVersion",
+      c.id AS "consentId", a.id AS "assignmentId", e.id AS "executionId"
     FROM composite_assessment_attempts p
     ${completedReasoningReviewJoins}
     WHERE p.id = ${scope.attemptId} AND e.organization_id = ${scope.organizationId}
@@ -84,19 +88,37 @@ export async function readReasoningFinalAnchor(tx: Prisma.TransactionClient, sco
   return row ?? denyReview()
 }
 
-export async function loadReasoningReviewFinal(tx: Prisma.TransactionClient, scope: ReasoningReviewScope, lock = false) {
-  const anchor = await readReasoningFinalAnchor(tx, scope, { raw: true, lock })
-  if (!anchor.rawCipher) return conflictReview()
+export async function authorizeReasoningReviewSlot(
+  tx: Prisma.TransactionClient, scope: ReasoningReviewScope, anchor: Awaited<ReturnType<typeof readReasoningFinalAnchor>>,
+) {
   const publication = await loadCompositePublicationPlan(anchor.publicationHash, publicTemplatesForDatabase(tx))
   const slot = publication.slots.find(candidate => candidate.slotKey === scope.slotKey)
   if (slot?.unitType !== 'COGNITIVE' || publication.compositeId !== anchor.bundleId) return conflictReview()
-  const { engineVersion, scoringVersion, config, cognitiveAbilityBinding } = slot.sessionSnapshot
+  const { engineVersion, scoringVersion, cognitiveAbilityBinding } = slot.sessionSnapshot
   const parsedTask = reasoningReviewTaskSchema.safeParse(resolveControlledReasoningTask(slot.testType, engineVersion, scoringVersion))
   const binding = parseFrozenCognitiveAbilityBinding(cognitiveAbilityBinding)
   if (!parsedTask.success || !binding || binding.taskId !== parsedTask.data
     || binding.entryType !== 'SCHOOL' || binding.assessorMode !== 'EXAMINER'
-    || binding.consentVersion !== anchor.consentVersion) return conflictReview()
-  const task = parsedTask.data
+    || (!binding.schoolParticipation && binding.consentVersion !== anchor.consentVersion)) return conflictReview()
+  try {
+    const participation = {
+      plan: publication, subjectId: anchor.studentId, consentId: anchor.consentId,
+      schoolScope: { organizationId: scope.organizationId, assignmentId: anchor.assignmentId,
+        executionId: anchor.executionId, respondentId: anchor.examinerId },
+    }
+    await assertCognitiveAbilityEducationGuardianCurrent(tx, participation)
+  } catch (cause) {
+    if (cause instanceof CognitiveAbilityAdmissionError) return denyReview()
+    throw cause
+  }
+  return { slot, binding, task: parsedTask.data }
+}
+
+export async function loadReasoningReviewFinal(tx: Prisma.TransactionClient, scope: ReasoningReviewScope, lock = false) {
+  const anchor = await readReasoningFinalAnchor(tx, scope, { raw: true, lock })
+  if (!anchor.rawCipher) return conflictReview()
+  const { slot, binding, task } = await authorizeReasoningReviewSlot(tx, scope, anchor)
+  const { config } = slot.sessionSnapshot
   const material = loadControlledReasoningMaterial(task, config)
   const form = controlledReasoningForm(task, material, binding)
   const raw = decodeCompositeFinalRaw(anchor.rawCipher, anchor.rawHash)

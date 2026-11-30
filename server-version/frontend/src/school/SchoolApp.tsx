@@ -80,6 +80,7 @@ const SchoolGroupLongitudinal=deferredPage(async()=>({default:(await import('./S
 const SchoolParentRegistration=deferredPage(async()=>({default:(await import('./SchoolParentPortal')).SchoolParentRegistration}))
 const SchoolParentLinks=deferredPage(async()=>({default:(await import('./SchoolParentPortal')).SchoolParentLinks}))
 const SchoolParentTasks=deferredPage(async()=>({default:(await import('./SchoolParentTasks')).SchoolParentTasks}))
+const SchoolCognitiveParticipation=deferredPage(async()=>({default:(await import('./SchoolCognitiveParticipation')).SchoolCognitiveParticipation}))
 const SchoolPeerConsent=deferredPage(async()=>({default:(await import('./SchoolPeerConsent')).SchoolPeerConsent}))
 const SchoolStudentFeedback=deferredPage(async()=>({default:(await import('./SchoolReports')).SchoolStudentFeedback}))
 const SchoolStudentReportConsent=deferredPage(async()=>({default:(await import('./SchoolReports')).SchoolStudentReportConsent}))
@@ -614,6 +615,7 @@ function SchoolApplication(){
         {page==='account'&&schoolAdmin&&schoolId&&<SchoolMfaReset api={api} organizationId={schoolId}/>}
         {user.role==='STUDENT'?
           studentStatus==='APPROVED'?<>
+            {page==='tasks'&&<SchoolCognitiveParticipation key={'participation:'+user.id} api={api} role="STUDENT"/>}
             {page==='tasks'&&<SchoolStudentTasks key={user.id} api={api} activityId={activityId} onNavigate={(id,activity)=>navigateWorkspace(id,undefined,activity)}/>}
             {page==='feedback'&&<SchoolStudentFeedback api={api}/>}
             {page==='family'&&<SchoolParentLinks api={api} role="STUDENT" organizationId={schoolId}/>}
@@ -713,6 +715,7 @@ function SchoolApplication(){
         </>:<div>
           {page==='family'&&<SchoolParentLinks api={api} role="PARENT"/>}
           {page==='peer'&&<SchoolPeerConsent api={api} role="PARENT"/>}
+            {page==='tasks'&&<SchoolCognitiveParticipation key={'participation:'+user.id} api={api} role="GUARDIAN"/>}
           {page==='tasks'&&<SchoolParentTasks key={user.id} api={api}/>}
           {page==='parent-reports'&&campusParentReportEnabled&&<SchoolParentReports api={api}/>}
         </div>}

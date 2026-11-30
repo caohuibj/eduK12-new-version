@@ -14,7 +14,8 @@ import { ReportingError } from '../reporting/types'
 import { readCampusStudentStatus } from './admission.service'
 import { requireRecentSchoolMfa } from './mfa.middleware'
 import { listCampusProfessionalReports, readCampusProfessionalReport } from './professional-reports'
-import { readCampusCognitiveAbilityProfessionalReport, readCampusCognitiveAbilityParentReport } from '../cognitive-ability/report/school-report'
+import { cognitiveAbilityParentProductId, listCampusCognitiveAbilityProfessionalReports,
+  readCampusCognitiveAbilityProfessionalReport, readCampusCognitiveAbilityParentReport } from '../cognitive-ability/report/school-report'
 import { readCampusStudentFeedback } from './student-feedback'
 import { listCampusGroupReportCatalog, listCampusGroupReportSources, listCampusGroupReportTools, listCampusGroupReportHistory, generateCampusGroupReport, readCampusGroupReport, requireCampusGroupManager } from './group-reports'
 import {taskArtifactBefore} from '../reporting/task-artifact'
@@ -231,8 +232,17 @@ router.post('/reports/student/executions/:executionId/changes',mutationBudget,gu
 
 // Counselor's professional reports are separately authorized from parent
 // publication and do not become visible when a student report is shared.
-router.get('/reports/professional/organizations/:organizationId/artifacts', guarded(req =>
-  listCampusProfessionalReports(req.user!, id.parse(req.params.organizationId))))
+router.get('/reports/professional/organizations/:organizationId/artifacts', guarded(async req => {
+  const organizationId = id.parse(req.params.organizationId)
+  const artifacts = await listCampusProfessionalReports(req.user!, organizationId)
+  try {
+    const cognitiveAbility = await listCampusCognitiveAbilityProfessionalReports(req.user!, organizationId)
+    return { ...artifacts, cognitiveAbility }
+  } catch (error) {
+    if (error instanceof ReportingError && error.statusCode === 404) return artifacts
+    throw error
+  }
+}))
 router.get('/reports/professional/organizations/:organizationId/artifacts/:artifactId', guarded(req =>
   readCampusProfessionalReport(req.user!, id.parse(req.params.organizationId), id.parse(req.params.artifactId))))
 
@@ -263,9 +273,13 @@ router.get('/reports/parent/children', guarded(async req => {
   // never a SCHOOL parent reporting field or a legitimate identity mapping.
   return { ...data, list: data.list.map(({ childId, relationshipId }) => ({ childId, relationshipId,childLabel:byRelationship.get(relationshipId)??'孩子 · 关联 '+relationshipId.slice(-8) })) }
 }))
-router.get('/reports/parent/children/:childId/reports', guarded(req => {
+router.get('/reports/parent/children/:childId/reports', guarded(async req => {
   const q = pagination.parse(req.query)
-  return parentPortalService.reports(req.user!, id.parse(req.params.childId), q.page, q.pageSize)
+  const reports = await parentPortalService.reports(req.user!, id.parse(req.params.childId), q.page, q.pageSize, true)
+  return { ...reports, list: reports.list.map(({ publishedTool, ...report }) => {
+    const cognitiveAbilityProductId = cognitiveAbilityParentProductId(publishedTool)
+    return cognitiveAbilityProductId ? { ...report, cognitiveAbilityProductId } : report
+  }) }
 }))
 router.get('/reports/parent/children/:childId/reports/:artifactId', guarded(req =>
   parentPortalService.readReport(req.user!, id.parse(req.params.childId), id.parse(req.params.artifactId))))

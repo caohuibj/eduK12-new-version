@@ -10,6 +10,7 @@ type Queue = { mayAssign: boolean; hasMore: boolean; reviews: Summary[] }
 type Candidate = {
   itemId: string; taskId: Task; prompt: string; response: string; sourceArtifactHash: string; assigned: boolean; ratersRequired: 1 | 3
 }
+type CandidateRow = Pick<Candidate, 'itemId' | 'taskId' | 'assigned'>
 type Rater = { userId: string; username: string }
 type Redaction = { start: number; end: number }
 type Result = {
@@ -19,6 +20,11 @@ type Result = {
 const reviewerLabels = ['第一评分员', '第二评分员', '独立裁决员'] as const
 const path = (id: string) => base + '/' + encodeURIComponent(id)
 const failure = (cause: unknown) => cause instanceof Error ? cause.message : '言语测验复核暂不可用。'
+function invalidReviewAccess(cause: unknown) {
+  if (typeof cause !== 'object' || cause === null) return false
+  const { status, code } = cause as { status?: number; code?: string }
+  return status === 401 || status === 403 || code === 'REASONING_REVIEW_INACTIVE'
+}
 const query = (record: Record<string, string>) => '?' + new URLSearchParams(record).toString()
 
 function renderedRedaction(value: string, redactions: Redaction[]) {
@@ -37,7 +43,7 @@ function ReasoningAssignments({ api, organizationId }: { api: SchoolApi; organiz
   const [attemptId, setAttemptId] = useState('')
   const [slotKey, setSlotKey] = useState('')
   const [lookup, setLookup] = useState<{ attemptId: string; slotKey: string } | null>(null)
-  const [candidates, setCandidates] = useState<Candidate[] | null>(null)
+  const [candidates, setCandidates] = useState<CandidateRow[] | null>(null)
   const [item, setItem] = useState<Candidate | null>(null)
   const [chosen, setChosen] = useState<string[]>([])
   const [redactions, setRedactions] = useState<Redaction[]>([])
@@ -75,11 +81,19 @@ function ReasoningAssignments({ api, organizationId }: { api: SchoolApi; organiz
     setCandidates(null)
     setLookup(null)
     await perform(async () => {
-      const items = await api<Candidate[]>(base + '/candidates/' + encodeURIComponent(next.attemptId)
+      const items = await api<CandidateRow[]>(base + '/candidates/' + encodeURIComponent(next.attemptId)
         + query({ organizationId, slotKey: next.slotKey }))
       setLookup(next)
       setCandidates(items)
     })
+  }
+  function fetchCandidate(candidate: CandidateRow) {
+    if (!lookup || candidate.assigned) return
+    setCandidate(null)
+    void perform(async () => setCandidate(await api<Candidate>(
+      base + '/candidates/' + encodeURIComponent(lookup.attemptId) + '/' + encodeURIComponent(candidate.itemId)
+        + query({ organizationId, slotKey: lookup.slotKey }),
+    )))
   }
   function markSelection() {
     if (!originalText.current) return
@@ -111,8 +125,13 @@ function ReasoningAssignments({ api, organizationId }: { api: SchoolApi; organiz
     const deidentified = new FormData(event.currentTarget).get('verifiedRedaction') === 'on'
     if (!deidentified) return
     await perform(async () => {
-      await api(base, 'POST', { ...lookup, organizationId, itemId: item.itemId,
-        sourceArtifactHash: item.sourceArtifactHash, raters: chosen, deidentified, redactions })
+      try {
+        await api(base, 'POST', { ...lookup, organizationId, itemId: item.itemId,
+          sourceArtifactHash: item.sourceArtifactHash, raters: chosen, deidentified, redactions })
+      } catch (cause) {
+        if (invalidReviewAccess(cause)) setCandidate(null)
+        throw cause
+      }
       setCandidates(rows => rows?.map(row => row.itemId === item.itemId ? { ...row, assigned: true } : row) ?? null)
       setCandidate(null)
       setNotice('已分配并锁定盲评材料。')
@@ -129,7 +148,7 @@ function ReasoningAssignments({ api, organizationId }: { api: SchoolApi; organiz
     </form>
     {candidates?.length === 0 && <p>此环节没有需要人工评分的作答。</p>}
     {!!candidates?.length && <ul>{candidates.map((candidate, index) => <li key={candidate.itemId}>
-      <button type="button" disabled={busy || candidate.assigned} onClick={() => setCandidate(candidate)}>
+      <button type="button" disabled={busy || candidate.assigned} onClick={() => fetchCandidate(candidate)}>
         {taskLabels[candidate.taskId]}第 {index + 1} 题{candidate.assigned ? ' · 已分配' : ''}
       </button>
     </li>)}</ul>}
@@ -198,7 +217,16 @@ function ReasoningWorkbench({ api, organizationId }: { api: SchoolApi; organizat
     const points = new FormData(event.currentTarget).get('points')
     if (points !== '0' && points !== '1' && points !== '2') return
     await perform(async () => {
-      await api(path(view.id), 'PUT', { points: Number(points), artifactDigest: view.artifactDigest, rubricVersion: view.rubricVersion })
+      try {
+        await api(path(view.id), 'PUT', { points: Number(points), artifactDigest: view.artifactDigest, rubricVersion: view.rubricVersion })
+      } catch (cause) {
+        if (invalidReviewAccess(cause)) {
+          setView(null)
+          setQueue(null)
+          setPage(1)
+        }
+        throw cause
+      }
       setView({ ...view, submitted: true })
       setQueue(current => current ? { ...current, reviews: current.reviews.map(row => row.id === view.id ? { ...row, submitted: true } : row) } : null)
       setMessage('评分已锁定。')

@@ -14,7 +14,7 @@ const state = vi.hoisted(() => ({
   publisher: { list: vi.fn(), templates: vi.fn(), preview: vi.fn(), publish: vi.fn() },
   studentStatus: vi.fn(),
   participant: { list: vi.fn(), read: vi.fn() },
-  professional: { list: vi.fn(), read: vi.fn() },
+  professional: { list: vi.fn(), read: vi.fn(), cognitiveAbility: vi.fn() },
   respondentSummary: vi.fn(),
   group: {catalog:vi.fn(),sources:vi.fn(),tools:vi.fn(),history:vi.fn(),generate:vi.fn(),read:vi.fn()},
   protectedStudio: {catalog:vi.fn(),generate:vi.fn()},
@@ -60,6 +60,10 @@ vi.mock('../../modules/campus/protected-report-studio',()=>({
 vi.mock('../../modules/campus/professional-reports', () => ({
   listCampusProfessionalReports: state.professional.list,
   readCampusProfessionalReport: state.professional.read,
+}))
+vi.mock('../../modules/cognitive-ability/report/school-report', async importOriginal => ({
+  ...await importOriginal<typeof import('../../modules/cognitive-ability/report/school-report')>(),
+  listCampusCognitiveAbilityProfessionalReports: state.professional.cognitiveAbility,
 }))
 vi.mock('../../middleware/auth', () => ({
   authenticateSchool: (req: any, res: any, next: any) => {
@@ -150,6 +154,7 @@ describe('Huischool governed report HTTP surface', () => {
     state.participant.list.mockResolvedValue({ list: [] })
     state.participant.read.mockResolvedValue({ metrics: {} })
     state.professional.list.mockResolvedValue({ list: [] })
+    state.professional.cognitiveAbility.mockResolvedValue({ list: [], hasMore: false })
     state.professional.read.mockResolvedValue({ projection:{kind:'PROTECTED_FEEDBACK',state:'suppressed'} })
     state.respondentSummary.mockResolvedValue({ schemaVersion:1, mode:'COMPLETION_ONLY', state:'COMPLETED' })
     state.group.catalog.mockResolvedValue({specs:[],sources:[],truncated:false})
@@ -281,6 +286,31 @@ describe('Huischool governed report HTTP surface', () => {
     expect(response.status).toBe(400)
     expect(state.parent.acceptReportConsent).not.toHaveBeenCalled()
   })
+  it('marks only current authoritative cognitive School parent publications', async () => {
+    state.parent.reports.mockResolvedValue({ list: [
+      { id: ARTIFACT, title: '获准认知任务反馈', publishedTool: {family:'BUNDLE',key:'ENMR',version:'1.0.0'} },
+      { id: LINK, title: '其他报告', publishedTool: {family:'SCALE',key:'ENMR',version:'1.0.0'} },
+      { id: CHILD, title: '历史获准反馈' },
+    ] })
+    const response = await request('/reports/parent/children/'+CHILD+'/reports')
+    expect(response.status).toBe(200)
+    expect((await response.json()).data.list).toEqual([
+      { id: ARTIFACT, title: '获准认知任务反馈', cognitiveAbilityProductId: 'ENMR' },
+      { id: LINK, title: '其他报告' }, { id: CHILD, title: '历史获准反馈' },
+    ])
+    expect(state.parent.reports).toHaveBeenCalledWith(expect.objectContaining({role:'PARENT'}), CHILD, 1, 20, true)
+  })
+
+  it('lists discoverable professional cognitive executions through the scoped school index', async () => {
+    const cognitiveAbility = { list: [{executionId:ARTIFACT,subjectAlias:'林-AB12CD34EF56',productId:'ECAB'}], hasMore: false }
+    state.professional.cognitiveAbility.mockResolvedValue(cognitiveAbility)
+    const response = await request('/reports/professional/organizations/'+CHILD+'/artifacts','GET',undefined,{'x-school-role':'TEACHER'})
+    expect(response.status).toBe(200)
+    expect((await response.json()).data).toEqual({ list: [], cognitiveAbility })
+    expect(state.professional.cognitiveAbility).toHaveBeenCalledWith(expect.objectContaining({accountDomain:'SCHOOL',role:'TEACHER'}), CHILD)
+    expect(response.headers.get('cache-control')).toBe('no-store')
+  })
+
   it('requires the live counselor relationship on every professional detail read', async () => {
     state.professional.read.mockRejectedValue(new ParentPortalError('CAMPUS_REPORT_NOT_FOUND',404))
     const response = await request('/reports/professional/organizations/'+CHILD+'/artifacts/'+ARTIFACT,'GET',undefined,{'x-school-role':'TEACHER'})

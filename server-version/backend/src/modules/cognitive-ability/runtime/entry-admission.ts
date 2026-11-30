@@ -16,7 +16,7 @@ import {
   cognitiveAbilityPermissionDigest,
   type CognitiveAbilityAdmissionEvidence,
 } from '../contract/admission'
-import { freezeCognitiveAbilityBinding, type CognitiveAbilityBinding, type FrozenCognitiveAbilityBinding } from '../contract/freeze'
+import { freezeCognitiveAbilityBinding, type CognitiveAbilityBinding, type CognitiveAbilityGuardianConsent, type CognitiveAbilitySchoolParticipation, type FrozenCognitiveAbilityBinding } from '../contract/freeze'
 import { cognitiveAbilityTeacherConsentPolicy, cognitiveAbilityTeacherConsentVersion } from '../contract/teacher-consent'
 import { compileCognitiveAbilityRightsApproval } from '../contract/rights'
 import {
@@ -30,6 +30,11 @@ import {
   loadControlledMatrixMaterial,
   resolveControlledMatrixTask,
 } from './matrix-material'
+import {
+  lockCognitiveAbilityConsentLineage, readCognitiveAbilityGuardianConsent, readCognitiveAbilitySchoolParticipationProof,
+  type CognitiveAbilitySchoolScope,
+} from './entry-admission-guardian'
+import { readCognitiveAbilitySchoolExaminerGrant } from './entry-admission-roles'
 import { readCognitiveAbilityEducationGrant } from './entry-admission-grants'
 import {
   isVerifiedCognitiveAbilityEducationReview,
@@ -92,21 +97,19 @@ export async function readCognitiveAbilityEducationConsent(
 ): Promise<NonNullable<CognitiveAbilityAdmissionEvidence['consent']>> {
   if (!isVerifiedCognitiveAbilityEducationReview(review) || !identity.consentId) return noConsent()
   const { payload } = review
-  if (identity.assignmentRef !== payload.assignmentId || identity.subjectUserId !== payload.subjectId
+  if (payload.entryType !== 'TEACHER' || identity.assignmentRef !== payload.assignmentId || identity.subjectUserId !== payload.subjectId
     || identity.respondentUserId !== payload.subjectId) return noConsent()
   const repository = createSqlRelationalAssignmentRepository(tx)
   const assignment = await repository.findById(identity.assignmentRef)
   if (!assignment || assignment.policyDomain !== 'ORGANIZATION_RUN' || !assignment.consentId
     || assignment.subjectUserId !== payload.subjectId || assignment.respondentUserId !== payload.subjectId
     || assignment.relationshipKind !== 'SELF' || assignment.perspective !== 'SELF_REPORT'
-    || (payload.entryType === 'TEACHER' && (assignment.visibilityPolicyKey !== cognitiveAbilityTeacherConsentPolicy
-      || payload.consent.version !== cognitiveAbilityTeacherConsentVersion))
+    || assignment.visibilityPolicyKey !== cognitiveAbilityTeacherConsentPolicy
+    || payload.consent.version !== cognitiveAbilityTeacherConsentVersion
     || !['OPEN', 'STARTED'].includes(assignment.status) || assignment.revokedAt) return noConsent()
 
-  const ids = [assignment.consentId, identity.consentId, ...(payload.consent.guardianConsentId ? [payload.consent.guardianConsentId] : [])]
-  await tx.$queryRaw`SELECT id FROM assessment_attempt_consents
-    WHERE id=ANY(${ids}::text[]) OR id IN (SELECT prior_consent_id FROM assessment_attempt_consents WHERE id=ANY(${ids}::text[]))
-    ORDER BY id FOR SHARE`
+  const ids = [assignment.consentId, identity.consentId]
+  await lockCognitiveAbilityConsentLineage(tx, ids)
   const accepted = await repository.resolveAcceptedConsent(assignment).catch(cause => {
     if (cause instanceof RelationalAssessmentError) return noConsent()
     throw cause
@@ -118,24 +121,46 @@ export async function readCognitiveAbilityEducationConsent(
   if (!self || self.respondentType !== 'SELF' || self.consentVersion !== payload.consent.version || self.consentHash !== payload.consent.hash
     || !self.acceptedAt || self.acceptedAt > now || self.revokedAt || self.supersedingConsent) return noConsent()
 
-  if (payload.consent.guardianConsentId) {
-    const guardian = await tx.assessmentAttemptConsent.findUnique({ where: { id: payload.consent.guardianConsentId },
+  return { version: self.consentVersion, hash: self.consentHash, guardianHash: null }
+}
+
+async function readSchoolConsent(
+  tx: Prisma.TransactionClient,
+  admitted: CognitiveAbilityEducationReview,
+  identity: RelationalStart,
+  scope: CognitiveAbilitySchoolScope,
+  examinerGrantHash: string | null,
+  now: Date,
+) {
+  const { payload: { consent, examinerId, subjectId } } = admitted
+  if (!consent.assentConsentId || subjectId !== identity.subjectUserId) return noConsent()
+  if (examinerId) {
+    if (!examinerGrantHash || examinerId !== identity.respondentUserId || !identity.consentId || !consent.observerConsentHash) return noConsent()
+    await lockCognitiveAbilityConsentLineage(tx, [identity.consentId])
+    const observer = await tx.assessmentAttemptConsent.findUnique({ where: { id: identity.consentId },
       include: { priorConsent: { select: { revokedAt: true } }, supersedingConsent: { select: { id: true } } },
     })
-    if (!guardian || guardian.respondentType !== 'PARENT' || !guardian.respondentUserId
-      || guardian.subjectUserId !== payload.subjectId || guardian.respondentUserId === payload.subjectId
-      || guardian.purpose !== self.purpose || guardian.visibilityScope !== self.visibilityScope
-      || guardian.consentVersion !== self.consentVersion || guardian.consentHash !== payload.consent.guardianHash
-      || !guardian.acceptedAt || guardian.acceptedAt > now || guardian.revokedAt || guardian.priorConsent?.revokedAt || guardian.supersedingConsent) return noConsent()
-    const [current] = await tx.$queryRaw<Array<{ id: string }>>`SELECT p.id FROM parent_student_relationships p
-      JOIN users guardian ON guardian.id=p.parent_user_id
-      WHERE p.parent_user_id=${guardian.respondentUserId} AND p.student_user_id=${payload.subjectId}
-      AND p.status='ACTIVE' AND p.approved_at<=${now} AND p.revoked_at IS NULL
-      AND guardian.role='PARENT' AND guardian.account_domain='SCHOOL' AND guardian.is_active AND NOT guardian.is_frozen
-      AND (guardian.expires_at IS NULL OR guardian.expires_at>${now}) ORDER BY p.id LIMIT 1 FOR SHARE OF p,guardian`
-    if (!current) return noConsent()
+    // The native Run already resolved the assignment's accepted observer
+    // lineage. The signed review must also name its exact accepted hash.
+    if (!observer || observer.subjectUserId !== subjectId || observer.respondentUserId !== examinerId || observer.respondentType !== 'TEACHER'
+      || observer.consentHash !== consent.observerConsentHash || observer.visibilityScope !== 'PRIVATE_RESPONDENT'
+      || observer.consentVersion !== 'organization-run-observer-v1' || !observer.priorConsentId || !observer.acceptedAt
+      || observer.acceptedAt > now || observer.revokedAt || observer.priorConsent?.revokedAt || observer.supersedingConsent) return noConsent()
   }
-  return { version: self.consentVersion, hash: self.consentHash, guardianHash: payload.consent.guardianHash }
+  const schoolParticipation: CognitiveAbilitySchoolParticipation = {
+    consentId: consent.assentConsentId, consentHash: consent.hash, examinerGrantHash,
+  }
+  await lockCognitiveAbilityConsentLineage(tx, [consent.assentConsentId, ...(consent.guardianConsentId ? [consent.guardianConsentId] : [])])
+  const self = await readCognitiveAbilitySchoolParticipationProof(tx, { ...schoolParticipation, subjectId, scope, now, role: 'SELF' })
+  let guardianConsent: CognitiveAbilityGuardianConsent | undefined
+  if (consent.guardianConsentId && consent.guardianHash) {
+    const parental = { consentId: consent.guardianConsentId, consentHash: consent.guardianHash, subjectId, now }
+    const accepted = await readCognitiveAbilitySchoolParticipationProof(tx, { ...parental, scope, role: 'PARENT' })
+    if (!accepted.relationshipId) return noConsent()
+    guardianConsent = await readCognitiveAbilityGuardianConsent(tx, { ...parental, self, relationshipId: accepted.relationshipId })
+  }
+  return { consent: { version: self.consentVersion, hash: consent.hash, guardianHash: consent.guardianHash },
+    schoolParticipation, guardianConsent }
 }
 
 /** The ordinary School/Teacher START has already authenticated and admitted an
@@ -153,8 +178,8 @@ export async function admitCognitiveAbilityEducationPlan(tx: Prisma.TransactionC
 }): Promise<CompositePublicationPlanV1> {
   const { plan, recipientId, educationStart, identity, assignments, now } = input
   const cognitive = plan.slots.filter((slot): slot is CompositePublicationCognitiveSlot => slot.unitType === 'COGNITIVE')
-  if (!cognitive.some(slot => controlledTask(slot) || slot.sessionSnapshot.cognitiveAbilityBinding)) return plan
-  if (!educationStart || !identity || identity.subjectUserId !== identity.respondentUserId || !recipientId
+  if (!cognitive.some(slot => /^(ecab|enmr)_/.test(slot.testType) || slot.sessionSnapshot.cognitiveAbilityBinding)) return plan
+  if (!educationStart || !identity || !recipientId
     || plan.slots.some(slot => slot.unitType !== 'COGNITIVE') || plan.flowDefinition != null) return unavailable()
 
   const context = { tx, compositeId: plan.compositeId, assignmentRef: identity.assignmentRef,
@@ -162,24 +187,34 @@ export async function admitCognitiveAbilityEducationPlan(tx: Prisma.TransactionC
   }
   const entryType = readVerifiedEducationStart(educationStart, context)
   const composition = readVerifiedCompositionStart(educationStart, context)
-  const expectedVariant = entryType === 'TEACHER' ? 'TEACHER:SELF' : 'STUDENT:SELF'
+  const differentRespondent = identity.subjectUserId !== identity.respondentUserId
+  if (entryType === 'TEACHER' && differentRespondent) return unavailable()
+  const assessorMode = differentRespondent ? 'EXAMINER' : 'SELF'
+  const expectedVariant = entryType === 'TEACHER' ? 'TEACHER:SELF' : differentRespondent ? 'STUDENT:TEACHER_REPORT' : 'STUDENT:SELF'
   const origin = composition?.binding.origin
   if (!origin || origin.entry !== entryType || origin.variantKey !== expectedVariant || origin.ownerUserId !== recipientId) return unavailable()
 
-  const envelopes = await tx.$queryRaw<Array<{ organizationId: string }>>`SELECT e.organization_id AS "organizationId"
+  const envelopes = await tx.$queryRaw<Array<{ organizationId: string; executionId: string }>>`SELECT e.organization_id AS "organizationId", e.id AS "executionId"
     FROM assessment_run_executions e JOIN assessment_runs r ON r.id=e.run_id AND r.organization_id=e.organization_id
     WHERE e.relational_assignment_id=${identity.assignmentRef} AND r.status='PUBLISHED'
       AND e.status IN ('ASSIGNED','STARTED') FOR SHARE OF r,e`
   if (envelopes.length !== 1 || envelopes[0].organizationId !== origin.organizationId) return unavailable()
   const scope = { entryType, organizationId: envelopes[0].organizationId, recipientId, compositeId: plan.compositeId,
     assignmentId: identity.assignmentRef, subjectId: identity.subjectUserId,
+    ...(differentRespondent ? { examinerId: identity.respondentUserId } : {}),
   }
   const admitted = await loadCognitiveAbilityEducationReview(scope, now)
   if (!admitted) return unavailable()
   const review = admitted.payload
   if (review.selection.variant === 'high_range' && review.purpose !== 'CONTROLLED_RESEARCH') return unavailable()
   if (review.slots.length !== cognitive.length || !cognitive.every(slot => controlledTask(slot))) return unavailable()
-  const consent = await readCognitiveAbilityEducationConsent(tx, admitted, identity, now)
+  const examinerGrantHash = scope.examinerId ? await readCognitiveAbilitySchoolExaminerGrant(tx, { organizationId: scope.organizationId, assignmentId: scope.assignmentId, subjectId: scope.subjectId, examinerId: scope.examinerId }) : null
+  if (assessorMode === 'EXAMINER' && !examinerGrantHash) return unavailable()
+  const authority = entryType === 'SCHOOL'
+    ? await readSchoolConsent(tx, admitted, identity, { organizationId: scope.organizationId, executionId: envelopes[0].executionId,
+      assignmentId: scope.assignmentId, respondentId: identity.respondentUserId }, examinerGrantHash, now)
+    : { consent: await readCognitiveAbilityEducationConsent(tx, admitted, identity, now), schoolParticipation: undefined, guardianConsent: undefined }
+  const { consent, schoolParticipation, guardianConsent } = authority
 
   const resolveSlot = async (slotKey: string): Promise<CognitiveAbilityPublicationSource | null> => {
     const release = review.slots.find(entry => entry.slotKey === slotKey)
@@ -212,13 +247,16 @@ export async function admitCognitiveAbilityEducationPlan(tx: Prisma.TransactionC
       rightsVersion: rights.rightsVersion, calibrationVersion: null, normVersion: null, compositeVersion: null,
       reportVersion: { key: native.testType, version: native.reportDefinitionVersion, sha256: native.reportHash },
       practiceItemIds: release.practiceItemIds, itemIds: release.itemIds, permutation: release.permutation,
-      optionsPermutation: release.optionsPermutation, assessorMode: 'SELF', deviceMode: review.deviceMode, locale: review.locale,
-      consentVersion: consent.version, permissionHash: selectedBinding.bindingHash,
+      optionsPermutation: release.optionsPermutation, assessorMode, deviceMode: review.deviceMode, locale: review.locale,
+      consentVersion: consent.version, ...(guardianConsent ? { guardianConsent } : {}),
+      ...(schoolParticipation ? { schoolParticipation } : {}),
+      ...(release.letterLiteracyEvidenceSha256 ? { letterLiteracyEvidenceSha256: release.letterLiteracyEvidenceSha256 } : {}),
+      permissionHash: selectedBinding.bindingHash,
     }
     const admission: CognitiveAbilityAdmissionEvidence = {
       sourceStatus: 'PUBLISHED', entryType, assignedConfigIdentity: binding.assignedConfigIdentity,
       protocolVersion: binding.protocolVersion, entryPolicy: policy, grantHash: selectedBinding.bindingHash,
-      consent, examinerGrantHash: null, reviewedReleaseHash: admitted.reviewHash, rights, allowedDeviceModes: [review.deviceMode], allowedAssessorModes: ['SELF'],
+      consent, examinerGrantHash, reviewedReleaseHash: admitted.reviewHash, rights, allowedDeviceModes: [review.deviceMode], allowedAssessorModes: [assessorMode],
     }
     binding.permissionHash = cognitiveAbilityPermissionDigest(binding, review.purpose, admission)
     const compiledRuntime = artifact.execution.compiledRuntime

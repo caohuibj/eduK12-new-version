@@ -10,12 +10,14 @@ import {
   assignReasoningReview, deriveReasoningReviewOutcome, listReasoningReviewCandidates, listReasoningReviewQueue,
   readReasoningReview, readReasoningReviewOutcome, submitReasoningRating,
 } from '../../modules/cognitive-ability/reasoning/review.service'
-import { loadReasoningReviewFinal, readReasoningFinalAnchor } from '../../modules/cognitive-ability/reasoning/review-source'
+import { authorizeReasoningReviewSlot, denyReview, loadReasoningReviewFinal, readReasoningFinalAnchor } from '../../modules/cognitive-ability/reasoning/review-source'
+import { resolveEducationProductMemberScope } from '../../modules/organization/educationProductAccess'
 
 vi.mock('../../modules/cognitive-ability/reasoning/review-source', async importOriginal => ({
   ...await importOriginal<typeof import('../../modules/cognitive-ability/reasoning/review-source')>(),
   loadReasoningReviewFinal: vi.fn(),
   readReasoningFinalAnchor: vi.fn(),
+  authorizeReasoningReviewSlot: vi.fn(),
 }))
 
 vi.mock('../../modules/organization/educationProductAccess', async importOriginal => ({
@@ -41,6 +43,7 @@ const factItem = validateReasoningItem({
 const anchor = {
   epoch: 1, publicationHash: h('publication'), seedEnvelope: 'fixture', bundleId: 'bundle',
   rawHash: h('immutable final'), rawCipher: 'fixture', studentId: 'student', examinerId: 'examiner', consentVersion: 'synthetic-consent',
+  consentId: 'observer-consent', assignmentId: 'fixture-assignment', executionId: 'fixture-execution',
 }
 const bindingHash = h('binding')
 
@@ -63,6 +66,9 @@ function makeSource(item: typeof verbalItem | typeof factItem, text: string) {
     anchor, binding: { bindingHash }, task: item.taskId, material, transcript, candidates: [{ item, ...bound }],
   } as Awaited<ReturnType<typeof loadReasoningReviewFinal>>)
   vi.mocked(readReasoningFinalAnchor).mockResolvedValue(anchor)
+  vi.mocked(authorizeReasoningReviewSlot).mockResolvedValue(
+    { binding: { bindingHash } } as Awaited<ReturnType<typeof authorizeReasoningReviewSlot>>,
+  )
   return bound
 }
 
@@ -120,7 +126,18 @@ describe('school ECAB independent rating lifecycle', () => {
       await expect(assignReasoningReview(tx, 'manager', { ...input, organizationId: 'school-b' })).rejects.toMatchObject({ code: 'REASONING_REVIEW_DENIED' })
       await expect(assignReasoningReview(tx, 'manager', { ...input, raters: ['one', 'examiner', 'three'] })).rejects.toMatchObject({ code: 'REASONING_REVIEW_CONFLICT' })
       await expect(assignReasoningReview(tx, 'manager', { ...input, raters: ['one', 'one', 'three'] })).rejects.toMatchObject({ code: 'REASONING_REVIEW_CONFLICT' })
+      const candidates = await listReasoningReviewCandidates(tx, 'manager', scope)
+      expect(candidates).toEqual([{ itemId: verbalItem.itemId, taskId: 'T01', assigned: false }])
       const { reviewId } = await assignReasoningReview(tx, 'manager', input)
+      const withdrawnConsent = () => vi.mocked(authorizeReasoningReviewSlot).mockImplementationOnce(async () => denyReview())
+      withdrawnConsent()
+      await expect(listReasoningReviewQueue(tx, 'one', scope.organizationId, 1)).resolves.toMatchObject({ reviews: [] })
+      withdrawnConsent()
+      await expect(readReasoningReview(tx, 'one', reviewId)).rejects.toMatchObject({ code: 'REASONING_REVIEW_DENIED' })
+      withdrawnConsent()
+      await expect(submitReasoningRating(tx, 'one', reviewId, {
+        artifactDigest: h('irrelevant-artifact'), rubricVersion: rubric.rubricVersion, points: 2,
+      })).rejects.toMatchObject({ code: 'REASONING_REVIEW_DENIED' })
       await expect(assignReasoningReview(tx, 'manager', input)).resolves.toEqual({ reviewId, replayed: true })
       await expect(assignReasoningReview(tx, 'manager', { ...input, redactions: [] })).rejects.toMatchObject({ code: 'REASONING_REVIEW_CONFLICT' })
       const encrypted = reviews.get(reviewId)!.artifactCipher as string
@@ -129,6 +146,14 @@ describe('school ECAB independent rating lifecycle', () => {
       await expect(readReasoningReview(tx, 'intruder', reviewId)).rejects.toMatchObject({ code: 'REASONING_REVIEW_DENIED' })
       await expect(readReasoningReview(tx, 'three', reviewId)).rejects.toMatchObject({ code: 'REASONING_REVIEW_INACTIVE' })
       const first = await readReasoningReview(tx, 'one', reviewId)
+      expect(readReasoningFinalAnchor).toHaveBeenLastCalledWith(tx, expect.objectContaining({ attemptId: scope.attemptId }),
+        { raw: false, lock: true })
+      vi.mocked(readReasoningFinalAnchor).mockImplementationOnce(async () => {
+        // Assignment authority was checked first, then the membership changed while obtaining the consent lock.
+        vi.mocked(resolveEducationProductMemberScope).mockResolvedValueOnce(null)
+        return anchor
+      })
+      await expect(readReasoningReview(tx, 'one', reviewId)).rejects.toMatchObject({ code: 'REASONING_REVIEW_DENIED' })
       expect(first).toEqual({
         id: reviewId, taskId: 'T01', kind: 'RATING', submitted: false, artifactDigest: expect.any(String),
         anchors: rubric.anchors, rubricVersion: rubric.rubricVersion, prompt: verbalItem.prompt,

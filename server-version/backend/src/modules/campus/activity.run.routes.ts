@@ -18,6 +18,11 @@ import {
 } from './activity.runs'
 import { prisma } from '../../config/database'
 import {listEducationAssessmentResources} from '../education-tools/assessment-resource.catalog'
+import { cognitiveAbilitySchoolConsentVersion } from '../cognitive-ability/contract/school-consent'
+import { readCognitiveAbilitySchoolParticipation, recordCognitiveAbilitySchoolParticipation } from '../cognitive-ability/runtime/entry-admission-school-consent'
+import { RunStartAdmissionError } from '../assessment-run/startAdmission'
+import { RunStartClaimError } from '../assessment-run/startClaim'
+
 
 const router=Router()
 router.use((_req,res,next)=>{res.setHeader('Cache-Control','no-store');next()})
@@ -30,6 +35,9 @@ const wrap=(fn:(req:any,res:any)=>Promise<any>)=>asyncHandler(async(req,res)=>{
   catch(err){
     if(err instanceof CampusActivityError)return res.status(err.statusCode).json({
       code:err.code,message:'测评尚未获得学校活动授权',data:null,
+    })
+    if(err instanceof RunStartAdmissionError||err instanceof RunStartClaimError)return res.status(err.statusCode).json({
+      code:err.code,message:'测评参与权限不可用',data:null,
     })
     if(err instanceof ZodError)return res.status(400).json({
       code:'CAMPUS_RUN_INPUT_INVALID',message:'测评请求格式不正确',data:null,
@@ -194,6 +202,18 @@ async function currentSchoolExecution(req:import('express').Request,res:import('
     next()
   }catch(err){next(err)}
 }
+router.get('/cognitive-ability/participation',authenticateSchool,wrap(async(req,res)=>{
+  const {after}=z.object({after:uuid.optional()}).strict().parse(req.query)
+  res.setHeader('Cache-Control','private, no-store')
+  return success(res,await prisma.$transaction(tx=>readCognitiveAbilitySchoolParticipation(tx,req.user!,after)))
+}))
+router.post('/organizations/:organizationId/activities/:courseId/runs/:runId/executions/:executionId/cognitive-ability/participation',
+  authenticateSchool,wrap(async(req,res)=>{
+    const scope=execPath.parse(req.params)
+    const choice=z.object({action:z.enum(['ACCEPT','DECLINE','WITHDRAW']),consentVersion:z.literal(cognitiveAbilitySchoolConsentVersion)}).strict().parse(req.body)
+    return success(res,await prisma.$transaction(tx=>recordCognitiveAbilitySchoolParticipation(tx,{...scope,...choice,actor:req.user!})))
+  })
+)
 router.post('/organizations/:organizationId/activities/:courseId/runs/:runId/executions/:executionId/consent/accept',
   authenticateSchool,currentSchoolExecution,wrap(async(req,res)=>
     assessmentRunController.acceptConsent(req,res)))

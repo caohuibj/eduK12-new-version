@@ -1,6 +1,7 @@
 import { generateKeyPairSync, sign } from 'node:crypto'
 import type { Prisma } from '@prisma/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { cognitiveAbilitySchoolConsentVersion } from '../../modules/cognitive-ability/contract/school-consent'
 import { cognitiveAbilityTeacherConsentVersion } from '../../modules/cognitive-ability/contract/teacher-consent'
 import { canonicalHash } from '../../modules/assessment-runtime/canonical'
 import type { CompositePublicationPlanV1 } from '../../modules/assessment-runtime/composite-publication-plan'
@@ -86,6 +87,24 @@ describe('reviewed controlled course admission', () => {
     }
   })
 
+  it('binds School opt-in to the actual examiner and separate student record', () => {
+    const schoolScope = { ...scope, entryType: 'SCHOOL' as const, examinerId: id(44) }
+    const original = reviewedPayload()
+    const payload = { ...original, ...schoolScope, purpose: 'EDUCATIONAL_USE',
+      consent: { ...original.consent, version: cognitiveAbilitySchoolConsentVersion,
+        assentConsentId: id(45), observerConsentHash: hash('accepted observer'), guardianConsentId: null, guardianHash: null } }
+    const check = (value: unknown, expected = schoolScope) =>
+      verifyCognitiveAbilityEducationReview({ envelope: signFixture(value), scope: expected, key: reviewKeys.publicKey, now })
+    expect(check(payload)).not.toBeNull()
+    expect(check(payload, { ...schoolScope, examinerId: id(46) })).toBeNull()
+    const { observerConsentHash: _observer, ...withoutObserver } = payload.consent
+    const { assentConsentId: _assent, ...withoutAssent } = payload.consent
+    expect(check({ ...payload, consent: withoutObserver })).toBeNull()
+    expect(check({ ...payload, consent: withoutAssent })).toBeNull()
+    expect(check({ ...payload, purpose: 'CONTROLLED_RESEARCH' })).toBeNull()
+    expect(check({ ...payload, slots: payload.slots.map(slot => ({ ...slot, letterLiteracyEvidenceSha256: hash('unrelated') })) })).toBeNull()
+  })
+
   it('requires a configured reviewer and derives the current age from the verified month', async () => {
     vi.stubEnv('COGNITIVE_ABILITY_PRIVATE_REVIEW_DIR', '')
     vi.stubEnv('COGNITIVE_ABILITY_REVIEW_PUBLIC_KEY', '')
@@ -141,6 +160,10 @@ describe('reviewed controlled course admission', () => {
     const input = { identity: undefined, educationStart: undefined, assignments: new Map(), recipientId: scope.recipientId, now }
     await expect(admitCognitiveAbilityEducationPlan(tx, { ...input, plan: nonControlled })).resolves.toBe(nonControlled)
     await expect(admitCognitiveAbilityEducationPlan(tx, { ...input, plan: controlled })).rejects.toMatchObject({ code: 'ENTRY_UNAVAILABLE' })
+    const unsupported = { ...controlled, slots: [{ unitType: 'COGNITIVE', testType: 'enmr_choice',
+      sessionSnapshot: { engineVersion: '2.0.0', scoringVersion: '1.0.0' },
+    }] } as unknown as CompositePublicationPlanV1
+    await expect(admitCognitiveAbilityEducationPlan(tx, { ...input, plan: unsupported })).rejects.toMatchObject({ code: 'ENTRY_UNAVAILABLE' })
     expect(tx.$queryRaw).not.toHaveBeenCalled()
   })
 })

@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { z } from 'zod'
 import { canonicalHash, canonicalJsonBytes, retainImmutableCanonicalValue } from '../../assessment-runtime/canonical'
 import { cognitiveAbilityDigest, cognitiveAbilityVersionRefSchema } from '../contract/freeze'
+import { cognitiveAbilitySchoolConsentVersion } from '../contract/school-consent'
 import { cognitiveAbilityTeacherConsentVersion } from '../contract/teacher-consent'
 import { cognitiveAbilityAgeBandForMonths } from '../contract/manifest'
 import { cognitiveAbilityRightsEvidenceSchema, cognitiveAbilityRightsFileSchema } from '../contract/rights'
@@ -17,6 +18,7 @@ const abilityItem = z.object({
   itemId: id,
   slotKey: key,
   profileArtifactHash: cognitiveAbilityDigest,
+  letterLiteracyEvidenceSha256: cognitiveAbilityDigest.optional(),
   bankVersion: cognitiveAbilityVersionRefSchema,
   formVersion: cognitiveAbilityVersionRefSchema,
   rubricVersion: cognitiveAbilityVersionRefSchema.nullable(),
@@ -41,6 +43,7 @@ const review = z.object({
   compositeId: id,
   assignmentId: id,
   subjectId: id,
+  examinerId: id.optional(),
   selection: cognitiveAbilityPlanSelection,
   batteryVersion: cognitiveAbilityVersionRefSchema.shape.version,
   blueprintHash: cognitiveAbilityDigest,
@@ -50,11 +53,13 @@ const review = z.object({
   purpose: z.enum(['EDUCATIONAL_USE', 'CONTROLLED_RESEARCH']),
   ageMonths: z.number().int().safe().min(48),
   ageVerifiedMonth: z.string().regex(/^[0-9]{4}-(?:0[1-9]|1[0-2])$/),
-  deviceMode: z.enum(['DESKTOP', 'TABLET']),
+  deviceMode: z.enum(['DESKTOP', 'TABLET', 'PHYSICAL']),
   locale: z.string().regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,4}$/),
   consent: z.object({
     version: key,
     hash: cognitiveAbilityDigest,
+    assentConsentId: id.optional(),
+    observerConsentHash: cognitiveAbilityDigest.optional(),
     guardianConsentId: id.nullable(),
     guardianHash: cognitiveAbilityDigest.nullable(),
   }).strict(),
@@ -68,7 +73,7 @@ const outer = z.object({
 
 type Payload = z.infer<typeof review>
 export type CognitiveAbilityEducationReview = Readonly<{ payload: Readonly<Payload>; ageMonthsAtStart: number; reviewHash: string }>
-export type CognitiveAbilityEducationReviewScope = Pick<Payload, 'entryType' | 'organizationId' | 'recipientId' | 'compositeId' | 'assignmentId' | 'subjectId'>
+export type CognitiveAbilityEducationReviewScope = Pick<Payload, 'entryType' | 'organizationId' | 'recipientId' | 'compositeId' | 'assignmentId' | 'subjectId' | 'examinerId'>
 const verified = new WeakSet<object>()
 const maxBytes = 512 * 1024
 
@@ -101,19 +106,24 @@ export function verifyCognitiveAbilityEducationReview(input: {
   const ageMonthsAtStart = payload.ageMonths + elapsedMonths
   if (scope.entryType !== payload.entryType || scope.organizationId !== payload.organizationId
     || scope.recipientId !== payload.recipientId || scope.compositeId !== payload.compositeId
-    || scope.assignmentId !== payload.assignmentId || scope.subjectId !== payload.subjectId
+    || scope.assignmentId !== payload.assignmentId || scope.subjectId !== payload.subjectId || scope.examinerId !== payload.examinerId
     || Date.parse(payload.reviewFrom) > now.getTime() || Date.parse(payload.reviewUntil) <= now.getTime()
     || elapsedMonths < 0 || cognitiveAbilityAgeBandForMonths(ageMonthsAtStart) !== payload.selection.ageBand
     || Boolean(payload.consent.guardianConsentId) !== Boolean(payload.consent.guardianHash)) return null
   const minor = ageMonthsAtStart < 216
-  if ((payload.entryType === 'TEACHER' && (minor || payload.consent.version !== cognitiveAbilityTeacherConsentVersion))
-    || minor !== Boolean(payload.consent.guardianConsentId)) return null
+  const { examinerId, consent, entryType, deviceMode, purpose } = payload
+  if ((entryType === 'TEACHER' && (minor || consent.version !== cognitiveAbilityTeacherConsentVersion || consent.assentConsentId || examinerId))
+    || (entryType === 'SCHOOL' && (consent.version !== cognitiveAbilitySchoolConsentVersion
+      || !consent.assentConsentId || purpose !== 'EDUCATIONAL_USE'))
+    || Boolean(examinerId) !== Boolean(consent.observerConsentHash) || (examinerId && examinerId === payload.subjectId)
+    || (deviceMode === 'PHYSICAL' && !examinerId) || minor !== Boolean(consent.guardianConsentId)) return null
   try {
     const battery = selectCognitiveAbilityBattery(payload.selection)
     if (payload.batteryVersion !== battery.batteryVersion || payload.blueprintHash !== battery.blueprintHash
       || new Set(payload.slots.map(slot => slot.itemId)).size !== payload.slots.length
       || payload.slots.length !== battery.slots.length
-      || payload.slots.some((slot, index) => slot.slotKey !== battery.slots[index].slotKey)) return null
+      || payload.slots.some((slot, index) => slot.slotKey !== battery.slots[index].slotKey
+        || (Boolean(slot.letterLiteracyEvidenceSha256) !== (slot.slotKey === 'T15')))) return null
   } catch {
     return null
   }

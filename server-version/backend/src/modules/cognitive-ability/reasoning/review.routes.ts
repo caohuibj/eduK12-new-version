@@ -4,7 +4,7 @@ import { prisma } from '../../../config/database'
 import { error, instrumentError, success } from '../../../utils/response'
 import {
   assignReasoningReview, assignReasoningReviewSchema, listReasoningReviewCandidates, listReasoningReviewQueue, listReasoningReviewRaters,
-  readReasoningReview, readReasoningReviewOutcome, submitReasoningRating, submitReasoningRatingSchema,
+  readReasoningReview, readReasoningReviewCandidate, readReasoningReviewOutcome, submitReasoningRating, submitReasoningRatingSchema,
 } from './review.service'
 import { ReasoningReviewError, reasoningReviewScopeSchema } from './review-source'
 
@@ -46,6 +46,14 @@ router.get('/candidates/:attemptId', async (req, res) => {
   try {
     const scope = reasoningReviewScopeSchema.parse({ ...req.query, attemptId: req.params.attemptId })
     return success(res, await prisma.$transaction(tx => listReasoningReviewCandidates(tx, req.user!.userId, scope)))
+  } catch (cause) { return failure(res, cause) }
+})
+
+router.get('/candidates/:attemptId/:itemId', async (req, res) => {
+  try {
+    const scope = reasoningReviewScopeSchema.parse({ ...req.query, attemptId: req.params.attemptId })
+    const itemId = z.string().min(1).max(160).parse(req.params.itemId)
+    return success(res, await prisma.$transaction(tx => readReasoningReviewCandidate(tx, req.user!.userId, scope, itemId)))
   } catch (cause) { return failure(res, cause) }
 })
 
