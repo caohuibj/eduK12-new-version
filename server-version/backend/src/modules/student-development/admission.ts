@@ -52,9 +52,11 @@ export async function assertDevelopmentConsents(tx: Tx, scope: PilotScope & {
   // Digest of the approved text and scope (retention, roles, purposes and withdrawal).
   disclosureHash: string
   purpose: StudentDevelopmentPlan['purpose']
+  researchProjectId?: string
 }, now = new Date()) {
   await assertDevelopmentEpisode(tx, scope)
-  const purpose = `student-development:${scope.purpose}:${scope.episodeId}`
+  const purpose = scope.researchProjectId ? `student-development:research:${scope.researchProjectId}:${scope.episodeId}`
+    : `student-development:${scope.purpose}:${scope.episodeId}`
   const visibilityScope = `student-development:${scope.organizationId}:${scope.disclosureHash}`
   const rows = await tx.assessmentAttemptConsent.findMany({
     where: { id: { in: [scope.studentConsentId, scope.guardianConsentId] } },
