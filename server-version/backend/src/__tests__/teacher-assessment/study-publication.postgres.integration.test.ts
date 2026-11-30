@@ -1058,6 +1058,10 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         return decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(stored.payloadEncrypted)
       }
       const child=await launch(firstId,first.caseId)
+      const beforeWork=(await get(child.url+'/delivery')).data
+      const earlySubmit=await post(child.url+'/submit',{expectedModuleRevision:child.revision,nativeFinal:{attemptEpoch:1,
+        definitionHash:beforeWork.definitionHash,submissionId:randomUUID(),responses:[{sceneKey:first.caseId+'-ENTRY',channelKey:'instruction_confirm',responseValue:'ACKNOWLEDGED'}]}},randomUUID(),actor.headers)
+      expect(earlySubmit).toMatchObject({status:409,error:{code:'MODULES_PENDING'}})
       expect((await listed('T2')).map(r=>r.state)).toEqual(['AVAILABLE','UNASSIGNED'])
       const delayed=await appt(first.caseId,'T2')
       expect(delayed.status).toBe(200)
@@ -1085,6 +1089,14 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         await complete(secondChild,second.condition,'T1')
       })
       expect(partialRaw.responses.filter(r=>r.channelKey==='elapsedHours').map(r=>r.sceneKey)).toEqual([second.caseId+'-DELAYED-02'])
+      const extra='/enrollments/'+other.id, otherCore=await post(extra+'/attempts',{wave:'T1',resume:true},randomUUID(),other.headers)
+      const otherMain='/attempts/'+otherCore.data.attemptId, otherRefs=await get(otherMain+'/receipts',other.headers)
+      expect((await post(otherMain+'/finalize',{expectedRevision:otherRefs.revision,receiptRefs:[],finalizeIncomplete:true},randomUUID(),other.headers)).status).toBe(202)
+      const orders=(await get(extra+'/development-lessons?wave=T1',other.headers)).data.cases
+      const discarded=await post(extra+'/development-lessons/'+orders[0].caseId+'/attempts',{wave:'T1',resume:true},randomUUID(),other.headers)
+      await db.teacherAttempt.update({where:{id:discarded.data.attemptId},data:{state:'INVALIDATED'}})
+      const afterInvalidation=(await get(extra+'/development-lessons?wave=T1',other.headers)).data.cases
+      expect(afterInvalidation.map((c:{state:string})=>c.state)).toEqual(['INVALIDATED','AVAILABLE'])
       const sibling=await db.teacherAttempt.findUniqueOrThrow({where:{id:partial.data.attemptId}})
       await expect(db.teacherAttempt.update({where:{id:sibling.id},data:{t1NativeId:child.id}})).rejects.toThrow()
       await expect(db.teacherAttempt.update({where:{id:firstId},data:{sessionKey:'CORE'}})).rejects.toThrow()

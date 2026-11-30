@@ -4,7 +4,7 @@ import { canonicalHash } from '../assessment-runtime/canonical'
 import { decryptUnifiedRuntimePayload } from '../assessment-runtime/security'
 import { developmentAssignment, developmentReceipt, type compileDevelopmentLesson } from './learning-c'
 import { developmentRecordSchema } from './development-native'
-import { inconsistentFinal } from './module-native-evidence'
+import { inconsistentFinal, reconcileTeacherFinal, type NativeFinal } from './module-native-evidence'
 import { teacherNativeDigest, type TeacherNativeChild } from './native-host'
 import { StudyCommandError } from './study-service'
 
@@ -71,6 +71,11 @@ export function developmentDeliveryRef(draft:DevelopmentDraft,revision:number,it
 }
 export function developmentEvidence(source:DevelopmentLesson,draft:DevelopmentDraft) {
   return source.native.capture(draft.assignment,{...draft,teacherAttemptId:draft.assignment.attemptId},draft.records)
+}
+export function developmentFinal(source:DevelopmentLesson,draft:DevelopmentDraft,input:NativeFinal) {
+  if (input.attemptEpoch!==draft.epoch || input.definitionHash!==draft.definitionHash) return inconsistentFinal()
+  if (current(source,draft)) throw new StudyCommandError(409,'MODULES_PENDING','请先确认当前学习阶段或结束未完成的预约')
+  return reconcileTeacherFinal(input,developmentEvidence(source,draft))
 }
 export function advanceDevelopment(source:DevelopmentLesson,draft:DevelopmentDraft,input:z.infer<typeof developmentInput>,at:string,t1EndedAt?:string|null) {
   const step=current(source,draft),item=developmentItem(source,draft)

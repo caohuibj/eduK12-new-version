@@ -91,7 +91,7 @@ async function schedule(tx:Tx,access:Access,requested:string,provider:DeliveryPr
       !core || core.state==='INVALIDATED' || (wave==='T1' && !core.submittedAt)?'CORE_PENDING':
       access.study.status!=='ACTIVE'?'STUDY_CLOSED':priorPending?'PRIOR_CASE_PENDING':'AVAILABLE'
     entries.push({caseId,condition,state,attemptId:visit?.id??null,contentHash:lesson.contentHash,t1NativeId,previous})
-    if (eligible && !visit?.submittedAt) priorPending=true
+    if (eligible && !visit?.submittedAt && visit?.state!=='INVALIDATED') priorPending=true
   }
   return {wave,core,entries}
 }
