@@ -61,6 +61,7 @@ describe('School math support workspace', () => {
       if (path.endsWith('/my-work')) return { assignments: [], guardianCases: [
         { episodeId: 'episode', studentName: '合成学生', band: 'K', accepted: true },
       ] }
+      if (path.endsWith('/research-consent')) return { options: [] }
       if (method === 'POST') return { allowed: (body as { allowed: boolean }).allowed }
       return { options: [option] }
     })

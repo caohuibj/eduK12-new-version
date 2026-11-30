@@ -37,3 +37,27 @@ it('requests a ZIP using the read revision and a private download ticket', async
     URL.revokeObjectURL = originalRevoke
   }
 })
+
+it('lets the operator select only consented research materials in their own project', async () => {
+  const option = { projectId: 'study', projectTitle: '合成数学项目', grantId: 'grant', profile: 'AUTHORIZED_RAW',
+    sources: [{ title: '数与关系', scope: 'attempt:1:core' }, { title: '表征建模', scope: 'attempt:1:model' }] }
+  const api = vi.fn(async (path: string) => {
+    if (path.includes('/report?')) return { report: { revision: 7, delivery: {
+      episodeStatus: 'REPORT_READY', band: 'K', materialForm: 'A', periodLabel: '试测一期',
+      assignments: [], statusExportAllowed: true,
+    } } }
+    if (path.endsWith('/research-export-options')) return { options: [option] }
+    if (path.endsWith('/export')) return { jobId: 'research', status: 'PROCESSING' }
+    return { jobId: 'research', status: 'READY', profile: 'AUTHORIZED_RAW' }
+  })
+  render(<SchoolMathSupportImplementation api={api as unknown as SchoolApi} episodeId="case" />)
+  fireEvent.click(await screen.findByRole('button', { name: '查看研究导出选项' }))
+  fireEvent.change(await screen.findByRole('combobox', { name: '研究项目与资料类型' }), { target: { value: '0' } })
+  expect(screen.getByRole('button', { name: '生成研究资料 ZIP' })).toBeDisabled()
+  fireEvent.click(screen.getByRole('checkbox', { name: '数与关系' }))
+  fireEvent.click(screen.getByRole('button', { name: '生成研究资料 ZIP' }))
+  expect(await screen.findByRole('button', { name: '下载研究资料 ZIP' })).toBeVisible()
+  expect(api).toHaveBeenCalledWith('/math-support/episodes/case/export', 'POST', {
+    profile: 'AUTHORIZED_RAW', projectId: 'study', grantId: 'grant', sourceScope: ['attempt:1:core'],
+  }, { headers: { 'Idempotency-Key': expect.any(String), 'If-Match': '7' } })
+})

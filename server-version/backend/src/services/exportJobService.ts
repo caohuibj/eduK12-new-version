@@ -1,5 +1,5 @@
 import {
-  mathSupportExportProvenanceSchema, mathSupportStatusExportOptionsSchema, type MathSupportStatusExportOptions,
+  mathSupportExportProvenanceSchema, mathSupportExportOptionsSchema, type MathSupportExportOptions,
 } from '../modules/math-learning-support/export-contract'
 import { provenanceSchema } from './assessmentExportArtifact'
 import { trainingAnalysisExportOptionsSchema, trainingAnalysisProvenanceSchema, assertTrainingAnalysisExportIdentity, type TrainingAnalysisExportOptions } from '../modules/training-analysis/export'
@@ -20,7 +20,7 @@ export type ExportJobOptions = {
   authorityTokenVersion?: number
   creatorRole?: 'ADMIN' | 'TEACHER'
   trainingAnalysis?: TrainingAnalysisExportOptions
-  mathSupport?: MathSupportStatusExportOptions
+  mathSupport?: MathSupportExportOptions
   projectionFingerprint?: string
   detail?: 'summary' | 'full' | 'research'
   anonymize: boolean
@@ -82,7 +82,7 @@ const normalizeOptions = (options: ExportJobOptions): ExportJobOptions => ({
   ...(options.authorityTokenVersion !== undefined ? { authorityTokenVersion: options.authorityTokenVersion } : {}),
   anonymize: Boolean(options.anonymize),
   ...(options.courseId ? { courseId: options.courseId } : {}),
-  ...(options.mathSupport ? { mathSupport: mathSupportStatusExportOptionsSchema.parse(options.mathSupport) } : {}),
+  ...(options.mathSupport ? { mathSupport: mathSupportExportOptionsSchema.parse(options.mathSupport) } : {}),
   ...(options.trainingAnalysis ? { trainingAnalysis: trainingAnalysisExportOptionsSchema.parse(options.trainingAnalysis) } : {}),
   ...(options.creatorRole ? { creatorRole: options.creatorRole } : {}),
   ...(options.projectionFingerprint ? { projectionFingerprint: options.projectionFingerprint } : {}),
@@ -171,7 +171,7 @@ export const enqueueExportJob = async (params: {
     throw Object.assign(new Error('Training 导出清单不能用于其他资源'), { statusCode: 400 })
   }
   if (params.resourceType === 'MATH_SUPPORT') {
-    const scope = mathSupportStatusExportOptionsSchema.parse(options.mathSupport)
+    const scope = mathSupportExportOptionsSchema.parse(options.mathSupport)
     if (scope.episodeId !== params.resourceId || scope.actorId !== params.createdBy || !options.creatorRole
       || !params.anonymized || !options.anonymize) throw Object.assign(new Error('无权导出该档案'), { statusCode: 403 })
   } else if (options.mathSupport) {

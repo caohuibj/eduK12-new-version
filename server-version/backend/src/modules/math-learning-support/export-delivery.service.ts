@@ -10,9 +10,11 @@ import { canonicalHash } from '../assessment-runtime/canonical'
 import { appendAudit, executeCommand } from '../organization/service'
 import { MathSupportEpisodeError } from './episode.service'
 import {
-  mathSupportExportProvenanceSchema, mathSupportStatusExportOptionsSchema, type mathSupportExportRequestSchema,
+  mathSupportExportProvenanceSchema, mathSupportExportOptionsSchema, type mathSupportExportRequestSchema,
 } from './export-contract'
-import { materializeMathSupportStatusExport, revalidateMathSupportExport } from './status-export'
+import { materializeMathSupportStatusExport } from './status-export'
+import { materializeMathSupportResearchExport, revalidateMathSupportExport } from './research-export'
+import { researchExportDenied } from './research-export-authority'
 
 const unavailable = () => new MathSupportEpisodeError(404, 'MATH_SUPPORT_EXPORT_UNAVAILABLE')
 const conflict = () => new MathSupportEpisodeError(409, 'MATH_SUPPORT_EXPORT_REQUEST_CONFLICT')
@@ -26,13 +28,17 @@ export async function requestMathSupportExport(input: {
   actor: AuthenticatedPrincipal; episodeId: string; commandKey: string; revision: number; request: Request
 }) {
   const { actor, episodeId, commandKey, revision, request } = input
-  if (request.profile !== 'STATUS_ONLY') throw new MathSupportEpisodeError(403, 'MATH_SUPPORT_EXPORT_RESEARCH_AUTHORIZATION_REQUIRED')
+  if (request.profile !== 'STATUS_ONLY' && !request.projectId) throw researchExportDenied()
   const role = actorRole.safeParse(actor.role)
   if (!role.success) throw unavailable()
   const previous = await prisma.exportBatch.findUnique({ where: { createdBy_requestKey: { createdBy: actor.userId, requestKey: commandKey } } })
-  const options = previous ? mathSupportStatusExportOptionsSchema.safeParse((previous.options as Record<string, unknown>).mathSupport)
-    : { success: true as const, data: await materializeMathSupportStatusExport(actor, episodeId, revision, request.sourceScope) }
-  if (!options.success || options.data.episodeId !== episodeId || options.data.revision !== revision
+  const options = previous ? mathSupportExportOptionsSchema.safeParse((previous.options as Record<string, unknown>).mathSupport)
+    : { success: true as const, data: request.profile === 'STATUS_ONLY'
+      ? await materializeMathSupportStatusExport(actor, episodeId, revision, request.sourceScope)
+      : await materializeMathSupportResearchExport({ actor, episodeId, revision, profile: request.profile,
+        projectId: request.projectId!, grantId: request.grantId, sourceScope: request.sourceScope }) }
+  if (!options.success || options.data.profile !== request.profile || options.data.episodeId !== episodeId || options.data.revision !== revision
+    || (options.data.profile !== 'STATUS_ONLY' && (options.data.projectId !== request.projectId || (request.grantId && options.data.grantId !== request.grantId)))
     || canonicalHash(options.data.sourceScope) !== canonicalHash([...request.sourceScope].sort())
     || (previous && previous.resourceType !== 'MATH_SUPPORT')) throw conflict()
   await revalidateMathSupportExport(options.data, actor.tokenVersion, role.data)
@@ -42,11 +48,11 @@ export async function requestMathSupportExport(input: {
     recordCount: 1, authorityTokenVersion: actor.tokenVersion, requestKey: commandKey,
   })
   await executeCommand({ organizationId: options.data.schoolId, meta: { actorUserId: actor.userId, commandKey }, serializeReceipt: true,
-    payload: { operation: 'MATH_SUPPORT_EXPORT_REQUESTED', jobId: job.batchId, profile: request.profile, sourceScope: options.data.sourceScope, revision },
+    payload: { operation: 'MATH_SUPPORT_EXPORT_REQUESTED', jobId: job.batchId, profile: request.profile, sourceScope: options.data.sourceScope, revision, projectId: request.projectId ?? null },
     work: async (tx, domainEventId) => {
       await appendAudit(tx, { organizationId: options.data.schoolId, actorUserId: actor.userId, domainEventId,
         action: 'MATH_SUPPORT_EXPORT_REQUESTED', targetType: 'MATH_SUPPORT_EPISODE', targetId: episodeId,
-        payload: { jobId: job.batchId, profile: request.profile, revision, sourceScope: options.data.sourceScope },
+        payload: { jobId: job.batchId, profile: request.profile, revision, sourceScope: options.data.sourceScope, projectId: request.projectId ?? null },
       })
       return { jobId: job.batchId }
     },
@@ -78,7 +84,7 @@ async function ownExportJob(actor: AuthenticatedPrincipal, jobId: string) {
   if (!job || job.resourceType !== 'MATH_SUPPORT' || job.createdBy !== actor.userId || !job.anonymized || job.expiresAt <= new Date())
     throw unavailable()
   const raw = job.options as Record<string, unknown>
-  const options = mathSupportStatusExportOptionsSchema.parse(raw.mathSupport)
+  const options = mathSupportExportOptionsSchema.parse(raw.mathSupport)
   if (options.actorId !== actor.userId || options.episodeId !== job.resourceId || raw.authorityTokenVersion !== actor.tokenVersion
     || raw.creatorRole !== actor.role) throw unavailable()
   await revalidateMathSupportExport(options, actor.tokenVersion, actor.role)

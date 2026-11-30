@@ -1,8 +1,9 @@
+import type { Prisma } from '@prisma/client'
 import { prisma } from '../../config/database'
 
 /** Current database grant and MFA enrollment; never trust legacy JWT role. */
-export async function isActiveResearcher(userId:string):Promise<boolean> {
-  const rows=await prisma.$queryRaw<Array<{usable:boolean}>>`
+export async function isActiveResearcher(userId:string, db: Pick<Prisma.TransactionClient, '$queryRaw'> = prisma):Promise<boolean> {
+  const rows=await db.$queryRaw<Array<{usable:boolean}>>`
     SELECT TRUE AS "usable" FROM "users" u
     JOIN "survey_accounts" a ON a."user_id"=u."id"
     JOIN "survey_researcher_grants" g ON g."user_id"=u."id"

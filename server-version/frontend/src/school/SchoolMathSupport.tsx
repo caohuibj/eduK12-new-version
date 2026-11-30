@@ -6,6 +6,7 @@ import { SchoolMathSupportClassReport, SchoolMathSupportClassSharing } from './S
 import { SchoolMathSupportRetest } from './SchoolMathSupportRetest'
 import { SchoolMathSupportImplementation } from './SchoolMathSupportImplementation'
 import { SchoolMathSupportCaseSharing } from './SchoolMathSupportCaseSharing'
+import { SchoolMathSupportResearchConsent } from './SchoolMathSupportResearchConsent'
 import { SchoolMathSupportActions, type MathSupportActionCard } from './SchoolMathSupportActions'
 import type { SchoolApi } from './SchoolRecovery'
 import './school-math-support.css'
@@ -146,7 +147,10 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
       <button type="button" onClick={() => setShowClassReport(true)}>查看班级汇总</button>}
     {detail?.role === 'TEACHER_OBSERVER' && detail.canViewImplementation && !showImplementation &&
       <button type="button" onClick={() => setShowImplementation(true)}>查看档案进度</button>}
-    {caseSharingEpisodeId ? <SchoolMathSupportCaseSharing api={api} episodeId={caseSharingEpisodeId} /> :
+    {caseSharingEpisodeId ? <>
+      <SchoolMathSupportCaseSharing api={api} episodeId={caseSharingEpisodeId} />
+      <SchoolMathSupportResearchConsent api={api} episodeId={caseSharingEpisodeId} compact />
+    </> :
       shareEpisodeId ? <SchoolMathSupportClassSharing api={api} episodeId={shareEpisodeId} /> :
       showImplementation && detail?.role === 'TEACHER_OBSERVER' ? <SchoolMathSupportImplementation api={api} episodeId={detail.episodeId} /> :
       showClassReport && detail?.classId && detail.band && detail.period ? <SchoolMathSupportClassReport
@@ -173,6 +177,7 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
       </>}
       {detail && (detail.role === 'STUDENT' || detail.role === 'PARENT') && detail.episodeStatus !== 'CANCELLED' &&
         <button type="button" onClick={() => setCaseSharingEpisodeId(detail.episodeId)}>管理报告分享授权</button>}
+      {detail?.role === 'TEACHER_OBSERVER' && <SchoolMathSupportResearchConsent api={api} episodeId={detail.episodeId} compact />}
       {detail?.role === 'STUDENT' && detail.episodeStatus !== 'CANCELLED' && detail.retestUse !== 'PRACTICE' && Boolean(report.actionCards) &&
         <button type="button" onClick={() => setShareEpisodeId(detail.episodeId)}>管理班级汇总授权</button>}
     </div> : guardian ? <div>

@@ -624,6 +624,85 @@ suite('School math support assignment through student report in PostgreSQL', () 
         expect(bytes.length).toBe(entry.bytes)
         expect(createHash('sha256').update(bytes).digest('hex')).toBe(entry.sha256)
       }
+      const researcherId = randomUUID(), projectId = randomUUID(), grantId = randomUUID()
+      await prisma.user.create({ data: { id: researcherId, username: name(researcherId), role: 'TEACHER',
+        accountDomain: 'SURVEY', isActive: true, passwordHash: 'synthetic' } })
+      const researcherLogin = 'math-' + researcherId.slice(0, 20)
+      await prisma.surveyAccount.create({ data: { userId: researcherId, loginName: researcherLogin, normalizedLogin: researcherLogin } })
+      await prisma.surveyResearcherGrant.create({ data: { userId: researcherId, status: 'ACTIVE', grantedBy: teacher.id } })
+      await prisma.surveyMfaCredential.create({ data: { userId: researcherId, enabled: true, secretCipher: 'synthetic-only' } })
+      await prisma.surveyProject.create({ data: { id: projectId, ownerUserId: researcherId, title: '合成数学研究项目',
+        status: 'ACTIVE', collectionMode: 'SINGLE_UNLINKED', firstPublishedAt: new Date() } })
+      const researchCore = template.units.find((unit: any) => unit.unitType === 'COGNITIVE')
+      const researchSource = { attemptId: started.attemptId, epoch: 1, slotKey: researchCore.slotKey,
+        definitionHash: researchCore.definitionHash, factsHash: finals[0].factsHash }
+      const sourceScope = [started.attemptId + ':1:' + researchCore.slotKey]
+      vi.stubEnv('DATA_PSEUDONYM_KEY', 'ab'.repeat(32))
+      vi.stubEnv('MATH_SUPPORT_RESEARCH_EXPORT_GRANTS', JSON.stringify([{
+        grantId, schoolId, episodeId: episode.id, holderId: teacher.id, surveyProjectId: projectId, projectOwnerId: researcherId,
+        approvalReference: 'SYNTHETIC_RESEARCH_APPROVAL', profile: 'AUTHORIZED_RAW',
+        sources: [researchSource], expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+      }]))
+      const consentPath = episodePath + '/research-consent'
+      expect(await request(outsider, consentPath)).toMatchObject({ code: 404 })
+      expect(await request(teacher, consentPath)).toMatchObject({ code: 404 })
+      const researchRequest = (profile: string, scope = sourceScope) => request(teacher, exportPath,
+        { profile, projectId, grantId, sourceScope: scope }, 'POST', { ...exportHeaders, 'Idempotency-Key': randomUUID() })
+      const changeResearch = async (actor: typeof pupil, profile: string, allowed: boolean) => {
+        const options = expectOk(await request(actor, consentPath)).options
+        const option = options.find((value: any) => value.profile === profile)
+        expect(option).toMatchObject({ projectTitle: '合成数学研究项目', sourceScope: sourceScope[0],
+          permission: actor === pupil ? 'RESPONDENT' : 'GUARDIAN' })
+        const { disclosureHash, permission } = option
+        return request(actor, consentPath, { grantId, sourceScope: sourceScope[0], profile, permission, disclosureHash, allowed },
+          'POST', { 'Idempotency-Key': randomUUID() })
+      }
+      for (const profile of ['AUTHORIZED_SCORES', 'AUTHORIZED_RAW']) {
+        const optionPath = episodePath + '/research-export-options'
+        expect(await researchRequest(profile)).toMatchObject({ code: 403 })
+        expect(expectOk(await request(teacher, optionPath)).options.some((option: any) => option.profile === profile)).toBe(false)
+        expectOk(await changeResearch(pupil, profile, true))
+        expect(await researchRequest(profile)).toMatchObject({ code: 403 })
+        expectOk(await changeResearch(parent, profile, true))
+        expect(expectOk(await request(teacher, optionPath)).options).toEqual(expect.arrayContaining([
+          expect.objectContaining({ profile, projectId, grantId, sources: [{ scope: sourceScope[0], title: researchCore.title }] }),
+        ]))
+        expect(await researchRequest(profile, [started.attemptId + ':1:unapproved-slot'])).toMatchObject({ code: 403 })
+        const researchJob = expectOk(await researchRequest(profile), 202)
+        expect(await runExportBatch({ id: 'synthetic-' + randomUUID(), data: { batchId: researchJob.jobId }, opts: { attempts: 1 } }))
+          .toMatchObject({ status: 'READY' })
+        const fileRow = await prisma.exportArtifact.findFirstOrThrow({ where: { batchId: researchJob.jobId } })
+        try {
+          const { download: attachment } = expectOk(await request(teacher, exportPath + '/jobs/' + researchJob.jobId))
+          const researchFilePath = attachment.path.slice(schoolPath.length)
+          const researchToken = { 'X-Export-Download-Token': attachment.token }
+          const result = await schoolFetch(teacher, researchFilePath, undefined, 'GET', researchToken)
+          expect(result.status).toBe(200)
+          const researchZip = await JSZip.loadAsync(await result.arrayBuffer())
+          const score = await researchZip.file('scores.csv')!.async('string')
+          expect(score).toContain('"accuracy","1","ratio","8","8","complete"')
+          expect(score).not.toContain(pupil.id)
+          expect(score).not.toContain(started.attemptId)
+          const sources = await researchZip.file('source_index.csv')!.async('string')
+          expect(sources).toContain(researchSource.definitionHash)
+          expect(sources).toContain(researchSource.factsHash)
+          if (profile === 'AUTHORIZED_RAW') {
+            const eventLines = (await researchZip.file('task_events.ndjson')!.async('string')).trim().split('\n')
+            expect(eventLines).toHaveLength(8)
+            expect(JSON.parse(eventLines[0])).toMatchObject({ slot_key: researchCore.slotKey, data: { choice: expect.any(String) } })
+            expect(eventLines.join('')).not.toMatch(/answer_key|randomSeed|phaseStartedAt|bindingHash/)
+            expect(researchZip.file('responses.csv')).not.toBeNull()
+          } else {
+            expect(researchZip.file('responses.csv')).toBeNull()
+            expect(researchZip.file('task_events.ndjson')).toBeNull()
+          }
+          expect(await request(outsider, researchFilePath, undefined, 'GET', researchToken)).toMatchObject({ code: 404 })
+          expectOk(await changeResearch(parent, profile, false))
+          expect((await schoolFetch(teacher, researchFilePath, undefined, 'GET', researchToken)).status).toBe(404)
+        } finally {
+          await unlink(validateStorageKey(fileRow.storageKey))
+        }
+      }
       await prisma.organizationCapabilityGrant.update({ where: { id: exportGrant.id },
         data: { revokedAt: new Date(), revokedByUserId: teacher.id } })
       expect(await request(teacher, downloadPath, undefined, 'GET', tokenHeader)).toMatchObject({ code: 404 })

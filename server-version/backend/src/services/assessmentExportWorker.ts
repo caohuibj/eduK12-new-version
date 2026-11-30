@@ -1,4 +1,4 @@
-import { mathSupportExportProvenanceSchema, mathSupportStatusExportOptionsSchema } from '../modules/math-learning-support/export-contract'
+import { mathSupportExportProvenanceSchema, mathSupportExportOptionsSchema } from '../modules/math-learning-support/export-contract'
 import { assertCompositeCourseScope } from '../modules/composite/composite-course-scope'
 import { UserRole } from '@prisma/client'
 import { prisma } from '../config/database'
@@ -30,10 +30,10 @@ const exportAuthorityVersion = (claim: ClaimedExportBatch): number => {
 
 export const revalidateAssessmentExport = async (claim: ClaimedExportBatch, ids?: string[]) => {
   if (claim.resourceType === 'MATH_SUPPORT') {
-    const options = mathSupportStatusExportOptionsSchema.parse(claim.options.mathSupport)
+    const options = mathSupportExportOptionsSchema.parse(claim.options.mathSupport)
     if (options.episodeId !== claim.resourceId || options.actorId !== claim.createdBy
       || !claim.options.anonymize || !claim.options.creatorRole) throw new Error('Math support export authority revoked')
-    const { revalidateMathSupportExport } = await import('../modules/math-learning-support/status-export')
+    const { revalidateMathSupportExport } = await import('../modules/math-learning-support/research-export')
     return revalidateMathSupportExport(options, exportAuthorityVersion(claim), claim.options.creatorRole)
   }
   if (claim.resourceType === 'TRAINING_ANALYSIS') {
@@ -68,7 +68,7 @@ export const revalidateAssessmentExport = async (claim: ClaimedExportBatch, ids?
 export const prepareAssessmentExport = async (claim: ClaimedExportBatch) => {
   if (claim.resourceType === 'MATH_SUPPORT') {
     await revalidateAssessmentExport(claim)
-    const options = mathSupportStatusExportOptionsSchema.parse(claim.options.mathSupport)
+    const options = mathSupportExportOptionsSchema.parse(claim.options.mathSupport)
     const { saveMathSupportStatusExport } = await import('../modules/math-learning-support/status-export')
     const provenance = mathSupportExportProvenanceSchema.parse({ version: 1, resourceType: 'MATH_SUPPORT',
       generation: claim.batchId, creatorRole: claim.options.creatorRole, mathSupport: options })
@@ -76,7 +76,9 @@ export const prepareAssessmentExport = async (claim: ClaimedExportBatch) => {
       .map(name => ({ name, label: name, type: 'string' as const }))
     return { data: { rows: [{ episode_id: options.episodeId }], fields }, provenance, save: async (format: string) => {
       if (format !== 'zip') throw new Error('Invalid math support export format')
-      return saveMathSupportStatusExport(options, claim.batchId, claim.generation)
+      if (options.profile === 'STATUS_ONLY') return saveMathSupportStatusExport(options, claim.batchId, claim.generation)
+      const { saveMathSupportResearchExport } = await import('../modules/math-learning-support/research-export-projection')
+      return saveMathSupportResearchExport(options, claim.batchId, claim.generation)
     } }
   }
   if (claim.resourceType === 'TRAINING_ANALYSIS') {

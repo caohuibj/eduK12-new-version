@@ -17,7 +17,7 @@ const unavailable = () => new MathSupportEpisodeError(404, 'MATH_SUPPORT_EXPORT_
 const denied = () => new MathSupportEpisodeError(403, 'MATH_SUPPORT_EXPORT_NOT_AUTHORIZED')
 type Actor = Pick<AuthenticatedPrincipal, 'userId' | 'platformRole' | 'role' | 'accountDomain' | 'tokenVersion'>
 
-async function statusAuthority(actor: Actor, episodeId: string) {
+export async function requireMathSupportExportAuthority(actor: Actor, episodeId: string) {
   if (actor.accountDomain !== 'SCHOOL' || (actor.role !== 'TEACHER' && actor.role !== 'ADMIN')) throw unavailable()
   const episode = await prisma.mathSupportEpisode.findUnique({ where: { id: episodeId } })
   if (!episode) throw unavailable()
@@ -30,7 +30,7 @@ async function statusAuthority(actor: Actor, episodeId: string) {
 }
 
 export async function materializeMathSupportStatusExport(actor: Actor, episodeId: string, revision: number, requestedScope: string[]) {
-  const episode = await statusAuthority(actor, episodeId)
+  const episode = await requireMathSupportExportAuthority(actor, episodeId)
   if (episode.revision !== revision) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_REVISION_CONFLICT')
   const sourceScope = z.array(roleSchema).max(4).parse(requestedScope).sort()
   const [roles, classroom, actions] = await Promise.all([
@@ -42,7 +42,7 @@ export async function materializeMathSupportStatusExport(actor: Actor, episodeId
     prisma.mathSupportAction.findMany({ where: { episodeId }, select: { status: true, ownerRole: true, revision: true },
       orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] }),
   ])
-  const current = await statusAuthority(actor, episodeId)
+  const current = await requireMathSupportExportAuthority(actor, episodeId)
   if (current.revision !== revision || current.snapshotHash !== episode.snapshotHash)
     throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_REVISION_CONFLICT')
   const assignments = [...roles, ...(classroom ? [{ role: 'TEACHER_CLASS', ...classroom }] : [])]
@@ -54,22 +54,20 @@ export async function materializeMathSupportStatusExport(actor: Actor, episodeId
   })
 }
 
-export async function revalidateMathSupportExport(options: MathSupportStatusExportOptions, version: number, role: string) {
+export async function revalidateMathSupportExportActor(options: Pick<MathSupportStatusExportOptions, 'actorId' | 'episodeId' | 'schoolId' | 'snapshotHash'>, version: number, role: string) {
   const actor = await loadCurrentPrincipal(options.actorId)
   if (!actor || inactiveAccountMessage(actor) || actor.mustChangePassword || actor.role !== role
     || actor.tokenVersion !== version) throw denied()
-  const episode = await statusAuthority(actor, options.episodeId)
+  const episode = await requireMathSupportExportAuthority(actor, options.episodeId)
   if (episode.schoolId !== options.schoolId || episode.snapshotHash !== options.snapshotHash) throw denied()
-  // An existing authorized snapshot is a historical status record. Source
-  // consent and answer fields are never part of this status projection.
-  return { userId: actor.userId, role: actor.role }
+  return { actor, episode }
 }
 
-const csv = (header: readonly string[], rows: readonly (readonly unknown[])[]) =>
+export const mathSupportExportCsv = (header: readonly string[], rows: readonly (readonly unknown[])[]) =>
   '\uFEFF' + [header, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
 const episodeColumns = ['episode_id', 'revision', 'status', 'band', 'form', 'kit_version', 'snapshot_at']
 const sourceColumns = ['episode_id', 'respondent_purpose', 'assignment_status', 'slot_key', 'tool_id', 'material_band', 'coverage_status']
-const scoreColumns = ['pseudonymous_subject_id', 'episode_id', 'respondent_purpose', 'respondent_pseudonym',
+export const mathSupportScoreColumns = ['pseudonymous_subject_id', 'episode_id', 'respondent_purpose', 'respondent_pseudonym',
   'tool_key', 'C', 'E', 'S', 'P', 'R', 'band', 'form', 'metric_key', 'value', 'unit', 'valid_n', 'planned_n',
   'quality', 'missing_reason', 'source_final_id', 'computed_at']
 const actionColumns = ['episode_id', 'owner_role', 'status', 'revision']
@@ -84,11 +82,11 @@ export function buildMathSupportStatusZip(options: MathSupportStatusExportOption
   const tables = [
     { name: 'episodes.csv', columns: episodeColumns, rows: episodeRows },
     { name: 'source_index.csv', columns: sourceColumns, rows: sources },
-    { name: 'scores.csv', columns: scoreColumns, rows: [] },
+    { name: 'scores.csv', columns: mathSupportScoreColumns, rows: [] },
     { name: 'actions.csv', columns: actionColumns, rows: actionRows },
   ]
   tables.forEach(table => assertExportLimits({ records: table.rows.length, fields: table.columns.length }))
-  const entries = tables.map(table => ({ name: table.name, data: csv(table.columns, table.rows) }))
+  const entries = tables.map(table => ({ name: table.name, data: mathSupportExportCsv(table.columns, table.rows) }))
   entries.push({ name: 'README.txt', data: '数学学习支持实施记录。\n此份导出仅包括档案、材料和任务进度。\nscores.csv 保留表头，分数与原始答案需要单独的研究和来源授权。\n' },
     { name: 'codebook.json', data: JSON.stringify({ schemaVersion: 1, profile: input.profile,
       tables: Object.fromEntries(tables.map(table => [table.name, { columns: table.columns, rowCount: table.rows.length }])),
@@ -104,9 +102,8 @@ export function buildMathSupportStatusZip(options: MathSupportStatusExportOption
   return { bytes, recordCount: episodeRows.length, columnCount: episodeColumns.length }
 }
 
-export async function saveMathSupportStatusExport(options: MathSupportStatusExportOptions, batchId: string, generation: number) {
-  const { bytes } = buildMathSupportStatusZip(options)
-  const path = validateStorageKey('math_support_' + options.episodeId.slice(0, 8) + '_' + batchId + '__generation_' + generation + '.zip')
+export async function writeMathSupportExportZip(episodeId: string, batchId: string, generation: number, bytes: Buffer) {
+  const path = validateStorageKey('math_support_' + episodeId.slice(0, 8) + '_' + batchId + '__generation_' + generation + '.zip')
     + '.tmp-' + randomUUID()
   await fs.mkdir(exportRoot(), { recursive: true })
   try {
@@ -116,4 +113,8 @@ export async function saveMathSupportStatusExport(options: MathSupportStatusExpo
     await fs.rm(path, { force: true }).catch(() => undefined)
     throw error
   }
+}
+
+export async function saveMathSupportStatusExport(options: MathSupportStatusExportOptions, batchId: string, generation: number) {
+  return writeMathSupportExportZip(options.episodeId, batchId, generation, buildMathSupportStatusZip(options).bytes)
 }

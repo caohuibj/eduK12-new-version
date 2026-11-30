@@ -11,6 +11,9 @@ import { listMathSupportCaseSharing, mathSupportReportSharingSchema, updateMathS
 import { success } from '../../utils/response'
 import { readMathSupportExportJob, requestMathSupportExport, resolveMathSupportExportDownload } from './export-delivery.service'
 import { mathSupportExportRequestSchema } from './export-contract'
+import { listMathSupportResearchConsent, updateMathSupportResearchConsent } from './research-export-consent'
+import { mathSupportResearchConsentSchema } from './research-export-contract'
+import { listMathSupportResearchExportOptions } from './research-export'
 import { ReportingError } from '../reporting/types'
 import { readMathSupportClassSharing, updateMathSupportClassSharing, mathSupportClassSharingSchema } from './class-sharing.service'
 import { listMathSupportClassReportOptions, readMathSupportClassAggregate } from './class-aggregate.service'
@@ -178,6 +181,14 @@ mathSupportSchoolRouter.patch('/actions/:id', authenticateSchool, handle(req => 
 mathSupportSchoolRouter.post('/actions/:id/followups', authenticateSchool, handle(req =>
   recordMathSupportFollowup({ actor: req.user!, ...actionPath.parse(req.params), request: mathSupportFollowupSchema.parse(req.body),
     revision: episodeRevisionSchema.parse(req.get('If-Match')), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) }), 201))
+
+mathSupportSchoolRouter.get('/episodes/:episodeId/research-export-options', authenticateSchool, requireRecentSchoolMfa, handle(req =>
+  listMathSupportResearchExportOptions(req.user!, path.parse(req.params).episodeId)))
+mathSupportSchoolRouter.get('/episodes/:episodeId/research-consent', authenticateSchool, handle(req =>
+  listMathSupportResearchConsent(req.user!, path.parse(req.params).episodeId)))
+mathSupportSchoolRouter.post('/episodes/:episodeId/research-consent', authenticateSchool, handle(req =>
+  updateMathSupportResearchConsent({ actor: req.user!, ...path.parse(req.params), request: mathSupportResearchConsentSchema.parse(req.body),
+    commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) })))
 
 mathSupportSchoolRouter.get('/episodes/:episodeId/report-sharing', authenticateSchool, handle(req =>
   listMathSupportCaseSharing(req.user!, path.parse(req.params).episodeId)))

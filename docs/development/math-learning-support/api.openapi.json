@@ -818,11 +818,140 @@
         }
       }
     },
+    "/episodes/{episodeId}/research-export-options": {
+      "get": {
+        "summary": "List currently authorized research projects and exact source slots",
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Research choices with current consent and data-ceiling checks"
+          },
+          "403": {
+            "description": "Research or School export authority unavailable"
+          }
+        }
+      }
+    },
+    "/episodes/{episodeId}/research-consent": {
+      "get": {
+        "summary": "List current research consent choices for the authenticated participant",
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Exact project, source, purpose and the actor’s current choices"
+          },
+          "404": {
+            "description": "No current consent scope"
+          }
+        }
+      },
+      "post": {
+        "summary": "Record or withdraw one project- and source-specific research consent",
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "grantId",
+                  "sourceScope",
+                  "profile",
+                  "permission",
+                  "disclosureHash",
+                  "allowed"
+                ],
+                "properties": {
+                  "grantId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "sourceScope": {
+                    "type": "string"
+                  },
+                  "profile": {
+                    "enum": [
+                      "AUTHORIZED_SCORES",
+                      "AUTHORIZED_RAW"
+                    ]
+                  },
+                  "permission": {
+                    "enum": [
+                      "RESPONDENT",
+                      "STUDENT",
+                      "GUARDIAN"
+                    ]
+                  },
+                  "disclosureHash": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "allowed": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Decision recorded for this source and role"
+          },
+          "404": {
+            "description": "Source unavailable to this participant"
+          },
+          "409": {
+            "description": "Disclosure changed or command key conflicts"
+          }
+        }
+      }
+    },
     "/episodes/{episodeId}/export": {
       "post": {
         "operationId": "post_episodes_episodeId_export",
         "summary": "Queue authorized export",
-        "description": "STATUS_ONLY creates a private ZIP request in the existing export queue. Score and raw data profiles require independent research and source authorization.",
+        "description": "STATUS_ONLY records implementation metadata. Research requests supply projectId, the selected grantId and exact attemptId:epoch:slotKey coordinates. Current source, project and participant permissions apply through download.",
         "security": [
           {
             "platformSession": []
