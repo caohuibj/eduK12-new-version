@@ -1,11 +1,9 @@
-import { createHash } from 'node:crypto'
-import { readFileSync, statSync } from 'node:fs'
 import { z } from 'zod'
 import { retainImmutableCanonicalValue } from '../../assessment-runtime/canonical'
 import { developmentBand } from '../plans'
 
-export const PRIVATE_STUDENT_BANK_SHA256 = 'c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889'
-const bankLimitBytes = 5 * 1024 * 1024
+import { readFrozenStudentBank, StudentDevelopmentProtocolError as LearningProtocolError } from '../private-bank'
+export { PRIVATE_STUDENT_BANK_SHA256, StudentDevelopmentProtocolError as LearningProtocolError } from '../private-bank'
 const form = z.enum(['A', 'B'])
 const optionId = z.enum(['A', 'B', 'C', 'D'])
 const common = z.object({
@@ -48,25 +46,8 @@ export type LearningBand = LearningItem['band']
 export type LearningForm = LearningItem['form']
 export type OptionId = LearningItem['key']
 
-export class LearningProtocolError extends Error {
-  constructor(public readonly code: 'MATERIAL_UNAVAILABLE' | 'REFERENCE_MISMATCH' | 'PROTOCOL_DEVIATION' | 'RESTART_REQUIRED') {
-    super(code)
-  }
-}
-
-/** Only the bound private backend input may be used. Missing or altered data cannot fall back to a different form. */
 export function loadPrivateLearningMaterials(path: string) {
-  let bytes: Buffer
-  try {
-    const stats = statSync(path)
-    if (!stats.isFile() || stats.size > bankLimitBytes) throw new LearningProtocolError('MATERIAL_UNAVAILABLE')
-    bytes = readFileSync(path)
-  } catch {
-    throw new LearningProtocolError('MATERIAL_UNAVAILABLE')
-  }
-  if (bytes.length > bankLimitBytes || createHash('sha256').update(bytes).digest('hex') !== PRIVATE_STUDENT_BANK_SHA256)
-    throw new LearningProtocolError('REFERENCE_MISMATCH')
-  const parsed = archive.parse(JSON.parse(bytes.toString('utf8')))
+  const parsed = archive.parse(readFrozenStudentBank(path))
   const ids = new Set<string>()
   for (const [task, items] of Object.entries(parsed.banks)) {
     for (const item of items) {

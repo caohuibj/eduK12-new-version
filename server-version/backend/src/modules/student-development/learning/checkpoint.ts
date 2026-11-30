@@ -1,7 +1,5 @@
-import {
-  type CompositeCheckpointDb, CompositeCheckpointError, readCompositeCheckpoint, saveCompositeCheckpoint,
-} from '../../assessment-runtime/composite-checkpoint.service'
-import { createTrialEnvelope } from '../../cognitive/v2/trial-envelope'
+import type { CompositeCheckpointDb } from '../../assessment-runtime/composite-checkpoint.service'
+import { advanceControlledCheckpoint, type ControlledSlotBinding, type ControlledStepCommand } from '../controlled-checkpoint'
 import {
   commitArithmeticStep, initializeArithmeticSteps, presentArithmeticStep, type ArithmeticStepState,
 } from './arithmetic-steps'
@@ -12,23 +10,12 @@ import { commitRestudyStep, initializeRestudySteps, presentRestudyStep, type Res
 import { LearningProtocolError, type PrivateLearningMaterials } from './materials'
 import type { ArithmeticPlan, JudgmentPlan, RestudyPlan } from './protocol'
 
-type SlotBinding = {
-  attemptId: string
-  attemptEpoch: number
-  publicationHash: string
-  allowedSlotKeys: ReadonlySet<string>
-  slotKey: string
-  itemId: string
-  expiresAt: Date
-}
-
-type Command = { type: 'start' | 'present' } | { type: 'commit'; command: unknown } | { type: 'refresh' }
 type State = ArithmeticStepState | JudgmentStepState | RestudyStepState
 export type LearningPlan = ArithmeticPlan | JudgmentPlan | RestudyPlan
 
 function step(
   materials: PrivateLearningMaterials, plan: LearningPlan, stored: Record<string, unknown> | undefined,
-  action: Command, now: number, facilitatorConfirmedProbability: boolean,
+  action: ControlledStepCommand, now: number, facilitatorConfirmedProbability: boolean,
 ) {
   const initial = plan.task === 'M03' ? initializeJudgmentSteps(plan, now)
     : plan.task === 'M04' ? initializeRestudySteps(plan, now) : initializeArithmeticSteps(plan, now)
@@ -66,52 +53,20 @@ function step(
  */
 export async function advanceLearningCheckpoint(
   db: CompositeCheckpointDb, input: {
-    binding: SlotBinding
+    binding: ControlledSlotBinding
     plan: LearningPlan
     materials: PrivateLearningMaterials
-    action: Command
+    action: ControlledStepCommand
     expectedRevision: number
     now: Date
     facilitatorConfirmedProbability?: boolean
   },
 ) {
-  const { binding, plan, materials, action, expectedRevision, now } = input
-  const { slotKey, itemId, expiresAt, allowedSlotKeys, ...identity } = binding
-  const nowMs = now.getTime()
-  if (!allowedSlotKeys.has(slotKey) || !Number.isFinite(nowMs) || !Number.isFinite(expiresAt.getTime())
-    || nowMs >= expiresAt.getTime()) throw new LearningProtocolError('REFERENCE_MISMATCH')
-
-  const snapshot = await readCompositeCheckpoint(db, { ...identity, now })
-  const locked = snapshot.envelope?.lockedUnits[slotKey]
-  if (locked) {
-    if (action.type === 'refresh' || action.type === 'start') return { revision: snapshot.revision, status: 'LOCKED' as const, view: null }
-    throw new CompositeCheckpointError(409, 'CHECKPOINT_LOCKED_UNIT_IMMUTABLE', '单元已完成并锁定')
-  }
-  if (snapshot.revision !== expectedRevision) {
-    throw new CompositeCheckpointError(409, 'CHECKPOINT_CONFLICT', '作答进度已变化，请重新读取进度')
-  }
-
-  const { state, view } = step(materials, plan, snapshot.envelope?.drafts[slotKey], action, nowMs,
-    input.facilitatorConfirmedProbability === true)
-  const drafts = { ...snapshot.envelope?.drafts }
-  drafts[slotKey] = { kind: 'STUDENT_DEVELOPMENT_LEARNING_V1', task: plan.task, state }
-  const finished = state.phase === 'finished'
-  const lockUnit = finished ? {
-    slotKey,
-    unit: {
-      unitType: 'COGNITIVE' as const,
-      itemId,
-      randomSeed: plan.seed,
-      trials: [createTrialEnvelope({
-        trialIndex: 0, phase: 'test', startedAtPerfMs: 0, endedAtPerfMs: state.lastAt - state.startsAt,
-        qualityEvents: state.endReason === 'RESTART_REQUIRED' ? ['runner_restart'] : [],
-        payload: { kind: 'STUDENT_DEVELOPMENT_LEARNING_V1', task: plan.task, state },
-      })],
-    },
-  } : undefined
-  const next = await saveCompositeCheckpoint(db, {
-    ...identity, expectedRevision, allowedSlotKeys, verifyAttemptActive: true, now, expiresAt, drafts,
-    itemTimings: snapshot.envelope?.itemTimings, lockUnit,
+  const { plan, materials, action } = input
+  return advanceControlledCheckpoint<State, ReturnType<typeof step>['view']>(db, {
+    ...input, seed: plan.seed,
+    advance: (stored, now) => step(materials, plan, stored, action, now,
+      input.facilitatorConfirmedProbability === true),
+    serialize: state => ({ kind: 'STUDENT_DEVELOPMENT_LEARNING_V1', task: plan.task, state }),
   })
-  return { revision: next.revision, status: finished ? 'LOCKED' as const : 'ACTIVE' as const, view }
 }

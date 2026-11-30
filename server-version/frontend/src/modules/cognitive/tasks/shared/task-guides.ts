@@ -3,6 +3,9 @@ export type TaskGuide = { steps: [string, string, string]; result: string }
 const guide = (see: string, decide: string, act: string, result: string): TaskGuide => ({ steps: [see, decide, act], result })
 
 export const cognitiveTaskGuides: Record<string, TaskGuide> = {
+  stu_matrix_hc: guide('观察矩阵的横行和竖列', '比较形状、数量、位置与标记', '选择并确认问号位置的图形', '先完成独立练习，再开始正式作答。'),
+  stu_logic_hc: guide('读完本题的所有条件', '逐条核对角色从左到右的排列', '选择并确认完整排列', '可在草稿区调整角色的位置。'),
+  stu_rotation_hc: guide('看指定旋转轴和方向', '想象立方体组旋转后的形状', '比较固定方向的选项并确认', '开始前可观看 X、Y、Z 三轴示范。'),
   stu_challenge_choice: guide('比较本轮两档难度和点数', '选择自己愿意做的一档', '完成两道算式', '答对会获得所选档显示的虚拟点数。'),
   stu_motive_reengage: guide('先完成一道算式', '查看真实作答反馈', '根据反馈选择下一步', '答错后可以重试、看提示、换同档题或结束。'),
   stu_learning_judgment: guide('学习配对', '凭代码判断答对的可能', '完成判断后选择配对词', '概率表示答对的可能，识别答案与判断分别确认。'),
