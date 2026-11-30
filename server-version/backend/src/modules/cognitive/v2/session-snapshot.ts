@@ -12,6 +12,7 @@ import {
 } from './final-submission-budget'
 import { cognitivePresentationDefinitionSchema, parseCognitivePresentationDefinition } from './presentation'
 import { BAD_REQUEST } from '../cognitive.errors'
+import { parseFrozenCognitiveAbilityBinding, type FrozenCognitiveAbilityBinding } from '../../cognitive-ability/contract/freeze'
 
 const protocolPhaseSchema = z.object({
   key: z.enum(['test', 'learning', 'delayed']),
@@ -52,6 +53,7 @@ export const sessionConfigSnapshotSchema = z.object({
     applicability: z.record(z.string(), z.unknown()).optional(),
   }).strict()).optional(),
   presentation: cognitivePresentationDefinitionSchema.optional(),
+  cognitiveAbilityBinding: z.unknown().optional(),
   protocol: protocolDefinitionSchema,
   protocolSignature: z.string().regex(/^[0-9a-f]{64}$/),
 }).strict()
@@ -84,6 +86,7 @@ export const createSessionConfigSnapshot = <TConfig, TTrial>(input: {
     referenceBindings?: ReferenceBindingSnapshot[]
   }
   frozenAt?: Date
+  cognitiveAbilityBinding?: FrozenCognitiveAbilityBinding
 }): SessionConfigSnapshot<TConfig> => {
   // Start/freeze boundary only. Existing snapshots are parsed below without
   // consulting current operational state, so a later pause cannot invalidate
@@ -132,6 +135,7 @@ export const createSessionConfigSnapshot = <TConfig, TTrial>(input: {
       referenceBindings: freezeReferenceApplicability(input.definition, input.runtime.referenceBindings ?? []),
     } : {}),
     ...(presentation ? { presentation } : {}),
+    ...(input.cognitiveAbilityBinding ? { cognitiveAbilityBinding: input.cognitiveAbilityBinding } : {}),
     protocol: input.definition.protocol,
     protocolSignature: computeProtocolSignature(input.definition.protocol),
   }
@@ -188,6 +192,19 @@ const parseSessionConfigSnapshotInternal = <TConfig = unknown>(
     }
   }
   assertProtocolSignature(parsed)
+  if (parsed.cognitiveAbilityBinding !== undefined) {
+    const binding = parseFrozenCognitiveAbilityBinding(parsed.cognitiveAbilityBinding)
+    if (!binding || binding.assignedConfigIdentity.testType !== parsed.testType
+      || binding.assignedConfigIdentity.configVersion !== parsed.configVersion
+      || binding.assignedConfigIdentity.engineVersion !== parsed.engineVersion
+      || binding.assignedConfigIdentity.scoringVersion !== parsed.scoringVersion
+      || binding.protocolVersion.key !== parsed.protocol.key
+      || binding.protocolVersion.version !== parsed.protocol.version
+      || binding.protocolVersion.sha256 !== parsed.protocolSignature) {
+      throw new Error('Cognitive ability binding does not match the native session snapshot')
+    }
+    parsed.cognitiveAbilityBinding = binding
+  }
   return { snapshot: parsed, compiledRuntime }
 })
 
