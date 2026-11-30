@@ -17,6 +17,7 @@ import { scoreSituationalModel } from '../src/modules/situational/situation-mode
 import type { SituationalResearchCapture } from '../src/modules/situational/situation-scientific-contract'
 import { evidenceModuleIds } from '../src/modules/teacher-assessment/evidence-module'
 
+import { checkTeacherRatings } from './check-teacher-rating'
 import { checkNewTeacherLearning, checkDevelopmentLearning } from './check-teacher-learning'
 
 import { verifySupplementary, verifyNativeDecisions } from './check-teacher-remaining-content'
@@ -57,6 +58,7 @@ function verifyFrozen(moduleId: string, compiled: CompiledModule) {
 }
 const rawItems = new Set<string>()
 let fixedKeyChecks = 0
+let ratingCases = 0
 let developmentLessonPaths = 0, nativeDecisionPaths = 0, humanEvidenceItems = 0
 let branchPaths = 0
 let frameCount = 0
@@ -166,6 +168,7 @@ for (const scenario of ['A', 'B', 'C'] as const) {
     walk([])
   }
   const samples = cases(scenario)
+  ratingCases+=checkTeacherRatings(scenario,samples,source.items,checkFields)
   humanEvidenceItems += verifySupplementary(bank, scenario, source, JSON.parse(readFileSync(join(root, 'seeds/shared_practice.json'), 'utf8')))
   if (bank.dynamicModule) {
     verifyFrozen(bank.dynamicModule.moduleId, bank.dynamicModule)
@@ -266,6 +269,8 @@ for (const scenario of ['A', 'B', 'C'] as const) {
     assert.ok(verified.includes(prefix), 'No assertion for ' + prefix)
   }
 }
+ratingCases+=checkTeacherRatings('common',cases('common'),[],checkFields)
+assert.equal(ratingCases,20)
 for (const test of cases('common')) {
   if (test.operation === 'aggregate') {
     const observations = test.input.observations as [number | null, 1 | 3][]
@@ -284,4 +289,4 @@ assert.equal(rawItems.size, 31)
 assert.equal(fixedKeyChecks, 600)
 assert.equal(branchPaths, 128)
 assert.equal(frameCount, 24)
-console.log(JSON.stringify({ compiledRuntimeHashes: digests, humanEvidenceItems, nativeDecisionPaths, developmentLessonPaths, nativeChoiceScoresChecked: fixedKeyChecks, rawEvidenceItems: rawItems.size, checkedFixtureIds: verified, completeDynamicPaths: branchPaths, storyboardFrames: frameCount }, null, 2))
+console.log(JSON.stringify({ compiledRuntimeHashes: digests, ratingCases, humanEvidenceItems, nativeDecisionPaths, developmentLessonPaths, nativeChoiceScoresChecked: fixedKeyChecks, rawEvidenceItems: rawItems.size, checkedFixtureIds: verified, completeDynamicPaths: branchPaths, storyboardFrames: frameCount }, null, 2))
