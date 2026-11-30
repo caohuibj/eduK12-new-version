@@ -822,6 +822,94 @@ suite('School math support assignment through student report in PostgreSQL', () 
       expect.objectContaining({ text: '新规则应用题有效作答 1 道，答对 1 道。', metric: { value: 1, quality: 'limited', unit: 'ratio', validN: 1, plannedN: 8 } }),
       expect.objectContaining({ text: '本次学习卡未完整呈现。第 1 题，答题前估计 75%，实际答对。' }),
     ]))
+
+    const restudyEpisode = expectOk(await request(teacher, '/episodes', {
+      subjectStudentId: primary.id, classId: room, periodId, band: 'P1', purpose: 'TARGETED',
+      responsibleActorId: teacher.id, retentionPolicyId,
+    }), 201)
+    const restudyPath = '/episodes/' + restudyEpisode.id
+    const restudyProfile = listMathSupportProfiles().find(row => row.band === 'P1' && row.form === restudyEpisode.form)!
+    const restudyKey = restudyProfile.optionalStudentTools.find(id => id.endsWith('_restudy'))!
+    const restudySource = loadMathLearningBank().get(restudyKey)!
+    if (restudySource.test_type !== 'ml_math_restudy') throw new Error('Wrong restudying material')
+    const restudyFrozen = expectOk(await request(teacher, restudyPath + '/compile', {
+      protocolKey: restudyProfile.protocolKey, form: restudyProfile.form,
+      knowledgeStates: { [getMathSupportExposure(restudyKey)!.confirmationKey]: 'TAUGHT' }, optionalStudentTools: [restudyKey],
+      accommodations: { neutralReadAloud: true, inputMode: 'POINT_AND_RECORDER', administrationTimeZone: 'Asia/Tokyo' },
+    }, 'POST', { 'If-Match': '1' }))
+    const { assignmentIds: [restudyRoleId] } = expectOk(await request(teacher, restudyPath + '/assign',
+      { snapshotHash: restudyFrozen.snapshotHash }, 'POST', { 'If-Match': '2' }))
+    const restudyNotice = expectOk(await request(parent, restudyPath + '/guardian-notice'))
+    expectOk(await request(parent, restudyPath + '/guardian-consent', { disclosureHash: restudyNotice.disclosureHash, accepted: true }))
+    const restudyRolePath = '/roles/' + restudyRoleId
+    const restudyRole = expectOk(await request(primary, restudyRolePath))
+    expectOk(await request(primary, restudyRolePath + '/consent', { disclosureHash: restudyRole.notice.disclosureHash, accepted: true }))
+    const restudyAttempt = expectOk(await request(primary, restudyRolePath + '/start', {}))
+    const restudyRuntime = '/composite-attempts/' + restudyAttempt.attemptId + '/v2'
+    const restudyPage = expectOk(await request(primary, restudyRuntime + '/whole'))
+    let restudyRevision = 0
+    const restudyUrl = restudyRuntime + '/learning/' + restudyKey
+    async function restudyStep(action: object) {
+      const result = expectOk(await request(primary, restudyUrl, { attemptEpoch: 1, expectedRevision: restudyRevision, action }))
+      restudyRevision = result.revision
+      return result
+    }
+    const restudyCommit = (command: object) => restudyStep({ type: 'commit', command })
+    const [firstRound, secondRound] = restudySource.rounds
+    await restudyStep({ type: 'start' })
+    await restudyCommit({ kind: 'startPractice' })
+    for (const item of restudySource.practice) {
+      await restudyCommit({ kind: 'answer', itemId: item.item_id, optionKey: item.answer_key })
+      await restudyCommit({ kind: 'nextPractice' })
+    }
+    const firstPre = firstRound.pretest[0]
+    const reveal = { type: 'commit', command: { kind: 'viewFeedback', round: 1, itemId: firstPre.item_id } }
+    expect((await restudyCommit({ kind: 'beginRound' })).view).toMatchObject({ phase: 'mathRestudyStudy', round: 1 })
+    await restudyCommit({ kind: 'interrupt' })
+    const secureStep = (action: object, revision = restudyRevision, key = randomUUID()) =>
+      request(primary, restudyUrl, { attemptEpoch: 1, expectedRevision: revision, action }, 'POST', { 'Idempotency-Key': key })
+    expect(await secureStep(reveal)).toMatchObject({ code: 409, json: { code: 'PRETEST_NOT_COMPLETE' } })
+    let feedback
+    for (const item of firstRound.pretest) feedback = (await restudyCommit({ kind: 'skip', itemId: item.item_id })).view
+    expect(feedback).toMatchObject({ phase: 'mathRestudyFeedback', condition: firstRound.condition })
+    expect(JSON.stringify(feedback)).not.toMatch(/"(correctText|answer_key|rationale)"/)
+    const otherRound = { type: 'commit', command: { kind: 'viewFeedback', round: 2, itemId: secondRound.pretest[0].item_id } }
+    expect(await secureStep(otherRound)).toMatchObject({ code: 404, json: { code: 'FEEDBACK_UNAVAILABLE' } })
+    expect((await request(parent, restudyUrl, { attemptEpoch: 1, expectedRevision: restudyRevision, action: reveal })).code).toBe(404)
+    const oldRevision = restudyRevision
+    const revealKey = randomUUID()
+    const itemReveal = expectOk(await secureStep(reveal, oldRevision, revealKey))
+    expect(itemReveal.view).toMatchObject({ phase: 'mathRestudyFeedbackDetail', itemId: firstPre.item_id,
+      status: 'SKIPPED', selectedText: null, correctText: firstPre.answer_text })
+    expect(expectOk(await secureStep(reveal, oldRevision, revealKey))).toEqual(itemReveal)
+    restudyRevision = itemReveal.revision
+    const studyAction = { type: 'commit', command: { kind: 'startRestudy', round: 1,
+      ...(firstRound.condition === 'self' ? { indices: [0, 1, 2, 3] } : {}),
+    } }
+    const studyRevision = restudyRevision
+    const studyKey = randomUUID()
+    const locked = expectOk(await secureStep(studyAction, studyRevision, studyKey))
+    restudyRevision = locked.revision
+    expect(locked.view).toMatchObject({ phase: 'mathRestudyStudy', round: 1, initial: false, count: 4 })
+    expect(await secureStep(reveal, oldRevision, revealKey)).toMatchObject({ code: 409, json: { code: 'FEEDBACK_CLOSED' } })
+    expect(await secureStep(reveal)).toMatchObject({ code: 409, json: { code: 'FEEDBACK_CLOSED' } })
+    const checkpoint = expectOk(await request(primary, restudyRuntime + '/checkpoint'))
+    expect(checkpoint.envelope.drafts[restudyKey]).toBeUndefined()
+    await restudyCommit({ kind: 'interrupt' })
+    expect(await secureStep(studyAction, studyRevision, studyKey)).toMatchObject({ code: 409, json: { code: 'RESTART_REQUIRED' } })
+    for (const item of firstRound.posttest) {
+      await restudyCommit({ kind: 'answer', itemId: item.item_id, optionKey: item.answer_key })
+    }
+    expect((await restudyStep({ type: 'start' })).view).toEqual({ phase: 'mathRestudyControl', step: 'round_break' })
+    expect((await restudyCommit({ kind: 'stop' })).status).toBe('LOCKED')
+    expectOk(await request(primary, restudyRuntime + '/whole/submit', {
+      attemptEpoch: 1, submissionId: randomUUID(), publicationHash: restudyPage.publicationHash, slotSetHash: restudyPage.slotSetHash, units: {},
+    }))
+    const restudyReport = expectOk(await request(primary, restudyPath + '/report?audience=STUDENT')).report
+    expect(restudyReport.cards).toEqual(expect.arrayContaining([
+      expect.objectContaining({ text: expect.stringContaining('后测有效 12 题，答对 12 题。正确率 100.0%。') }),
+      expect.objectContaining({ text: expect.stringContaining('本轮未达到报告配对变化的条件。') }),
+    ]))
   }, 60_000)
 
 })

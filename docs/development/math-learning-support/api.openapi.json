@@ -1668,6 +1668,12 @@
                   "POINT_AND_RECORDER"
                 ]
               },
+              "administrationTimeZone": {
+                "type": "string",
+                "maxLength": 100,
+                "default": "Asia/Shanghai",
+                "description": "施测地点的 IANA 时区。冻结后用于重学两轮之间的当地日界。"
+              },
               "visualScale": {
                 "type": "number",
                 "minimum": 1,

@@ -7,7 +7,7 @@ import type { CognitiveSeed } from '../cognitive/task-seed.types'
 import { metric } from '../cognitive/task-primitives'
 import { formSchema } from './catalog'
 import {
-  mathLearningBand, mathLearningConfigSchema, mathLearningConfigVersion, mathLearningMaterialSha256, mathLearningVersion,
+  mathLearningBand, mathLearningConfigSchema, mathLearningConfigVersion, mathLearningMaterialSha256, mathLearningVersion, defaultMathSupportAdministrationTimeZone,
   type MathLearningConfig, type MathLearningType,
 } from './learning-identity'
 
@@ -61,6 +61,7 @@ export function buildMathLearningTaskProduct<Trial>(input: {
   }
   const seeds: CognitiveSeed[] = mathLearningBand.options.flatMap(band => formSchema.options.map(form => {
     const config: MathLearningConfig = { band, form, materialDigest: mathLearningMaterialSha256,
+      ...(testType === 'ml_math_restudy' ? { administrationTimeZone: defaultMathSupportAdministrationTimeZone } : {}),
       report: { reportVersion: mathLearningVersion, referenceMode: 'none' } }
     return { testType, ...version, status: 'DRAFT', config, configVersion: mathLearningConfigVersion(config),
       name: [name, band, form + ' 卷'].join(' · ') }

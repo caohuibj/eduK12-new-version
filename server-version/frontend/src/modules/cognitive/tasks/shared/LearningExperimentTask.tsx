@@ -1,3 +1,4 @@
+import { isMathRestudyView, type MathRestudyAction, type MathRestudyFeedbackDetail, type MathRestudyView } from './math-restudy-types'
 import { isMathMonitorView, type MathMonitorAction, type MathMonitorView } from './math-monitor-types'
 import type { MathChallengeAction, MathChallengeView } from './math-challenge-types'
 import type { MathReengageAction, MathReengageView } from './math-reengage-types'
@@ -9,9 +10,9 @@ import {
   LearningExperimentGuide, LearningExperimentStep, type LearningExperimentAction, type LearningExperimentView, type RestudyAnswerDetail,
 } from './LearningExperimentStep'
 
-type StepAction = { type: 'start' | 'present' | 'refresh' } | { type: 'commit'; command: LearningExperimentAction | ReasoningAction | MathCoreAction | MathReengageAction | MathChallengeAction | MathMonitorAction }
+type StepAction = { type: 'start' | 'present' | 'refresh' } | { type: 'commit'; command: LearningExperimentAction | ReasoningAction | MathCoreAction | MathReengageAction | MathChallengeAction | MathMonitorAction | MathRestudyAction }
 export type LearningStepRequest = { action: StepAction; expectedRevision: number; attemptEpoch: number }
-export type LearningStepResponse = { revision: number; status: 'ACTIVE' | 'LOCKED'; view: LearningExperimentView | RestudyAnswerDetail | ReasoningView | MathCoreView | MathReengageView | MathChallengeView | MathMonitorView | null }
+export type LearningStepResponse = { revision: number; status: 'ACTIVE' | 'LOCKED'; view: LearningExperimentView | RestudyAnswerDetail | ReasoningView | MathCoreView | MathReengageView | MathChallengeView | MathMonitorView | MathRestudyView | MathRestudyFeedbackDetail | null }
 
 export function LearningExperimentTask({ task, initialRevision, advance, onLocked }: {
   task: LearningTask
@@ -46,7 +47,8 @@ export function LearningExperimentTask({ task, initialRevision, advance, onLocke
         && result.view.phase !== 'mathCoreItem' && result.view.phase !== 'mathCoreControl'
         && result.view.phase !== 'mathReengageItem' && result.view.phase !== 'mathReengageDecision'
         && result.view.phase !== 'mathReengageControl' && result.view.phase !== 'mathChallengeItem'
-        && result.view.phase !== 'mathChallengeOffer' && result.view.phase !== 'mathChallengeControl' && !isMathMonitorView(result.view)) setScreen({ view: result.view, revision: result.revision })
+        && result.view.phase !== 'mathChallengeOffer' && result.view.phase !== 'mathChallengeControl' && !isMathMonitorView(result.view) && !isMathRestudyView(result.view)
+        && result.view.phase !== 'mathRestudyFeedbackDetail') setScreen({ view: result.view, revision: result.revision })
       else throw new Error('缺少服务端任务步骤')
     } catch {
       setScreen(null)

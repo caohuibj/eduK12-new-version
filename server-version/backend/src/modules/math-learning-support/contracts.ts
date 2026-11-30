@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { mathSupportTimeZoneSchema } from './learning-identity'
 import { bandSchema, formSchema, knowledgeStateSchema } from './catalog'
 
 const key = z.string().trim().min(1).max(200)
@@ -22,6 +23,7 @@ export const compileRequestSchema = z.object({
   accommodations: z.object({
     neutralReadAloud: z.boolean(),
     inputMode: z.enum(['SELF', 'POINT_AND_RECORDER']),
+    administrationTimeZone: mathSupportTimeZoneSchema.optional(),
     visualScale: z.number().min(1).max(3).optional(),
   }).strict(),
   explicitAlternative: z.literal('FULL_ORIGINAL_EXPERIENCE').nullish(),

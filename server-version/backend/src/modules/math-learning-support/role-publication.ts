@@ -23,7 +23,7 @@ import {
 } from './core-identity'
 import { bindMathCoreTask } from './core-materials'
 import {
-  getSchoolMathLearningType, mathLearningBand, mathLearningConfigVersion, mathLearningMaterialSha256, mathLearningVersion, type MathLearningConfig,
+  getSchoolMathLearningType, mathLearningBand, mathLearningConfigVersion, mathLearningMaterialSha256, mathLearningVersion, defaultMathSupportAdministrationTimeZone, type MathLearningConfig,
 } from './learning-identity'
 import { bindMathLearningMaterial } from './learning-materials'
 import { MathSupportEpisodeError } from './episode.service'
@@ -130,6 +130,9 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
       }
       const learningConfig: MathLearningConfig | null = mathLearning ? {
         band: mathLearningBand.parse(materialBand), form, materialDigest: mathLearningMaterialSha256,
+        ...(mathLearning === 'ml_math_restudy' ? {
+          administrationTimeZone: definition.accommodations.administrationTimeZone ?? defaultMathSupportAdministrationTimeZone,
+        } : {}),
         report: { reportVersion: mathLearningVersion, referenceMode: 'none' },
       } : null
       if (mathLearning && learningConfig) bindMathLearningMaterial(mathLearning, learningConfig)

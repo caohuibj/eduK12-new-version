@@ -11,6 +11,7 @@ type StepView = NonNullable<LearningStepResponse['view']>
 export function useMathSupportLearning<View extends StepView>(
   { initialRevision, advance, onLocked }: MathSupportLearningProps,
   accepts: (view: StepView | null) => view is View,
+  timedAction?: (view: View, visibleMs: number) => LearningStepRequest['action'],
 ) {
   const dependencies = useRef({ advance, onLocked, accepts })
   dependencies.current = { advance, onLocked, accepts }
@@ -46,9 +47,11 @@ export function useMathSupportLearning<View extends StepView>(
 
   useEffect(() => {
     if (!view || !('remainingMs' in view) || typeof view.remainingMs !== 'number') return
-    const timer = window.setTimeout(() => void send({ type: 'refresh' }), view.remainingMs + 100)
+    const shownAt = performance.now()
+    const timer = window.setTimeout(() =>
+      void send(timedAction?.(view, performance.now() - shownAt) ?? { type: 'refresh' }), view.remainingMs + 100)
     return () => window.clearTimeout(timer)
-  }, [send, view])
+  }, [send, view, timedAction])
 
   return { view, waiting, failed, choice, setChoice, send,
     commit: (command: Extract<LearningStepRequest['action'], { type: 'commit' }>['command']) =>

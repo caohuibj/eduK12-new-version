@@ -87,6 +87,7 @@ export function buildPrivateStudentReport(input: {
   let reengagementObserved = false
   let challengeObserved = false
   let monitoringObserved = false
+  let restudyObserved = false
   let hasUsableEvidence = false
   let highBurden: number | null = null
   let highTension: number | null = null
@@ -179,6 +180,59 @@ export function buildPrivateStudentReport(input: {
       cards.push({ type: 'task', text: summary + examples.join(''), sourceRefIndices: [ref] })
       continue
     }
+    if (fact.testType === 'ml_math_restudy') {
+      const conditions = [{ key: 'self', label: '自选轮' }, { key: 'assigned', label: '指定轮' }] as const
+      const ref = sourceRef()
+      const gains = conditions.map(({ key, label }) => {
+        const metric = (field: string) => fact.metrics[key + field]
+        const preValid = count(metric('PreValid'))
+        const preCorrect = count(metric('PreCorrect'))
+        const postValid = count(metric('PostValid'))
+        const postCorrect = count(metric('PostCorrect'))
+        const pairedN = count(metric('PairedN'))
+        const gain = metric('PairedGainPp')
+        if (preValid > 12 || preCorrect > preValid || postValid > 12 || postCorrect > postValid
+          || pairedN > Math.min(preValid, postValid)
+          || (gain !== null && (typeof gain !== 'number' || !Number.isFinite(gain) || Math.abs(gain) > 100 || pairedN < 9)))
+          throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+        hasUsableEvidence ||= preValid + postValid > 0
+        const pre = '前测有效 ' + preValid + ' 题，答对 ' + preCorrect + ' 题。'
+          + (preValid >= 9 ? '正确率 ' + (100 * preCorrect / preValid).toFixed(1) + '%。' : '')
+        const post = '后测有效 ' + postValid + ' 题，答对 ' + postCorrect + ' 题。'
+          + (postValid >= 9 ? '正确率 ' + (100 * postCorrect / postValid).toFixed(1) + '%。' : '')
+        const text = label + '。' + pre + post + '前后配对 ' + pairedN + ' 题。'
+          + (gain !== null ? '配对变化 ' + gain.toFixed(1) + ' 个百分点。' : '本轮未达到报告配对变化的条件。')
+        cards.push({ type: 'task', text, sourceRefIndices: [ref] })
+        if (key === 'self' && count(metric('SelectedN')) === 4) {
+          const selectedWeak = count(metric('SelectedWeakN'))
+          const selectedMissing = count(metric('SelectedMissingN'))
+          const weak = count(metric('WeakN'))
+          const coverage = weak ? selectedWeak / Math.min(4, weak) : null
+          if (weak !== preValid - preCorrect || selectedWeak > weak || selectedWeak + selectedMissing > 4
+            || metric('WeakSelectionCoverage') !== coverage)
+            throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+          restudyObserved = true
+          const description = '你选择的 4 张重学卡中，有 ' + selectedWeak + ' 张对应前测中观察到的错误，另有 '
+            + selectedMissing + ' 张前测没有有效答案。'
+            + (weak ? '这是本次选择对已观察错误的覆盖。' : '前测没有观察到错误，暂不能给出覆盖比例。')
+          cards.push({ type: 'task', text: description, sourceRefIndices: [ref],
+            metric: { value: coverage, unit: 'ratio', validN: Math.min(4, weak), plannedN: 4,
+              quality: coverage === null ? 'unavailable' : 'complete' } })
+        }
+        return gain
+      })
+      const crossDay = count(fact.metrics.crossDay)
+      const [self, assigned] = gains
+      const difference = !crossDay && self !== null && assigned !== null ? self - assigned : null
+      if (crossDay > 1 || fact.metrics.gainDifferencePp !== difference) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+      cards.push({ type: 'task', sourceRefIndices: [ref],
+        text: (crossDay ? '两轮跨日完成，按各轮结果回看。'
+          : difference === null ? '' : '本次自选轮与指定轮的配对变化相差 ' + difference.toFixed(1) + ' 个百分点。')
+          + '前后练习用了不同输入。前测回看本身也可能帮助记忆，结果反映本次练习。' })
+      if (restudyObserved) cards.push({ type: 'action', sourceRefIndices: [ref],
+        text: '在已批改的作业上圈出两道想再学的题，写下原因。先试着解释，再做一次。隔一天找一道同结构的新题核对。' })
+      continue
+    }
     if (fact.testType === 'ml_math_reengage') {
       const { planned, errorOpportunities, reengaged, hintChosen, validRetryResponses, retryCorrect } =
         Object.fromEntries(['planned', 'errorOpportunities', 'reengaged', 'hintChosen', 'validRetryResponses', 'retryCorrect']
@@ -235,7 +289,7 @@ export function buildPrivateStudentReport(input: {
     && ruleEvidence[rule.id] !== null).sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id))
   const primaryActionIds = [...new Set(actionRules.flatMap(rule => rule.actionIds))].slice(0, reportRules.maximumPrimaryActions)
   if (!primaryActionIds.length) primaryActionIds.push(reengagementObserved ? 'math_student_error_help'
-    : monitoringObserved ? 'math_student_monitoring' : challengeObserved ? 'math_student_autonomy' : hasUsableEvidence ? 'math_task_quantity' : reportRules.defaultActionWhenNoUsableEvidence)
+    : monitoringObserved ? 'math_student_monitoring' : challengeObserved || restudyObserved ? 'math_student_autonomy' : hasUsableEvidence ? 'math_task_quantity' : reportRules.defaultActionWhenNoUsableEvidence)
   for (const rule of actionRules) {
     if (rule.actionIds.some(id => primaryActionIds.includes(id))) {
       cards.push({ type: 'action', text: rule.shortText, sourceRefIndices: [ruleEvidence[rule.id]!] })

@@ -4,6 +4,8 @@ import { OrganizationDomainError } from '../organization/types'
 import { advanceMathCoreCheckpoint } from '../math-learning-support/core-checkpoint'
 import { advanceMathChallengeCheckpoint } from '../math-learning-support/challenge-checkpoint'
 import { advanceMathMonitorCheckpoint } from '../math-learning-support/monitor-checkpoint'
+import { mathRestudyFeedbackOpenedSchema } from '../math-learning-support/restudy-steps'
+import { advanceMathRestudyCheckpoint, assertCurrentMathRestudyCard, readMathRestudyFeedback } from '../math-learning-support/restudy-checkpoint'
 import { advanceMathReengageCheckpoint } from '../math-learning-support/reengage-checkpoint'
 import { getSchoolMathLearningType, mathLearningConfigSchema } from '../math-learning-support/learning-identity'
 import { getMathCoreType, mathCoreConfigSchema } from '../math-learning-support/core-identity'
@@ -318,6 +320,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
           switch (mathLearning) {
             case 'ml_math_challenge': return advanceMathChallengeCheckpoint(tx, input)
             case 'ml_math_monitor': return advanceMathMonitorCheckpoint(tx, input)
+            case 'ml_math_restudy': return advanceMathRestudyCheckpoint(tx, input)
             case 'ml_math_reengage': return advanceMathReengageCheckpoint(tx, input)
           }
         }
@@ -346,7 +349,28 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
           payload: { operation: 'MATH_SUPPORT_STEP', attemptId: ctx.attempt.id, slotKey: slot.slotKey, attemptEpoch, expectedRevision, action },
           work: async tx => ({ cipher: encryptCompactField(await step(tx)) }),
         })
-        return success(res, decryptCompactField<Awaited<ReturnType<typeof step>>>(receipt.cipher))
+        const restored = decryptCompactField<Awaited<ReturnType<typeof step>>>(receipt.cipher)
+        const feedback = mathLearning === 'ml_math_restudy' ? mathRestudyFeedbackOpenedSchema.safeParse(restored.view) : null
+        if (feedback?.success) {
+          const requested = feedback.data
+          const config = mathLearningConfigSchema.parse(slot.sessionSnapshot.config)
+          const view = await prisma.$transaction(async tx => {
+            await ctx.verifyAuthorityInTx!(tx)
+            return readMathRestudyFeedback(tx, binding, config, requested, new Date())
+          })
+          return success(res, { ...restored, view })
+        }
+        const view = restored.view
+        if (mathLearning === 'ml_math_restudy' && view && typeof view === 'object' && 'phase' in view
+          && view.phase === 'mathRestudyStudy' && 'cardToken' in view && typeof view.cardToken === 'string') {
+          const token = view.cardToken
+          const config = mathLearningConfigSchema.parse(slot.sessionSnapshot.config)
+          await prisma.$transaction(async tx => {
+            await ctx.verifyAuthorityInTx!(tx)
+            await assertCurrentMathRestudyCard(tx, binding, config, token, new Date())
+          })
+        }
+        return success(res, restored)
       }
       return success(res, await prisma.$transaction(step))
     } catch (err) {
