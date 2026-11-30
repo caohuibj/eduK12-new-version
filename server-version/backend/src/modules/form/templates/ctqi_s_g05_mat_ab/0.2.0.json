@@ -1,0 +1,1300 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "ctqi_s_g05_mat_ab",
+  "version": "0.2.0",
+  "title": "课堂评教 · 5年级 · 数学 · 学生评教 · AB题块 · 候选试用",
+  "definition": {
+    "schemaVersion": 2,
+    "pages": [
+      {
+        "pageKey": "g1",
+        "title": "第1组",
+        "questions": [
+          {
+            "itemKey": "s-b3-i11-a",
+            "type": "SINGLE",
+            "prompt": "开始学新内容前，老师说明这节课要掌握什么。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i11-b",
+            "type": "SINGLE",
+            "prompt": "做课堂任务时，老师说明这项任务能帮我们学会什么。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i12-a",
+            "type": "SINGLE",
+            "prompt": "老师解释本课重要概念的意思。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i12-b",
+            "type": "SINGLE",
+            "prompt": "老师指出新内容与哪些学过的知识有关。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "sub-mat-s-i13-a-b3",
+            "type": "SINGLE",
+            "prompt": "老师对着图指出，算式中的数分别表示什么。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i13-b",
+            "type": "SINGLE",
+            "prompt": "老师做示范时，说出为什么这样做关键的一步。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i14-a",
+            "type": "SINGLE",
+            "prompt": "复习时，老师让我先不看材料，回想之前学过的内容。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "sub-mat-s-i14-b-b3",
+            "type": "SINGLE",
+            "prompt": "老师改变题目条件，让我判断学过的方法还能不能用。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          }
+        ],
+        "description": "想一想施测员列出的最近五节这门课。每题都问你自己遇到的事。遇到了这种情况，老师一次也没这样做，可以选“从未”。记不清、没有遇到这种情况，也可以选相应选项。你可以跳过任何一题。"
+      },
+      {
+        "pageKey": "g2",
+        "title": "第2组",
+        "questions": [
+          {
+            "itemKey": "s-b3-i21-a",
+            "type": "SINGLE",
+            "prompt": "老师的问题需要我解释事情发生的原因。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "sub-mat-s-i21-b-b3",
+            "type": "SINGLE",
+            "prompt": "老师给我不能直接照例题做的数学问题。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i22-a",
+            "type": "SINGLE",
+            "prompt": "我提出自己的看法时，老师给我机会说明理由。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "sub-mat-s-i22-b-b3",
+            "type": "SINGLE",
+            "prompt": "老师让我们比较不同解法的理由。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "pageKey": "g3",
+        "title": "第3组",
+        "questions": [
+          {
+            "itemKey": "s-b3-i31-a",
+            "type": "SINGLE",
+            "prompt": "老师让我用自己的作答或作品展示学到了什么。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "sub-mat-s-i31-b-b3",
+            "type": "SINGLE",
+            "prompt": "老师追问我解题时是怎样想的。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i32-a",
+            "type": "SINGLE",
+            "prompt": "老师给的建议能让我知道下一步怎样改。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i32-b",
+            "type": "SINGLE",
+            "prompt": "老师提了建议后，我有机会用它修改自己的作答或作品。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "pageKey": "g4",
+        "title": "第4组",
+        "questions": [
+          {
+            "itemKey": "s-b3-i41-a",
+            "type": "SINGLE",
+            "prompt": "进行课堂活动时，我知道要遵守哪些规则。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i41-b",
+            "type": "SINGLE",
+            "prompt": "我做任务时，老师查看我做到哪一步了。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i42-a",
+            "type": "SINGLE",
+            "prompt": "课堂换活动时，我能顺利开始下一项任务。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i42-b",
+            "type": "SINGLE",
+            "prompt": "课堂上给的时间够我认真尝试任务。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "pageKey": "g5",
+        "title": "第5组",
+        "questions": [
+          {
+            "itemKey": "s-b3-i51-a",
+            "type": "SINGLE",
+            "prompt": "我说明自己的想法时，老师听我把话说完。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i51-b",
+            "type": "SINGLE",
+            "prompt": "有地方没弄懂时，我敢把疑问告诉老师。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i52-a",
+            "type": "SINGLE",
+            "prompt": "我有进步时，老师指出我具体在哪一处做得更好了。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i52-b",
+            "type": "SINGLE",
+            "prompt": "我因为学得不顺利而难过时，老师耐心听我说。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "pageKey": "g6",
+        "title": "第6组",
+        "questions": [
+          {
+            "itemKey": "s-b3-i61-a",
+            "type": "SINGLE",
+            "prompt": "做课堂活动时，我有机会参与其中的任务。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i61-b",
+            "type": "SINGLE",
+            "prompt": "老师留出时间让我先独立尝试课堂任务。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i62-a",
+            "type": "SINGLE",
+            "prompt": "做课堂任务时，老师给我机会自己选择做法。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i62-b",
+            "type": "SINGLE",
+            "prompt": "做任务前，老师让我先想想自己准备分几步做。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "pageKey": "g7",
+        "title": "第7组",
+        "questions": [
+          {
+            "itemKey": "s-b3-i71-a",
+            "type": "SINGLE",
+            "prompt": "课堂任务的难度让我认真试一试就有希望完成。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i71-b",
+            "type": "SINGLE",
+            "prompt": "我遇到困难时，老师给的提示能帮我继续做下去。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i72-a",
+            "type": "SINGLE",
+            "prompt": "做课堂任务时，我能拿到需要的材料或工具。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "s-b3-i72-b",
+            "type": "SINGLE",
+            "prompt": "用一种方式说不清时，老师允许我换一种方式表达。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "这几节课没有遇到这种情况"
+              }
+            ],
+            "rows": []
+          }
+        ]
+      }
+    ]
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "0.2.0",
+    "audiences": {},
+    "unknownAudience": "DENY"
+  },
+  "statement": "课堂教学改进试用题本。各题按作答分布解释，未经实测校准。",
+  "classificationTags": [],
+  "reference": {
+    "bankVersion": "CTQI-IB-v0.2-20261130",
+    "frameworkVersion": "CTQI-7D16-v0.2",
+    "grade": 5,
+    "band": "B3",
+    "subject": "MAT",
+    "block": "ab",
+    "role": "S",
+    "itemCount": 32,
+    "candidatePoolItemIds": [
+      "S-B3-I11-A",
+      "S-B3-I11-B",
+      "S-B3-I11-C",
+      "S-B3-I12-A",
+      "S-B3-I12-B",
+      "SUB-MAT-S-I12-C-B3",
+      "SUB-MAT-S-I13-A-B3",
+      "S-B3-I13-B",
+      "S-B3-I13-C",
+      "S-B3-I14-A",
+      "SUB-MAT-S-I14-B-B3",
+      "S-B3-I14-C",
+      "S-B3-I21-A",
+      "SUB-MAT-S-I21-B-B3",
+      "S-B3-I21-C",
+      "S-B3-I22-A",
+      "SUB-MAT-S-I22-B-B3",
+      "S-B3-I22-C",
+      "S-B3-I31-A",
+      "SUB-MAT-S-I31-B-B3",
+      "S-B3-I31-C",
+      "S-B3-I32-A",
+      "S-B3-I32-B",
+      "S-B3-I32-C",
+      "S-B3-I41-A",
+      "S-B3-I41-B",
+      "S-B3-I41-C",
+      "S-B3-I42-A",
+      "S-B3-I42-B",
+      "S-B3-I42-C",
+      "S-B3-I51-A",
+      "S-B3-I51-B",
+      "S-B3-I51-C",
+      "S-B3-I52-A",
+      "S-B3-I52-B",
+      "S-B3-I52-C",
+      "S-B3-I61-A",
+      "S-B3-I61-B",
+      "S-B3-I61-C",
+      "S-B3-I62-A",
+      "S-B3-I62-B",
+      "S-B3-I62-C",
+      "S-B3-I71-A",
+      "S-B3-I71-B",
+      "S-B3-I71-C",
+      "S-B3-I72-A",
+      "S-B3-I72-B",
+      "S-B3-I72-C"
+    ],
+    "presentedItemIds": [
+      "S-B3-I11-A",
+      "S-B3-I11-B",
+      "S-B3-I12-A",
+      "S-B3-I12-B",
+      "SUB-MAT-S-I13-A-B3",
+      "S-B3-I13-B",
+      "S-B3-I14-A",
+      "SUB-MAT-S-I14-B-B3",
+      "S-B3-I21-A",
+      "SUB-MAT-S-I21-B-B3",
+      "S-B3-I22-A",
+      "SUB-MAT-S-I22-B-B3",
+      "S-B3-I31-A",
+      "SUB-MAT-S-I31-B-B3",
+      "S-B3-I32-A",
+      "S-B3-I32-B",
+      "S-B3-I41-A",
+      "S-B3-I41-B",
+      "S-B3-I42-A",
+      "S-B3-I42-B",
+      "S-B3-I51-A",
+      "S-B3-I51-B",
+      "S-B3-I52-A",
+      "S-B3-I52-B",
+      "S-B3-I61-A",
+      "S-B3-I61-B",
+      "S-B3-I62-A",
+      "S-B3-I62-B",
+      "S-B3-I71-A",
+      "S-B3-I71-B",
+      "S-B3-I72-A",
+      "S-B3-I72-B"
+    ],
+    "gradeAdministration": "检查概念、理由、修改等词是否与学生经验一致",
+    "courseContext": "可用平板或纸笔；记录模式",
+    "intendedUse": "外审与认知预试候选；按实际开课启用。各角色按题描述，不计算教学质量总分。",
+    "language": "zh-CN",
+    "teachingEvaluationRole": "STUDENT",
+    "educationApplicability": {
+      "schemaVersion": 1,
+      "administrations": [
+        {
+          "population": "TEACHER",
+          "responseMode": "STUDENT_REPORT"
+        }
+      ]
+    }
+  },
+  "representativeCase": {
+    "synthetic": true,
+    "answers": {
+      "s-b3-i11-a": "v1",
+      "s-b3-i11-b": "v2",
+      "s-b3-i12-a": "v3",
+      "s-b3-i12-b": "v4",
+      "sub-mat-s-i13-a-b3": "u",
+      "s-b3-i13-b": "na",
+      "s-b3-i14-a": "v1",
+      "sub-mat-s-i14-b-b3": "v2",
+      "s-b3-i21-a": "v3",
+      "sub-mat-s-i21-b-b3": "v4",
+      "s-b3-i22-a": "u",
+      "sub-mat-s-i22-b-b3": "na",
+      "s-b3-i31-a": "v1",
+      "sub-mat-s-i31-b-b3": "v2",
+      "s-b3-i32-a": "v3",
+      "s-b3-i32-b": "v4",
+      "s-b3-i41-a": "u",
+      "s-b3-i41-b": "na",
+      "s-b3-i42-a": "v1",
+      "s-b3-i42-b": "v2",
+      "s-b3-i51-a": "v3",
+      "s-b3-i51-b": "v4",
+      "s-b3-i52-a": "u",
+      "s-b3-i52-b": "na",
+      "s-b3-i61-a": "v1",
+      "s-b3-i61-b": "v2",
+      "s-b3-i62-a": "v3",
+      "s-b3-i62-b": "v4",
+      "s-b3-i71-a": "u",
+      "s-b3-i71-b": "na",
+      "s-b3-i72-a": "v1",
+      "s-b3-i72-b": "v2"
+    },
+    "expected": {
+      "rawAnswers": {
+        "s-b3-i11-a": "v1",
+        "s-b3-i11-b": "v2",
+        "s-b3-i12-a": "v3",
+        "s-b3-i12-b": "v4",
+        "sub-mat-s-i13-a-b3": "u",
+        "s-b3-i13-b": "na",
+        "s-b3-i14-a": "v1",
+        "sub-mat-s-i14-b-b3": "v2",
+        "s-b3-i21-a": "v3",
+        "sub-mat-s-i21-b-b3": "v4",
+        "s-b3-i22-a": "u",
+        "sub-mat-s-i22-b-b3": "na",
+        "s-b3-i31-a": "v1",
+        "sub-mat-s-i31-b-b3": "v2",
+        "s-b3-i32-a": "v3",
+        "s-b3-i32-b": "v4",
+        "s-b3-i41-a": "u",
+        "s-b3-i41-b": "na",
+        "s-b3-i42-a": "v1",
+        "s-b3-i42-b": "v2",
+        "s-b3-i51-a": "v3",
+        "s-b3-i51-b": "v4",
+        "s-b3-i52-a": "u",
+        "s-b3-i52-b": "na",
+        "s-b3-i61-a": "v1",
+        "s-b3-i61-b": "v2",
+        "s-b3-i62-a": "v3",
+        "s-b3-i62-b": "v4",
+        "s-b3-i71-a": "u",
+        "s-b3-i71-b": "na",
+        "s-b3-i72-a": "v1",
+        "s-b3-i72-b": "v2"
+      },
+      "missing": []
+    }
+  }
+}

@@ -19,7 +19,7 @@ function Workspace({api,onDraftStateChange}:{api:Api;onDraftStateChange?:(value:
  const [active,setActive]=useState(false)
  return <TeacherAssessmentProvider scope="ht-professional-practice" onActiveChange={setActive}><div hidden={active}><h1>专业实践首页</h1><HuiteacherFieldWorkspace api={api} onDraftStateChange={onDraftStateChange}/><p>其他协作卡片</p></div></TeacherAssessmentProvider>
 }
-function fixture({bound=form,existing=[] as typeof note[],invites=[invite]}:{bound?:typeof form|null;existing?:typeof note[];invites?:typeof invite[]}={}){
+function fixture({bound=form,existing=[] as typeof note[],invites=[invite]}:{bound?:typeof form|null;existing?:typeof note[];invites?:Array<typeof invite & {peerQuestionnaire?:boolean}>}={}){
  let notes=[...existing]
  const api=vi.fn(async(path:string,method?:string,data?:unknown)=>{
   if(path==='/my-field-invitations')return {list:invites}
@@ -254,6 +254,12 @@ it('routes an accepted peer to factual notes without calling the expert form API
  fireEvent.change(screen.getByLabelText('记录正文'),{target:{value:'同行记录的课堂事实'}})
  fireEvent.click(screen.getByRole('button',{name:'保存加密草稿'}))
  await waitFor(()=>expect(api).toHaveBeenCalledWith('/organizations/school/evaluation-events/event/field-notes','POST',{kind:'FACT',content:'同行记录的课堂事实'}))
+})
+it('opens the fixed form for an accepted peer invited to a peer questionnaire',async()=>{
+ const api=fixture({invites:[{...invite,role:'PEER',peerQuestionnaire:true}]});render(<Workspace api={api as Api}/>)
+ fireEvent.click(await screen.findByRole('button',{name:'填写同行评教问卷'}))
+ expect(await screen.findByRole('heading',{name:form.title})).toBeInTheDocument()
+ expect(api).toHaveBeenCalledWith('/field-invitations/invite/form')
 })
 it('shows draft activity state and offers no form or auxiliary write before opening',async()=>{
  const api=fixture({invites:[{...invite,eventStatus:'DRAFT'}]});render(<Workspace api={api as Api}/>)

@@ -5,6 +5,7 @@ import {UsersRound,KeyRound,Search,ChevronDown,ShieldCheck,History} from 'lucide
 import {entryLabels,type AdminEntry} from './authority'
 import AdminStepUp from './AdminStepUp'
 import EntryOffboarding from './EntryOffboarding'
+import {isEducationFormKey} from './contentRequestRecovery'
 import AdminContentPermissions from './AdminContentPermissions'
 import AdminToolLicenses from './AdminToolLicenses'
 import {StandardDelegationReviewPanel} from './StandardDelegationReviewPanel'
@@ -22,6 +23,8 @@ export default function AdminPermissions(){
 function PermissionsWorkspace({urlSearch}:{urlSearch:string}){
   const {user}=useAuth()
   const params=new URLSearchParams(urlSearch),startInTools=params.get('view')==='tools'
+  const source=params.get('source')
+  const formKey=params.get('view')==='content'&&params.get('product')==='TEACHER'&&isEducationFormKey(source)?source:undefined
   const toolFocus=startInTools?readToolLicenseFocus(params):undefined
   const [accounts,setAccounts]=useState<Account[]>([]),[page,setPage]=useState(1),[keyword,setKeyword]=useState(''),[search,setSearch]=useState('')
   const [newUsername,setNewUsername]=useState(''),[newEntry,setNewEntry]=useState<AdminEntry>('TRAINING')
@@ -33,7 +36,7 @@ function PermissionsWorkspace({urlSearch}:{urlSearch:string}){
   useEffect(()=>()=>{auditRequest.current++},[])
   const reasonPanel=useRef<HTMLDetailsElement>(null)
   const [loading,setLoading]=useState(true)
-  const [view,setView]=useState<'accounts'|'content'|'tools'>(startInTools?'tools':'accounts'),[auditAccount,setAuditAccount]=useState('')
+  const [view,setView]=useState<'accounts'|'content'|'tools'>(startInTools?'tools':params.get('view')==='content'?'content':'accounts'),[auditAccount,setAuditAccount]=useState('')
   const [toolsVisited,setToolsVisited]=useState(startInTools)
   const load=useCallback(async()=>{setLoading(true);try{const result=await api.get<{accounts:Account[];operableOnPage:number}>('/admin/permissions/accounts?page='+page+'&keyword='+encodeURIComponent(search));setAccounts(result.data!.accounts);setOperableOnPage(result.data!.operableOnPage??0)}finally{setLoading(false)}},[page,search])
   useEffect(()=>{void load().catch(e=>setError(e.message))},[load])
@@ -110,7 +113,7 @@ function PermissionsWorkspace({urlSearch}:{urlSearch:string}){
       <nav className="system-pagination" aria-label="管理员列表分页"><span>第 {page} 页</span><div><button disabled={page===1||busy||loading} onClick={()=>setPage(p=>p-1)}>上一页</button><button disabled={accounts.length<25||busy||loading} onClick={()=>setPage(p=>p+1)}>下一页</button></div></nav>
       <details className="sys-audit-history" open={auditAccount?true:undefined}><summary><History size={16} aria-hidden="true"/>最近授权审计{auditAccount&&' · '+auditAccount}</summary>{auditLoading?<p className="sys-muted" role="status">正在读取 {auditAccount} 的审计记录…</p>:auditError?<p className="sys-error" role="alert">{auditError}</p>:!audit.length?<p className="sys-muted">{auditAccount?'该账号暂无可见审计记录。':'在账号卡片中选择“查看审计”。'}</p>:<ol className="sys-timeline">{audit.map(row=><li key={row.id}><div><strong>{row.action} · {row.entry?entryLabels[row.entry]:'系统'}</strong><time>{new Date(row.createdAt).toLocaleString()}</time></div><p>{row.reason}</p></li>)}</ol>}</details>
     </section>
-    <section hidden={view!=='content'} className="sys-panel sys-content-grants" aria-label="精确内容授权">{user&&<AdminContentPermissions key={user.id} actorId={user.id}/>}</section>
+    <section hidden={view!=='content'} className="sys-panel sys-content-grants" aria-label="精确内容授权">{user&&<AdminContentPermissions key={user.id} actorId={user.id} formKey={formKey}/>}</section>
     <section hidden={view!=='tools'} className="sys-panel" aria-label="工具授权工作台">{toolsVisited&&user&&<AdminToolLicenses key={user.id} actorId={user.id} active={view==='tools'} focus={toolFocus}/>}</section>
     </div><aside className="sys-rail" aria-label="授权操作准备"><details className="sys-panel sys-verification"><summary><ShieldCheck size={18} aria-hidden="true"/>操作验证</summary><p className="sys-muted">敏感变更前完成双因素验证，有效期五分钟。</p><AdminStepUp/></details><details ref={reasonPanel} className="sys-panel sys-reason" hidden={view!=='accounts'}><summary>变更依据</summary><label className="system-field">本次变更原因<textarea rows={4} maxLength={500} placeholder="说明本次授予或撤销权限的原因" value={reason} onChange={e=>setReason(e.target.value)}/></label><p className="sys-hint">填写原因后，在账号详情中操作；提交时仍需确认。</p></details><details className="sys-panel sys-guide"><summary>权限边界说明</summary><p>入口授权分别生效，不授予其他入口权限，也不修改账号业务身份。</p><p>系统管理员不负责研究者邀请、资格管理或研究者工具分配；这些由独立 Survey 管理员处理。</p></details></aside></div>
   </div>

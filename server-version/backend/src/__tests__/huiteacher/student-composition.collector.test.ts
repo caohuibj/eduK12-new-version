@@ -1,7 +1,8 @@
 import {beforeEach,describe,expect,it,vi} from 'vitest'
-const m=vi.hoisted(()=>{process.env.DATA_ENCRYPTION_KEY='b'.repeat(64);return {identity:vi.fn(),reader:vi.fn(),results:vi.fn()}})
+const m=vi.hoisted(()=>{process.env.DATA_ENCRYPTION_KEY='b'.repeat(64);return {identity:vi.fn(),reader:vi.fn(),results:vi.fn(),v2:vi.fn()}})
 vi.mock('../../modules/assessment-run/educationCompositionExecution',()=>({readFrozenCompositionIdentity:m.identity}))
 vi.mock('../../modules/assessment-runtime/compact-assessment-storage',()=>({createStoredScaleFactsReader:m.reader,loadStoredCanonicalUnitResults:m.results}))
+vi.mock('../../modules/assessment-runtime/composite-final.bridge',()=>({readCompositeFinalUnitSnapshots:m.v2}))
 import {collectStudentCompositionFinals} from '../../modules/huiteacher/studentComposition.report'
 import {createFrozenActiveSlotSet,encryptFrozenActiveSlotSet} from '../../modules/assessment-runtime/slot-set'
 import {encryptUnifiedRuntimePayload} from '../../modules/assessment-runtime/security'
@@ -62,6 +63,34 @@ describe('Student composition report reads final canonical sources without scori
   expect(JSON.stringify(report.units)).not.toMatch(/student-|PRIVATE identifiable text|sourceAttempt|opaque-canonical|canonicalResult/)
   expect(m.reader).toHaveBeenCalledTimes(1);expect(m.results).toHaveBeenCalledTimes(1)
   expect(f.tx.assessment.findMany.mock.calls[0][0].where.compositeItemId.in).toEqual(['scale'])
+ })
+ it('counts optional blanks and explicit refusals in v2 choice and matrix finals',async()=>{
+  const f=fixture()
+  const base={...form.pages[0].questions[0],required:false,allowRefusal:true}
+  const questions=[{...base,itemKey:'closed'},{...base,itemKey:'declined'},{...base,itemKey:'matrix',type:'MATRIX' as const,
+   rows:[{rowKey:'r1',label:'Answered'},{rowKey:'r2',label:'Declined'},{rowKey:'r3',label:'Skipped'}]},
+   {...base,itemKey:'conditional',required:true,displayIf:{itemKey:'closed',operator:'EQUALS' as const,optionKey:'yes'}}]
+  f.identity.manifest=[{...formBlock,itemIds:['single','refusal','grid','hidden']}]
+  const load=()=>{
+   f.query.mockReset().mockResolvedValueOnce([{key:'fixed',version:'1.0.0',policy:{},policyHash:hash}])
+    .mockResolvedValueOnce([{blockId:'form',definition:{schemaVersion:2,pages:[{pageKey:'p',title:'Classroom',questions}]},scores:null}])
+    .mockResolvedValueOnce(f.parents).mockResolvedValueOnce([])
+   return collectStudentCompositionFinals(f.tx as any,input)
+  }
+  const refusal={_surveyRefusal:true}
+  const typedValues:Record<string,unknown>={single:null,refusal,grid:{r1:'yes',r2:refusal},hidden:null}
+  for(const parent of f.parents)Object.assign(parent,{publicationHash:hash})
+  const unit={slotKey:'form-section:section',unitFact:{unitType:'FORM_SECTION',typedValues}}
+  m.v2.mockResolvedValue({loadedFactsByKey:new Map(f.parents.map(p=>[p.id+':1',{}])),
+   byAttemptKey:new Map(f.parents.map(p=>[p.id+':1',[unit]]))})
+  const {units}=await load()
+  const expected=[['closed','MISSING'],['declined','REFUSED'],['matrix:r1','yes'],['matrix:r2','REFUSED'],['matrix:r3','MISSING'],['conditional','MISSING']]
+  for(const [itemKey,category] of expected)expect(units[0]).toMatchObject({distributions:expect.arrayContaining([expect.objectContaining({
+   itemKey,status:'READY',cells:expect.arrayContaining([expect.objectContaining({key:category,count:5})]),
+  })])})
+  // A normalized snapshot has a key for every question, even for a null answer.
+  delete typedValues.single
+  await expect(load()).rejects.toMatchObject({code:'STUDENT_COMPOSITION_REPORT_SOURCE_INTEGRITY'})
  })
  it('refuses duplicate respondents, incomplete parents and an earlier epoch instead of returning partial group statistics',async()=>{
   for(const mutation of ['duplicate','incomplete','epoch']){

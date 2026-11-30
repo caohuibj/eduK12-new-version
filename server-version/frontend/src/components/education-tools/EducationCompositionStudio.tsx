@@ -162,7 +162,7 @@ function CompositionSession({api,organizationId,actorId,entry,onDraftStateChange
    <PrivateToolTags key={tool.id} api={api} path={base+'/'+encodeURIComponent(tool.id)+'/tags'} name={tool.title}/>
    <label>问卷作答方式<select value={responseMode} disabled={busy} onChange={event=>changeResponseMode(event.target.value as CompositionResponseMode)}>
     {entry==='SCHOOL'?<><option value="SELF">学生自评</option><option value="PARENT_REPORT">家长观察学生</option><option value="TEACHER_REPORT">教师观察学生</option></>:
-     <><option value="SELF">教师自评</option><option value="STUDENT_REPORT">学生评价教师</option><option value="EXPERT_REPORT">受邀专家观察</option></>}
+     <><option value="SELF">教师自评</option><option value="STUDENT_REPORT">学生评价教师</option><option value="EXPERT_REPORT">现场观察（专家评教／同行互评）</option></>}
    </select></label>
    {['PARENT_REPORT','TEACHER_REPORT'].includes(responseMode)&&<p>观察任务按当前有效关系分配给家长或教师。参与作答不自动获得学生个人报告，各项反馈仍独立核准。</p>}
    <label>问卷说明<textarea value={tool.definition.instruction} maxLength={16000} disabled={busy} onChange={event=>change({definition:{...tool.definition,instruction:event.target.value}})}/></label>

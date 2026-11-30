@@ -1,12 +1,13 @@
 import {useEffect,useRef,useState} from 'react'
 import {adminContentApi, type AdminContentGrant as Grant, type AdminContentRootRequest as Request, type AdminContentGrantMetadata as Metadata, type ContentCapability} from '../api/adminContent'
-import {contentUuid as uuid, isContentRequest, isContentMetadata, localInputTime, requestFailure, sameContentGrant} from './contentRequestRecovery'
+import {contentUuid as uuid, isEducationFormKey, isContentRequest, isContentMetadata, localInputTime, requestFailure, sameContentGrant} from './contentRequestRecovery'
 import AdminStaticSjtPublication from './AdminStaticSjtPublication'
 const reportCapabilities=['report.edit','report.publish'] as const
 const referenceCapabilities=['reference.analyze','reference.review','reference.publish'] as const
-type TrainingPurpose='report'|'reference'|'data'|'reference-governance'|'static-sjt'|'library-review'|'library-distribute'|'sjt-distribute'|'education-distribute'
+type TrainingPurpose='report'|'reference'|'data'|'reference-governance'|'static-sjt'|'library-review'|'library-distribute'|'sjt-distribute'|'education-distribute'|'education-form-use'
 const formalCapabilities=['reference.review','reference.publish'] as const
 function restoredPurpose(grant?:Grant):TrainingPurpose {
+  if(grant?.capabilities.includes('material.use'))return 'education-form-use'
   if(grant?.scope.product==='SCHOOL'||grant?.scope.product==='TEACHER')return 'education-distribute'
   if(grant?.scope.product==='SURVEY'&&grant.scope.scopeKind==='PLATFORM'&&grant.scope.scopeId==='situational-library-governance')return 'sjt-distribute'
   if(grant?.scope.scopeKind==='PLATFORM'&&grant.scope.scopeId==='scale-library-governance')return grant.scope.resourceKind==='catalog'?'library-review':'library-distribute'
@@ -34,10 +35,10 @@ function restoreRevocation(actorId:string):{pending:Revocation|null;error:string
     return {pending,error:''}
   }catch{return {pending:null,error:'无法恢复当前管理员的撤销请求，请按原授权编号读取核对；不要重新编制撤销。'}}
 }
-export default function AdminContentPermissions({actorId}:{actorId:string}){
-  return <ContentPermissions key={actorId} actorId={actorId}/>
+export default function AdminContentPermissions({actorId,formKey}:{actorId:string;formKey?:string}){
+  return <ContentPermissions key={actorId} actorId={actorId} formKey={formKey}/>
 }
-function ContentPermissions({actorId}:{actorId:string}){
+function ContentPermissions({actorId,formKey}:{actorId:string;formKey?:string}){
   const [restored]=useState(()=>restore(actorId))
   const [restoredRevocation]=useState(()=>restoreRevocation(actorId))
   const [revocation,setRevocation]=useState<Revocation|null>(restoredRevocation.pending)
@@ -45,9 +46,9 @@ function ContentPermissions({actorId}:{actorId:string}){
   const [storageError,setStorageError]=useState(restored.error||restoredRevocation.error)
   const [hadUnknown,setHadUnknown]=useState(restored.hadUnknown??true)
   const initial=restored.request?.grant
-  const [subject,setSubject]=useState(initial?.subjectId??''),[project,setProject]=useState(initial?.scope.scopeKind==='PLATFORM'?'':initial?.scope.scopeId??''),[resources,setResources]=useState(initial?.scope.resourceKeys.join('\n')??'')
-  const [product,setProduct]=useState<Grant['scope']['product']>(initial?.scope.product??'SURVEY')
-  const [purpose,setPurpose]=useState<TrainingPurpose>(restoredPurpose(initial))
+  const [subject,setSubject]=useState(initial?.subjectId??''),[project,setProject]=useState(initial?.scope.scopeKind==='PLATFORM'?'':initial?.scope.scopeId??''),[resources,setResources]=useState(initial?.scope.resourceKeys.join('\n')??formKey??'')
+  const [product,setProduct]=useState<Grant['scope']['product']>(initial?.scope.product??(formKey?'TEACHER':'SURVEY'))
+  const [purpose,setPurpose]=useState<TrainingPurpose>(initial||!formKey?restoredPurpose(initial):'education-form-use')
   const [kind,setKind]=useState<'reference'|'data'>(initial?.scope.resourceKind==='data'?'data':'reference'),[caps,setCaps]=useState<ContentCapability[]>(initial?.capabilities??[]),[delegate,setDelegate]=useState(Boolean(initial?.remainingDelegationDepth))
   const [from,setFrom]=useState(localInputTime(initial?.validFrom)),[until,setUntil]=useState(localInputTime(initial?.expiresAt)),[reason,setReason]=useState(restored.request?.reason??'')
   const [pending,setPending]=useState<Request|null>(restored.request),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[issued,setIssued]=useState(false)
@@ -57,9 +58,11 @@ function ContentPermissions({actorId}:{actorId:string}){
   const [sjtExpanded]=useState(()=>{try{return Boolean(sessionStorage.getItem('admin-static-sjt:'+actorId))}catch{return true}})
   const library=purpose==='library-review'||purpose==='library-distribute'
   const education=product==='SCHOOL'||product==='TEACHER'
+  const formUse=product==='TEACHER'&&purpose==='education-form-use'
+  const materialCapability=formUse?'material.use':'material.distribute'
   const sjtDistribution=product==='SURVEY'&&purpose==='sjt-distribute'
   const platform=library||sjtDistribution||product==='TRAINING'&&(purpose==='reference-governance'||purpose==='static-sjt')
-  const resourceKind:Grant['scope']['resourceKind']=education?'material':purpose==='library-review'?'catalog':purpose==='library-distribute'||purpose==='sjt-distribute'?'material':product==='SURVEY'?kind:purpose==='static-sjt'?'measurement':purpose==='reference-governance'?'reference':purpose==='education-distribute'?'material':purpose
+  const resourceKind:Grant['scope']['resourceKind']=education?'material':purpose==='library-review'?'catalog':purpose==='library-distribute'||purpose==='sjt-distribute'?'material':product==='SURVEY'?kind:purpose==='static-sjt'?'measurement':purpose==='reference-governance'?'reference':purpose==='education-distribute'||purpose==='education-form-use'?'material':purpose
   const fixedScope=sjtDistribution?'situational-library-governance':library?'scale-library-governance':purpose==='static-sjt'?'situational-registry':'reference-governance'
   const availableCapabilities=product==='TRAINING'&&purpose==='report'?reportCapabilities:product==='TRAINING'&&purpose==='reference-governance'?formalCapabilities:referenceCapabilities
   useEffect(()=>{
@@ -77,9 +80,9 @@ function ContentPermissions({actorId}:{actorId:string}){
     setError('');setNotice('')
     let request=pending
     if(!request){
-      const keys=resources.split(/[\s,]+/).filter(Boolean),selected:ContentCapability[]=resourceKind==='catalog'?['catalog.manage']:resourceKind==='material'?['material.distribute']:resourceKind==='data'?['data.reinterpret']:resourceKind==='measurement'?['measurement.publish']:caps
-      if(!uuid.test(subject.trim())||(!platform&&!uuid.test(project.trim()))||!keys.length||keys.length>128||keys.some(key=>!uuid.test(key))||new Set(keys).size!==keys.length||!selected.length||!reason.trim()||!from||!until||!Number.isFinite(Date.parse(from))||!Number.isFinite(Date.parse(until))||Date.parse(until)<=Date.parse(from)||Date.parse(until)<=Date.now()){
-        setError('请填写有效 UUID、至少一项能力、有效期限和原因；资源最多 128 项且不得重复。');return
+      const keys=resources.split(/[\s,]+/).filter(Boolean),selected:ContentCapability[]=resourceKind==='catalog'?['catalog.manage']:resourceKind==='material'?[materialCapability]:resourceKind==='data'?['data.reinterpret']:resourceKind==='measurement'?['measurement.publish']:caps
+      if(!uuid.test(subject.trim())||(!platform&&!uuid.test(project.trim()))||!keys.length||keys.length>128||keys.some(key=>formUse?!isEducationFormKey(key):!uuid.test(key))||new Set(keys).size!==keys.length||!selected.length||!reason.trim()||!from||!until||!Number.isFinite(Date.parse(from))||!Number.isFinite(Date.parse(until))||Date.parse(until)<=Date.parse(from)||Date.parse(until)<=Date.now()){
+        setError((formUse?'请填写学校与编制人员的 UUID 和精确表单版本标识':'请填写有效 UUID')+'、至少一项能力、有效期限和原因；资源最多 128 项且不得重复。');return
       }
       request={requestId:crypto.randomUUID(),expectedVersion:0,reason:reason.trim(),grant:{subjectId:subject.trim(),scope:{product,scopeKind:education?'ORGANIZATION':platform?'PLATFORM':product==='TRAINING'?'COURSE':'PROJECT',scopeId:platform?fixedScope:project.trim(),resourceKind,resourceKeys:keys},capabilities:selected,delegableCapabilities:delegate&&!sjtDistribution&&!education?selected:[],remainingDelegationDepth:delegate&&!sjtDistribution&&!education?1:0,validFrom:new Date(from).toISOString(),expiresAt:new Date(until).toISOString()}}
     }
@@ -153,18 +156,20 @@ function ContentPermissions({actorId}:{actorId:string}){
   }
   return <section aria-labelledby="content-permissions-title" style={{overflowWrap:'anywhere'}}><h2 id="content-permissions-title">精确内容授权</h2>
     <p>Survey 支持项目参考、指定 FINAL 重新解释与独立 SJT 入口分发；Training 支持课程报告、参考、指定已完成作答重新解释，以及独立平台参考治理与已安装 SJT 发布。后台复核当前身份、资格、真实所有权和资源归属；School/Teacher 支持本校精确教育测评分发授权。管理身份不自动授予科学能力或其他入口身份。</p>
-    <p>签发、读取和撤销前，请在“操作验证”中完成管理员双因素验证。资源栏只接受实际 UUID，不提供样本或报告浏览。</p>
+    <p>签发、读取和撤销前，请在“操作验证”中完成管理员双因素验证。请按所选用途填写精确资源标识。</p>
     <details className="sys-content-disclosure" open={sjtExpanded?true:undefined}><summary>已安装 SJT 发布准备</summary><AdminStaticSjtPublication actorId={actorId} onPrepareGrant={prepareSjtGrant} grantReceipt={sjtGrant} grantLocked={busy||Boolean(pending)||Boolean(revocation)||issued||recoveryBlocked}/></details>
-    <details ref={composer} className="sys-content-disclosure" open={pending?true:undefined}><summary>编制精确内容授权</summary><fieldset disabled={busy||Boolean(pending)||Boolean(revocation)||issued||recoveryBlocked}><legend>新根授权</legend>
+    <details ref={composer} className="sys-content-disclosure" open={pending||formKey?true:undefined}><summary>编制精确内容授权</summary><fieldset disabled={busy||Boolean(pending)||Boolean(revocation)||issued||recoveryBlocked}><legend>新根授权</legend>
       <label>产品授权范围<select value={product} onChange={e=>{const next=e.target.value as Grant['scope']['product'];setProduct(next);setProject('');setResources('');setCaps([]);setDelegate(false);setPurpose(next==='SCHOOL'||next==='TEACHER'?'education-distribute':'report')}}><option value="SURVEY">Survey 项目与共用库分发</option><option value="TRAINING">Training 课程与平台内容</option><option value="SCHOOL">School 学校测评分发</option><option value="TEACHER">Teacher 学校测评分发</option></select></label>
       {product==='TRAINING'&&<label>Training 授权用途<select value={purpose} onChange={e=>{setPurpose(e.target.value as TrainingPurpose);setProject('');setResources('');setCaps([]);setDelegate(false)}}><option value="report">课程报告编辑/发布</option><option value="reference">课程参考分析/复核/发布</option><option value="data">课程指定作答重新解释</option><option value="reference-governance">平台正式参考独立复核/发布</option><option value="static-sjt">已安装 SJT 测量发布</option><option value="library-review">共用量表系统级审核委托</option><option value="library-distribute">共用量表入口分发委托</option></select></label>}
       {product==='SURVEY'&&<label>Survey 授权用途<select value={sjtDistribution?'sjt-distribute':library?'library-distribute':'report'} onChange={e=>{setPurpose(e.target.value as TrainingPurpose);setProject('');setResources('');setCaps([]);setDelegate(false)}}><option value="report">项目内容授权</option><option value="library-distribute">共用量表入口分发委托</option><option value="sjt-distribute">SJT 精确版本入口分发</option></select></label>}
-      <label>{education?'目标正式入口管理员或原教育分发账号 UUID':sjtDistribution?'目标 Survey 入口管理员 UUID':library?(purpose==='library-review'?'目标审核账号 UUID':'目标入口管理员 UUID'):product==='TRAINING'?(purpose==='static-sjt'?'目标系统管理员 UUID':'目标教师 UUID'):'目标研究者 UUID'}<input className="input" value={subject} onChange={e=>setSubject(e.target.value)}/></label>
+      {product==='TEACHER'&&<label>Teacher 授权用途<select value={formUse?'education-form-use':'education-distribute'} onChange={e=>{setPurpose(e.target.value as TrainingPurpose);setResources('');setCaps([]);setDelegate(false)}}><option value="education-distribute">教育资源分发</option><option value="education-form-use">学校编制人员使用固定公共表单</option></select></label>}
+      <label>{formUse?'本校问卷编制人员 UUID':education?'目标正式入口管理员或原教育分发账号 UUID':sjtDistribution?'目标 Survey 入口管理员 UUID':library?(purpose==='library-review'?'目标审核账号 UUID':'目标入口管理员 UUID'):product==='TRAINING'?(purpose==='static-sjt'?'目标系统管理员 UUID':'目标教师 UUID'):'目标研究者 UUID'}<input className="input" value={subject} onChange={e=>setSubject(e.target.value)}/></label>
       {platform?<p>固定平台范围：{fixedScope}（不可改为课程、项目或其他平台范围）。</p>:<label>{education?'学校组织 UUID':product==='TRAINING'?'课程 UUID':'项目 UUID'}<input className="input" value={project} onChange={e=>setProject(e.target.value)}/></label>}
-      {education&&<p>固定量表配置的入口分发须给匹配的 School/Teacher 正式平台管理员，限定本校和已批准 measurement release UUID。原校内教育分发仍按其合法来源范围保留；私有参考和报告须属于目标教育产品。固定 material.distribute，不允许转委托。</p>}
+      {formUse&&<p>授权绑定学校、编制人员和表单版本。获授权的编制人员可以在 Teacher 普通问卷中引用该版本。</p>}
+      {education&&!formUse&&<p>固定量表配置的入口分发须给匹配的 School/Teacher 正式平台管理员，限定本校和已批准 measurement release UUID。原校内教育分发仍按其合法来源范围保留；私有参考和报告须属于目标教育产品。固定 material.distribute，不允许转委托。</p>}
       {!education&&(sjtDistribution?<p>固定 SJT 范围：仅所列精确 measurement release UUID，须为已发布、来源双向对应的原始版本，不支持改编来源。仅授予 Survey 入口分发，不升级现有课程授权，不授予 Training、审核、改编或发布能力；本阶段不允许委派。</p>:library?<p>固定共用库范围：仅所列精确 measurement release UUID。审核委托不授予入口分发；分发委托不授予审核、改编或其他入口权限。{purpose==='library-review'?'系统级审核委托不要求额外领取 Training 入口管理员身份。':'分发仍需目标账号具备对应入口管理资格。'}</p>:product==='SURVEY'?<label>资源类型<select value={kind} onChange={e=>{setKind(e.target.value as 'reference'|'data');setCaps([]);setResources('')}}><option value="reference">参考操作（测量 release UUID）</option><option value="data">重新解释（FINAL UUID）</option></select></label>:<p>{purpose==='static-sjt'?'固定资源：上方准备返回的精确 mapping UUID；仅 measurement.publish，不创建来源许可。':purpose==='reference-governance'?'固定资源：精确 measurement release UUID；仅 reference.review / reference.publish，不含 analyze。目标须为当前已批准教师，原因须记录资格与用途，计算者不得自审。':purpose==='data'?'固定资源：当前课程内已完成 compositeAttempt UUID；仅 data.reinterpret，不授予原始数据浏览或导出。':'固定资源：当前课程内真实 composite UUID；服务器核验教师所有权及课程关联，不接受量表、FINAL 或其他课程资源。'}</p>)}
-      <label>精确资源 UUID（逗号或换行分隔）<textarea value={resources} onChange={e=>setResources(e.target.value)}/></label>
-      {resourceKind==='reference'||resourceKind==='report'?availableCapabilities.map(cap=><label key={cap}><input type="checkbox" checked={caps.includes(cap)} onChange={e=>setCaps(e.target.checked?[...caps,cap]:caps.filter(c=>c!==cap))}/>{cap}</label>):<p>固定能力：{resourceKind==='catalog'?'catalog.manage':resourceKind==='material'?'material.distribute':resourceKind==='measurement'?'measurement.publish':'data.reinterpret'}</p>}
+      <label>{formUse?'精确表单版本标识（逗号或换行分隔）':'精确资源 UUID（逗号或换行分隔）'}<textarea value={resources} onChange={e=>setResources(e.target.value)}/></label>
+      {resourceKind==='reference'||resourceKind==='report'?availableCapabilities.map(cap=><label key={cap}><input type="checkbox" checked={caps.includes(cap)} onChange={e=>setCaps(e.target.checked?[...caps,cap]:caps.filter(c=>c!==cap))}/>{cap}</label>):<p>固定能力：{resourceKind==='catalog'?'catalog.manage':resourceKind==='material'?materialCapability:resourceKind==='measurement'?'measurement.publish':'data.reinterpret'}</p>}
       {!sjtDistribution&&!education&&<label><input type="checkbox" checked={delegate} onChange={e=>setDelegate(e.target.checked)}/>允许上述能力一层受限委派</label>}
       <label>生效时间（本地时间）<input type="datetime-local" value={from} onChange={e=>setFrom(e.target.value)}/></label>
       <label>到期时间（本地时间）<input type="datetime-local" value={until} onChange={e=>setUntil(e.target.value)}/></label>
