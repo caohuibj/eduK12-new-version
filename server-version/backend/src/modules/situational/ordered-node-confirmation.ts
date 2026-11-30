@@ -3,10 +3,12 @@ import type { SituationalResearchCapture } from './situation-scientific-contract
 
 // Replay only the server-held prefix for delivery. FINAL additionally checks the full capture,
 // including frozen assignment, answer values, revisions, history identities and exposure times.
-export function currentOrderedNode(definition: SituationDefinitionV2, events: SituationalResearchCapture['events']): string | null {
+export function currentOrderedNode(definition: SituationDefinitionV2, events: SituationalResearchCapture['events'],
+  unansweredReasons: SituationalResearchCapture['unansweredReasons'] = []): string | null {
   if (definition.flow.confirmationOrder !== 'SEQUENTIAL') throw new Error('Definition has no sequential confirmation policy')
   const nodes = new Map(definition.flow.nodes.map(n => [n.nodeKey, n]))
   const scenes = new Map(definition.scenes.map(s => [s.sceneKey, s]))
+  const missing = new Set(unansweredReasons.filter(r => r.reason === 'PARTICIPANT_SKIPPED' || r.reason === 'TECHNICAL_FAILURE').map(r => r.nodeKey + ':' + r.channelKey))
   let currentKey = definition.flow.entryNodeKey
   let exposed = false
   const values = new Map<string, string | number>()
@@ -23,8 +25,19 @@ export function currentOrderedNode(definition: SituationDefinitionV2, events: Si
     const scene = scenes.get(node.sceneKey)
     if (!scene || node.transition.type !== 'NEXT') throw new Error('Invalid sequential definition')
     for (const channel of scene.channels) {
-      if (node.channelPolicies?.find(p => p.channelKey === channel.channelKey)?.required === false) continue
+      const policy = node.channelPolicies?.find(p => p.channelKey === channel.channelKey)
       const value = values.get(channel.channelKey)
+      if (policy?.requireAnswerOrReason) {
+        const hasReason = missing.has(node.nodeKey + ':' + channel.channelKey)
+        if ((value === undefined && !hasReason) || (value !== undefined && hasReason)) throw new Error('Stage requires a response or explicit unanswered reason')
+        if (value !== undefined && channel.responseType === 'FREE_TEXT' && (typeof value !== 'string' || !value.trim() || value.length > channel.maxLength)) {
+          throw new Error('Invalid text at stage confirmation')
+        }
+        if (value !== undefined && channel.responseType === 'SINGLE_CHOICE' && !channel.options.some(o => o.optionKey === value)) {
+          throw new Error('Invalid option at stage confirmation')
+        }
+      }
+      if (policy?.required === false) continue
       if (value === undefined || (channel.responseType === 'SINGLE_CHOICE' &&
         !channel.options.some(o => o.optionKey === value && !o.nonanswerReason))) throw new Error('Missing stage confirmation response')
     }

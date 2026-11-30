@@ -29,6 +29,7 @@ export const situationalBranchChannelPolicySchema = z.object({
   channelKey: situationalOpaqueKeySchema,
   measurementRole: situationalMeasurementRoleSchema.optional(),
   required: z.boolean().optional(),
+  requireAnswerOrReason: z.literal(true).optional(),
   interactionRole: situationalInteractionRoleSchema.optional(),
 }).strict()
 export type SituationalBranchChannelPolicy = z.infer<typeof situationalBranchChannelPolicySchema>
@@ -349,6 +350,10 @@ export const validateBranchingSituationDefinition = (
     const channelByKey = new Map(scene.channels.map((channel) => [channel.channelKey, channel] as const))
     const policyKeys = new Set<string>()
     node.channelPolicies?.forEach((policy, policyIndex) => {
+      if (policy.requireAnswerOrReason && (!captureOnly || definition.flow.confirmationOrder !== 'SEQUENTIAL' ||
+          policy.required !== false || policy.measurementRole !== 'RAW_ONLY')) {
+        issues.push(issue(`flow.nodes.${nodeIndex}.channelPolicies.${policyIndex}.requireAnswerOrReason`, 'Missingness confirmation requires an optional sequential raw channel'))
+      }
       if (policyKeys.has(policy.channelKey)) {
         issues.push(issue(
           `flow.nodes.${nodeIndex}.channelPolicies.${policyIndex}.channelKey`,

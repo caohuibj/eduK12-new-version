@@ -19,7 +19,7 @@ const revisionItem = header.extend({ stimulus: text, stages: z.tuple([
   z.object({ stageId: z.literal('RATIONALE'), prompt: text, responseMaxCharacters: limit }),
 ]) })
 
-type Field = { fieldId: string; prompt: string } & (
+type Field = { fieldId: string; prompt: string; targetSeconds?: number; requireAnswerOrReason?: true } & (
   { type: 'TEXT'; maxLength: number } |
   { type: 'CHOICE'; options: { optionId: string; text: string; nonanswerReason?: 'DECLINED' }[]; required?: true }
 )

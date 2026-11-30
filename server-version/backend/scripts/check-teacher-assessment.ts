@@ -17,6 +17,8 @@ import { scoreSituationalModel } from '../src/modules/situational/situation-mode
 import type { SituationalResearchCapture } from '../src/modules/situational/situation-scientific-contract'
 import { evidenceModuleIds } from '../src/modules/teacher-assessment/evidence-module'
 
+import { checkNewTeacherLearning, checkDevelopmentLearning } from './check-teacher-learning'
+
 const root = process.argv[2]
 if (!root) throw new Error('Pass the extracted private teacher_assessment_devkit directory.')
 const manifestBytes = readFileSync(join(root, 'manifest.json'))
@@ -53,6 +55,7 @@ function verifyFrozen(moduleId: string, compiled: CompiledModule) {
 }
 const rawItems = new Set<string>()
 let fixedKeyChecks = 0
+let developmentLessonPaths = 0
 let branchPaths = 0
 let frameCount = 0
 for (const scenario of ['A', 'B', 'C'] as const) {
@@ -154,6 +157,11 @@ for (const scenario of ['A', 'B', 'C'] as const) {
     walk([])
   }
   const samples = cases(scenario)
+  if (bank.newTeacherLearning) {
+    verifyFrozen(bank.newTeacherLearning.moduleId, bank.newTeacherLearning)
+    checkNewTeacherLearning(bank.newTeacherLearning, source, samples, checkFields)
+  }
+  if (scenario === 'C') developmentLessonPaths = checkDevelopmentLearning(bank.developmentLessons, source, samples.find((s: { fixtureId: string }) => s.fixtureId === 'C-FX-22'), checkFields)
   if (scenario === 'B') {
     for (const id of ['B-FX-16', 'B-FX-17']) {
       const fixture = samples.find((f: { fixtureId: string }) => f.fixtureId === id)
@@ -237,10 +245,11 @@ for (const test of cases('common')) {
     checkFields(test.id, confidenceFacts(test.input.pairs.map(([probability, outcome]: [number, number]) => ({ probability, outcome }))), test.expected)
   }
 }
-assert.equal(Object.keys(digests).length, 15)
+assert.equal(developmentLessonPaths, 8)
+assert.equal(Object.keys(digests).length, 16)
 for (const id of evidenceModuleIds) assert.ok(digests[id], id)
 assert.equal(rawItems.size, 31)
 assert.equal(fixedKeyChecks, 600)
 assert.equal(branchPaths, 128)
 assert.equal(frameCount, 24)
-console.log(JSON.stringify({ compiledRuntimeHashes: digests, nativeChoiceScoresChecked: fixedKeyChecks, rawEvidenceItems: rawItems.size, checkedFixtureIds: verified, completeDynamicPaths: branchPaths, storyboardFrames: frameCount }, null, 2))
+console.log(JSON.stringify({ compiledRuntimeHashes: digests, developmentLessonPaths, nativeChoiceScoresChecked: fixedKeyChecks, rawEvidenceItems: rawItems.size, checkedFixtureIds: verified, completeDynamicPaths: branchPaths, storyboardFrames: frameCount }, null, 2))
