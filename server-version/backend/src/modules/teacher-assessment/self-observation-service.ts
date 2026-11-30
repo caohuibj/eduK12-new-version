@@ -109,7 +109,7 @@ export async function selfObservationCommand(db: PrismaClient, target: Target, p
       return result
     }
     await assertTeacherEnrollmentNotErased(tx, enrollment.projectId, enrollment.studyId, enrollment.existingIdentityRef, key!)
-    const requestHash = fingerprint(secret, 'teacher-observation-command-v1', canonicalHash({operation, target, input: input ?? seal, matchRevision:matchRevision ?? null}))
+    const requestHash = fingerprint(secret, 'teacher-observation-command-v1', canonicalHash({operation, target, input: input ?? seal, ...(matchRevision === undefined ? {} : {matchRevision})}))
     const prior = await tx.teacherStudyCommand.findUnique({ where: { actorId_idempotencyKey: { actorId, idempotencyKey: key! } } })
     if (prior) {
       if (prior.studyId !== attempt.studyId || prior.requestHash !== requestHash) return conflict('IDEMPOTENCY_CONFLICT','请求键已用于其他操作')
