@@ -1,5 +1,7 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { once } from 'node:events'
+import { unlink } from 'node:fs/promises'
+import JSZip from 'jszip'
 import express, { type ErrorRequestHandler } from 'express'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { prisma } from '../../config/database'
@@ -10,10 +12,15 @@ import { getMathSupportScaleDraft } from '../../modules/math-learning-support/sc
 import { mathSupportMissingResponseValue } from '../../modules/math-learning-support/scale-responses'
 import { hasMathSupportClassSharing } from '../../modules/math-learning-support/class-sharing.service'
 import { loadMathCoreBank } from '../../modules/math-learning-support/core-materials'
+import { validateStorageKey } from '../../services/exportArtifactService'
 import { generateToken } from '../../utils/jwt'
 import { SCHOOL_AUTH_COOKIE_NAME } from '../../utils/authCookies'
 import { UserRole } from '../../types'
 import { integrationDatabaseUrl, requireIsolatedReleaseDatabase } from '../integration/integration-env'
+
+vi.mock('../../config/queue', () => ({
+  exportQueue: { getJob: vi.fn(async () => null), add: vi.fn(async () => undefined) },
+}))
 
 const url = integrationDatabaseUrl('COGNITIVE_INTEGRATION_DB_URL')
 const suite = url && process.env.MATH_SUPPORT_PRIVATE_BANK_DIRECTORY ? describe : describe.skip
@@ -94,14 +101,17 @@ suite('School math support assignment through student report in PostgreSQL', () 
     if (server) await new Promise<void>(resolve => server.close(() => resolve()))
   })
 
-  async function request(actor: typeof pupil, path: string, body?: unknown, method?: string, headers: Record<string, string> = {}) {
+  function schoolFetch(actor: typeof pupil, path: string, body?: unknown, method?: string, headers: Record<string, string> = {}) {
     const token = generateToken({ userId: actor.id, username: name(actor.id), role: actor.role, tokenVersion: 0,
       accountDomain: 'SCHOOL', mfaVerifiedAt: Math.floor(Date.now() / 1_000) })
-    const reply = await fetch(base + path, { method: method ?? (body === undefined ? 'GET' : 'POST'),
+    return fetch(base + path, { method: method ?? (body === undefined ? 'GET' : 'POST'),
       headers: { Cookie: SCHOOL_AUTH_COOKIE_NAME + '=' + token, 'Content-Type': 'application/json',
-        'Idempotency-Key': randomUUID(), ...headers },
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        'Idempotency-Key': randomUUID(), ...headers }, ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     })
+  }
+
+  async function request(actor: typeof pupil, path: string, body?: unknown, method?: string, headers: Record<string, string> = {}) {
+    const reply = await schoolFetch(actor, path, body, method, headers)
     return { code: reply.status, json: await reply.json() }
   }
 
@@ -384,6 +394,57 @@ suite('School math support assignment through student report in PostgreSQL', () 
     } })
     expect(JSON.stringify(admin)).not.toMatch(/factsHash|rawResponses|answer_key|typedValues|还未安排时间/)
     expect(await request(parent, episodePath + '/report?audience=ADMIN_STATUS')).toMatchObject({ code: 404 })
+
+    const exportPath = episodePath + '/export'
+    const exportInput = { profile: 'STATUS_ONLY', sourceScope: ['TEACHER_CLASS', 'STUDENT'] }
+    const exportHeaders = { 'If-Match': String(admin.report.revision), 'Idempotency-Key': randomUUID() }
+    expect(await request(teacher, exportPath, exportInput, 'POST', exportHeaders)).toMatchObject({ code: 403 })
+    const exportGrant = await prisma.organizationCapabilityGrant.create({ data: {
+      id: randomUUID(), organizationId: schoolId, membershipId, capability: 'REPORT_EXPORT', grantedByUserId: teacher.id,
+    } })
+    expect(await request(teacher, exportPath, { profile: 'AUTHORIZED_RAW', sourceScope: [started.attemptId + ':1'] }, 'POST', exportHeaders))
+      .toMatchObject({ code: 403, json: { code: 'MATH_SUPPORT_EXPORT_RESEARCH_AUTHORIZATION_REQUIRED' } })
+    const job = expectOk(await request(teacher, exportPath, exportInput, 'POST', exportHeaders), 202)
+    const replay = expectOk(await request(teacher, exportPath, { ...exportInput, sourceScope: ['STUDENT', 'TEACHER_CLASS'] }, 'POST', exportHeaders), 202)
+    expect(replay).toEqual(job)
+    const jobPath = exportPath + '/jobs/' + job.jobId
+    expect(expectOk(await request(teacher, jobPath))).toMatchObject({ status: 'PROCESSING' })
+    expect(await request(outsider, jobPath)).toMatchObject({ code: 404 })
+    const { runExportBatch } = await import('../../workers/exportBatchTask')
+    expect(await runExportBatch({ id: 'synthetic-' + randomUUID(), data: { batchId: job.jobId }, opts: { attempts: 1 } }))
+      .toMatchObject({ status: 'READY' })
+    const artifact = await prisma.exportArtifact.findFirstOrThrow({ where: { batchId: job.jobId } })
+    try {
+      const { download } = expectOk(await request(teacher, jobPath))
+      const downloadPath = download.path.slice(schoolPath.length)
+      expect(await request(teacher, downloadPath)).toMatchObject({ code: 404 })
+      const tokenHeader = { 'X-Export-Download-Token': download.token }
+      expect(await request(parent, downloadPath, undefined, 'GET', tokenHeader)).toMatchObject({ code: 404 })
+      const file = await schoolFetch(teacher, downloadPath, undefined, 'GET', tokenHeader)
+      expect(file.status).toBe(200)
+      expect(file.headers.get('cache-control')).toBe('private, no-store')
+      const zip = await JSZip.loadAsync(await file.arrayBuffer())
+      expect(Object.keys(zip.files).sort()).toEqual([
+        'README.txt', 'actions.csv', 'codebook.json', 'episodes.csv', 'manifest.json', 'scores.csv', 'source_index.csv',
+      ].sort())
+      const scoresBytes = await zip.file('scores.csv')!.async('nodebuffer')
+      expect(scoresBytes.subarray(0, 3)).toEqual(Buffer.from([0xef, 0xbb, 0xbf]))
+      expect(scoresBytes.toString('utf8').trim().split('\r\n')).toHaveLength(1)
+      const sourceIndex = await zip.file('source_index.csv')!.async('string')
+      expect(sourceIndex).toContain('"TEACHER_CLASS","FINAL"')
+      expect(sourceIndex).not.toMatch(/PARENT|TEACHER_OBSERVER|rawResponses|answer_key/)
+      const manifest = JSON.parse(await zip.file('manifest.json')!.async('string'))
+      for (const entry of manifest.files) {
+        const bytes = await zip.file(entry.name)!.async('nodebuffer')
+        expect(bytes.length).toBe(entry.bytes)
+        expect(createHash('sha256').update(bytes).digest('hex')).toBe(entry.sha256)
+      }
+      await prisma.organizationCapabilityGrant.update({ where: { id: exportGrant.id },
+        data: { revokedAt: new Date(), revokedByUserId: teacher.id } })
+      expect(await request(teacher, downloadPath, undefined, 'GET', tokenHeader)).toMatchObject({ code: 404 })
+    } finally {
+      await unlink(validateStorageKey(artifact.storageKey))
+    }
 
     const sharePath = episodePath + '/class-sharing'
     const allowClassSharing = async (actor: typeof pupil, allowed: boolean) => {

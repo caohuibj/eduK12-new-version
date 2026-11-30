@@ -7,6 +7,8 @@ import { readOwnMathSupportClassReport } from './class-report.service'
 import { acceptMathSupportClassroomConsent, readMathSupportClassroom, startMathSupportClassroom } from './class-context.service'
 import { readOwnMathSupportEpisodeReport } from './student-report.service'
 import { success } from '../../utils/response'
+import { readMathSupportExportJob, requestMathSupportExport, resolveMathSupportExportDownload } from './export-delivery.service'
+import { mathSupportExportRequestSchema } from './export-contract'
 import { ReportingError } from '../reporting/types'
 import { readMathSupportClassSharing, updateMathSupportClassSharing, mathSupportClassSharingSchema } from './class-sharing.service'
 import { listMathSupportClassReportOptions, readMathSupportClassAggregate } from './class-aggregate.service'
@@ -36,6 +38,9 @@ mathSupportSchoolRouter.use((_req, res, next) => {
 const taskMessages: Record<string, string> = {
   MATH_SUPPORT_GUARDIAN_CONSENT_REQUIRED: '请先由监护人阅读并确认参与说明。',
   MATH_SUPPORT_CONSENT_REQUIRED: '请先阅读并确认本人的参与说明。',
+  MATH_SUPPORT_EXPORT_RESEARCH_AUTHORIZATION_REQUIRED: '分数及逐题答卷需要独立的研究和来源授权。',
+  MATH_SUPPORT_EXPORT_NOT_AUTHORIZED: '当前账号没有这个档案的导出权限。',
+  MATH_SUPPORT_EXPORT_REQUEST_CONFLICT: '这个导出请求标识已用于其他参数。',
   MATH_SUPPORT_CLASS_REPORT_CHANGED: '本班可用于汇总的记录已更新，请重新读取。',
   MATH_SUPPORT_CLASS_REPORT_TOOL_UNAVAILABLE: '请选择与本班年段和施测条件相符的材料。',
   MATH_SUPPORT_ACTION_LIMIT: '当前档案已有两项待确认或进行中的行动，请先处理其中一项。',
@@ -149,3 +154,24 @@ mathSupportSchoolRouter.get('/classes/:classId/report-options', authenticateScho
   listMathSupportClassReportOptions(req.user!, classPath.parse(req.params).classId, classOptionsQuery.parse(req.query).band)))
 mathSupportSchoolRouter.get('/classes/:classId/report', authenticateSchool, handle(req =>
   readMathSupportClassAggregate(req.user!, classPath.parse(req.params).classId, classReportQuerySchema.parse(req.query))))
+
+mathSupportSchoolRouter.post('/episodes/:episodeId/export', authenticateSchool, requireRecentSchoolMfa, handle(req =>
+  requestMathSupportExport({ actor: req.user!, ...path.parse(req.params), request: mathSupportExportRequestSchema.parse(req.body),
+    revision: episodeRevisionSchema.parse(req.get('If-Match')), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) }), 202))
+const exportJobPath = path.extend({ jobId: z.string().guid() })
+mathSupportSchoolRouter.get('/episodes/:episodeId/export/jobs/:jobId', authenticateSchool, handle(req => {
+  const { episodeId, jobId } = exportJobPath.parse(req.params)
+  return readMathSupportExportJob(req.user!, episodeId, jobId)
+}))
+const exportArtifactPath = z.object({ artifactId: z.string().guid() }).strict()
+mathSupportSchoolRouter.get('/exports/:artifactId/download', authenticateSchool, (req, res, next) => {
+  void Promise.resolve().then(() => resolveMathSupportExportDownload(req.user!, exportArtifactPath.parse(req.params).artifactId,
+    req.get('X-Export-Download-Token') ?? '')).then(result => {
+    res.setHeader('Cache-Control', 'private, no-store')
+    res.download(result.filePath, result.filename, cause => { if (cause) next(cause) })
+  }).catch(cause => {
+    if (cause instanceof MathSupportEpisodeError || cause instanceof z.ZodError)
+      return res.status(404).json({ code: 'MATH_SUPPORT_EXPORT_UNAVAILABLE', message: '导出文件不可用或链接已过期。' })
+    return next(cause)
+  })
+})

@@ -29,7 +29,7 @@ const PROJECTION_MARKER = '__projection_v1_'
 const generationStorageKey = (storageKey: string, generation: number): string => {
   const marker = storageKey.indexOf(PROJECTION_MARKER)
   if (marker < 1) {
-    if (!/^(cognitive|composite|training_analysis)_/.test(storageKey)) throw new Error('导出 artifact 缺少 projection binding')
+    if (!/^(cognitive|composite|training_analysis|math_support)_/.test(storageKey)) throw new Error('导出 artifact 缺少 projection binding')
     const ext = path.extname(storageKey)
     return `${storageKey.slice(0, -ext.length)}__generation_${generation}${ext}`
   }
@@ -73,7 +73,7 @@ export const runExportBatch = async (job: any) => {
         if (!resource || (actor.role !== 'ADMIN' && (resource.creatorId !== actor.userId || !claim.options.anonymize)))
           throw new Error('Export resource authority revoked')
       }
-      const assessment = claim.resourceType === 'COGNITIVE' || claim.resourceType === 'COMPOSITE' || claim.resourceType === 'TRAINING_ANALYSIS'
+      const assessment = claim.resourceType === 'COGNITIVE' || claim.resourceType === 'COMPOSITE' || claim.resourceType === 'TRAINING_ANALYSIS' || claim.resourceType === 'MATH_SUPPORT'
         ? await prepareAssessmentExport(claim) : null
       const data = assessment?.data ?? (claim.resourceType === 'SCALE'
         ? await getScaleExportData(claim.resourceId, { ...claim.options, actor: { userId: claim.createdBy } })

@@ -46,3 +46,12 @@
 @media (max-width: 480px) {
   .hs-math-class-report form { grid-template-columns: minmax(0, 1fr); }
 }
+.hs-math-implementation-list { display: grid; gap: 0.5rem; padding: 0; list-style: none; }
+.hs-math-implementation-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--hs-border, #d8e4e4);
+  border-radius: 0.75rem;
+}

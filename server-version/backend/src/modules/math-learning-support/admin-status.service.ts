@@ -34,7 +34,9 @@ export async function readMathSupportAdminStatus(actor: AuthenticatedPrincipal, 
       delivery: {
         episodeStatus: episode.status, band: episode.band, materialForm: episode.form, kitVersion: episode.kitVersion,
         periodLabel: frozen?.period.label ?? null, coverageIncomplete: frozen?.definition.coverageIncomplete ?? null,
-        assignments, materialPlan: frozen ? Object.fromEntries(Object.entries(frozen.materialBindings).map(([role, bindings]) =>
+        assignments, statusExportAllowed: access.capabilities.includes('REPORT_EXPORT')
+          && !access.explicitDenies.includes('REPORT_EXPORT') && episode.status !== 'CANCELLED',
+        materialPlan: frozen ? Object.fromEntries(Object.entries(frozen.materialBindings).map(([role, bindings]) =>
           [role, bindings.map(binding => ({ slotKey: binding.slotKey, materialBand: binding.materialBand, state: binding.admission }))])) : null,
       },
     },

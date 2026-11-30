@@ -1,3 +1,6 @@
+import {
+  mathSupportExportProvenanceSchema, mathSupportStatusExportOptionsSchema, type MathSupportStatusExportOptions,
+} from '../modules/math-learning-support/export-contract'
 import { provenanceSchema } from './assessmentExportArtifact'
 import { trainingAnalysisExportOptionsSchema, trainingAnalysisProvenanceSchema, assertTrainingAnalysisExportIdentity, type TrainingAnalysisExportOptions } from '../modules/training-analysis/export'
 import { randomUUID } from 'crypto'
@@ -10,13 +13,14 @@ import { assertExportLimits, EXPORT_RETENTION_HOURS } from './exportStorage'
 import { logger } from '../utils/logger'
 
 export type ExportJobFormat = 'csv' | 'sav' | 'sps' | 'xlsx' | 'zip'
-export type ExportJobResourceType = 'SCALE' | 'QUESTIONNAIRE' | 'COGNITIVE' | 'COMPOSITE' | 'TRAINING_ANALYSIS'
+export type ExportJobResourceType = 'SCALE' | 'QUESTIONNAIRE' | 'COGNITIVE' | 'COMPOSITE' | 'TRAINING_ANALYSIS' | 'MATH_SUPPORT'
 
 export type ExportJobOptions = {
   courseId?: string
   authorityTokenVersion?: number
   creatorRole?: 'ADMIN' | 'TEACHER'
   trainingAnalysis?: TrainingAnalysisExportOptions
+  mathSupport?: MathSupportStatusExportOptions
   projectionFingerprint?: string
   detail?: 'summary' | 'full' | 'research'
   anonymize: boolean
@@ -46,6 +50,7 @@ export type ExportBatchResponse = {
 
 export const exportArtifactUrl = (type: string, id: string, artifactId: string): string =>
   type === 'TRAINING_ANALYSIS' ? `/api/courses/${id}/training-analysis/export/artifacts/${artifactId}`
+  : type === 'MATH_SUPPORT' ? `/api/campus/math-support/exports/${artifactId}/download`
   : type === 'COGNITIVE' ? `/api/cognitive/assignments/${id}/export/artifacts/${artifactId}`
   : type === 'COMPOSITE' ? `/api/composite-assessments/${id}/export/artifacts/${artifactId}`
   : `/api/${type === 'SCALE' ? 'scales' : 'questionnaires'}/exports/${artifactId}`
@@ -55,6 +60,10 @@ const REQUEST_KEY = /^[A-Za-z0-9_-]{16,160}$/
 
 export const formatsForRequest = (resourceType: ExportJobResourceType, format: unknown): ExportJobFormat[] => {
   const normalized = typeof format === 'string' ? format.toLowerCase() : 'csv'
+  if (resourceType === 'MATH_SUPPORT') {
+    if (normalized === 'zip') return ['zip']
+    throw Object.assign(new Error('数学学习支持仅支持 ZIP 导出'), { statusCode: 400 })
+  }
   if (resourceType === 'TRAINING_ANALYSIS') {
     if (normalized === 'csv' || normalized === 'zip') return [normalized]
     throw Object.assign(new Error('Training 分析仅支持 CSV 或 ZIP 导出'), { statusCode: 400 })
@@ -73,6 +82,7 @@ const normalizeOptions = (options: ExportJobOptions): ExportJobOptions => ({
   ...(options.authorityTokenVersion !== undefined ? { authorityTokenVersion: options.authorityTokenVersion } : {}),
   anonymize: Boolean(options.anonymize),
   ...(options.courseId ? { courseId: options.courseId } : {}),
+  ...(options.mathSupport ? { mathSupport: mathSupportStatusExportOptionsSchema.parse(options.mathSupport) } : {}),
   ...(options.trainingAnalysis ? { trainingAnalysis: trainingAnalysisExportOptionsSchema.parse(options.trainingAnalysis) } : {}),
   ...(options.creatorRole ? { creatorRole: options.creatorRole } : {}),
   ...(options.projectionFingerprint ? { projectionFingerprint: options.projectionFingerprint } : {}),
@@ -160,6 +170,13 @@ export const enqueueExportJob = async (params: {
   } else if (options.trainingAnalysis) {
     throw Object.assign(new Error('Training 导出清单不能用于其他资源'), { statusCode: 400 })
   }
+  if (params.resourceType === 'MATH_SUPPORT') {
+    const scope = mathSupportStatusExportOptionsSchema.parse(options.mathSupport)
+    if (scope.episodeId !== params.resourceId || scope.actorId !== params.createdBy || !options.creatorRole
+      || !params.anonymized || !options.anonymize) throw Object.assign(new Error('无权导出该档案'), { statusCode: 403 })
+  } else if (options.mathSupport) {
+    throw Object.assign(new Error('数学学习支持导出清单不能用于其他资源'), { statusCode: 400 })
+  }
   const requestKey = params.requestKey || randomUUID()
   if (!REQUEST_KEY.test(requestKey)) throw Object.assign(new Error('导出请求标识格式无效'), { statusCode: 400 })
 
@@ -207,7 +224,14 @@ export const enqueueExportJob = async (params: {
         },
       })
       for (const format of formats) {
-        if (params.resourceType === 'TRAINING_ANALYSIS') {
+        if (params.resourceType === 'MATH_SUPPORT') {
+          const provenance = mathSupportExportProvenanceSchema.parse({ version: 1, resourceType: 'MATH_SUPPORT',
+            generation: batchId, creatorRole: options.creatorRole, mathSupport: options.mathSupport })
+          await tx.exportArtifact.create({ data: { resourceType: params.resourceType, resourceId: params.resourceId,
+            createdBy: params.createdBy, format, anonymized: true,
+            storageKey: pendingStorageKey(params.resourceType, params.resourceId, batchId, format),
+            status: ExportArtifactStatus.PROCESSING, batchId, expiresAt, provenance } })
+        } else if (params.resourceType === 'TRAINING_ANALYSIS') {
           const provenance = trainingAnalysisProvenanceSchema.parse({
             version: 2, resourceType: 'TRAINING_ANALYSIS', generation: batchId,
             creatorRole: options.creatorRole, audience: 'teacher', trainingAnalysis: options.trainingAnalysis,

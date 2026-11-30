@@ -722,6 +722,7 @@
       "post": {
         "operationId": "post_episodes_episodeId_export",
         "summary": "Queue authorized export",
+        "description": "STATUS_ONLY creates a private ZIP request in the existing export queue. Score and raw data profiles require independent research and source authorization.",
         "security": [
           {
             "platformSession": []
@@ -784,6 +785,91 @@
                 "$ref": "#/components/schemas/ExportRequest"
               }
             }
+          }
+        }
+      }
+    },
+    "/episodes/{episodeId}/export/jobs/{jobId}": {
+      "get": {
+        "operationId": "read_math_support_export_job",
+        "summary": "Read own authorized ZIP job and an expiring download token",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Processing status or an authorized download ticket"
+          },
+          "404": {
+            "description": "Job unavailable or expired"
+          }
+        }
+      }
+    },
+    "/exports/{artifactId}/download": {
+      "get": {
+        "operationId": "download_math_support_export",
+        "summary": "Download the current actor’s private ZIP",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "artifactId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Export-Download-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Private attachment",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Attachment or download token unavailable"
           }
         }
       }

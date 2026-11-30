@@ -267,6 +267,7 @@ export async function readMathSupportRole(actor: Person, id: string) {
     }
   }
   return { id, episodeId: episode.id, role: link.role, status: link.status, attemptId: link.attemptId,
+    canViewImplementation: link.role === 'TEACHER_OBSERVER' && episode.responsibleActorId === actor.userId,
     subjectLabel: await subjectLabel(episode, link.role), coverage: link.coverage, notice, consentAccepted, waitingForGuardian }
 }
 

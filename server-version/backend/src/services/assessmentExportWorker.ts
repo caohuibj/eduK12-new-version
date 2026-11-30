@@ -1,3 +1,4 @@
+import { mathSupportExportProvenanceSchema, mathSupportStatusExportOptionsSchema } from '../modules/math-learning-support/export-contract'
 import { assertCompositeCourseScope } from '../modules/composite/composite-course-scope'
 import { UserRole } from '@prisma/client'
 import { prisma } from '../config/database'
@@ -21,19 +22,26 @@ const authorizeCurrentExportPrincipal = async (claim: ClaimedExportBatch) => {
     || (!claim.options.anonymize && principal.role !== UserRole.ADMIN)) throw new Error('Export authority revoked')
   return principal
 }
-const trainingAuthorityVersion = (claim: ClaimedExportBatch): number => {
+const exportAuthorityVersion = (claim: ClaimedExportBatch): number => {
   const version = claim.options.authorityTokenVersion
   if (typeof version !== 'number' || !Number.isInteger(version) || version < 0) throw new Error('Export authority revoked')
   return version
 }
 
 export const revalidateAssessmentExport = async (claim: ClaimedExportBatch, ids?: string[]) => {
+  if (claim.resourceType === 'MATH_SUPPORT') {
+    const options = mathSupportStatusExportOptionsSchema.parse(claim.options.mathSupport)
+    if (options.episodeId !== claim.resourceId || options.actorId !== claim.createdBy
+      || !claim.options.anonymize || !claim.options.creatorRole) throw new Error('Math support export authority revoked')
+    const { revalidateMathSupportExport } = await import('../modules/math-learning-support/status-export')
+    return revalidateMathSupportExport(options, exportAuthorityVersion(claim), claim.options.creatorRole)
+  }
   if (claim.resourceType === 'TRAINING_ANALYSIS') {
     const options = trainingAnalysisExportOptionsSchema.parse(claim.options.trainingAnalysis)
     assertTrainingAnalysisExportIdentity(options, { courseId: claim.resourceId, createdBy: claim.createdBy, creatorRole: claim.options.creatorRole })
     if (!claim.options.anonymize) throw new Error('Training analysis export must be anonymized')
     const { revalidateTrainingAnalysisManifest } = await import('../modules/training-analysis/service')
-    await revalidateTrainingAnalysisManifest({ id: claim.createdBy, role: options.manifest.actor.role }, options.manifest, trainingAuthorityVersion(claim))
+    await revalidateTrainingAnalysisManifest({ id: claim.createdBy, role: options.manifest.actor.role }, options.manifest, exportAuthorityVersion(claim))
     return { userId: claim.createdBy, role: options.manifest.actor.role }
   }
   const principal = await authorizeCurrentExportPrincipal(claim)
@@ -58,6 +66,19 @@ export const revalidateAssessmentExport = async (claim: ClaimedExportBatch, ids?
   return { userId: principal.userId, role: principal.role }
 }
 export const prepareAssessmentExport = async (claim: ClaimedExportBatch) => {
+  if (claim.resourceType === 'MATH_SUPPORT') {
+    await revalidateAssessmentExport(claim)
+    const options = mathSupportStatusExportOptionsSchema.parse(claim.options.mathSupport)
+    const { saveMathSupportStatusExport } = await import('../modules/math-learning-support/status-export')
+    const provenance = mathSupportExportProvenanceSchema.parse({ version: 1, resourceType: 'MATH_SUPPORT',
+      generation: claim.batchId, creatorRole: claim.options.creatorRole, mathSupport: options })
+    const fields = ['episode_id', 'revision', 'status', 'band', 'form', 'kit_version', 'snapshot_at']
+      .map(name => ({ name, label: name, type: 'string' as const }))
+    return { data: { rows: [{ episode_id: options.episodeId }], fields }, provenance, save: async (format: string) => {
+      if (format !== 'zip') throw new Error('Invalid math support export format')
+      return saveMathSupportStatusExport(options, claim.batchId, claim.generation)
+    } }
+  }
   if (claim.resourceType === 'TRAINING_ANALYSIS') {
     const trainingAnalysis = trainingAnalysisExportOptionsSchema.parse(claim.options.trainingAnalysis)
     assertTrainingAnalysisExportIdentity(trainingAnalysis, { courseId: claim.resourceId, createdBy: claim.createdBy, creatorRole: claim.options.creatorRole })
@@ -68,7 +89,7 @@ export const prepareAssessmentExport = async (claim: ClaimedExportBatch) => {
     const { analyzeTrainingCourse } = await import('../modules/training-analysis/service')
     const result = await analyzeTrainingCourse({ actor: { id: actor.userId, role: actor.role as 'ADMIN' | 'TEACHER' },
       courseId: claim.resourceId, selector: trainingAnalysis.selector, expectedManifest: trainingAnalysis.manifest,
-      expectedTokenVersion: trainingAuthorityVersion(claim) })
+      expectedTokenVersion: exportAuthorityVersion(claim) })
     // The exact manifest survives prepare, retries, serialization, publication,
     // and download. A cutoff alone cannot freeze the authorized sample.
     if (result.manifest.manifestHash !== trainingAnalysis.manifest.manifestHash) throw new Error('Training analysis manifest changed')
