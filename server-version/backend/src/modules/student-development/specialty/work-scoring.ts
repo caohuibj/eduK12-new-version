@@ -5,7 +5,17 @@ import type { WorkItem } from './materials'
 import type { WorkResponse } from './work-plans'
 import { validateWorkResponse } from './work-plans'
 
-export const workRubricVersion = '1.0.0'
+// Existing S4 publications freeze this rubric through their Cognitive scoring identity.
+export const workRubricV1 = Object.freeze({
+  version: '1.0.0' as const, scoringVersion: '1.0.0', resolve: resolveWorkReview, summarize: summarizeWorkEvidence,
+  stage(itemId: string): WorkItem['stage'] {
+    // These exact IDs were checked against the frozen bank when the review was assigned.
+    const match = /^(G05|G07)-[AB]-G(?:46|79|1012)-(FORMAL|DIVERGE|REVISE|DESIGN)-[0-9]{3}$/.exec(itemId)
+    if (!match || (match[1] === 'G05') !== (match[2] === 'FORMAL')) return fail()
+    return match[2] as WorkItem['stage']
+  },
+})
+export const workRubricVersion = workRubricV1.version
 export const ideaCategories = ['组织标记', '容器承载', '工具功能', '艺术表达', '游戏学习', '环境保护', '其他'] as const
 const binary = z.union([z.literal(0), z.literal(1)])
 const ternary = z.union([z.literal(0), z.literal(1), z.literal(2)])

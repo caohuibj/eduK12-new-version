@@ -1,4 +1,4 @@
-import { developmentReportIdentity, developmentReportText as text } from './report-content'
+import type { DevelopmentReportEdition } from './report-content'
 import type { StudentDevelopmentSelection } from '../plans'
 
 export type DevelopmentReportAudience = 'STUDENT' | 'PARENT' | 'TEACHER' | 'PROFESSIONAL' | 'RESEARCHER'
@@ -20,7 +20,7 @@ export type DevelopmentReportUnit = {
   quality: DevelopmentReportQuality; metrics: DevelopmentReportMetric[]; summary: string[]
 }
 export type DevelopmentReportSource = {
-  scope: StudentDevelopmentSelection; title: string; date: string; units: DevelopmentReportUnit[]
+  report: DevelopmentReportEdition; scope: StudentDevelopmentSelection; title: string; date: string; units: DevelopmentReportUnit[]
 }
 export type DevelopmentReportShare = {
   audience: 'PARENT' | 'TEACHER'
@@ -42,7 +42,7 @@ const influence = (units: readonly DevelopmentReportUnit[], key: string, tool?: 
 const low = (value: number | null | undefined) => typeof value === 'number' && value <= 2
 const high = (value: number | null | undefined) => typeof value === 'number' && value >= 4
 
-function motivationActions(units: readonly DevelopmentReportUnit[], professional: boolean) {
+function motivationActions(units: readonly DevelopmentReportUnit[], professional: boolean, text: DevelopmentReportEdition['text']) {
   const read = (key: string) => influence(units, key)?.value
   const bias = influence(units, 'calibrationBiasPP', 'M03')
   return [
@@ -63,11 +63,12 @@ export function developmentReportDomain(scope: StudentDevelopmentSelection) {
 }
 
 export function projectDevelopmentReport(source: DevelopmentReportSource, options: DevelopmentReportOptions) {
-  const { scope, title, date } = source
+  const { scope, title, date, report } = source
+  const { text } = report
   const { audience } = options
   const domain = developmentReportDomain(scope)
   const header = { title, plan: scope.planKey, version: scope.version, band: scope.band, subject: scope.subject,
-    audience, date, maturity: 'DRAFT_PILOT' as const, reference: null, templateVersion: developmentReportIdentity.version }
+    audience, date, maturity: 'DRAFT_PILOT' as const, reference: null, templateVersion: report.identity.version }
   const approvedActionOnly = audience === 'PARENT' || (audience === 'TEACHER' && domain === 'H')
   if (approvedActionOnly) {
     if (options.share?.audience !== audience) return null
@@ -93,12 +94,13 @@ export function projectDevelopmentReport(source: DevelopmentReportSource, option
     return (metric.metricId === 'load' ? high(metric.value) : low(metric.value)) ? [metric.action] : []
   })) : []
   const candidates = [
-    ...(domain === 'M' ? motivationActions(source.units, professional) : []),
+    ...(domain === 'M' ? motivationActions(source.units, professional, text) : []),
     ...prioritySupport,
     ...source.units.flatMap(unit => unit.metrics.flatMap(metric => metric.action && metric.value !== null ? [metric.action] : [])),
   ]
   const actions = [...new Set(candidates)].slice(0, 3)
-  const status = notes.includes(text.insufficient) ? 'PARTIAL' : 'COMPLETED'
+  const status = source.units.some(unit => unit.required && unit.quality === 'PENDING_REVIEW') ? 'PENDING_REVIEW'
+    : notes.includes(text.insufficient) ? 'PARTIAL' : 'COMPLETED'
   return {
     header, boundary: text.header, units, status, notes, actions,
     ...(domain === 'H' && audience === 'STUDENT' && options.contact ? { contact: options.contact } : {}),

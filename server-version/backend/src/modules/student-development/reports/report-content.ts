@@ -1,7 +1,7 @@
 import { canonicalHash, retainImmutableCanonicalValue } from '../../assessment-runtime/canonical'
 import feedback from '../materials/feedback.json'
 
-export const developmentReportText = retainImmutableCanonicalValue({
+const textV1 = retainImmutableCanonicalValue({
   header: '本报告描述本次任务或回答，不是诊断、录取或能力定型。',
   insufficient: '观察不足',
   unassessed: '未评估',
@@ -26,6 +26,16 @@ export const developmentReportText = retainImmutableCanonicalValue({
   feedback,
 })
 
-export const developmentReportIdentity = Object.freeze({
-  key: 'eduK12-student-development', version: '1.0.0', digest: canonicalHash(developmentReportText),
+export type DevelopmentReportEdition = {
+  identity: { key: string; version: string; digest: string }
+  text: typeof textV1
+}
+
+export const developmentReportV1: DevelopmentReportEdition = retainImmutableCanonicalValue({
+  identity: { key: 'eduK12-student-development', version: '1.0.0', digest: canonicalHash(textV1) },
+  text: textV1,
 })
+
+// Authoring selects the current edition. Historical readers resolve the identity in their publication.
+export const developmentReportIdentity = developmentReportV1.identity
+export const developmentReportText = developmentReportV1.text

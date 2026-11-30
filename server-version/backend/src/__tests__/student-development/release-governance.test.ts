@@ -68,7 +68,8 @@ describe('S7 release scope and existing standard instruments', () => {
       await expect(assertStudentDevelopmentStart(tx, { ...input, plan: publication() })).resolves.toBeUndefined()
       vi.stubEnv('STUDENT_DEVELOPMENT_SUPPORT_REHEARSAL', 'true')
       vi.stubEnv('DATABASE_URL', 'postgresql://localhost/student_development_test')
-      await expect(assertStudentDevelopmentStart(tx, input)).resolves.toBeUndefined()
+      // An isolated environment cannot authorize an incomplete project publication.
+      await expect(assertStudentDevelopmentStart(tx, input)).rejects.toThrow('REFERENCE_MISMATCH')
       await expect(assertStudentDevelopmentStart(tx, { ...input, entry: 'TRAINING' })).rejects.toThrow('PILOT_ONLY')
       await expect(assertStudentDevelopmentStart(tx, { ...input,
         plan: { ...input.plan, studentDevelopment: { ...input.plan.studentDevelopment!, declarationHash: 'stale' } },

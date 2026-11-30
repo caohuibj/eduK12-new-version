@@ -15,61 +15,57 @@ export function assertDevelopmentPilotUse(plan: StudentDevelopmentPlan, context:
   if (plan.requiresProfessionalReason && !context.professionalReasonVerified) throw new StudentDevelopmentError('REPORT_RESTRICTED')
 }
 
-export async function assertDevelopmentEpisode(tx: Tx, scope: PilotScope) {
-  const episode = await tx.assessmentEpisode.findUnique({
-    where: { id: scope.episodeId },
-    select: { subjectUserId: true, courseId: true },
-  })
-  const linked = episode && !episode.courseId ? await tx.$queryRaw<{ courseId: string }[]>`
-    SELECT ar.course_id AS "courseId"
-    FROM organization_episode_allocations allocation
-    JOIN campus_activity_runs ar ON ar.run_id = allocation.run_id AND ar.organization_id = allocation.organization_id
-    WHERE allocation.assessment_episode_id = ${scope.episodeId} AND allocation.organization_id = ${scope.organizationId}
+type EpisodeScope = { organizationId?: string; subjectId: string; episodeId: string }
+
+export async function assertDevelopmentEpisode(tx: Tx, scope: EpisodeScope) {
+  const schools = await tx.$queryRaw<{ organizationId: string }[]>`
+    SELECT c.organization_id AS "organizationId"
+    FROM assessment_episodes e
+    LEFT JOIN organization_episode_allocations a ON e.course_id IS NULL AND a.assessment_episode_id = e.id
+    LEFT JOIN campus_activity_runs ar ON ar.run_id = a.run_id AND ar.organization_id = a.organization_id
+    JOIN courses c ON c.id = COALESCE(e.course_id, ar.course_id) AND c.course_type = 'CAMPUS_ACTIVITY'
+    JOIN organizations o ON o.id = c.organization_id AND o.status = 'ACTIVE' AND o.product_domain = 'SCHOOL'
+    WHERE e.id = ${scope.episodeId} AND e.subject_user_id = ${scope.subjectId}
     LIMIT 2
-  ` : []
-  const courseId = episode?.courseId ?? (linked.length === 1 ? linked[0].courseId : null)
-  const course = courseId
-    ? await tx.course.findFirst({
-      where: {
-        id: courseId, courseType: 'CAMPUS_ACTIVITY', organizationId: scope.organizationId,
-        organization: { status: 'ACTIVE', productDomain: 'SCHOOL' },
-      },
-      select: { id: true },
-    }) : null
-  if (episode?.subjectUserId !== scope.subjectId || !course) {
+  `
+  const organizationId = schools[0]?.organizationId
+  if (schools.length !== 1 || (scope.organizationId !== undefined && scope.organizationId !== organizationId)) {
     throw new StudentDevelopmentError('REPORT_RESTRICTED')
   }
   const member = await resolveEducationProductMemberScope({
-    actorUserId: scope.subjectId, organizationId: scope.organizationId, product: 'HUISCHOOL',
+    actorUserId: scope.subjectId, organizationId, product: 'HUISCHOOL',
   }, tx)
   if (!member) throw new StudentDevelopmentError('REPORT_RESTRICTED')
+  return organizationId
 }
 
-export async function assertDevelopmentConsents(tx: Tx, scope: PilotScope & {
-  studentConsentId: string
-  guardianConsentId: string
+type ConsentPair = { studentConsentId: string; guardianConsentId: string } | { studentConsentId?: never; guardianConsentId?: never }
+
+export async function assertDevelopmentConsents(tx: Tx, scope: EpisodeScope & ConsentPair & {
   consentVersion: string
-  // Digest of the approved text and scope (retention, roles, purposes and withdrawal).
   disclosureHash: string
   purpose: StudentDevelopmentPlan['purpose']
   researchProjectId?: string
-}, now = new Date()) {
-  await assertDevelopmentEpisode(tx, scope)
+}, now = new Date(), missingPairCode: 'CONSENT_MISSING' | 'REPORT_RESTRICTED' = 'CONSENT_MISSING') {
+  const organizationId = await assertDevelopmentEpisode(tx, scope)
   const purpose = scope.researchProjectId ? `student-development:research:${scope.researchProjectId}:${scope.episodeId}`
     : `student-development:${scope.purpose}:${scope.episodeId}`
-  const visibilityScope = `student-development:${scope.organizationId}:${scope.disclosureHash}`
   const rows = await tx.assessmentAttemptConsent.findMany({
-    where: { id: { in: [scope.studentConsentId, scope.guardianConsentId] } },
-    include: { supersedingConsent: { select: { id: true } }, priorConsent: { select: { revokedAt: true } } },
+    where: {
+      ...(scope.studentConsentId !== undefined ? { id: { in: [scope.studentConsentId, scope.guardianConsentId] } } : {}),
+      subjectUserId: scope.subjectId, purpose, visibilityScope: `student-development:${organizationId}:${scope.disclosureHash}`,
+      consentVersion: scope.consentVersion, acceptedAt: { lte: now }, revokedAt: null, supersedingConsent: null,
+      respondentType: { in: ['SELF', 'PARENT'] },
+    },
+    select: { id: true, respondentType: true, respondentUserId: true, priorConsent: { select: { revokedAt: true } } },
+    take: 3,
   })
-  const student = rows.find(row => row.id === scope.studentConsentId)
-  const parent = rows.find(row => row.id === scope.guardianConsentId)
-  if (rows.length !== 2 || !student || !parent || !/^[a-f0-9]{64}$/.test(scope.disclosureHash)
-    || !rows.every(row => row.subjectUserId === scope.subjectId && row.purpose === purpose
-      && row.visibilityScope === visibilityScope && row.consentVersion === scope.consentVersion
-      && row.acceptedAt && row.acceptedAt <= now && !row.revokedAt && !row.supersedingConsent && !row.priorConsent?.revokedAt)
-    || student.respondentType !== 'SELF' || student.respondentUserId !== scope.subjectId
-    || parent.respondentType !== 'PARENT' || !parent.respondentUserId || parent.respondentUserId === scope.subjectId) {
+  const student = rows.find(row => row.respondentType === 'SELF')
+  const parent = rows.find(row => row.respondentType === 'PARENT')
+  if (rows.length !== 2 || !student || !parent) throw new StudentDevelopmentError(missingPairCode)
+  if (!/^[a-f0-9]{64}$/.test(scope.disclosureHash) || rows.some(row => row.priorConsent?.revokedAt)
+    || (scope.studentConsentId !== undefined && (student.id !== scope.studentConsentId || parent.id !== scope.guardianConsentId))
+    || student.respondentUserId !== scope.subjectId || !parent.respondentUserId || parent.respondentUserId === scope.subjectId) {
     throw new StudentDevelopmentError('CONSENT_MISSING')
   }
   const relationship = await tx.parentStudentRelationship.findFirst({
