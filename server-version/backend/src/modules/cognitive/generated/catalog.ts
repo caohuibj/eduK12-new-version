@@ -109,17 +109,21 @@ import { catalog as task106 } from '../tasks/sentencereadingfluency/governance'
 import { catalog as task107 } from '../tasks/smelltasteid/governance'
 import { catalog as task108 } from '../tasks/soundflash/governance'
 import { catalog as task109 } from '../tasks/stu_challenge_choice/governance'
-import { catalog as task110 } from '../tasks/stu_learning_judgment/governance'
-import { catalog as task111 } from '../tasks/stu_logic_hc/governance'
-import { catalog as task112 } from '../tasks/stu_matrix_hc/governance'
-import { catalog as task113 } from '../tasks/stu_motive_reengage/governance'
-import { catalog as task114 } from '../tasks/stu_rotation_hc/governance'
-import { catalog as task115 } from '../tasks/stu_study_allocation/governance'
-import { catalog as task116 } from '../tasks/symbolquantity/governance'
-import { catalog as task117 } from '../tasks/timedarithmetic/governance'
-import { catalog as task118 } from '../tasks/timeorientation/governance'
-import { catalog as task119 } from '../tasks/tonedelaymatch/governance'
-import { catalog as task120 } from '../tasks/voiceemotion/governance'
+import { catalog as task110 } from '../tasks/stu_creative_problem/governance'
+import { catalog as task111 } from '../tasks/stu_gifted_dynamic/governance'
+import { catalog as task112 } from '../tasks/stu_learning_judgment/governance'
+import { catalog as task113 } from '../tasks/stu_logic_hc/governance'
+import { catalog as task114 } from '../tasks/stu_math_structure/governance'
+import { catalog as task115 } from '../tasks/stu_matrix_hc/governance'
+import { catalog as task116 } from '../tasks/stu_motive_reengage/governance'
+import { catalog as task117 } from '../tasks/stu_rotation_hc/governance'
+import { catalog as task118 } from '../tasks/stu_science_evidence/governance'
+import { catalog as task119 } from '../tasks/stu_study_allocation/governance'
+import { catalog as task120 } from '../tasks/symbolquantity/governance'
+import { catalog as task121 } from '../tasks/timedarithmetic/governance'
+import { catalog as task122 } from '../tasks/timeorientation/governance'
+import { catalog as task123 } from '../tasks/tonedelaymatch/governance'
+import { catalog as task124 } from '../tasks/voiceemotion/governance'
 export const cognitiveCatalog = {
   'reaction': task0,
   'memory': task1,
@@ -231,15 +235,19 @@ export const cognitiveCatalog = {
   'smelltasteid': task107,
   'soundflash': task108,
   'stu_challenge_choice': task109,
-  'stu_learning_judgment': task110,
-  'stu_logic_hc': task111,
-  'stu_matrix_hc': task112,
-  'stu_motive_reengage': task113,
-  'stu_rotation_hc': task114,
-  'stu_study_allocation': task115,
-  'symbolquantity': task116,
-  'timedarithmetic': task117,
-  'timeorientation': task118,
-  'tonedelaymatch': task119,
-  'voiceemotion': task120,
+  'stu_creative_problem': task110,
+  'stu_gifted_dynamic': task111,
+  'stu_learning_judgment': task112,
+  'stu_logic_hc': task113,
+  'stu_math_structure': task114,
+  'stu_matrix_hc': task115,
+  'stu_motive_reengage': task116,
+  'stu_rotation_hc': task117,
+  'stu_science_evidence': task118,
+  'stu_study_allocation': task119,
+  'symbolquantity': task120,
+  'timedarithmetic': task121,
+  'timeorientation': task122,
+  'tonedelaymatch': task123,
+  'voiceemotion': task124,
 }

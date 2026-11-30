@@ -1,3 +1,4 @@
+import type { SpecialtyAction, SpecialtyView } from './specialty-types'
 import type { ReasoningAction, ReasoningView } from './reasoning-types'
 import { useRef, useState } from 'react'
 import type { LearningTask } from './learning-slot'
@@ -5,9 +6,9 @@ import {
   LearningExperimentGuide, LearningExperimentStep, type LearningExperimentAction, type LearningExperimentView, type RestudyAnswerDetail,
 } from './LearningExperimentStep'
 
-type StepAction = { type: 'start' | 'present' | 'refresh' } | { type: 'commit'; command: LearningExperimentAction | ReasoningAction }
+type StepAction = { type: 'start' | 'present' | 'refresh' } | { type: 'commit'; command: LearningExperimentAction | ReasoningAction | SpecialtyAction }
 export type LearningStepRequest = { action: StepAction; expectedRevision: number; attemptEpoch: number }
-export type LearningStepResponse = { revision: number; status: 'ACTIVE' | 'LOCKED'; view: LearningExperimentView | RestudyAnswerDetail | ReasoningView | null }
+export type LearningStepResponse = { revision: number; status: 'ACTIVE' | 'LOCKED'; view: LearningExperimentView | RestudyAnswerDetail | ReasoningView | SpecialtyView | null }
 
 export function LearningExperimentTask({ task, initialRevision, advance, onLocked }: {
   task: LearningTask
@@ -37,8 +38,8 @@ export function LearningExperimentTask({ task, initialRevision, advance, onLocke
       if (result.status === 'LOCKED') {
         setScreen(null)
         await onLocked()
-      } else if (result.view?.phase === 'restudyAnswerDetail') setDetail(result.view)
-      else if (result.view && result.view.phase !== 'reasoningItem' && result.view.phase !== 'reasoningControl') setScreen({ view: result.view, revision: result.revision })
+      } else if (result.view && !('kind' in result.view) && result.view.phase === 'restudyAnswerDetail') setDetail(result.view)
+      else if (result.view && !('kind' in result.view) && result.view.phase !== 'reasoningItem' && result.view.phase !== 'reasoningControl') setScreen({ view: result.view, revision: result.revision })
       else throw new Error('缺少服务端任务步骤')
     } catch {
       setScreen(null)

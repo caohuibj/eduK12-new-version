@@ -30,6 +30,7 @@ import {serveProjectedReportImage} from '../reporting/report-image-delivery'
 import {assessmentAssetIdSchema} from '../assessment-media/assessment-asset-identity'
 import {ReportingError} from '../reporting/types'
 import { mountCompositeWholeV2Routes } from '../composite/whole-v2.routes'
+import schoolWorkReviewRouter from '../student-development/specialty/work-review.routes'
 import { authorizeEducationWholeV2 } from '../composite/whole-v2.access'
 
 /** School-only canonical Composite runtime. A browser never switches to the
@@ -264,6 +265,7 @@ router.post('/composite-attempts/:attemptId/whole/submit',authenticateSchool,asy
     return campusCompositeAccess(req,res,next)
   }catch(error){return next(error)}
 },compositeController.wholeSubmit)
+router.use('/student-development/work-reviews', authenticateSchool, schoolWorkReviewRouter)
 mountCompositeWholeV2Routes(router, {
   prefix: '/composite-attempts',
   middleware: [authenticateSchool, campusWholeAccess],
