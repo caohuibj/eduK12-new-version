@@ -6,13 +6,18 @@ import { decryptCompactField, encryptCompactField } from '../../assessment-runti
 import { decodeCompositeFinalRaw, decodeCompositeUnitSeeds } from '../../assessment-runtime/composite-final.codec'
 import { loadCompositePublicationPlan } from '../../assessment-runtime/composite-publication-plan'
 import { publicTemplatesForDatabase } from '../../assessment-runtime/public-templates'
+import { RelationalAssessmentError } from '../../assessment-relational/errors'
+import { createSqlRelationalAssignmentRepository } from '../../assessment-relational/repository'
 import { safeParseTrialEnvelope } from '../../cognitive/v2/trial-envelope'
 import { resolveEducationProductMemberScope } from '../../organization/educationProductAccess'
+import { assertDevelopmentConsents } from '../admission'
+import { StudentDevelopmentError } from '../plans'
+import { developmentReportSelection } from '../reports/history'
 import { assertSpecialtySlot, specialtyConfigSchema, specialtyTaskFromIdentity } from './identity'
 import { boundSpecialtyBank } from './materials'
 import { prepareWorkReview, workTranscript } from './transcripts'
 import type { WorkResponse } from './work-plans'
-import { normalizeWorkRating, resolveWorkReview, summarizeWorkEvidence, workRubricVersion } from './work-scoring'
+import { normalizeWorkRating, resolveWorkReview, workRubricV1, workRubricVersion } from './work-scoring'
 
 const id = z.string().min(1).max(160)
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
@@ -33,8 +38,8 @@ type ReviewRow = {
   artifactDigest: string; artifactCipher: string; rubricVersion: string; first: string; second: string; third: string
 }
 type RatingRow = { position: number; actor: string; digest: string; cipher: string }
-type SourceRow = { epoch: number; publicationHash: string; seedEnvelope: string; bundleId: string; rawHash: string; rawCipher?: string;
-  studentId: string; proctorId: string }
+type SourceRow = { epoch: number; publicationHash: string; factsHash: string; seedEnvelope: string; bundleId: string; rawHash: string; rawCipher?: string;
+  studentId: string; proctorId: string; assignmentId: string; consentId: string; episodeId: string }
 
 function reject(code: 'WORK_REVIEW_DENIED' | 'WORK_REVIEW_CONFLICT' | 'WORK_REVIEW_INACTIVE'): never {
   const statusCode = code === 'WORK_REVIEW_DENIED' ? 403 : 409
@@ -47,9 +52,9 @@ function reject(code: 'WORK_REVIEW_DENIED' | 'WORK_REVIEW_CONFLICT' | 'WORK_REVI
 async function sourceRow(tx: Prisma.TransactionClient, organizationId: string, attemptId: string, includeRaw: boolean) {
   const [row] = await tx.$queryRaw<SourceRow[]>`
     SELECT p.attempt_epoch AS epoch, p.publication_hash AS "publicationHash", p.unit_seeds_encrypted AS "seedEnvelope",
-      p.composite_assessment_id AS "bundleId", f.raw_hash AS "rawHash",
+      p.composite_assessment_id AS "bundleId", f.raw_hash AS "rawHash", f.facts_hash AS "factsHash",
       CASE WHEN ${includeRaw} THEN f.raw_cipher ELSE NULL END AS "rawCipher",
-      a.subject_user_id AS "studentId", a.respondent_user_id AS "proctorId"
+      a.subject_user_id AS "studentId", a.respondent_user_id AS "proctorId", a.id AS "assignmentId", c.id AS "consentId", a.episode_id AS "episodeId"
     FROM composite_assessment_attempts p
     JOIN assessment_run_executions e ON e.runtime_binding_ref = p.id AND e.runtime_binding_kind = 'COMPOSITE'
     JOIN relational_assessment_assignments a ON a.id = e.relational_assignment_id AND a.id = p.assignment_ref AND a.episode_id = p.episode_id
@@ -58,12 +63,29 @@ async function sourceRow(tx: Prisma.TransactionClient, organizationId: string, a
     WHERE p.id = ${attemptId} AND e.organization_id = ${organizationId}
       AND e.status = 'COMPLETED' AND p.status = 'COMPLETED' AND a.status = 'COMPLETED' AND a.revoked_at IS NULL
       AND a.subject_role = 'STUDENT' AND a.respondent_role = 'TEACHER' AND p.subject_user_id = a.subject_user_id
-      AND p.respondent_user_id = a.respondent_user_id AND a.consent_id = c.id
+      AND p.respondent_user_id = a.respondent_user_id AND a.consent_id IN (c.id, c.prior_consent_id)
       AND c.subject_user_id = a.subject_user_id AND c.accepted_at <= statement_timestamp() AND c.revoked_at IS NULL
       AND NOT EXISTS (SELECT 1 FROM assessment_attempt_consents successor WHERE successor.prior_consent_id = c.id)
       AND p.publication_hash IS NOT NULL AND p.unit_seeds_encrypted IS NOT NULL
   `
   if (!row) return reject('WORK_REVIEW_DENIED')
+  // School keeps the issuance on the assignment and freezes the accepted consent on the attempt.
+  const repository = createSqlRelationalAssignmentRepository(tx)
+  try {
+    const assignment = await repository.findById(row.assignmentId)
+    const consent = assignment && await repository.resolveAcceptedConsent(assignment)
+    if (consent?.consentId !== row.consentId) return reject('WORK_REVIEW_DENIED')
+    const publication = await loadCompositePublicationPlan(row.publicationHash, publicTemplatesForDatabase(tx))
+    if (publication.studentDevelopment || publication.studentDevelopmentReport) {
+      const { scope, plan, report } = developmentReportSelection(publication)
+      if (scope.role !== 'school_proctor' || !['G_D_MATH', 'G_D_CREATIVE'].includes(scope.planKey)) return reject('WORK_REVIEW_DENIED')
+      await assertDevelopmentConsents(tx, { organizationId, subjectId: row.studentId, episodeId: row.episodeId,
+        purpose: plan.purpose, disclosureHash: report.identity.digest, consentVersion: report.identity.version })
+    }
+  } catch (cause) {
+    if (cause instanceof RelationalAssessmentError || cause instanceof StudentDevelopmentError) return reject('WORK_REVIEW_DENIED')
+    throw cause
+  }
   return row
 }
 
@@ -139,9 +161,6 @@ async function validatedReviewDetails(tx: Prisma.TransactionClient, review: Revi
   const record = z.object({ response: artifact, source: hash, redactions: z.array(range).max(24) }).parse(decryptCompactField(review.artifactCipher, bytes))
   if (canonicalHash({ original: record.source, response: record.response, rubricVersion: review.rubricVersion }) !== review.artifactDigest)
     return reject('WORK_REVIEW_CONFLICT')
-  const bank = boundSpecialtyBank()
-  const item = [...bank.G05, ...bank.G07].find(row => row.id === review.itemId)
-  if (!item) return reject('WORK_REVIEW_INACTIVE')
   const rows = await tx.$queryRaw<RatingRow[]>`
     SELECT position, actor_id AS actor, rating_digest AS digest, rating_cipher AS cipher
     FROM student_development_work_ratings WHERE review_id = ${review.id}
@@ -153,7 +172,7 @@ async function validatedReviewDetails(tx: Prisma.TransactionClient, review: Revi
       return reject('WORK_REVIEW_CONFLICT')
     return [row.position, value] as const
   }))
-  return { item, response: record.response, ratings }
+  return { response: record.response, ratings }
 }
 
 async function reviewScope(tx: Prisma.TransactionClient, actorId: string, reviewId: string, lock: boolean) {
@@ -171,7 +190,10 @@ async function reviewScope(tx: Prisma.TransactionClient, actorId: string, review
   const source = await sourceRow(tx, review.organizationId, review.attemptId, false)
   if (source.rawHash !== review.rawHash || source.epoch !== review.epoch || review.rubricVersion !== workRubricVersion)
     return reject('WORK_REVIEW_CONFLICT')
-  const { item, response, ratings } = await validatedReviewDetails(tx, review)
+  const bank = boundSpecialtyBank()
+  const item = [...bank.G05, ...bank.G07].find(row => row.id === review.itemId)
+  if (!item) return reject('WORK_REVIEW_INACTIVE')
+  const { response, ratings } = await validatedReviewDetails(tx, review)
   const position = review.first === actorId ? 1 : review.second === actorId ? 2 : 3
   const disagreement = ratings.has(1) && ratings.has(2)
     ? resolveWorkReview(item.stage, response, ratings.get(1), ratings.get(2)).disputed : []
@@ -181,14 +203,24 @@ async function reviewScope(tx: Prisma.TransactionClient, actorId: string, review
 
 export async function listWorkReviews(tx: Prisma.TransactionClient, actorId: string, organizationId: string) {
   await canRate(tx, organizationId, actorId)
-  return tx.$queryRaw<Array<{ id: string; task: string; submitted: boolean }>>`
-    SELECT r.id, split_part(r.item_id, '-', 1) AS task,
+  const rows = await tx.$queryRaw<Array<{ id: string; attemptId: string; task: string; submitted: boolean }>>`
+    SELECT r.id, r.attempt_id AS "attemptId", split_part(r.item_id, '-', 1) AS task,
       EXISTS (SELECT 1 FROM student_development_work_ratings v WHERE v.review_id = r.id AND v.actor_id = ${actorId}) AS submitted
     FROM student_development_work_reviews r
     WHERE r.organization_id = ${organizationId} AND ${actorId} IN (r.first_rater_id, r.second_rater_id, r.adjudicator_id)
     ORDER BY r.created_at DESC, r.id
     LIMIT 50
   `
+  const visible = new Set<string>()
+  for (const attemptId of new Set(rows.map(row => row.attemptId))) {
+    try {
+      await sourceRow(tx, organizationId, attemptId, false)
+      visible.add(attemptId)
+    } catch (cause) {
+      if (!(cause instanceof Error && 'code' in cause && cause.code === 'WORK_REVIEW_DENIED')) throw cause
+    }
+  }
+  return rows.filter(row => visible.has(row.attemptId)).map(({ id, task, submitted }) => ({ id, task, submitted }))
 }
 const creativeRubric = {
   DIVERGE: ['非空、符合限制、安全可行且非常规用途。语义重复只保留最早有效项。',
@@ -237,6 +269,22 @@ export async function readWorkReviewOutcome(tx: Prisma.TransactionClient, actorI
   const membership = await resolveEducationProductMemberScope({ actorUserId: actorId, organizationId: scope.organizationId, product: 'HUISCHOOL' }, tx)
   if (!membership?.productAdmin) return reject('WORK_REVIEW_DENIED')
   const source = await sourceRow(tx, scope.organizationId, scope.attemptId, false)
+  return workReviewOutcome(tx, scope, source, workRubricV1)
+}
+
+/** Report callers already hold current disclosure authority for the specific FINAL. */
+export async function readFinalWorkReviewOutcome(tx: Prisma.TransactionClient, binding: {
+  organizationId: string; attemptId: string; attemptEpoch: number; publicationHash: string; factsHash: string; slotKey: string; scoringVersion: string
+}) {
+  const source = await sourceRow(tx, binding.organizationId, binding.attemptId, false)
+  if (binding.scoringVersion !== workRubricV1.scoringVersion || source.epoch !== binding.attemptEpoch || source.publicationHash !== binding.publicationHash || source.factsHash !== binding.factsHash)
+    return reject('WORK_REVIEW_CONFLICT')
+  return workReviewOutcome(tx, binding, source, workRubricV1)
+}
+
+async function workReviewOutcome(tx: Prisma.TransactionClient, scope: {
+  organizationId: string; attemptId: string; slotKey: string
+}, source: Pick<SourceRow, 'epoch' | 'rawHash'>, rubric: typeof workRubricV1) {
   const reviews = await tx.$queryRaw<ReviewRow[]>`
     SELECT DISTINCT ON (item_id) id, attempt_id AS "attemptId", attempt_epoch AS epoch, organization_id AS "organizationId",
       slot_key AS "slotKey", item_id AS "itemId", raw_hash AS "rawHash", artifact_digest AS "artifactDigest",
@@ -244,18 +292,19 @@ export async function readWorkReviewOutcome(tx: Prisma.TransactionClient, actorI
       first_rater_id AS first, second_rater_id AS second, adjudicator_id AS third
     FROM student_development_work_reviews
     WHERE organization_id = ${scope.organizationId} AND attempt_id = ${scope.attemptId} AND attempt_epoch = ${source.epoch}
-      AND raw_hash = ${source.rawHash} AND slot_key = ${scope.slotKey} AND rubric_version = ${workRubricVersion}
+      AND raw_hash = ${source.rawHash} AND slot_key = ${scope.slotKey} AND rubric_version = ${rubric.version}
     ORDER BY item_id, created_at DESC, id DESC
     LIMIT 10
   `
   if (reviews.length > 9) return reject('WORK_REVIEW_CONFLICT')
   const items = await Promise.all(reviews.map(async review => {
-    const { item, response, ratings } = await validatedReviewDetails(tx, review)
+    const { response, ratings } = await validatedReviewDetails(tx, review)
+    const stage = rubric.stage(review.itemId)
     const adjudication = ratings.has(1) && ratings.has(2)
-      ? resolveWorkReview(item.stage, response, ratings.get(1), ratings.get(2), ratings.get(3))
+      ? rubric.resolve(stage, response, ratings.get(1), ratings.get(2), ratings.get(3))
       : { status: 'PENDING_REVIEW' as const, resolved: null }
-    return { itemId: item.id, stage: item.stage, artifactDigest: review.artifactDigest,
+    return { itemId: review.itemId, stage, artifactDigest: review.artifactDigest,
       status: adjudication.status, resolved: adjudication.resolved }
   }))
-  return { rubricVersion: workRubricVersion, items, summary: summarizeWorkEvidence(items) }
+  return { rubricVersion: rubric.version, items, summary: rubric.summarize(items) }
 }

@@ -229,6 +229,13 @@ export const freezeRunExecutionScientificProvenanceWithDetailsInTransaction = as
     if(frozen.runtimeLaunchTarget?.kind!=='COMPOSITE')throw new RunScientificProvenanceError('RUN_RESOURCE_RUNTIME_UNAVAILABLE','Missing frozen runtime')
     const source=await assertEducationAssessmentExecutionSource(tx,{executionId,compositeId:frozen.runtimeLaunchTarget.ref,purpose:'NEW_START'})
     return relationalEntryToRunPolicy(source.entry)
+  })() : row.resourceKey.startsWith('student-development-rehearsal:') ? await (async () => {
+    const { readRehearsalResource } = await import('../student-development/rehearsal-resource')
+    const ref = { family: row.resourceFamily, key: row.resourceKey, version: row.resourceVersion }
+    const { policy } = await readRehearsalResource(tx, ref)
+    if (canonicalHash(policy) !== row.resourcePolicyHash || canonicalHash(row.frozenResourcePolicy) !== row.resourcePolicyHash)
+      throw new RunScientificProvenanceError('RUN_RESOURCE_POLICY_MISMATCH', 'School rehearsal differs from its frozen policy')
+    return policy
   })() : await registry.resolveExact({ family: row.resourceFamily as RunResourceFamily, key: row.resourceKey, version: row.resourceVersion })
   const maturity = current.scientificMaturity
   if (typeof maturity !== 'string' || !MATURITIES.has(maturity as RunScientificMaturity)) {

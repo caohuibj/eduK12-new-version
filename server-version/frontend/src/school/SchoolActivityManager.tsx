@@ -1,4 +1,5 @@
 import {EducationTrackingPublish,EducationTrackingNext} from '../modules/reporting/EducationPersonalTracking'
+import { SchoolDevelopmentRehearsal } from './SchoolDevelopmentRehearsal'
 import {SchoolActivityCollection} from './SchoolActivityCollection'
 import './school-activity-collection.css'
 import './school-activity-configuration.css'
@@ -71,8 +72,8 @@ const stateText:Record<ActivityState,string>={
   DRAFT:'准备中',SUBMITTED:'学校审核中',OPEN:'已开放',PAUSED:'已暂停',CLOSED:'已结束',
 }
 
-export function SchoolActivityManager({api,organizationId,isAdmin,classes,canAuthorPrivateTools=false,actorKey='',compact=false,assessmentResources}: {
-  api:SchoolApi;organizationId:string;isAdmin:boolean;classes:Unit[];canAuthorPrivateTools?:boolean;actorKey?:string;compact?:boolean;assessmentResources?:EducationAssessmentResourceAdapter
+export function SchoolActivityManager({api,organizationId,isAdmin,classes,canAuthorPrivateTools=false,actorKey='',compact=false,assessmentResources,developmentRehearsalEnabled=false}: {
+  api:SchoolApi;organizationId:string;isAdmin:boolean;classes:Unit[];canAuthorPrivateTools?:boolean;actorKey?:string;compact?:boolean;assessmentResources?:EducationAssessmentResourceAdapter;developmentRehearsalEnabled?:boolean
 }){
   const [list,setList]=useState<Activity[]>([])
   const [listLoading,setListLoading]=useState(true),[listError,setListError]=useState('')
@@ -477,6 +478,16 @@ export function SchoolActivityManager({api,organizationId,isAdmin,classes,canAut
             &&resource.version===track.resourceVersion)?.title??(track.resourceKey.startsWith('education-composition:')?`普通问卷 ${index+1}`:compact?`${resourceFamilyText[track.resourceFamily]??'测评项目'} ${index+1}`:track.resourceKey),
         }))}/>
         {selected.status==='DRAFT'&&activeRun.status==='DRAFT'&&<>
+          {developmentRehearsalEnabled&&<SchoolDevelopmentRehearsal
+            key={actorKey+':'+path+':'+activeRun.id} api={api}
+            endpoint={path+'/runs/'+activeRun.id+'/student-development/rehearsal'}
+            expectedVersion={activeRun.version} disabled={busy} onPrepared={async()=>{
+              const context=resourceContext.current
+              const data=await api<RunDetail>(path+'/runs/'+activeRun.id)
+              if(context.scope===resourceContext.current.scope&&context.api===resourceContext.current.api){
+                setActiveRun({...data.run,tracks:data.tracks});setPreview(null)
+              }
+            }}/>}
           <EducationAssessmentResourcePicker
             scope={{product:'SCHOOL',organizationId,actorKey,workflowId:selected.courseId,runId:activeRun.id,expectedVersion:activeRun.version}}
             adapter={!compact||panel==='assessments'?assessmentResources:undefined} disabled={busy} onBusy={setBusy}

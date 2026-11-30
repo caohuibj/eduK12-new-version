@@ -1,3 +1,4 @@
+import { StudentDevelopmentError } from '../student-development/plans'
 import { withSharedControlContext } from '../assessment-runtime/shared-control-records'
 import {catalogDiscoveryQueryFields,catalogTagFacets,matchesCatalogDiscovery,type CatalogClassificationTag} from '../scale/library/catalog-discovery'
 import { RELATIONAL_RESOURCE_KINDS } from '../assessment-relational/types'
@@ -79,6 +80,9 @@ const listRunSchema = z.object({
 })
 
 const fail = (res: Response, err: unknown) => {
+  if (err instanceof StudentDevelopmentError) return instrumentError(res, err.code,
+    err.code === 'CONSENT_MISSING' ? '本次测评需学生和监护人分别确认。' : '当前学生发展演练未获准，请核对学校分配和权限。',
+    err.code === 'PILOT_ONLY' || err.code === 'REPORT_RESTRICTED' ? 403 : 409)
   if (err instanceof RelationalAssessmentError) return error(res, err.message, -1, 409)
   // START host memory/CPU protection: preserve Retry-After for safe client retry.
   if (isAssessmentStartResourceGateError(err)) {
