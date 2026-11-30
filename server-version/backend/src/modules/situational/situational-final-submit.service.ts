@@ -326,9 +326,9 @@ type DerivedSituationalFinal = ReturnType<typeof deriveSituationalFinalFacts>
 
 /** Internal authority adapter. Construct only AFTER acquiring parent/flow locks
  * in this transaction. No method may acquire an ancestor lock after child lock.
- * Survey is deliberately not an accepted kind until its real adapter exists. */
+ * Each native host provides its own scoped authority and durable projection. */
 export type LockedSituationalFinalHost = {
-  kind: 'TRAINING' | 'SURVEY'
+  kind: 'TRAINING' | 'SURVEY' | 'TEACHER'
   assertLockedAuthority: (row: SituationalAttemptCommitRow) => void | Promise<void>
   assertReplayAdmission: (replayed: boolean) => void
   persistProjection: (tx: Prisma.TransactionClient, row: SituationalAttemptCommitRow, facts: DerivedSituationalFinal) => Promise<void>
@@ -343,8 +343,11 @@ export async function commitPreparedSituationalFinal(tx: Prisma.TransactionClien
   await lockSituationalAttempt(tx, input.attemptId)
   const current = await transactionRow(tx, input.attemptId)
   if (!current) throw new InstrumentFinalSubmitError('STALE_ATTEMPT', '情境化测评记录不存在', 404)
-  if (current.teacherAttemptId != null || (host.kind === 'TRAINING' ? current.surveyAttemptId != null
-    : host.kind !== 'SURVEY' || current.surveyAttemptId == null || current.userId != null || current.compositeAttemptId != null)) {
+  const scopedChild=current.userId==null && current.compositeAttemptId==null
+  const matchesHost=host.kind==='TEACHER'
+    ? scopedChild && current.teacherAttemptId!=null && current.surveyAttemptId==null
+    : current.teacherAttemptId==null && (host.kind==='TRAINING' ? current.surveyAttemptId==null : host.kind==='SURVEY' && scopedChild && current.surveyAttemptId!=null)
+  if (!matchesHost) {
     throw new InstrumentFinalSubmitError('STALE_ATTEMPT', '情境化测评宿主不匹配', 403)
   }
   await host.assertLockedAuthority(current)

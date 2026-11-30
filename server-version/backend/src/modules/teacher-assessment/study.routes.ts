@@ -5,6 +5,7 @@ import { prisma } from '../../config/database'
 import { authenticateSurvey } from '../../middleware/auth'
 import { publicSurveyFeatureGuard } from '../survey/public-feature-guard'
 import { surveyOriginGuard } from '../survey/originGuard'
+import { submitTeacherModule } from './module-submit'
 import { teacherNativeCommand, readTeacherNativeDraft } from './native-fixed-service'
 import { loadPracticeCatalog } from './practice-delivery'
 import { readTeacherDelivery, saveTeacherNavigation } from './attempt-delivery'
@@ -122,6 +123,12 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
       res.json({...result,requestId:res.locals.teacherRequestId})
     } catch(error) {commandError(error,res,next)}
   }
+  teacherStudyRouter.post('/attempts/:attemptId/modules/:moduleId/submit',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result=await submitTeacherModule(prisma,{...nativeTarget(req),...participantProof(req),matchRevision:ifMatch(req.get('If-Match'))},req.body,deliveryProvider)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
+  })
   teacherStudyRouter.post(nativePath+'/start',publicSurveyFeatureGuard,nativeWrite('start'))
   teacherStudyRouter.patch(nativePath+'/draft',publicSurveyFeatureGuard,nativeWrite('save'))
   teacherStudyRouter.get(nativePath+'/draft',publicSurveyFeatureGuard,async(req,res,next)=>{

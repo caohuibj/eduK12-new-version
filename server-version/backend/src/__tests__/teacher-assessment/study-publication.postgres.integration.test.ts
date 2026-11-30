@@ -3,6 +3,8 @@ import { createServer, type Server } from 'node:http'
 import express from 'express'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { prisma as db } from '../../config/database'
+import { decryptUnifiedRuntimePayload } from '../../modules/assessment-runtime/security'
+import type { SituationalRawSubmissionPayloadV1 } from '../../modules/situational/situational-raw-submission'
 import { csrfProtection } from '../../middleware/csrf'
 import { teacherApiPath, teacherRequest, teacherStudyRoutes } from '../../modules/teacher-assessment/study.routes'
 import { createWave } from '../../modules/survey/waves.service'
@@ -680,6 +682,96 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(await db.situationalAttempt.count({where:{id:childId}})).toBe(0)
     } finally {release=undefined}
   },60000)
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each(['answers','skips'] as const)('seals a C form with %s through native FINAL and binds only the verified receipt',async mode=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'C'),delivery:loadPracticeCatalog(root,'C')}
+      const now=Date.now()
+      await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[{...schedule,
+        actualStart:new Date(now-21*86400000).toISOString(),actualEnd:new Date(now-20*86400000).toISOString()}]}})
+      const {path}=await activeTeacherStudy({...draft,scenario:'C',selectedModules:[...release.publication.required]})
+      const actor=await enrollVisit(path,'east'), other=await enrollVisit(path,'east')
+      const start=await post('/enrollments/'+actor.id+'/attempts',{wave:'T1',resume:true},randomUUID(),actor.headers)
+      const {attemptId,attemptEpoch,modules}=start.data,moduleId=modules[0].moduleId
+      const prefix='/attempts/'+attemptId+'/modules/',slot=prefix+moduleId
+      const get=async(path:string)=>{const res=await fetch(origin+path,{headers:actor.headers});return {status:res.status,...await res.json()}}
+      let page=await get(slot+'/delivery')
+      for (let n=0;n<18 && page.data.items[0].type!=='MODULE_INSTRUCTION';n++) {
+        expect((await post(slot+'/practice',{action:'CONFIRM_PAGE',pageId:page.data.items[0].itemId,revision:page.revision},randomUUID(),actor.headers)).status).toBe(200)
+        page=await get(slot+'/delivery')
+      }
+      const startNative=await post(slot+'/native/start',{revision:page.revision,pageId:page.data.items[0].itemId,instructionConfirm:'ACKNOWLEDGED'},randomUUID(),actor.headers)
+      expect(startNative.status).toBe(200)
+      const child=startNative.data.nativeAttemptId
+      const headers={...actor.headers,'X-Teacher-Launch-Context':startNative.data.launchContextToken}
+      const responses=[{sceneKey:moduleId+'-ENTRY',channelKey:'instruction_confirm',responseValue:'ACKNOWLEDGED'}]
+      let revision=1
+      const save=async(action:string,nodeKey:string,more:Record<string,unknown>={})=>{
+        const result=await post(slot+'/native/draft',{action,nodeKey,revision,...more},randomUUID(),headers,'PATCH')
+        expect(result.status).toBe(200)
+        revision=result.data.nativeDraftRevision
+      }
+      const submissionId=randomUUID(),definitionHash=page.data.definitionHash
+      const forged={id:randomUUID(),teacherAttemptId:attemptId,moduleId,nativeAttemptId:child,nativeSubmissionId:submissionId,
+        definitionHash,compiledRuntimeHash:page.data.compiledRuntimeHash,scoringVersion:'1',nativePayloadHash:'0'.repeat(64)}
+      await expect(db.teacherModuleReceipt.create({data:forged})).rejects.toThrow()
+      const submission=()=>({expectedModuleRevision:revision,nativeFinal:{submissionId,definitionHash,attemptEpoch,responses}})
+      expect((await post(slot+'/submit',submission(),randomUUID(),actor.headers)).error.code).toBe('MODULES_PENDING')
+      for (let n=0;n<12;n++) {
+        const screen=(await get(slot+'/delivery')).data.items[0],node=screen.itemId
+        expect(screen.currentStage).toBe('RESPONSE')
+        await save('PRESENTED',node)
+        if (mode==='skips') {await save('SKIP',node);continue}
+        const option=screen.options[0].optionId
+        await save('SELECT',node,{optionId:option})
+        await save('CONTINUE',node)
+        responses.push({sceneKey:node,channelKey:'answer',responseValue:option})
+        if (n<8) {
+          expect((await get(slot+'/delivery')).data.items[0].currentStage).toBe('CONFIDENCE')
+          await save('PRESENTED',node)
+          await save('CONFIDENCE',node,{value:75})
+          await save('CONTINUE',node)
+          responses.push({sceneKey:node,channelKey:'confidence',responseValue:'c75'})
+        }
+      }
+      expect((await get(slot+'/delivery')).data.items[0].currentStage).toBe('END')
+      const body=submission(), bad={...body,nativeFinal:{...body.nativeFinal,responses:[...responses,{...responses[0]}]}}
+      expect((await post(slot+'/submit',bad,randomUUID(),actor.headers)).error.code).toBe('NATIVE_FINAL_CONFLICT')
+      const altered={...body,nativeFinal:{...body.nativeFinal,researchCapture:{captureVersion:'situational-capture-v1',definitionHash,assignmentIdentity:'0'.repeat(64),events:[]}}}
+      expect((await post(slot+'/submit',altered,randomUUID(),actor.headers)).error.code).toBe('NATIVE_FINAL_CONFLICT')
+      expect((await post(slot+'/submit',body,randomUUID(),other.headers)).status).toBe(403)
+      expect((await post(slot+'/submit',body)).status).toBe(403)
+      expect((await post(slot+'/submit',{...body,expectedModuleRevision:1},randomUUID(),actor.headers)).error.code).toBe('REVISION_CONFLICT')
+      expect(await db.teacherModuleReceipt.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+      const key=randomUUID()
+      const [one,two]=await Promise.all([post(slot+'/submit',body,key,actor.headers),post(slot+'/submit',body,key,actor.headers)])
+      expect(one.status).toBe(200)
+      expect(two.status).toBe(200)
+      expect(two.data).toEqual(one.data)
+      const receipt=one.data.receipt
+      expect(one.data).toEqual({moduleStatus:'SUBMITTED',reportStatus:'NOT_READY',receipt:{protocol:'SITUATIONAL_NATIVE_V1',
+        attemptId:child,submissionId,payloadHash:expect.stringMatching(/^[0-9a-f]{64}$/)}})
+      expect((await post(slot+'/submit',body,randomUUID(),actor.headers)).data.receipt).toEqual(receipt)
+      expect((await post(slot+'/submit',{...body,nativeFinal:{...body.nativeFinal,submissionId:randomUUID()}},randomUUID(),actor.headers)).error.code).toBe('NATIVE_RECEIPT_CONFLICT')
+      const raw=await db.situationalRawSubmission.findUniqueOrThrow({where:{attemptId:child}})
+      expect(raw.payloadHash).toBe(receipt.payloadHash)
+      const payload=decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(raw.payloadEncrypted)
+      expect(payload.responses.map(({sceneKey,channelKey,responseValue})=>({sceneKey,channelKey,responseValue}))).toEqual(responses)
+      expect(payload.researchCapture?.events.filter(e=>e.type==='NODE_EXPOSED')).toHaveLength(13)
+      expect(payload.researchCapture?.unansweredReasons).toHaveLength(mode==='skips'?12:0)
+      const saved=await db.teacherModuleReceipt.findUniqueOrThrow({where:{teacherAttemptId_moduleId:{teacherAttemptId:attemptId,moduleId}}})
+      await expect(db.teacherModuleReceipt.update({where:{id:saved.id},data:{nativePayloadHash:'0'.repeat(64)}})).rejects.toThrow()
+      expect((await get('/attempts/'+attemptId)).data.modules[0]).toMatchObject({state:'SUBMITTED',nativeAttemptId:child,launchContextToken:null})
+      expect((await get(slot+'/delivery')).error.code).toBe('MODULE_LOCKED')
+      expect((await get(prefix+modules[1].moduleId+'/delivery')).status).toBe(200)
+      await post('/enrollments/'+actor.id+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),actor.headers)
+      expect((await post(slot+'/submit',body,key,actor.headers)).error.code).toBe('WITHDRAWN')
+      await post('/enrollments/'+actor.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),actor.headers)
+      expect(await db.teacherModuleReceipt.findUnique({where:{id:saved.id}})).toBeNull()
+      expect(await db.situationalRawSubmission.findUnique({where:{attemptId:child}})).toBeNull()
+    } finally {release=undefined}
+  },90000)
+
   it('rolls activation back when its project scope expires while waiting for approval',async() => {
     const created = await post('/studies',draft)
     const id = created.data.studyId, path='/studies/'+id

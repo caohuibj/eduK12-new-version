@@ -5,6 +5,7 @@ import { canonicalHash } from '../assessment-runtime/canonical'
 import { fixedFormalItem, readFixedDraft } from './native-fixed-draft'
 import { nativeIdentitySelect, verifyNativeChild } from './native-host'
 import { attemptManifest } from './attempt-plan'
+import { acceptedModuleReceipts, currentOnlineModule } from './module-receipts'
 import { allowTeacherResume } from './attempt-start'
 import { denyAttempt, participantAttemptAccess, verifyAttemptExpiry, type ActorProof } from './attempt-access'
 import { assertTeacherEnrollmentNotErased } from './withdrawal-index'
@@ -36,15 +37,14 @@ export async function loadAttempt(tx:Tx,request:ParticipantRequest) {
 
 export async function deliveryFor(tx:Tx,context:Awaited<ReturnType<typeof loadAttempt>>,moduleId:string,provider:DeliveryProvider) {
   const {attempt,manifest}=context
-  const online=new Set(manifest.moduleBindings.filter(b=>b.kind==='PARTICIPANT_RUNTIME').map(b=>b.moduleId))
-  if (!attempt.moduleOrder.includes(moduleId) || !online.has(moduleId)) return denyAttempt()
-  // The first online slot is current until its native submission is bound by the host.
-  if (attempt.moduleOrder.find(id=>online.has(id))!==moduleId) return conflict('MODULE_LOCKED','此模块尚未开放')
+  const binding=manifest.moduleBindings.find(b=>b.moduleId===moduleId)
+  if (!attempt.moduleOrder.includes(moduleId) || binding?.kind!=='PARTICIPANT_RUNTIME') return denyAttempt()
+  const submitted=await acceptedModuleReceipts(tx,attempt)
+  if (currentOnlineModule(manifest,attempt.moduleOrder,submitted)!==moduleId) return conflict('MODULE_LOCKED','此模块尚未开放')
   const catalog=provider(manifest.scenario)
   verifyPracticeVersion(manifest,context.access.manifest.publicationTerms,catalog.practice.contentHash)
   const child=await tx.situationalAttempt.findUnique({where:{teacherAttemptId_teacherModuleId_attemptEpoch:{teacherAttemptId:attempt.id,teacherModuleId:moduleId,attemptEpoch:attempt.attemptEpoch}},
     select:{...nativeIdentitySelect,teacherDraftCipher:true}})
-  const binding=manifest.moduleBindings.find(b=>b.moduleId===moduleId)!
   if (child) verifyNativeChild(child,attempt,context.access.enrollment.participantPseudonym,binding)
   const session={attemptId:attempt.id,attemptEpoch:attempt.attemptEpoch,formalStarted:child!==null}
   const state=savedPracticeState(attempt.practiceState,catalog.practice)

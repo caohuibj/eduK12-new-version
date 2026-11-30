@@ -2229,6 +2229,7 @@ model SituationalAttempt {
   user          User?                   @relation("SituationalAttemptUser", fields: [userId], references: [id], onDelete: SetNull)
   compositeAttempt CompositeAssessmentAttempt? @relation("CompositeAttemptSituationalAttempts", fields: [compositeAttemptId], references: [id], onDelete: Cascade)
   compositeItem   CompositeAssessmentItem? @relation("CompositeSituationalAttempts", fields: [compositeItemId], references: [id], onDelete: Restrict)
+  teacherModuleReceipts TeacherModuleReceipt[]
   rawSubmission SituationalRawSubmission?
   teacherAttempt TeacherAttempt? @relation(fields:[teacherAttemptId],references:[id],onDelete:Cascade,onUpdate:Restrict)
   surveyAttempt SurveyWaveAttempt? @relation("SurveySituationalAttempts", fields: [surveyAttemptId], references: [id], onDelete: Restrict, onUpdate: NoAction)
@@ -3271,8 +3272,27 @@ model TeacherAttempt {
   enrollment      TeacherEnrollment @relation(fields:[enrollmentId,studyId],references:[id,studyId],onDelete:Cascade,onUpdate:Restrict)
   manifest        TeacherManifest @relation(fields:[studyId,manifestId],references:[studyId,id],onDelete:Restrict,onUpdate:Restrict)
   nativeChildren  SituationalAttempt[]
+  moduleReceipts  TeacherModuleReceipt[]
   @@unique([enrollmentId,wave,attemptEpoch])
   @@map("teacher_attempts")
+}
+
+model TeacherModuleReceipt {
+  id                   String @id @db.Uuid
+  teacherAttemptId     String @map("teacher_attempt_id") @db.Uuid
+  moduleId             String @map("module_id")
+  nativeAttemptId      String @map("native_attempt_id")
+  nativeSubmissionId   String @map("native_submission_id") @db.Uuid
+  nativePayloadHash    String @map("native_payload_hash")
+  definitionHash       String @map("definition_hash")
+  compiledRuntimeHash  String @map("compiled_runtime_hash")
+  scoringVersion       String @map("scoring_version")
+  acceptedAt           DateTime @default(now()) @map("accepted_at") @db.Timestamptz(6)
+  attempt              TeacherAttempt @relation(fields:[teacherAttemptId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  nativeAttempt        SituationalAttempt @relation(fields:[nativeAttemptId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  @@unique([teacherAttemptId,moduleId])
+  @@unique([nativeAttemptId,nativeSubmissionId])
+  @@map("teacher_module_receipts")
 }
 
 model TeacherAllocationCohort {

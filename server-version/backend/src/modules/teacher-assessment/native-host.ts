@@ -3,6 +3,7 @@ import type { Prisma } from '@prisma/client'
 import { z } from 'zod'
 import { HEX_32_BYTE_KEY } from '../../utils/encryption'
 import { getParticipantKey } from '../assessment-runtime/participant-key'
+import { acceptedModuleReceipts } from './module-receipts'
 import { initialModuleStates, type participantManifest, type AttemptManifest } from './attempt-plan'
 import { StudyCommandError } from './study-service'
 
@@ -40,10 +41,15 @@ export function verifyLaunchContext(child:TeacherNativeChild,token:string|undefi
 export async function teacherModuleStates(tx:Prisma.TransactionClient,parent:{id:string;attemptEpoch:number},pseudonym:string,manifest:ReturnType<typeof participantManifest>,allowLaunch:boolean) {
   const rows=await tx.situationalAttempt.findMany({where:{teacherAttemptId:parent.id,attemptEpoch:parent.attemptEpoch},select:nativeIdentitySelect})
   const children=new Map(rows.map(r=>[r.teacherModuleId,r]))
+  const receipts=await acceptedModuleReceipts(tx,parent)
   return initialModuleStates(manifest).map((initial,i)=>{
     const child=children.get(initial.moduleId)
     if (!child) return initial
     verifyNativeChild(child,parent,pseudonym,manifest.moduleBindings[i])
+    if (child.status==='COMPLETED') {
+      if (receipts.get(initial.moduleId)?.nativeAttemptId!==child.id) throw new StudyCommandError(409,'NATIVE_RECEIPT_CONFLICT','缺少已核验的原生回执')
+      return {...initial,state:'SUBMITTED' as const,nativeAttemptId:child.id}
+    }
     if (allowLaunch && child.status==='IN_PROGRESS') return teacherNativeLaunch(child)
     return {...initial,state:'IN_PROGRESS' as const,nativeAttemptId:child.id}
   })
