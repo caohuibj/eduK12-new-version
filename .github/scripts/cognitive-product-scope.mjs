@@ -5,6 +5,7 @@ const memoryFrontend = 'server-version/frontend/src/modules/cognitive/tasks/shar
 const memoryTest = 'server-version/backend/src/__tests__/cognitive-ability/memory-speed.test.ts';
 const memoryRouteControls = new Set([
   '.github/scripts/cognitive-product-scope.mjs', '.github/scripts/cognitive-product-check.mjs', '.github/scripts/cognitive-product.test.mjs',
+  '.github/scripts/merge-gate.mjs',
 ]);
 
 function memorySpeedScope(entries) {
@@ -72,10 +73,15 @@ function unchangedOutsideIntake(file,before,after){
   .replace("  {path:SYSTEM_COGNITIVE_INTAKE,label:'认知入库',Icon:LibraryBig,active:pathname===SYSTEM_COGNITIVE_INTAKE},\n",'');
  return normalized===before;
 }
+export function cognitiveProductRequirements(focus) {
+  if (focus !== undefined && focus !== 'memory-speed') throw new Error('Unknown cognitive product focus');
+  const focused = focus === 'memory-speed' ? ['memory-speed-backend','memory-speed-frontend'] : [];
+  return ['cognitive-contracts','runner-scorer-freeze-intake',...focused,'production-images','runtime-scans','sast'];
+}
 export function cognitiveProductPlan(entries,base,head,readHead,readBase){
  if(memorySpeedScope(entries)) return {
    schema:1,route:'cognitive-product',focus:'memory-speed',base,head,files:entries.map(e=>e.file).sort(),
-   required:['cognitive-contracts','runner-scorer-freeze-intake','memory-speed-backend','memory-speed-frontend','production-images','runtime-scans','sast'],
+   required:cognitiveProductRequirements('memory-speed'),
  };
  if(!cognitiveMixedProductScope(entries,readHead,readBase))return null;
  for(const e of entries){
@@ -87,7 +93,7 @@ export function cognitiveProductPlan(entries,base,head,readHead,readBase){
   return null;
  }
  return {schema:1,route:'cognitive-product',base,head,files:entries.map(e=>e.file).sort(),
-  required:['cognitive-contracts','runner-scorer-freeze-intake','production-images','runtime-scans','sast']};
+  required:cognitiveProductRequirements()};
 }
 export function cognitiveProductOutputs(p){
  const flags=['maintenance','content','presentation','frontend','frontend_test','documentation','frontend_build','ui_required','visual_hosted','scale','scale_intake_light','cognitive_intake_light','situational','bundle',
