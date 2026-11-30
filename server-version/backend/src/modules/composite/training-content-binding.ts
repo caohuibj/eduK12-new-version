@@ -1,3 +1,4 @@
+import { isCognitiveAbilitySchoolExaminerConfig } from '../cognitive-ability/runtime/entry-admission-roles'
 import {reviewedOralIdentity} from '../cognitive/tasks/hanziwordreading/administration'
 import { getCachedPublicTemplate, publicTemplatesForDatabase, type PublicTemplateStore } from '../assessment-runtime/public-templates'
 import { appendPublishedStartPlans, type PublishedStartScale } from '../assessment-runtime/published-start-plans'
@@ -462,7 +463,8 @@ export async function prepareTrainingContentAttemptBinding(db:Prisma.Transaction
       return native?.provider==='COGNITIVE_CONFIG' && native.artifactHash && native.selectedBinding ? [native.sourceId] : []
     }) : []
     const examinerConfigs=new Set(observerConfigIds.length ? (await db.cognitiveTestConfig.findMany({where:{id:{in:observerConfigIds}},
-      select:{id:true,testType:true,engineVersion:true,scoringVersion:true,configVersion:true,config:true}})).filter(reviewedOralIdentity).map(config=>config.id) : [])
+      select:{id:true,testType:true,engineVersion:true,scoringVersion:true,configVersion:true,config:true}})).filter(config=>
+        reviewedOralIdentity(config)||isCognitiveAbilitySchoolExaminerConfig({...config,configJson:config.config})).map(config=>config.id) : [])
     if(measurementItems.length!==snapshot.units.length||snapshot.units.some(unit=>{
       const native=unit.source.educationNative
       const examinerUnit=native?.provider==='COGNITIVE_CONFIG' && Boolean(native.artifactHash && native.selectedBinding) && examinerConfigs.has(native.sourceId)

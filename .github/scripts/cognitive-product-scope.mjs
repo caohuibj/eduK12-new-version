@@ -1,6 +1,29 @@
 import { cognitiveTaskRoot } from './cognitive-intake-scope.mjs';
 
+const memoryBackend = 'server-version/backend/src/modules/cognitive-ability/memory-speed/';
+const memoryFrontend = 'server-version/frontend/src/modules/cognitive/tasks/shared/cognitive-ability/memory-speed/';
+const memoryTest = 'server-version/backend/src/__tests__/cognitive-ability/memory-speed.test.ts';
+const memoryRouteControls = new Set([
+  '.github/scripts/cognitive-product-scope.mjs', '.github/scripts/cognitive-product-check.mjs', '.github/scripts/cognitive-product.test.mjs',
+  '.github/scripts/merge-gate.mjs',
+]);
+
+function memorySpeedScope(entries) {
+  const seen = new Set();
+  return entries.some(e => e.file.startsWith(memoryBackend) || e.file.startsWith(memoryFrontend) || e.file === memoryTest)
+    && entries.every(e => {
+      const file = e.file;
+      if (seen.has(file)) return false;
+      seen.add(file);
+      if (!(e.newMode === '100644' && (e.status === 'A' && e.oldMode === '000000' || e.status === 'M' && e.oldMode === '100644'))) return false;
+      if (file === memoryTest || memoryRouteControls.has(file)) return true;
+      if (file.startsWith(memoryBackend)) return /^[A-Za-z0-9_-]+\.ts$/.test(file.slice(memoryBackend.length));
+      return file.startsWith(memoryFrontend) && /^[A-Za-z0-9_-]+(?:\.test)?\.(?:tsx?|css)$/.test(file.slice(memoryFrontend.length));
+    });
+}
+
 export function cognitiveMixedProductScope(entries, readHeadFile, readBaseFile) {
+  if (memorySpeedScope(entries)) return true;
   const taskPath = /^server-version\/(?:backend\/src\/modules\/cognitive\/(?:tasks|generated)\/|frontend\/src\/modules\/cognitive\/(?:tasks|generated)\/)/;
   const sharedSource = file => /^server-version\/(?:backend|frontend)\/src\/.+\.tsx?$/.test(file) && !taskPath.test(file);
   if (!entries.some(e => taskPath.test(e.file)) || !entries.some(e => sharedSource(e.file))) return false;
@@ -50,7 +73,16 @@ function unchangedOutsideIntake(file,before,after){
   .replace("  {path:SYSTEM_COGNITIVE_INTAKE,label:'认知入库',Icon:LibraryBig,active:pathname===SYSTEM_COGNITIVE_INTAKE},\n",'');
  return normalized===before;
 }
+export function cognitiveProductRequirements(focus) {
+  if (focus !== undefined && focus !== 'memory-speed') throw new Error('Unknown cognitive product focus');
+  const focused = focus === 'memory-speed' ? ['memory-speed-backend','memory-speed-frontend'] : [];
+  return ['cognitive-contracts','runner-scorer-freeze-intake',...focused,'production-images','runtime-scans','sast'];
+}
 export function cognitiveProductPlan(entries,base,head,readHead,readBase){
+ if(memorySpeedScope(entries)) return {
+   schema:1,route:'cognitive-product',focus:'memory-speed',base,head,files:entries.map(e=>e.file).sort(),
+   required:cognitiveProductRequirements('memory-speed'),
+ };
  if(!cognitiveMixedProductScope(entries,readHead,readBase))return null;
  for(const e of entries){
   const f=e.file;
@@ -61,7 +93,7 @@ export function cognitiveProductPlan(entries,base,head,readHead,readBase){
   return null;
  }
  return {schema:1,route:'cognitive-product',base,head,files:entries.map(e=>e.file).sort(),
-  required:['cognitive-contracts','runner-scorer-freeze-intake','production-images','runtime-scans','sast']};
+  required:cognitiveProductRequirements()};
 }
 export function cognitiveProductOutputs(p){
  const flags=['maintenance','content','presentation','frontend','frontend_test','documentation','frontend_build','ui_required','visual_hosted','scale','scale_intake_light','cognitive_intake_light','situational','bundle',

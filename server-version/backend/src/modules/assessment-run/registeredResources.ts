@@ -276,6 +276,12 @@ export async function listReleasedRegisteredResourcePage(userId: string, role: U
 }
 
 export async function assertRegisteredResourceUse(ref: { family: string; key: string; version: string }, userId: string, db: Prisma.TransactionClient | typeof prisma = prisma, lock = false, teacherRunScope?:{ organizationId:string;runId:string }) {
+  if (ref.key.startsWith('student-development-rehearsal:')) {
+    if (!teacherRunScope) return reportingFail('RESOURCE_AUTHORITY','隔离演练需要原学校活动和分配范围',403)
+    const { readRehearsalResource } = await import('../student-development/rehearsal-resource')
+    await readRehearsalResource(db, ref, teacherRunScope)
+    return
+  }
   if(ref.key.startsWith('education-assessment:')){
     if(!teacherRunScope)reportingFail('EDUCATION_ASSESSMENT_WORKFLOW_REQUIRED','教育测评必须绑定实际组织任务',403)
     const {assertEducationAssessmentRunUse}=await import('../education-tools/assessment-resource.authority')

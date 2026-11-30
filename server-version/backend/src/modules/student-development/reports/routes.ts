@@ -19,7 +19,7 @@ export const schoolDevelopmentReports = Router()
 const id = z.string().min(1).max(160)
 const execution = z.object({ organizationId: id, executionId: id }).strict()
 const actionBody = z.object({
-  audience: z.enum(['TEACHER', 'RESEARCHER']), decision: z.enum(['APPROVE', 'REVOKE']),
+  audience: z.enum(['TEACHER', 'RESEARCHER', 'STUDENT']), decision: z.enum(['APPROVE', 'REVOKE']),
   viewerId: id, projectId: id.optional(), contentGrantId: id, approvalRef: id,
 }).strict().refine(body => (body.audience === 'RESEARCHER') === Boolean(body.projectId))
 const querySchema = z.object({ parentArtifactId: id.optional() }).strict()

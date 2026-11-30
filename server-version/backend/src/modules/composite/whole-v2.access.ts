@@ -1,3 +1,5 @@
+import { CognitiveAbilityAdmissionError } from '../cognitive-ability/contract/admission'
+import { assertCognitiveAbilityEducationGuardianCurrent } from '../cognitive-ability/runtime/entry-admission-guardian'
 import type { Request } from 'express'
 import { Prisma, type PrismaClient } from '@prisma/client'
 import { prisma } from '../../config/database'
@@ -1470,6 +1472,7 @@ export async function authorizeEducationWholeV2(req: Request, res?: import('expr
       userId: attempt.userId,
       compositeAssessmentId: attempt.compositeAssessmentId,
       subjectUserId: attempt.subjectUserId,
+      respondentUserId: attempt.respondentUserId ?? null,
       attemptEpoch: attempt.attemptEpoch,
       status: attempt.status,
       receiptOnly: attempt.receiptOnly,
@@ -1525,9 +1528,22 @@ export async function authorizeEducationWholeV2(req: Request, res?: import('expr
       } else if (attempt.assignmentRef) {
         await assertRelationalConsentInTx(tx, attempt, actorUserId)
       }
+      try {
+        await assertCognitiveAbilityEducationGuardianCurrent(tx as Prisma.TransactionClient, {
+          plan, subjectId: attempt.subjectUserId, consentId: attempt.consentId,
+          ...(runBinding ? { schoolScope: { organizationId: runBinding.organizationId, assignmentId: runBinding.assignmentId,
+            executionId: runBinding.executionId, respondentId: actorUserId } } : {}),
+        })
+      } catch (cause) {
+        if (cause instanceof CognitiveAbilityAdmissionError) {
+          throw new InstrumentFinalSubmitError('STALE_ATTEMPT', '当前参与同意或施测授权已失效', 403)
+        }
+        throw cause
+      }
     },
     ...(finalizeGovernanceInTx ? { finalizeGovernanceInTx } : {}),
     ...(buildFeedback ? { buildFeedback } : {}),
+    ...(compositionIdentity ? { verifiedCognitiveAbilityEntry: compositionIdentity.origin.entry } : {}),
   }
 }
 

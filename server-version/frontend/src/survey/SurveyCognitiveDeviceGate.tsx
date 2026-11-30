@@ -19,7 +19,9 @@ export async function verifySurveyCognitiveStorage():Promise<void>{
     }
   })
 }
-export function SurveyCognitiveDeviceGate({onReady,preview=false}:{onReady:()=>void;preview?:boolean}){
+export function SurveyCognitiveDeviceGate({onReady,preview=false,serverControlled=false}:{
+  onReady:()=>void;preview?:boolean;serverControlled?:boolean
+}){
   const mounted=useRef(true)
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
   const [keyboard,setKeyboard]=useState(false),[confirmed,setConfirmed]=useState(false)
@@ -28,7 +30,7 @@ export function SurveyCognitiveDeviceGate({onReady,preview=false}:{onReady:()=>v
   const ready=async()=>{
     if(!mounted.current||!desktop||!keyboard||!confirmed)return
     setBusy(true);setError('')
-    try{if(!preview)await verifySurveyCognitiveStorage();if(mounted.current)onReady()}
+    try{if(!preview&&!serverControlled)await verifySurveyCognitiveStorage();if(mounted.current)onReady()}
     catch(e){if(mounted.current)setError(e instanceof Error?e.message:'本机暂存检查失败')}
     finally{if(mounted.current)setBusy(false)}
   }
@@ -40,9 +42,10 @@ export function SurveyCognitiveDeviceGate({onReady,preview=false}:{onReady:()=>v
     <label className="block text-sm">在下框按 Enter 检查键盘
       <input className="input block w-full" aria-label="键盘检查" readOnly value={keyboard?'已检测到 Enter 按键':''}
         onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();setKeyboard(true)}}}/></label>
-    {!preview&&<p className="text-xs">开始后，前置工具答案将锁定。未封存的中断不逐试次续测，最多允许整个单元重做一次。任务试次只暂存本机，结束后一次提交。</p>}
-    {!preview&&<p className="text-xs">未封存的认知暂存自最后一次实际写入起超过 7 天，会在下次打开 Survey 时分批清理；已封存的待重试提交、已提交结果和服务器数据不受影响。正在打开的任务会受保护，页面关闭时不会后台清理；浏览器不支持安全跨标签页清理时会暂缓；若安全锁被浏览器拒绝，自动清理会停止，任务仍可继续。</p>}
+    {!preview&&serverControlled&&<p className="text-xs">开始后，前置工具答案将锁定。作答进度由服务器保存，可在本轮研究允许完成的时间内继续。</p>}
+    {!preview&&!serverControlled&&<p className="text-xs">开始后，前置工具答案将锁定。未封存的中断不逐试次续测，最多允许整个单元重做一次。任务试次只暂存本机，结束后一次提交。</p>}
+    {!preview&&!serverControlled&&<p className="text-xs">未封存的认知暂存自最后一次实际写入起超过 7 天，会在下次打开 Survey 时分批清理；已封存的待重试提交、已提交结果和服务器数据不受影响。正在打开的任务会受保护，页面关闭时不会后台清理；浏览器不支持安全跨标签页清理时会暂缓；若安全锁被浏览器拒绝，自动清理会停止，任务仍可继续。</p>}
     {error&&<p role="alert">{error}</p>}
-    <button type="button" className="btn-primary" disabled={busy||!desktop||!keyboard||!confirmed} onClick={()=>void ready()}>{preview?'开始真实任务预览':'检查暂存并进入认知任务'}</button>
+    <button type="button" className="btn-primary" disabled={busy||!desktop||!keyboard||!confirmed} onClick={()=>void ready()}>{preview?'开始真实任务预览':serverControlled?'检查设备并进入认知任务':'检查暂存并进入认知任务'}</button>
   </section>
 }

@@ -15,6 +15,17 @@ import { assertReasoningConfig, boundReasoningMaterials } from '../student-devel
 import { reasoningConfigSchema, reasoningTaskFromIdentity } from '../student-development/reasoning/identity'
 import { bindSchoolReasoningPlan } from '../student-development/reasoning/school-binding'
 import { isStudentDevelopmentStepIdentity } from '../student-development/step-identity'
+import { parseFrozenCognitiveAbilityBinding } from '../cognitive-ability/contract/freeze'
+import { readCognitiveAbilityNativeFinalReport } from '../cognitive-ability/report/native-final'
+import { matrixStepCommandSchema } from '../cognitive-ability/runtime/matrix-checkpoint'
+import { advanceMatrixCheckpoint } from '../cognitive-ability/runtime/matrix-transport'
+import { loadControlledMatrixMaterial, resolveControlledMatrixTask } from '../cognitive-ability/runtime/matrix-material'
+import { reasoningStepCommandSchema } from '../cognitive-ability/reasoning/checkpoint'
+import { advanceReasoningCheckpoint as advanceAbilityReasoningCheckpoint } from '../cognitive-ability/reasoning/transport'
+import { loadControlledReasoningMaterial, resolveControlledReasoningTask } from '../cognitive-ability/reasoning/material'
+import { loadControlledMemorySpeedMaterial, resolveControlledMemorySpeedTask } from '../cognitive-ability/memory-speed/native-material'
+import { executeNativeMemorySpeedHttpAction } from '../cognitive-ability/memory-speed/native-http'
+import { resolveEducationProductMemberScope } from '../organization/educationProductAccess'
 import { StudentDevelopmentProtocolError } from '../student-development/private-bank'
 import { advanceLearningCheckpoint } from '../student-development/learning/checkpoint'
 import { learningConfigSchema, learningConfigVersion, learningTaskFromIdentity } from '../student-development/learning/identity'
@@ -95,10 +106,12 @@ export interface WholeV2PersistencePolicyView {
 }
 
 export interface AuthorizedWholeV2Attempt {
-  attempt: CommitCompositeWholeFinalInput['attempt'] & { status?: string }
+  attempt: CommitCompositeWholeFinalInput['attempt'] & { status?: string; respondentUserId?: string | null }
   plan: CompositePublicationPlanV1
   audience: AssessmentMediaCapabilityAudience
   educationRun?: CommitCompositeWholeFinalInput['educationRun']
+  /** Server-derived from the same independently verified immutable composition origin. */
+  verifiedCognitiveAbilityEntry?: 'SCHOOL' | 'TEACHER'
   activeSlotKeys?: ReadonlySet<string>
   timingEnabled?: boolean
   persistencePolicy?: WholeV2PersistencePolicyView
@@ -111,6 +124,7 @@ export interface AuthorizedWholeV2Attempt {
 
 export interface WholeV2RouteAdapter {
   schoolLearningSteps?: boolean
+  cognitiveAbilityEntry?: 'SCHOOL' | 'TEACHER'
   /** Entry-specific auth middleware(s) (e.g. authenticateSchool, authenticateTeacher, etc.). */
   middleware: RequestHandler[]
   /** Optional extra middleware(s) applied specifically to POST /v2/whole/submit (e.g. submit priority). */
@@ -249,14 +263,17 @@ export async function startCompositeWholeV2Attempt(
 
 /** Mounts the unified Phase 2 V2 whole-submit, checkpoint, and slot-media routes
  * onto any entry router (Training authenticated/public, School, Teacher). */
-function controlledStudentDevelopmentSlots(ctx: AuthorizedWholeV2Attempt): ReadonlySet<string> {
-  return new Set(ctx.plan.slots.filter(slot => slot.unitType === 'COGNITIVE' && isStudentDevelopmentStepIdentity(
-    slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion,
-  )).map(slot => slot.slotKey))
+function controlledSlots(ctx: AuthorizedWholeV2Attempt): ReadonlySet<string> {
+  return new Set(ctx.plan.slots.filter(slot => slot.unitType === 'COGNITIVE' && (slot.sessionSnapshot.cognitiveAbilityBinding
+    || resolveControlledMatrixTask(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)
+    || resolveControlledReasoningTask(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)
+    || resolveControlledMemorySpeedTask(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)
+    || isStudentDevelopmentStepIdentity(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)))
+    .map(slot => slot.slotKey))
 }
 
 function projectCheckpoint(ctx: AuthorizedWholeV2Attempt, snapshot: Awaited<ReturnType<typeof readCompositeCheckpoint>>) {
-  const ownedSlots = controlledStudentDevelopmentSlots(ctx)
+  const ownedSlots = controlledSlots(ctx)
   if (!snapshot.envelope || !ownedSlots.size) return snapshot
   return { ...snapshot, envelope: {
     ...snapshot.envelope,
@@ -265,6 +282,12 @@ function projectCheckpoint(ctx: AuthorizedWholeV2Attempt, snapshot: Awaited<Retu
       [key, ownedSlots.has(key) && unit.unitType === 'COGNITIVE' ? { ...unit, trials: [] } : unit])),
   } }
 }
+
+const abilityCheckpointRequest = z.object({
+  attemptEpoch: z.number().int().positive(),
+  expectedRevision: z.number().int().nonnegative(),
+  action: z.unknown(),
+}).strict()
 
 const learningStepSchema = z.object({
   attemptEpoch: z.number().int().positive(),
@@ -280,6 +303,96 @@ const learningStepSchema = z.object({
 export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2RouteAdapter): void {
   const base = `${adapter.prefix ?? ''}/:attemptId`
   const mw = adapter.middleware
+
+  if (adapter.cognitiveAbilityEntry) router.post(`${base}/v2/cognitive-ability/:slotKey`, ...mw, async (req, res) => {
+    res.setHeader('Cache-Control', 'private, no-store')
+    try {
+      const ctx = await adapter.authorizeAttempt(req, res)
+      const { attemptEpoch, expectedRevision, action } = abilityCheckpointRequest.parse(req.body)
+      const actorId = req.user?.userId
+      const allowedSlotKeys = ctx.activeSlotKeys ?? new Set(ctx.plan.slots.map(slot => slot.slotKey))
+      const slot = ctx.plan.slots.find(slot => slot.slotKey === req.params.slotKey && allowedSlotKeys.has(slot.slotKey))
+      const abilityBinding = slot?.unitType === 'COGNITIVE'
+        ? parseFrozenCognitiveAbilityBinding(slot.sessionSnapshot.cognitiveAbilityBinding) : null
+      const verifyAuthority = ctx.verifyAuthorityInTx
+      if (!actorId || ctx.audience !== 'authenticated' || !verifyAuthority || !ctx.educationRun
+        || ctx.attempt.userId !== actorId || req.user?.accountDomain !== 'SCHOOL'
+        || ctx.verifiedCognitiveAbilityEntry !== adapter.cognitiveAbilityEntry
+        || slot?.unitType !== 'COGNITIVE' || !abilityBinding || abilityBinding.entryType !== adapter.cognitiveAbilityEntry) {
+        return instrumentError(res, 'STALE_ATTEMPT', '当前分配或施测角色不可用', 404)
+      }
+      const identity = [slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion] as const
+      const matrixTask = resolveControlledMatrixTask(...identity)
+      const abilityReasoningTask = resolveControlledReasoningTask(...identity)
+      const memorySpeedTask = resolveControlledMemorySpeedTask(...identity)
+      const self = abilityBinding.assessorMode === 'SELF' && ctx.attempt.subjectUserId === actorId
+      const organizationId = ctx.attempt.organizationId
+      const schoolExaminer = (abilityReasoningTask || memorySpeedTask || matrixTask) && abilityBinding.assessorMode === 'EXAMINER'
+        && adapter.cognitiveAbilityEntry === 'SCHOOL' && req.user?.role === 'TEACHER'
+        && organizationId && ctx.attempt.respondentUserId === actorId
+        && ctx.attempt.subjectUserId && ctx.attempt.subjectUserId !== actorId
+      if (!self && !schoolExaminer) {
+        return instrumentError(res, 'STALE_ATTEMPT', '当前分配或施测角色不可用', 404)
+      }
+      if (attemptEpoch !== ctx.attempt.attemptEpoch || ctx.attempt.status !== 'IN_PROGRESS') {
+        return instrumentError(res, 'STALE_ATTEMPT', '作答已结束或版本已变更', 409)
+      }
+      const seeds = ctx.attempt.unitSeedsEncrypted ? decodeCompositeUnitSeeds(ctx.attempt.unitSeedsEncrypted) : null
+      const seed = seeds?.seeds[slot.slotKey]
+      if ((!matrixTask && !abilityReasoningTask && !memorySpeedTask) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch) {
+        throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+      }
+      const now = new Date()
+      const expiresAt = ctx.checkpointExpiresAt?.(now) ?? new Date(ctx.attempt.startedAt.getTime() + 86_400_000)
+      const binding = { attemptId: ctx.attempt.id, attemptEpoch, publicationHash: ctx.plan.publicationHash,
+        allowedSlotKeys, slotKey: slot.slotKey, itemId: slot.itemId, expiresAt }
+      const verifyExaminer = async (tx: Prisma.TransactionClient) => {
+        if (!schoolExaminer || !organizationId) return false
+        const examiner = await resolveEducationProductMemberScope({
+          actorUserId: actorId, organizationId, product: 'HUISCHOOL', requiredCapability: 'PSYCHOLOGY_STAFF',
+        }, tx)
+        if (!examiner) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+        return true
+      }
+      if (memorySpeedTask) {
+        const material = loadControlledMemorySpeedMaterial(memorySpeedTask, slot.sessionSnapshot.config)
+        const result = await prisma.$transaction(async tx => {
+          await verifyAuthority(tx)
+          return executeNativeMemorySpeedHttpAction(tx, {
+            task: memorySpeedTask, material, frozenBinding: abilityBinding, binding, seed, action, expectedRevision, now,
+            verifiedExaminer: await verifyExaminer(tx),
+          })
+        })
+        return success(res, result)
+      }
+      if (matrixTask) {
+        const parsedAction = matrixStepCommandSchema.parse(action)
+        const material = loadControlledMatrixMaterial(matrixTask, slot.sessionSnapshot.config)
+        const result = await prisma.$transaction(async tx => {
+          await verifyAuthority(tx)
+          await verifyExaminer(tx)
+          return advanceMatrixCheckpoint(tx, {
+            task: matrixTask, matrixBinding: abilityBinding, material, binding, seed, action: parsedAction, expectedRevision, now,
+          })
+        })
+        return success(res, result)
+      }
+      if (!abilityReasoningTask) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+      const parsedAction = reasoningStepCommandSchema.parse(action)
+      const material = loadControlledReasoningMaterial(abilityReasoningTask, slot.sessionSnapshot.config)
+      const result = await prisma.$transaction(async tx => {
+        await verifyAuthority(tx)
+        const verifiedExaminer = await verifyExaminer(tx)
+        return advanceAbilityReasoningCheckpoint(tx, {
+          task: abilityReasoningTask, reasoningBinding: abilityBinding, material, binding, seed, action: parsedAction,
+          expectedRevision, now, verifiedExaminer,
+        })
+      })
+      return success(res, result)
+    } catch (cause) {
+      return respondError(res, cause, '当前认知测评步骤暂不可用')
+    }
+  })
 
   if (adapter.schoolLearningSteps) router.post(`${base}/v2/learning/:slotKey`, ...mw, async (req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'private, no-store')
@@ -362,6 +475,40 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       return success(res, result)
     } catch (err) {
       return respondError(res, err, '学校试测步骤暂不可用')
+    }
+  })
+
+  if (adapter.cognitiveAbilityEntry) router.get(`${base}/v2/cognitive-ability/report`, ...mw, async (req, res) => {
+    res.setHeader('Cache-Control', 'private, no-store')
+    try {
+      const ctx = await adapter.authorizeAttempt(req, res)
+      const actorId = req.user?.userId
+      if (!actorId || ctx.audience !== 'authenticated' || ctx.attempt.status !== 'COMPLETED' || ctx.attempt.receiptOnly
+        || req.user?.accountDomain !== 'SCHOOL' || ctx.verifiedCognitiveAbilityEntry !== adapter.cognitiveAbilityEntry
+        || ctx.attempt.userId !== actorId || ctx.attempt.subjectUserId !== actorId) {
+        return instrumentError(res, 'REPORT_NOT_FOUND', '当前报告不可用', 404)
+      }
+      const permittedSlotKeys = new Set(ctx.plan.slots.flatMap(slot => {
+        if (slot.unitType !== 'COGNITIVE' || (ctx.activeSlotKeys && !ctx.activeSlotKeys.has(slot.slotKey))) return []
+        const binding = slot.sessionSnapshot.cognitiveAbilityBinding
+        return binding?.entryType === adapter.cognitiveAbilityEntry ? [slot.slotKey] : []
+      }))
+      const report = await readCognitiveAbilityNativeFinalReport(prisma, {
+        plan: ctx.plan,
+        authorization: {
+          attemptId: ctx.attempt.id,
+          attemptEpoch: ctx.attempt.attemptEpoch,
+          organizationId: ctx.attempt.organizationId ?? null,
+          audience: 'participant',
+          permittedSlotKeys,
+        },
+      })
+      return success(res, report)
+    } catch (cause) {
+      if (cause instanceof Error && cause.message === 'REPORT_NOT_FOUND') {
+        return instrumentError(res, 'REPORT_NOT_FOUND', '当前报告不可用', 404)
+      }
+      return respondError(res, cause, '读取认知任务报告失败')
     }
   })
 
@@ -490,7 +637,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
         return instrumentError(res, 'STALE_ATTEMPT', '作答版本已变更', 409)
       }
       const allowedSlotKeys = ctx.activeSlotKeys ?? new Set(ctx.plan.slots.map(s => s.slotKey))
-      const serverOwnedSlots = controlledStudentDevelopmentSlots(ctx)
+      const serverOwnedSlots = controlledSlots(ctx)
       if (Object.keys(parsed.drafts).some(key => serverOwnedSlots.has(key))
         || (parsed.lockUnit && serverOwnedSlots.has(parsed.lockUnit.slotKey))) {
         return instrumentError(res, 'DEFINITION_MISMATCH', '学校试测仅接受服务端步骤记录', 409)
@@ -542,7 +689,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
   router.delete(`${base}/v2/checkpoint`, ...mw, async (req: Request, res: Response) => {
     try {
       const ctx = await adapter.authorizeAttempt(req, res)
-      if (controlledStudentDevelopmentSlots(ctx).size) {
+      if (controlledSlots(ctx).size) {
         return instrumentError(res, 'CHECKPOINT_LOCKED_UNIT_IMMUTABLE', '学校试测记录由服务端锁定保存', 409)
       }
       const rawRev = req.query.expectedRevision

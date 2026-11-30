@@ -1,3 +1,4 @@
+import { StudentDevelopmentError } from '../student-development/plans'
 import {catalogDiscoveryQueryFields} from '../scale/library/catalog-discovery'
 import {schoolTrackingOptions,createNextSchoolTrackingActivity,removeSchoolTrackingDraftSource} from './personal-tracking'
 import { Router } from 'express'
@@ -18,6 +19,11 @@ import {
 } from './activity.runs'
 import { prisma } from '../../config/database'
 import {listEducationAssessmentResources} from '../education-tools/assessment-resource.catalog'
+import { cognitiveAbilitySchoolConsentVersion } from '../cognitive-ability/contract/school-consent'
+import { readCognitiveAbilitySchoolParticipation, recordCognitiveAbilitySchoolParticipation } from '../cognitive-ability/runtime/entry-admission-school-consent'
+import { RunStartAdmissionError } from '../assessment-run/startAdmission'
+import { RunStartClaimError } from '../assessment-run/startClaim'
+
 
 const router=Router()
 router.use((_req,res,next)=>{res.setHeader('Cache-Control','no-store');next()})
@@ -28,8 +34,13 @@ const execPath=runPath.extend({executionId:uuid})
 const wrap=(fn:(req:any,res:any)=>Promise<any>)=>asyncHandler(async(req,res)=>{
   try{return await fn(req,res)}
   catch(err){
+    if (err instanceof StudentDevelopmentError) return instrumentError(res, err.code, '请核对学校演练环境、方案和分配范围。',
+      err.code === 'REPORT_RESTRICTED' || err.code === 'PILOT_ONLY' ? 403 : 409)
     if(err instanceof CampusActivityError)return res.status(err.statusCode).json({
       code:err.code,message:'测评尚未获得学校活动授权',data:null,
+    })
+    if(err instanceof RunStartAdmissionError||err instanceof RunStartClaimError)return res.status(err.statusCode).json({
+      code:err.code,message:'测评参与权限不可用',data:null,
     })
     if(err instanceof ZodError)return res.status(400).json({
       code:'CAMPUS_RUN_INPUT_INVALID',message:'测评请求格式不正确',data:null,
@@ -37,6 +48,18 @@ const wrap=(fn:(req:any,res:any)=>Promise<any>)=>asyncHandler(async(req,res)=>{
     throw err
   }
 })
+
+const rehearsalPath = '/organizations/:organizationId/activities/:courseId/runs/:runId/student-development/rehearsal'
+router.get(rehearsalPath, authenticateSchool, wrap(async (req, res) => {
+  const { listRehearsalPlans } = await import('../student-development/rehearsal-prepare')
+  const scope = { actor: req.user!, ...runPath.parse(req.params) }
+  return success(res, await prisma.$transaction(tx => listRehearsalPlans(tx, scope)))
+}))
+router.post(rehearsalPath, authenticateSchool, requireRecentSchoolMfa, wrap(async (req, res) => {
+  const { rehearsalInput, prepareRehearsalTrack } = await import('../student-development/rehearsal-prepare')
+  const scope = { actor: req.user!, ...runPath.parse(req.params) }, input = rehearsalInput.parse(req.body)
+  return success(res, await prisma.$transaction(tx => prepareRehearsalTrack(tx, scope, input), { timeout: 20_000 }))
+}))
 
 router.get('/organizations/:organizationId/activities/:courseId/run-resources',
   authenticateSchool,wrap(async(req,res)=>{
@@ -194,6 +217,18 @@ async function currentSchoolExecution(req:import('express').Request,res:import('
     next()
   }catch(err){next(err)}
 }
+router.get('/cognitive-ability/participation',authenticateSchool,wrap(async(req,res)=>{
+  const {after}=z.object({after:uuid.optional()}).strict().parse(req.query)
+  res.setHeader('Cache-Control','private, no-store')
+  return success(res,await prisma.$transaction(tx=>readCognitiveAbilitySchoolParticipation(tx,req.user!,after)))
+}))
+router.post('/organizations/:organizationId/activities/:courseId/runs/:runId/executions/:executionId/cognitive-ability/participation',
+  authenticateSchool,wrap(async(req,res)=>{
+    const scope=execPath.parse(req.params)
+    const choice=z.object({action:z.enum(['ACCEPT','DECLINE','WITHDRAW']),consentVersion:z.literal(cognitiveAbilitySchoolConsentVersion)}).strict().parse(req.body)
+    return success(res,await prisma.$transaction(tx=>recordCognitiveAbilitySchoolParticipation(tx,{...scope,...choice,actor:req.user!})))
+  })
+)
 router.post('/organizations/:organizationId/activities/:courseId/runs/:runId/executions/:executionId/consent/accept',
   authenticateSchool,currentSchoolExecution,wrap(async(req,res)=>
     assessmentRunController.acceptConsent(req,res)))

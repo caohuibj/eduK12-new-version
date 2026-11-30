@@ -597,7 +597,9 @@ export default function SurveyPublicApp(){
     })
     // The authenticated terminal projection contains no answers or task units.
     // A lost screen-out response must not reopen its sealed qualifying draft.
-    for(const session of data.cognitiveSessions??[])rememberCognitive(id,session.sessionId)
+    for(const session of data.cognitiveSessions??[]){
+      if(!data.units.some(unit=>unit.instrumentKey===session.slotKey&&unit.controlledMatrix))rememberCognitive(id,session.sessionId)
+    }
     if(data.status==='COMPLETED'){
       // The authorized terminal projection has no runnable task to hydrate.
       // markCompleted owns cleanup, including the single cognitive cleanup attempt.
@@ -845,12 +847,12 @@ export default function SurveyPublicApp(){
         if(canonical)lockPriorAnswers(canonical)
       }}
       onCommitted={receipt=>setSituationalReferences(old=>({...old,[unit.instrumentKey]:receipt}))}/>
-    if(unit.kind==='COGNITIVE')return <Suspense key={unit.instrumentKey} fallback={<p role="status">正在加载认知测评…</p>}><SurveyCognitiveUnit publicId={publicId} attemptId={attemptId}
-      instrumentKey={unit.instrumentKey} title={unit.title} request={publicApi}
+    if(unit.kind==='COGNITIVE')return <Suspense key={attemptId+':'+unit.instrumentKey} fallback={<p role="status">正在加载认知测评…</p>}><SurveyCognitiveUnit publicId={publicId} attemptId={attemptId}
+      instrumentKey={unit.instrumentKey} title={unit.title} request={publicApi} serverControlled={unit.controlledMatrix}
       proof={{accessCredential,...(info?.project.collectionMode==='LINKED_WAVES'?{researchCode}:{})}}
       priorAnswers={priorAnswersFor(unit.instrumentKey)} existing={cognitiveSessions.find(s=>s.slotKey===unit.instrumentKey)}
       onStarted={(session,canonical)=>{
-        rememberCognitive(attemptId,session.sessionId)
+        if(!unit.controlledMatrix)rememberCognitive(attemptId,session.sessionId)
         lockPriorAnswers(canonical??priorAnswersFor(unit.instrumentKey))
         setCognitiveSessions(old=>[...old.filter(s=>s.slotKey!==session.slotKey),session])
       }}

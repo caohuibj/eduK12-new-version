@@ -1,4 +1,6 @@
 import { examinerTaskKeys, isExaminerTask } from './school-performance/config'
+import { resolveControlledMatrixTask } from '../cognitive-ability/runtime/matrix-material'
+import { trainingMatrixDemoConfigSchema } from '../cognitive-ability/runtime/training-matrix-demo'
 import type {PaginationParams} from '../../utils/pagination'
 import {catalogTagFacets,type CatalogClassificationTag,type CatalogTagFacets,type CatalogDiscoveryFilters} from '../scale/library/catalog-discovery'
 import { assertCognitiveProductEligible, isCognitiveProductEligible, isCognitiveNewAdmissionEnabled } from './product-eligibility'
@@ -120,6 +122,13 @@ const assertCanManage = (assignment: { createdBy: string | null }, role: UserRol
 // Public API
 // ---------------------------------------------------------------------------
 
+function assertNotTrainingMatrixDemo(row: { testType: string; engineVersion: string; scoringVersion: string }, config: unknown) {
+  if (resolveControlledMatrixTask(row.testType, row.engineVersion, row.scoringVersion) === 'R01'
+    && trainingMatrixDemoConfigSchema.safeParse(config).success) {
+    throw FORBIDDEN('矩阵练习请在认知任务页面打开演示')
+  }
+}
+
 export const createAssignment = async (
   userId: string,
   role: UserRole,
@@ -127,7 +136,8 @@ export const createAssignment = async (
 ) => {
   if (!isTeacherOrAdmin(role)) throw FORBIDDEN('Teacher role required')
 
-  const { course, config, entry } = await validateConfigForAssignment(input.courseId, input.configId, role, userId)
+  const { course, config, entry, validatedConfig } = await validateConfigForAssignment(input.courseId, input.configId, role, userId)
+  assertNotTrainingMatrixDemo(config, validatedConfig)
   const precise=await prisma.$transaction(async tx=>{
     const selected=await resolveTrainingCognitiveProfileForNewTask(tx,userId,input.configId,input.selectedBinding)
     if(!selected)return null
@@ -537,6 +547,7 @@ export const publishAssignment = async (userId: string, role: UserRole, id: stri
     return prisma.$transaction(async tx=>{
       const fixed=await loadPinnedTrainingCognitiveProfile(tx,selectedPin,{userId,configId:existing.configId},true)
       if (isExaminerTask(fixed.artifact.identity.testType)) throw FORBIDDEN('主试观察任务须通过学校教师观察任务施测')
+      assertNotTrainingMatrixDemo(fixed.artifact.identity, fixed.artifact.resolvedConfig)
       assertCognitiveAssignmentFreeze(existing,fixed.artifact)
       await tx.$queryRaw`SELECT id FROM courses WHERE id=${existing.courseId} FOR SHARE`
       const course=await tx.course.findUnique({where:{id:existing.courseId!}})

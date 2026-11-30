@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ecab_symbolsearch",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "materialSha256": "9390bddff0a9f74ab6d01b766b30746dccbd21ed2788d93f8eb5e506b5e5c682",
+          "formSha256": "64b96aae81ebc486c28e6cfcf0e438c799a4458c7c93380b77e9449a0fdd16a8",
+          "originalFormHash": "16b3633eb6eafa7ba3bb66c49d6a09e879652cca82a9a0d256ccf0d0b692f3f6",
+          "plannedCount": 100,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MEMORY_SPEED_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "16b3633eb6eafa7ba3bb66c49d6a09e879652cca82a9a0d256ccf0d0b692f3f6",
+              "state": {
+                "phase": "finished",
+                "step": "waiting",
+                "startsAt": 0,
+                "lastAt": 120000,
+                "itemIndex": 100,
+                "presentationIndex": 0,
+                "practiceRound": 0,
+                "practiceCorrect": 0,
+                "readyAt": 120000,
+                "presentationIssuedAt": null,
+                "presentedAt": null,
+                "exposureCompletedAt": null,
+                "cancellationResponse": null,
+                "windowOpenedAt": null,
+                "observations": [
+                  {
+                    "itemId": "synthetic-T20-f-0",
+                    "status": "VALID",
+                    "presentedAtMs": 0,
+                    "responseAtMs": 1,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-1",
+                    "status": "VALID",
+                    "presentedAtMs": 30,
+                    "responseAtMs": 31,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-2",
+                    "status": "VALID",
+                    "presentedAtMs": 60,
+                    "responseAtMs": 61,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-3",
+                    "status": "VALID",
+                    "presentedAtMs": 90,
+                    "responseAtMs": 91,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-4",
+                    "status": "VALID",
+                    "presentedAtMs": 120,
+                    "responseAtMs": 121,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-5",
+                    "status": "VALID",
+                    "presentedAtMs": 150,
+                    "responseAtMs": 151,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-6",
+                    "status": "VALID",
+                    "presentedAtMs": 180,
+                    "responseAtMs": 181,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-7",
+                    "status": "VALID",
+                    "presentedAtMs": 210,
+                    "responseAtMs": 211,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-8",
+                    "status": "VALID",
+                    "presentedAtMs": 240,
+                    "responseAtMs": 241,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-9",
+                    "status": "VALID",
+                    "presentedAtMs": 270,
+                    "responseAtMs": 271,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-10",
+                    "status": "VALID",
+                    "presentedAtMs": 300,
+                    "responseAtMs": 301,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-11",
+                    "status": "VALID",
+                    "presentedAtMs": 330,
+                    "responseAtMs": 331,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-12",
+                    "status": "VALID",
+                    "presentedAtMs": 360,
+                    "responseAtMs": 361,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-13",
+                    "status": "VALID",
+                    "presentedAtMs": 390,
+                    "responseAtMs": 391,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-14",
+                    "status": "VALID",
+                    "presentedAtMs": 420,
+                    "responseAtMs": 421,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-15",
+                    "status": "VALID",
+                    "presentedAtMs": 450,
+                    "responseAtMs": 451,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-16",
+                    "status": "VALID",
+                    "presentedAtMs": 480,
+                    "responseAtMs": 481,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-17",
+                    "status": "VALID",
+                    "presentedAtMs": 510,
+                    "responseAtMs": 511,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-18",
+                    "status": "VALID",
+                    "presentedAtMs": 540,
+                    "responseAtMs": 541,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-19",
+                    "status": "VALID",
+                    "presentedAtMs": 570,
+                    "responseAtMs": 571,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-20",
+                    "status": "VALID",
+                    "presentedAtMs": 600,
+                    "responseAtMs": 601,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-21",
+                    "status": "VALID",
+                    "presentedAtMs": 630,
+                    "responseAtMs": 631,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-22",
+                    "status": "VALID",
+                    "presentedAtMs": 660,
+                    "responseAtMs": 661,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-23",
+                    "status": "VALID",
+                    "presentedAtMs": 690,
+                    "responseAtMs": 691,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-24",
+                    "status": "VALID",
+                    "presentedAtMs": 720,
+                    "responseAtMs": 721,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-25",
+                    "status": "VALID",
+                    "presentedAtMs": 750,
+                    "responseAtMs": 751,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-26",
+                    "status": "VALID",
+                    "presentedAtMs": 780,
+                    "responseAtMs": 781,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-27",
+                    "status": "VALID",
+                    "presentedAtMs": 810,
+                    "responseAtMs": 811,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-28",
+                    "status": "VALID",
+                    "presentedAtMs": 840,
+                    "responseAtMs": 841,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-29",
+                    "status": "VALID",
+                    "presentedAtMs": 870,
+                    "responseAtMs": 871,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-30",
+                    "status": "VALID",
+                    "presentedAtMs": 900,
+                    "responseAtMs": 901,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-31",
+                    "status": "VALID",
+                    "presentedAtMs": 930,
+                    "responseAtMs": 931,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-32",
+                    "status": "VALID",
+                    "presentedAtMs": 960,
+                    "responseAtMs": 961,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-33",
+                    "status": "VALID",
+                    "presentedAtMs": 990,
+                    "responseAtMs": 991,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-34",
+                    "status": "VALID",
+                    "presentedAtMs": 1020,
+                    "responseAtMs": 1021,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-35",
+                    "status": "VALID",
+                    "presentedAtMs": 1050,
+                    "responseAtMs": 1051,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-36",
+                    "status": "VALID",
+                    "presentedAtMs": 1080,
+                    "responseAtMs": 1081,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-37",
+                    "status": "VALID",
+                    "presentedAtMs": 1110,
+                    "responseAtMs": 1111,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-38",
+                    "status": "VALID",
+                    "presentedAtMs": 1140,
+                    "responseAtMs": 1141,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-39",
+                    "status": "VALID",
+                    "presentedAtMs": 1170,
+                    "responseAtMs": 1171,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-40",
+                    "status": "VALID",
+                    "presentedAtMs": 1200,
+                    "responseAtMs": 1201,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-41",
+                    "status": "VALID",
+                    "presentedAtMs": 1230,
+                    "responseAtMs": 1231,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-42",
+                    "status": "VALID",
+                    "presentedAtMs": 1260,
+                    "responseAtMs": 1261,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-43",
+                    "status": "VALID",
+                    "presentedAtMs": 1290,
+                    "responseAtMs": 1291,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-44",
+                    "status": "VALID",
+                    "presentedAtMs": 1320,
+                    "responseAtMs": 1321,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-45",
+                    "status": "VALID",
+                    "presentedAtMs": 1350,
+                    "responseAtMs": 1351,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-46",
+                    "status": "VALID",
+                    "presentedAtMs": 1380,
+                    "responseAtMs": 1381,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-47",
+                    "status": "VALID",
+                    "presentedAtMs": 1410,
+                    "responseAtMs": 1411,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-48",
+                    "status": "VALID",
+                    "presentedAtMs": 1440,
+                    "responseAtMs": 1441,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-49",
+                    "status": "VALID",
+                    "presentedAtMs": 1470,
+                    "responseAtMs": 1471,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-50",
+                    "status": "VALID",
+                    "presentedAtMs": 1500,
+                    "responseAtMs": 1501,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-51",
+                    "status": "VALID",
+                    "presentedAtMs": 1530,
+                    "responseAtMs": 1531,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-52",
+                    "status": "VALID",
+                    "presentedAtMs": 1560,
+                    "responseAtMs": 1561,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-53",
+                    "status": "VALID",
+                    "presentedAtMs": 1590,
+                    "responseAtMs": 1591,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-54",
+                    "status": "VALID",
+                    "presentedAtMs": 1620,
+                    "responseAtMs": 1621,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-55",
+                    "status": "VALID",
+                    "presentedAtMs": 1650,
+                    "responseAtMs": 1651,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-56",
+                    "status": "VALID",
+                    "presentedAtMs": 1680,
+                    "responseAtMs": 1681,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-57",
+                    "status": "VALID",
+                    "presentedAtMs": 1710,
+                    "responseAtMs": 1711,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-58",
+                    "status": "VALID",
+                    "presentedAtMs": 1740,
+                    "responseAtMs": 1741,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-59",
+                    "status": "VALID",
+                    "presentedAtMs": 1770,
+                    "responseAtMs": 1771,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-60",
+                    "status": "VALID",
+                    "presentedAtMs": 1800,
+                    "responseAtMs": 1801,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-61",
+                    "status": "VALID",
+                    "presentedAtMs": 1830,
+                    "responseAtMs": 1831,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-62",
+                    "status": "VALID",
+                    "presentedAtMs": 1860,
+                    "responseAtMs": 1861,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-63",
+                    "status": "VALID",
+                    "presentedAtMs": 1890,
+                    "responseAtMs": 1891,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-64",
+                    "status": "VALID",
+                    "presentedAtMs": 1920,
+                    "responseAtMs": 1921,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-65",
+                    "status": "VALID",
+                    "presentedAtMs": 1950,
+                    "responseAtMs": 1951,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-66",
+                    "status": "VALID",
+                    "presentedAtMs": 1980,
+                    "responseAtMs": 1981,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-67",
+                    "status": "VALID",
+                    "presentedAtMs": 2010,
+                    "responseAtMs": 2011,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-68",
+                    "status": "VALID",
+                    "presentedAtMs": 2040,
+                    "responseAtMs": 2041,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-69",
+                    "status": "VALID",
+                    "presentedAtMs": 2070,
+                    "responseAtMs": 2071,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-70",
+                    "status": "VALID",
+                    "presentedAtMs": 2100,
+                    "responseAtMs": 2101,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-71",
+                    "status": "VALID",
+                    "presentedAtMs": 2130,
+                    "responseAtMs": 2131,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-72",
+                    "status": "VALID",
+                    "presentedAtMs": 2160,
+                    "responseAtMs": 2161,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-73",
+                    "status": "VALID",
+                    "presentedAtMs": 2190,
+                    "responseAtMs": 2191,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-74",
+                    "status": "VALID",
+                    "presentedAtMs": 2220,
+                    "responseAtMs": 2221,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-75",
+                    "status": "VALID",
+                    "presentedAtMs": 2250,
+                    "responseAtMs": 2251,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-76",
+                    "status": "VALID",
+                    "presentedAtMs": 2280,
+                    "responseAtMs": 2281,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-77",
+                    "status": "VALID",
+                    "presentedAtMs": 2310,
+                    "responseAtMs": 2311,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-78",
+                    "status": "VALID",
+                    "presentedAtMs": 2340,
+                    "responseAtMs": 2341,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-79",
+                    "status": "VALID",
+                    "presentedAtMs": 2370,
+                    "responseAtMs": 2371,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-80",
+                    "status": "VALID",
+                    "presentedAtMs": 2400,
+                    "responseAtMs": 2401,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-81",
+                    "status": "VALID",
+                    "presentedAtMs": 2430,
+                    "responseAtMs": 2431,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-82",
+                    "status": "VALID",
+                    "presentedAtMs": 2460,
+                    "responseAtMs": 2461,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-83",
+                    "status": "VALID",
+                    "presentedAtMs": 2490,
+                    "responseAtMs": 2491,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-84",
+                    "status": "VALID",
+                    "presentedAtMs": 2520,
+                    "responseAtMs": 2521,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-85",
+                    "status": "VALID",
+                    "presentedAtMs": 2550,
+                    "responseAtMs": 2551,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-86",
+                    "status": "VALID",
+                    "presentedAtMs": 2580,
+                    "responseAtMs": 2581,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-87",
+                    "status": "VALID",
+                    "presentedAtMs": 2610,
+                    "responseAtMs": 2611,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-88",
+                    "status": "VALID",
+                    "presentedAtMs": 2640,
+                    "responseAtMs": 2641,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-89",
+                    "status": "VALID",
+                    "presentedAtMs": 2670,
+                    "responseAtMs": 2671,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-90",
+                    "status": "VALID",
+                    "presentedAtMs": 2700,
+                    "responseAtMs": 2701,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-91",
+                    "status": "VALID",
+                    "presentedAtMs": 2730,
+                    "responseAtMs": 2731,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-92",
+                    "status": "VALID",
+                    "presentedAtMs": 2760,
+                    "responseAtMs": 2761,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-93",
+                    "status": "VALID",
+                    "presentedAtMs": 2790,
+                    "responseAtMs": 2791,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-94",
+                    "status": "VALID",
+                    "presentedAtMs": 2820,
+                    "responseAtMs": 2821,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-95",
+                    "status": "VALID",
+                    "presentedAtMs": 2850,
+                    "responseAtMs": 2851,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-96",
+                    "status": "VALID",
+                    "presentedAtMs": 2880,
+                    "responseAtMs": 2881,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-97",
+                    "status": "VALID",
+                    "presentedAtMs": 2910,
+                    "responseAtMs": 2911,
+                    "response": {
+                      "kind": "search",
+                      "present": false
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-98",
+                    "status": "VALID",
+                    "presentedAtMs": 2940,
+                    "responseAtMs": 2941,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-99",
+                    "status": "VALID",
+                    "presentedAtMs": 2970,
+                    "responseAtMs": 2971,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  }
+                ],
+                "windows": [
+                  {
+                    "blockId": "form",
+                    "openedAtMs": 0,
+                    "closedAtMs": 120000,
+                    "disposition": "duration"
+                  }
+                ],
+                "endReason": "COMPLETED"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": 99,
+          "denominator": 100,
+          "correctPerMinute": 49.5,
+          "accuracy": 0.99,
+          "validItems": 100,
+          "plannedItems": 100,
+          "pendingItems": 0
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "materialSha256": "9390bddff0a9f74ab6d01b766b30746dccbd21ed2788d93f8eb5e506b5e5c682",
+          "formSha256": "64b96aae81ebc486c28e6cfcf0e438c799a4458c7c93380b77e9449a0fdd16a8",
+          "originalFormHash": "16b3633eb6eafa7ba3bb66c49d6a09e879652cca82a9a0d256ccf0d0b692f3f6",
+          "plannedCount": 100,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": []
+      },
+      "expectedError": "PROTOCOL_DEVIATION"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "materialSha256": "9390bddff0a9f74ab6d01b766b30746dccbd21ed2788d93f8eb5e506b5e5c682",
+          "formSha256": "64b96aae81ebc486c28e6cfcf0e438c799a4458c7c93380b77e9449a0fdd16a8",
+          "originalFormHash": "16b3633eb6eafa7ba3bb66c49d6a09e879652cca82a9a0d256ccf0d0b692f3f6",
+          "plannedCount": 100,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MEMORY_SPEED_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "formHash": "16b3633eb6eafa7ba3bb66c49d6a09e879652cca82a9a0d256ccf0d0b692f3f6",
+              "state": {
+                "phase": "finished",
+                "step": "waiting",
+                "startsAt": 0,
+                "lastAt": 1000,
+                "itemIndex": 1,
+                "presentationIndex": 0,
+                "practiceRound": 0,
+                "practiceCorrect": 0,
+                "readyAt": 1000,
+                "presentationIssuedAt": null,
+                "presentedAt": null,
+                "exposureCompletedAt": null,
+                "cancellationResponse": null,
+                "windowOpenedAt": null,
+                "observations": [
+                  {
+                    "itemId": "synthetic-T20-f-0",
+                    "status": "VALID",
+                    "presentedAtMs": 0,
+                    "responseAtMs": 1,
+                    "response": {
+                      "kind": "search",
+                      "present": true
+                    }
+                  },
+                  {
+                    "itemId": "synthetic-T20-f-1",
+                    "status": "INVALID_TECH",
+                    "reason": "synthetic-interruption",
+                    "presentedAtMs": 500
+                  }
+                ],
+                "windows": [
+                  {
+                    "blockId": "form",
+                    "openedAtMs": 0,
+                    "closedAtMs": 1000,
+                    "disposition": "interrupted"
+                  }
+                ],
+                "endReason": "WITHDRAWN"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": null,
+          "denominator": null,
+          "correctPerMinute": null,
+          "accuracy": 1,
+          "validItems": 1,
+          "plannedItems": 100,
+          "pendingItems": 0
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false,
+          "timingInvalid": true
+        }
+      }
+    }
+  ]
+}

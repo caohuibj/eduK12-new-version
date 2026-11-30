@@ -5,7 +5,7 @@ import { useCallback,useEffect,useRef,useState } from 'react'
 import {HuiteacherFieldQuestionnaire,type FieldQuestionnaireTask,type FieldQuestionnaireProgress} from './HuiteacherFieldQuestionnaire'
 type Api=<T>(path:string,method?:string,payload?:unknown)=>Promise<T>
 type Invite={invitationId:string;organizationId:string;eventId:string;title:string;
-  kind:string;role:'EXPERT'|'PEER';expiresAt:string;status:'INVITED'|'ACCEPTED';eventStatus?:'DRAFT'|'OPEN'|'CLOSED'}
+  kind:string;role:'EXPERT'|'PEER';peerQuestionnaire?:boolean;expiresAt:string;status:'INVITED'|'ACCEPTED';eventStatus?:'DRAFT'|'OPEN'|'CLOSED'}
 type Note={id:string;eventId:string;kind:'FACT'|'FORMAL_FEEDBACK'|'PRIVATE_REFLECTION';
   status:'DRAFT'|'SUBMITTED';revision:number;content:string;createdAt:string;submittedAt:string|null}
 type Kind=Note['kind']
@@ -114,8 +114,9 @@ function FieldWorkspaceSession({api,onDraftStateChange}:Props){
     const existing=submittedFeedback(invite.eventId)??notes.find(note=>note.eventId===invite.eventId&&note.kind==='FORMAL_FEEDBACK'&&note.status==='DRAFT')
     if(invite.eventStatus==='DRAFT')return
     if(invite.eventStatus==='CLOSED'&&!submittedFeedback(invite.eventId)){setNotice('活动已关闭，仅可查看既有正式记录；当前记录列表未读取到原稿，请重新加载后核对。');return}
-    const selected=invite.eventStatus==='CLOSED'?submittedFeedback(invite.eventId):invite.role==='PEER'?notes.find(note=>note.eventId===invite.eventId&&note.kind==='FACT'&&note.status==='DRAFT'):existing
-    setNewEvent(invite.invitationId);setKind(invite.role==='PEER'?'FACT':'FORMAL_FEEDBACK');setActiveNoteId(selected?.id??'');setOpened(true);setNotice('')
+    const notesOnly=invite.role==='PEER'&&!invite.peerQuestionnaire
+    const selected=invite.eventStatus==='CLOSED'?submittedFeedback(invite.eventId):notesOnly?notes.find(note=>note.eventId===invite.eventId&&note.kind==='FACT'&&note.status==='DRAFT'):existing
+    setNewEvent(invite.invitationId);setKind(notesOnly?'FACT':'FORMAL_FEEDBACK');setActiveNoteId(selected?.id??'');setOpened(true);setNotice('')
   }
   const openNote=(note:Note)=>{setActiveNoteId(note.id);setOpened(true);setNotice('')}
   const action=(fn:()=>Promise<void>)=>{
@@ -187,9 +188,9 @@ function FieldWorkspaceSession({api,onDraftStateChange}:Props){
       <span className="ht-practice-card-icon" aria-hidden="true"><Compass size={20}/></span>
       <div className="ht-practice-card-copy"><h4>{inv.title}</h4><div className="ht-practice-card-meta"><span>{inv.role==='EXPERT'?'外部专家':'同行观察者'}</span><span className="ht-tag">{inv.status==='INVITED'?(inv.eventStatus==='CLOSED'?'待接受续期':'待接受'):submittedFeedback(inv.eventId)?'已提交':'已领取'}</span><span>{inv.eventStatus==='CLOSED'?'活动已关闭':inv.eventStatus==='DRAFT'?'活动尚未开放':'活动已开放'}</span><span>到期：{new Date(inv.expiresAt).toLocaleString('zh-CN')}</span></div></div>
       {inv.eventStatus==='CLOSED'&&<p className="ht-muted">本次仅续期协商确认授权；接受后可查看既有正式记录并参与协商，不能新建或修改观察内容。</p>}
-      {inv.status==='INVITED'?<button disabled={busy} onClick={()=>accept(inv)}>接受本次邀请</button>:submittedFeedback(inv.eventId)||inv.eventStatus==='CLOSED'?<button disabled={busy||inv.eventStatus==='CLOSED'&&!submittedFeedback(inv.eventId)} onClick={()=>openActivity(inv)}>查看已提交记录</button>:<button disabled={busy||inv.eventStatus==='DRAFT'} onClick={()=>openActivity(inv)}>{inv.eventStatus==='DRAFT'?'等待活动开放':inv.role==='PEER'?'填写同行观察记录':'填写实践表单'}</button>}
+      {inv.status==='INVITED'?<button disabled={busy} onClick={()=>accept(inv)}>接受本次邀请</button>:submittedFeedback(inv.eventId)||inv.eventStatus==='CLOSED'?<button disabled={busy||inv.eventStatus==='CLOSED'&&!submittedFeedback(inv.eventId)} onClick={()=>openActivity(inv)}>查看已提交记录</button>:<button disabled={busy||inv.eventStatus==='DRAFT'} onClick={()=>openActivity(inv)}>{inv.eventStatus==='DRAFT'?'等待活动开放':inv.role==='PEER'?(inv.peerQuestionnaire?'填写同行评教问卷':'填写同行观察记录'):'填写实践表单'}</button>}
     </article>)}</div>}
-    <p className="ht-muted">同行可提交事实观察依据和私人反思；固定专家问卷与专业意见由受邀专家填写。</p>
+    <p className="ht-muted">学校为本次活动配置同行评教问卷后，受邀的本校教师可填写问卷并提交反馈。</p>
     <h3 className="ht-practice-section-title">我的记录</h3>
     {!notes.length?<p className="ht-empty">尚未创建实践记录。</p>:<div className="ht-event-list">{notes.map(note=><article key={note.id} className="ht-event ht-practice-card">
       <span className="ht-practice-card-icon" aria-hidden="true">{note.kind==='PRIVATE_REFLECTION'?<NotebookPen size={20}/>:<ClipboardList size={20}/>}</span>

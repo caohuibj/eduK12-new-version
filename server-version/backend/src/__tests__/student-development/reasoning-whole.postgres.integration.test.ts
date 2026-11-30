@@ -14,7 +14,8 @@ import { getCognitiveRegistryEntry } from '../../modules/cognitive/cognitive.reg
 import { freezeAssignmentProfile, hashResolvedConfig, readFrozenReport } from '../../modules/cognitive/profile-freeze'
 import { getCognitiveV2TaskDefinition } from '../../modules/cognitive/v2/registry'
 import { createSessionConfigSnapshot } from '../../modules/cognitive/v2/session-snapshot'
-import { mountCompositeWholeV2Routes, startCompositeWholeV2Attempt } from '../../modules/composite/whole-v2.routes'
+import { seedStandaloneTaskAttempt } from './fixtures/standalone-task-attempt'
+import { mountCompositeWholeV2Routes } from '../../modules/composite/whole-v2.routes'
 import { reasoningConfig, boundReasoningMaterials } from '../../modules/student-development/reasoning/binding'
 import { reasoningConfigVersion, reasoningIdentities, reasoningVersion, type ReasoningPhase } from '../../modules/student-development/reasoning/identity'
 import { UserRole } from '../../types'
@@ -81,7 +82,7 @@ suite('S3 School reasoning WHOLE_V2 in isolated PostgreSQL', () => {
         resourceKind: 'BUNDLE', resourceKey: 's3-' + phase, resourceVersion: reasoningVersion,
         visibilityPolicyKey: 'PRIVATE_RESPONDENT', status: 'STARTED', startedAt,
       } })
-      await startCompositeWholeV2Attempt(tx, { id, compositeAssessmentId: compositeId, plan,
+      await seedStandaloneTaskAttempt(tx, { id, compositeAssessmentId: compositeId, plan,
         userId: actor, subjectUserId: actor, respondentUserId: actor, participantKey: 's3-' + actor,
         attemptNo: 1, episodeId, assignmentRef: assignmentId, receiptOnly: false })
       await tx.$executeRaw`INSERT INTO assessment_run_executions (id,organization_id,run_id,track_id,subject_actor_snapshot_id,

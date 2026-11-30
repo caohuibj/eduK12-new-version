@@ -20,9 +20,11 @@ import { relationalRuntimeConsentAuthority } from '../assessment-relational/runt
 import { authenticatedWholeSubmissionPriority, prepareWholeSubmissionPriority } from '../../services/wholeSubmissionPriority'
 import { mountCompositeWholeV2Routes } from './whole-v2.routes'
 import { authorizeTrainingAuthenticatedWholeV2 } from './whole-v2.access'
+import { mountTrainingMatrixDemoRoutes } from '../cognitive-ability/runtime/training-matrix-demo.routes'
 
 const router = Router()
 router.use(sharedControlRequestContext)
+mountTrainingMatrixDemoRoutes(router, [authenticate, requireTeacher])
 prepareWholeSubmissionPriority()
 // New questionnaire writes must use the revisioned product service. Runtime,
 // credential and export routes retain their original authorization.

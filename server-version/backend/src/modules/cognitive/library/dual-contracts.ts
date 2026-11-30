@@ -1223,6 +1223,29 @@ declarePrivateTaskContracts({
   ecab_setrelations: ['集合关系判断及所选答案', '前提推理得分与有效题数'],
 }, '绑定的私有材料、固定表单题序、题目及计分键或量规')
 
+declarePrivateTaskContracts({
+  ecab_matrix: ['选项标识、作答状态与反应时', '正式题正确数、有效题数与反应时分位数'],
+  enmr_choice: ['选择项、作答状态与反应时', '矩阵正确数、有效分母及未呈现数'],
+  enmr_construction: ['确认提交的部件集合、位置和方向与用时', '构造完成正确数、有效分母与反应时分位数'],
+}, '固定卷哈希、矩阵规则、选项顺序或目标部件及呈现顺序')
+
+declarePrivateTaskContracts({
+  ecab_auditorydigitpair: ['顺背与倒背分段的回答和播放情况', '分段正确数与广度'],
+  ecab_digitforward: ['顺序复述的数字串', '各位置正确数与最大广度'],
+  ecab_digitbackward: ['倒序复述的数字串', '逆序位置正确数与最大广度'],
+  ecab_digitsequence: ['按升序复述的数字串', '位置正确数、总位置与最大广度'],
+  ecab_letternumberreorder: ['按两类重排后的作答序列', '位置正确数、总位置与最大广度'],
+  ecab_runningdigits: ['末尾数字的复述序列', '尾段位置正确数与最大广度'],
+  ecab_visualsequence: ['依次选择的图形标识', '按呈现位置匹配的正确数与最大广度'],
+  ecab_spatialintegration: ['按区块规则选择的位置', '空间整合正确数与有效分母'],
+  ecab_symbolcoding: ['各位置输入的编码与计时', '正确率与每分钟正确数'],
+  ecab_symbolsearch: ['各行目标有无判断与计时', '正确率与每分钟正确数'],
+  ecab_cancellation: ['按图版标记的目标位置和计时', '规则与随机图版的命中和目标数'],
+  ecab_quantitynaming: ['主试记录的点阵命名完成情况和计时', '两张图版分别计算的每秒正确数'],
+  ecab_rapidnaming: ['主试记录的字词命名完成情况和计时', '两张图版分别计算的每秒正确数'],
+  ecab_symbolmeaninglink: ['即时、延迟、再认阶段的回答与时间', '各阶段有效分母及正确数'],
+}, '已冻结的刺激顺序、图版或听觉材料、阶段协议与计分规则')
+
 const validateDualContractDeclarations = (): void => {
   const catalogTestTypes = listCatalogTestTypes()
   if (SCORING_DECLARATIONS.fake || RESEARCH_CAPTURE_DECLARATIONS.fake) {

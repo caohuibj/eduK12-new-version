@@ -1,0 +1,431 @@
+{
+  "version": "CTQI-IB-v0.2-20261130",
+  "framework": "CTQI-7D16-v0.2",
+  "subjects": {
+    "GEN": "通用",
+    "CHI": "语文",
+    "MAT": "数学",
+    "CIV": "道德与法治及思想政治",
+    "MUS": "音乐",
+    "ART": "美术",
+    "PE": "体育与健康",
+    "LAB": "劳动与技术",
+    "ENG": "英语及外语",
+    "IT": "信息科技",
+    "SCI": "综合科学",
+    "PHY": "物理",
+    "CHE": "化学",
+    "BIO": "生物",
+    "HIS": "历史",
+    "GEO": "地理"
+  },
+  "grades": [
+    {
+      "grade": 1,
+      "band": "B1",
+      "administration": "从最近一次具体活动入手回忆；中性朗读；先理解示例再选择",
+      "context": "短句、图示数字仅作选择辅助，不加笑脸情绪暗示",
+      "subjects": [
+        "GEN",
+        "CHI",
+        "MAT",
+        "CIV",
+        "MUS",
+        "ART",
+        "PE",
+        "LAB",
+        "SCI"
+      ]
+    },
+    {
+      "grade": 2,
+      "band": "B1",
+      "administration": "仍由独立施测员检查四档频率含义，不默认已经会做问卷",
+      "context": "可使用前5课图片/课程标题回忆，不提示满意答案",
+      "subjects": [
+        "GEN",
+        "CHI",
+        "MAT",
+        "CIV",
+        "MUS",
+        "ART",
+        "PE",
+        "LAB",
+        "SCI"
+      ]
+    },
+    {
+      "grade": 3,
+      "band": "B2",
+      "administration": "练习独立阅读题干；必要时统一朗读，不解释成更好/更差",
+      "context": "区分记不清与没有发生",
+      "subjects": [
+        "GEN",
+        "CHI",
+        "MAT",
+        "CIV",
+        "MUS",
+        "ART",
+        "PE",
+        "LAB",
+        "ENG",
+        "IT",
+        "SCI"
+      ]
+    },
+    {
+      "grade": 4,
+      "band": "B2",
+      "administration": "能够举出一例再选择，检查全班/本人参照是否混淆",
+      "context": "同一题型保持措辞和选项方向稳定",
+      "subjects": [
+        "GEN",
+        "CHI",
+        "MAT",
+        "CIV",
+        "MUS",
+        "ART",
+        "PE",
+        "LAB",
+        "ENG",
+        "IT",
+        "SCI"
+      ]
+    },
+    {
+      "grade": 5,
+      "band": "B3",
+      "administration": "检查概念、理由、修改等词是否与学生经验一致",
+      "context": "可用平板或纸笔；记录模式",
+      "subjects": [
+        "GEN",
+        "CHI",
+        "MAT",
+        "CIV",
+        "MUS",
+        "ART",
+        "PE",
+        "LAB",
+        "ENG",
+        "IT",
+        "SCI"
+      ]
+    },
+    {
+      "grade": 6,
+      "band": "B3",
+      "administration": "检查学段过渡和复习课窗口，避免只凭期末印象",
+      "context": "维持本班本学科同一教师参照",
+      "subjects": [
+        "GEN",
+        "CHI",
+        "MAT",
+        "CIV",
+        "MUS",
+        "ART",
+        "PE",
+        "LAB",
+        "ENG",
+        "IT",
+        "SCI"
+      ]
+    },
+    {
+      "grade": 7,
+      "band": "B4",
+      "administration": "新学科与新教师适应期单列；只启用已实际开设学科",
+      "context": "物理/化学不按初中标签提前自动启用",
+      "subjects": [
+        "GEN",
+        "CHI",
+        "MAT",
+        "CIV",
+        "MUS",
+        "ART",
+        "PE",
+        "LAB",
+        "ENG",
+        "IT",
+        "BIO",
+        "HIS",
+        "GEO"
+      ]
+    },
+    {
+      "grade": 8,
+      "band": "B4",
+      "administration": "物理等课程依校本课表启用；实验与非实验课分开标记",
+      "context": "不因一次无实验机会而扣全部科学实践质量",
+      "subjects": [
+        "GEN",
+        "CHI",
+        "MAT",
+        "CIV",
+        "MUS",
+        "ART",
+        "PE",
+        "LAB",
+        "ENG",
+        "IT",
+        "PHY",
+        "BIO",
+        "HIS",
+        "GEO"
+      ]
+    },
+    {
+      "grade": 9,
+      "band": "B4",
+      "administration": "化学等依校本课表启用；考试复习课型单列",
+      "context": "不开设的地理/生物等学科不自动出卷",
+      "subjects": [
+        "GEN",
+        "CHI",
+        "MAT",
+        "CIV",
+        "MUS",
+        "ART",
+        "PE",
+        "LAB",
+        "ENG",
+        "IT",
+        "PHY",
+        "CHE",
+        "BIO",
+        "HIS",
+        "GEO"
+      ]
+    },
+    {
+      "grade": 10,
+      "band": "B5",
+      "administration": "选科、课程模块、班级组合变化记录在背景字段",
+      "context": "同科不同班和不同课程模块分别解释",
+      "subjects": [
+        "GEN",
+        "CHI",
+        "MAT",
+        "CIV",
+        "MUS",
+        "ART",
+        "PE",
+        "LAB",
+        "ENG",
+        "IT",
+        "PHY",
+        "CHE",
+        "BIO",
+        "HIS",
+        "GEO"
+      ]
+    },
+    {
+      "grade": 11,
+      "band": "B5",
+      "administration": "课程模块与选科组合需要明示，避免同名不同任务",
+      "context": "观察者确认与授课模块匹配的专业资质",
+      "subjects": [
+        "GEN",
+        "CHI",
+        "MAT",
+        "CIV",
+        "MUS",
+        "ART",
+        "PE",
+        "LAB",
+        "ENG",
+        "IT",
+        "PHY",
+        "CHE",
+        "BIO",
+        "HIS",
+        "GEO"
+      ]
+    },
+    {
+      "grade": 12,
+      "band": "B5",
+      "administration": "复习与新授分别记录；避免考试前高负荷施测",
+      "context": "不把升学压力或模拟考试成绩直接当教学质量",
+      "subjects": [
+        "GEN",
+        "CHI",
+        "MAT",
+        "CIV",
+        "MUS",
+        "ART",
+        "PE",
+        "LAB",
+        "ENG",
+        "IT",
+        "PHY",
+        "CHE",
+        "BIO",
+        "HIS",
+        "GEO"
+      ]
+    }
+  ],
+  "indicators": [
+    {
+      "domain": "G1",
+      "domainTitle": "内容与理解",
+      "code": "I11",
+      "title": "目标与教学设计",
+      "definition": "目标适切、活动结构和成功标准；学生只报告目标可理解与活动联系。",
+      "boundary": "目标清楚不等于目标专业适切；教案不能替代实施证据。",
+      "improvement": "把一个核心目标翻成学生能理解的话，配一份能看见质量差异的小样例。",
+      "followup": "下一轮同类课收集目标说明、一个学生复述及任务样例。"
+    },
+    {
+      "domain": "G1",
+      "domainTitle": "内容与理解",
+      "code": "I12",
+      "title": "教学内容质量",
+      "definition": "专业准确、核心概念和知识联系；学生提供内容呈现体验代理。",
+      "boundary": "学生体验不得命名为学科准确性；P无资质标U并转学科专家。",
+      "improvement": "对关键概念、示范及一个易混点进行学科同伴核对，修正不准确或过度简化处。",
+      "followup": "下一轮由具学科资格者独立复核相同关键内容，不用教师核对频率替代准确性判断。"
+    },
+    {
+      "domain": "G1",
+      "domainTitle": "内容与理解",
+      "code": "I13",
+      "title": "理解支持",
+      "definition": "解释、多重表征、示范支架帮助理解。",
+      "boundary": "一般支架归此；针对不同起点的支持适配归I71。",
+      "improvement": "为一个难点准备恰当表征，示范关键决策，再在掌握后减少提示。",
+      "followup": "比较学生在相近任务中的独立尝试及所需提示。"
+    },
+    {
+      "domain": "G1",
+      "domainTitle": "内容与理解",
+      "code": "I14",
+      "title": "巩固与应用",
+      "definition": "必要练习、变式与情境应用。",
+      "boundary": "做题数量不等于有效练习；任务认知要求另归I21。",
+      "improvement": "围绕同一知识或技能安排一次主动提取、一个关键变化和一次适当应用。",
+      "followup": "复查相近与有所变化任务中的表现，分别记录保持与迁移。"
+    },
+    {
+      "domain": "G2",
+      "domainTitle": "思维发展",
+      "code": "I21",
+      "title": "认知挑战",
+      "definition": "在合理支架下进行有认知要求的解释、探究和解决问题。",
+      "boundary": "难度高不等于认知要求高；适合不同学生归I71。",
+      "improvement": "把一道只报答案的任务改成需解释或检验观点的任务，保留必要支持。",
+      "followup": "保留任务、代表性推理和教师追问，比较认知要求是否保持。"
+    },
+    {
+      "domain": "G2",
+      "domainTitle": "思维发展",
+      "code": "I22",
+      "title": "思维交流与深化",
+      "definition": "表达理由、比较观点、使用证据和概括深化。",
+      "boundary": "发言次数不等于推理质量；参与机会归I61。",
+      "improvement": "选取两种有价值的想法，请学生说明依据并比较，最后概括关键联系。",
+      "followup": "记录一段交流链及学生修改后的解释。"
+    },
+    {
+      "domain": "G3",
+      "domainTitle": "评价与反馈",
+      "code": "I31",
+      "title": "学习诊断",
+      "definition": "收集学习证据、理解错误原因、兼顾不同学生。",
+      "boundary": "只问懂了吗不等于有效诊断；是否调整另归I32。",
+      "improvement": "用一次全员或有计划覆盖的短任务收集证据，再追问一类典型困难。",
+      "followup": "复查应答覆盖、原回答与追问链，避免只记录正确率。"
+    },
+    {
+      "domain": "G3",
+      "domainTitle": "评价与反馈",
+      "code": "I32",
+      "title": "反馈与响应",
+      "definition": "具体反馈、学生使用反馈、依据证据调整教学三个侧面。",
+      "boundary": "三个侧面可分离，不强算单一反映性分数；不以意图代替行动。",
+      "improvement": "给出一条具体下一步反馈，留出使用机会；若学习证据需要，再调整教学。",
+      "followup": "复查修改前后作品及调整依据；不用一次进步证明干预因果。"
+    },
+    {
+      "domain": "G4",
+      "domainTitle": "课堂组织",
+      "code": "I41",
+      "title": "课堂运行",
+      "definition": "清楚常规、任务组织和干扰处理。",
+      "boundary": "安静不自动等于质量高；不能将合理交流视作失序。",
+      "improvement": "选一个常见运行障碍，明确可操作常规并练习低干扰的回应。",
+      "followup": "用时间线记录相似活动中障碍、回应与恢复，重大事件单独处理。"
+    },
+    {
+      "domain": "G4",
+      "domainTitle": "课堂组织",
+      "code": "I42",
+      "title": "学习时间",
+      "definition": "任务启动、活动转换和适当思考/练习时间。",
+      "boundary": "快节奏不自动等于高效；必要思考停顿不能扣分。",
+      "improvement": "记录核心任务实际用时，提前处理一种可避免等待，并按进展调整节奏。",
+      "followup": "同类课对比时间用途与任务完成过程，不以越快越好为目标。"
+    },
+    {
+      "domain": "G5",
+      "domainTitle": "关系支持",
+      "code": "I51",
+      "title": "尊重与安全",
+      "definition": "尊重互动、回应错误和表达困惑的安全体验。",
+      "boundary": "观察到尊重行为不能证明每名学生感到安全。",
+      "improvement": "练习一种对错误或异议的尊重性回应，增加可低压力提出困惑的渠道。",
+      "followup": "并列复查事件证据与匿名群体体验，不由无错误事件推断安全。"
+    },
+    {
+      "domain": "G5",
+      "domainTitle": "关系支持",
+      "code": "I52",
+      "title": "情感与动机支持",
+      "definition": "困难时的支持、具体鼓励和学习价值。",
+      "boundary": "不测人格魅力或讨好学生；动机价值为本轮候选内容，需覆盖审查。",
+      "improvement": "用一个真实进展作具体鼓励，并在困难时提供可继续尝试的一步。",
+      "followup": "记录具体回应，观察后续参与，并用学生体验补充。"
+    },
+    {
+      "domain": "G6",
+      "domainTitle": "主动学习",
+      "code": "I61",
+      "title": "学习参与",
+      "definition": "主动投入、广泛机会、适合任务的合作。",
+      "boundary": "小组形式不是必须；实质合作仅在适宜情境采集。",
+      "improvement": "调整一个活动结构，让每位学生承担与目标有关的工作；需要合作时保留个人责任。",
+      "followup": "使用参与机会记录和代表性学习产出，避免只数发言次数。"
+    },
+    {
+      "domain": "G6",
+      "domainTitle": "主动学习",
+      "code": "I62",
+      "title": "自主学习",
+      "definition": "有意义的选择、策略使用和自我监控。",
+      "boundary": "放任不等于自主；低龄体现有限选择与简短检查。",
+      "improvement": "在目标范围内给一个真实选择，引导简单计划并用具体标准自检。",
+      "followup": "保留学生选择、计划和修订证据，避免只问自信或满意。"
+    },
+    {
+      "domain": "G7",
+      "domainTitle": "适应与公平",
+      "code": "I71",
+      "title": "适应性教学",
+      "definition": "依据起点匹配挑战、补充支架或提供拓展。",
+      "boundary": "与I13区分一般支持和按需要适配；不固定标签化分层。",
+      "improvement": "依据一次学习诊断，为一种困难准备针对性支持，为已有掌握者准备有价值的下一步。",
+      "followup": "对照起点、支持与后续表现，分开解释不同需要学生的变化。"
+    },
+    {
+      "domain": "G7",
+      "domainTitle": "适应与公平",
+      "code": "I72",
+      "title": "学习公平",
+      "definition": "参与机会、资源可及和障碍调整。",
+      "boundary": "相同对待不自动公平；学习困难不能归咎身份或家庭资源。",
+      "improvement": "排查一种资源或表达障碍，提供保留目标的替代方式，检查机会分配程序。",
+      "followup": "复查此前受阻学生的进入机会及程序执行，防止小群体可识别披露。"
+    }
+  ]
+}

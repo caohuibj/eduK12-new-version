@@ -11,12 +11,12 @@ import {
 export const cognitiveAbilityUses = ['EDUCATIONAL_USE', 'CONTROLLED_RESEARCH', 'TRAINING_DEMO'] as const
 export type CognitiveAbilityUse = typeof cognitiveAbilityUses[number]
 
-const fileSchema = z.object({
+export const cognitiveAbilityRightsFileSchema = z.object({
   fileId: z.string().min(1).max(256),
   sha256: cognitiveAbilityDigest,
 }).strict()
 const date = z.string().datetime({ offset: true })
-const rightsEvidenceSchema = z.object({
+export const cognitiveAbilityRightsEvidenceSchema = z.object({
   reviewKey: cognitiveAbilityVersionRefSchema.shape.key,
   reviewVersion: cognitiveAbilityVersionRefSchema.shape.version,
   bankVersion: cognitiveAbilityVersionRefSchema,
@@ -25,10 +25,10 @@ const rightsEvidenceSchema = z.object({
   locales: z.array(z.string().min(2).max(35)).min(1).max(32),
   validFrom: date,
   validUntil: date,
-  reviewedFiles: z.array(fileSchema.extend({ evidenceSha256: cognitiveAbilityDigest })).min(1).max(8192),
+  reviewedFiles: z.array(cognitiveAbilityRightsFileSchema.extend({ evidenceSha256: cognitiveAbilityDigest })).min(1).max(8192),
 }).strict()
-type RightsEvidence = z.infer<typeof rightsEvidenceSchema>
-type File = z.infer<typeof fileSchema>
+type RightsEvidence = z.infer<typeof cognitiveAbilityRightsEvidenceSchema>
+type File = z.infer<typeof cognitiveAbilityRightsFileSchema>
 
 export type CognitiveAbilityRightsApproval = Readonly<{
   rightsVersion: CognitiveAbilityVersionRef
@@ -51,7 +51,7 @@ export function compileCognitiveAbilityRightsApproval({
   bankFiles: readonly File[]
   approvedEvidence: RightsEvidence
 }): CognitiveAbilityRightsApproval {
-  const evidence = rightsEvidenceSchema.parse(approvedEvidence)
+  const evidence = cognitiveAbilityRightsEvidenceSchema.parse(approvedEvidence)
   const actual = new Map(bankFiles.map(file => [file.fileId, file.sha256]))
   const review = new Map(evidence.reviewedFiles.map(file => [file.fileId, file.sha256]))
   if (!bankFiles.length || actual.size !== bankFiles.length || review.size !== evidence.reviewedFiles.length

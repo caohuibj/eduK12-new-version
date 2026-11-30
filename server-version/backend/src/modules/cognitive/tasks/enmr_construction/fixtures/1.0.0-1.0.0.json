@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "enmr_construction",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "materialSha256": "5f797a9602f22770cfd3db6ea7684c9ac83f1178c483c647881e32ecd4ee528a",
+          "originalFormHash": "aebe6ef96d2effc14e41905c67a9d32cbcf31e54f0068dd41eb1cac2db3223de",
+          "plannedCount": 12,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MATRIX_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "state": {
+                "formHash": "aebe6ef96d2effc14e41905c67a9d32cbcf31e54f0068dd41eb1cac2db3223de",
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 30000,
+                "position": 12,
+                "practiceRound": 0,
+                "correctPractice": 3,
+                "observations": [
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F07-L2-088",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F07-L2-088",
+                      "finalComponents": [
+                        {
+                          "shapeId": "flag",
+                          "orientation": 0,
+                          "position": 0,
+                          "size": 1,
+                          "texture": "outline"
+                        }
+                      ]
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F04-L1-061",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F04-L1-061",
+                      "finalComponents": [
+                        {
+                          "shapeId": "triangle",
+                          "orientation": 90,
+                          "position": 1,
+                          "size": 1,
+                          "texture": "outline"
+                        }
+                      ]
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F08-L3-128",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F08-L3-128",
+                      "finalComponents": [
+                        {
+                          "shapeId": "triangle",
+                          "orientation": 0,
+                          "position": 0,
+                          "size": 3,
+                          "texture": "striped"
+                        }
+                      ]
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F02-L1-049",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F02-L1-049",
+                      "finalComponents": [
+                        {
+                          "shapeId": "diamond",
+                          "orientation": 0,
+                          "position": 4,
+                          "size": 1,
+                          "texture": "solid"
+                        }
+                      ]
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F06-L2-101",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F06-L2-101",
+                      "finalComponents": [
+                        {
+                          "shapeId": "chevron",
+                          "orientation": 0,
+                          "position": 0,
+                          "size": 3,
+                          "texture": "striped"
+                        },
+                        {
+                          "shapeId": "diamond",
+                          "orientation": 0,
+                          "position": 3,
+                          "size": 1,
+                          "texture": "striped"
+                        }
+                      ]
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F06-L3-126",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F06-L3-126",
+                      "finalComponents": [
+                        {
+                          "shapeId": "square",
+                          "orientation": 0,
+                          "position": 0,
+                          "size": 2,
+                          "texture": "outline"
+                        },
+                        {
+                          "shapeId": "chevron",
+                          "orientation": 0,
+                          "position": 1,
+                          "size": 2,
+                          "texture": "striped"
+                        },
+                        {
+                          "shapeId": "chevron",
+                          "orientation": 0,
+                          "position": 2,
+                          "size": 3,
+                          "texture": "dotted"
+                        },
+                        {
+                          "shapeId": "triangle",
+                          "orientation": 0,
+                          "position": 3,
+                          "size": 1,
+                          "texture": "outline"
+                        },
+                        {
+                          "shapeId": "chevron",
+                          "orientation": 0,
+                          "position": 5,
+                          "size": 3,
+                          "texture": "striped"
+                        }
+                      ]
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F01-L1-063",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F01-L1-063",
+                      "finalComponents": [
+                        {
+                          "shapeId": "diamond",
+                          "orientation": 0,
+                          "position": 0,
+                          "size": 3,
+                          "texture": "solid"
+                        },
+                        {
+                          "shapeId": "diamond",
+                          "orientation": 0,
+                          "position": 4,
+                          "size": 3,
+                          "texture": "solid"
+                        }
+                      ]
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F08-L2-089",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F08-L2-089",
+                      "finalComponents": [
+                        {
+                          "shapeId": "chevron",
+                          "orientation": 270,
+                          "position": 3,
+                          "size": 1,
+                          "texture": "dotted"
+                        }
+                      ]
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F02-L2-097",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F02-L2-097",
+                      "finalComponents": [
+                        {
+                          "shapeId": "cross",
+                          "orientation": 0,
+                          "position": 0,
+                          "size": 3,
+                          "texture": "dotted"
+                        },
+                        {
+                          "shapeId": "cross",
+                          "orientation": 0,
+                          "position": 2,
+                          "size": 3,
+                          "texture": "dotted"
+                        },
+                        {
+                          "shapeId": "cross",
+                          "orientation": 0,
+                          "position": 4,
+                          "size": 3,
+                          "texture": "dotted"
+                        },
+                        {
+                          "shapeId": "cross",
+                          "orientation": 0,
+                          "position": 6,
+                          "size": 3,
+                          "texture": "dotted"
+                        },
+                        {
+                          "shapeId": "cross",
+                          "orientation": 0,
+                          "position": 7,
+                          "size": 3,
+                          "texture": "dotted"
+                        },
+                        {
+                          "shapeId": "cross",
+                          "orientation": 0,
+                          "position": 8,
+                          "size": 3,
+                          "texture": "dotted"
+                        }
+                      ]
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F02-L1-034",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F02-L1-034",
+                      "finalComponents": [
+                        {
+                          "shapeId": "circle",
+                          "orientation": 0,
+                          "position": 2,
+                          "size": 3,
+                          "texture": "outline"
+                        },
+                        {
+                          "shapeId": "circle",
+                          "orientation": 0,
+                          "position": 4,
+                          "size": 3,
+                          "texture": "outline"
+                        }
+                      ]
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F03-L3-118",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F03-L3-118",
+                      "finalComponents": [
+                        {
+                          "shapeId": "circle",
+                          "orientation": 0,
+                          "position": 8,
+                          "size": 1,
+                          "texture": "striped"
+                        }
+                      ]
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F08-L2-096",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F08-L2-096",
+                      "finalComponents": []
+                    },
+                    "elapsedMs": 800
+                  }
+                ],
+                "endReason": "COMPLETED"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "correct": 11,
+          "valid": 12,
+          "presented": 12,
+          "total": 12,
+          "accuracy": 0.9166666666666666,
+          "skipped": 0,
+          "notPresented": 0,
+          "technicalFailure": 0,
+          "withdrawn": 0,
+          "medianRtMs": 800,
+          "lowerQuartileRtMs": 800,
+          "upperQuartileRtMs": 800
+        },
+        "qualityFlags": {
+          "noObservation": false,
+          "limited": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "materialSha256": "5f797a9602f22770cfd3db6ea7684c9ac83f1178c483c647881e32ecd4ee528a",
+          "originalFormHash": "aebe6ef96d2effc14e41905c67a9d32cbcf31e54f0068dd41eb1cac2db3223de",
+          "plannedCount": 12,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": []
+      },
+      "expectedError": "PROTOCOL_DEVIATION"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "materialSha256": "5f797a9602f22770cfd3db6ea7684c9ac83f1178c483c647881e32ecd4ee528a",
+          "originalFormHash": "aebe6ef96d2effc14e41905c67a9d32cbcf31e54f0068dd41eb1cac2db3223de",
+          "plannedCount": 12,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_MATRIX_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "state": {
+                "formHash": "aebe6ef96d2effc14e41905c67a9d32cbcf31e54f0068dd41eb1cac2db3223de",
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 30000,
+                "position": 1,
+                "practiceRound": 0,
+                "correctPractice": 3,
+                "observations": [
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F07-L2-088",
+                    "status": "ANSWERED",
+                    "answer": {
+                      "itemId": "ENMR-CON-FORMAL-F07-L2-088",
+                      "finalComponents": [
+                        {
+                          "shapeId": "flag",
+                          "orientation": 0,
+                          "position": 0,
+                          "size": 1,
+                          "texture": "outline"
+                        }
+                      ]
+                    },
+                    "elapsedMs": 800
+                  },
+                  {
+                    "itemId": "ENMR-CON-FORMAL-F04-L1-061",
+                    "status": "WITHDRAWN"
+                  }
+                ],
+                "endReason": "WITHDRAWN"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "correct": 1,
+          "valid": 1,
+          "presented": 2,
+          "total": 12,
+          "accuracy": 1,
+          "skipped": 0,
+          "notPresented": 10,
+          "technicalFailure": 0,
+          "withdrawn": 1,
+          "medianRtMs": 800,
+          "lowerQuartileRtMs": 800,
+          "upperQuartileRtMs": 800
+        },
+        "qualityFlags": {
+          "noObservation": false,
+          "limited": true
+        }
+      }
+    }
+  ]
+}

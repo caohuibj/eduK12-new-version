@@ -32,6 +32,7 @@ import {assessmentAssetIdSchema} from '../assessment-media/assessment-asset-iden
 import {ReportingError} from '../reporting/types'
 import { mountCompositeWholeV2Routes } from '../composite/whole-v2.routes'
 import schoolWorkReviewRouter from '../student-development/specialty/work-review.routes'
+import schoolReasoningReviewRouter from '../cognitive-ability/reasoning/review.routes'
 import { authorizeEducationWholeV2 } from '../composite/whole-v2.access'
 
 /** School-only canonical Composite runtime. A browser never switches to the
@@ -268,11 +269,13 @@ router.post('/composite-attempts/:attemptId/whole/submit',authenticateSchool,asy
 },compositeController.wholeSubmit)
 router.use('/student-development/support', authenticateSchool, studentDevelopmentSupportRouter)
 router.use('/student-development/work-reviews', authenticateSchool, schoolWorkReviewRouter)
+router.use('/cognitive-ability/reasoning-reviews', authenticateSchool, schoolReasoningReviewRouter)
 mountCompositeWholeV2Routes(router, {
   prefix: '/composite-attempts',
   middleware: [authenticateSchool, campusWholeAccess],
   authorizeAttempt: authorizeEducationWholeV2,
   schoolLearningSteps: true,
+  cognitiveAbilityEntry: 'SCHOOL',
 })
 router.get('/composite-attempts/:attemptId/form-sections/:sectionId/assets/:assetId/content',
   authenticateSchool,campusCompositeAccess,compositeImageController.educationFormImage)

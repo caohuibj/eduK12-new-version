@@ -24,6 +24,8 @@ import { ensureSurveyFlowAssignment,assignedSurveySnapshot } from './flow.assign
 import { hashResearchCredential } from './identity.service'
 import { verifiedSurveyAttempt,verifiedSurveyFinalLocator } from './admission.service'
 import { SurveyWaveError } from './waves.service'
+import { includesSurveyControlledMatrix } from './cognitive-matrix-control.definition'
+import { hasSurveyAttemptConsent } from './task-authority'
 import type { ResearchFrozenPublication, ResearchFrozenUnit } from './publication.service'
 
 export class SurveyFinalError extends Error {
@@ -176,8 +178,9 @@ export async function submitResearchFinal(input:FinalInput){
     if(hasCognitive){
       const end=wave.finishUntil??wave.closesAt
       if(!end||end<=new Date())blocked('研究作答提交窗口已结束')
-      const liveConsent=await tx.surveyConsent.findFirst({where:{projectId:known.projectId,waveId:wave.id,
-        attemptId:attempt.id,accepted:true,consentVersion:wave.consentVersion},select:{id:true}})
+      const liveConsent=await hasSurveyAttemptConsent(tx,{projectId:known.projectId,waveId:wave.id,
+        attemptId:attempt.id,participantId:attempt.participantId,consentVersion:wave.consentVersion},
+      includesSurveyControlledMatrix(snapshot.units))
       if(!liveConsent)blocked('当前研究缺少有效的知情同意记录')
     }
     const existing=await tx.surveyWaveFinal.findUnique({where:{attemptId:attempt.id},
@@ -327,8 +330,9 @@ async function readGeneralForVerifiedAttempt(
           credentialHash:hashResearchCredential(input.accessCredential)},select:{id:true}})
         if(!person)blocked('研究身份已失效')
       }else if(attempt.sessionHash!==hashResearchCredential(input.accessCredential))blocked('研究凭证已失效')
-      const consent=await tx.surveyConsent.findFirst({where:{projectId:valid.projectId,waveId:valid.waveId,
-        attemptId:valid.attemptId,accepted:true,consentVersion:attempt.wave.consentVersion},select:{id:true}})
+      const consent=await hasSurveyAttemptConsent(tx,{projectId:valid.projectId,waveId:valid.waveId,
+        attemptId:valid.attemptId,participantId:attempt.participantId,consentVersion:attempt.wave.consentVersion},
+      includesSurveyControlledMatrix(valid.compiledSnapshot.units))
       if(!consent)blocked('当前研究缺少有效的知情同意记录')
       const final=await tx.surveyWaveFinal.findUnique({where:{attemptId:valid.attemptId},
         select:{definitionDigest:true,resultsCipher:true,resultsHash:true,completedAt:true}})

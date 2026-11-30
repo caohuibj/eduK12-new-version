@@ -53,3 +53,12 @@
 精确入口检查复用工具入口政策及认知 profile 审批。组合授权以既有运行时逐子项核验。题库逐文件审查发生在配置阶段，运行时只绑定已审定文件范围、试次计划摘要和当前许可。旧会话缺少新绑定时使用原有解析器，带新绑定的记录验证其版本和哈希。既有版权台账的兼容诊断不授予任何材料权利。本轮无常模审核，报告只展示定义允许的描述性结果。
 
 参见 [入口审批](../../server-version/backend/src/modules/assessment-governance/tool-entry-policy.ts)、[精确认知配置解析](../../server-version/backend/src/modules/assessment-authorization/cognitive-profile-approved-source.ts)及[既有版权兼容诊断](../../server-version/backend/src/modules/scale/deployment/rights.ts)。
+
+
+### 学校受控施测的参与同意
+
+学生账号对固定分配单独确认是否参加。需要监护许可的学生由学校中当前有效的监护账号单独确认。主试须是该分配的实际回应者，具备同校有效心理教师资格，并完成既有私密观察同意。监护关系、学生确认及主试资格的原始记录写入私密整卷绑定。受控检查点、最终提交和专业读取继续核验这些记录。学生或监护人可在参与确认页撤回自己的记录，来源版本退役后仍可撤回。
+
+当前学校参与确认适用于教育试点。学校录入教育用途的原生测评时，运营审查文件按分配标识签名，并引用学生确认、监护许可及适用主试的当前已接受记录。T15 还须在该子项写入经核验的字母识读证据摘要。研究用途须有对应的独立研究程序和明确同意。未配置真实题库、权利审批、有效使用授权或审查密钥时，服务拒绝启动。
+
+参见 [学校参与事务](../../server-version/backend/src/modules/cognitive-ability/runtime/entry-admission-school-consent.ts)、[运营签名协议](../../server-version/backend/src/modules/cognitive-ability/runtime/entry-admission-review.ts)。

@@ -9,6 +9,7 @@ const SituationalRunner=deferredPage(()=>import('../modules/situational/pages/Si
 import type {CompositeAttemptState,CompositeCurrentItem,CompositeReportStatus,WholeQuestionnaireDefinition,WholeQuestionnaireInput,WholeQuestionnaireReceipt} from '../modules/composite/types'
 import type {WholeReceiptLookup} from '../modules/composite/receipt-recovery'
 import type {WholeQuestionnaireApi} from '../components/WholeCompositeQuestionnaire'
+import {CognitiveAbilityFinalReportPanel,type CognitiveAbilityReportData} from '../modules/reporting/CognitiveAbilityFinalReport'
 import {ReceiptOnlyConfirmation} from '../components/ReceiptOnlyConfirmation'
 import type {AssessmentVideoCapabilitySources} from '../modules/assessment-media/types'
 import type {EducationReportApi} from '../components/education-tools/EducationScalePersonalReport'
@@ -189,6 +190,12 @@ function TeacherAssessmentTasksSession({api,actorKey,unified=false,student=false
  const situational=useMemo(()=>parentId&&child?.type==='SITUATIONAL'&&child.situationalAttemptId
   ?createTeacherSituationalClient(api,parentId,child.id,child.situationalAttemptId):null,[api,parentId,child])
  const media=useMemo(()=>attempt?.currentItem?createTeacherAssessmentMediaTransport(api,attempt.id,attempt.currentItem):undefined,[api,attempt])
+ const readCognitiveAbilityReport=useCallback(()=>{
+  if(!parentId)throw new Error('测评记录尚未建立')
+  return api<CognitiveAbilityReportData>(teacherAssessmentParentPath(parentId)+'/v2/cognitive-ability/report')
+ },[api,parentId])
+ const completedCognitiveWhole=attempt?.status==='COMPLETED'&&attempt.executionMode==='WHOLE_V2'
+  && (attempt.items?.some(item=>item.type==='COGNITIVE')||attempt.units?.some(unit=>unit.type==='COGNITIVE'))
  const v2Client=useMemo(
   ()=>attempt?createEducationWholeV2Client(api,teacherAssessmentParentPath(attempt.id)):undefined,
   [api,attempt?.id],
@@ -271,6 +278,7 @@ function TeacherAssessmentTasksSession({api,actorKey,unified=false,student=false
      <ReceiptOnlyConfirmation acceptedAt={attempt.wholeAcceptedAt??attempt.completedAt} onExit={leave}/>:
      session.completion?<div role="status"><h3>{student?'本次评价已完成':'本次测评已完成'}</h3><p>正式作答已提交并确认，反馈按独立授权规则开放。</p>
       {renderFeedback?.(session.completion)}
+      {!student&&completedCognitiveWhole&&<CognitiveAbilityFinalReportPanel key={actorKey+':'+parentId} load={readCognitiveAbilityReport}/>}
       {!student&&<EducationPersonalChanges key={'changes:'+session.completion.executionId} api={api} executionId={session.completion.executionId} path={'/run-executions/'+encodeURIComponent(session.completion.executionId)+'/changes'}/>}
      </div>:
      child?.type==='COGNITIVE'&&child.cognitiveSession?.sessionId&&cognitive?
@@ -296,7 +304,12 @@ function TeacherAssessmentTasksSession({api,actorKey,unified=false,student=false
     />:stepped??
      <div><h3>{session.task.title}</h3>
       {session.task.consentRequired&&!session.task.runtimeBindingRef&&<div>
-       <p>用途：{session.task.consentPurpose??'本次正式测评'}</p><p>可见性：{session.task.consentVisibility??'按任务授权范围'}</p>
+       {session.task.consentPurpose?.startsWith('cognitive_ability_teacher_self_v1:BUNDLE:education-composition:TEACHER:') ? <>
+        <p>作答记录用于本次受控认知能力试测和本人反馈。你可以拒绝同意或在施测时退出。</p>
+        <p>个人反馈仅向你本人开放。</p>
+       </> : <>
+        <p>用途：{session.task.consentPurpose??'本次正式测评'}</p><p>可见性：{session.task.consentVisibility??'按任务授权范围'}</p>
+       </>}
        <label><input type="checkbox" checked={accepted} onChange={event=>setAccepted(event.target.checked)}/>我已阅读用途与可见性说明，自愿同意作答。</label>
       </div>}
       <button disabled={busy||session.task.consentRequired&&!session.task.runtimeBindingRef&&!accepted} onClick={launch}>{student?'开始或继续评价':'开始或继续测评'}</button>

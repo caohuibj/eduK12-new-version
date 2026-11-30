@@ -1,4 +1,5 @@
 import {assertEducationAssessmentExecutionSource} from './educationAssessmentExecution'
+import { readCognitiveAbilityStandaloneConsentVersions } from '../cognitive-ability/runtime/entry-admission-consent'
 import {readPrivateFormExecutionSource} from './educationPrivateFormExecution'
 import {admitCompositionStart,lockCompositionStartLibraryUses} from './educationCompositionExecution'
 import {assertEducationLibraryUses} from '../education-tools/library-source.use'
@@ -461,14 +462,22 @@ const executeTransactionalCompositeInTx = async (tx: Tx, input: {
       preloadedComposite = await compositeModule.loadStartComposite(input.launch.runtimeTargetRef, tx as any)
     }
   }
-  const createRuntime = () => startRelationalCompositeAttemptInTransaction(tx as any, {
-    compositeAssessmentId: input.launch.runtimeTargetRef,
-    respondentUserId: input.actorUserId,
-    attemptIdentity: admission.attemptIdentity,
-    educationStart: compositionStart??educationSource?.startProof,
-    preloadedComposite,
-    knownNoExistingAssignmentAttempt: true,
-  })
+  const createRuntime = async () => {
+    if (admission.assignment.resourceKey.startsWith('student-development-rehearsal:')) {
+      const { startRehearsalExecution } = await import('../student-development/rehearsal-resource')
+      return startRehearsalExecution(tx, { executionId: input.executionId, actorUserId: input.actorUserId, compositeId: input.launch.runtimeTargetRef,
+        ref: { family: admission.assignment.resourceKind, key: admission.assignment.resourceKey, version: admission.assignment.resourceVersion },
+        attemptIdentity: admission.attemptIdentity })
+    }
+    return startRelationalCompositeAttemptInTransaction(tx as any, {
+      compositeAssessmentId: input.launch.runtimeTargetRef,
+      respondentUserId: input.actorUserId,
+      attemptIdentity: admission.attemptIdentity,
+      educationStart: compositionStart??educationSource?.startProof,
+      preloadedComposite,
+      knownNoExistingAssignmentAttempt: true,
+    })
+  }
   const units = preloadedComposite?.items as { type: string; required: boolean }[] | undefined
   const attempt = input.admittedScaleBatch && compositionStart && !preloadedComposite?.formSections?.length && units?.length
     && units.every(unit => unit.required && unit.type === 'SCALE')
@@ -923,7 +932,16 @@ export const startAssessmentRunExecution = async (input: {
               if (launch.resourceKey.startsWith('education-composition:')) {
                 const ordinarySelf = (inlineContext.productScope === 'CAMPUS_ONLY' && /:STUDENT:SELF:1\.0\.0$/.test(launch.resourceKey))
                   || (inlineContext.productScope === 'HUITEACHER_ONLY' && /:TEACHER:SELF:1\.0\.0$/.test(launch.resourceKey))
-                if (!ordinarySelf || compositionCandidate !== launch.runtimeTargetRef) return null
+                if (!ordinarySelf || compositionCandidate !== launch.runtimeTargetRef) {
+                  // Independent participant consent can arrive after a denied
+                  // pilot START. Keep its admission and binding in one DB
+                  // transaction so that denial leaves no active START lease.
+                  const origin = inlineContext.scientificDetails?.compositionIdentity?.identity.origin
+                  const controlledSchoolExaminer = inlineContext.productScope === 'CAMPUS_ONLY' && origin?.entry === 'SCHOOL'
+                    && origin.variantKey === 'STUDENT:TEACHER_REPORT'
+                    && (await readCognitiveAbilityStandaloneConsentVersions(inlineContext.tx, 'SCHOOL', [origin.versionId])).has(origin.versionId)
+                  if (!controlledSchoolExaminer) return null
+                }
               }
               const resourceAdapter = resourceRegistry.assertStartSupported(launch.family)
               if (resourceAdapter.capabilities.transactionMode !== 'TRANSACTIONAL_DB') return null

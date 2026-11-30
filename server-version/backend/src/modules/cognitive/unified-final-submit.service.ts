@@ -1,4 +1,7 @@
+import { resolveControlledMemorySpeedTask } from '../cognitive-ability/memory-speed/native-material'
 import { isStudentDevelopmentStepIdentity } from '../student-development/step-identity'
+import { resolveControlledMatrixTask } from '../cognitive-ability/runtime/matrix-material'
+import { resolveControlledReasoningTask } from '../cognitive-ability/reasoning/material'
 import {assertCurrentStudyPrincipal} from '../anonymous-study/admission-principal'
 import {assertPrivateFormFinalCurrent} from '../assessment-run/educationPrivateFormExecution'
 import { lockTrainingFlowFinalAdmission, requiresTrainingFlowFinalLock } from '../composite/training-variant-child-scope'
@@ -114,7 +117,10 @@ const assertFrozenAdmission = async (
   admission: FrozenUnitAdmissionV1,
   input: UnifiedCognitiveFinalSubmitInput,
 ): Promise<void> => {
-  if (isStudentDevelopmentStepIdentity(session.testType, session.engineVersion, session.scoringVersion)) {
+  if (resolveControlledMatrixTask(session.testType, session.engineVersion, session.scoringVersion)
+    || resolveControlledReasoningTask(session.testType, session.engineVersion, session.scoringVersion)
+    || resolveControlledMemorySpeedTask(session.testType, session.engineVersion, session.scoringVersion)
+    || isStudentDevelopmentStepIdentity(session.testType, session.engineVersion, session.scoringVersion)) {
     throw new InstrumentFinalSubmitError('INSTRUMENT_NOT_AVAILABLE', '此试测须通过学校整卷统一提交', 409)
   }
   if (session.runtimeGeneration !== 'UNIFIED_V1' || !session.compiledRuntimeHash) {

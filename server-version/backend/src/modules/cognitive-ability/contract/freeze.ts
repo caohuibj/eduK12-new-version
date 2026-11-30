@@ -40,6 +40,21 @@ export const cognitiveAbilityConfigIdentitySchema = z.object({
 }).strict()
 export type CognitiveAbilityConfigIdentity = z.infer<typeof cognitiveAbilityConfigIdentitySchema>
 
+const cognitiveAbilityGuardianConsentSchema = z.object({
+  consentId: z.string().guid(),
+  consentHash: cognitiveAbilityDigest,
+  relationshipId: z.string().guid(),
+}).strict()
+export type CognitiveAbilityGuardianConsent = z.infer<typeof cognitiveAbilityGuardianConsentSchema>
+
+const schoolParticipationSchema = z.object({
+  consentId: z.string().guid(),
+  consentHash: cognitiveAbilityDigest,
+  examinerGrantHash: cognitiveAbilityDigest.nullable(),
+}).strict()
+export type CognitiveAbilitySchoolParticipation = z.infer<typeof schoolParticipationSchema>
+
+
 const cognitiveAbilityBindingObject = z.object({
   productId: z.enum(cognitiveAbilityProductIds),
   batteryVersion: exactVersion,
@@ -70,6 +85,9 @@ const cognitiveAbilityBindingObject = z.object({
   assessorMode: z.enum(cognitiveAbilityAssessorModes),
   locale: z.string().regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,4}$/),
   consentVersion: stableKey,
+  letterLiteracyEvidenceSha256: cognitiveAbilityDigest.optional(),
+  guardianConsent: cognitiveAbilityGuardianConsentSchema.optional(),
+  schoolParticipation: schoolParticipationSchema.optional(),
   permissionHash: cognitiveAbilityDigest,
 }).strict()
 
@@ -90,6 +108,16 @@ function validateBinding(binding: BindingValues, context: z.RefinementCtx): void
     context.addIssue({ code: z.ZodIssueCode.custom, path: [path], message })
   if (binding.ageMonths !== null && cognitiveAbilityAgeBandForMonths(binding.ageMonths) !== binding.ageBand) {
     issue('ageMonths', 'Frozen age does not match its band')
+  }
+  if (binding.letterLiteracyEvidenceSha256 && binding.taskId !== 'T15') {
+    issue('letterLiteracyEvidenceSha256', 'Letter-literacy evidence is limited to T15')
+  }
+  if (binding.schoolParticipation && (binding.entryType !== 'SCHOOL'
+    || (binding.assessorMode === 'EXAMINER') !== Boolean(binding.schoolParticipation.examinerGrantHash))) {
+    issue('schoolParticipation', 'School participation must match the assigned delivery role')
+  }
+  if (binding.guardianConsent && (binding.entryType !== 'SCHOOL' || !['A0', 'A1', 'A2', 'A3', 'A4'].includes(binding.ageBand))) {
+    issue('guardianConsent', 'Guardian consent is limited to an assigned School minor')
   }
   if (binding.reportVersion.version !== binding.assignedConfigIdentity.reportVersion) {
     issue('reportVersion', 'Task report version must match the exact configuration identity')

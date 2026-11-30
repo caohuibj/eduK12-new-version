@@ -34,3 +34,10 @@ it('prints only after refreshing the report and removes an unauthorized stale pr
   expect(screen.queryByRole('table')).toBeNull()
   print.mockRestore()
 })
+
+it('identifies an already submitted report that is awaiting independent review', () => {
+  render(<StudentDevelopmentReport initial={{ ...view, status: 'PENDING_REVIEW',
+    units: [{ ...view.units[0], quality: 'PENDING_REVIEW', metrics: [], summary: ['待人工复核'] }] }} reauthorizePrint={vi.fn()} />)
+  expect(screen.getByRole('status')).toHaveTextContent('作品已提交，待人工复核。')
+  expect(screen.queryByRole('table')).not.toBeInTheDocument()
+})

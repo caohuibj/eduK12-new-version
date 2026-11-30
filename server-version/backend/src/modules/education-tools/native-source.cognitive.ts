@@ -1,3 +1,4 @@
+import { isCognitiveAbilitySchoolExaminerConfig } from '../cognitive-ability/runtime/entry-admission-roles'
 import {reviewedOralIdentity} from '../cognitive/tasks/hanziwordreading/administration'
 import {readApprovedCognitiveProfileArtifact} from '../assessment-authorization/cognitive-profile-approved-source'
 import {cognitiveProfileAssignmentFreeze} from '../assessment-authorization/cognitive-profile-assignment'
@@ -104,7 +105,10 @@ export async function admitEducationNativeCognitive(tx:Prisma.TransactionClient,
  const actorIsSubject=parent.subjectUserId===input.actorUserId
  if(teacherObserver){
   const config=await tx.cognitiveTestConfig.findUnique({where:{id:input.configId},select:{testType:true,engineVersion:true,scoringVersion:true,configVersion:true,config:true}})
-  if(!config || !reviewedOralIdentity(config) || !descriptor.success || descriptor.data.provider!=='COGNITIVE_CONFIG' || !descriptor.data.artifactHash || !parent.subjectUserId || actorIsSubject)
+  const examinerConfig = config && (reviewedOralIdentity(config)
+    || isCognitiveAbilitySchoolExaminerConfig({...config,configJson:config.config}))
+  if(!examinerConfig || !descriptor.success || descriptor.data.provider!=='COGNITIVE_CONFIG'
+    || !descriptor.data.artifactHash || !descriptor.data.selectedBinding || !parent.subjectUserId || actorIsSubject)
    privateToolFail('EDUCATION_COGNITIVE_START_CONTEXT_REQUIRED',403)
  }
  if((!policy&&!registered)||policy&&!teacherObserver&&!['STUDENT:SELF','TEACHER:SELF'].includes(policy.origin.variantKey)||!parent.assignmentRef

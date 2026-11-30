@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { SchoolParentReports, SchoolStudentReportConsent, SchoolStudentFeedback, SchoolDisclosureOfficers } from './SchoolReports'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { SchoolParentReports, SchoolStudentReportConsent, SchoolStudentFeedback, SchoolDisclosureOfficers, SchoolProfessionalReports } from './SchoolReports'
 import type { SchoolApi } from './SchoolRecovery'
 
 const CHILD_A='00000000-0000-4000-8000-000000000001'
@@ -87,6 +87,62 @@ describe('Huischool report privacy and lifecycle UI', () => {
     await waitFor(()=>expect(screen.queryByText('不得重现的旧私密内容')).not.toBeInTheDocument())
     expect(screen.queryByText('旧报告')).not.toBeInTheDocument()
   })
+  it('shows a cognitive parent entry only for the verified publication and reads the existing grant', async () => {
+    const base='/reports/parent/children/'+CHILD_A+'/reports'
+    const api=vi.fn(async(path:string)=>{
+      if(path==='/reports/parent/children')return {list:[{childId:CHILD_A,relationshipId:'link-a'}]}
+      if(path===base)return {list:[
+        {id:ARTIFACT,title:'获准认知反馈',mode:'EDUCATIONAL_SUMMARY',cognitiveAbilityProductId:'ENMR'},
+        {id:CHILD_B,title:'其他学习反馈',mode:'COMPLETION_ONLY'},
+      ]}
+      if(path===base+'/'+ARTIFACT+'/cognitive-ability')return {
+        audience:'PARENT',productId:'ENMR',referenceMode:'none',title:'获准认知反馈',
+        mode:'EDUCATIONAL_SUMMARY',summary:'分享描述性认知活动建议',blocks:[],
+      }
+      throw new Error('unexpected '+path)
+    })
+    render(<SchoolParentReports api={api as SchoolApi}/>)
+    fireEvent.click(await screen.findByRole('button',{name:'孩子 1 的获准反馈'}))
+    expect(within((await screen.findByRole('heading',{name:'其他学习反馈'})).closest('article')!)
+      .queryByRole('button',{name:'查看已授权认知任务反馈'})).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button',{name:'查看已授权认知任务反馈'}))
+    expect(await screen.findByText('分享描述性认知活动建议')).toBeInTheDocument()
+    expect(api).toHaveBeenLastCalledWith(base+'/'+ARTIFACT+'/cognitive-ability')
+  })
+
+  it('opens a discovered professional cognitive report and clears a pending response after changing schools', async () => {
+    const one='/reports/professional/organizations/'+CHILD_A
+    const two='/reports/professional/organizations/'+CHILD_B
+    const report={schemaVersion:1,audience:'professional',productId:'ENMR',referenceMode:'none',complete:true,
+      title:'矩阵推理专业报告',interpretation:'来自本次固定表单',
+      tasks:[{taskId:'R01',label:'选择式矩阵推理',state:'descriptive',numerator:1,denominator:2}]}
+    let resolveOld:(value:typeof report)=>void=()=>{}
+    let loads=0
+    const delayed=new Promise<typeof report>(resolve=>{resolveOld=resolve})
+    const api=vi.fn(async(path:string)=>{
+      if(path===one+'/artifacts')return {list:[],cognitiveAbility:{list:[{
+        executionId:ARTIFACT,subjectAlias:'林-AB12CD34EF56',completedAt:'2026-11-30T00:00:00.000Z',productId:'ENMR',
+      }]}}
+      if(path===two+'/artifacts')return {list:[],cognitiveAbility:{list:[]}}
+      if(path===one+'/executions/'+ARTIFACT+'/cognitive-ability')return ++loads===1?report:delayed
+      throw new Error('unexpected '+path)
+    })
+    const {rerender}=render(<SchoolProfessionalReports api={api as SchoolApi} organizationId={CHILD_A}/>)
+    const open=await screen.findByRole('button',{name:'查看已授权认知任务报告'})
+    expect(screen.getByRole('heading',{name:'学生编号：林-AB12CD34EF56'})).toBeInTheDocument()
+    fireEvent.click(open)
+    expect(await screen.findByText('来自本次固定表单')).toBeInTheDocument()
+    expect(api).toHaveBeenLastCalledWith(one+'/executions/'+ARTIFACT+'/cognitive-ability')
+    fireEvent.click(screen.getByRole('button',{name:'关闭当前报告'}))
+    fireEvent.click(open)
+    rerender(<SchoolProfessionalReports api={api as SchoolApi} organizationId={CHILD_B}/>)
+    expect(screen.queryByText('来自本次固定表单')).not.toBeInTheDocument()
+    expect(await screen.findByText('当前没有符合权限与科学发布条件的专业报告。')).toBeInTheDocument()
+    resolveOld(report)
+    await waitFor(()=>expect(screen.queryByText('来自本次固定表单')).not.toBeInTheDocument())
+    expect(screen.queryByRole('button',{name:'查看已授权认知任务报告'})).not.toBeInTheDocument()
+  })
+
   it('students cannot share a report merely because the parent link is active',async()=>{
     const api=vi.fn(async(path:string)=>{
       if(path==='/parent-links')return {list:[{id:'link-1',status:'ACTIVE'}]}

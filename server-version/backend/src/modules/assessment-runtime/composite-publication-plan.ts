@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto'
+import { projectCognitiveAbilityBindingMetadata, parseFrozenCognitiveAbilityBinding } from '../cognitive-ability/contract/freeze'
 import { BoundedArtifactCache } from './bounded-artifact-cache'
 import { canonicalHash, retainImmutableCanonicalValue } from './canonical'
 import { publicTemplateHash, publicTemplates, type PublicTemplateStore } from './public-templates'
@@ -208,6 +209,7 @@ export interface WholeV2TemplatePayload {
         profile: string
         config: unknown
         presentation?: unknown
+        cognitiveAbility?: ReturnType<typeof projectCognitiveAbilityBindingMetadata>
       }
   >
 }
@@ -378,6 +380,7 @@ export function projectWholeV2Template(plan: CompositePublicationPlanV1): WholeV
           definition: runnerSituationRuntimeDefinition(slot.definition),
         }
       }
+      const binding = parseFrozenCognitiveAbilityBinding(slot.sessionSnapshot.cognitiveAbilityBinding)
       return {
         slotKey: slot.slotKey,
         unitType: 'COGNITIVE',
@@ -393,7 +396,8 @@ export function projectWholeV2Template(plan: CompositePublicationPlanV1): WholeV
         protocolSignature: slot.sessionSnapshot.protocolSignature,
         protocol: slot.sessionSnapshot.protocol,
         profile: slot.profile,
-        config: cognitiveRunnerConfig(slot.sessionSnapshot.config),
+        config: binding ? {} : cognitiveRunnerConfig(slot.sessionSnapshot.config),
+        ...(binding ? { cognitiveAbility: projectCognitiveAbilityBindingMetadata(binding) } : {}),
         presentation: slot.sessionSnapshot.presentation ?? null,
       }
     }),

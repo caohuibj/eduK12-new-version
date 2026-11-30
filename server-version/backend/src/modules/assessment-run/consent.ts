@@ -1,3 +1,7 @@
+import {
+  cognitiveAbilityTeacherConsentPolicy, cognitiveAbilityTeacherConsentPurpose,
+  cognitiveAbilityTeacherConsentVersion, isCognitiveAbilityTeacherConsentResource,
+} from '../cognitive-ability/contract/teacher-consent'
 import { Prisma } from '@prisma/client'
 import { prisma } from '../../config/database'
 import { createAttemptConsent, acceptPendingAttemptConsent } from '../assessment-identity/identity'
@@ -18,7 +22,12 @@ export const createRunPendingConsent = async (tx: Tx, input: {
   subjectUserId: string; respondentUserId: string; respondentRole: string; createdByUserId: string; perspective?: string
   visibilityPolicyKey: string; resourceKind: string; resourceKey: string; resourceVersion: string
 }): Promise<string | null> => {
-  const scope = scopes[input.visibilityPolicyKey]
+  const abilityPilot = input.visibilityPolicyKey === cognitiveAbilityTeacherConsentPolicy
+  if (abilityPilot && (!isCognitiveAbilityTeacherConsentResource(input) || input.respondentRole !== 'TEACHER'
+    || input.perspective !== 'SELF_REPORT' || input.subjectUserId !== input.respondentUserId)) {
+    throw new RunStartAdmissionError('RUN_CONSENT_POLICY_UNSUPPORTED', 'Controlled cognitive pilot requires the exact Teacher SELF resource')
+  }
+  const scope = abilityPilot ? 'PRIVATE_RESPONDENT' : scopes[input.visibilityPolicyKey]
   if (!scope && input.perspective === 'SELF_REPORT' && input.subjectUserId === input.respondentUserId) return null
   if (!scope && input.respondentRole !== 'PARENT') return null
   if (!scope || !['PARENT', 'TEACHER'].includes(input.respondentRole)) {
@@ -28,8 +37,9 @@ export const createRunPendingConsent = async (tx: Tx, input: {
     subjectUserId: input.subjectUserId, respondentUserId: input.respondentUserId,
     respondentType: input.respondentRole === 'TEACHER' && input.subjectUserId === input.respondentUserId && input.perspective === 'SELF_REPORT'
       ? 'SELF' : input.respondentRole as 'PARENT' | 'TEACHER',
-    consentVersion: 'organization-run-observer-v1',
-    purpose: `organization_run:${input.resourceKind}:${input.resourceKey}:${input.resourceVersion}`,
+    consentVersion: abilityPilot ? cognitiveAbilityTeacherConsentVersion : 'organization-run-observer-v1',
+    purpose: abilityPilot ? cognitiveAbilityTeacherConsentPurpose(input)
+      : `organization_run:${input.resourceKind}:${input.resourceKey}:${input.resourceVersion}`,
     visibilityScope: scope, shareTargets: scope === 'PRIVATE_RESPONDENT' ? [] : [input.createdByUserId],
     pending: true, acceptedAt: null,
   })

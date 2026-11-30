@@ -1,0 +1,113 @@
+.memory-speed {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.memory-speed button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.memory-speed button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.memory-speed__controls {
+  display: grid;
+  min-width: 0;
+  gap: .75rem;
+  border: 0;
+  padding: 0;
+}
+
+.memory-speed__controls textarea {
+  display: block;
+  width: 100%;
+  min-height: 5rem;
+}
+
+.memory-speed__pair,
+.memory-speed__options,
+.memory-speed__response {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.memory-speed__response {
+  margin: 0;
+  padding: 0;
+  min-height: 1.8rem;
+  list-style-position: inside;
+}
+
+.memory-speed__image {
+  display: inline-block;
+  width: 3rem;
+  height: 3rem;
+  max-width: 100%;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.memory-speed__text,
+.memory-speed__cue {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+}
+
+.memory-speed__search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+}
+
+.memory-speed__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--memory-speed-columns, 3), minmax(44px, 1fr));
+  width: fit-content;
+  max-width: 100%;
+  overflow: auto;
+  gap: .25rem;
+}
+
+.memory-speed__cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 44px;
+  border: 1px solid currentColor;
+}
+
+.memory-speed__cell[data-stimulus='target']::after,
+.memory-speed__cell[data-stimulus='distractor']::after {
+  content: '';
+  width: 55%;
+  height: 55%;
+  border: 2px solid currentColor;
+}
+
+.memory-speed__cell[data-stimulus='target']::after {
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.memory-speed__cell[aria-pressed='true'] {
+  outline: 3px solid currentColor;
+  outline-offset: -4px;
+  font-weight: bold;
+}
+
+.memory-speed__visual-pause {
+  width: 3rem;
+  height: 3rem;
+}
+
+.memory-speed__visual-pause[data-pause='mask'] {
+  background-color: #fff;
+  background-image: conic-gradient(#202124 25%, #fff 0 50%, #202124 0 75%, #fff 0);
+  background-size: .5rem .5rem;
+}

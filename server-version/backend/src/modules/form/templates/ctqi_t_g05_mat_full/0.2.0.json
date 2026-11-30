@@ -1,0 +1,1896 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "ctqi_t_g05_mat_full",
+  "version": "0.2.0",
+  "title": "课堂评教 · 5年级 · 数学 · 教师自评 · 48题候选卷 · 候选试用",
+  "definition": {
+    "schemaVersion": 2,
+    "pages": [
+      {
+        "pageKey": "g1",
+        "title": "内容与理解",
+        "questions": [
+          {
+            "itemKey": "t-i11-a",
+            "type": "SINGLE",
+            "prompt": "我用学生熟悉的话说明了这节课要学会什么。\n回忆提示：区分本课要学会的本领与要完成的活动。回想目标在何时、用什么例子告诉了学生。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i11-b",
+            "type": "SINGLE",
+            "prompt": "我让学生在主要活动中练习本课目标要求的内容。\n回忆提示：读写、操作或讨论服务于主要学习目标。回想目标在何时、用什么例子告诉了学生。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i11-c",
+            "type": "SINGLE",
+            "prompt": "学生开始任务前，我说明了怎样算做得好。\n回忆提示：说明关键质量要求，避免只说字数或数量。回想目标在何时、用什么例子告诉了学生。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i12-a",
+            "type": "SINGLE",
+            "prompt": "我对照课程材料或学科资料，核对了课堂上讲解的关键概念或示范的要点。\n回忆提示：核对本课的规则或演示，指出需要保留的一项条件。回想当时实际使用的例子或解释。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i12-b",
+            "type": "SINGLE",
+            "prompt": "我指出了本课新内容与已学内容之间的联系。\n回忆提示：展示新内容与已有概念、方法之间的关系。回想当时实际使用的例子或解释。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "sub-mat-t-i12-c",
+            "type": "SINGLE",
+            "prompt": "我用符合和不符合条件的例子，说明一个数学概念的关键特征。\n回忆提示：联系表示与关键概念特征。回想当时实际使用的例子或解释。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "sub-mat-t-i13-a",
+            "type": "SINGLE",
+            "prompt": "我说明了两种数学表示中哪些部分相互对应，例如图中的等份和算式中的数。\n回忆提示：图式、语言与运算关系对应。回想学生在哪一步需要帮助，自己当时怎样示范或提示。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i13-b",
+            "type": "SINGLE",
+            "prompt": "示范做法时，我说出了为什么这样做。\n回忆提示：示范如何选择步骤或检查结果。回想学生在哪一步需要帮助，自己当时怎样示范或提示。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i13-c",
+            "type": "SINGLE",
+            "prompt": "学生已经能自己完成某一步时，我减少了这一步的提示。\n回忆提示：逐步撤去范例、步骤表或提示。回想学生在哪一步需要帮助，自己当时怎样示范或提示。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i14-a",
+            "type": "SINGLE",
+            "prompt": "我请学生先不看现成答案，试着回忆学过的内容。\n回忆提示：从记忆中提取要点、方法或关键步骤。回想给学生的巩固或运用任务，核对学生需要自己做哪一步。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "sub-mat-t-i14-b",
+            "type": "SINGLE",
+            "prompt": "我改变问题的一个条件，让学生判断原来的方法是否还适用。\n回忆提示：比较条件变化与方法适用性。回想给学生的巩固或运用任务，核对学生需要自己做哪一步。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i14-c",
+            "type": "SINGLE",
+            "prompt": "我让学生在新的情境中运用学过的方法。\n回忆提示：把知识或方法用于有变化的任务。回想给学生的巩固或运用任务，核对学生需要自己做哪一步。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          }
+        ],
+        "description": "回顾本班这门课最近五节实际授课。按适用时自己实际采用该做法的频率作答。可以参照课堂记录。"
+      },
+      {
+        "pageKey": "g2",
+        "title": "思维发展",
+        "questions": [
+          {
+            "itemKey": "t-i21-a",
+            "type": "SINGLE",
+            "prompt": "我布置的问题要求学生用自己的话解释原因。\n回忆提示：依据内容说明原因或联系。回想任务中哪些判断交给了学生。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "sub-mat-t-i21-b",
+            "type": "SINGLE",
+            "prompt": "我给出数学问题，让学生自己寻找其中的关系或尝试解法。\n回忆提示：在多个条件中辨别关键关系。回想任务中哪些判断交给了学生。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i21-c",
+            "type": "SINGLE",
+            "prompt": "我要求学生用证据或例子检验一个想法是否成立。\n回忆提示：用证据比较想法与实际情况。回想任务中哪些判断交给了学生。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i22-a",
+            "type": "SINGLE",
+            "prompt": "我请学生说明自己答案或做法的依据。\n回忆提示：把答案与材料、过程或例子相连。回想学生在交流中用哪种方式说清了自己的想法。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "sub-mat-t-i22-b",
+            "type": "SINGLE",
+            "prompt": "我请学生用数学理由说明两种解法的相同点或不同点。\n回忆提示：比较策略的依据而非只比快。回想学生在交流中用哪种方式说清了自己的想法。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i22-c",
+            "type": "SINGLE",
+            "prompt": "我请学生概括刚才学到的重要关系或方法。\n回忆提示：概括规律、联系或方法，并举例。回想学生在交流中用哪种方式说清了自己的想法。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "pageKey": "g3",
+        "title": "评价与反馈",
+        "questions": [
+          {
+            "itemKey": "t-i31-a",
+            "type": "SINGLE",
+            "prompt": "需要了解全班学得怎样时，我用了让每个学生都能作出回应的方式。\n回忆提示：采用小纸条、展示板、练习或其他全员回应。回想用哪些回答、动作或作品判断当前困难。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "sub-mat-t-i31-b",
+            "type": "SINGLE",
+            "prompt": "我请学生说明一个解题步骤，以了解他们在哪个概念或推理环节遇到了困难。\n回忆提示：辨别表示、关系与策略困难。回想用哪些回答、动作或作品判断当前困难。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i31-c",
+            "type": "SINGLE",
+            "prompt": "看学生的作品或表现时，我对照本课任务的要求作了判断。\n回忆提示：依据关键标准辨认达到要求与尚需改进处。回想用哪些回答、动作或作品判断当前困难。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i32-a",
+            "type": "SINGLE",
+            "prompt": "给学生反馈时，我指出了下一步可以怎样改。\n回忆提示：指出下一步修改的部位或方法。回想一条学习证据，以及之后实际给出的反馈或调整。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i32-b",
+            "type": "SINGLE",
+            "prompt": "给出反馈后，我留出时间让学生修改或再试一次。\n回忆提示：依据反馈修订作品或解释。回想一条学习证据，以及之后实际给出的反馈或调整。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i32-c",
+            "type": "SINGLE",
+            "prompt": "学生的回答或作品显示原安排不合适时，我调整了接下来的教学。\n回忆提示：根据作品或回答调整讲解、练习或分组。回想一条学习证据，以及之后实际给出的反馈或调整。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "pageKey": "g4",
+        "title": "课堂组织",
+        "questions": [
+          {
+            "itemKey": "t-i41-a",
+            "type": "SINGLE",
+            "prompt": "组织活动时，我按学生熟悉或当场说明的规则安排大家参与。\n回忆提示：学生可按常规开展活动并获得帮助。回想规则或处置发生后，学生怎样继续参与任务。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i41-b",
+            "type": "SINGLE",
+            "prompt": "活动开始后，我留意哪些学生还没有开始做任务。\n回忆提示：巡视或取样了解活动是否实际进行。回想规则或处置发生后，学生怎样继续参与任务。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i41-c",
+            "type": "SINGLE",
+            "prompt": "学习受到干扰时，我引导学生回到刚才的任务。\n回忆提示：以适度回应让学生回到学习。回想规则或处置发生后，学生怎样继续参与任务。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i42-a",
+            "type": "SINGLE",
+            "prompt": "转换活动时，我提前准备了下一项活动要用的材料或指令。\n回忆提示：资源和任务衔接避免重复排队或无事等待。回想哪个环节用了多少时间，当时学生正在做什么。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i42-b",
+            "type": "SINGLE",
+            "prompt": "我给学生留出了独立思考或动手练习的时间。\n回忆提示：关键读写、思考或练习有充分实际时间。回想哪个环节用了多少时间，当时学生正在做什么。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i42-c",
+            "type": "SINGLE",
+            "prompt": "决定什么时候进入下一环节前，我看了学生当前的学习进展。\n回忆提示：活动推进回应可见进展，避免普遍催赶。回想哪个环节用了多少时间，当时学生正在做什么。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "pageKey": "g5",
+        "title": "关系支持",
+        "questions": [
+          {
+            "itemKey": "t-i51-a",
+            "type": "SINGLE",
+            "prompt": "学生提出想法时，我就他们具体说到的内容作了回应。\n回忆提示：认真处理学生表达，不以嘲讽代替回应。回想自己怎样回应具体的发言、困惑或错误。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i51-b",
+            "type": "SINGLE",
+            "prompt": "我明确告诉学生，可以提出疑问或不同的看法。\n回忆提示：提供不被取笑的提问和求助途径。回想自己怎样回应具体的发言、困惑或错误。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i51-c",
+            "type": "SINGLE",
+            "prompt": "学生出错时，我针对出错的那一步作了回应。\n回忆提示：把错误视为可改进内容，保留学生参与。回想自己怎样回应具体的发言、困惑或错误。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i52-a",
+            "type": "SINGLE",
+            "prompt": "我结合学生刚才的一次尝试，指出他们接下来有可能做到什么。\n回忆提示：把具体策略、尝试与可继续进步相连。回想当时所说或所做的一件具体事情。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i52-b",
+            "type": "SINGLE",
+            "prompt": "学生因学习困难表现出灰心时，我回应了他们当时的感受。\n回忆提示：允许合理缓冲，再支持重新尝试。回想当时所说或所做的一件具体事情。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i52-c",
+            "type": "SINGLE",
+            "prompt": "我用具体的例子说明了所学内容有什么用处或有什么值得探究的地方。\n回忆提示：说明所学与生活、文化或后续学习的真实联系。回想当时所说或所做的一件具体事情。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "pageKey": "g6",
+        "title": "主动学习",
+        "questions": [
+          {
+            "itemKey": "t-i61-a",
+            "type": "SINGLE",
+            "prompt": "布置活动时，我给每位学生都安排了参与任务的机会。\n回忆提示：读写、操作或表达机会不只给少数学生。回想任务怎样分配，各人能以哪些方式参与。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i61-b",
+            "type": "SINGLE",
+            "prompt": "我让学生在活动中承担与本课目标有关的具体任务。\n回忆提示：读写、讨论或操作实际推进目标学习。回想任务怎样分配，各人能以哪些方式参与。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i61-c",
+            "type": "SINGLE",
+            "prompt": "合作时，我安排学生向同伴解释自己的做法或帮助同伴完成其中一步。\n回忆提示：分工之外有解释、倾听或相互检查。回想任务怎样分配，各人能以哪些方式参与。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i62-a",
+            "type": "SINGLE",
+            "prompt": "我让学生在能够达到同一学习目标的做法中作选择。\n回忆提示：可选择适合的方法、材料或作品形式。回想交给学生自己决定、计划或检查的是哪一步。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i62-b",
+            "type": "SINGLE",
+            "prompt": "开始任务前，我请学生先想好自己要用什么方法。\n回忆提示：在支持下确定完成任务的步骤。回想交给学生自己决定、计划或检查的是哪一步。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i62-c",
+            "type": "SINGLE",
+            "prompt": "我请学生对照任务要求，检查自己已经学会了哪些内容。\n回忆提示：依据标准指出已做到和待改进处。回想交给学生自己决定、计划或检查的是哪一步。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "pageKey": "g7",
+        "title": "适应与公平",
+        "questions": [
+          {
+            "itemKey": "t-i71-a",
+            "type": "SINGLE",
+            "prompt": "确定任务难度时，我参考了学生先前的回答、作品或实际表现。\n回忆提示：难度与已掌握内容和可用支架相称。回想先看到了什么学习表现，再决定怎样支持或调整。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i71-b",
+            "type": "SINGLE",
+            "prompt": "学生卡在某一步时，我针对那一步给了提示或帮助。\n回忆提示：针对需要调整支架而不直接代做。回想先看到了什么学习表现，再决定怎样支持或调整。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i71-c",
+            "type": "SINGLE",
+            "prompt": "对已达到基本要求的学生，我安排了需要进一步思考或尝试的任务。\n回忆提示：拓展增加有意义的条件、方法或情境变化。回想先看到了什么学习表现，再决定怎样支持或调整。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i72-a",
+            "type": "SINGLE",
+            "prompt": "课堂活动需要特定材料、设备或信息时，我为学生安排了获取或使用的途径。\n回忆提示：资源不以私人设备或付费能力作为参与前提。回想这次遇到了哪种参与障碍，以及自己怎样安排。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i72-b",
+            "type": "SINGLE",
+            "prompt": "当原有表达方式妨碍学生展示所学时，我提供了符合任务目标的另一种表达方式。\n回忆提示：选择能呈现所学且减少无关表达负担的方式。回想这次遇到了哪种参与障碍，以及自己怎样安排。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          },
+          {
+            "itemKey": "t-i72-c",
+            "type": "SINGLE",
+            "prompt": "分配发言、操作或使用设备的机会时，我按照事先说明的规则或学生当时的需要作了安排。\n回忆提示：分配程序清楚，必要时照顾合理需要。回想这次遇到了哪种参与障碍，以及自己怎样安排。",
+            "required": false,
+            "options": [
+              {
+                "optionKey": "v1",
+                "label": "从未"
+              },
+              {
+                "optionKey": "v2",
+                "label": "有时"
+              },
+              {
+                "optionKey": "v3",
+                "label": "经常"
+              },
+              {
+                "optionKey": "v4",
+                "label": "每次或几乎每次"
+              },
+              {
+                "optionKey": "u",
+                "label": "记不清或无法判断"
+              },
+              {
+                "optionKey": "na",
+                "label": "没有适用情境"
+              }
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "pageKey": "notes",
+        "title": "课堂记录（选填）",
+        "questions": [
+          {
+            "itemKey": "evidence_note",
+            "type": "LONG_TEXT",
+            "required": false,
+            "maxLength": 1200,
+            "options": [],
+            "rows": [],
+            "prompt": "请选择上面的一项做法，写下当时的任务和你实际做了什么。请省略师生姓名。"
+          }
+        ]
+      }
+    ]
+  },
+  "dataCeiling": {
+    "schemaVersion": 1,
+    "policyVersion": "0.2.0",
+    "audiences": {},
+    "unknownAudience": "DENY"
+  },
+  "statement": "课堂教学改进试用题本。各题按作答分布解释，未经实测校准。",
+  "classificationTags": [],
+  "reference": {
+    "bankVersion": "CTQI-IB-v0.2-20261130",
+    "frameworkVersion": "CTQI-7D16-v0.2",
+    "grade": 5,
+    "band": "B3",
+    "subject": "MAT",
+    "block": "full",
+    "role": "T",
+    "itemCount": 48,
+    "candidatePoolItemIds": [
+      "T-I11-A",
+      "T-I11-B",
+      "T-I11-C",
+      "T-I12-A",
+      "T-I12-B",
+      "SUB-MAT-T-I12-C",
+      "SUB-MAT-T-I13-A",
+      "T-I13-B",
+      "T-I13-C",
+      "T-I14-A",
+      "SUB-MAT-T-I14-B",
+      "T-I14-C",
+      "T-I21-A",
+      "SUB-MAT-T-I21-B",
+      "T-I21-C",
+      "T-I22-A",
+      "SUB-MAT-T-I22-B",
+      "T-I22-C",
+      "T-I31-A",
+      "SUB-MAT-T-I31-B",
+      "T-I31-C",
+      "T-I32-A",
+      "T-I32-B",
+      "T-I32-C",
+      "T-I41-A",
+      "T-I41-B",
+      "T-I41-C",
+      "T-I42-A",
+      "T-I42-B",
+      "T-I42-C",
+      "T-I51-A",
+      "T-I51-B",
+      "T-I51-C",
+      "T-I52-A",
+      "T-I52-B",
+      "T-I52-C",
+      "T-I61-A",
+      "T-I61-B",
+      "T-I61-C",
+      "T-I62-A",
+      "T-I62-B",
+      "T-I62-C",
+      "T-I71-A",
+      "T-I71-B",
+      "T-I71-C",
+      "T-I72-A",
+      "T-I72-B",
+      "T-I72-C"
+    ],
+    "presentedItemIds": [
+      "T-I11-A",
+      "T-I11-B",
+      "T-I11-C",
+      "T-I12-A",
+      "T-I12-B",
+      "SUB-MAT-T-I12-C",
+      "SUB-MAT-T-I13-A",
+      "T-I13-B",
+      "T-I13-C",
+      "T-I14-A",
+      "SUB-MAT-T-I14-B",
+      "T-I14-C",
+      "T-I21-A",
+      "SUB-MAT-T-I21-B",
+      "T-I21-C",
+      "T-I22-A",
+      "SUB-MAT-T-I22-B",
+      "T-I22-C",
+      "T-I31-A",
+      "SUB-MAT-T-I31-B",
+      "T-I31-C",
+      "T-I32-A",
+      "T-I32-B",
+      "T-I32-C",
+      "T-I41-A",
+      "T-I41-B",
+      "T-I41-C",
+      "T-I42-A",
+      "T-I42-B",
+      "T-I42-C",
+      "T-I51-A",
+      "T-I51-B",
+      "T-I51-C",
+      "T-I52-A",
+      "T-I52-B",
+      "T-I52-C",
+      "T-I61-A",
+      "T-I61-B",
+      "T-I61-C",
+      "T-I62-A",
+      "T-I62-B",
+      "T-I62-C",
+      "T-I71-A",
+      "T-I71-B",
+      "T-I71-C",
+      "T-I72-A",
+      "T-I72-B",
+      "T-I72-C"
+    ],
+    "gradeAdministration": "检查概念、理由、修改等词是否与学生经验一致",
+    "courseContext": "可用平板或纸笔；记录模式",
+    "intendedUse": "外审与认知预试候选；按实际开课启用。各角色按题描述，不计算教学质量总分。",
+    "language": "zh-CN",
+    "teachingEvaluationRole": "SELF",
+    "educationApplicability": {
+      "schemaVersion": 1,
+      "administrations": [
+        {
+          "population": "TEACHER",
+          "responseMode": "SELF"
+        }
+      ]
+    }
+  },
+  "representativeCase": {
+    "synthetic": true,
+    "answers": {
+      "t-i11-a": "v1",
+      "t-i11-b": "v2",
+      "t-i11-c": "v3",
+      "t-i12-a": "v4",
+      "t-i12-b": "u",
+      "sub-mat-t-i12-c": "na",
+      "sub-mat-t-i13-a": "v1",
+      "t-i13-b": "v2",
+      "t-i13-c": "v3",
+      "t-i14-a": "v4",
+      "sub-mat-t-i14-b": "u",
+      "t-i14-c": "na",
+      "t-i21-a": "v1",
+      "sub-mat-t-i21-b": "v2",
+      "t-i21-c": "v3",
+      "t-i22-a": "v4",
+      "sub-mat-t-i22-b": "u",
+      "t-i22-c": "na",
+      "t-i31-a": "v1",
+      "sub-mat-t-i31-b": "v2",
+      "t-i31-c": "v3",
+      "t-i32-a": "v4",
+      "t-i32-b": "u",
+      "t-i32-c": "na",
+      "t-i41-a": "v1",
+      "t-i41-b": "v2",
+      "t-i41-c": "v3",
+      "t-i42-a": "v4",
+      "t-i42-b": "u",
+      "t-i42-c": "na",
+      "t-i51-a": "v1",
+      "t-i51-b": "v2",
+      "t-i51-c": "v3",
+      "t-i52-a": "v4",
+      "t-i52-b": "u",
+      "t-i52-c": "na",
+      "t-i61-a": "v1",
+      "t-i61-b": "v2",
+      "t-i61-c": "v3",
+      "t-i62-a": "v4",
+      "t-i62-b": "u",
+      "t-i62-c": "na",
+      "t-i71-a": "v1",
+      "t-i71-b": "v2",
+      "t-i71-c": "v3",
+      "t-i72-a": "v4",
+      "t-i72-b": "u",
+      "t-i72-c": "na"
+    },
+    "expected": {
+      "rawAnswers": {
+        "t-i11-a": "v1",
+        "t-i11-b": "v2",
+        "t-i11-c": "v3",
+        "t-i12-a": "v4",
+        "t-i12-b": "u",
+        "sub-mat-t-i12-c": "na",
+        "sub-mat-t-i13-a": "v1",
+        "t-i13-b": "v2",
+        "t-i13-c": "v3",
+        "t-i14-a": "v4",
+        "sub-mat-t-i14-b": "u",
+        "t-i14-c": "na",
+        "t-i21-a": "v1",
+        "sub-mat-t-i21-b": "v2",
+        "t-i21-c": "v3",
+        "t-i22-a": "v4",
+        "sub-mat-t-i22-b": "u",
+        "t-i22-c": "na",
+        "t-i31-a": "v1",
+        "sub-mat-t-i31-b": "v2",
+        "t-i31-c": "v3",
+        "t-i32-a": "v4",
+        "t-i32-b": "u",
+        "t-i32-c": "na",
+        "t-i41-a": "v1",
+        "t-i41-b": "v2",
+        "t-i41-c": "v3",
+        "t-i42-a": "v4",
+        "t-i42-b": "u",
+        "t-i42-c": "na",
+        "t-i51-a": "v1",
+        "t-i51-b": "v2",
+        "t-i51-c": "v3",
+        "t-i52-a": "v4",
+        "t-i52-b": "u",
+        "t-i52-c": "na",
+        "t-i61-a": "v1",
+        "t-i61-b": "v2",
+        "t-i61-c": "v3",
+        "t-i62-a": "v4",
+        "t-i62-b": "u",
+        "t-i62-c": "na",
+        "t-i71-a": "v1",
+        "t-i71-b": "v2",
+        "t-i71-c": "v3",
+        "t-i72-a": "v4",
+        "t-i72-b": "u",
+        "t-i72-c": "na"
+      },
+      "missing": [
+        {
+          "itemKey": "evidence_note",
+          "reason": "SHOWN_MISSING"
+        }
+      ]
+    }
+  }
+}

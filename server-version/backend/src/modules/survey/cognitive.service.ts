@@ -15,6 +15,13 @@ import { prepareAuthoritativeScorerContext,runPreparedAuthoritativeScorer } from
 import type { PatterncompareConfig } from '../cognitive/schemas/patterncompare.config'
 import { createUnifiedCognitiveRawSubmissionPayload } from '../cognitive/unified-raw-submission'
 import { getAssessmentOperationalHold } from '../assessment-governance/operational-hold'
+import { createTrialEnvelope } from '../cognitive/v2/trial-envelope'
+import { matrixStepCommandSchema } from '../cognitive-ability/runtime/matrix-checkpoint'
+import { loadControlledMatrixMaterial } from '../cognitive-ability/runtime/matrix-material'
+import { readCognitiveAbilitySurveyGrant } from '../cognitive-ability/runtime/entry-admission-grants'
+import { assertSurveyControlledMatrixScope, includesSurveyControlledMatrix, readSurveyControlledMatrixBinding, requiresSurveyControlledCognitiveTransport } from './cognitive-matrix-control.definition'
+import { advanceSurveyCognitiveAbilityMatrixCheckpoint, clearSurveyCognitiveAbilityMatrixCheckpoint } from './cognitive-ability-matrix-checkpoint'
+import { buildSurveyMatrixResearchLedger, readSurveyMatrixResearchRights } from './cognitive-matrix-research'
 import { verifiedSurveyAttempt } from './admission.service'
 import { lockSurveyTaskAccess } from './task-authority'
 import { ensureSurveyFlowAssignment } from './flow.assignment'
@@ -34,8 +41,8 @@ const assertDevice=(input:unknown):AdministrationProvenanceV1=>{
     cognitiveFail(400,'本试点只支持桌面或笔记本电脑键盘作答')
   return value
 }
-const lockAccess=(tx:Tx,proof:SurveyCognitiveProof,known:Known,allowCompleted=false)=>
-  lockSurveyTaskAccess(tx,proof,known,{kind:'COGNITIVE',allowCompleted,fail:cognitiveFail})
+const lockAccess=(tx:Tx,proof:SurveyCognitiveProof,known:Known,allowCompleted=false,requireLatestConsent=false)=>
+  lockSurveyTaskAccess(tx,proof,known,{kind:'COGNITIVE',allowCompleted,requireLatestConsent,fail:cognitiveFail})
 
 function assertNativeAdmission(snapshot:ResearchFrozenPublication,slotKey:string,session:SurveyCognitiveSession,startedAt:Date){
   if(!snapshot.governedPackages?.some(requiresSurveyNativeAdmission))return
@@ -67,6 +74,7 @@ async function sessionView(tx:Tx,known:Known,slotKey:string,
   session:SurveyCognitiveSession&{result:SurveyCognitiveReceipt|null},frozen:FrozenSurveyCognitive){
   const result=session.result
   const snapshot=frozen.sessionSnapshot
+  const controlledMatrix=Boolean(frozen.schemaVersion===2&&frozen.controlledMatrixScope)
   const lockedPriorAnswers=await readSurveyCognitiveLockedAnswers(tx,{projectId:known.projectId,waveId:known.waveId,
     attemptId:known.attemptId,publicationId:known.publicationId})
   return {sessionId:session.id,assignmentId:null,testType:snapshot.testType,attemptNo:session.epoch,
@@ -75,7 +83,8 @@ async function sessionView(tx:Tx,known:Known,slotKey:string,
     interrupted:session.status==='INTERRUPTED',restartAvailable:session.status==='INTERRUPTED'&&session.epoch===1,
     configVersion:snapshot.configVersion,engineVersion:snapshot.engineVersion,scoringVersion:snapshot.scoringVersion,
     protocolSignature:snapshot.protocolSignature,protocol:snapshot.protocol,presentation:snapshot.presentation,
-    config:snapshot.config,randomSeed:decryptUnifiedRuntimePayload<string>(session.randomSeedCipher),
+    config:controlledMatrix?{}:snapshot.config,randomSeed:controlledMatrix?'':decryptUnifiedRuntimePayload<string>(session.randomSeedCipher),
+    ...(controlledMatrix?{controlledMatrix:true as const}:{}),
     profile:frozen.schemaVersion===2?frozen.artifact.identity.profile:null,feedbackDeferred:true,freshAdmission:false,lockedPriorAnswers,nextTrialIndex:0,finishedAt:session.finishedAt,result:null,
     resultReference:result?surveyCognitiveResultReference(result):null,
     surveyBinding:{projectId:known.projectId,waveId:known.waveId,attemptId:known.attemptId,slotKey,
@@ -86,7 +95,7 @@ export async function startSurveyCognitive(proof:SurveyCognitiveProof,slotKey:st
   const known=await verifiedSurveyAttempt(proof)
   const provenance=assertDevice(input.administrationProvenance)
   return prisma.$transaction(async tx=>{
-    const {attempt,snapshot}=await lockAccess(tx,proof,known)
+    const {attempt,snapshot}=await lockAccess(tx,proof,known,false,includesSurveyControlledMatrix(known.compiledSnapshot.units,slotKey))
     const frozen=frozenUnit(snapshot,slotKey)
     const existing=await latest(tx,known,slotKey)
     if(existing){assertNativeAdmission(snapshot,slotKey,existing,attempt.startedAt);return sessionView(tx,known,slotKey,existing,frozen)}
@@ -95,6 +104,24 @@ export async function startSurveyCognitive(proof:SurveyCognitiveProof,slotKey:st
     const assignment=snapshot.flow?await ensureSurveyFlowAssignment(tx,{...scope(known,slotKey),participantId:known.participantId,
       researchCode:proof.researchCode,accessCredential:proof.accessCredential,snapshot}):null
     const locked=await freezeSurveyTaskPrefix(tx,known,snapshot,slotKey,input.priorAnswers,assignment,attempt.startedAt)
+    if(requiresSurveyControlledCognitiveTransport(frozen.sessionSnapshot.testType)){
+      if(frozen.schemaVersion!==2||!frozen.controlledMatrixScope)cognitiveFail(409,'此受控认知任务尚无获准研究版本')
+      const controlled=frozen as Extract<FrozenSurveyCognitive,{schemaVersion:2}>
+      const review=controlled.controlledMatrixScope!
+      const unit=snapshot.units.find(unit=>unit.kind==='COGNITIVE'&&unit.instrumentKey===slotKey)
+      try{
+        readSurveyControlledMatrixBinding(controlled.sessionSnapshot,controlled.artifact)
+        if(!unit)throw Error('CONTROLLED_SLOT_MISSING')
+        const { assertSurveyMatrixReviewCurrent } = await import('./cognitive-matrix-release')
+        await assertSurveyMatrixReviewCurrent({projectId:known.projectId,waveId:known.waveId,draftId:unit.draftId,reviewedReleaseHash:review.reviewedReleaseHash,now:new Date()})
+        if(!unit.sourceProvenance)throw Error('CONTROLLED_GRANT_MISSING')
+        const grant=await readCognitiveAbilitySurveyGrant(tx,{projectId:known.projectId,sourceProvenance:unit.sourceProvenance,
+          collection:{waveId:known.waveId,publicationId:known.publicationId}})
+        if(grant.selectedBinding.bindingHash!==review.grantHash)throw Error('GRANT_MISMATCH')
+        await assertSurveyControlledMatrixScope({scope:review,projectId:known.projectId,waveId:known.waveId,
+          consentVersion:attempt.wave.consentVersion,locked,snapshot})
+      }catch{cognitiveFail(403,'受控矩阵未通过本波次版本、成年分组或研究同意检查')}
+    }
     const now=new Date()
     const session=await tx.surveyCognitiveSession.create({data:{id:randomUUID(),...scope(known,slotKey),epoch:1,
       measurementDigest:frozen.measurementDigest,status:'IN_PROGRESS',
@@ -109,7 +136,7 @@ export async function startSurveyCognitive(proof:SurveyCognitiveProof,slotKey:st
 export async function readSurveyCognitive(proof:SurveyCognitiveProof,slotKey:string,sessionId:string){
   const known=await verifiedSurveyAttempt(proof)
   return prisma.$transaction(async tx=>{
-    const {attempt,snapshot}=await lockAccess(tx,proof,known,true)
+    const {attempt,snapshot}=await lockAccess(tx,proof,known,true,includesSurveyControlledMatrix(known.compiledSnapshot.units,slotKey))
     const frozen=frozenUnit(snapshot,slotKey),current=await boundSession(tx,known,slotKey,sessionId)
     assertNativeAdmission(snapshot,slotKey,current,attempt.startedAt)
     if(current.measurementDigest!==frozen.measurementDigest)cognitiveFail(409,'认知会话测量身份不匹配')
@@ -121,7 +148,7 @@ export async function interruptSurveyCognitive(proof:SurveyCognitiveProof,slotKe
   return prisma.$transaction(async tx=>{
     const {snapshot}=await lockAccess(tx,proof,known)
     const frozen=frozenUnit(snapshot,slotKey),current=await boundSession(tx,known,slotKey,sessionId,epoch)
-    if(current.status==='COMPLETED')return sessionView(tx,known,slotKey,current,frozen)
+    if(current.status==='COMPLETED'||(frozen.schemaVersion===2&&frozen.controlledMatrixScope))return sessionView(tx,known,slotKey,current,frozen)
     if(current.status!=='IN_PROGRESS'&&current.status!=='INTERRUPTED')cognitiveFail(409,'当前认知任务不能标记中断')
     if(current.status==='IN_PROGRESS'){
       await tx.surveyCognitiveSession.update({where:{id:current.id},data:{status:'INTERRUPTED',interruptedAt:new Date()}})
@@ -135,6 +162,7 @@ export async function restartSurveyCognitive(proof:SurveyCognitiveProof,slotKey:
   return prisma.$transaction(async tx=>{
     const {attempt,snapshot}=await lockAccess(tx,proof,known)
     const frozen=frozenUnit(snapshot,slotKey)
+    if(frozen.schemaVersion===2&&frozen.controlledMatrixScope)cognitiveFail(409,'受控矩阵按原冻结作答进度恢复')
     const replacement=await latest(tx,known,slotKey)
     if(replacement)assertNativeAdmission(snapshot,slotKey,replacement,attempt.startedAt)
     if(epoch===1&&replacement?.epoch===2){
@@ -162,7 +190,10 @@ export async function submitSurveyCognitiveFinal(proof:SurveyCognitiveProof,slot
   const submissionId=validateSubmissionId(input.submissionId)
   const known=await verifiedSurveyAttempt(proof)
   const frozen=frozenUnit(known.compiledSnapshot,slotKey)
-  const definition=surveyCognitiveTaskDefinition(frozen),snapshot=frozen.sessionSnapshot
+  const snapshot=frozen.sessionSnapshot
+  if(snapshot.cognitiveAbilityBinding||requiresSurveyControlledCognitiveTransport(snapshot.testType))
+    cognitiveFail(409,'当前认知任务只接受服务端受控作答记录')
+  const definition=surveyCognitiveTaskDefinition(frozen)
   if(input.definitionHash!==snapshot.configHash||(input.contextSnapshotHash??null)!==null)
     cognitiveFail(409,'认知提交配置身份不匹配')
   const provenance=assertDevice(input.administrationProvenance)
@@ -203,31 +234,99 @@ export async function submitSurveyCognitiveFinal(proof:SurveyCognitiveProof,slot
       const earliestFinishMs=durationSec*1000-isiMs-validRtFloorMs
       if(Date.now()-current.startedAt.getTime()<earliestFinishMs)cognitiveFail(400,'图形比较计时尚未结束')
     }
-    let scored
-    try{scored=runPreparedAuthoritativeScorer(prepareAuthoritativeScorerContext({definition,session:snapshot,
-      config:definition.configSchema.parse(snapshot.config),trials,
-      randomSeed:decryptUnifiedRuntimePayload<string>(current.randomSeedCipher)}))}
-    catch{ return cognitiveFail(400,'认知试次缺失、重复、顺序或刺激序列与冻结任务不一致') }
-    const completedAt=new Date(),rawHash=canonicalHash(raw)
-    const reportSnapshot=frozen.schemaVersion===2?buildSurveyCognitiveReportSnapshot(frozen,scored,completedAt,trials):undefined
-    const result:SurveyCognitiveStoredResult={schemaVersion:1,sessionId:current.id,...scope(known,slotKey),
-      epoch:current.epoch,measurementDigest:frozen.measurementDigest,configHash:snapshot.configHash,
-      protocolSignature:snapshot.protocolSignature,testType:snapshot.testType,configVersion:snapshot.configVersion,engineVersion:snapshot.engineVersion,scoringVersion:snapshot.scoringVersion,
-      ...(frozen.schemaVersion===2?{profileArtifactHash:frozen.artifactHash,profile:frozen.artifact.identity.profile,maxTrials:frozen.maxTrials}:{}),
-      ...(reportSnapshot?{reportSnapshot}:{}),
-      timingPolicy:frozen.timingPolicy,maturity:frozen.maturity,referenceMode:frozen.referenceMode,metrics:scored.metrics,
-      quality:scored.quality,audit:scored.audit,administrationProvenance:provenance,restartCount:current.epoch-1,
-      rawHash,completedAt:completedAt.toISOString(),
-    }
-    const receipt=await tx.surveyCognitiveResult.create({data:{id:randomUUID(),sessionId:current.id,...scope(known,slotKey),
-      epoch:current.epoch,measurementDigest:frozen.measurementDigest,submissionId,payloadHash:canonical.hash,
-      rawHash,rawCipher:encryptUnifiedRuntimePayload(raw),resultHash:canonicalHash(result),
-      resultCipher:encryptUnifiedRuntimePayload(result),trialCount:trials.length,completedAt,
-    },select:surveyCognitiveReceiptSelect})
-    const updated=await tx.surveyCognitiveSession.updateMany({where:{id:current.id,epoch:current.epoch,
-      status:{in:['IN_PROGRESS','INTERRUPTED']}},data:{status:'COMPLETED',finishedAt:completedAt}})
-    if(updated.count!==1)cognitiveFail(409,'认知会话状态发生并发变化')
+    const receipt=await storeSurveyCognitiveFinal(tx,{current,known,slotKey,frozen,trials,raw,provenance,submissionId,payloadHash:canonical.hash})
     return response(receipt,false)
+  })
+}
+
+/** Persist native FINAL only after the caller holds the canonical Survey access
+ * locks and has authenticated, normalized and scoped its source trials. */
+async function storeSurveyCognitiveFinal(tx:Tx,input:{
+  current:Awaited<ReturnType<typeof boundSession>>;known:Known;slotKey:string;frozen:FrozenSurveyCognitive
+  trials:ReturnType<typeof validateAndNormalizeTrials>;raw:ReturnType<typeof createUnifiedCognitiveRawSubmissionPayload>
+  provenance:AdministrationProvenanceV1;submissionId:string;payloadHash:string
+  cognitiveAbilityResearch?:SurveyCognitiveStoredResult['cognitiveAbilityResearch']
+}){
+  const {current,known,slotKey,frozen,trials,raw,provenance,submissionId,payloadHash}=input
+  const definition=surveyCognitiveTaskDefinition(frozen),snapshot=frozen.sessionSnapshot
+  let scored
+  try{scored=runPreparedAuthoritativeScorer(prepareAuthoritativeScorerContext({definition,session:snapshot,
+    config:definition.configSchema.parse(snapshot.config),trials,
+    randomSeed:decryptUnifiedRuntimePayload<string>(current.randomSeedCipher)}))}
+  catch{ return cognitiveFail(400,'认知试次缺失、重复、顺序或刺激序列与冻结任务不一致') }
+  const completedAt=new Date(),rawHash=canonicalHash(raw)
+  const reportSnapshot=frozen.schemaVersion===2?buildSurveyCognitiveReportSnapshot(frozen,scored,completedAt,trials):undefined
+  const result:SurveyCognitiveStoredResult={schemaVersion:1,sessionId:current.id,...scope(known,slotKey),
+    epoch:current.epoch,measurementDigest:frozen.measurementDigest,configHash:snapshot.configHash,
+    protocolSignature:snapshot.protocolSignature,testType:snapshot.testType,configVersion:snapshot.configVersion,engineVersion:snapshot.engineVersion,scoringVersion:snapshot.scoringVersion,
+    ...(frozen.schemaVersion===2?{profileArtifactHash:frozen.artifactHash,profile:frozen.artifact.identity.profile,maxTrials:frozen.maxTrials}:{}),
+    ...(reportSnapshot?{reportSnapshot}:{}),
+    ...(input.cognitiveAbilityResearch?{cognitiveAbilityResearch:input.cognitiveAbilityResearch}:{}),
+    timingPolicy:frozen.timingPolicy,maturity:frozen.maturity,referenceMode:snapshot.cognitiveAbilityBinding?'none':frozen.referenceMode,metrics:scored.metrics,
+    quality:scored.quality,audit:scored.audit,administrationProvenance:provenance,restartCount:current.epoch-1,
+    rawHash,completedAt:completedAt.toISOString(),
+  }
+  const receipt=await tx.surveyCognitiveResult.create({data:{id:randomUUID(),sessionId:current.id,...scope(known,slotKey),
+    epoch:current.epoch,measurementDigest:frozen.measurementDigest,submissionId,payloadHash,
+    rawHash,rawCipher:encryptUnifiedRuntimePayload(raw),resultHash:canonicalHash(result),
+    resultCipher:encryptUnifiedRuntimePayload(result),trialCount:trials.length,completedAt,
+  },select:surveyCognitiveReceiptSelect})
+  const updated=await tx.surveyCognitiveSession.updateMany({where:{id:current.id,epoch:current.epoch,
+    status:{in:['IN_PROGRESS','INTERRUPTED']}},data:{status:'COMPLETED',finishedAt:completedAt}})
+  if(updated.count!==1)cognitiveFail(409,'认知会话状态发生并发变化')
+  return receipt
+}
+
+export async function advanceSurveyControlledMatrix(proof:SurveyCognitiveProof,slotKey:string,sessionId:string,input:{
+  attemptEpoch:number;expectedRevision:number;action:unknown
+}){
+  const known=await verifiedSurveyAttempt(proof)
+  const action=matrixStepCommandSchema.parse(input.action)
+  return withFinalOnlyCompletionTransaction(async tx=>{
+    const {attempt,snapshot:publication}=await lockAccess(tx,proof,known,true,includesSurveyControlledMatrix(known.compiledSnapshot.units,slotKey))
+    const found=frozenUnit(publication,slotKey)
+    if(found.schemaVersion!==2||!found.controlledMatrixScope)return cognitiveFail(404,'当前研究认知任务没有受控作答协议')
+    const frozen=found
+    const current=await boundSession(tx,known,slotKey,sessionId,input.attemptEpoch)
+    if(current.measurementDigest!==frozen.measurementDigest)return cognitiveFail(409,'认知会话冻结身份不匹配')
+    assertNativeAdmission(publication,slotKey,current,attempt.startedAt)
+    const binding=readSurveyControlledMatrixBinding(frozen.sessionSnapshot,frozen.artifact)
+    if(binding.consentVersion!==String(attempt.wave.consentVersion))
+      return cognitiveFail(403,'当前研究同意版本与受控作答不匹配')
+    if(current.result){
+      if(action.type==='commit')return cognitiveFail(409,'认知作答已封存，请重新读取结果回执')
+      return {revision:input.expectedRevision,status:'LOCKED' as const,view:null,
+        resultReference:surveyCognitiveResultReference(current.result)}
+    }
+    if(attempt.status!=='STARTED'||current.status!=='IN_PROGRESS')return cognitiveFail(409,'当前认知作答已停止')
+    const now=new Date(),expiresAt=attempt.wave.finishUntil??attempt.wave.closesAt
+    if(!expiresAt)return cognitiveFail(409,'认知作答窗口不可用')
+    const material=loadControlledMatrixMaterial('R01',frozen.sessionSnapshot.config)
+    const unit=publication.units.find(unit=>unit.kind==='COGNITIVE'&&unit.instrumentKey===slotKey)
+    if(!unit)return cognitiveFail(409,'受控矩阵原冻结来源不可用')
+    const rights=readSurveyMatrixResearchRights(unit,binding)
+    const result=await advanceSurveyCognitiveAbilityMatrixCheckpoint(tx,{
+      session:current,binding,material,action,expectedRevision:input.expectedRevision,now,expiresAt,
+      ...(rights?{researchTimingItemIds:new Set(rights.allowedItemIds)}:{}),
+    })
+    if(!result.transcript)return {revision:result.revision,status:'ACTIVE' as const,view:result.view,resultReference:null}
+    const state=result.transcript.state
+    const trial=createTrialEnvelope({
+      trialIndex:0,phase:'test',startedAtPerfMs:0,endedAtPerfMs:state.lastAt-state.startsAt,qualityEvents:[],payload:result.transcript,
+    })
+    const definition=surveyCognitiveTaskDefinition(frozen)
+    assertSurveyCognitiveTrialBudget(frozen,1)
+    const trials=validateAndNormalizeTrials({definition,values:[trial],maxTrials:frozen.maxTrials})
+    const provenance=assertDevice(decryptUnifiedRuntimePayload<unknown>(current.admissionCipher))
+    const raw=createUnifiedCognitiveRawSubmissionPayload({attemptEpoch:current.epoch,trials,administrationProvenance:provenance})
+    const canonical=prepareCanonicalSubmission({sessionId,slotKey,measurementDigest:frozen.measurementDigest,
+      definitionHash:frozen.sessionSnapshot.configHash,raw})
+    assertCanonicalSubmissionPayloadSize(canonical,MAX_RAW_BYTES,'研究认知 FINAL')
+    const cognitiveAbilityResearch=buildSurveyMatrixResearchLedger({rights,binding,material,transcript:result.transcript})
+    const receipt=await storeSurveyCognitiveFinal(tx,{current,known,slotKey,frozen,trials,raw,provenance,cognitiveAbilityResearch,
+      submissionId:canonicalHash(['survey-controlled-matrix-v1',sessionId,canonical.hash]),payloadHash:canonical.hash})
+    await clearSurveyCognitiveAbilityMatrixCheckpoint(tx,current,input.expectedRevision)
+    return {revision:result.revision,status:'LOCKED' as const,view:null,resultReference:surveyCognitiveResultReference(receipt)}
   })
 }
 
@@ -242,7 +341,7 @@ export async function readSurveyCognitiveProgress(proof:SurveyCognitiveProof){
 export async function readSurveyCognitiveProgressFromVerifiedAttempt(proof:SurveyCognitiveProof,known:Known){
   if(known.attemptId!==proof.attemptId)cognitiveFail(403,'研究作答不属于当前入口')
   return prisma.$transaction(async tx=>{
-    const {snapshot}=await lockAccess(tx,proof,known,true)
+    const {snapshot}=await lockAccess(tx,proof,known,true,includesSurveyControlledMatrix(known.compiledSnapshot.units))
     const cognitiveSessions=await listSurveyCognitiveSessions(tx,known.attemptId)
     const lockedPriorAnswers=await readSurveyCognitiveLockedAnswers(tx,{projectId:known.projectId,waveId:known.waveId,
       attemptId:known.attemptId,publicationId:known.publicationId})

@@ -7,6 +7,8 @@ import {cognitiveProfilePolicyIdentity} from '../assessment-authorization/cognit
 import {getContentRelease} from '../measurement-content/repository'
 import {compileSurveyCognitiveProfile,surveyCognitiveProfilePointer,surveyCognitiveProfilePointerSchema,surveyCognitiveProfileDraftSchema,assertSurveyCognitiveProfileExecutable} from './cognitive-profile.definition'
 import type {CatalogSourceRef,CatalogSourceSnapshot} from './catalog.sources'
+import type {CognitiveProfileArtifact} from '../assessment-authorization/cognitive-profile-artifact'
+import {isSurveyControlledMatrixResearchArtifact} from './cognitive-profile-readiness'
 const id=z.string().guid(),hash=z.string().regex(/^[a-f0-9]{64}$/),profile=z.enum(['experience','standard','research'])
 export const SURVEY_PROFILE_ADAPTER='survey-cognitive-profile-v1' as const
 export function isSurveyCognitiveProfileRef(ref:CatalogSourceRef){return ref.kind==='COGNITIVE'&&ref.sourceId.startsWith('cognitive-profile:')}
@@ -15,17 +17,27 @@ export function parseSurveyCognitiveProfileRef(ref:CatalogSourceRef){
  if(ref.kind!=='COGNITIVE'||prefix!=='cognitive-profile'||extra.length||ref.organizationId)throw Error('Survey 精确 profile 来源身份不合法')
  return {configId:id.parse(configId),profile:profile.parse(selected),artifactHash:hash.parse(ref.sourceVersion)}
 }
+export function isSurveyControlledMatrixSourceSnapshot(value:Pick<CatalogSourceSnapshot,'ref'|'provenance'>){
+ return isSurveyCognitiveProfileRef(value.ref)&&value.provenance.cognitiveAbilityControlledMatrix===true
+}
+function previewControlledPointer(artifact:CognitiveProfileArtifact,artifactHash:string){
+ const configurationHash=canonicalHash(artifact.identity)
+ return surveyCognitiveProfilePointerSchema.parse({schemaVersion:2,templateKey:'native-profile-v1',artifactHash,configurationHash,
+  measurementDigest:canonicalHash(['SURVEY_CONTROLLED_MATRIX_PREVIEW_V1',artifactHash,configurationHash]),maxTrials:1})
+}
 export async function readSurveyCognitiveProfileSource(tx:Prisma.TransactionClient,ref:CatalogSourceRef):Promise<CatalogSourceSnapshot>{
  const source=parseSurveyCognitiveProfileRef(ref),{artifact}=await readApprovedCognitiveProfileArtifact(tx,source.configId,source.profile,source.artifactHash,'SURVEY')
- assertSurveyCognitiveProfileExecutable(artifact)
+ const controlled=isSurveyControlledMatrixResearchArtifact(artifact)
+ if(!controlled)assertSurveyCognitiveProfileExecutable(artifact)
  const measurement=await getContentRelease(tx,artifact.identity.measurement.releaseId,true)
  if(!measurement||measurement.layer!=='MEASUREMENT')throw Error('原精确测量来源不可用')
- const compiled=compileSurveyCognitiveProfile(artifact,measurement),pointer=surveyCognitiveProfilePointer(compiled)
+ const pointer=controlled?previewControlledPointer(artifact,source.artifactHash):surveyCognitiveProfilePointer(compileSurveyCognitiveProfile(artifact,measurement))
  const config=await tx.cognitiveTestConfig.findUniqueOrThrow({where:{id:source.configId},select:{name:true,instruction:true}})
  return {ref,title:config.name,adapterVersion:SURVEY_PROFILE_ADAPTER,
   displayDefinition:surveyCognitiveProfileDraftSchema.parse({schemaVersion:2,templateKey:pointer.templateKey,artifactHash:pointer.artifactHash}),
-  compiledDefinition:pointer,definitionDigest:source.artifactHash,scoringDigest:compiled.measurementDigest,...(config.instruction?{instruction:config.instruction}:{}),
-  provenance:{cognitiveProfile:{artifactHash:source.artifactHash,configuration:artifact.identity},sourceMeasurementRelease:artifact.identity.measurement,reportConfigured:true}}
+  compiledDefinition:pointer,definitionDigest:source.artifactHash,scoringDigest:pointer.measurementDigest,...(config.instruction?{instruction:config.instruction}:{}),
+  provenance:{cognitiveProfile:{artifactHash:source.artifactHash,configuration:artifact.identity},sourceMeasurementRelease:artifact.identity.measurement,reportConfigured:true,
+   ...(controlled?{cognitiveAbilityControlledMatrix:true}:{})}}
 }
 /** Grant snapshots remain light. Hydration for publication is exact and
  * immutable; current grant/source authority is checked by the calling adapter. */
@@ -37,6 +49,13 @@ export async function hydrateSurveyCognitiveProfileSource(tx:Prisma.TransactionC
   ||canonicalHash(p.configuration)!==pointer.configurationHash)throw Error('原认知配置来源摘要不一致')
  const artifact=await loadCognitiveProfileArtifact(source.artifactHash,undefined)
  if(artifact.identity.configId!==source.configId||artifact.identity.profile!==source.profile||canonicalHash(artifact.identity)!==pointer.configurationHash)throw Error('原认知配置身份不一致')
+ if(isSurveyControlledMatrixResearchArtifact(artifact)){
+  if(!isSurveyControlledMatrixSourceSnapshot(snapshot)||canonicalHash(previewControlledPointer(artifact,source.artifactHash))!==canonicalHash(pointer)
+   ||snapshot.scoringDigest!==pointer.measurementDigest)throw Error('受控矩阵预览来源身份不一致')
+  // Wave publication must bind a separately reviewed exact signed release.
+  return snapshot
+ }
+ if(isSurveyControlledMatrixSourceSnapshot(snapshot))throw Error('受控矩阵预览来源身份不一致')
  const measurement=await getContentRelease(tx,artifact.identity.measurement.releaseId,true)
  if(!measurement||measurement.layer!=='MEASUREMENT')throw Error('原测量内容缺失')
  const compiled=compileSurveyCognitiveProfile(artifact,measurement)

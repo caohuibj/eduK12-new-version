@@ -373,3 +373,25 @@ it('calls onFinished when exiting a receipt-only WHOLE_LOCAL submission so the t
   clearWholeQuestionnaireTemplateCacheForTest()
  }
 })
+
+
+it('opens the frozen self cognitive report on demand from the completed School workflow', async () => {
+  const reportPath = parentPath + '/v2/cognitive-ability/report'
+  const api = vi.fn(async (path: string) => {
+    if (path.endsWith('/start')) return { state: 'STARTED', runtimeBindingKind: 'COMPOSITE', runtimeBindingRef: 'parent-attempt-1' }
+    if (path === parentRead) return { id: 'parent-attempt-1', status: 'COMPLETED', deliveryMode: 'FINAL_ONLY',
+      executionMode: 'WHOLE_V2', items: [{ type: 'COGNITIVE' }], currentItem: null }
+    if (path === reportPath) return { schemaVersion: 1, title: '本次认知任务表现', productId: 'ENMR', referenceMode: 'none',
+      audience: 'participant', complete: true, interpretation: '本次图形推理表现', tasks: [
+        { taskId: 'R01', label: '图形矩阵选择', state: 'descriptive', numerator: 0, denominator: 12 },
+      ] }
+    throw Error('unexpected campus path ' + path)
+  })
+  render(<SchoolCompositeRunner api={api as unknown as SchoolApi} execution={execution} onExit={vi.fn()} onFinished={vi.fn()}/>)
+  fireEvent.click(screen.getByRole('button',{name:'开始或继续正式测评'}))
+  const open=await screen.findByRole('button',{name:'查看认知任务报告'})
+  expect(api.mock.calls.some(([path])=>path===reportPath)).toBe(false)
+  fireEvent.click(open)
+  expect(await screen.findByText('0 / 12')).toBeVisible()
+  expect(api).toHaveBeenCalledWith(reportPath)
+})

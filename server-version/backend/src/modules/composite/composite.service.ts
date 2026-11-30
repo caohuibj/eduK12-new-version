@@ -1,4 +1,7 @@
 import { assertStudentDevelopmentStart } from '../student-development/support/admission.service'
+import { admitCognitiveAbilityEducationPlan } from '../cognitive-ability/runtime/entry-admission'
+import { CognitiveAbilityAdmissionError } from '../cognitive-ability/contract/admission'
+import { publicTemplatesForDatabase } from '../assessment-runtime/public-templates'
 import { StudentDevelopmentError } from '../student-development/plans'
 import { isExaminerTask } from '../cognitive/school-performance/config'
 import { examinerAdministration, isAssignedOralExaminer } from '../cognitive/tasks/hanziwordreading/administration'
@@ -8,6 +11,7 @@ import { isCompositeWholeV2Enabled } from '../assessment-runtime/composite-whole
 import {
   generateCompositeUnitSeeds,
   loadCompositePublicationPlan,
+  saveCompositePublicationPlan,
   type CompositePublicationPlanV1,
   type CompositePublicationScaleSlot,
 } from '../assessment-runtime/composite-publication-plan'
@@ -3958,13 +3962,28 @@ const createAttempt = async (
       exactStandardSources.set(unit.itemId,exact)
     }
   }
-  const wholeV2Plan = wholeV2Mode
+  const initialWholePlan = wholeV2Mode
     ? await materializeCompositePublicationPlan(composite.id, db, {
         id: composite.id,
         publishedAt: composite.publishedAt ?? null,
         updatedAt: composite.updatedAt,
       },exactStandardSources)
     : null
+  if(!initialWholePlan && composite.items.some((item:any)=>item.type==='COGNITIVE'&&/^(?:ecab|enmr)_/.test(item.cognitiveAssignment?.config?.testType??'')))
+    throw compositeForbidden('此认知能力版本须通过已核验的整卷准入')
+  let wholeV2Plan=initialWholePlan
+  if(initialWholePlan?.slots.some(slot=>slot.unitType==='COGNITIVE'&&(/^(?:ecab|enmr)_/.test(slot.testType)||slot.sessionSnapshot.cognitiveAbilityBinding))){
+    const tx=db as Prisma.TransactionClient
+    try{
+      wholeV2Plan=await admitCognitiveAbilityEducationPlan(tx,{plan:initialWholePlan,recipientId:composite.createdBy,
+        identity:relationalIdentity,educationStart,assignments:new Map(composite.items.filter((item:any)=>item.type==='COGNITIVE')
+          .map((item:any)=>[item.id,item.cognitiveAssignment])),now:new Date()})
+      if(wholeV2Plan!==initialWholePlan)await saveCompositePublicationPlan(wholeV2Plan,publicTemplatesForDatabase(tx))
+    }catch(cause){
+      if(cause instanceof CognitiveAbilityAdmissionError)throw compositeForbidden('认知能力测评未通过本次分配的版本、许可或同意检查')
+      throw cause
+    }
+  }
   let candidateMedia: AssessmentAssetIdentityV1[] = []
   if (wholeV2Plan) {
     try {

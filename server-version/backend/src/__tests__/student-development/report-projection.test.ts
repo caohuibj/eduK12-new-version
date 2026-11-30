@@ -1,7 +1,11 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { canonicalHash } from '../../modules/assessment-runtime/canonical'
+import { developmentManifestV1 } from '../../modules/student-development/plans'
 import { describe, expect, it } from 'vitest'
 import { projectDevelopmentDistribution, projectDevelopmentReport, type DevelopmentReportMetric,
   type DevelopmentReportSource, type DevelopmentReportUnit } from '../../modules/student-development/reports/projection'
-import { developmentReportText } from '../../modules/student-development/reports/report-content'
+import { developmentReportText, developmentReportV1 } from '../../modules/student-development/reports/report-content'
 
 const metric = (metricId: string, value: number | null, unit = '1-5', n = 4): DevelopmentReportMetric => ({
   metricId, value, unit, label: metricId, direction: 'descriptive', numerator: value !== null ? value * n : null,
@@ -15,10 +19,18 @@ const unit = (tool: string, metrics: DevelopmentReportMetric[]): DevelopmentRepo
 })
 const report = (planKey: string, units: DevelopmentReportUnit[]): DevelopmentReportSource => ({
   scope: { planKey, band: 'G79', version: '1.0.0', subject: 'mathematics', role: 'student' },
-  date: '2026-11-30T06:00:00Z', title: '合成报告', units,
+  report: developmentReportV1, date: '2026-11-30T06:00:00Z', title: '合成报告', units,
 })
 
 describe('S6 exact student-development projections', () => {
+  it('retains the declaration, report binding, and scale C observation windows used by v1 publications', () => {
+    expect(canonicalHash(developmentManifestV1)).toBe('e62dd5ed6dc56cc41b59367156ee86d00a52ca0fe98d743f5dfd14dde4d817c7')
+    expect(developmentReportV1.identity).toEqual({ key: 'eduK12-student-development', version: '1.0.0',
+      digest: '210af0defbd8f1b47c051f2e4bf5e7729a76603a08ab879dcc28dcbb8822fbcd' })
+    const originalScales = new URL('../../modules/student-development/materials/original_scales.json', import.meta.url)
+    expect(createHash('sha256').update(readFileSync(originalScales)).digest('hex'))
+      .toBe('0d0028a5b10a46bd3fac472d3fc8cf662258c7c038ed14c97c37c98b3c1d94d6')
+  })
   it('preserves zero, missing observations and independent domains in four types of output', () => {
     const source = report('G_A', [unit('G01', [metric('totalAccuracy', 0, 'ratio', 12)]),
       unit('G03', [metric('totalAccuracy', null, 'ratio', 2)])])

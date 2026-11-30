@@ -68,74 +68,91 @@ import { seeds as task65 } from '../tasks/creativerevision/seeds'
 import { seeds as task66 } from '../tasks/delayedjudgment/seeds'
 import { seeds as task67 } from '../tasks/dotratiocomparison/seeds'
 import { seeds as task68 } from '../tasks/dynamicworld/seeds'
-import { seeds as task69 } from '../tasks/ecab_conceptabstraction/seeds'
-import { seeds as task70 } from '../tasks/ecab_expressivevocabulary/seeds'
-import { seeds as task71 } from '../tasks/ecab_factrecall/seeds'
-import { seeds as task72 } from '../tasks/ecab_figuralbalance/seeds'
-import { seeds as task73 } from '../tasks/ecab_figuralconcept/seeds'
-import { seeds as task74 } from '../tasks/ecab_oralarithmetic/seeds'
-import { seeds as task75 } from '../tasks/ecab_patternconstruction/seeds'
-import { seeds as task76 } from '../tasks/ecab_practicalreasoning/seeds'
-import { seeds as task77 } from '../tasks/ecab_setrelations/seeds'
-import { seeds as task78 } from '../tasks/ecab_visualassembly/seeds'
-import { seeds as task79 } from '../tasks/effortdiscount/seeds'
-import { seeds as task80 } from '../tasks/endstategrip/seeds'
-import { seeds as task81 } from '../tasks/enumeration/seeds'
-import { seeds as task82 } from '../tasks/errorawareness/seeds'
-import { seeds as task83 } from '../tasks/eventprospective/seeds'
-import { seeds as task84 } from '../tasks/faceidentity/seeds'
-import { seeds as task85 } from '../tasks/factrecall/seeds'
-import { seeds as task86 } from '../tasks/fractionrelations/seeds'
-import { seeds as task87 } from '../tasks/fragmentedobjects/seeds'
-import { seeds as task88 } from '../tasks/gestureimitation/seeds'
-import { seeds as task89 } from '../tasks/gradcpt/seeds'
-import { seeds as task90 } from '../tasks/gratingorientation/seeds'
-import { seeds as task91 } from '../tasks/hanziwordreading/seeds'
-import { seeds as task92 } from '../tasks/hierarchicalshift/seeds'
-import { seeds as task93 } from '../tasks/mandarinphonology/seeds'
-import { seeds as task94 } from '../tasks/mandarinstory/seeds'
-import { seeds as task95 } from '../tasks/modelconstruction/seeds'
-import { seeds as task96 } from '../tasks/mot/seeds'
-import { seeds as task97 } from '../tasks/motorretention/seeds'
-import { seeds as task98 } from '../tasks/nineholepeg/seeds'
-import { seeds as task99 } from '../tasks/orthographicposition/seeds'
-import { seeds as task100 } from '../tasks/perceptual-confidence/seeds'
-import { seeds as task101 } from '../tasks/personorientation/seeds'
-import { seeds as task102 } from '../tasks/picturenarration/seeds'
-import { seeds as task103 } from '../tasks/picturesource/seeds'
-import { seeds as task104 } from '../tasks/picturewriting/seeds'
-import { seeds as task105 } from '../tasks/pitchdiscrimination/seeds'
-import { seeds as task106 } from '../tasks/placeorientation/seeds'
-import { seeds as task107 } from '../tasks/posterroradjustment/seeds'
-import { seeds as task108 } from '../tasks/rapidnaming/seeds'
-import { seeds as task109 } from '../tasks/recognitionconfidence/seeds'
-import { seeds as task110 } from '../tasks/referentialcommunication/seeds'
-import { seeds as task111 } from '../tasks/repetitionpriming/seeds'
-import { seeds as task112 } from '../tasks/revealedpreference/seeds'
-import { seeds as task113 } from '../tasks/rhythmtapping/seeds'
-import { seeds as task114 } from '../tasks/rotationadapt/seeds'
-import { seeds as task115 } from '../tasks/sceneperspective/seeds'
-import { seeds as task116 } from '../tasks/selectiverestudy/seeds'
-import { seeds as task117 } from '../tasks/sentencereadingfluency/seeds'
-import { seeds as task118 } from '../tasks/smelltasteid/seeds'
-import { seeds as task119 } from '../tasks/soundflash/seeds'
-import { seeds as task120 } from '../tasks/stu_challenge_choice/seeds'
-import { seeds as task121 } from '../tasks/stu_creative_problem/seeds'
-import { seeds as task122 } from '../tasks/stu_emotion_context/seeds'
-import { seeds as task123 } from '../tasks/stu_gifted_dynamic/seeds'
-import { seeds as task124 } from '../tasks/stu_learning_judgment/seeds'
-import { seeds as task125 } from '../tasks/stu_logic_hc/seeds'
-import { seeds as task126 } from '../tasks/stu_math_structure/seeds'
-import { seeds as task127 } from '../tasks/stu_matrix_hc/seeds'
-import { seeds as task128 } from '../tasks/stu_motive_reengage/seeds'
-import { seeds as task129 } from '../tasks/stu_rotation_hc/seeds'
-import { seeds as task130 } from '../tasks/stu_science_evidence/seeds'
-import { seeds as task131 } from '../tasks/stu_study_allocation/seeds'
-import { seeds as task132 } from '../tasks/symbolquantity/seeds'
-import { seeds as task133 } from '../tasks/timedarithmetic/seeds'
-import { seeds as task134 } from '../tasks/timeorientation/seeds'
-import { seeds as task135 } from '../tasks/tonedelaymatch/seeds'
-import { seeds as task136 } from '../tasks/voiceemotion/seeds'
+import { seeds as task69 } from '../tasks/ecab_auditorydigitpair/seeds'
+import { seeds as task70 } from '../tasks/ecab_cancellation/seeds'
+import { seeds as task71 } from '../tasks/ecab_conceptabstraction/seeds'
+import { seeds as task72 } from '../tasks/ecab_digitbackward/seeds'
+import { seeds as task73 } from '../tasks/ecab_digitforward/seeds'
+import { seeds as task74 } from '../tasks/ecab_digitsequence/seeds'
+import { seeds as task75 } from '../tasks/ecab_expressivevocabulary/seeds'
+import { seeds as task76 } from '../tasks/ecab_factrecall/seeds'
+import { seeds as task77 } from '../tasks/ecab_figuralbalance/seeds'
+import { seeds as task78 } from '../tasks/ecab_figuralconcept/seeds'
+import { seeds as task79 } from '../tasks/ecab_letternumberreorder/seeds'
+import { seeds as task80 } from '../tasks/ecab_matrix/seeds'
+import { seeds as task81 } from '../tasks/ecab_oralarithmetic/seeds'
+import { seeds as task82 } from '../tasks/ecab_patternconstruction/seeds'
+import { seeds as task83 } from '../tasks/ecab_practicalreasoning/seeds'
+import { seeds as task84 } from '../tasks/ecab_quantitynaming/seeds'
+import { seeds as task85 } from '../tasks/ecab_rapidnaming/seeds'
+import { seeds as task86 } from '../tasks/ecab_runningdigits/seeds'
+import { seeds as task87 } from '../tasks/ecab_setrelations/seeds'
+import { seeds as task88 } from '../tasks/ecab_spatialintegration/seeds'
+import { seeds as task89 } from '../tasks/ecab_symbolcoding/seeds'
+import { seeds as task90 } from '../tasks/ecab_symbolmeaninglink/seeds'
+import { seeds as task91 } from '../tasks/ecab_symbolsearch/seeds'
+import { seeds as task92 } from '../tasks/ecab_visualassembly/seeds'
+import { seeds as task93 } from '../tasks/ecab_visualsequence/seeds'
+import { seeds as task94 } from '../tasks/effortdiscount/seeds'
+import { seeds as task95 } from '../tasks/endstategrip/seeds'
+import { seeds as task96 } from '../tasks/enmr_choice/seeds'
+import { seeds as task97 } from '../tasks/enmr_construction/seeds'
+import { seeds as task98 } from '../tasks/enumeration/seeds'
+import { seeds as task99 } from '../tasks/errorawareness/seeds'
+import { seeds as task100 } from '../tasks/eventprospective/seeds'
+import { seeds as task101 } from '../tasks/faceidentity/seeds'
+import { seeds as task102 } from '../tasks/factrecall/seeds'
+import { seeds as task103 } from '../tasks/fractionrelations/seeds'
+import { seeds as task104 } from '../tasks/fragmentedobjects/seeds'
+import { seeds as task105 } from '../tasks/gestureimitation/seeds'
+import { seeds as task106 } from '../tasks/gradcpt/seeds'
+import { seeds as task107 } from '../tasks/gratingorientation/seeds'
+import { seeds as task108 } from '../tasks/hanziwordreading/seeds'
+import { seeds as task109 } from '../tasks/hierarchicalshift/seeds'
+import { seeds as task110 } from '../tasks/mandarinphonology/seeds'
+import { seeds as task111 } from '../tasks/mandarinstory/seeds'
+import { seeds as task112 } from '../tasks/modelconstruction/seeds'
+import { seeds as task113 } from '../tasks/mot/seeds'
+import { seeds as task114 } from '../tasks/motorretention/seeds'
+import { seeds as task115 } from '../tasks/nineholepeg/seeds'
+import { seeds as task116 } from '../tasks/orthographicposition/seeds'
+import { seeds as task117 } from '../tasks/perceptual-confidence/seeds'
+import { seeds as task118 } from '../tasks/personorientation/seeds'
+import { seeds as task119 } from '../tasks/picturenarration/seeds'
+import { seeds as task120 } from '../tasks/picturesource/seeds'
+import { seeds as task121 } from '../tasks/picturewriting/seeds'
+import { seeds as task122 } from '../tasks/pitchdiscrimination/seeds'
+import { seeds as task123 } from '../tasks/placeorientation/seeds'
+import { seeds as task124 } from '../tasks/posterroradjustment/seeds'
+import { seeds as task125 } from '../tasks/rapidnaming/seeds'
+import { seeds as task126 } from '../tasks/recognitionconfidence/seeds'
+import { seeds as task127 } from '../tasks/referentialcommunication/seeds'
+import { seeds as task128 } from '../tasks/repetitionpriming/seeds'
+import { seeds as task129 } from '../tasks/revealedpreference/seeds'
+import { seeds as task130 } from '../tasks/rhythmtapping/seeds'
+import { seeds as task131 } from '../tasks/rotationadapt/seeds'
+import { seeds as task132 } from '../tasks/sceneperspective/seeds'
+import { seeds as task133 } from '../tasks/selectiverestudy/seeds'
+import { seeds as task134 } from '../tasks/sentencereadingfluency/seeds'
+import { seeds as task135 } from '../tasks/smelltasteid/seeds'
+import { seeds as task136 } from '../tasks/soundflash/seeds'
+import { seeds as task137 } from '../tasks/stu_challenge_choice/seeds'
+import { seeds as task138 } from '../tasks/stu_creative_problem/seeds'
+import { seeds as task139 } from '../tasks/stu_emotion_context/seeds'
+import { seeds as task140 } from '../tasks/stu_gifted_dynamic/seeds'
+import { seeds as task141 } from '../tasks/stu_learning_judgment/seeds'
+import { seeds as task142 } from '../tasks/stu_logic_hc/seeds'
+import { seeds as task143 } from '../tasks/stu_math_structure/seeds'
+import { seeds as task144 } from '../tasks/stu_matrix_hc/seeds'
+import { seeds as task145 } from '../tasks/stu_motive_reengage/seeds'
+import { seeds as task146 } from '../tasks/stu_rotation_hc/seeds'
+import { seeds as task147 } from '../tasks/stu_science_evidence/seeds'
+import { seeds as task148 } from '../tasks/stu_study_allocation/seeds'
+import { seeds as task149 } from '../tasks/symbolquantity/seeds'
+import { seeds as task150 } from '../tasks/timedarithmetic/seeds'
+import { seeds as task151 } from '../tasks/timeorientation/seeds'
+import { seeds as task152 } from '../tasks/tonedelaymatch/seeds'
+import { seeds as task153 } from '../tasks/voiceemotion/seeds'
 export const cognitiveSeeds = [
   task0[0],
   task1[0],
@@ -301,43 +318,26 @@ export const cognitiveSeeds = [
   task66[0],
   task67[0],
   task68[0],
-  task79[0],
-  task80[0],
-  task81[0],
-  task82[0],
-  task83[0],
-  task84[0],
-  task85[0],
-  task85[1],
-  task85[2],
-  task86[0],
-  task87[0],
-  task88[0],
-  task89[0],
-  task90[0],
-  task91[0],
-  task91[1],
-  task91[2],
-  task91[3],
-  task91[4],
-  task91[5],
-  task92[0],
-  task93[0],
   task94[0],
   task95[0],
-  task96[0],
-  task97[0],
   task98[0],
   task99[0],
   task100[0],
   task101[0],
   task102[0],
+  task102[1],
+  task102[2],
   task103[0],
   task104[0],
   task105[0],
   task106[0],
   task107[0],
   task108[0],
+  task108[1],
+  task108[2],
+  task108[3],
+  task108[4],
+  task108[5],
   task109[0],
   task110[0],
   task111[0],
@@ -346,180 +346,197 @@ export const cognitiveSeeds = [
   task114[0],
   task115[0],
   task116[0],
-  task40[2],
   task117[0],
-  task117[1],
-  task117[2],
   task118[0],
   task119[0],
   task120[0],
-  task120[1],
-  task120[2],
-  task120[3],
-  task120[4],
-  task120[5],
   task121[0],
-  task121[1],
-  task121[2],
-  task121[3],
-  task121[4],
-  task121[5],
-  task121[6],
-  task121[7],
-  task121[8],
-  task121[9],
-  task121[10],
-  task121[11],
   task122[0],
-  task122[1],
-  task122[2],
-  task122[3],
-  task122[4],
-  task122[5],
   task123[0],
-  task123[1],
-  task123[2],
-  task123[3],
-  task123[4],
-  task123[5],
-  task123[6],
-  task123[7],
-  task123[8],
-  task123[9],
-  task123[10],
-  task123[11],
-  task123[12],
-  task123[13],
-  task123[14],
-  task123[15],
-  task123[16],
-  task123[17],
-  task123[18],
-  task123[19],
-  task123[20],
-  task123[21],
-  task123[22],
-  task123[23],
   task124[0],
-  task124[1],
-  task124[2],
-  task124[3],
-  task124[4],
-  task124[5],
   task125[0],
-  task125[1],
-  task125[2],
-  task125[3],
-  task125[4],
-  task125[5],
-  task125[6],
-  task125[7],
-  task125[8],
-  task125[9],
-  task125[10],
-  task125[11],
-  task125[12],
-  task125[13],
-  task125[14],
-  task125[15],
-  task125[16],
-  task125[17],
-  task125[18],
-  task125[19],
-  task125[20],
-  task125[21],
-  task125[22],
-  task125[23],
   task126[0],
-  task126[1],
-  task126[2],
-  task126[3],
-  task126[4],
-  task126[5],
-  task126[6],
-  task126[7],
-  task126[8],
-  task126[9],
-  task126[10],
-  task126[11],
   task127[0],
-  task127[1],
-  task127[2],
-  task127[3],
-  task127[4],
-  task127[5],
-  task127[6],
-  task127[7],
-  task127[8],
-  task127[9],
-  task127[10],
-  task127[11],
-  task127[12],
-  task127[13],
-  task127[14],
-  task127[15],
-  task127[16],
-  task127[17],
-  task127[18],
-  task127[19],
-  task127[20],
-  task127[21],
-  task127[22],
-  task127[23],
   task128[0],
-  task128[1],
-  task128[2],
-  task128[3],
-  task128[4],
-  task128[5],
   task129[0],
-  task129[1],
-  task129[2],
-  task129[3],
-  task129[4],
-  task129[5],
-  task129[6],
-  task129[7],
-  task129[8],
-  task129[9],
-  task129[10],
-  task129[11],
-  task129[12],
-  task129[13],
-  task129[14],
-  task129[15],
-  task129[16],
-  task129[17],
-  task129[18],
-  task129[19],
-  task129[20],
-  task129[21],
-  task129[22],
-  task129[23],
   task130[0],
-  task130[1],
-  task130[2],
-  task130[3],
-  task130[4],
-  task130[5],
-  task130[6],
-  task130[7],
-  task130[8],
-  task130[9],
-  task130[10],
-  task130[11],
   task131[0],
-  task131[1],
-  task131[2],
-  task131[3],
-  task131[4],
-  task131[5],
   task132[0],
   task133[0],
-  task133[1],
-  task133[2],
+  task40[2],
   task134[0],
+  task134[1],
+  task134[2],
   task135[0],
-  task19[2],
   task136[0],
+  task137[0],
+  task137[1],
+  task137[2],
+  task137[3],
+  task137[4],
+  task137[5],
+  task138[0],
+  task138[1],
+  task138[2],
+  task138[3],
+  task138[4],
+  task138[5],
+  task138[6],
+  task138[7],
+  task138[8],
+  task138[9],
+  task138[10],
+  task138[11],
+  task139[0],
+  task139[1],
+  task139[2],
+  task139[3],
+  task139[4],
+  task139[5],
+  task140[0],
+  task140[1],
+  task140[2],
+  task140[3],
+  task140[4],
+  task140[5],
+  task140[6],
+  task140[7],
+  task140[8],
+  task140[9],
+  task140[10],
+  task140[11],
+  task140[12],
+  task140[13],
+  task140[14],
+  task140[15],
+  task140[16],
+  task140[17],
+  task140[18],
+  task140[19],
+  task140[20],
+  task140[21],
+  task140[22],
+  task140[23],
+  task141[0],
+  task141[1],
+  task141[2],
+  task141[3],
+  task141[4],
+  task141[5],
+  task142[0],
+  task142[1],
+  task142[2],
+  task142[3],
+  task142[4],
+  task142[5],
+  task142[6],
+  task142[7],
+  task142[8],
+  task142[9],
+  task142[10],
+  task142[11],
+  task142[12],
+  task142[13],
+  task142[14],
+  task142[15],
+  task142[16],
+  task142[17],
+  task142[18],
+  task142[19],
+  task142[20],
+  task142[21],
+  task142[22],
+  task142[23],
+  task143[0],
+  task143[1],
+  task143[2],
+  task143[3],
+  task143[4],
+  task143[5],
+  task143[6],
+  task143[7],
+  task143[8],
+  task143[9],
+  task143[10],
+  task143[11],
+  task144[0],
+  task144[1],
+  task144[2],
+  task144[3],
+  task144[4],
+  task144[5],
+  task144[6],
+  task144[7],
+  task144[8],
+  task144[9],
+  task144[10],
+  task144[11],
+  task144[12],
+  task144[13],
+  task144[14],
+  task144[15],
+  task144[16],
+  task144[17],
+  task144[18],
+  task144[19],
+  task144[20],
+  task144[21],
+  task144[22],
+  task144[23],
+  task145[0],
+  task145[1],
+  task145[2],
+  task145[3],
+  task145[4],
+  task145[5],
+  task146[0],
+  task146[1],
+  task146[2],
+  task146[3],
+  task146[4],
+  task146[5],
+  task146[6],
+  task146[7],
+  task146[8],
+  task146[9],
+  task146[10],
+  task146[11],
+  task146[12],
+  task146[13],
+  task146[14],
+  task146[15],
+  task146[16],
+  task146[17],
+  task146[18],
+  task146[19],
+  task146[20],
+  task146[21],
+  task146[22],
+  task146[23],
+  task147[0],
+  task147[1],
+  task147[2],
+  task147[3],
+  task147[4],
+  task147[5],
+  task147[6],
+  task147[7],
+  task147[8],
+  task147[9],
+  task147[10],
+  task147[11],
+  task148[0],
+  task148[1],
+  task148[2],
+  task148[3],
+  task148[4],
+  task148[5],
+  task149[0],
+  task150[0],
+  task150[1],
+  task150[2],
+  task151[0],
+  task152[0],
+  task19[2],
+  task153[0],
 ]

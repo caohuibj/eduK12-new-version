@@ -8,7 +8,7 @@ type Grant={id:string;observerUserId:string;role:Role;status:'INVITED'|'ACCEPTED
   revision:number;expiresAt:string;acceptedAt:string|null;loginName?:string}
 type FormalNote={id:string;eventId:string;kind:'FACT'|'FORMAL_FEEDBACK';
   status:'SUBMITTED';submittedAt:string;content:string}
-type Binding={title:string;assessmentRef:{origin:{versionId:string;contentHash:string;targetKind:string}}}
+type Binding={title:string;assessmentRef:{observerRole?:'PEER';origin:{versionId:string;contentHash:string;targetKind:string}}}
 type Evidence={attemptId:string;attemptEpoch:number;finalHash:string;units:Array<
  {kind:'FORM';unitId:string;items:Array<{prompt:string;state:string;value:unknown;displayValue?:string;rowStates?:unknown;otherText?:unknown}>}|
  {kind:'SCALE';unitId:string;state:'WITHHELD'|'DESCRIPTIVE';metrics:Array<{key:string;label:string;value:number|null}>}>}
@@ -60,7 +60,7 @@ function FieldManagerSession({organizationId,eventId,eventStatus,api}:Props){
       privateComposition:{versionId:choice.id,contentHash:choice.contentHash},
     })
     setBoundForm(binding)
-    setNotice('本活动已固定专家观察问卷；正式反馈须关联同一次问卷的完成证据。')
+    setNotice('已固定本次现场观察问卷。提交正式反馈时，系统将关联该问卷的完成记录。')
   })
   const readGrants=async()=>{
     const result=await api<{list:Grant[]}>(base+'/observer-grants')
@@ -107,21 +107,21 @@ function FieldManagerSession({organizationId,eventId,eventStatus,api}:Props){
     <p className="ht-muted">仅适用于这一次活动。邀请、撤销及查看正式反馈需要近期 Teacher MFA；私人反思永不在此显示。</p>
     {notice&&<p role="status" className="ht-notice">{notice}</p>}
     <div className="ht-admin">
-      <h5>专家观察普通问卷 · 量表与表单</h5>
+      <h5>现场观察问卷 · 专家评教与同行互评</h5>
       <button disabled={busy} type="button" onClick={loadFormBinding}>
         查看本次固定问卷绑定
       </button>
-      {boundForm?<p className="ht-tag">已绑定：{boundForm.title}（固定后不可替换）</p>
+      {boundForm?<p className="ht-tag">已绑定：{boundForm.title}（{boundForm.assessmentRef.observerRole==='PEER'?'本校同行填写':'受邀专家填写'}）</p>
         :bindingLoaded&&eventStatus==='DRAFT'?<>
-          <EducationPrivateVersionChooser api={api} organizationId={organizationId} kind="COMPOSITION" disabled={busy} selectLabel="选作专家观察问卷" onSelect={value=>{
+          <EducationPrivateVersionChooser api={api} organizationId={organizationId} kind="COMPOSITION" disabled={busy} selectLabel="选作现场观察问卷" onSelect={value=>{
             const administration=compositionAdministrationForEntry(value.administration,'TEACHER')
-            if(administration?.responseMode!=='EXPERT_REPORT'){setNotice('该固定版本没有专家观察声明，请在普通问卷编制页选择受邀专家观察并固定新版本。');return}
+            if(administration?.responseMode!=='EXPERT_REPORT'){setNotice('该固定版本没有专家观察声明，请在普通问卷编制页选择现场观察并固定新版本。');return}
             setChoice(value);setNotice('')
           }}/>
           {choice&&<p>{choice.title} · 修订 {choice.sourceRevision} · {choice.contentHash.slice(0,12)}…</p>}
-          <button disabled={busy||!choice} type="button" onClick={bindForm}>固定本活动的专家观察问卷</button>
-          <p className="ht-muted">目标类型须与活动对象完全一致。非人员对象只使用表单；量表原固定版本须明确声明专家观察。</p>
-        </>:bindingLoaded?<p className="ht-muted">本活动尚未配置专家观察问卷，请联系组织者。</p>:null}
+          <button disabled={busy||!choice} type="button" onClick={bindForm}>固定本活动的观察问卷</button>
+          <p className="ht-muted">同行互评活动请选择仅包含同行评教表单的固定问卷，并邀请本校教师担任同行观察者。专家评教活动请使用专家适用的固定版本。</p>
+        </>:bindingLoaded?<p className="ht-muted">本活动尚未配置现场观察问卷，请联系组织者。</p>:null}
     </div>
     {['DRAFT','OPEN'].includes(eventStatus)&&<div className="ht-inline">
       <button type="button" onClick={inviteNewExpert} disabled={busy}>
