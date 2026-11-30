@@ -3275,6 +3275,7 @@ model TeacherAttempt {
   nativeChildren  SituationalAttempt[]
   moduleReceipts  TeacherModuleReceipt[]
   reportJob       TeacherReportJob?
+  evidenceArtifacts TeacherEvidenceArtifact[]
   sessionKey      String @default("CORE") @map("session_key")
   coreAttemptId   String? @map("core_attempt_id") @db.Uuid
   t1NativeId      String? @map("t1_native_id")
@@ -3285,6 +3286,24 @@ model TeacherAttempt {
   @@index([coreAttemptId],map:"teacher_attempt_core_ref")
   @@index([t1NativeId],map:"teacher_attempt_t1_native_ref")
   @@map("teacher_attempts")
+}
+
+model TeacherEvidenceArtifact {
+  id                String @id @db.Uuid
+  teacherAttemptId  String @map("teacher_attempt_id") @db.Uuid
+  itemId            String @map("item_id")
+  sourceType        String @map("source_type")
+  authorRef         String @map("author_ref")
+  observationUnitId String @map("observation_unit_id") @db.Uuid
+  contentHash       String @map("content_hash")
+  sourceHash        String @map("source_hash")
+  payloadCipher     String @map("payload_cipher")
+  revision          Int
+  state             String
+  sealedAt          DateTime? @map("sealed_at") @db.Timestamptz(6)
+  attempt           TeacherAttempt @relation(fields:[teacherAttemptId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  @@unique([teacherAttemptId,itemId,observationUnitId,authorRef],map:"teacher_evidence_author_unit")
+  @@map("teacher_evidence_artifacts")
 }
 
 model TeacherReportJob {

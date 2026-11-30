@@ -232,6 +232,7 @@
     "teacher_codes": "RUNTIME_RW",
     "teacher_early_wave_approvals": "RUNTIME_READ",
     "teacher_enrollments": "RUNTIME_RW",
+    "teacher_evidence_artifacts": "RUNTIME_RW",
     "teacher_form_assignments": "RUNTIME_RW",
     "teacher_manifests": "RUNTIME_RW",
     "teacher_module_receipts": "RUNTIME_RW",

@@ -947,6 +947,83 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     } finally {release=undefined}
   },90000)
 
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('creates updates and seals only the participant’s own C self observation',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'C'),delivery:loadPracticeCatalog(root,'C')}
+      const date=(days:number)=>new Date(Date.now()-days*86400000).toISOString()
+      await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[{...schedule,plannedStart:date(22),plannedEnd:date(21),actualStart:date(22),actualEnd:date(21)}]}})
+      const {path,studyId}=await activeTeacherStudy({...draft,scenario:'C',selectedModules:[...new Set([...release.publication.required,'C-PRACTICE'])]})
+      const actor=await enrollVisit(path,'east'),other=await enrollVisit(path,'east')
+      const begin=(wave:string)=>post('/enrollments/'+actor.id+'/attempts',{wave,resume:true},randomUUID(),actor.headers)
+      const early=await begin('T1')
+      expect(early.status).toBe(200)
+      expect((await fetch(origin+'/attempts/'+early.data.attemptId+'/modules/C-PRACTICE/self-observation',{headers:actor.headers})).status).toBe(403)
+      const visit=await begin('T2')
+      expect(visit.status).toBe(200)
+      const attemptId=visit.data.attemptId, endpoint='/attempts/'+attemptId+'/evidence-artifacts'
+      const observationUnitId=randomUUID(), key=randomUUID()
+      const payload={itemId:'C-PRACTICE-SELF',sourceType:'PRACTICE_SELF',observationUnitId,observedAt:date(1),durationMinutes:24,
+        expectedRevision:0,fields:[{fieldId:'context',text:'Synthetic\u{1F4DA} observation\r\nContext'}]}
+      expect((await post(endpoint,{...payload,sourceType:'PRACTICE_OBSERVER'},randomUUID(),actor.headers)).status).toBe(403)
+      expect((await post(endpoint,{...payload,authorRef:other.person.id},randomUUID(),actor.headers)).status).toBe(422)
+      expect((await post(endpoint,payload,randomUUID(),other.headers)).status).toBe(403)
+      expect((await post(endpoint,payload)).status).toBe(403)
+      const created=await Promise.all([post(endpoint,payload,key,actor.headers),post(endpoint,payload,key,actor.headers)])
+      expect(created.map(r=>r.status)).toEqual([201,201])
+      const first=created[0].data
+      expect(created[1].data).toEqual(first)
+      expect(first).toMatchObject({fields:payload.fields,state:'DRAFT',revision:1})
+      const artifact='/evidence-artifacts/'+first.artifactId
+      const read=(headers:Record<string,string>)=>fetch(origin+artifact,{headers})
+      const seal=(revision:number,key=randomUUID())=>post(artifact+'/seal',{expectedRevision:revision,faithfulAndDeidentified:true},key,actor.headers)
+      expect((await read(other.headers)).status).toBe(403)
+      expect((await seal(1)).status).toBe(422)
+      expect((await post(endpoint,{...payload,durationMinutes:2},key,actor.headers)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+      const formUrl=origin+'/attempts/'+attemptId+'/modules/C-PRACTICE/self-observation'
+      expect((await fetch(formUrl,{headers:other.headers})).status).toBe(403)
+      const form=(await (await fetch(formUrl,{headers:actor.headers})).json()).data
+      expect(form).toMatchObject({sourceType:'PRACTICE_SELF',nextCursor:null,observations:[{
+        artifactId:first.artifactId,observationUnitId,state:'DRAFT',observedAt:payload.observedAt,durationMinutes:24}]})
+      expect(form.dimensions).toHaveLength(4)
+      expect(JSON.stringify(form)).not.toContain('PRACTICE_MENTOR')
+      const dimensions:string[]=form.dimensions.map((d:{dimensionId:string})=>d.dimensionId)
+      const receipts=await (await fetch(origin+'/attempts/'+attemptId+'/receipts',{headers:actor.headers})).json()
+      const parent=await post('/attempts/'+attemptId+'/finalize',{expectedRevision:receipts.revision,receiptRefs:receipts.data.receiptRefs,finalizeIncomplete:true},randomUUID(),actor.headers)
+      expect(parent.status).toBe(202)
+      const snapshot=await db.teacherReportJob.findUniqueOrThrow({where:{id:parent.data.reportJobId}})
+      const fields=[...payload.fields,{fieldId:'lessonPseudonym',text:'synthetic lesson'},...dimensions.flatMap((d,i)=>[
+        {fieldId:d+'.opportunityStatus',text:i===0?'OBSERVABLE':'NOT_OBSERVABLE'},
+        {fieldId:d+'.proposedAnchor',text:i===0?'0':''},{fieldId:d+'.evidenceText',text:i===0?'Synthetic literal text':''},
+        {fieldId:d+'.nextStep',text:'Synthetic next step'}])]
+      const full={...payload,fields,expectedRevision:1}
+      expect((await post(endpoint,{...full,fields:[...fields,fields[0]]},randomUUID(),actor.headers)).status).toBe(422)
+      expect((await post(endpoint,{...full,fields:fields.map(f=>f.fieldId===dimensions[1]+'.proposedAnchor'?{...f,text:'0'}:f)},randomUUID(),actor.headers)).status).toBe(422)
+      const updated=await post(endpoint,full,randomUUID(),actor.headers)
+      expect(updated.data).toMatchObject({state:'DRAFT',revision:2,fields})
+      expect(updated.data.sourceHash).not.toBe(first.sourceHash)
+      expect((await seal(1)).error.code).toBe('REVISION_CONFLICT')
+      expect((await post(artifact+'/seal',{expectedRevision:2,faithfulAndDeidentified:false},randomUUID(),actor.headers)).status).toBe(422)
+      const sealKey=randomUUID(), confirmed=await seal(2,sealKey)
+      expect(confirmed.data).toMatchObject({state:'SEALED',revision:3,sourceHash:updated.data.sourceHash})
+      expect((await seal(2,sealKey)).data).toEqual(confirmed.data)
+      expect((await (await read(actor.headers)).json()).data).toEqual(confirmed.data)
+      expect((await post(endpoint,{...full,expectedRevision:3},randomUUID(),actor.headers)).error.code).toBe('STAGE_LOCKED')
+      const stored=await db.teacherEvidenceArtifact.findUniqueOrThrow({where:{id:first.artifactId}})
+      expect(stored.payloadCipher).not.toContain('Synthetic')
+      const audit=await db.teacherStudyCommand.findUniqueOrThrow({where:{actorId_idempotencyKey:{actorId:stored.authorRef,idempotencyKey:key}}})
+      expect(JSON.stringify(audit.result)).not.toContain('Synthetic')
+      await expect(db.teacherEvidenceArtifact.update({where:{id:first.artifactId},data:{revision:4}})).rejects.toThrow()
+      expect(await db.teacherModuleReceipt.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+      expect((await db.teacherReportJob.findUniqueOrThrow({where:{id:parent.data.reportJobId}})).snapshotHash).toBe(snapshot.snapshotHash)
+      await post('/enrollments/'+actor.id+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),actor.headers)
+      expect((await read(actor.headers)).status).toBe(403)
+      await post('/enrollments/'+actor.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),actor.headers)
+      expect(await db.teacherEvidenceArtifact.findUnique({where:{id:first.artifactId}})).toBeNull()
+      expect(await db.teacherStudyCommand.count({where:{actorId:stored.authorRef,studyId}})).toBe(0)
+    } finally { release=undefined }
+  },60000)
+
   it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('runs independent T1 lessons and unlocks only actually started cases at T2',async()=>{
     const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
     try {

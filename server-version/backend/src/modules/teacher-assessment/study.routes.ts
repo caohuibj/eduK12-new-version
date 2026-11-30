@@ -13,6 +13,7 @@ import { readTeacherDelivery, saveTeacherNavigation } from './attempt-delivery'
 import { loadPublicationCatalog } from './study-publication'
 import { readTeacherAttemptStatus } from './attempt-status'
 import { lessonId, readDevelopmentSchedule } from './development-appointment'
+import { selfObservationCommand } from './self-observation-service'
 import { startTeacherAttempt } from './attempt-start'
 import { withdrawTeacherParticipant } from './withdrawal'
 import { enrollTeacherParticipant } from './enrollment'
@@ -183,6 +184,20 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
       res.json({...result,requestId:res.locals.teacherRequestId})
     } catch(error) {commandError(error,res,next)}
   })
+  function observation(operation:'create'|'read'|'seal'|'form'):RequestHandler {
+    return async(req,res,next)=>{
+      try {
+        const target = operation === 'create' || operation === 'form' ? {attemptId:z.uuid().parse(req.params.attemptId).toLowerCase()} :
+          {artifactId:z.uuid().parse(req.params.artifactId).toLowerCase()}
+        const result = await selfObservationCommand(prisma,target,participantIdentity(req),operation,operation === 'form' ? req.query.cursor : req.body,req.get('Idempotency-Key'),deliveryProvider)
+        res.status(operation === 'create' ? 201 : 200).json({...result,requestId:res.locals.teacherRequestId})
+      } catch(error) { commandError(error,res,next) }
+    }
+  }
+  teacherStudyRouter.get('/attempts/:attemptId/modules/C-PRACTICE/self-observation',publicSurveyFeatureGuard,observation('form'))
+  teacherStudyRouter.post('/attempts/:attemptId/evidence-artifacts',publicSurveyFeatureGuard,observation('create'))
+  teacherStudyRouter.get('/evidence-artifacts/:artifactId',publicSurveyFeatureGuard,observation('read'))
+  teacherStudyRouter.post('/evidence-artifacts/:artifactId/seal',publicSurveyFeatureGuard,observation('seal'))
   const navigation=(operation:'practice'|'checkpoint'):RequestHandler=>async(req,res,next)=>{
     try {
       const result=await saveTeacherNavigation(prisma,{attemptId:z.uuid().parse(req.params.attemptId).toLowerCase(),

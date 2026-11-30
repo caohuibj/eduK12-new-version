@@ -16,7 +16,7 @@ import type { NativeStoryboard } from './storyboard-native'
 type Practice = ReturnType<typeof compilePractice>
 type Page = NonNullable<ReturnType<Practice['currentPage']>>
 type Slot = {instrumentKey:string;instrumentVersion:string;definitionHash:string;compiledRuntimeHash:string;interactions:PracticeInteraction[];development?:DevelopmentLesson;dynamic?:NativeDynamic;learning?:NativeLearning;selfReport?:NativeSelfReport;written?:NativeWrittenWork;fixed?:{source:FixedChoiceModule;definition:SituationRuntimeDefinition};storyboard?:NativeStoryboard & {definition:SituationRuntimeDefinition}}
-export type PracticeCatalog = {bankHash:string;bankId:string;scenario:TeacherScenario;practice:Practice;slots:ReadonlyMap<string,Slot>}
+export type PracticeCatalog = {bankHash:string;bankId:string;scenario:TeacherScenario;practice:Practice;slots:ReadonlyMap<string,Slot>;humanMaterials?:ReturnType<typeof loadTeacherBank>['humanMaterials']}
 const tasks:Record<string,PracticeInteraction[]> = {
   'A-LEARNING':['SINGLE_CHOICE','STAGED_CONFIRMATION','FREE_TEXT'],'A-REFLECTION':['SINGLE_CHOICE'],
   'B-OBS':['STORYBOARD','FREE_TEXT'],'B-CREATE':['STAGED_CONFIRMATION','FREE_TEXT'],'B-EXP':['FREE_TEXT'],'B-DYN':['SJT_SINGLE','STAGED_CONFIRMATION'],
@@ -43,7 +43,7 @@ export function loadPracticeCatalog(root:string,scenario:TeacherScenario):Practi
       ...(moduleId==='B-DYN' && bank.dynamicModule?{dynamic:bank.dynamicModule}:{}),
       ...(moduleId==='B-OBS' && bank.storyboardAssets?{storyboard:{boards:bank.storyboards,assets:bank.storyboardAssets,definition}}:{})})
   }
-  return {scenario,bankHash:bank.bankHash,bankId:bank.bankId,practice:bank.practice,slots}
+  return {scenario,bankHash:bank.bankHash,bankId:bank.bankId,practice:bank.practice,slots,humanMaterials:bank.humanMaterials}
 }
 
 // v1.0.0 projects activated before the manifest included the independent practice digest.
