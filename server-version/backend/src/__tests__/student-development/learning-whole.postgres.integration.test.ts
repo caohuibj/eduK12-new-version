@@ -11,6 +11,7 @@ import { getCognitiveRegistryEntry } from '../../modules/cognitive/cognitive.reg
 import { freezeAssignmentProfile, hashResolvedConfig, readFrozenReport } from '../../modules/cognitive/profile-freeze'
 import { getCognitiveV2TaskDefinition } from '../../modules/cognitive/v2/registry'
 import { createSessionConfigSnapshot } from '../../modules/cognitive/v2/session-snapshot'
+import { seedStandaloneTaskAttempt } from './fixtures/standalone-task-attempt'
 import { mountCompositeWholeV2Routes, startCompositeWholeV2Attempt } from '../../modules/composite/whole-v2.routes'
 import { learningConfig } from '../../modules/student-development/learning/binding'
 import { learningConfigVersion, learningIdentities, learningVersion } from '../../modules/student-development/learning/identity'
@@ -89,9 +90,12 @@ suite('School learning WHOLE_V2 in isolated PostgreSQL', () => {
       await tx.$executeRaw`INSERT INTO assessment_run_relationship_snapshots (id,organization_id,run_id,relationship_kind,
         subject_actor_snapshot_id,respondent_actor_snapshot_id,snapshot_payload,snapshot_hash)
         VALUES (${graph.relationship},${graph.organization},${graph.run},'SELF',${graph.actor},${graph.actor},'{}'::jsonb,${canonicalHash({})})`
-      await startCompositeWholeV2Attempt(tx, { id: attemptId, compositeAssessmentId: compositeId, plan,
+      const standalone = { id: attemptId, compositeAssessmentId: compositeId, plan,
         userId: actor, subjectUserId: actor, respondentUserId: actor, participantKey: 's2-' + actor, attemptNo: 1,
-        episodeId: graph.episode, assignmentRef: graph.assignment, receiptOnly: false })
+        episodeId: graph.episode, assignmentRef: graph.assignment, receiptOnly: false } as const
+      await expect(startCompositeWholeV2Attempt(tx, standalone)).rejects.toThrow('REFERENCE_MISMATCH')
+      expect(await tx.compositeAssessmentAttempt.count({ where: { id: attemptId } })).toBe(0)
+      await seedStandaloneTaskAttempt(tx, standalone)
       await tx.$executeRaw`INSERT INTO assessment_run_executions (id,organization_id,run_id,track_id,subject_actor_snapshot_id,
         respondent_actor_snapshot_id,relationship_snapshot_id,status,relational_assignment_id,runtime_binding_kind,runtime_binding_ref,started_at)
         VALUES (${graph.execution},${graph.organization},${graph.run},${graph.track},${graph.actor},${graph.actor},${graph.relationship},

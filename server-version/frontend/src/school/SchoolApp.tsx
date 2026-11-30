@@ -680,7 +680,7 @@ function SchoolApplication(){
             </details>}
           {page==='activities'&&schoolId&&access&&canManageSchoolActivities(access)&&<SchoolActivityManager
             key={'SchoolActivityManager:'+user?.id+':'+schoolId} api={api} assessmentResources={assessmentResources} organizationId={schoolId}
-            compact={ordinaryTeacher||groupedWorkspace} isAdmin={schoolAdmin} classes={units} canAuthorPrivateTools={canAuthorPrivateTools} actorKey={user?.id}/>}
+            compact={ordinaryTeacher||groupedWorkspace} isAdmin={schoolAdmin} classes={units} developmentRehearsalEnabled={studentDevelopmentReportsEnabled} canAuthorPrivateTools={canAuthorPrivateTools} actorKey={user?.id}/>}
           {page==='group-reports'&&(schoolAdmin||(psychologyStaff&&access?.capabilities.includes('PSYCHOLOGY_STAFF')))&&schoolId
             &&!access?.explicitDenies.some(x=>['*','REPORT_READ','ORG_GROUP_REPORT_V1'].includes(x))
             &&<><SchoolGroupReports compact={groupedWorkspace} key={'SchoolGroupReports:'+schoolId} api={api} organizationId={schoolId}/>

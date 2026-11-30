@@ -1,3 +1,4 @@
+import { isSchoolProfessionalRehearsal } from '../student-development/rehearsal-scope'
 import {sealPrivateFormRuntimeForPublication} from '../education-tools/private-tool.form-runtime-resources'
 import {selfCompositionReportTracks,hasConfiguredSelfCompositionReport,educationParticipantReportPublishOption} from './participant-report-option'
 import {publishPrivateCompositionRuntime} from '../education-tools/private-tool.composition-source'
@@ -726,7 +727,8 @@ const resolvePairs = async (tx: Tx, organizationId: string, track: PreparedTrack
     selectorAllows(track.subjectSelector, subjectFilter, pair.subject, pair)
     && selectorAllows(track.respondentSelector, respondentFilter, pair.respondent, pair)
     && (campusSelected===null||(()=>{
-      const students=[pair.subject,pair.respondent].filter(actor=>actor.actorRole==='STUDENT')
+      const students = isSchoolProfessionalRehearsal(track.resourcePolicy) && pair.subject.actorRole === 'CLIENT'
+        ? [pair.subject] : [pair.subject,pair.respondent].filter(actor=>actor.actorRole==='STUDENT')
       return students.length>0 && students.every(actor =>
         actor.provenanceKind==='ORG_MEMBER' && campusSelected.has(actor.membershipId))
     })())
@@ -906,7 +908,9 @@ const assertPublisherScope = (authority: PublisherAuthority, actorUserId: string
   if(authority.schoolPsychologyPublisher){
     // Current owner permission and approved same-school students were resolved above.
     // Observer pairs come from canonical parent/class relationship rows, not client roles.
-    allowed=permitsOwnSchoolActivityPair(pair,policy?.initiationModes)
+    allowed=permitsOwnSchoolActivityPair(pair,policy?.initiationModes) || (isSchoolProfessionalRehearsal(policy)
+      && pair.relationshipKind === 'COUNSELOR_CLIENT' && pair.respondent.userId === actorUserId
+      && pair.subject.provenanceKind === 'ORG_MEMBER' && authority.counselorClientMembershipIds.has(pair.subject.membershipId))
     if(!allowed)throw new RunPublishError('RUN_PUBLISH_SCOPE',
       'School psychologist may publish selected students self reports or related parent/homeroom teacher reports',403)
     return

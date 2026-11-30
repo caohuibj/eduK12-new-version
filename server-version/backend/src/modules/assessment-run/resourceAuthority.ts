@@ -191,6 +191,11 @@ export const createRelationalRunResourceAdapter = (input: {
     family: input.family,
     capabilities,
     async resolveExact(ref) {
+      if (!input.registry && ref.family === 'BUNDLE' && ref.key.startsWith('student-development-rehearsal:')) {
+        const { readRehearsalResource } = await import('../student-development/rehearsal-resource')
+        const { prisma } = await import('../../config/database')
+        return (await readRehearsalResource(prisma, ref)).policy
+      }
       const identity = {
         resourceKind: input.family,
         resourceKey: ref.key,

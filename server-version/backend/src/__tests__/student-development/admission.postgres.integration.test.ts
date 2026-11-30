@@ -1,7 +1,12 @@
 import { PrismaClient, type Prisma } from '@prisma/client'
 import { randomUUID } from 'node:crypto'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { createAttemptConsent } from '../../modules/assessment-identity/identity'
+import { canonicalHash } from '../../modules/assessment-runtime/canonical'
+import { buildCompositePublicationPlan, type CompositePublicationSlotV1 } from '../../modules/assessment-runtime/composite-publication-plan'
+import { startCompositeWholeV2Attempt } from '../../modules/composite/whole-v2.routes'
+import { developmentReportIdentity } from '../../modules/student-development/reports/report-content'
+import { selectStudentDevelopmentPlan, studentDevelopmentManifestHash } from '../../modules/student-development/plans'
 import { assertDevelopmentConsents, assertDevelopmentProfessionalDetail,
   guardDevelopmentAnnualUse } from '../../modules/student-development/admission'
 import { integrationDatabaseUrl, requireIsolatedReleaseDatabase } from '../integration/integration-env'
@@ -86,6 +91,54 @@ suite('student development policy in PostgreSQL', () => {
     await db.organization.deleteMany({ where: { id: { in: [ids.organization, ids.otherSchool] } } })
     await db.user.deleteMany({ where: { id: { in: [ids.subject, ids.parent, ids.professional, ids.admin] } } })
     await db.$disconnect()
+  })
+
+  it.each(['G_D_MATH', 'M_D', 'H_E'])('requires current student and guardian consent before creating a %s attempt', async planKey => {
+    const selection = { planKey, version: '1.0.0', band: 'G46', role: 'student',
+      subject: planKey === 'M_D' ? 'mathematics' : 'general' } as const
+    const { plan, slots } = selectStudentDevelopmentPlan(selection)
+    const compositeId = randomUUID()
+    const publication = buildCompositePublicationPlan({ compositeId, title: plan.title,
+      studentDevelopment: { ...selection, declarationHash: studentDevelopmentManifestHash },
+      studentDevelopmentReport: developmentReportIdentity,
+      // START needs the frozen slot identities. These tests never hand partial task materials to a runner.
+      slots: slots.map(slot => ({ slotKey: slot.slotKey, unitType: slot.family, position: slot.position,
+        definitionHash: canonicalHash(slot), required: slot.requiredForReport, instrumentKey: slot.logicalTool })) as CompositePublicationSlotV1[],
+    })
+    const rollback = new Error('roll back synthetic START records')
+    vi.stubEnv('STUDENT_DEVELOPMENT_SUPPORT_REHEARSAL', 'true')
+    try {
+      await expect(db.$transaction(async tx => {
+        await tx.compositeAssessment.create({ data: { id: compositeId, code: compositeId, name: plan.title, createdBy: ids.admin } })
+        const seed = async (role: 'SELF' | 'PARENT') => tx.assessmentAttemptConsent.create({ data: {
+          subjectUserId: ids.subject, respondentUserId: role === 'SELF' ? ids.subject : ids.parent, respondentType: role,
+          purpose: 'student-development:' + plan.purpose + ':' + scope.episodeId, acceptedAt: new Date(),
+          visibilityScope: 'student-development:' + ids.organization + ':' + developmentReportIdentity.digest,
+          consentVersion: developmentReportIdentity.version, consentHash: developmentReportIdentity.digest,
+        } })
+        const revoke = (id: string) => tx.assessmentAttemptConsent.update({ where: { id }, data: { revokedAt: new Date() } })
+        const attemptId = randomUUID()
+        const start = () => startCompositeWholeV2Attempt(tx, { id: attemptId, compositeAssessmentId: compositeId, plan: publication,
+          episodeId: scope.episodeId, userId: ids.subject, subjectUserId: ids.subject, respondentUserId: ids.subject,
+          participantKey: ids.subject, attemptNo: 1, assignmentRef: 'synthetic:' + attemptId })
+        const denied = async () => {
+          await expect(start()).rejects.toThrow('CONSENT_MISSING')
+          expect(await tx.compositeAssessmentAttempt.count({ where: { episodeId: scope.episodeId, compositeAssessmentId: compositeId } })).toBe(0)
+        }
+        const guardianOnly = await seed('PARENT')
+        await denied()
+        await revoke(guardianOnly.id)
+        const studentOnly = await seed('SELF')
+        await denied()
+        await revoke(studentOnly.id)
+        await seed('PARENT')
+        await denied()
+        await seed('SELF')
+        await expect(start()).resolves.toMatchObject({ attemptId, publicationHash: publication.publicationHash })
+        expect(await tx.compositeAssessmentAttempt.count({ where: { id: attemptId } })).toBe(1)
+        throw rollback
+      })).rejects.toBe(rollback)
+    } finally { vi.unstubAllEnvs() }
   })
 
   it('binds distinct accepted consent records to one school, purpose, episode and disclosure version', async () => {

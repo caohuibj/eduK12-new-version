@@ -12,14 +12,21 @@ import { getCognitiveRegistryEntry } from '../../modules/cognitive/cognitive.reg
 import { freezeAssignmentProfile, hashResolvedConfig, readFrozenReport } from '../../modules/cognitive/profile-freeze'
 import { getCognitiveV2TaskDefinition } from '../../modules/cognitive/v2/registry'
 import { createSessionConfigSnapshot } from '../../modules/cognitive/v2/session-snapshot'
+import { seedStandaloneTaskAttempt } from './fixtures/standalone-task-attempt'
 import { mountCompositeWholeV2Routes, startCompositeWholeV2Attempt } from '../../modules/composite/whole-v2.routes'
 import { emotionConfig, emotionConfigVersion, emotionTestType, emotionVersion, type EmotionConfig } from '../../modules/student-development/emotion/identity'
 import { boundEmotionBank } from '../../modules/student-development/emotion/materials'
 import { specialtyConfig, specialtyConfigVersion, specialtyIdentities, specialtyVersion, type SpecialtyConfig } from '../../modules/student-development/specialty/identity'
-import { boundSpecialtyBank } from '../../modules/student-development/specialty/materials'
+import * as specialtyMaterials from '../../modules/student-development/specialty/materials'
 import {
-  assignWorkReview, listWorkReviews, readWorkReview, readWorkReviewOutcome, submitWorkRating,
+  assignWorkReview, listWorkReviews, readFinalWorkReviewOutcome, readWorkReview, readWorkReviewOutcome, submitWorkRating,
 } from '../../modules/student-development/specialty/work-review.service'
+import { createSqlRelationalAssignmentRepository } from '../../modules/assessment-relational/repository'
+import { readCompositeFinalFacts } from '../../modules/assessment-runtime/composite-final.reader'
+import { reviewedDevelopmentReport } from '../../modules/student-development/reports/reviewed-work'
+import { studentDevelopmentManifestHash } from '../../modules/student-development/plans'
+import { developmentReportIdentity } from '../../modules/student-development/reports/report-content'
+import { readDevelopmentFinal } from '../../modules/student-development/reports/source'
 import type { UserRole } from '../../types'
 import { integrationDatabaseUrl, requireIsolatedReleaseDatabase } from '../integration/integration-env'
 import { syntheticSpecialtyBank } from './fixtures/specialty-synthetic'
@@ -46,6 +53,7 @@ const hour = 3_600_000
 suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL', () => {
   const studentId = randomUUID()
   const proctorId = randomUUID()
+  const guardianId = randomUUID()
   const adminId = randomUUID()
   const raters = [randomUUID(), randomUUID(), randomUUID()] as [string, string, string]
   const org = randomUUID()
@@ -67,6 +75,8 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
     const assignmentId = randomUUID()
     const executionId = randomUUID()
     const consentId = randomUUID()
+    const issuanceId = randomUUID()
+    const projectGuardianConsentId = randomUUID()
     const { testType, name } = 'task' in config ? specialtyIdentities[config.task]
       : { testType: emotionTestType, name: '校园情绪理解与情境证据' }
     const version = 'task' in config ? specialtyVersion : emotionVersion
@@ -82,10 +92,13 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
       runtime: { runtimeGeneration: 'UNIFIED_V1', compiledRuntime: runtime } })
     const frozen = freezeAssignmentProfile({ entry: getCognitiveRegistryEntry(testType, version, version)!,
       profile: 'standard', baseConfig: config })
-    const slot: CompositePublicationCognitiveSlot = { slotKey: 'cognitive:' + itemId, itemId, testType, unitType: 'COGNITIVE', title: name,
+    const slot: CompositePublicationCognitiveSlot = { slotKey: proctored ? 'slot_2' : 'cognitive:' + itemId, itemId, testType, unitType: 'COGNITIVE', title: name,
       required: true, position: 0, profile: 'standard', definitionHash: canonicalHash(snapshot), resolvedConfigHash: hashResolvedConfig(config),
       sessionSnapshot: snapshot, compiledRuntime: runtime, frozenReport: readFrozenReport(frozen.resolvedReportSnapshotEncrypted) }
-    const plan = buildCompositePublicationPlan({ compositeId, title: name, slots: [slot] })
+    const plan = buildCompositePublicationPlan({ compositeId, title: name, slots: [slot],
+      ...(proctored ? { studentDevelopment: { planKey: config.task === 'G05' ? 'G_D_MATH' : 'G_D_CREATIVE',
+        version, role: 'school_proctor', band: bandForm.band, subject: 'general', declarationHash: studentDevelopmentManifestHash },
+        studentDevelopmentReport: developmentReportIdentity } : {}) })
     await saveCompositePublicationPlan(plan)
     await prisma.$transaction(async tx => {
       await tx.compositeAssessment.create({ data: { id: compositeId, code: 's4-' + compositeId, name, createdBy: adminId } })
@@ -96,19 +109,33 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
       const { assessmentEpisodeId: episodeId } = await getOrCreateOrganizationEpisodeAllocationInTransaction(tx, {
         organizationId: org, runId: run, trackId: track, subjectActorSnapshotId: studentSnapshot, initiatedByUserId: adminId,
       })
+      const consent = { subjectUserId: studentId, respondentUserId: actor, respondentType: actorRole === 'TEACHER' ? 'TEACHER' : 'SELF',
+        consentVersion: 'synthetic', consentHash: hash, purpose: 'organization_run:BUNDLE:' + compositeId + ':' + version,
+        visibilityScope: 'PRIVATE_RESPONDENT', shareTargetsJson: [] }
+      if (proctored) await tx.assessmentAttemptConsent.create({ data: { id: issuanceId, ...consent, acceptedAt: null } })
       await tx.assessmentAttemptConsent.create({ data: {
-        id: consentId, subjectUserId: studentId, respondentUserId: actor, respondentType: relation,
-        consentVersion: 'synthetic', consentHash: hash, purpose: 'synthetic', visibilityScope: 'synthetic',
-        acceptedAt: new Date(wall - hour),
+        id: consentId, priorConsentId: proctored ? issuanceId : null, ...consent, acceptedAt: new Date(wall - hour),
       } })
-      await tx.relationalAssessmentAssignment.create({ data: {
-        id: assignmentId, episodeId, subjectUserId: studentId, respondentUserId: actor, createdByUserId: adminId,
+      const recordedAt = new Date().toISOString()
+      const relationship = { schemaVersion: 1, relationshipKind: relation, relationshipRef: null, subjectUserId: studentId, subjectRole: 'STUDENT',
+        respondentUserId: actor, respondentRole: actorRole, courseId: null, verifiedAt: recordedAt, facts: {} } as const
+      await createSqlRelationalAssignmentRepository(tx).create({
+        assignmentId, episodeId, subjectUserId: studentId, respondentUserId: actor, createdByUserId: adminId,
         subjectRole: 'STUDENT', respondentRole: actorRole, relationshipKind: relation,
-        relationshipSnapshotJson: {}, relationshipSnapshotHash: hash, perspective: proctored ? 'OBSERVER_REPORT' : 'SELF_REPORT',
+        relationshipSnapshot: relationship, relationshipSnapshotHash: canonicalHash(relationship), relationshipRef: null,
+        applicabilityHash: hash, analysisMode: 'INDIVIDUAL_ONLY', minimumRespondents: null, perspective: proctored ? 'OBSERVER_REPORT' : 'SELF_REPORT',
         resourceKind: 'BUNDLE', resourceKey: compositeId, resourceVersion: version,
-        visibilityPolicyKey: 'PRIVATE_RESPONDENT', status: 'STARTED', startedAt: new Date(), consentId,
-      } })
-      await startCompositeWholeV2Attempt(tx, { id, compositeAssessmentId: compositeId, plan, userId: actor,
+        visibilityPolicyKey: 'observer_private_respondent_v1', policyDomain: 'ORGANIZATION_RUN', status: 'STARTED', startedAt: recordedAt,
+        createdAt: recordedAt, completedAt: null, revokedAt: null, consentId: proctored ? issuanceId : consentId,
+      })
+      if (proctored) await tx.assessmentAttemptConsent.createMany({ data: [
+        { id: randomUUID(), respondentUserId: studentId, respondentType: 'SELF' },
+        { id: projectGuardianConsentId, respondentUserId: guardianId, respondentType: 'PARENT' },
+      ].map(row => ({ ...row, subjectUserId: studentId, consentVersion: developmentReportIdentity.version, consentHash: hash,
+        purpose: 'student-development:DEVELOPMENT:' + episodeId, visibilityScope: 'student-development:' + org + ':' + developmentReportIdentity.digest,
+        acceptedAt: new Date(wall - hour) })) })
+      const startAttempt = proctored ? startCompositeWholeV2Attempt : seedStandaloneTaskAttempt
+      await startAttempt(tx, { id, compositeAssessmentId: compositeId, plan, userId: actor,
         subjectUserId: studentId, respondentUserId: actor, participantKey: 's4-' + actor, attemptNo: 1,
         episodeId, assignmentRef: assignmentId, consentId, receiptOnly: false })
       await tx.$executeRaw`INSERT INTO assessment_run_executions (id,organization_id,run_id,track_id,subject_actor_snapshot_id,
@@ -116,7 +143,7 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
         VALUES (${executionId},${org},${run},${track},${studentSnapshot},${roleSnapshot},${proctored ? teacher : self},
           'STARTED',${assignmentId},'COMPOSITE',${id},now())`
     })
-    return { id, plan, slot, executionId, assignmentId, consentId, actor, actorRole }
+    return { id, plan, slot, executionId, assignmentId, consentId, issuanceId, projectGuardianConsentId, actor, actorRole }
   }
   const visits = new Map<string, Awaited<ReturnType<typeof visit>>>()
   async function add(config: SpecialtyConfig | EmotionConfig) {
@@ -133,6 +160,9 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
         await tx.user.create({ data: { id, username: 's4-' + id, passwordHash: 'synthetic',
           role: id === studentId ? 'STUDENT' : 'TEACHER', teacherApproved: id !== studentId, accountDomain: 'SCHOOL' } })
       }
+      await tx.user.create({ data: { id: guardianId, username: 's4-' + guardianId, passwordHash: 'synthetic', role: 'PARENT', accountDomain: 'SCHOOL' } })
+      await tx.parentStudentRelationship.create({ data: { id: randomUUID(), parentUserId: guardianId, studentUserId: studentId,
+        status: 'ACTIVE', approvedAt: new Date(wall - hour) } })
       await tx.organization.create({ data: { id: org, name: 'S4 synthetic School', productDomain: 'SCHOOL', createdByUserId: adminId } })
       const members = new Map()
       for (const id of [studentId, proctorId, adminId, ...raters]) {
@@ -145,6 +175,12 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
         VALUES (${randomUUID()},${org},${members.get(adminId)},'HUISCHOOL','PRODUCT_ADMIN',${adminId})`
       await tx.$executeRaw`INSERT INTO assessment_runs (id,organization_id,name,status,version,created_by_user_id,published_at)
         VALUES (${run},${org},'S4 synthetic case','PUBLISHED',1,${adminId},now())`
+      const course = await tx.course.create({ data: { title: '合成作品演练', courseCode: 's4-' + run, creatorId: adminId,
+        courseType: 'CAMPUS_ACTIVITY', organizationId: org, isRecruiting: false } })
+      await tx.$executeRaw`INSERT INTO campus_activities (course_id,organization_id,owner_membership_id,purpose,status)
+        VALUES (${course.id},${org},${members.get(adminId)},'STUDENT_WELLBEING','OPEN')`
+      await tx.$executeRaw`INSERT INTO campus_activity_runs (course_id,organization_id,run_id,bound_by_user_id)
+        VALUES (${course.id},${org},${run},${adminId})`
       for (const [id, userId, role] of [[studentSnapshot, studentId, 'STUDENT'], [proctorSnapshot, proctorId, 'TEACHER']]) {
         await tx.$executeRaw`INSERT INTO assessment_run_actor_snapshots (id,organization_id,run_id,provenance_kind,user_id,membership_id,
           actor_role,snapshot_payload,snapshot_hash) VALUES (${id},${org},${run},'ORG_MEMBER',
@@ -216,7 +252,7 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
     const wrong = client(await add(specialtyConfig({ ...bandForm, form: 'B', task: 'G04', domain: 'N', visit: 'DELAY' })))
     const early = client(delayed)
     expect((await early.send(early.path, early.request())).status).toBe(409)
-    const bank = boundSpecialtyBank()
+    const bank = specialtyMaterials.boundSpecialtyBank()
     const answer = new Map(bank.G04.map(row => [row.id, row.key]))
     const visit = client(initial)
     await visit.step()
@@ -306,7 +342,23 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
     const outcome = () => prisma.$transaction(tx => readWorkReviewOutcome(tx, adminId,
       { organizationId: org, attemptId: current.id, slotKey: current.slot.slotKey }))
     expect(await outcome()).toMatchObject({ items: [{ status: 'PENDING_REVIEW', resolved: null }] })
+    const final = await readCompositeFinalFacts(prisma, { attemptId: current.id, attemptEpoch: 1 })
+    const binding = { ...final!.meta, organizationId: org, slotKey: current.slot.slotKey, scoringVersion: current.slot.sessionSnapshot.scoringVersion }
+    const reportUnit = () => prisma.$transaction(async tx =>
+      (await reviewedDevelopmentReport(tx, await readDevelopmentFinal(tx, binding), 'PROFESSIONAL')).units[0])
+    expect(await reportUnit()).toMatchObject({ quality: 'PENDING_REVIEW', metrics: [] })
+    await expect(prisma.$transaction(tx => readFinalWorkReviewOutcome(tx, { ...binding, factsHash: 'b'.repeat(64) })))
+      .rejects.toMatchObject({ code: 'WORK_REVIEW_CONFLICT' })
+    await expect(prisma.$transaction(tx => readFinalWorkReviewOutcome(tx, { ...binding, scoringVersion: '2.0.0' })))
+      .rejects.toMatchObject({ code: 'WORK_REVIEW_CONFLICT' })
     expect(await rate(raters[2], 1)).toEqual({ accepted: true, replayed: false })
+    const currentBank = vi.spyOn(specialtyMaterials, 'boundSpecialtyBank').mockImplementation(() => { throw new Error('v1 retired from authoring') })
+    try {
+      expect(await reportUnit()).toMatchObject({ quality: 'PARTIAL', metrics: expect.arrayContaining([
+        expect.objectContaining({ metricId: 'mathItem1', value: 3 }), expect.objectContaining({ metricId: 'reviewedMathRatio', value: null }),
+      ]) })
+    } finally { currentBank.mockRestore() }
+    expect(JSON.stringify(await reportUnit())).not.toContain(work)
     expect(await outcome()).toMatchObject({
       items: [{ status: 'REVIEWED', resolved: { point1: 1 } }],
       summary: { math: { reviewed: 1, points: 3, maximum: 4, ratio: null } },
@@ -314,8 +366,18 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
     expect(await prisma.$queryRaw`
       SELECT position FROM student_development_work_ratings WHERE review_id = ${assigned.reviewId} ORDER BY position
     `).toEqual([{ position: 1 }, { position: 2 }, { position: 3 }])
-    await prisma.assessmentAttemptConsent.update({ where: { id: current.consentId }, data: { revokedAt: new Date() } })
+    const rollback = new Error('roll back synthetic observer consent withdrawal')
+    await expect(prisma.$transaction(async tx => {
+      await tx.assessmentAttemptConsent.update({ where: { id: current.issuanceId }, data: { revokedAt: new Date() } })
+      await expect(readFinalWorkReviewOutcome(tx, binding)).rejects.toMatchObject({ statusCode: 403 })
+      throw rollback
+    })).rejects.toBe(rollback)
+    await prisma.assessmentAttemptConsent.update({ where: { id: current.projectGuardianConsentId }, data: { revokedAt: new Date() } })
+    expect(await prisma.$transaction(tx => listWorkReviews(tx, raters[0], org))).toEqual([])
+    await expect(prisma.$transaction(tx => submitWorkRating(tx, raters[0], assigned.reviewId, { rubricVersion: '1.0.0',
+      artifactDigest: assigned.artifactDigest, rating: { point1: 1, point2: 1, point3: 0, point4: 1 } }))).rejects.toMatchObject({ statusCode: 403 })
     await expect(inspect(raters[0])).rejects.toMatchObject({ statusCode: 403 })
+    await expect(reportUnit()).rejects.toThrow('REPORT_RESTRICTED')
   }, 45_000)
 
   it('locks all-wrong H01 as independent education evidence without any support case or event', async () => {
