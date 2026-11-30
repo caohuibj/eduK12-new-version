@@ -1,3 +1,4 @@
+import type { LearningStepRequest, LearningStepResponse } from '../cognitive/tasks/shared/LearningExperimentTask'
 import type { ApiResponse } from '../../types'
 import type { AssessmentVideoCapabilitySources } from '../assessment-media/types'
 import type { CognitivePresentationDefinitionV1, CognitiveSession } from '../cognitive/types'
@@ -224,6 +225,7 @@ export interface WholeV2Receipt {
 }
 
 export interface WholeV2Client {
+  advanceLearningStep?: (slotKey: string, request: LearningStepRequest) => Promise<LearningStepResponse>
   loadMeta: () => Promise<ApiResponse<WholeV2Meta>>
   loadTemplate: (templateHash: string) => Promise<ApiResponse<WholeV2Template>>
   readCheckpoint: () => Promise<ApiResponse<WholeV2CheckpointSnapshot>>

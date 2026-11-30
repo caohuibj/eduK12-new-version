@@ -1,0 +1,57 @@
+import { useRef, useState } from 'react'
+import type { LearningTask } from './learning-slot'
+import {
+  LearningExperimentGuide, LearningExperimentStep, type LearningExperimentAction, type LearningExperimentView, type RestudyAnswerDetail,
+} from './LearningExperimentStep'
+
+type StepAction = { type: 'start' | 'present' | 'refresh' } | { type: 'commit'; command: LearningExperimentAction }
+export type LearningStepRequest = { action: StepAction; expectedRevision: number; attemptEpoch: number }
+export type LearningStepResponse = { revision: number; status: 'ACTIVE' | 'LOCKED'; view: LearningExperimentView | RestudyAnswerDetail | null }
+
+export function LearningExperimentTask({ task, initialRevision, advance, onLocked }: {
+  task: LearningTask
+  initialRevision: number
+  advance: (action: StepAction, revision: number) => Promise<LearningStepResponse>
+  onLocked: () => Promise<void>
+}) {
+  const revision = useRef(initialRevision)
+  const inFlight = useRef(false)
+  const [screen, setScreen] = useState<{ view: LearningExperimentView; revision: number } | null>(null)
+  const [detail, setDetail] = useState<RestudyAnswerDetail | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  async function call(action: StepAction) {
+    if (inFlight.current) return
+    inFlight.current = true
+    setBusy(true)
+    setDetail(null)
+    try {
+      let result = await advance(action, revision.current)
+      revision.current = result.revision
+      if (result.status === 'ACTIVE' && !result.view) {
+        result = await advance({ type: 'present' }, revision.current)
+        revision.current = result.revision
+      }
+      if (result.status === 'LOCKED') {
+        setScreen(null)
+        await onLocked()
+      } else if (result.view?.phase === 'restudyAnswerDetail') setDetail(result.view)
+      else if (result.view) setScreen({ view: result.view, revision: result.revision })
+      else throw new Error('缺少服务端任务步骤')
+    } catch {
+      setScreen(null)
+      setFailed(true)
+    } finally {
+      setBusy(false)
+      inFlight.current = false
+    }
+  }
+
+  if (failed) return <section role="alert">
+    <p>步骤未确认。请刷新本页，系统会保留已记录的作答并锁定中断状态。</p>
+  </section>
+  if (!screen) return <LearningExperimentGuide task={task} disabled={busy} start={() => void call({ type: 'start' })} />
+  return <LearningExperimentStep view={screen.view} revision={screen.revision} answerDetail={detail}
+    disabled={busy} send={command => void call({ type: 'commit', command })} />
+}

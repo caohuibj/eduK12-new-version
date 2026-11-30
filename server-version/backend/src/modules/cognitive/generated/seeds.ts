@@ -109,11 +109,15 @@ import { seeds as task106 } from '../tasks/selectiverestudy/seeds'
 import { seeds as task107 } from '../tasks/sentencereadingfluency/seeds'
 import { seeds as task108 } from '../tasks/smelltasteid/seeds'
 import { seeds as task109 } from '../tasks/soundflash/seeds'
-import { seeds as task110 } from '../tasks/symbolquantity/seeds'
-import { seeds as task111 } from '../tasks/timedarithmetic/seeds'
-import { seeds as task112 } from '../tasks/timeorientation/seeds'
-import { seeds as task113 } from '../tasks/tonedelaymatch/seeds'
-import { seeds as task114 } from '../tasks/voiceemotion/seeds'
+import { seeds as task110 } from '../tasks/stu_challenge_choice/seeds'
+import { seeds as task111 } from '../tasks/stu_learning_judgment/seeds'
+import { seeds as task112 } from '../tasks/stu_motive_reengage/seeds'
+import { seeds as task113 } from '../tasks/stu_study_allocation/seeds'
+import { seeds as task114 } from '../tasks/symbolquantity/seeds'
+import { seeds as task115 } from '../tasks/timedarithmetic/seeds'
+import { seeds as task116 } from '../tasks/timeorientation/seeds'
+import { seeds as task117 } from '../tasks/tonedelaymatch/seeds'
+import { seeds as task118 } from '../tasks/voiceemotion/seeds'
 export const cognitiveSeeds = [
   task0[0],
   task1[0],
@@ -331,11 +335,35 @@ export const cognitiveSeeds = [
   task108[0],
   task109[0],
   task110[0],
+  task110[1],
+  task110[2],
+  task110[3],
+  task110[4],
+  task110[5],
   task111[0],
   task111[1],
   task111[2],
+  task111[3],
+  task111[4],
+  task111[5],
   task112[0],
+  task112[1],
+  task112[2],
+  task112[3],
+  task112[4],
+  task112[5],
   task113[0],
-  task19[2],
+  task113[1],
+  task113[2],
+  task113[3],
+  task113[4],
+  task113[5],
   task114[0],
+  task115[0],
+  task115[1],
+  task115[2],
+  task116[0],
+  task117[0],
+  task19[2],
+  task118[0],
 ]

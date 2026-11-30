@@ -108,11 +108,15 @@ import { catalog as task105 } from '../tasks/selectiverestudy/governance'
 import { catalog as task106 } from '../tasks/sentencereadingfluency/governance'
 import { catalog as task107 } from '../tasks/smelltasteid/governance'
 import { catalog as task108 } from '../tasks/soundflash/governance'
-import { catalog as task109 } from '../tasks/symbolquantity/governance'
-import { catalog as task110 } from '../tasks/timedarithmetic/governance'
-import { catalog as task111 } from '../tasks/timeorientation/governance'
-import { catalog as task112 } from '../tasks/tonedelaymatch/governance'
-import { catalog as task113 } from '../tasks/voiceemotion/governance'
+import { catalog as task109 } from '../tasks/stu_challenge_choice/governance'
+import { catalog as task110 } from '../tasks/stu_learning_judgment/governance'
+import { catalog as task111 } from '../tasks/stu_motive_reengage/governance'
+import { catalog as task112 } from '../tasks/stu_study_allocation/governance'
+import { catalog as task113 } from '../tasks/symbolquantity/governance'
+import { catalog as task114 } from '../tasks/timedarithmetic/governance'
+import { catalog as task115 } from '../tasks/timeorientation/governance'
+import { catalog as task116 } from '../tasks/tonedelaymatch/governance'
+import { catalog as task117 } from '../tasks/voiceemotion/governance'
 export const cognitiveCatalog = {
   'reaction': task0,
   'memory': task1,
@@ -223,9 +227,13 @@ export const cognitiveCatalog = {
   'sentencereadingfluency': task106,
   'smelltasteid': task107,
   'soundflash': task108,
-  'symbolquantity': task109,
-  'timedarithmetic': task110,
-  'timeorientation': task111,
-  'tonedelaymatch': task112,
-  'voiceemotion': task113,
+  'stu_challenge_choice': task109,
+  'stu_learning_judgment': task110,
+  'stu_motive_reengage': task111,
+  'stu_study_allocation': task112,
+  'symbolquantity': task113,
+  'timedarithmetic': task114,
+  'timeorientation': task115,
+  'tonedelaymatch': task116,
+  'voiceemotion': task117,
 }

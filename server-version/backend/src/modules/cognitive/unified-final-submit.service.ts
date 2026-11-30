@@ -1,3 +1,4 @@
+import { learningTaskFromIdentity } from '../student-development/learning/identity'
 import {assertCurrentStudyPrincipal} from '../anonymous-study/admission-principal'
 import {assertPrivateFormFinalCurrent} from '../assessment-run/educationPrivateFormExecution'
 import { lockTrainingFlowFinalAdmission, requiresTrainingFlowFinalLock } from '../composite/training-variant-child-scope'
@@ -113,6 +114,9 @@ const assertFrozenAdmission = async (
   admission: FrozenUnitAdmissionV1,
   input: UnifiedCognitiveFinalSubmitInput,
 ): Promise<void> => {
+  if (learningTaskFromIdentity(session.testType, session.engineVersion, session.scoringVersion)) {
+    throw new InstrumentFinalSubmitError('INSTRUMENT_NOT_AVAILABLE', '此试测须通过学校整卷统一提交', 409)
+  }
   if (session.runtimeGeneration !== 'UNIFIED_V1' || !session.compiledRuntimeHash) {
     throw new InstrumentFinalSubmitError('DEFINITION_MISMATCH', '认知运行时快照缺失，请重启后重新作答', 409)
   }

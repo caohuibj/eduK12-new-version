@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "stu_learning_judgment",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic stop before formal observation with no private item responses. Frozen behavior goldens with the original private bank are validated separately by the student-development scorer suite.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "band": "G46",
+          "form": "A",
+          "materialDigest": "c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-stopped-at-practice",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "STUDENT_DEVELOPMENT_LEARNING_V1",
+              "task": "M03",
+              "state": {
+                "phase": "finished",
+                "planHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "endReason": "EXITED",
+                "probabilityUnderstood": false,
+                "studyInterrupted": false,
+                "judgments": [],
+                "recognition": []
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "accuracy": null,
+          "validN": null,
+          "correctN": null,
+          "pairs": null,
+          "calibrationBiasPP": null,
+          "brier": null,
+          "auc": null,
+          "confidenceN0": null,
+          "confidenceCorrect0": null,
+          "confidenceRate0": null,
+          "confidenceN25": null,
+          "confidenceCorrect25": null,
+          "confidenceRate25": null,
+          "confidenceN50": null,
+          "confidenceCorrect50": null,
+          "confidenceRate50": null,
+          "confidenceN75": null,
+          "confidenceCorrect75": null,
+          "confidenceRate75": null,
+          "confidenceN100": null,
+          "confidenceCorrect100": null,
+          "confidenceRate100": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "band": "G46",
+          "form": "A",
+          "materialDigest": "c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-stopped-at-practice",
+        "trials": []
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "accuracy": null,
+          "validN": null,
+          "correctN": null,
+          "pairs": null,
+          "calibrationBiasPP": null,
+          "brier": null,
+          "auc": null,
+          "confidenceN0": null,
+          "confidenceCorrect0": null,
+          "confidenceRate0": null,
+          "confidenceN25": null,
+          "confidenceCorrect25": null,
+          "confidenceRate25": null,
+          "confidenceN50": null,
+          "confidenceCorrect50": null,
+          "confidenceRate50": null,
+          "confidenceN75": null,
+          "confidenceCorrect75": null,
+          "confidenceRate75": null,
+          "confidenceN100": null,
+          "confidenceCorrect100": null,
+          "confidenceRate100": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true
+        }
+      }
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "band": "G46",
+          "form": "A",
+          "materialDigest": "c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-stopped-at-practice",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "STUDENT_DEVELOPMENT_LEARNING_V1",
+              "task": "M03",
+              "state": {
+                "phase": "finished",
+                "planHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "endReason": "PRACTICE_NOT_UNDERSTOOD",
+                "probabilityUnderstood": false,
+                "studyInterrupted": false,
+                "judgments": [],
+                "recognition": []
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "accuracy": null,
+          "validN": null,
+          "correctN": null,
+          "pairs": null,
+          "calibrationBiasPP": null,
+          "brier": null,
+          "auc": null,
+          "confidenceN0": null,
+          "confidenceCorrect0": null,
+          "confidenceRate0": null,
+          "confidenceN25": null,
+          "confidenceCorrect25": null,
+          "confidenceRate25": null,
+          "confidenceN50": null,
+          "confidenceCorrect50": null,
+          "confidenceRate50": null,
+          "confidenceN75": null,
+          "confidenceCorrect75": null,
+          "confidenceRate75": null,
+          "confidenceN100": null,
+          "confidenceCorrect100": null,
+          "confidenceRate100": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true
+        }
+      }
+    }
+  ]
+}
