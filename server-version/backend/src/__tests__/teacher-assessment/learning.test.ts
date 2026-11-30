@@ -143,8 +143,10 @@ describe('development learning delivery', () => {
     const delayed=make(t2).capture()
     expect(delayed.capture.events.filter(e=>e.type==='NODE_EXPOSED').map(e=>e.nodeKey)).toEqual(['C-L01-ENTRY','C-L01-DELAYED-01','C-L01-DELAYED-02'])
     expect(delayed.responses.some(r=>r.channelKey==='elapsedHours')).toBe(false)
-    const timed=make({...t2,t1Start:{...t2.t1Start,endedAt:'2026-02-28T00:00:01Z'}}).capture()
-    expect(timed.responses.find(r=>r.channelKey==='elapsedHours')?.responseValue).toBe('24')
+    const timed=make({...t2,t1Start:{...t2.t1Start,endedAt:'2026-02-28T08:00:01+08:00'}})
+    const later=timed.records.map((r,i)=>i===0?r:{...r,presentedAt:'2026-03-03T00:00:01Z',confirmedAt:'2026-03-03T00:00:02Z'})
+    expect(timed.capture(later).responses.filter(r=>r.channelKey==='elapsedHours').map(r=>r.responseValue)).toEqual(['24','72'])
+    expect(()=>make({...t2,t1Start:{...t2.t1Start,endedAt:'2026-03-01T08:00:00.000001+08:00'}}).capture()).toThrow()
     expect(()=>make({...t2,t1Start:{...t2.t1Start,endedAt:'2026-03-02T00:00:00Z'}}).capture()).toThrow()
   })
 

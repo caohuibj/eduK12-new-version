@@ -4,6 +4,7 @@ import type { SituationalBranchSceneNode } from '../situational/situation-branch
 import { compileCaptureStages } from './evidence-module'
 import { instructionStage, type EvidenceStage } from './evidence-stages'
 import { confirmedEvidence, type ConfirmedStage } from './ordered-evidence'
+import { compareTeacherInstants } from './wave-plan'
 import type { DevelopmentLessonAssignment, DevelopmentLessonReceipt, DevelopmentLessonStep } from './learning-c'
 
 type Task = Extract<DevelopmentLessonStep, {kind:'TASK'}>['task']
@@ -11,6 +12,15 @@ type Field = EvidenceStage['responseFields'][number]
 const cards = ['R1','R2','R3','R4','R5','R6']
 const disposition = ['CONFIRMED','SKIPPED']
 const time = z.iso.datetime()
+// Preserve fractional seconds when normalizing a historical database receipt with a UTC offset.
+function utc(value:string) {
+  const fraction=value.match(/\.(\d+)(?:Z|[+-]\d\d:\d\d)$/)?.[1]
+  return new Date(value).toISOString().replace(/\.\d{3}Z$/,fraction?'.'+fraction+'Z':'Z')
+}
+function millisecondsBetween(start:string,end:string) {
+  const submillisecond=(value:string)=>Number('0.'+(value.match(/\.(\d+)Z$/)?.[1].slice(3)||'0'))
+  return Date.parse(end)-Date.parse(start)+submillisecond(end)-submillisecond(start)
+}
 const observation = z.object({cardId:z.string().min(1),activeVisibleMs:z.number().int().nonnegative(),
   hiddenMs:z.number().int().nonnegative(),revisitCount:z.number().int().nonnegative()}).strict()
 const recordSchema = z.object({presentedAt:time,confirmedAt:time,text:z.string().max(2000).optional(),
@@ -39,7 +49,7 @@ export function compileDevelopmentNative(module:{moduleId:string;title:string}, 
   }
   function task(t:Task) {
     stage(t.itemId,'TASK',[choice('disposition',[...disposition,'TECHNICAL_FAILURE']),written('text',t.maxCharacters),written('dispositionDetail',160),
-      ...(t.itemId===tasks[6].itemId?[written('elapsedHours',40)]:[])],t.targetSeconds)
+      ...(t.itemId===tasks[6].itemId || t.itemId===tasks[7].itemId?[written('elapsedHours',40)]:[])],t.targetSeconds)
   }
   function reading(nodeKey:string,id:string,telemetry=false) {
     stage(nodeKey,id,[choice('disposition',disposition),written('skipReason',160),...(telemetry?[written('telemetry',1200)]:[])])
@@ -69,10 +79,10 @@ export function compileDevelopmentNative(module:{moduleId:string;title:string}, 
         native.runtime.sourceDefinitionHash!==session.definitionHash) throw new Error('Lesson session identity mismatch')
     const steps:ConfirmedStage[]=[], history:DevelopmentLessonReceipt[]=[]
     let current=project(assignment,history)
-    let lastAt=Date.parse(time.parse(session.acknowledgedAt))
+    let lastAt=time.parse(session.acknowledgedAt)
     for (const {receipt,...raw} of records) {
-      const record=recordSchema.parse(raw), presented=Date.parse(record.presentedAt), confirmed=Date.parse(record.confirmedAt)
-      if (!current || presented<lastAt || confirmed<presented) throw new Error('Lesson evidence outside the current stage')
+      const record=recordSchema.parse(raw), presented=record.presentedAt, confirmed=record.confirmedAt
+      if (!current || compareTeacherInstants(presented,lastAt)<0 || compareTeacherInstants(confirmed,presented)<0) throw new Error('Lesson evidence outside the current stage')
       const step=current
       history.push(receipt)
       current=project(assignment,history)
@@ -86,7 +96,7 @@ export function compileDevelopmentNative(module:{moduleId:string;title:string}, 
         const allowed=step.kind==='RESTUDY_CARD'?[step.card.cardId]:step.kind==='MATERIAL'?[step.current,...step.revisitable].map(c=>c.cardId):[]
         const stats=record.observations
         if (new Set(stats.map(s=>s.cardId)).size!==stats.length || stats.some(s=>!allowed.includes(s.cardId)) ||
-            stats.reduce((n,s)=>n+s.activeVisibleMs+s.hiddenMs,0)>confirmed-presented) throw new Error('Invalid lesson card observations')
+            stats.reduce((n,s)=>n+s.activeVisibleMs+s.hiddenMs,0)>millisecondsBetween(presented,confirmed)) throw new Error('Invalid lesson card observations')
         add('telemetry',JSON.stringify(stats))
       }
       if (step.kind==='RESTUDY_PLAN') {
@@ -121,12 +131,13 @@ export function compileDevelopmentNative(module:{moduleId:string;title:string}, 
     const draft={...session,moduleId,entryResponse:'ACKNOWLEDGED' as const}
     let priorCase = null
     if (assignment.wave==='T2') {
-      const start=assignment.t1Start, delayedAt=steps[0].presentedAt
-      const began=Date.parse(start.startedAt), delayed=Date.parse(delayedAt)
-      const end=start.endedAt?Date.parse(start.endedAt):null
-      if (began>Date.parse(session.acknowledgedAt) || (end!==null && (end<began || end>Date.parse(session.acknowledgedAt)))) throw new Error('Inconsistent T1 and T2 case times')
+      const start=assignment.t1Start, began=utc(start.startedAt), end=start.endedAt?utc(start.endedAt):null
+      if (compareTeacherInstants(began,session.acknowledgedAt)>0 || (end!==null && (compareTeacherInstants(end,began)<0 ||
+          compareTeacherInstants(end,session.acknowledgedAt)>0))) throw new Error('Inconsistent T1 and T2 case times')
       priorCase={attemptId:start.attemptId,attemptEpoch:start.attemptEpoch,startedAt:start.startedAt,endedAt:start.endedAt??null}
-      if (end!==null) steps[0].fields.push({fieldId:'elapsedHours',value:String((delayed-end)/3_600_000)})
+      if (end!==null) for (const step of steps) {
+        step.fields.push({fieldId:'elapsedHours',value:String(millisecondsBetween(end,step.presentedAt)/3_600_000)})
+      }
     }
     const assignmentRef=JSON.stringify({digest:canonicalHash(assignment),priorCase})
     const evidence=confirmedEvidence(native,draft,steps,[{fieldId:'visit',value:assignment.wave+'_'+assignment.condition},
