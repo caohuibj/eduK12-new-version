@@ -1,11 +1,8 @@
 import { z } from 'zod'
-import type { CompositeCheckpointDb } from '../../assessment-runtime/composite-checkpoint.service'
-import { advanceControlledCheckpoint, type ControlledSlotBinding } from '../../student-development/controlled-checkpoint'
 import { StudentDevelopmentProtocolError } from '../../student-development/private-bank'
-import type { FrozenCognitiveAbilityBinding } from '../contract/freeze'
 import { projectMatrixItem, scoreMatrixResponse, summarizeMatrixPilot, type MatrixPilotObservation } from '../matrix/runtime'
 import { MatrixMaterialError, normalizeMatrixCell } from '../matrix/geometry'
-import { assertMatrixSessionBinding, type ControlledMatrixMaterial, type ControlledMatrixTask } from './matrix-material'
+import type { ControlledMatrixMaterial } from './matrix-material'
 
 const id = z.string().min(1).max(128)
 const time = z.number().int().nonnegative()
@@ -26,7 +23,7 @@ const recordSchema = z.discriminatedUnion('status', [
   z.object({ itemId: id, status: z.literal('TECHNICAL_FAILURE') }).strict(),
   z.object({ itemId: id, status: z.literal('WITHDRAWN') }).strict(),
 ])
-const stateSchema = z.object({
+export const controlledMatrixCheckpointStateSchema = z.object({
   formHash: z.string().regex(/^[a-f0-9]{64}$/),
   phase: z.enum(['practice', 'formal', 'finished']),
   startsAt: time,
@@ -37,13 +34,13 @@ const stateSchema = z.object({
   observations: z.array(recordSchema).max(30),
   endReason: z.enum(['COMPLETED', 'WITHDRAWN', 'INSTRUCTION_NOT_MET']).nullable(),
 }).strict()
-type MatrixStepState = z.infer<typeof stateSchema>
+type MatrixStepState = z.infer<typeof controlledMatrixCheckpointStateSchema>
 export const controlledMatrixTranscriptSchema = z.object({
   kind: z.literal('COGNITIVE_ABILITY_MATRIX_V1'),
   bindingHash: z.string().regex(/^[a-f0-9]{64}$/),
-  state: stateSchema.extend({
+  state: controlledMatrixCheckpointStateSchema.extend({
     phase: z.literal('finished'),
-    endReason: stateSchema.shape.endReason.unwrap(),
+    endReason: controlledMatrixCheckpointStateSchema.shape.endReason.unwrap(),
   }),
 }).strict()
 export type ControlledMatrixTranscript = z.infer<typeof controlledMatrixTranscriptSchema>
@@ -156,24 +153,6 @@ export function advanceControlledMatrixState(material: ControlledMatrixMaterial,
       endReason: state.endReason,
     },
   }
-}
-
-export function advanceMatrixCheckpoint(db: CompositeCheckpointDb, input: {
-  task: ControlledMatrixTask; matrixBinding: FrozenCognitiveAbilityBinding; material: ControlledMatrixMaterial
-  binding: ControlledSlotBinding; seed: string; action: MatrixStepCommand; expectedRevision: number; now: Date
-}) {
-  const { task, matrixBinding, material, action } = input
-  assertMatrixSessionBinding(task, material, matrixBinding)
-  return advanceControlledCheckpoint(db, {
-    ...input,
-    advance(stored, now) {
-      if (stored && (stored.kind !== 'COGNITIVE_ABILITY_MATRIX_V1' || stored.bindingHash !== matrixBinding.bindingHash)) {
-        throw mismatch()
-      }
-      return advanceControlledMatrixState(material, stored ? stateSchema.parse(stored.state) : undefined, action, now)
-    },
-    serialize: state => ({ kind: 'COGNITIVE_ABILITY_MATRIX_V1', bindingHash: matrixBinding.bindingHash, state }),
-  })
 }
 
 export function scoreControlledMatrixTranscript(material: ControlledMatrixMaterial, transcript: ControlledMatrixTranscript) {
