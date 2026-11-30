@@ -3,6 +3,7 @@ import { ArrowRight, Menu, X } from 'lucide-react'
 import { SchoolMark } from './SchoolMark'
 import { schoolFeatures } from './school-features'
 import { ProductThemeControl } from '../components/product-theme/ProductThemeControl'
+import { entryAdminLoginUrl } from '../products/origins'
 import type { ProductAppearanceState, ProductTheme } from '../components/product-theme/useProductTheme'
 import campusMoonlight from './huischool-campus-moonlight.webp'
 import campusArtwork from './huischool-campus-sunlight.webp'
@@ -12,6 +13,14 @@ export type SchoolRegistrationEntry =
   | { kind: 'STUDENT'; organizationId: string; classUnitId: string }
   | { kind: 'PARENT' }
   | { kind: 'STAFF'; role: 'TEACHER' | 'COUNSELOR' | 'ADMIN' }
+
+export function SchoolFooter({ showAdminLogin }: { showAdminLogin: boolean }) {
+  const adminLogin = showAdminLogin ? entryAdminLoginUrl('HUISCHOOL') : null
+  return <footer className="hs-footer">
+    <span>School · 科学支持 · 专业陪伴 · 健康成长</span>
+    {adminLogin && <a className="hs-footer-admin" href={adminLogin}>School 管理员登录</a>}
+  </footer>
+}
 
 export function SchoolPublicHeader({ onHome, onLogin, onRegister, onExplore, home, appearance }: {
   onHome: () => void; onLogin: () => void; onRegister: () => void

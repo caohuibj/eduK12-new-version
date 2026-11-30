@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {adminContentApi, type AdminContentGrant as Grant, type AdminContentRootRequest as Request, type AdminContentGrantMetadata as Metadata, type ContentCapability} from '../api/adminContent'
 import {contentUuid as uuid, isContentRequest, isContentMetadata, localInputTime, requestFailure, sameContentGrant} from './contentRequestRecovery'
 import AdminStaticSjtPublication from './AdminStaticSjtPublication'
+import EducationGrantDirectory, { type GrantTarget } from './EducationGrantDirectory'
 const reportCapabilities=['report.edit','report.publish'] as const
 const referenceCapabilities=['reference.analyze','reference.review','reference.publish'] as const
 type TrainingPurpose='report'|'reference'|'data'|'reference-governance'|'static-sjt'|'library-review'|'library-distribute'|'sjt-distribute'|'education-distribute'
@@ -53,6 +54,8 @@ function ContentPermissions({actorId}:{actorId:string}){
   const [pending,setPending]=useState<Request|null>(restored.request),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[issued,setIssued]=useState(false)
   const [lookup,setLookup]=useState(restoredRevocation.pending?.grantId??restored.request?.requestId??''),[row,setRow]=useState<Metadata|null>(null),[revokeReason,setRevokeReason]=useState(restoredRevocation.pending?.request.reason??'')
   const [sjtGrant,setSjtGrant]=useState<{mappingId:string;grantId:string}|null>(null)
+  const [selectedSchool,setSelectedSchool]=useState<GrantTarget|null>(null)
+  const [selectedRecipient,setSelectedRecipient]=useState<GrantTarget|null>(null)
   const inFlight=useRef(false),composer=useRef<HTMLDetailsElement>(null)
   const [sjtExpanded]=useState(()=>{try{return Boolean(sessionStorage.getItem('admin-static-sjt:'+actorId))}catch{return true}})
   const library=purpose==='library-review'||purpose==='library-distribute'
@@ -83,7 +86,9 @@ function ContentPermissions({actorId}:{actorId:string}){
       }
       request={requestId:crypto.randomUUID(),expectedVersion:0,reason:reason.trim(),grant:{subjectId:subject.trim(),scope:{product,scopeKind:education?'ORGANIZATION':platform?'PLATFORM':product==='TRAINING'?'COURSE':'PROJECT',scopeId:platform?fixedScope:project.trim(),resourceKind,resourceKeys:keys},capabilities:selected,delegableCapabilities:delegate&&!sjtDistribution&&!education?selected:[],remainingDelegationDepth:delegate&&!sjtDistribution&&!education?1:0,validFrom:new Date(from).toISOString(),expiresAt:new Date(until).toISOString()}}
     }
-    if(!window.confirm(`确认向 ${request.grant.subjectId} 签发 ${request.grant.capabilities.join('、')}？${scopeLabel(request.grant.scope.scopeKind)} ${request.grant.scope.scopeId}，精确资源 ${request.grant.scope.resourceKeys.length} 项，到期 ${request.grant.expiresAt}。${request.grant.remainingDelegationDepth?'允许一层受限委派。':'不允许委派。'}`))return
+    const recipient = selectedRecipient?.id===request.grant.subjectId ? selectedRecipient.name : request.grant.subjectId
+    const scope = selectedSchool?.id===request.grant.scope.scopeId ? selectedSchool.name : request.grant.scope.scopeId
+    if(!window.confirm(`确认向 ${recipient} 签发 ${request.grant.capabilities.join('、')}？${scopeLabel(request.grant.scope.scopeKind)} ${scope}，精确资源 ${request.grant.scope.resourceKeys.length} 项，到期 ${request.grant.expiresAt}。${request.grant.remainingDelegationDepth?'允许一层受限委派。':'不允许委派。'}`))return
     inFlight.current=true;retain(request,true);setPending(request);setLookup(request.requestId);setRow(null);setBusy(true)
     try{
       const result=await adminContentApi.issue(request)
@@ -151,16 +156,20 @@ function ContentPermissions({actorId}:{actorId:string}){
     try{sessionStorage.removeItem('admin-content-revoke:'+actorId);setRevocation(null);setStorageError('');setError('');setNotice('已核对当前授权处于撤销状态，结束待核对撤销。')}
     catch{setStorageError('无法清理待核对撤销，请保留原请求。')}
   }
-  return <section aria-labelledby="content-permissions-title" style={{overflowWrap:'anywhere'}}><h2 id="content-permissions-title">精确内容授权</h2>
-    <p>Survey 支持项目参考、指定 FINAL 重新解释与独立 SJT 入口分发；Training 支持课程报告、参考、指定已完成作答重新解释，以及独立平台参考治理与已安装 SJT 发布。后台复核当前身份、资格、真实所有权和资源归属；School/Teacher 支持本校精确教育测评分发授权。管理身份不自动授予科学能力或其他入口身份。</p>
-    <p>签发、读取和撤销前，请在“操作验证”中完成管理员双因素验证。资源栏只接受实际 UUID，不提供样本或报告浏览。</p>
-    <details className="sys-content-disclosure" open={sjtExpanded?true:undefined}><summary>已安装 SJT 发布准备</summary><AdminStaticSjtPublication actorId={actorId} onPrepareGrant={prepareSjtGrant} grantReceipt={sjtGrant} grantLocked={busy||Boolean(pending)||Boolean(revocation)||issued||recoveryBlocked}/></details>
+  return <section className="sys-content-authorization" aria-labelledby="content-permissions-title"><h2 id="content-permissions-title">精确内容授权</h2>
+    <p>按入口、接收者和精确资源版本签发有期限的权限。签发、读取与撤销均需要管理员双因素验证。</p>
     <details ref={composer} className="sys-content-disclosure" open={pending?true:undefined}><summary>编制精确内容授权</summary><fieldset disabled={busy||Boolean(pending)||Boolean(revocation)||issued||recoveryBlocked}><legend>新根授权</legend>
-      <label>产品授权范围<select value={product} onChange={e=>{const next=e.target.value as Grant['scope']['product'];setProduct(next);setProject('');setResources('');setCaps([]);setDelegate(false);setPurpose(next==='SCHOOL'||next==='TEACHER'?'education-distribute':'report')}}><option value="SURVEY">Survey 项目与共用库分发</option><option value="TRAINING">Training 课程与平台内容</option><option value="SCHOOL">School 学校测评分发</option><option value="TEACHER">Teacher 学校测评分发</option></select></label>
+      <label>产品授权范围<select value={product} onChange={e=>{const next=e.target.value as Grant['scope']['product'];setProduct(next);setSubject('');setProject('');setSelectedSchool(null);setSelectedRecipient(null);setResources('');setCaps([]);setDelegate(false);setPurpose(next==='SCHOOL'||next==='TEACHER'?'education-distribute':'report')}}><option value="SURVEY">Survey 项目与共用库分发</option><option value="TRAINING">Training 课程与平台内容</option><option value="SCHOOL">School 学校测评分发</option><option value="TEACHER">Teacher 学校测评分发</option></select></label>
       {product==='TRAINING'&&<label>Training 授权用途<select value={purpose} onChange={e=>{setPurpose(e.target.value as TrainingPurpose);setProject('');setResources('');setCaps([]);setDelegate(false)}}><option value="report">课程报告编辑/发布</option><option value="reference">课程参考分析/复核/发布</option><option value="data">课程指定作答重新解释</option><option value="reference-governance">平台正式参考独立复核/发布</option><option value="static-sjt">已安装 SJT 测量发布</option><option value="library-review">共用量表系统级审核委托</option><option value="library-distribute">共用量表入口分发委托</option></select></label>}
       {product==='SURVEY'&&<label>Survey 授权用途<select value={sjtDistribution?'sjt-distribute':library?'library-distribute':'report'} onChange={e=>{setPurpose(e.target.value as TrainingPurpose);setProject('');setResources('');setCaps([]);setDelegate(false)}}><option value="report">项目内容授权</option><option value="library-distribute">共用量表入口分发委托</option><option value="sjt-distribute">SJT 精确版本入口分发</option></select></label>}
-      <label>{education?'目标正式入口管理员或原教育分发账号 UUID':sjtDistribution?'目标 Survey 入口管理员 UUID':library?(purpose==='library-review'?'目标审核账号 UUID':'目标入口管理员 UUID'):product==='TRAINING'?(purpose==='static-sjt'?'目标系统管理员 UUID':'目标教师 UUID'):'目标研究者 UUID'}<input className="input" value={subject} onChange={e=>setSubject(e.target.value)}/></label>
-      {platform?<p>固定平台范围：{fixedScope}（不可改为课程、项目或其他平台范围）。</p>:<label>{education?'学校组织 UUID':product==='TRAINING'?'课程 UUID':'项目 UUID'}<input className="input" value={project} onChange={e=>setProject(e.target.value)}/></label>}
+      {education && <div className="sys-education-grant-targets" key={product}>
+        <EducationGrantDirectory label="查找入口管理员" product={product} selected={selectedRecipient?.id===subject?selectedRecipient:null}
+          onSelect={target=>{setSelectedRecipient(target);setSubject(target.id)}}/>
+        <EducationGrantDirectory label="查找学校" selected={selectedSchool?.id===project?selectedSchool:null}
+          onSelect={target=>{setSelectedSchool(target);setProject(target.id)}}/>
+      </div>}
+      <label>{education?'目标正式入口管理员或原教育分发账号 UUID':sjtDistribution?'目标 Survey 入口管理员 UUID':library?(purpose==='library-review'?'目标审核账号 UUID':'目标入口管理员 UUID'):product==='TRAINING'?(purpose==='static-sjt'?'目标系统管理员 UUID':'目标教师 UUID'):'目标研究者 UUID'}<input className="input" spellCheck={false} value={subject} onChange={e=>setSubject(e.target.value)}/></label>
+      {platform?<p>固定平台范围：{fixedScope}（不可改为课程、项目或其他平台范围）。</p>:<label>{education?'学校组织 UUID':product==='TRAINING'?'课程 UUID':'项目 UUID'}<input className="input" spellCheck={false} value={project} onChange={e=>setProject(e.target.value)}/></label>}
       {education&&<p>固定量表配置的入口分发须给匹配的 School/Teacher 正式平台管理员，限定本校和已批准 measurement release UUID。原校内教育分发仍按其合法来源范围保留；私有参考和报告须属于目标教育产品。固定 material.distribute，不允许转委托。</p>}
       {!education&&(sjtDistribution?<p>固定 SJT 范围：仅所列精确 measurement release UUID，须为已发布、来源双向对应的原始版本，不支持改编来源。仅授予 Survey 入口分发，不升级现有课程授权，不授予 Training、审核、改编或发布能力；本阶段不允许委派。</p>:library?<p>固定共用库范围：仅所列精确 measurement release UUID。审核委托不授予入口分发；分发委托不授予审核、改编或其他入口权限。{purpose==='library-review'?'系统级审核委托不要求额外领取 Training 入口管理员身份。':'分发仍需目标账号具备对应入口管理资格。'}</p>:product==='SURVEY'?<label>资源类型<select value={kind} onChange={e=>{setKind(e.target.value as 'reference'|'data');setCaps([]);setResources('')}}><option value="reference">参考操作（测量 release UUID）</option><option value="data">重新解释（FINAL UUID）</option></select></label>:<p>{purpose==='static-sjt'?'固定资源：上方准备返回的精确 mapping UUID；仅 measurement.publish，不创建来源许可。':purpose==='reference-governance'?'固定资源：精确 measurement release UUID；仅 reference.review / reference.publish，不含 analyze。目标须为当前已批准教师，原因须记录资格与用途，计算者不得自审。':purpose==='data'?'固定资源：当前课程内已完成 compositeAttempt UUID；仅 data.reinterpret，不授予原始数据浏览或导出。':'固定资源：当前课程内真实 composite UUID；服务器核验教师所有权及课程关联，不接受量表、FINAL 或其他课程资源。'}</p>)}
       <label>精确资源 UUID（逗号或换行分隔）<textarea value={resources} onChange={e=>setResources(e.target.value)}/></label>
@@ -171,13 +180,35 @@ function ContentPermissions({actorId}:{actorId:string}){
       <label>内容授权原因<input value={reason} maxLength={500} onChange={e=>setReason(e.target.value)}/></label>
     </fieldset>
     {pending&&<p>待核对请求编号：{pending.requestId}。内容已锁定；请先重试或读取该编号核对，不要重复签发。{storageError?'当前保存状态异常，请勿离页。':'请求按当前管理员保存在本标签页，重进后可继续核对。'}</p>}
-    <button className="btn-primary" disabled={busy||issued||Boolean(revocation)||recoveryBlocked} onClick={()=>void issue()}>{pending?'重试同一签发请求':'确认签发内容授权'}</button>
-    {issued&&<button className="btn-secondary" disabled={busy} onClick={()=>{setIssued(false);setHadUnknown(false);setSubject('');setProject('');setResources('');setCaps([]);setDelegate(false);setFrom('');setUntil('');setReason('')}}>编制另一份授权</button>}
-    </details><h3>读取与撤销</h3><label>授权 UUID<input value={lookup} disabled={busy||Boolean(revocation)} onChange={e=>{setLookup(e.target.value);setRow(null)}}/></label><button className="btn-secondary" disabled={busy} onClick={()=>void read()}>读取授权元数据</button>
-    {row&&<div><p>授权 {row.grantId} · 版本 {row.version} · {row.revokedAt?'已撤销':'未撤销（实际使用仍检查期限与祖先）'}</p><p>目标 {row.subjectId} · {scopeLabel(row.scope.scopeKind)} {row.scope.scopeId} · {row.scope.resourceKind}</p><p>能力：{row.capabilities.join('、')}；可委派：{row.delegableCapabilities.join('、')||'无'}</p><p>期限：{row.validFrom} 至 {row.expiresAt}</p><p>父授权：{row.parentGrantId||'根授权'}；资源：{row.scope.resourceKeys.join('、')}</p>
+    <div className="sys-operation-actions">
+      <button className="sys-primary" disabled={busy||issued||Boolean(revocation)||recoveryBlocked} onClick={()=>void issue()}>{pending?'重试同一签发请求':'确认签发内容授权'}</button>
+      {issued&&<button className="btn-secondary" disabled={busy} onClick={()=>{setIssued(false);setHadUnknown(false);setSubject('');setProject('');setSelectedSchool(null);setSelectedRecipient(null);setResources('');setCaps([]);setDelegate(false);setFrom('');setUntil('');setReason('')}}>编制另一份授权</button>}
+    </div></details>
+    <section className="sys-content-lookup" aria-labelledby="content-grant-lookup-title">
+    <h3 id="content-grant-lookup-title">核对与撤销授权</h3>
+    <form className="sys-content-lookup-form" onSubmit={event=>{event.preventDefault();void read()}}>
+      <label>授权 UUID<input value={lookup} spellCheck={false} disabled={busy||Boolean(revocation)} onChange={e=>{setLookup(e.target.value);setRow(null)}}/></label>
+      <button type="submit" disabled={busy}>读取授权元数据</button>
+    </form>
+    {row&&<div className="sys-content-grant-record"><p>授权 {row.grantId} · 版本 {row.version} · {row.revokedAt?'已撤销':'未撤销'}</p>
+      <dl className="sys-facts">
+        <div><dt>接收者</dt><dd>{row.subjectId}</dd></div>
+        <div><dt>{scopeLabel(row.scope.scopeKind)}</dt><dd>{row.scope.product} · {row.scope.scopeId}</dd></div>
+        <div><dt>授权能力</dt><dd>{row.capabilities.join('、')}</dd></div>
+        <div><dt>可委派能力</dt><dd>{row.delegableCapabilities.join('、')||'无'}</dd></div>
+        <div><dt>有效期</dt><dd>{row.validFrom} 至 {row.expiresAt}</dd></div>
+        <div><dt>授权层级</dt><dd>{row.parentGrantId||'根授权'}</dd></div>
+      </dl>
+      <details><summary>{row.scope.resourceKind} · {row.scope.resourceKeys.length} 个精确资源</summary>
+        <ul className="sys-content-resource-list">{row.scope.resourceKeys.map(key=><li key={key}><code>{key}</code></li>)}</ul>
+      </details>
       {pending&&row.grantId===pending.requestId&&row.issuerId===actorId&&row.parentGrantId===null&&sameContentGrant(row,pending.grant)&&<button className="btn-secondary" disabled={busy} onClick={finishVerified}>按已读记录结束待核对请求</button>}
       <label>撤销原因<input disabled={Boolean(revocation)} value={revokeReason} maxLength={500} onChange={e=>setRevokeReason(e.target.value)}/></label><button className="btn-secondary" disabled={busy||Boolean(row.revokedAt)||Boolean(revocation)||recoveryBlocked||!revokeReason.trim()} onClick={()=>void revoke()}>确认撤销已读授权</button></div>}
     {revocation&&<div><p>待核对撤销：{revocation.grantId}；原版本 {revocation.request.expectedVersion}；原因 {revocation.request.reason}。请按同一请求重试或核对实际撤销状态。</p><button className="btn-secondary" disabled={busy||recoveryBlocked} onClick={()=>void revoke()}>重试同一撤销请求</button>{row?.grantId===revocation.grantId&&row.revokedAt&&row.version>revocation.request.expectedVersion&&<button className="btn-secondary" disabled={busy} onClick={finishRevoked}>按已读撤销状态结束请求</button>}</div>}
-    {storageError&&<p role="alert">{storageError}</p>}{error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}
+    </section>
+    {storageError&&<p className="sys-message sys-error" role="alert">{storageError}</p>}
+    {error&&<p className="sys-message sys-error" role="alert">{error}</p>}
+    {notice&&<p className="sys-message" role="status">{notice}</p>}
+    <details className="sys-content-disclosure" open={sjtExpanded?true:undefined}><summary>已安装 SJT 发布准备</summary><AdminStaticSjtPublication actorId={actorId} onPrepareGrant={prepareSjtGrant} grantReceipt={sjtGrant} grantLocked={busy||Boolean(pending)||Boolean(revocation)||issued||recoveryBlocked}/></details>
   </section>
 }

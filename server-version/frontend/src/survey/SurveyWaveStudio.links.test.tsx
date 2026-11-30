@@ -87,12 +87,15 @@ describe('recruitment capability display, clipboard and QR share one trusted URL
     expect(api.fetcher.mock.calls.filter(([,init])=>init?.method==='POST')).toHaveLength(0)
   })
 
-  it.each(['http://survey.localhost:5173','https://survey.eduk12.top'])(
-    'uses the environment at %s for both open and rotate',async origin=>{
+  it.each([
+    ['http://survey.localhost:5173','http://survey.localhost:5173'],
+    ['https://survey.eduk12.top','https://research.eduk12.top'],
+    ['https://research.eduk12.top','https://research.eduk12.top'],
+  ])('uses the canonical link from %s for both open and rotate',async (origin,linkOrigin)=>{
       const api=fixture(origin);await mount()
       fireEvent.click(screen.getByRole('button',{name:'正式开放本轮'}))
       for(const issued of [1,2]){
-        const expected=`${origin}/r/public-id#entry=synthetic-token-${issued}`
+        const expected=`${linkOrigin}/r/public-id#entry=synthetic-token-${issued}`
         expect(await screen.findByText(expected)).toBeInTheDocument()
         expect(screen.getByRole('img',{name:'研究参与招募二维码'})).toHaveAttribute('data-value',expected)
         fireEvent.click(screen.getByRole('button',{name:'复制研究链接'}))

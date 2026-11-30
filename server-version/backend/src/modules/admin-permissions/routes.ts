@@ -6,6 +6,7 @@ import {educationAssessmentResourceRouter} from '../education-tools/assessment-r
 import {ContentAuthorityError} from '../measurement-content/content-authority'
 import {issueAdminContentRoot,revokeAdminContentGrant,readAdminContentGrant} from '../measurement-content/admin-authority.service'
 import { Router, type Request, type Response, type NextFunction } from 'express'
+import { Prisma, type User } from '@prisma/client'
 import { z } from 'zod'
 import { prisma } from '../../config/database'
 import { authenticate } from '../../middleware/auth'
@@ -130,11 +131,34 @@ adminPermissionsRouter.use('/tool-licenses', toolLicensesRouter)
 adminPermissionsRouter.use('/education/school/organizations/:organizationId/assessment-resource-registrations',requireRecentAdminKey,educationAssessmentResourceRouter('SCHOOL',requireRecentAdminKey))
 adminPermissionsRouter.use('/education/teacher/organizations/:organizationId/assessment-resource-registrations',requireRecentAdminKey,educationAssessmentResourceRouter('TEACHER',requireRecentAdminKey))
 adminPermissionsRouter.get('/accounts', handle(async req => {
-  const query = z.object({ page: z.coerce.number().int().min(1).max(10000).default(1), keyword: z.string().trim().max(100).default('') }).strict().parse(req.query)
-  const users = await prisma.user.findMany({ where: { accountDomain: { in: ['LEGACY','TRAINING'] },
-    ...(query.keyword ? { username: { contains: query.keyword } } : {}) }, take: 25, skip: (query.page - 1) * 25, orderBy: { id: 'asc' },
-    select: { id: true, username: true, role: true, platformRole: true, isActive: true,
-      isFrozen: true, expiresAt: true, mustChangePassword: true, teacherApproved: true } })
+  const query = z.object({
+    page: z.coerce.number().int().min(1).max(10000).default(1),
+    keyword: z.string().trim().max(100).default(''),
+    scope: z.enum(['administrators', 'directory']).default('directory'),
+    entry: z.enum(['SYSTEM', ...ADMIN_ENTRIES]).optional(),
+  }).strict().parse(req.query)
+  const pageSize = 25
+  const activeGrant = Prisma.sql`EXISTS (
+    SELECT 1 FROM admin_entry_grants g
+    WHERE g.user_id = u.id AND g.revoked_at IS NULL
+      AND g.entry IN (${Prisma.join(query.entry && query.entry !== 'SYSTEM' ? [query.entry] : ADMIN_ENTRIES)})
+  )`
+  const authorityFilter = query.entry === 'SYSTEM' ? Prisma.sql`AND u.platform_role = 'SYSTEM_ADMIN'`
+    : query.entry ? Prisma.sql`AND u.platform_role = 'STANDARD' AND ${activeGrant}`
+    : query.scope === 'administrators' ? Prisma.sql`AND (u.platform_role = 'SYSTEM_ADMIN' OR ${activeGrant})`
+    : Prisma.empty
+  type AccountRow = Pick<User, 'id' | 'username' | 'role' | 'platformRole' | 'isActive' | 'isFrozen' | 'expiresAt' | 'mustChangePassword' | 'teacherApproved'>
+  const rows = await prisma.$queryRaw<AccountRow[]>`
+    SELECT u.id, u.username, u.role, u.platform_role AS "platformRole",
+      u.is_active AS "isActive", u.is_frozen AS "isFrozen", u.expires_at AS "expiresAt",
+      u.must_change_password AS "mustChangePassword", u.teacher_approved AS "teacherApproved"
+    FROM users u
+    WHERE u.account_domain IN ('LEGACY', 'TRAINING') ${authorityFilter}
+      ${query.keyword ? Prisma.sql`AND strpos(lower(u.username), lower(${query.keyword})) > 0` : Prisma.empty}
+    ORDER BY u.username, u.id
+    LIMIT ${pageSize + 1} OFFSET ${(query.page - 1) * pageSize}
+  `
+  const users = rows.slice(0, pageSize)
   const ids = users.map(u => u.id)
   const [grants, totp, securityKeys] = await Promise.all([
     prisma.adminEntryGrant.findMany({ where: { userId: { in: ids } } }),
@@ -157,10 +181,20 @@ adminPermissionsRouter.get('/accounts', handle(async req => {
       }),
     }
   })
-  return { page: query.page, pageSize: 25, accounts,
+  return { page: query.page, pageSize, hasMore: rows.length > pageSize, accounts,
     operableOnPage: accounts.filter(account => account.operable
       && (account.platformRole === 'SYSTEM_ADMIN' || account.entries.some(entry => entry.active))).length,
   }
+}))
+adminPermissionsRouter.get('/education/schools', handle(async req => {
+  const { keyword } = z.object({ keyword: z.string().trim().min(1).max(120) }).strict().parse(req.query)
+  const matches = await prisma.$queryRaw<Array<{ id: string; name: string }>>`
+    SELECT id, name FROM organizations
+    WHERE product_domain = 'SCHOOL' AND status = 'ACTIVE'
+      AND (id = ${keyword} OR strpos(lower(name), lower(${keyword})) > 0)
+    ORDER BY name, id LIMIT 10
+  `
+  return matches
 }))
 const enrollmentReason = z.string().trim().min(1).max(500)
 adminPermissionsRouter.post('/accounts', requireRecentAdminKey, handle(async (req, res) => {

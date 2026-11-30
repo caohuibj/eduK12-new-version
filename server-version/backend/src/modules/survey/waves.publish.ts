@@ -9,6 +9,7 @@ import { freezeResearchWaveDraft, type ResearchFrozenPublication } from './publi
 import { SurveyWaveError,MAX_WAVE_FINISH_GRACE_MS } from './waves.service'
 import { resolveGroupIpOpenWindow,assertGroupIpWindowActive } from './group-ip-policy'
 import { authorizeSurveyToolPublication } from './tool-licensing'
+import { SURVEY_PUBLIC_ORIGIN } from './public-origin'
 
 type Tx=Prisma.TransactionClient
 const token=()=>randomBytes(32).toString('base64url')
@@ -107,7 +108,7 @@ export async function openWave(userId:string,projectId:string,waveId:string,revi
       metadata:{waveId,publicationId:wave.publicationId,definitionDigest:publication.definitionDigest},
     }})
     return {publicId,waveId,publicationId:wave.publicationId,
-      researchUrl:'https://survey.eduk12.top/r/'+publicId+'#entry='+entrySecret,
+      researchUrl:SURVEY_PUBLIC_ORIGIN+'/r/'+publicId+'#entry='+entrySecret,
       entrySecret,expiresAt}
   })
 }
@@ -154,7 +155,7 @@ export async function updateWaveEntryToken(input:{
     }})
     return {waveId:wave.id,revision:input.revision+1,
       ...(secret?{
-        researchUrl:'https://survey.eduk12.top/r/'+project.publicId+'#entry='+secret,
+        researchUrl:SURVEY_PUBLIC_ORIGIN+'/r/'+project.publicId+'#entry='+secret,
         entrySecret:secret,expiresAt:wave.closesAt,
       }:{revoked:true})}
   })

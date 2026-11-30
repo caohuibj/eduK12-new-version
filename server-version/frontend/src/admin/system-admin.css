@@ -56,3 +56,176 @@
 .sys-governed-workspace .sys-compose{margin-top:24px}.sys-governed-workspace .sys-form{display:grid;gap:14px}.sys-governed-workspace .sys-form label{display:grid;gap:6px}.sys-governed-workspace fieldset>div{padding:12px 0;border-top:1px solid var(--system-line)}.sys-governed-workspace fieldset label{display:flex!important;gap:10px;align-items:start}.sys-governed-workspace input[type=checkbox]{width:18px;height:18px;margin-top:4px}.sys-governed-workspace .sys-form li{padding:10px 0}.sys-governed-workspace .sys-form textarea{min-height:90px}.sys-governed-workspace pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.survey-governed-library .slg-catalog-grid{margin-top:20px}
 
 @media(max-width:640px){.system-main .sys-view-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:6px;}.system-main .sys-view-tabs button{min-width:0;min-height:44px;padding:10px 8px;justify-content:center;white-space:normal;overflow-wrap:anywhere;}}
+
+.system-main .sys-create-admin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.sys-account-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0;
+}
+.system-main .sys-account-scope button {
+  border-color: transparent;
+  background: transparent;
+}
+.system-main .sys-account-scope button[aria-pressed="true"] {
+  color: var(--system-accent);
+  border-color: var(--system-line);
+  background: var(--system-soft);
+}
+.sys-account-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.sys-account-filters label,
+.sys-content-lookup-form label,
+.sys-content-grant-record > label {
+  display: grid;
+  gap: 5px;
+  color: var(--system-muted);
+  font-size: 12px;
+}
+.sys-account-search { flex: 1 1 12rem; }
+.sys-entry-filter { flex: 1 0 8rem; max-width: 12rem; }
+.sys-search-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--system-line);
+  padding: 0 10px;
+  border-radius: 9px;
+  background: var(--system-bg);
+}
+.system-main .sys-search-field input {
+  flex: 1;
+  width: 100%;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+.sys-account-feedback { padding: 16px 4px; color: var(--system-muted); }
+.sys-account-table {
+  border: 1px solid var(--system-line);
+  border-radius: 12px;
+}
+.sys-account-columns,
+.sys-account-summary {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 1.2fr) minmax(5.5rem, 1fr) minmax(7rem, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+}
+.sys-account-columns {
+  border-radius: 11px 11px 0 0;
+  background: var(--system-bg);
+  color: var(--system-muted);
+  font-size: 12px;
+}
+.sys-account-row + .sys-account-row { border-top: 1px solid var(--system-line); }
+.sys-account-summary { cursor: pointer; min-height: 64px; }
+.sys-account-summary::-webkit-details-marker { display: none; }
+.sys-account-summary:hover,
+.sys-account-row details[open] > .sys-account-summary { background: var(--system-soft); }
+.sys-account-summary strong { overflow-wrap: anywhere; font-size: 14px; }
+.sys-account-roles { display: flex; flex-wrap: wrap; gap: 4px; }
+.sys-account-roles .sys-badge { padding: 2px 7px; }
+.sys-account-state { display: grid; gap: 2px; font-size: 12px; overflow-wrap: anywhere; }
+.sys-account-state small { color: var(--system-muted); font-size: 11px; }
+.sys-account-detail { padding: 16px; border-top: 1px solid var(--system-line); }
+.sys-account-actions,
+.sys-operation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sys-account-detail .sys-grant-grid { margin-bottom: 12px; }
+.system-main .sys-account-actions button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.sys-account-audit {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 9px;
+  background: var(--system-bg);
+}
+.sys-account-audit h3 { font-size: 14px; margin-bottom: 8px; }
+.sys-operation-form { display: grid; gap: 14px; }
+.sys-operation-actions { justify-content: end; margin-top: 6px; }
+.system-main .sys-account-dialog {
+  color: var(--system-ink);
+  background: var(--system-surface);
+  border-color: var(--system-line);
+}
+.sys-account-dialog .staff-dialog__header { border-color: var(--system-line); }
+.sys-account-dialog .staff-dialog__header :is(h2, .staff-dialog__description) { color: inherit; }
+.sys-account-dialog :is(input, select, textarea) { width: 100%; }
+.sys-account-dialog .sys-operation-actions a { color: var(--system-accent); }
+.sys-content-authorization { display: grid; gap: 16px; overflow-wrap: anywhere; }
+.sys-content-authorization > p:not(.sys-message) { color: var(--system-muted); font-size: 13px; }
+.sys-content-lookup {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--system-line);
+}
+.sys-content-lookup-form { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.sys-content-lookup-form label { flex: 1 1 10rem; }
+.sys-content-grant-record {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--system-line);
+  border-radius: 10px;
+  background: var(--system-bg);
+}
+.sys-content-grant-record > button { justify-self: start; }
+.sys-content-grant-record .sys-facts { margin: 0; }
+.sys-content-resource-list { max-height: 14rem; overflow: auto; margin-top: 8px; padding-left: 20px; font-size: 12px; }
+.sys-education-grant-targets {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.sys-grant-directory {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--system-line);
+  border-radius: 10px;
+  background: var(--system-bg);
+}
+.sys-grant-search { display: grid; gap: 6px; }
+.sys-grant-search > div { display: flex; gap: 6px; }
+.sys-grant-search input { flex: 1 1 3rem; width: 100%; }
+.sys-grant-search button { white-space: nowrap; }
+.sys-picker-results { display: grid; gap: 5px; list-style: none; padding: 0; }
+.sys-picker-results button { width: 100%; text-align: start; overflow-wrap: anywhere; }
+.sys-selection { font-size: 12px; color: var(--system-accent); }
+
+@media (max-width: 640px) {
+  .system-permissions .sys-heading { flex-direction: column; }
+  .system-permissions .sys-rail { grid-template-columns: 1fr; }
+  .sys-account-columns { display: none; }
+  .sys-account-summary { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; }
+  .sys-account-summary > .sys-expand { grid-row: 1; grid-column: 2; }
+  .sys-account-roles, .sys-account-state { grid-column: 1 / -1; }
+  .sys-account-summary, .sys-account-detail { padding: 12px; }
+  .sys-content-lookup-form button { min-height: 44px; }
+  .sys-education-grant-targets { grid-template-columns: 1fr; }
+}

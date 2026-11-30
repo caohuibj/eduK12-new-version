@@ -17,7 +17,7 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5173,
     // Product-host browser fixtures resolve these exact hosts to loopback.
-    allowedHosts: ['eduk12.top', 'www.eduk12.top', 'training.eduk12.top', 'survey.eduk12.top', 'school.eduk12.top', 'teacher.eduk12.top'],
+    allowedHosts: ['eduk12.top', 'www.eduk12.top', 'training.eduk12.top', 'research.eduk12.top', 'survey.eduk12.top', 'school.eduk12.top', 'teacher.eduk12.top'],
     proxy,
   },
   preview: {

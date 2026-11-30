@@ -1,5 +1,5 @@
 import {beforeEach,describe,it,expect,vi} from 'vitest'
-import {render,screen,fireEvent,waitFor} from '@testing-library/react'
+import {render,screen,fireEvent,waitFor,within} from '@testing-library/react'
 import AdminContentPermissions from './AdminContentPermissions'
 import {isContentGrant} from './contentRequestRecovery'
 const mocks=vi.hoisted(()=>({get:vi.fn(),post:vi.fn()}))
@@ -22,6 +22,30 @@ it.each(['SCHOOL','TEACHER'] as const)('issues and restores one exact %s organiz
  expect(mocks.post.mock.calls[1][1]).toEqual(request)
 })
 function openComposer(){const summary=screen.getByText('编制精确内容授权');if(!summary.closest('details')?.open)fireEvent.click(summary)}
+it('selects a school and administrator by name without issuing a grant or reusing them across entries', async()=>{
+ mocks.get.mockImplementation(async (path:string)=>path.includes('/education/schools?')
+  ? {data:[{id:id(2),name:'合成学校'}]}
+  : {data:{accounts:[{id:id(1),username:'school_qa'}]}})
+ render(<AdminContentPermissions actorId={id(9)}/>)
+ openComposer()
+ const product=screen.getByLabelText('产品授权范围')
+ fireEvent.change(product,{target:{value:'SCHOOL'}})
+ const account=screen.getByLabelText('查找入口管理员')
+ fireEvent.change(account,{target:{value:'school_qa'}})
+ fireEvent.click(within(account.closest('form')!).getByRole('button',{name:'搜索'}))
+ fireEvent.click(await screen.findByRole('button',{name:'school_qa'}))
+ const school=screen.getByLabelText('查找学校')
+ fireEvent.change(school,{target:{value:'合成学校'}})
+ fireEvent.click(within(school.closest('form')!).getByRole('button',{name:'搜索'}))
+ fireEvent.click(await screen.findByRole('button',{name:'合成学校'}))
+ expect(mocks.get).toHaveBeenCalledWith('/admin/permissions/accounts?keyword=school_qa&entry=HUISCHOOL')
+ expect(screen.getByLabelText('目标正式入口管理员或原教育分发账号 UUID')).toHaveValue(id(1))
+ expect(screen.getByLabelText('学校组织 UUID')).toHaveValue(id(2))
+ fireEvent.change(product,{target:{value:'TEACHER'}})
+ expect(screen.getByLabelText('目标正式入口管理员或原教育分发账号 UUID')).toHaveValue('')
+ expect(screen.getByLabelText('学校组织 UUID')).toHaveValue('')
+ expect(mocks.post).not.toHaveBeenCalled()
+})
 function fill(){
  openComposer()
  for(const [label,value] of [['目标研究者 UUID',id(1)],['项目 UUID',id(2)],['精确资源 UUID（逗号或换行分隔）',id(3)],['生效时间（本地时间）','2098-10-20T06:00'],['到期时间（本地时间）','2098-10-21T06:00'],['内容授权原因','Approved research']])fireEvent.change(screen.getByLabelText(label),{target:{value}})
@@ -143,6 +167,7 @@ it('switches only to exact Training course report capabilities and clears Survey
  fireEvent.change(screen.getByLabelText('产品授权范围'),{target:{value:'TRAINING'}})
  expect(screen.getByLabelText('课程 UUID')).toHaveValue('');expect(screen.getByLabelText('精确资源 UUID（逗号或换行分隔）')).toHaveValue('')
  expect(screen.queryByLabelText('reference.review')).not.toBeInTheDocument();expect(screen.queryByLabelText('资源类型')).not.toBeInTheDocument()
+ fireEvent.change(screen.getByLabelText('目标教师 UUID'),{target:{value:id(1)}})
  fireEvent.change(screen.getByLabelText('课程 UUID'),{target:{value:id(2)}})
  fireEvent.change(screen.getByLabelText('精确资源 UUID（逗号或换行分隔）'),{target:{value:id(3)}})
  fireEvent.click(screen.getByLabelText('report.edit'));fireEvent.click(screen.getByLabelText('report.publish'))
@@ -166,6 +191,7 @@ it.each([
  render(<AdminContentPermissions actorId={id(9)}/>);fill();fireEvent.click(screen.getByLabelText('reference.analyze'))
  fireEvent.change(screen.getByLabelText('产品授权范围'),{target:{value:'TRAINING'}})
  fireEvent.change(screen.getByLabelText('Training 授权用途'),{target:{value:purpose}})
+ fireEvent.change(screen.getByLabelText('目标教师 UUID'),{target:{value:id(1)}})
  expect(screen.getByLabelText('精确资源 UUID（逗号或换行分隔）')).toHaveValue('')
  if(scopeKind==='COURSE')fireEvent.change(screen.getByLabelText('课程 UUID'),{target:{value:id(2)}})
  else {expect(screen.queryByLabelText('课程 UUID')).not.toBeInTheDocument();expect(screen.queryByLabelText('reference.analyze')).not.toBeInTheDocument()}

@@ -1,6 +1,6 @@
 import {describe,it,expect,vi} from 'vitest'
 import {fireEvent,render,screen,waitFor} from '@testing-library/react'
-import {SchoolCodeRegistration,SchoolPublicHeader,type SchoolRegistrationEntry} from './SchoolLanding'
+import {SchoolCodeRegistration,SchoolFooter,SchoolPublicHeader,type SchoolRegistrationEntry} from './SchoolLanding'
 
 describe('unified campus entry',()=>{
  it.each([
@@ -39,5 +39,11 @@ describe('unified campus entry',()=>{
   expect(screen.getByRole('button',{name:'关闭菜单'})).toHaveAttribute('aria-expanded','true')
   fireEvent.keyDown(document,{key:'Escape'})
   expect(screen.getByRole('button',{name:'打开菜单'})).toHaveFocus()
+ })
+ it('places the administrator sign-in in the public footer only',()=>{
+  const view=render(<SchoolFooter showAdminLogin/>)
+  expect(screen.getByRole('link',{name:'School 管理员登录'})).toHaveAttribute('href',expect.stringContaining('/admin/login?returnTo=%2Fadmin%2Fhuischool'))
+  view.rerender(<SchoolFooter showAdminLogin={false}/>)
+  expect(screen.queryByRole('link',{name:'School 管理员登录'})).not.toBeInTheDocument()
  })
 })
