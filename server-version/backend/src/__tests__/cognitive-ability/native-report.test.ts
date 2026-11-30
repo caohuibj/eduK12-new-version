@@ -40,6 +40,12 @@ it('reads immutable scoped facts with a valid zero and an allowlisted participan
     authorization: { ...authorization, organizationId: 'foreign' } })).toThrow('REPORT_NOT_FOUND')
   expect(() => projectCognitiveAbilityNativeFinal({ ...input,
     authorization: { ...authorization, permittedSlotKeys: new Set() } })).toThrow('REPORT_NOT_FOUND')
+  for (const replacement of [{ valid: 1.5 }, { correct: 0.5 }, { valid: 2, pendingItems: 1 }]) {
+    const malformed = structuredClone(final)
+    const fact = malformed.facts.units[slotKey]
+    if (fact.unitType === 'COGNITIVE') Object.assign(fact.metrics,replacement)
+    expect(() => projectCognitiveAbilityNativeFinal({ ...input, final: malformed })).toThrow('REPORT_NOT_FOUND')
+  }
 })
 
 
@@ -109,4 +115,35 @@ it('overlays a verified exact-version reasoning score only in a permitted profes
     .toThrow('REPORT_NOT_FOUND')
   expect(()=>projectCognitiveAbilityNativeFinal({...input,authorization:{...authorization,audience:'participant'},
     reviewedScores:new Map([[slotKey,review]])})).toThrow('REPORT_NOT_FOUND')
+})
+
+
+it('counts T24 as incomplete until each recall and recognition phase meets coverage', () => {
+  const slotKey = 'cognitive:association'
+  const config = { ...identity, testType:'ecab_symbolmeaninglink' }
+  const snapshot = freezeCognitiveAbilityBinding({
+    ...form, productId:'ECAB', taskId:'T24', batteryVersion:version, ageBand:'A3', ageMonths:null, entryType:'SCHOOL',
+    assignedConfigIdentity:config, formVersion:{ ...ref, sha256:cognitiveAbilityFormDigest(form) },
+    protocolVersion:ref, rightsVersion:ref, rubricVersion:null, calibrationVersion:null, normVersion:null, compositeVersion:null,
+    reportVersion:ref, deviceMode:'DESKTOP', assessorMode:'EXAMINER', locale:'zh-CN', consentVersion:version, permissionHash:ref.sha256,
+  })
+  const plan = { compositeId:'C', slotSetHash:'s', publicationHash:'p', slots:[
+    { unitType:'COGNITIVE', itemId:'association', slotKey, sessionSnapshot:{cognitiveAbilityBinding:snapshot} },
+  ] } as unknown as CompositePublicationPlanV1
+  const metrics = { numerator:0, denominator:2, validItems:2, pendingItems:0, delayedCorrect:null as number|null,
+    delayedValid:null as number|null, recognitionCorrect:2, recognitionValid:2 }
+  const final = { meta:{attemptId:'A',attemptEpoch:1,organizationId:'O',compositeId:'C'},
+    facts:{publicationHash:'p',slotSetHash:'s',units:{[slotKey]:{unitType:'COGNITIVE',itemId:'association',...config,
+      protocolSignature:ref.sha256,metrics,quality:{state:'interpretable'}}}},
+  } as unknown as LoadedCompositeFinalFacts
+  const authorization={attemptId:'A',attemptEpoch:1,organizationId:'O',audience:'participant' as const,
+    permittedSlotKeys:new Set([slotKey])}
+  const input={plan,final,authorization}
+  expect(projectCognitiveAbilityNativeFinal(input)).toMatchObject({complete:false,tasks:[
+    { taskId:'T24', numerator:0, denominator:2, limited:true, measures:[{label:'再认',numerator:2,denominator:2}] },
+  ]})
+  metrics.delayedCorrect=0;metrics.delayedValid=2
+  expect(projectCognitiveAbilityNativeFinal(input)).toMatchObject({complete:true,tasks:[
+    { taskId:'T24', limited:false, measures:[{label:'延迟回忆',numerator:0,denominator:2},{label:'再认',numerator:2,denominator:2}] },
+  ]})
 })

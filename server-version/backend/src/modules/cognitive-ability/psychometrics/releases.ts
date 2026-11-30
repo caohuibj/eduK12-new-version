@@ -27,7 +27,7 @@ const scope = z.object({
   maxAgeMonthsExclusive: z.number().int().safe().min(49).nullable(),
   deviceMode: z.enum(cognitiveAbilityDeviceModes),
   assessorMode: z.enum(cognitiveAbilityAssessorModes).exclude(['DEMONSTRATION']),
-  entryType: z.enum(cognitiveAbilityEntryTypes),
+  entryType: z.enum(cognitiveAbilityEntryTypes).exclude(['TRAINING']),
   setting: administrationSetting,
   locale: z.string().regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,4}$/),
 }).strict().refine(value => {
@@ -79,9 +79,30 @@ export function cognitiveAbilityNormSource(binding: FrozenCognitiveAbilityBindin
   }
 }
 
-const item = z.object({
-  itemId: key, familyId: key, contentGroup: key, a: z.number().positive(), b: z.number(),
+const itemSupport = z.object({
+  minimumDistinctResponses: z.number().int().positive(),
+  minimumHoldoutResponses: z.number().int().positive(),
+  calibrationResponses: z.number().int().positive(),
+  tuningResponses: z.number().int().nonnegative(),
+  heldOutResponses: z.number().int().positive(),
 }).strict()
+
+const item = z.object({
+  itemId: key, familyId: key, contentGroup: key, a: z.number().positive(), b: z.number(), support: itemSupport,
+}).strict()
+
+function checkItemSupport(
+  release: { provenance: { sampleN: number }; items: Array<{ support: z.infer<typeof itemSupport> }> },
+  context: z.RefinementCtx,
+): void {
+  for (const [index, { support }] of release.items.entries()) {
+    const total = support.calibrationResponses + support.tuningResponses + support.heldOutResponses
+    if (total > release.provenance.sampleN || total < support.minimumDistinctResponses ||
+      support.heldOutResponses < support.minimumHoldoutResponses) {
+      context.addIssue({ code: 'custom', path: ['items', index, 'support'], message: 'Item did not meet preregistered independent sample support' })
+    }
+  }
+}
 
 const calibrationBinding = {
   ...releaseIdentity,
@@ -103,6 +124,7 @@ const binaryCalibrationSchema = z.object({
     (release.mode !== 'constructed' || release.items.some(item => item.a !== 1)))) {
     context.addIssue({ code: 'custom', message: 'Calibration response format or model mismatch' })
   }
+  checkItemSupport(release, context)
   try { validate2plItems(release.items) } catch {
     context.addIssue({ code: 'custom', message: 'Invalid calibrated item parameters' })
   }
@@ -119,6 +141,7 @@ const gradedCalibrationSchema = z.object({
   })).min(1).max(2048),
 }).strict().superRefine((release, context) => {
   if (release.scope.productId !== 'ECAB') context.addIssue({ code: 'custom', message: 'Invalid graded calibration product' })
+  checkItemSupport(release, context)
   try { validateGradedResponseItems(release.items) } catch {
     context.addIssue({ code: 'custom', message: 'Invalid graded item parameters' })
   }
@@ -140,33 +163,84 @@ const normMapping = z.object({
   z: z.number(),
   percentile: percentile.nullable(),
 }).strict()
-const indicator = z.object({
+const auditoryPairMapping = z.object({
+  forwardScore: z.number().int().nonnegative(),
+  backwardScore: z.number().int().nonnegative(),
+  z: z.number(),
+  percentile: percentile.nullable(),
+}).strict()
+const scoreDoesNotDecrease = (earlier: z.infer<typeof normMapping> | z.infer<typeof auditoryPairMapping>,
+  later: z.infer<typeof normMapping> | z.infer<typeof auditoryPairMapping>) =>
+  earlier.z <= later.z && (!earlier.percentile || !later.percentile ||
+    (earlier.percentile.lower <= later.percentile.lower && earlier.percentile.upper <= later.percentile.upper))
+
+const indicatorBase = {
   indicatorId,
-  sources: z.array(source).min(1).max(2),
+  sources: z.array(source).length(1),
   calibrationVersion: cognitiveAbilityVersionRefSchema.nullable(),
+  reliability,
+}
+const scalarIndicator = z.object({
+  ...indicatorBase,
   scoreType: z.enum(['raw', 'theta']),
   interpolation: z.enum(['none', 'linear']),
   mapping: z.array(normMapping).min(2).max(5000),
-  reliability,
 }).strict().superRefine((value, context) => {
-  const expectedTasks = value.indicatorId === 'T12_T13' ? ['T12', 'T13'] : [value.indicatorId]
-  const sourceTasks = value.sources.map(source => source.taskId).sort()
-  if (sourceTasks.join('/') !== expectedTasks.join('/') ||
-    (value.scoreType === 'theta' ? value.calibrationVersion === null || value.indicatorId === 'T12_T13'
-      : value.calibrationVersion !== null)) {
+  const [bound] = value.sources
+  if (!bound || value.indicatorId === 'T12_T13' || value.indicatorId !== bound.taskId || bound.config.testType === 'ecab_auditorydigitpair' ||
+    (value.scoreType === 'theta' ? value.calibrationVersion === null : value.calibrationVersion !== null)) {
     context.addIssue({ code: 'custom', message: 'Norm measurement sources mismatch' })
   }
   let previousPercentile: z.infer<typeof percentile> | null = null
   for (let index = 0; index < value.mapping.length; index++) {
     const point = value.mapping[index], previous = value.mapping[index - 1]
-    if ((previous && (point.sourceScore <= previous.sourceScore || point.z < previous.z)) ||
+    if ((previous && (!scoreDoesNotDecrease(previous, point) || point.sourceScore <= previous.sourceScore
+        || !Number.isFinite(point.sourceScore - previous.sourceScore) || !Number.isFinite(point.z - previous.z))) ||
       (point.percentile && previousPercentile && (point.percentile.lower < previousPercentile.lower ||
         point.percentile.upper < previousPercentile.upper))) {
-      context.addIssue({ code: 'custom', message: 'Norm mapping must be monotonic' })
+      context.addIssue({ code: 'custom', message: 'Norm mapping must be finite and monotonic' })
     }
     previousPercentile = point.percentile ?? previousPercentile
   }
 })
+
+const auditoryPairIndicator = z.object({
+  ...indicatorBase,
+  indicatorId: z.literal('T12_T13'),
+  scoreType: z.literal('paired_raw'),
+  formTrialCounts: z.object({ forward: z.number().int().positive(), backward: z.number().int().positive() }).strict(),
+  calibrationVersion: z.null(),
+  interpolation: z.literal('none'),
+  mapping: z.array(auditoryPairMapping).min(2).max(1024),
+}).strict().superRefine((value, context) => {
+  const [bound] = value.sources
+  if (!bound || bound.taskId !== 'T12' || bound.config.testType !== 'ecab_auditorydigitpair') {
+    context.addIssue({ code: 'custom', message: 'The child auditory joint score requires the exact paired protocol' })
+  }
+  const cells = new Set<string>()
+  for (const [index, cell] of value.mapping.entries()) {
+    if (cell.forwardScore > value.formTrialCounts.forward || cell.backwardScore > value.formTrialCounts.backward) {
+      context.addIssue({ code: 'custom', message: 'Auditory joint-score cell exceeds its frozen section length' })
+      return
+    }
+    const key = JSON.stringify([cell.forwardScore, cell.backwardScore])
+    if (cells.has(key)) {
+      context.addIssue({ code: 'custom', message: 'Auditory joint-score cells must be unique' })
+      break
+    }
+    cells.add(key)
+    for (const prior of value.mapping.slice(0, index)) {
+      const ordered = prior.forwardScore <= cell.forwardScore && prior.backwardScore <= cell.backwardScore
+      const reversed = cell.forwardScore <= prior.forwardScore && cell.backwardScore <= prior.backwardScore
+      if ((ordered && !scoreDoesNotDecrease(prior, cell)) || (reversed && !scoreDoesNotDecrease(cell, prior))) {
+        context.addIssue({ code: 'custom', message: 'Auditory joint-score map must be monotonic' })
+        return
+      }
+    }
+  }
+})
+
+const indicator = z.discriminatedUnion('scoreType', [scalarIndicator, auditoryPairIndicator])
 
 const normSchema = z.object({
   ...releaseIdentity,
@@ -174,7 +248,8 @@ const normSchema = z.object({
   indicators: z.array(indicator).min(1).max(30),
 }).strict().superRefine((release, context) => {
   const ids = release.indicators.map(row => row.indicatorId)
-  if (new Set(ids).size !== ids.length || ids.some(id => (release.scope.productId === 'ENMR') !== id.startsWith('R') || id === 'R03' ||
+  const childBand = ['A1', 'A2', 'A3', 'A4'].includes(release.scope.ageBand)
+  if (new Set(ids).size !== ids.length || (!childBand && ids.includes('T12_T13')) || ids.some(id => (release.scope.productId === 'ENMR') !== id.startsWith('R') || id === 'R03' ||
     (release.scope.productId === 'ECAB' && release.scope.ageBand === 'A0'))) {
     context.addIssue({ code: 'custom', message: 'Invalid or duplicate indicator for product' })
   }
@@ -188,7 +263,7 @@ const normalization = z.object({
 }).strict().superRefine((value, context) => {
   for (let i = 1; i < value.percentileTable.length; i++) {
     const point = value.percentileTable[i], previous = value.percentileTable[i - 1]
-    if (point.z <= previous.z || point.percentile.lower < previous.percentile.lower || point.percentile.upper < previous.percentile.upper) {
+    if (!Number.isFinite(point.z - previous.z) || point.z <= previous.z || point.percentile.lower < previous.percentile.lower || point.percentile.upper < previous.percentile.upper) {
       context.addIssue({ code: 'custom', message: 'Reference distribution must be monotonic' })
     }
   }

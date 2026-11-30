@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { MemorySpeedStep, type MemorySpeedAsset, type MemorySpeedStepAction, type MemorySpeedStepView } from './MemorySpeedStep'
+import { MemorySpeedStep, memorySpeedSpatialRuleGuide, type MemorySpeedAsset, type MemorySpeedStepAction, type MemorySpeedStepView } from './MemorySpeedStep'
 import { prepareMemorySpeedAudioPlayer, type MemorySpeedAudioPlayer } from './audio-player'
 
 export type MemorySpeedControlledAction =
@@ -18,7 +18,9 @@ type Active = {
   step: MemorySpeedStepView | null
   stepKey: string
   sectionChanged: boolean
+  beforeItem?: boolean
   delayedWait?: boolean
+  savedSelection?: readonly number[] | null
   practiceFeedback: 'correct' | 'incorrect' | 'retry' | null
   endReason: 'COMPLETED' | 'WITHDRAWN' | 'INSTRUCTION_NOT_MET' | 'RESTART_REQUIRED' | null
   readyInMs: number | null
@@ -34,9 +36,27 @@ const instructions: Record<string, string> = {
   T14: '按从小到大的顺序输入数字，保留重复数字。', T15: '先排数字，再按字母表顺序排字母。',
   T16: '按提示回忆最后播放的几个数字。', T17: '看完后按出现顺序选择图形。',
   T18: '观察先后出现的位置图，然后按提示选择位置。',
+  T19: '对照图例，按顺序选择每个数字或符号所对应的内容。',
+  T20: '找出右边是否有任何一个给定的目标符号。', T21: '标记所有和目标一样的图形。',
+  T22: '按顺序准确读出每组点的数量。', T23: '按从左到右的顺序准确说出材料的名称。',
   T24: '学习符号配对，然后按提示回忆。',
 }
 const feedback = { correct: '本题练习通过。', incorrect: '请按任务要求回答。', retry: '请再听一次说明，然后重新练习。' }
+
+type Instruction = { key: string; text: string; action: string }
+function instructionFor(view: Active): Instruction | null {
+  if (view.endReason || view.delayedWait || (!view.sectionChanged && !view.beforeItem)) return null
+  const action = view.sectionChanged || view.step?.lane === 'formal' ? '继续下一段' : '开始练习'
+  const step = view.step
+  if (step?.stage === 'wait') {
+    if (step.span !== undefined) return { key: 'T16/' + step.span,
+      text: '请按原顺序回忆每串最后的 ' + step.span + ' 个数字。', action }
+    if (step.rule) return { key: 'T18/' + step.rule, text: memorySpeedSpatialRuleGuide[step.rule] + '。', action }
+  }
+  const text = instructions[view.taskId]
+  return text ? { key: view.taskId, text, action } : null
+}
+
 
 export function MemorySpeedControlledTask({ initialRevision, advance, onLocked, canRecordExaminer = false }: {
   initialRevision: number
@@ -49,6 +69,8 @@ export function MemorySpeedControlledTask({ initialRevision, advance, onLocked, 
   const api = useRef({ advance, onLocked })
   useEffect(() => { api.current = { advance, onLocked } }, [advance, onLocked])
   const player = useRef<MemorySpeedAudioPlayer | null>(null)
+  const readyAt = useRef<number | null>(null)
+  const confirmedInstruction = useRef<string | null>(null)
   const sample = useRef<(() => void) | null>(null)
   const loadingAudio = useRef<AbortController | null>(null)
   const deferredEvent = useRef<MemorySpeedStepAction | null>(null)
@@ -60,7 +82,8 @@ export function MemorySpeedControlledTask({ initialRevision, advance, onLocked, 
   const [saving, setSaving] = useState(false)
   const [auditioning, setAuditioning] = useState(false)
   const [failed, setFailed] = useState(false)
-  const [sectionPaused, setSectionPaused] = useState<string | null>(null)
+  const [sectionPaused, setSectionPaused] = useState<Instruction | null>(null)
+  const [canBeginDelay, setCanBeginDelay] = useState(false)
   const [confirmStop, setConfirmStop] = useState(false)
   useEffect(() => () => {
     sample.current?.()
@@ -83,8 +106,13 @@ export function MemorySpeedControlledTask({ initialRevision, advance, onLocked, 
         player.current = null
       } else {
         setPrepared(null)
-        setView(response.view)
-        if (response.view?.sectionChanged) setSectionPaused(response.view.taskId)
+        const nextView = response.view
+        readyAt.current = nextView?.readyInMs == null ? null : performance.now() + nextView.readyInMs
+        setView(nextView)
+        if (nextView) {
+          const instruction = instructionFor(nextView)
+          if (instruction && confirmedInstruction.current !== instruction.key) setSectionPaused(instruction)
+        }
         if (response.status === 'LOCKED') await api.current.onLocked()
       }
     } catch {
@@ -99,15 +127,21 @@ export function MemorySpeedControlledTask({ initialRevision, advance, onLocked, 
   useEffect(() => { send.current = request })
   useEffect(() => {
     if (!view || failed || saving || sectionPaused || confirmStop || view.readyInMs === null || view.endReason) return
-    const duration = view.readyInMs
-    const timer = window.setTimeout(() => void send.current({ type: 'present' }), duration)
+    if (view.delayedWait || readyAt.current === null) return
+    const timer = window.setTimeout(() => void send.current({ type: 'present' }), Math.max(0, readyAt.current - performance.now()))
     return () => window.clearTimeout(timer)
   }, [view, failed, saving, sectionPaused, confirmStop])
+  useEffect(() => {
+    setCanBeginDelay(false)
+    if (!view?.delayedWait || readyAt.current === null) return
+    const timer = window.setTimeout(() => setCanBeginDelay(true), Math.max(0, readyAt.current - performance.now()))
+    return () => window.clearTimeout(timer)
+  }, [view])
 
   function respond(command: MemorySpeedStepAction) {
     if (command.type === 'oral-record') return
     if (inFlight.current && (command.type === 'deadline' || command.type === 'interrupted')) {
-      deferredEvent.current = command
+      if (command.type === 'interrupted' || deferredEvent.current?.type !== 'interrupted') deferredEvent.current = command
       return
     }
     void request({ type: 'commit', command })
@@ -169,19 +203,27 @@ export function MemorySpeedControlledTask({ initialRevision, advance, onLocked, 
         } })}>进入练习</button>
     </fieldset>}
     {sectionPaused && <div className="space-y-2">
-      <p role="status">{instructions[sectionPaused]}</p>
-      <button type="button" className="btn-primary" disabled={saving} onClick={() => setSectionPaused(null)}>继续下一段</button>
+      <p role="status">{sectionPaused.text}</p>
+      <button type="button" className="btn-primary" disabled={saving} onClick={() => {
+        confirmedInstruction.current = sectionPaused.key
+        setSectionPaused(null)
+      }}>{sectionPaused.action}</button>
     </div>}
-    {view?.delayedWait && <p role="status">回忆间隔由系统计时。可以稍后返回当前作答，继续延迟回忆。</p>}
+    {view?.delayedWait && <div className="space-y-2">
+      <p role="status">{canBeginDelay ? '可以开始延迟回忆。' : '回忆间隔由系统计时。可以稍后返回当前作答。'}</p>
+      <button type="button" className="btn-primary" disabled={!canBeginDelay || saving || failed || confirmStop}
+        onClick={() => {
+          if (view.step && !document.hidden) respond({ type: 'begin-delayed', itemId: view.step.itemId })
+        }}>开始延迟回忆</button>
+    </div>}
     {view?.practiceFeedback && <p role="status">{feedback[view.practiceFeedback]}</p>}
     {view?.step && !sectionPaused && !failed && <>
-      {view.step.stage === 'wait' && instructions[view.taskId] && <p>{instructions[view.taskId]}</p>}
-      <MemorySpeedStep checkpointKey={view.taskId + '/' + view.stepKey} view={view.step}
+      {!view.delayedWait && <MemorySpeedStep checkpointKey={view.taskId + '/' + view.stepKey} view={view.step}
         resolveAsset={assetId => {
           const asset = view.assets[assetId]
           return asset && asset.kind !== 'audio' ? asset : undefined
         }} onAction={respond} audioPlayer={player.current} busy={saving} canRecordExaminer={canRecordExaminer}
-        remainingAtRenderMs={view.remainingMs} />
+        savedSelection={view.savedSelection} remainingAtRenderMs={view.remainingMs} />}
       {!confirmStop && <button type="button" className="btn-secondary" disabled={saving}
         onClick={() => setConfirmStop(true)}>结束作答</button>}
       {confirmStop && <div role="group" aria-label="确认结束" className="space-x-2">

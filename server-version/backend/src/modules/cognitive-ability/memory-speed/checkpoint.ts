@@ -55,6 +55,7 @@ export const controlledMemorySpeedCommandSchema = z.discriminatedUnion('type', [
     z.object({ type: z.literal('skip'), itemId: memorySpeedIdSchema }).strict(),
     z.object({ type: z.literal('withdraw'), itemId: memorySpeedIdSchema }).strict(),
     z.object({ type: z.literal('deadline'), itemId: memorySpeedIdSchema }).strict(),
+    z.object({ type: z.literal('begin-delayed'), itemId: memorySpeedIdSchema }).strict(),
   ]) }).strict(),
 ])
 export type ControlledMemorySpeedCommand = z.input<typeof controlledMemorySpeedCommandSchema>
@@ -215,7 +216,18 @@ export function advanceControlledMemorySpeedState(
     finish('COMPLETED')
   }
 
-  if (action.type === 'refresh' && item && state.step === 'presenting') {
+  const closeExpiredTimedBlock = () => {
+    if (isRowTimed(form)) {
+      endTimedWindow()
+    } else if (item?.kind === 'cancellation' && state.step === 'responding') {
+      closeWindow(item, 'duration')
+      advanceItem(item, state.cancellationResponse ?? missing(item, 'deadline', 'SKIPPED'))
+    } else throw deviation()
+  }
+
+  if (action.type === 'refresh' && deadline !== null && now >= deadline) {
+    closeExpiredTimedBlock()
+  } else if (action.type === 'refresh' && item && state.step === 'presenting') {
     advanceItem(item, missing(item, 'exposure-interrupted-by-refresh', 'INVALID_TECH'))
   } else if (action.type === 'present') {
     if (deadline !== null && now >= deadline && isRowTimed(form)) endTimedWindow()
@@ -241,13 +253,11 @@ export function advanceControlledMemorySpeedState(
       finish('WITHDRAWN')
     } else if (move.type === 'deadline') {
       if (deadline === null || now < deadline) throw deviation()
-      if (isRowTimed(form)) endTimedWindow()
-      else if (item?.kind === 'cancellation' && state.step === 'responding') {
-        closeWindow(item, 'duration')
-        advanceItem(item, state.cancellationResponse ?? missing(item, 'deadline', 'SKIPPED'))
-      } else throw deviation()
+      closeExpiredTimedBlock()
+    } else if (move.type === 'interrupted' && deadline !== null && now >= deadline) {
+      closeExpiredTimedBlock()
     } else {
-      if (!item) throw deviation()
+      if (!item || move.type === 'begin-delayed') throw deviation()
       if (move.type === 'interrupted') {
         if (state.phase === 'formal' && state.windowOpenedAt !== null) closeWindow(item, 'interrupted')
         advanceItem(item, missing(item, move.reason, 'INVALID_TECH'))
@@ -259,7 +269,9 @@ export function advanceControlledMemorySpeedState(
           advanceItem(item, missing(item, 'presentation-timing', 'INVALID_TECH'))
         } else {
           // Device playback provides measured timing; client timing never replaces the server clock.
-          state.readyAt = state.presentationIssuedAt + durationMs + gapMs
+          state.readyAt = form.protocol.runRequirements.audio
+            ? state.presentationIssuedAt + durationMs + gapMs
+            : now + gapMs
           if (another) state.presentationIndex += 1
           else state.exposureCompletedAt = state.readyAt
           state.step = 'waiting'
@@ -289,10 +301,17 @@ export function advanceControlledMemorySpeedState(
   const liveDeadline = state.windowOpenedAt !== null && fixedDuration !== null ? state.windowOpenedAt + fixedDuration : null
   const projected = activeItem ? projectMemorySpeedStep({ form, delivery: {
     formHash: form.formHash, lane: state.phase === 'formal' ? 'formal' : 'practice', itemIndex: state.itemIndex,
-    part: state.step === 'waiting' ? { kind: 'wait' }
+    part: state.step === 'waiting' ? { kind: 'wait',
+      ...(!form.protocol.runRequirements.audio && state.presentedAt !== null
+        ? { visualPause: form.protocol.taskId === 'T17' && state.exposureCompletedAt !== null ? 'mask' : 'blank' }
+        : {}),
+    }
       : state.step === 'presenting' ? { kind: 'present', index: state.presentationIndex } : { kind: 'respond' },
   } }) : null
+  const savedResponse = state.cancellationResponse?.status === 'VALID' ? state.cancellationResponse.response : null
   return { state, view: { step: projected, practiceFeedback, endReason: state.endReason,
+    savedSelection: savedResponse?.kind === 'cancellation' ? savedResponse.selected : null,
+    beforeItem: state.step === 'waiting' && state.presentedAt === null,
     stepKey: [state.phase, state.practiceRound, state.itemIndex, state.step, state.presentationIndex].join('/'),
     readyInMs: state.step === 'waiting' && state.phase !== 'finished' ? Math.max(0, state.readyAt - now) : null,
     remainingMs: liveDeadline === null ? null : Math.max(0, liveDeadline - now) } }

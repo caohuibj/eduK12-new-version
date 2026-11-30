@@ -96,6 +96,16 @@ export function advanceNativeAssociationDelivery(input: {
     state.readyAt = readyAt
     state.issuedAt = null
   }
+  const completeFormalPhase = () => {
+    phaseAdvance(activePhase(state.association), 'submitted', state.observations)
+    state.position = 0
+    state.observations = []
+    if (state.association.phase === 'finished') stop('COMPLETED')
+    else if (activePhase(state.association) === 'delay-wait') {
+      const [minimum] = form.protocol.timing.delayWindowMs!
+      resetDelivery(now + minimum)
+    }
+  }
   const nextTrial = (observation: MemorySpeedObservation, correct = false) => {
     state.position++
     resetDelivery(now)
@@ -113,9 +123,11 @@ export function advanceNativeAssociationDelivery(input: {
       }
     } else {
       state.observations.push(observation)
-      if (state.position === items().length && isTraining()) {
-        const fullRound = items().length * (studyDuration + gap) - gap
-        state.readyAt = Math.max(now, state.association.schedule.phaseStartedAtMs + fullRound)
+      if (state.position === items().length) {
+        if (isTraining()) {
+          const fullRound = items().length * (studyDuration + gap) - gap
+          state.readyAt = Math.max(now, state.association.schedule.phaseStartedAtMs + fullRound)
+        } else completeFormalPhase()
       }
     }
   }
@@ -130,19 +142,8 @@ export function advanceNativeAssociationDelivery(input: {
   if ((action.type === 'refresh' || action.type === 'start') && prior && state.step === 'studying') {
     noResponse('INVALID_TECH', 'exposure-interrupted-by-refresh')
   } else if (action.type === 'present') {
-    if (state.step !== 'waiting' || now < state.readyAt) throw deviation()
-    if (state.lane === 'formal' && activePhase(state.association) === 'delay-wait') {
-      phaseAdvance('delay-wait', 'submitted')
-    } else if (state.lane === 'formal' && state.position === form.items.length) {
-      phaseAdvance(activePhase(state.association), 'submitted', state.observations)
-      state.position = 0
-      state.observations = []
-      if (state.association.phase === 'finished') stop('COMPLETED')
-      else if (activePhase(state.association) === 'delay-wait') {
-        const [minimum] = form.protocol.timing.delayWindowMs!
-        resetDelivery(now + minimum)
-      }
-    }
+    if (state.step !== 'waiting' || now < state.readyAt || activePhase(state.association) === 'delay-wait') throw deviation()
+    if (state.lane === 'formal' && state.position === form.items.length) completeFormalPhase()
 
     if (state.phase === 'active' && activePhase(state.association) !== 'delay-wait') {
       if (!current()) throw deviation()
@@ -160,6 +161,12 @@ export function advanceNativeAssociationDelivery(input: {
     if (move.type === 'withdraw') {
       if (move.itemId !== (item?.itemId ?? form.items[0].itemId)) throw deviation()
       stop('WITHDRAWN')
+    } else if (move.type === 'begin-delayed') {
+      if (!item || move.itemId !== item.itemId || state.lane !== 'formal' || state.step !== 'waiting'
+        || activePhase(state.association) !== 'delay-wait' || now < state.readyAt) throw deviation()
+      phaseAdvance('delay-wait', 'submitted')
+      state.step = 'responding'
+      state.issuedAt = now
     } else if (!item || move.itemId !== item.itemId || activePhase(state.association) === 'delay-wait') throw deviation()
     else if (move.type === 'exposed') {
       if (state.step !== 'studying' || state.issuedAt === null) throw deviation()
@@ -167,7 +174,7 @@ export function advanceNativeAssociationDelivery(input: {
         || now - state.issuedAt < studyDuration) noResponse('INVALID_TECH', 'presentation-timing')
       else {
         state.step = 'waiting'
-        state.readyAt = Math.max(now, state.issuedAt + studyDuration + gap)
+        state.readyAt = now + gap
       }
     } else if (move.type === 'interrupted') noResponse('INVALID_TECH', move.reason)
     else if (move.type === 'skip' && state.step === 'responding') noResponse('SKIPPED', 'declined')
@@ -187,12 +194,13 @@ export function advanceNativeAssociationDelivery(input: {
   const delayedWait = state.phase === 'active' && activePhase(state.association) === 'delay-wait'
   const projected = state.phase === 'finished' || !current() ? null : projectMemorySpeedStep({
     form, delivery: { formHash: form.formHash, lane: state.lane, itemIndex: state.position,
-      part: state.step === 'waiting' ? { kind: 'wait' }
+      part: state.step === 'waiting' ? { kind: 'wait', ...(state.issuedAt === null ? {} : { visualPause: 'blank' }) }
         : state.step === 'studying' ? { kind: 'present', index: 0 } : { kind: 'respond' } },
     association: { attemptId, state: state.association.schedule },
   })
   return { state, view: {
     step: projected, taskId: 'T24' as const, sectionChanged: false,
+    beforeItem: state.step === 'waiting' && state.issuedAt === null,
     stepKey: [state.lane, state.practiceRound, state.association.schedule.phase, state.position, state.step, state.issuedAt === null ? 'before-exposure' : 'exposed'].join('/'),
     practiceFeedback, endReason: state.endReason, readyInMs: state.phase === 'active' && state.step === 'waiting' ? Math.max(0, state.readyAt - now) : null,
     remainingMs: null, associationPhase: state.association.schedule.phase,

@@ -20,7 +20,7 @@ import {
   cognitiveAbilityNormSource, scientificReviewSigningBytes, verifyCalibrationRelease, verifyCompositeRelease, verifyNormRelease,
   type NormIndicatorId, type TrustedScientificReviewer,
 } from '../../modules/cognitive-ability/psychometrics/releases'
-import { runShadowCat, simulateShadowCat } from '../../modules/cognitive-ability/psychometrics/shadow-cat'
+import { runShadowCat, shadowParameterDigest, simulateShadowCat } from '../../modules/cognitive-ability/psychometrics/shadow-cat'
 import { runCognitiveAbilityScience } from '../../scripts/cognitive-ability-science'
 
 const calibrationItems = (count: number, b = 0, a = 1): TwoPlItem[] => Array.from({ length: count }, (_, index) => ({
@@ -74,8 +74,13 @@ describe('binary IRT and shadow CAT', () => {
       .toThrow('INVALID_RUBRIC_CATEGORY')
   })
 
-  const expectedIdentity = { bankVersion: '1.0.0', calibrationVersion: '1.0.0', mode: 'choice' as const }
-  const bank = { ...expectedIdentity, items: calibrationItems(60, 0, 2.4) }
+  const frozenIdentity = {
+    bankVersion: { key: 'bank', version: '1.0.0', sha256: '1'.repeat(64) },
+    calibrationVersion: { key: 'calibration', version: '1.0.0', sha256: '2'.repeat(64) },
+    mode: 'choice' as const,
+  }
+  const bank = { ...frozenIdentity, items: calibrationItems(60, 0, 2.4) }
+  const expectedIdentity = { ...frozenIdentity, parameterSha256: shadowParameterDigest(bank.items) }
   const policy = { ageBand: 'A1' as const, minimumByGroup: { F0: 2, F1: 2, F2: 2, F3: 2 } }
 
   it('replays deterministically and honors minimum answers, family exclusion, and required content', () => {
@@ -95,12 +100,21 @@ describe('binary IRT and shadow CAT', () => {
   it('stops on changed version, missing fixed-form history, exhausted candidates or outside range', () => {
     const pick = () => { throw new Error('Replay must not request a response') }
     const base = { bank, expectedIdentity, policy, seed: 'replay' }
-    expect(runShadowCat({ ...base, expectedIdentity: { ...expectedIdentity, bankVersion: '2.0.0' }, responseFor: pick }).stopReason)
+    expect(runShadowCat({ ...base, expectedIdentity: { ...expectedIdentity,
+      bankVersion: { ...expectedIdentity.bankVersion, sha256: '3'.repeat(64) } }, responseFor: pick }).stopReason)
+      .toBe('BANK_MISMATCH')
+    expect(runShadowCat({ ...base, expectedIdentity: { ...expectedIdentity,
+      calibrationVersion: { ...expectedIdentity.calibrationVersion, sha256: '4'.repeat(64) } }, responseFor: pick }).stopReason)
       .toBe('BANK_MISMATCH')
     expect(runShadowCat({ ...base, responseFor: () => undefined }).stopReason).toBe('MISSING_SHADOW_RESPONSE')
-    expect(runShadowCat({ ...base, bank: { ...bank, items: bank.items.slice(0, 5) }, responseFor: pick }).stopReason)
+    const tampered = [{ ...bank.items[0], b: 1 }, ...bank.items.slice(1)]
+    expect(runShadowCat({ ...base, bank: { ...bank, items: tampered }, responseFor: pick }).stopReason).toBe('BANK_MISMATCH')
+    const truncated = bank.items.slice(0, 5), tail = calibrationItems(40, 3.9, 4)
+    expect(runShadowCat({ ...base, bank: { ...bank, items: truncated },
+      expectedIdentity: { ...expectedIdentity, parameterSha256: shadowParameterDigest(truncated) }, responseFor: pick }).stopReason)
       .toBe('INSUFFICIENT_CANDIDATES')
-    expect(runShadowCat({ ...base, bank: { ...bank, items: calibrationItems(40, 3.9, 4) }, responseFor: () => 1 }).stopReason)
+    expect(runShadowCat({ ...base, bank: { ...bank, items: tail },
+      expectedIdentity: { ...expectedIdentity, parameterSha256: shadowParameterDigest(tail) }, responseFor: () => 1 }).stopReason)
       .toBe('OUTSIDE_RANGE')
   })
 
@@ -110,6 +124,7 @@ describe('binary IRT and shadow CAT', () => {
     const result = run()
     expect(result).toEqual(run())
     expect(result.purpose).toBe('SHADOW_CAT_SIMULATION_ONLY')
+    expect(result.identity).toEqual(expectedIdentity)
     for (const value of result.cells) {
       expect(value).toMatchObject({ cases: 6, scored: 6, contentCompliance: 1 })
       expect(value.meanItems).toBeGreaterThanOrEqual(12)
@@ -166,6 +181,7 @@ describe('offline CTT and 2PL study', () => {
     expect(out.items[0].b).toBeLessThan(out.items[4].b)
     expect(out.items.every(item => Number.isFinite(item.a) && item.a > 0 && Number.isFinite(item.b))).toBe(true)
     expect(out.itemSupport.every(item => item.validResponses === 240 && !item.meets250Target)).toBe(true)
+    expect(out.itemSupport[0]).toMatchObject({ calibrationResponses: 144, tuningResponses: 48, heldOutResponses: 48 })
     expect(verifyCalibrationRelease(out, new Map())).toBeNull()
   })
 })
@@ -217,7 +233,7 @@ function binding(
     productId: taskId.startsWith('R') ? 'ENMR' : 'ECAB',
     batteryVersion: '1.0.0', taskId, ageBand: 'A1', ageMonths: 84, entryType: 'SCHOOL',
     assignedConfigIdentity: {
-      configId: taskId, testType: taskId, configVersion: '1.0.0', engineVersion: '1.0.0', scoringVersion: '1.0.0',
+      configId: taskId, testType: taskId === 'T12' ? 'ecab_auditorydigitpair' : taskId, configVersion: '1.0.0', engineVersion: '1.0.0', scoringVersion: '1.0.0',
       reportVersion: '1.0.0', profile: 'research',
     },
     formVersion: { ...ref(`${taskId}-form`), sha256: cognitiveAbilityFormDigest(form) },
@@ -231,15 +247,21 @@ function binding(
 describe('scope-bound scientific approvals and composite scores', () => {
   const indicators: Record<string, CognitiveAbilityTaskId[]> = {
     T01: ['T01'], T02: ['T02'], T05: ['T05'], T06: ['T06'], T07: ['T07'], T08: ['T08'],
-    T12_T13: ['T12', 'T13'], T17: ['T17'], T19: ['T19'], T20: ['T20'],
+    T12_T13: ['T12'], T17: ['T17'], T19: ['T19'], T20: ['T20'],
   }
   const normPayload = {
     ...versions('ecab-norm'), scope, kind: 'NORM',
     indicators: Object.entries(indicators).map(([indicatorId, tasks]) => ({
       indicatorId, sources: tasks.map(task => cognitiveAbilityNormSource(binding(task, null, null))),
-      calibrationVersion: null, scoreType: 'raw', interpolation: 'none', reliability: 0.84,
-      mapping: [{ sourceScore: 0, z: 0.4, percentile: { lower: 50, upper: 52 } },
-        { sourceScore: 8, z: 0.8, percentile: { lower: 70, upper: 72 } }],
+      calibrationVersion: null, interpolation: 'none', reliability: 0.84,
+      ...(indicatorId === 'T12_T13' ? {
+        scoreType: 'paired_raw', formTrialCounts: { forward: 2, backward: 3 },
+        mapping: [{ forwardScore: 0, backwardScore: 0, z: 0.4, percentile: { lower: 50, upper: 52 } },
+          { forwardScore: 2, backwardScore: 3, z: 0.8, percentile: { lower: 70, upper: 72 } }],
+      } : {
+        scoreType: 'raw', mapping: [{ sourceScore: 0, z: 0.4, percentile: { lower: 50, upper: 52 } },
+          { sourceScore: 8, z: 0.8, percentile: { lower: 70, upper: 72 } }],
+      }),
     })),
   }
   const norm = verifyNormRelease(signArtifact(normPayload), trustedReviewers)!
@@ -255,7 +277,9 @@ describe('scope-bound scientific approvals and composite scores', () => {
     const bindings = indicators[indicatorId].map(task => binding(task, norm.ref, composite.ref))
     return scoreApprovedIndicator({
       indicatorId, bindings, setting: 'INDIVIDUAL', quality: 'VALID', aggregateInputHash,
-      measurement: { type: 'raw', score: n }, norm, ...overrides,
+      measurement: indicatorId === 'T12_T13' ? {
+        type: 'paired_raw', forward: { score: n === 8 ? 2 : n, validItems: 2 }, backward: { score: n === 8 ? 3 : n, validItems: 3 },
+      } : { type: 'raw', score: n, validItems: 5 }, norm, ...overrides,
     })
   }
 
@@ -274,6 +298,9 @@ describe('scope-bound scientific approvals and composite scores', () => {
     expect(verifyNormRelease(signArtifact({
       ...normPayload, provenance: { ...provenance, sampleN: 10 },
     }), trustedReviewers)).toBeNull()
+    expect(verifyNormRelease(signArtifact({
+      ...normPayload, indicators: [{ ...normPayload.indicators[0], sources: [] }],
+    }), trustedReviewers)).toBeNull()
     expect(Object.isFrozen(norm.payload.indicators[0].mapping)).toBe(true)
   })
 
@@ -282,13 +309,34 @@ describe('scope-bound scientific approvals and composite scores', () => {
     expect(score('T01', 0).interval95?.lower).toBeCloseTo(94.24)
     expect(score('T01', 9)).toMatchObject({ status: 'OUTSIDE_RANGE', standardScore: null })
     for (const result of [
-      score('T01', null), score('T01', 0, { norm: null }), score('T01', 0, { norm: { ...norm } }),
+      score('T01', null),
+      score('T01', 0, { measurement: { type: 'raw', score: 0, validItems: 3 } }),
+      score('T01', 0, { measurement: { type: 'raw', score: 0, validItems: 6 } }),
+      score('T01', 0, { measurement: { type: 'raw', score: 0, validItems: 4.5 } }),
+      score('T01', 0, { norm: null }), score('T01', 0, { norm: { ...norm } }),
       score('T01', 0, { quality: 'PENDING_RATING' }), score('T01', 0, { setting: 'GROUP' }),
       score('T01', 0, { bindings: [binding('T01', norm.ref, composite.ref, null, { deviceMode: 'TABLET' })] }),
       score('T01', 0, { bindings: [binding('T01', { ...norm.ref, sha256: digest('other norm') }, composite.ref)] }),
     ]) {
       expect(result).toMatchObject({ status: 'REFERENCE_UNAVAILABLE', referenceMode: 'none', z: null, standardScore: null, percentile: null })
     }
+  })
+
+  it('requires the exact paired auditory form and independently sufficient valid forward/backward trials', () => {
+    const paired = normPayload.indicators.find(indicator => indicator.indicatorId === 'T12_T13')!
+    const incompatible = { ...normPayload, indicators: [{
+      ...paired, sources: [cognitiveAbilityNormSource(binding('T12', null, null)),
+        cognitiveAbilityNormSource(binding('T13', null, null))],
+    }] }
+    expect(verifyNormRelease(signArtifact(incompatible), trustedReviewers)).toBeNull()
+    expect(score('T12_T13', 0).z).toBe(0.4)
+    expect(score('T12_T13', 8).z).toBe(0.8)
+    expect(score('T12_T13', 0, {
+      measurement: { type: 'paired_raw', forward: { score: 0, validItems: 1 }, backward: { score: 0, validItems: 3 } },
+    }).referenceMode).toBe('none')
+    expect(score('T12_T13', 0, {
+      measurement: { type: 'raw', score: 0, validItems: 5 },
+    }).referenceMode).toBe('none')
   })
 
   it('matches the composite golden and requires both matching indicators and every approved domain for g', () => {
@@ -311,10 +359,17 @@ describe('scope-bound scientific approvals and composite scores', () => {
     const calibrationPayload = {
       ...versions('enmr-calibration'), scope: enmrScope, kind: 'CALIBRATION', taskId: 'R01', mode: 'choice', model: '2PL',
       bankVersion: base.bankVersion, protocolVersion: base.protocolVersion, rightsVersion: base.rightsVersion,
-      items: calibrationItems(5),
+      items: calibrationItems(5).map(item => ({ ...item, support: {
+        minimumDistinctResponses: 250, minimumHoldoutResponses: 25,
+        calibrationResponses: 200, tuningResponses: 50, heldOutResponses: 80,
+      } })),
     }
     const calibration = verifyCalibrationRelease(signArtifact(calibrationPayload), trustedReviewers)!
     expect(verifyCalibrationRelease(signArtifact({ ...calibrationPayload, mode: 'constructed' }), trustedReviewers)).toBeNull()
+    for (const sampleChange of [{ heldOutResponses: 2 }, { calibrationResponses: 480 }, { minimumDistinctResponses: 400 }]) {
+      expect(verifyCalibrationRelease(signArtifact({ ...calibrationPayload, items: calibrationPayload.items.map(item =>
+        ({ ...item, support: { ...item.support, ...sampleChange } })) }), trustedReviewers)).toBeNull()
+    }
     const thetaNorm = verifyNormRelease(signArtifact({
       ...versions('enmr-norm'), scope: enmrScope, kind: 'NORM', indicators: [
         {

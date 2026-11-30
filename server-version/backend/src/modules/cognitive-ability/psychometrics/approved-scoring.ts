@@ -54,7 +54,9 @@ function interpolatePercentile(left: Percentile | null, right: Percentile | null
   return { lower: left.lower + (right.lower - left.lower) * weight, upper: left.upper + (right.upper - left.upper) * weight }
 }
 
-function fitNorm(score: number, norm: ApprovedNormRelease['payload']['indicators'][number]) {
+type NormIndicator = ApprovedNormRelease['payload']['indicators'][number]
+type ScalarNormIndicator = Exclude<NormIndicator, { scoreType: 'paired_raw' }>
+function fitNorm(score: number, norm: ScalarNormIndicator) {
   const upper = norm.mapping.findIndex(point => point.sourceScore >= score)
   if (upper < 0) return null
   const right = norm.mapping[upper]
@@ -68,6 +70,18 @@ function fitNorm(score: number, norm: ApprovedNormRelease['payload']['indicators
   }
 }
 
+type RawSectionScore = { score: number | null; validItems: number }
+
+function sufficientCoverage(valid: number, planned: number): boolean {
+  return Number.isSafeInteger(valid) && Number.isSafeInteger(planned) && valid <= planned && planned > 0 &&
+    valid * 5 >= planned * 4
+}
+
+function countScore(section: RawSectionScore, planned: number): section is { score: number; validItems: number } {
+  return sufficientCoverage(section.validItems, planned) && section.score !== null && Number.isSafeInteger(section.score) &&
+    section.score >= 0 && section.score <= section.validItems
+}
+
 interface IndicatorInput {
   indicatorId: NormIndicatorId
   /** Identifier of a verified parent FINAL and report inputs, from server authority. */
@@ -76,7 +90,8 @@ interface IndicatorInput {
   setting: AdministrationSetting
   quality: 'VALID' | 'INCOMPLETE' | 'PENDING_RATING' | 'INVALID'
   measurement:
-    | { type: 'raw'; score: number | null }
+    | { type: 'raw'; score: number | null; validItems: number }
+    | { type: 'paired_raw'; forward: RawSectionScore; backward: RawSectionScore }
     | { type: 'binary_trials'; trials: readonly BinaryTrial[] }
     | { type: 'graded_trials'; trials: readonly GradedResponseTrial[] }
   norm?: ApprovedNormRelease | null
@@ -124,11 +139,20 @@ export function scoreApprovedIndicator(input: IndicatorInput): IndicatorScore {
     !sameAbilityVersion(first.compositeVersion, binding.compositeVersion) || first.ageMonths !== binding.ageMonths) ||
     sourceHash(indicator.sources) !== sourceHash(bindings.map(cognitiveAbilityNormSource))) return fail()
 
-  let score: number
+  let fitted: { z: number; percentile: Percentile | null } | null
   let posteriorSE: number | null = null
   if (input.measurement.type === 'raw') {
-    if (indicator.scoreType !== 'raw' || input.measurement.score === null || !Number.isFinite(input.measurement.score)) return fail()
-    score = input.measurement.score
+    const { score, validItems } = input.measurement
+    if (indicator.scoreType !== 'raw' || score === null || !Number.isFinite(score) || score < 0 ||
+      !sufficientCoverage(validItems, first.itemIds.length)) return fail()
+    fitted = fitNorm(score, indicator)
+  } else if (input.measurement.type === 'paired_raw') {
+    if (indicator.scoreType !== 'paired_raw') return fail()
+    const { forward, backward } = input.measurement
+    const counts = indicator.formTrialCounts
+    if (counts.forward + counts.backward !== first.itemIds.length ||
+      !countScore(forward, counts.forward) || !countScore(backward, counts.backward)) return fail()
+    fitted = indicator.mapping.find(row => row.forwardScore === forward.score && row.backwardScore === backward.score) ?? null
   } else {
     if (indicator.scoreType !== 'theta' || !calibration || bindings.length !== 1 ||
       !calibrationMatchesBinding(calibration, first, input.setting) ||
@@ -145,20 +169,20 @@ export function scoreApprovedIndicator(input: IndicatorInput): IndicatorScore {
           ? estimate2plEap(model.items, input.measurement.trials) : null
       if (!estimate) return fail()
       if (estimate.outsideRange) return fail('OUTSIDE_RANGE')
-      if (estimate.theta === null || estimate.answered / trials.length < 0.80) return fail()
-      score = estimate.theta
+      if (estimate.theta === null || !sufficientCoverage(estimate.answered, trials.length)) return fail()
+      fitted = fitNorm(estimate.theta, indicator)
       posteriorSE = estimate.se
     } catch {
       return fail()
     }
   }
-  const fitted = fitNorm(score, indicator)
   if (!fitted) return fail('OUTSIDE_RANGE')
-  const reference = standardize(fitted.z, fitted.percentile, indicator.scoreType === 'raw' ? indicator.reliability : null)
+  const reference = standardize(fitted.z, fitted.percentile, indicator.scoreType === 'theta' ? null : indicator.reliability)
+  if (reference.status !== 'AVAILABLE') return fail()
   const output = retainImmutableCanonicalValue({
     indicatorId: input.indicatorId, posteriorSE, ...reference,
   })
-  if (output.status === 'AVAILABLE') verifiedScoreInputs.set(output, {
+  verifiedScoreInputs.set(output, {
     first, setting: input.setting, aggregateInputHash: input.aggregateInputHash, norm,
   })
   return output

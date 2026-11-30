@@ -60,11 +60,11 @@ export function executeNativeMemorySpeedHttpAction(db: CompositeCheckpointDb, in
   expectedRevision: number
   now: Date
   verifiedExaminer: boolean
-  verifiedLetterLiteracy?: boolean
   verifiedColorVision?: boolean
 }) {
   const { task, material, frozenBinding, binding, expectedRevision, now, verifiedExaminer,
-    verifiedLetterLiteracy = false, verifiedColorVision = false } = input
+    verifiedColorVision = false } = input
+  const verifiedLetterLiteracy = task === 'T15' && frozenBinding.letterLiteracyEvidenceSha256 !== undefined
   assertNativeMemorySpeedBinding(task, material, frozenBinding)
   const action = nativeMemorySpeedHttpActionSchema.parse(input.action)
   const { protocol } = material.form

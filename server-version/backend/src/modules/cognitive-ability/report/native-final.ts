@@ -55,6 +55,12 @@ function numberMetric(input: unknown): number | null {
   return input
 }
 
+function countMetric(input: unknown): number | null {
+  const value = numberMetric(input)
+  if (value !== null && !Number.isSafeInteger(value)) return unavailable()
+  return value
+}
+
 const isAuditoryPair = (task: CognitiveAbilityTaskId, testType: string) => task === 'T12' && testType === 'ecab_auditorydigitpair'
 
 const describedMeasures: Partial<Record<CognitiveAbilityTaskId, readonly {
@@ -91,10 +97,12 @@ function describeMeasures(
 ): DescriptiveMeasure[] {
   return (describedMeasures[taskId] ?? []).flatMap<DescriptiveMeasure>(basis => {
     if (!mayShow(basis.primary)) return []
-    const value = numberMetric(metrics[basis.primary])
-    if (basis.unit !== 'items') return value === null ? [] : [{ label: basis.label, unit: basis.unit, value }]
+    if (basis.unit !== 'items') {
+      const value = numberMetric(metrics[basis.primary])
+      return value === null ? [] : [{ label: basis.label, unit: basis.unit, value }]
+    }
     if (!basis.denominator || !mayShow(basis.denominator)) return []
-    const [numerator, denominator] = scorePair(value, numberMetric(metrics[basis.denominator]))
+    const [numerator, denominator] = scorePair(countMetric(metrics[basis.primary]), countMetric(metrics[basis.denominator]))
     return numerator === null || denominator === null ? [] : [{ label: basis.label, unit: 'items', numerator, denominator }]
   })
 }
@@ -146,26 +154,30 @@ export function projectCognitiveAbilityNativeFinal(input: {
       assessorMode: binding.assessorMode,
       deviceMode: binding.deviceMode,
     } : {}
-    const rawPending = numberMetric(fact.metrics.pendingItems) ?? 0
+    const rawPending = countMetric(fact.metrics.pendingItems) ?? 0
     const reviewed = input.reviewedScores?.get(slot.slotKey)
     if (reviewed && (rawPending === 0 || authorization.audience !== 'professional' || !mayShow('numerator') || !mayShow('denominator')
       || reviewed.bindingHash !== binding.bindingHash || reviewed.taskId !== binding.taskId)) return unavailable()
     const hasReviewedScore = reviewed?.status === 'VALID' && reviewed.pendingItems === 0
     const metrics = hasReviewedScore ? { ...fact.metrics, pendingItems: 0,
       validItems: reviewed.validItems, numerator: reviewed.numerator, denominator: reviewed.denominator } : fact.metrics
-    const pending = numberMetric(metrics.pendingItems) ?? 0
+    const pending = countMetric(metrics.pendingItems) ?? 0
+    const plannedTotal = binding.itemIds.length
+    if (rawPending > plannedTotal || pending > plannedTotal) return unavailable()
     const shownPending = pending > 0 && mayShow('pendingItems')
     if (pair) {
       const sections = [
         { id: 'T12' as const, keys: ['forwardNumerator', 'forwardDenominator', 'forwardPlanned'] },
         { id: 'T13' as const, keys: ['backwardNumerator', 'backwardDenominator', 'backwardPlanned'] },
       ]
-      const planned = sections.map(({ keys }) => numberMetric(metrics[keys[2]]))
-      if (planned.some(count => count === null || !Number.isSafeInteger(count) || count <= 0)
-        || planned.reduce<number>((total, count) => total + count!, 0) !== binding.itemIds.length) return unavailable()
+      const planned = sections.map(({ keys }) => countMetric(metrics[keys[2]]))
+      if (planned.some(count => count === null || count <= 0)
+        || planned.reduce<number>((total, count) => total + count!, 0) !== plannedTotal) return unavailable()
+      const pairedValid = sections.reduce((total, { keys }) => total + (countMetric(metrics[keys[1]]) ?? 0), 0)
+      if (countMetric(metrics.validItems) !== pairedValid || pairedValid + pending > plannedTotal) return unavailable()
       return sections.map(({ id, keys: [numKey, denomKey] }, index) => {
         const showScore = mayShow(numKey) && mayShow(denomKey)
-        const [numerator, denominator] = scorePair(numberMetric(metrics[numKey]), numberMetric(metrics[denomKey]))
+        const [numerator, denominator] = scorePair(countMetric(metrics[numKey]), countMetric(metrics[denomKey]))
         const count = planned[index]!
         if (denominator !== null && denominator > count) return unavailable()
         return {
@@ -184,11 +196,14 @@ export function projectCognitiveAbilityNativeFinal(input: {
     const validKey = isMatrix ? 'valid' : 'validItems'
     const numeratorKey = isMatrix ? 'correct' : 'numerator'
     const denominatorKey = isMatrix ? 'valid' : 'denominator'
-    const valid = numberMetric(metrics[validKey])
-    const raw = numberMetric(metrics[numeratorKey])
+    const valid = countMetric(metrics[validKey])
+    const raw = isMatrix ? countMetric(metrics[numeratorKey]) : numberMetric(metrics[numeratorKey])
     const [numerator, denominator] = scorePair(raw,
       isMatrix && raw === null ? null : numberMetric(metrics[denominatorKey]))
-    if (valid !== null && valid > binding.itemIds.length) return unavailable()
+    if ((valid !== null && valid + pending > plannedTotal) || (numerator !== null && valid === 0)) return unavailable()
+    const phaseCounts = taskId === 'T24' ? ['delayedValid', 'recognitionValid'].map(key => countMetric(metrics[key])) : []
+    if (phaseCounts.some(count => count !== null && count > plannedTotal)) return unavailable()
+    const incompleteAssociation = phaseCounts.some(count => count === null || count / plannedTotal < 0.8)
     const showScore = mayShow(numeratorKey) && mayShow(denominatorKey)
     const measures = pending ? [] : describeMeasures(taskId, metrics, mayShow)
     const showResults = (showScore && numerator !== null) || measures.length > 0
@@ -202,8 +217,8 @@ export function projectCognitiveAbilityNativeFinal(input: {
       numerator: pending || !showScore ? null : numerator,
       denominator: pending || !showScore ? null : denominator,
       validTrials: mayShow(validKey) ? valid : null,
-      plannedTrials: binding.itemIds.length,
-      limited: !showResults || valid === null || valid / binding.itemIds.length < 0.8 || unreviewedLimit,
+      plannedTrials: plannedTotal,
+      limited: !showResults || valid === null || valid / plannedTotal < 0.8 || incompleteAssociation || unreviewedLimit,
       ...(measures.length ? { measures } : {}),
       ...(isProfessional ? { responseTimeMedianMs: mayShow(timeKey) ? numberMetric(metrics[timeKey]) : null } : {}),
     }]
@@ -246,7 +261,7 @@ export async function readCognitiveAbilityNativeFinalReport(db: CompositeFinalDb
     const fact = final.facts.units[slot.slotKey]
     if (slot.unitType !== 'COGNITIVE' || !authorization.permittedSlotKeys.has(slot.slotKey)
       || !allowed?.has('numerator') || !allowed.has('denominator') || fact?.unitType !== 'COGNITIVE'
-      || (numberMetric(fact.metrics.pendingItems) ?? 0) === 0) continue
+      || (countMetric(fact.metrics.pendingItems) ?? 0) === 0) continue
     const task = slot.sessionSnapshot.cognitiveAbilityBinding?.taskId
     if (task !== 'T01' && task !== 'T02' && task !== 'T03' && task !== 'T04') continue
     const reviewed = await deriveReview(slot.slotKey)

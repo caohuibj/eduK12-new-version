@@ -71,3 +71,48 @@ describe('memory and speed controlled steps', () => {
     expect(action).toHaveBeenNthCalledWith(2, { type: 'deadline', itemId: base.itemId })
   })
 })
+
+it('starts T24 study timing only after both parts of the current pair are ready', () => {
+  vi.useFakeTimers()
+  const action = vi.fn()
+  const view = { ...base, timing: { ...timing, presentationMs: 2000 }, taskId: 'T24', mode: 'word-choice',
+    stage: 'present', cue: 'fixture-cue', sampleAsset: 'fixture-meaning', phase: 'training-1' } satisfies MemorySpeedStepView
+  render(<MemorySpeedStep view={view} checkpointKey="pair" onAction={action}
+    resolveAsset={id => ({ kind: 'image', url: '/fixture/' + id, label: id })} />)
+  const cue = screen.getByAltText('fixture-cue')
+  const meaning = screen.getByAltText('fixture-meaning')
+  expect(cue.closest('.memory-speed__pair')).toHaveStyle({ visibility: 'hidden' })
+  fireEvent.load(meaning)
+  act(() => vi.advanceTimersByTime(2000))
+  expect(action).not.toHaveBeenCalled()
+  expect(cue.closest('.memory-speed__pair')).toHaveStyle({ visibility: 'hidden' })
+  fireEvent.load(cue)
+  expect(cue.closest('.memory-speed__pair')).not.toHaveStyle({ visibility: 'hidden' })
+  act(() => vi.advanceTimersByTime(2000))
+  expect(action).toHaveBeenCalledExactlyOnceWith({ type: 'exposed', itemId: base.itemId, observedMs: expect.any(Number) })
+})
+
+it('restores the server-saved cancellation selection when the current step mounts again', () => {
+  const action = vi.fn()
+  const view = { ...base, timing: { ...timing, fixedDurationMs: 60_000 }, taskId: 'T21', mode: 'touch-cancellation',
+    stage: 'respond', kind: 'cancellation', columns: 2, cells: ['1', '2', '3', '4'], targets: ['1'] } satisfies MemorySpeedStepView
+  render(<MemorySpeedStep view={view} checkpointKey="restored" savedSelection={[2]} resolveAsset={resolveAsset} onAction={action} />)
+  expect(screen.getByRole('button', { name: '第 3 格' })).toHaveAttribute('aria-pressed', 'true')
+  fireEvent.click(screen.getByRole('button', { name: '保存当前标记' }))
+  expect(action).toHaveBeenCalledExactlyOnceWith({ type: 'response', itemId: base.itemId, response: { kind: 'cancellation', selected: [2] } })
+})
+
+it('hides the last visual stimulus and shows the mask while its exposure acknowledgement is pending', () => {
+  vi.useFakeTimers()
+  const action = vi.fn()
+  const view = { ...base, timing: { ...timing, presentationMs: 750, maskMs: 500 }, taskId: 'T17', mode: 'symbol',
+    stage: 'present', media: 'image', assetId: 'last-figure', maskAfterExposure: true } satisfies MemorySpeedStepView
+  const { container } = render(<MemorySpeedStep view={view} checkpointKey="last-figure" onAction={action}
+    resolveAsset={id => ({ kind: 'image', url: '/fixture/' + id })} />)
+  const image = container.querySelector('img')!
+  fireEvent.load(image)
+  act(() => vi.advanceTimersByTime(750))
+  expect(action).toHaveBeenCalledExactlyOnceWith({ type: 'exposed', itemId: base.itemId, observedMs: expect.any(Number) })
+  expect(container.querySelector('img')).toBeNull()
+  expect(container.querySelector('[data-pause="mask"]')).not.toBeNull()
+})

@@ -294,7 +294,8 @@ export function fitCalibrationCandidate(input: {
 
   const cohorts = splitCohorts(study.attempts, input.splitSeed)
   const trainSupport = supportByItem(cohorts.calibration)
-  const support = supportByItem(study.attempts)
+  const tuneSupport = supportByItem(cohorts.tune)
+  const heldOutSupport = supportByItem(cohorts.holdout)
   const minimum = 20
   let items = study.items.map(({ itemId, familyId, contentGroup }) => {
     const count = trainSupport.get(itemId)
@@ -328,12 +329,17 @@ export function fitCalibrationCandidate(input: {
       assignedSubjects: attempts.length,
       ...evaluate(items, attempts),
     }])),
-    itemSupport: items.map(item => ({
-      itemId: item.itemId,
-      validResponses: support.get(item.itemId)?.valid ?? 0,
-      meets250Target: (support.get(item.itemId)?.valid ?? 0) >= 250,
-      meets500Target: (support.get(item.itemId)?.valid ?? 0) >= 500,
-      atParameterBound: item.a <= 0.15 || item.a >= 4 || Math.abs(item.b) >= 4,
-    })),
+    itemSupport: items.map(item => {
+      const calibrationResponses = trainSupport.get(item.itemId)?.valid ?? 0
+      const tuningResponses = tuneSupport.get(item.itemId)?.valid ?? 0
+      const heldOutResponses = heldOutSupport.get(item.itemId)?.valid ?? 0
+      const validResponses = calibrationResponses + tuningResponses + heldOutResponses
+      return {
+        itemId: item.itemId, validResponses, calibrationResponses, tuningResponses, heldOutResponses,
+        meets250Target: validResponses >= 250,
+        meets500Target: validResponses >= 500,
+        atParameterBound: item.a <= 0.15 || item.a >= 4 || Math.abs(item.b) >= 4,
+      }
+    }),
   }
 }

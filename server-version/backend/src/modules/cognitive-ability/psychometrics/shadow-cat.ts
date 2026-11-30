@@ -1,11 +1,21 @@
+import { canonicalHash } from '../../assessment-runtime/canonical'
+import { cognitiveAbilityVersionRefSchema, type CognitiveAbilityVersionRef } from '../contract/freeze'
+import { sameAbilityVersion } from './releases'
 import { seededRandom } from '../../cognitive/randomization-primitives'
 import { information2pl, probability2pl, TwoPlPosterior, validate2plItems, type EapEstimate, type TwoPlItem } from './irt'
 
 export interface ShadowCatBank {
-  bankVersion: string
-  calibrationVersion: string
+  bankVersion: CognitiveAbilityVersionRef
+  calibrationVersion: CognitiveAbilityVersionRef
   mode: 'choice' | 'constructed'
   items: readonly TwoPlItem[]
+}
+
+/** Fingerprint the exact item parameters before offline replay. Sorting by
+ * identity makes this independent of arbitrary artifact serialization order. */
+export function shadowParameterDigest(items: readonly TwoPlItem[]): string {
+  return canonicalHash(items.map(({ itemId, familyId, contentGroup, a, b }) => ({ itemId, familyId, contentGroup, a, b }))
+    .sort((left, right) => left.itemId < right.itemId ? -1 : Number(left.itemId > right.itemId)))
 }
 
 export interface ShadowCatPolicy {
@@ -30,7 +40,8 @@ export interface ShadowCatResult {
 
 function prepareShadowCat(bank: ShadowCatBank, policy: ShadowCatPolicy) {
   const byId = validate2plItems(bank.items)
-  if (!bank.bankVersion || !bank.calibrationVersion || !['choice', 'constructed'].includes(bank.mode) ||
+  if (!cognitiveAbilityVersionRefSchema.safeParse(bank.bankVersion).success ||
+    !cognitiveAbilityVersionRefSchema.safeParse(bank.calibrationVersion).success || !['choice', 'constructed'].includes(bank.mode) ||
     !/^A[0-7]$/.test(policy.ageBand)) throw new Error('INVALID_SHADOW_CAT_IDENTITY')
 
   const limits = policy.ageBand === 'A0' ? { min: 12, max: 20, se: 0.45 } : { min: 18, max: 30, se: 0.35 }
@@ -107,17 +118,26 @@ function executeShadowCat(prepared: PreparedShadowCat, seed: string, responseFor
  * end the replay. This function does not issue an item to a participant. */
 export function runShadowCat(input: {
   bank: ShadowCatBank
-  expectedIdentity: Omit<ShadowCatBank, 'items'>
+  expectedIdentity: Omit<ShadowCatBank, 'items'> & { parameterSha256: string }
   policy: ShadowCatPolicy
   seed: string
   responseFor: ShadowResponse
 }): ShadowCatResult {
   const { bank, expectedIdentity } = input
-  if (bank.bankVersion !== expectedIdentity.bankVersion || bank.calibrationVersion !== expectedIdentity.calibrationVersion ||
-    bank.mode !== expectedIdentity.mode) {
+  if (!cognitiveAbilityVersionRefSchema.safeParse(bank.bankVersion).success ||
+    !cognitiveAbilityVersionRefSchema.safeParse(bank.calibrationVersion).success ||
+    !cognitiveAbilityVersionRefSchema.safeParse(expectedIdentity.bankVersion).success ||
+    !cognitiveAbilityVersionRefSchema.safeParse(expectedIdentity.calibrationVersion).success ||
+    !sameAbilityVersion(bank.bankVersion, expectedIdentity.bankVersion) ||
+    !sameAbilityVersion(bank.calibrationVersion, expectedIdentity.calibrationVersion) ||
+    bank.mode !== expectedIdentity.mode || !/^[a-f0-9]{64}$/.test(expectedIdentity.parameterSha256)) {
     return { stopReason: 'BANK_MISMATCH', administeredIds: [], blueprintMet: false, estimate: new TwoPlPosterior().estimate() }
   }
-  return executeShadowCat(prepareShadowCat(bank, input.policy), input.seed, input.responseFor)
+  const prepared = prepareShadowCat(bank, input.policy)
+  if (shadowParameterDigest(bank.items) !== expectedIdentity.parameterSha256) {
+    return { stopReason: 'BANK_MISMATCH', administeredIds: [], blueprintMet: false, estimate: new TwoPlPosterior().estimate() }
+  }
+  return executeShadowCat(prepared, input.seed, input.responseFor)
 }
 
 const itemExposureTarget = 0.20
@@ -158,8 +178,8 @@ export function simulateShadowCat(input: {
         exposures.set(id, (exposures.get(id) ?? 0) + 1)
         familyExposures.set(family, (familyExposures.get(family) ?? 0) + 1)
       }
-      const { theta, se } = session.estimate
-      if (theta === null || se === null) continue
+      const { theta, se, outsideRange } = session.estimate
+      if (theta === null || se === null || outsideRange) continue
       scored++
       error += theta - trueTheta
       squaredError += (theta - trueTheta) ** 2
@@ -185,6 +205,12 @@ export function simulateShadowCat(input: {
   return {
     schemaVersion: 1 as const,
     purpose: 'SHADOW_CAT_SIMULATION_ONLY' as const,
+    identity: {
+      bankVersion: { ...input.bank.bankVersion },
+      calibrationVersion: { ...input.bank.calibrationVersion },
+      mode: input.bank.mode,
+      parameterSha256: shadowParameterDigest(input.bank.items),
+    },
     cells,
     itemExposure,
     familyExposure,

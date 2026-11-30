@@ -155,8 +155,8 @@ export async function runCognitiveAbilityScience(args: readonly string[]): Promi
     authorityHash = approved.ref.sha256
     artifact = simulateShadowCat({
       bank: {
-        bankVersion: approved.payload.bankVersion.version,
-        calibrationVersion: approved.ref.version,
+        bankVersion: approved.payload.bankVersion,
+        calibrationVersion: approved.ref,
         mode: approved.payload.mode,
         items: approved.payload.items,
       },

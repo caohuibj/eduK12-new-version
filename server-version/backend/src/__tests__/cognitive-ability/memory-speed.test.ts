@@ -411,10 +411,19 @@ describe('controlled memory and speed administration', () => {
     expect(controlledMemorySpeedCommandSchema.safeParse({
       type: 'commit', command: { type: 'deadline', itemId, selection: [0, 1, 2] },
     }).success).toBe(false)
-    const expired = advanceControlledMemorySpeedState(form, pending, { type: 'commit', command: { type: 'deadline', itemId } }, 60_031)
-    expect(expired.state.observations[0]).toMatchObject({
-      itemId, status: 'VALID', response: { kind: 'cancellation', selected: [0, 1, 1] },
-    })
+    const resumed = advanceControlledMemorySpeedState(form, pending, { type: 'refresh' }, 60_010)
+    expect(resumed.view.savedSelection).toEqual([0, 1, 1])
+    for (const action of [
+      { type: 'commit', command: { type: 'deadline', itemId } },
+      { type: 'refresh' },
+      { type: 'commit', command: { type: 'interrupted', itemId, reason: 'focus' } },
+    ] satisfies ControlledMemorySpeedCommand[]) {
+      const expired = advanceControlledMemorySpeedState(form, pending, action, 60_031)
+      expect(expired.state.windows[0]).toMatchObject({ closedAtMs: 60_030, disposition: 'duration' })
+      expect(expired.state.observations[0]).toMatchObject({
+        itemId, status: 'VALID', response: { kind: 'cancellation', selected: [0, 1, 1] },
+      })
+    }
   })
 });
 
@@ -469,13 +478,17 @@ describe('participant-controlled T24 association transport', () => {
       const step = view.step
       if (view.delayedWait && !earlyReopenChecked) {
         expect(JSON.stringify(step)).not.toMatch(/sampleAsset|meaningId|responseId/)
+        expect(state.association.schedule.immediateCompletedAtMs).toBe(now)
         expect(view.readyInMs).toBe(20 * 60_000)
-        expect(() => advanceNativeAssociationDelivery({ form, attemptId, previous: state, action: { type: 'present' },
-          now: now + 19 * 60_000 })).toThrow()
+        const begin: ControlledMemorySpeedCommand = { type: 'commit', command: { type: 'begin-delayed', itemId: step!.itemId } }
+        expect(() => advanceNativeAssociationDelivery({ form, attemptId, previous: state,
+          action: begin, now: now + 19 * 60_000 })).toThrow()
+        expect(() => advanceNativeAssociationDelivery({ form, attemptId, previous: state,
+          action: { type: 'present' }, now: now + 25 * 60_000 })).toThrow()
         next = advanceNativeAssociationDelivery({ form, attemptId,
           previous: JSON.parse(JSON.stringify(state)), action: { type: 'refresh' }, now: now + 10 * 60_000 })
         expect(next.view.readyInMs).toBe(10 * 60_000)
-        send({ type: 'present' }, now + delayMinutes * 60_000)
+        send(begin, now + delayMinutes * 60_000)
         earlyReopenChecked = true
         continue
       }
@@ -502,4 +515,39 @@ describe('participant-controlled T24 association transport', () => {
       recognition: { correct: 7, validTrials: 8 }, actualDelayMs: delayMinutes * 60_000,
     })
   })
+})
+
+it('projects only the frozen span or spatial rule for instructions before current exposure', () => {
+  const running = compile('T16', 'auditory-keyboard')
+  const digits = projectMemorySpeedStep({ form: running,
+    delivery: { formHash: running.formHash, lane: 'formal', itemIndex: 0, part: { kind: 'wait' } } })
+  expect(digits).toMatchObject({ stage: 'wait', span: 3 })
+  expect(digits).not.toHaveProperty('assetId')
+  expect(digits).not.toHaveProperty('sequence')
+  const spatial = compile('T18', 'spatial-grid')
+  const grid = projectMemorySpeedStep({ form: spatial,
+    delivery: { formHash: spatial.formHash, lane: 'formal', itemIndex: 8, part: { kind: 'wait' } } })
+  expect(grid).toMatchObject({ stage: 'wait', rule: 'union' })
+  expect(grid).not.toHaveProperty('targets')
+  expect(grid).not.toHaveProperty('distractors')
+})
+
+it('keeps the T17 gap and mask after delayed server receipts without revealing the next stimulus', () => {
+  const form = compile('T17', 'symbol')
+  const itemId = form.practice[0].itemId
+  const first = advanceControlledMemorySpeedState(form, undefined, { type: 'start' }, 100)
+  const shown = advanceControlledMemorySpeedState(form, first.state, { type: 'present' }, 100)
+  expect(shown.view.step).toMatchObject({ stage: 'present', maskAfterExposure: false })
+  const expose = { type: 'commit', command: { type: 'exposed', itemId, observedMs: 750 } } as const
+  const pause = advanceControlledMemorySpeedState(form, shown.state, expose, 1150)
+  expect(pause.view).toMatchObject({ readyInMs: 250, step: { stage: 'wait', visualPause: 'blank' } })
+  expect(pause.view.step).not.toHaveProperty('assetId')
+  const finalImage = advanceControlledMemorySpeedState(form, pause.state, { type: 'present' }, 1400)
+  expect(finalImage.view.step).toMatchObject({ stage: 'present', maskAfterExposure: true })
+  const masked = advanceControlledMemorySpeedState(form, finalImage.state, expose, 2500)
+  expect(masked.view).toMatchObject({ readyInMs: 500, step: { stage: 'wait', visualPause: 'mask' } })
+  expect(masked.view.step).not.toHaveProperty('responsePool')
+  expect(() => advanceControlledMemorySpeedState(form, masked.state, { type: 'present' }, 2999)).toThrow()
+  expect(advanceControlledMemorySpeedState(form, masked.state, { type: 'present' }, 3000).view.step)
+    .toMatchObject({ stage: 'respond' })
 })
