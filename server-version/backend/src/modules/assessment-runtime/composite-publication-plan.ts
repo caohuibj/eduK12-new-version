@@ -16,6 +16,7 @@ import {
 import type { CognitiveProfile, SessionConfigSnapshot } from '../cognitive/v2/types'
 import { cognitiveRunnerConfig, type FrozenReportSnapshot } from '../cognitive/profile-freeze'
 import type { AssessmentStaticImageAssetIdentityV1 } from '../assessment-media/assessment-image'
+import type { MathSupportOpportunityBinding } from '../math-learning-support/adult-opportunity'
 import { mathSupportMissingResponseValue, type MathSupportFrozenScale } from '../math-learning-support/scale-responses'
 import type { AssessmentVideoPresentationV1 } from '../assessment-media/assessment-video'
 
@@ -116,6 +117,7 @@ export interface CompositePublicationPlanV1 {
   slotSetHash: string
   publicationHash: string
   flowDefinition?: unknown | null
+  mathSupportOpportunity?: MathSupportOpportunityBinding
   slots: CompositePublicationSlotV1[]
 }
 
@@ -128,6 +130,7 @@ export interface WholeV2TemplatePayload {
   description?: string | null
   instruction?: string | null
   flowDefinition?: unknown | null
+  mathSupportOpportunity?: MathSupportOpportunityBinding
   units: Array<
     | {
         slotKey: string
@@ -221,6 +224,7 @@ export function buildCompositePublicationPlan(input: {
   description?: string | null
   instruction?: string | null
   flowDefinition?: unknown | null
+  mathSupportOpportunity?: MathSupportOpportunityBinding
   slots: CompositePublicationSlotV1[]
 }): CompositePublicationPlanV1 {
   const ordered = [...input.slots].sort((a, b) => a.position - b.position)
@@ -238,6 +242,7 @@ export function buildCompositePublicationPlan(input: {
     ...(input.instruction !== undefined ? { instruction: input.instruction } : {}),
     slotSetHash,
     ...(input.flowDefinition !== undefined ? { flowDefinition: input.flowDefinition } : {}),
+    ...(input.mathSupportOpportunity ? { mathSupportOpportunity: input.mathSupportOpportunity } : {}),
     slots: ordered,
   }
   const publicationHash = publicTemplateHash('COMPOSITE_PUBLICATION_PLAN', unsigned)
@@ -318,6 +323,7 @@ export function projectWholeV2Template(plan: CompositePublicationPlanV1): WholeV
     description: plan.description ?? null,
     instruction: plan.instruction ?? null,
     flowDefinition: plan.flowDefinition ?? null,
+    ...(plan.mathSupportOpportunity ? { mathSupportOpportunity: plan.mathSupportOpportunity } : {}),
     units: plan.slots.map(slot => {
       if (slot.unitType === 'SCALE') {
         return {

@@ -1,7 +1,7 @@
 import { Router, type Request, type Response, type NextFunction } from 'express'
 import { z } from 'zod'
 import { authenticateSchool } from '../../middleware/auth'
-import { readMathSupportStudentReport } from './student-report.service'
+import { readOwnMathSupportEpisodeReport } from './student-report.service'
 import { success } from '../../utils/response'
 import { requireRecentSchoolMfa } from '../campus/mfa.middleware'
 import { OrganizationDomainError } from '../organization/types'
@@ -83,6 +83,6 @@ mountCompositeWholeV2Routes(mathSupportSchoolRouter, { prefix: '/composite-attem
 
 mathSupportSchoolRouter.get('/episodes/:episodeId/report', authenticateSchool, handle(req => {
   const { audience, revision } = episodeReportQuerySchema.parse(req.query)
-  if (audience !== 'STUDENT') throw new MathSupportEpisodeError(404, 'MATH_SUPPORT_REPORT_UNAVAILABLE')
-  return readMathSupportStudentReport({ actor: req.user!, ...path.parse(req.params), revision })
+  if (audience === 'ADMIN_STATUS') throw new MathSupportEpisodeError(404, 'MATH_SUPPORT_REPORT_UNAVAILABLE')
+  return readOwnMathSupportEpisodeReport({ actor: req.user!, ...path.parse(req.params), audience, revision })
 }))

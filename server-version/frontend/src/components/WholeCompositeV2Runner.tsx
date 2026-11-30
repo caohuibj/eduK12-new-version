@@ -653,14 +653,17 @@ export function WholeCompositeV2Runner({
     } satisfies StoredLocalDraft)
   }, [meta, receipt, drafts, formOtherTexts, itemTimings, computeTotalElapsedMs])
 
+  const opportunity = template?.mathSupportOpportunity
+  const skipSupportMeasures = Boolean(opportunity &&
+    drafts[opportunity.contextSlotKey]?.[opportunity.itemId] === opportunity.skipValue)
   // Respect probabilistic variant activeSlotKeys when present
   const activeUnits = useMemo(() => {
     if (!template) return []
     const allowed = meta?.activeSlotKeys ? new Set(meta.activeSlotKeys) : null
     return [...template.units]
-      .filter(u => !allowed || allowed.has(u.slotKey))
+      .filter(u => (!allowed || allowed.has(u.slotKey)) && (!skipSupportMeasures || u.slotKey === opportunity?.contextSlotKey))
       .sort((a, b) => a.position - b.position)
-  }, [template, meta?.activeSlotKeys])
+  }, [template, meta?.activeSlotKeys, skipSupportMeasures, opportunity])
 
   const steps = useMemo<WholeV2Step[]>(() => {
     const list: WholeV2Step[] = []

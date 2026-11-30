@@ -13,11 +13,12 @@ type Detail = { id: string; episodeId: string; role: Assignment['role']; status:
   waitingForGuardian: boolean; consentAccepted: boolean }
 type Report = { status: 'PENDING' } | { status: 'READY'; report: {
   title: string; revision: number
-  cards: Array<{ type: 'task' | 'self' | 'action' | 'scope' | 'source_status'; text: string }>
+  cards: Array<{ type: 'task' | 'self' | 'observer' | 'action' | 'scope' | 'source_status'; text: string }>
 } }
 
 const bandNames: Record<string, string> = { K: '学前', P1: '小学一至二年级', P2: '小学三至四年级', P3: '小学五至六年级', J: '初中', H: '高中' }
 const taskNames = { STUDENT: '我的数学学习活动', PARENT: '家庭数学学习支持', TEACHER_OBSERVER: '学生数学学习观察' }
+const audiences = { STUDENT: 'STUDENT', PARENT: 'PARENT', TEACHER_OBSERVER: 'TEACHER_CASE' } as const
 const statusNames = { INVITED: '待参加', STARTED: '进行中', FINAL: '已完成' }
 const apiPath = '/math-support'
 
@@ -75,8 +76,8 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
     setDetail(next)
     return next
   }, [api])
-  const loadReport = useCallback(async (episodeId: string) => {
-    setReport(await api<Report>(apiPath + '/episodes/' + encodeURIComponent(episodeId) + '/report?audience=STUDENT'))
+  const loadReport = useCallback(async (role: Detail) => {
+    setReport(await api<Report>(apiPath + '/episodes/' + encodeURIComponent(role.episodeId) + '/report?audience=' + audiences[role.role]))
   }, [api])
   const close = async () => {
     setDetail(undefined)
@@ -89,9 +90,7 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
   const completeAttempt = useCallback(() => {
     setAttemptId(undefined)
     if (detail) {
-      void refreshRole(detail.id).then(next => {
-        if (next.role === 'STUDENT') return loadReport(next.episodeId)
-      }).catch(cause => { setError(cause instanceof Error ? cause.message : '记录暂不可用') })
+      void refreshRole(detail.id).then(loadReport).catch(cause => { setError(cause instanceof Error ? cause.message : '记录暂不可用') })
     }
   }, [detail, refreshRole, loadReport])
 
@@ -122,9 +121,8 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
         await close()
       })}>我已阅读，同意孩子参加</button>
     </div> : detail ? <div>
-      {detail.status === 'FINAL' ? (detail.role === 'STUDENT' ?
-        <button type="button" disabled={busy} onClick={() => void act(() => loadReport(detail.episodeId))}>查看我的学习记录</button> :
-        <p role="status">本次填写已提交。</p>) : <>
+      {detail.status === 'FINAL' ?
+        <button type="button" disabled={busy} onClick={() => void act(() => loadReport(detail))}>查看我的记录</button> : <>
         {!detail.consentAccepted && <>
           <ParticipationNotice notice={detail.notice} />
           <button type="button" disabled={busy} onClick={() => void act(async () => {
@@ -150,7 +148,7 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
           <div><h3>{taskNames[item.role]}</h3><p>{bandNames[item.band]} · {statusNames[item.status]}</p></div>
           <button type="button" disabled={busy} onClick={() => void act(async () => {
             const next = await refreshRole(item.id)
-            if (next.role === 'STUDENT' && next.status === 'FINAL') await loadReport(next.episodeId)
+            if (next.status === 'FINAL') await loadReport(next)
           })}>{item.status === 'FINAL' ? '查看记录' : '查看任务'}</button>
         </article>)}
         {work.guardianCases.map(item => <article key={item.episodeId}>

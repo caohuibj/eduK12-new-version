@@ -13,6 +13,7 @@ import { freezeAssignmentProfile, readFrozenReport } from '../cognitive/profile-
 import { bandSchema, mathSupportManifestHash, type MathSupportRole } from './catalog'
 import type { freezeMathSupportSelection } from './compile'
 import { bindPlannedMathSupportMaterial } from './material-bindings'
+import { mathSupportOpportunityBinding } from './adult-opportunity'
 import { getMathSupportScaleDraft, mathSupportFrozenScale } from './scale-materials'
 import { buildMathSupportFormSlot } from './form-materials'
 import {
@@ -94,8 +95,10 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
     }
     if (tool.kind === 'FORM_SECTION') {
       slots.push(buildMathSupportFormSlot({ toolId: tool.id, slotKey, band: materialBand, position }).slot)
-    } else if (tool.kind === 'SCALE' && role === 'STUDENT') {
+    } else if (tool.kind === 'SCALE') {
       const draft = getMathSupportScaleDraft(tool.id, materialBand)
+      if ((role === 'STUDENT') !== (draft.sourceType === 'student'))
+        throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
       slots.push({ unitType: 'SCALE', slotKey, itemId: randomUUID(), scaleId: tool.id,
         instrumentKey: tool.id, instrumentVersion: draft.identity.contentVersion, name: draft.title, title: draft.title,
         instruction: draft.instruction, position, required: false, definitionHash: draft.identity.definitionHash,
@@ -132,5 +135,10 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
     coverage.push({ ...metadata, status: 'READY' })
   }
   if (!slots.length) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_ROLE_RUNTIME_PENDING')
-  return { plan: buildCompositePublicationPlan({ compositeId: randomUUID(), title: titles[role], slots }), coverage }
+  const context = slots[0]
+  if (role !== 'STUDENT' && (context.unitType !== 'FORM_SECTION' || !context.required))
+    throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
+  return { plan: buildCompositePublicationPlan({ compositeId: randomUUID(), title: titles[role], slots,
+    ...(role === 'STUDENT' ? {} : { mathSupportOpportunity: mathSupportOpportunityBinding(context.slotKey) }),
+  }), coverage }
 }

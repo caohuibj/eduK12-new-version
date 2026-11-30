@@ -42,3 +42,5 @@ export function bindPlannedMathSupportMaterial(slot: MathSupportSlot, position: 
     admission: slot.state === 'NOT_ADMINISTERED' ? 'NOT_ADMINISTERED' : 'UNRESOLVED',
   } as const
 }
+
+export type MathSupportMaterialBinding = ReturnType<typeof bindPlannedMathSupportMaterial>

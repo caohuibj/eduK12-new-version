@@ -21,6 +21,7 @@ suite('School math support assignment through student report in PostgreSQL', () 
   const teacher = { id: randomUUID(), role: UserRole.TEACHER }
   const pupil = { id: randomUUID(), role: UserRole.STUDENT }
   const parent = { id: randomUUID(), role: UserRole.PARENT }
+  const secondParent = { id: randomUUID(), role: UserRole.PARENT }
   const outsider = { id: randomUUID(), role: UserRole.STUDENT }
   const schoolId = randomUUID(), gradeId = randomUUID(), classId = randomUUID(), periodId = randomUUID()
   const retentionPolicyId = randomUUID(), membershipId = randomUUID(), relationshipId = randomUUID()
@@ -31,7 +32,7 @@ suite('School math support assignment through student report in PostgreSQL', () 
 
   beforeAll(async () => {
     requireIsolatedReleaseDatabase(url!)
-    await prisma.user.createMany({ data: [teacher, pupil, parent, outsider].map(actor => ({
+    await prisma.user.createMany({ data: [teacher, pupil, parent, secondParent, outsider].map(actor => ({
       id: actor.id, username: name(actor.id), role: actor.role, passwordHash: 'synthetic',
       accountDomain: 'SCHOOL', mustChangePassword: false, tokenVersion: 0,
     })) })
@@ -58,10 +59,11 @@ suite('School math support assignment through student report in PostgreSQL', () 
     await prisma.campusStudentEnrollment.create({ data: {
       userId: pupil.id, organizationId: schoolId, classUnitId: classId, status: 'APPROVED', rosterVersion: 1, eligibilityId: eligibility.id,
     } })
-    await prisma.parentStudentRelationship.create({ data: {
-      id: relationshipId, parentUserId: parent.id, studentUserId: pupil.id, status: 'ACTIVE',
+    await prisma.parentStudentRelationship.createMany({ data: [parent, secondParent].map(caregiver => ({
+      id: caregiver === parent ? relationshipId : randomUUID(),
+      parentUserId: caregiver.id, studentUserId: pupil.id, status: 'ACTIVE',
       approvedAt: new Date(), approvedByUserId: teacher.id,
-    } })
+    })) })
     const dayMs = 86_400_000
     const today = new Date()
     await prisma.mathSupportPeriod.create({ data: {
@@ -115,7 +117,7 @@ suite('School math support assignment through student report in PostgreSQL', () 
       protocolKey: profile.protocolKey, form: profile.form, ageMonths: 60, accommodations: { neutralReadAloud: true, inputMode: 'SELF' },
       knowledgeStates: Object.fromEntries(profile.studentSegments.flat().map(id => [getMathSupportExposure(id)!.confirmationKey, 'TAUGHT'])),
     }, 'POST', { 'If-Match': '1' }))
-    const assignment = { snapshotHash: frozen.snapshotHash, permittedRespondents: { parentIds: [] } }
+    const assignment = { snapshotHash: frozen.snapshotHash, permittedRespondents: { parentIds: [parent.id, secondParent.id], teacherObserverId: teacher.id } }
     const assignHeaders = { 'If-Match': '2', 'Idempotency-Key': randomUUID() }
     const firstAssignment = await request(teacher, episodePath + '/assign', assignment, 'POST', assignHeaders)
     expect(firstAssignment.json.code).toBe('MATH_SUPPORT_PILOT_ADMISSION_REQUIRED')
@@ -124,7 +126,7 @@ suite('School math support assignment through student report in PostgreSQL', () 
     }]))
     const assigned = expectOk(await request(teacher, episodePath + '/assign', assignment, 'POST', assignHeaders))
     expect(expectOk(await request(teacher, episodePath + '/assign', assignment, 'POST', assignHeaders))).toEqual(assigned)
-    expect(assigned.assignmentIds).toHaveLength(1)
+    expect(assigned.assignmentIds).toHaveLength(4)
     expect(expectOk(await request(outsider, '/my-work'))).toEqual({ assignments: [], guardianCases: [] })
     expect(expectOk(await request(parent, '/my-work')).guardianCases).toMatchObject([{ episodeId: episode.id, accepted: false }])
     expect(expectOk(await request(pupil, '/my-work')).assignments).toMatchObject([{ id: assigned.assignmentIds[0], status: 'INVITED' }])
@@ -195,6 +197,73 @@ suite('School math support assignment through student report in PostgreSQL', () 
     expect(JSON.stringify(ready)).not.toMatch(/rawResponses|answer_key|typedValues/)
     expect(expectOk(await request(pupil, reportPath + '&revision=1'))).toEqual(ready)
     expect(await request(parent, reportPath)).toMatchObject({ code: 404 })
+    const adultWork = await Promise.all([parent, secondParent, teacher].map(async actor => {
+      const { assignments } = expectOk(await request(actor, '/my-work'))
+      expect(assignments).toHaveLength(1)
+      const [assignment] = assignments
+      expect(assignment).toMatchObject({ episodeId: episode.id, status: 'INVITED',
+        role: actor === teacher ? 'TEACHER_OBSERVER' : 'PARENT' })
+      const path = '/roles/' + assignment.id
+      const detail = expectOk(await request(actor, path))
+      expectOk(await request(actor, path + '/consent', { disclosureHash: detail.notice.disclosureHash, accepted: true }))
+      const adult = expectOk(await request(actor, path + '/start', {}))
+      const url = '/composite-attempts/' + adult.attemptId + '/v2'
+      const outline = expectOk(await request(actor, url + '/whole'))
+      const publicTemplate = expectOk(await request(actor, url + '/whole/template/' + outline.templateHash))
+      const gate = publicTemplate.mathSupportOpportunity
+      expect(gate).toMatchObject({ skipValue: 'zero', limited: { value: 'one' } })
+      const [form, scale] = publicTemplate.units
+      expect(form.slotKey).toBe(gate.contextSlotKey)
+      const contextAnswers = [{ formItemId: gate.itemId, value: actor === parent ? 'zero' : actor === teacher ? 'two_to_four' : 'one' }]
+      if (actor !== teacher) contextAnswers.push({ formItemId: form.slotKey + ':caregiver_relationship', value: 'parent' })
+      const draft = getMathSupportScaleDraft(scale.slotKey, 'K')
+      const [dimension] = draft.dimensions
+      const body = { attemptEpoch: adult.attemptEpoch, submissionId: randomUUID(), publicationHash: outline.publicationHash,
+        slotSetHash: outline.slotSetHash, units: {
+          [form.slotKey]: { unitType: 'FORM_SECTION', definitionHash: form.definitionHash, answers: contextAnswers },
+        },
+      }
+      const scaleUnit = (value: number | string) => ({ unitType: 'SCALE', definitionHash: scale.definitionHash,
+        answers: dimension.items.map((itemCode, i) => ({ itemCode, responseValue: i === 0 ? value : 0 })),
+      })
+      return { actor, assignment, adult, url, form, scale, dimension, body, scaleUnit }
+    }))
+    const [withoutOpportunity, limitedOpportunity, teacherObservation] = adultWork
+    expect(await request(parent, '/roles/' + limitedOpportunity.assignment.id)).toMatchObject({ code: 404 })
+    for (const work of adultWork) {
+      const { actor, adult, url, body, scale, form, dimension, scaleUnit } = work
+      const submitWithScore = (value: string | number) => request(actor, url + '/whole/submit', {
+        ...body, units: { ...body.units, [scale.slotKey]: scaleUnit(value) },
+      })
+      const ownAudience = actor === teacher ? 'TEACHER_CASE' : 'PARENT'
+      if (work === withoutOpportunity) {
+        expect(await submitWithScore(0)).toMatchObject({ code: 400 })
+        expectOk(await request(actor, url + '/whole/submit', body))
+      } else {
+        expect(await submitWithScore('0')).toMatchObject({ code: 400 })
+        expectOk(await submitWithScore(0))
+        expect(expectOk(await submitWithScore(0)).replayed).toBe(true)
+      }
+      const final = await prisma.compositeAttemptFinal.findUniqueOrThrow({ where: { attemptId_attemptEpoch: {
+        attemptId: adult.attemptId, attemptEpoch: adult.attemptEpoch,
+      } } })
+      const own = expectOk(await request(actor, episodePath + '/report?audience=' + ownAudience)).report
+      expect(own).toMatchObject({ revision: 1, audience: ownAudience })
+      if (actor === parent) {
+        expect(Object.keys(decodeCompositeFinalRaw(final.rawCipher, final.rawHash).units)).toEqual([form.slotKey])
+        expect(own.cards).toEqual([{ type: 'scope', text: expect.stringContaining('没有相应的观察'), sourceRefIndices: [0] }])
+      } else {
+        const card = own.cards.find((entry: any) => entry.text.includes(dimension.label))
+        expect(card).toMatchObject({ type: actor === teacher ? 'observer' : 'self',
+          metric: { value: 0, validN: dimension.items.length, plannedN: dimension.items.length, quality: 'complete' } })
+        if (actor === secondParent) expect(own.cards[0].text).toContain('情境有限')
+      }
+      expect(await request(actor, episodePath + '/report?audience=' + (actor === teacher ? 'PARENT' : 'TEACHER_CASE')))
+        .toMatchObject({ code: 404 })
+    }
+    expect(await request(pupil, episodePath + '/report?audience=TEACHER_CASE')).toMatchObject({ code: 404 })
+    expect(await request(secondParent, '/roles/' + teacherObservation.assignment.id)).toMatchObject({ code: 404 })
+    expect(expectOk(await request(pupil, reportPath))).toEqual(ready)
     await prisma.parentStudentRelationship.update({ where: { id: relationshipId }, data: { status: 'REVOKED', revokedAt: new Date() } })
     expect(await request(pupil, reportPath)).toMatchObject({ code: 404 })
   }, 45_000)

@@ -159,6 +159,7 @@ export interface WholeV2Template {
   description?: string | null
   instruction?: string | null
   flowDefinition?: unknown | null
+  mathSupportOpportunity?: { contextSlotKey: string; itemId: string; skipValue: string | number }
   units: WholeV2TemplateUnit[]
 }
 

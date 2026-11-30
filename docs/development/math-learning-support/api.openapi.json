@@ -316,6 +316,7 @@
       "get": {
         "operationId": "get_episodes_episodeId_report",
         "summary": "Read one audience projection",
+        "description": "The implemented respondent projections are STUDENT, PARENT and TEACHER_CASE. Each requires the actor's own final and current participation permission. ADMIN_STATUS is reserved for the administrator projection.",
         "security": [
           {
             "platformSession": []
@@ -365,6 +366,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "description": "The actor has an authorized assignment and their report is pending"
           },
           "401": {
             "description": "Authentication required"

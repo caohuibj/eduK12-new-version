@@ -3,6 +3,7 @@ import type { Request } from 'express'
 import { prisma } from '../../config/database'
 import { loadCompositePublicationPlan } from '../assessment-runtime/composite-publication-plan'
 import type { AuthorizedWholeV2Attempt } from '../composite/whole-v2.routes'
+import { buildPrivateAdultReport } from './adult-report'
 import { buildPrivateStudentReport } from './student-report.service'
 import { MathSupportEpisodeError } from './episode.service'
 import { loadMathSupportRole, verifyMathSupportRoleConsent } from './role-assignment.service'
@@ -54,11 +55,12 @@ export async function authorizeMathSupportWholeV2(req: Request): Promise<Authori
       if (current.link.id !== link.id || current.link.publicationHash !== link.publicationHash) throw denied()
       await verifyMathSupportRoleConsent(tx, current.episode, current.link, consentId, true)
     },
-    ...(link.role === 'STUDENT' ? {
-      buildPrivateDeliveryFeedback: (facts, factsHash) => buildPrivateStudentReport({
-        episode, assignmentId: link.id, snapshot, plan, facts, factsHash,
-      }),
-    } : {}),
+    buildPrivateDeliveryFeedback: (facts, factsHash) => {
+      if (link.role === 'STUDENT') return buildPrivateStudentReport({ episode, assignmentId: link.id, snapshot, plan, facts, factsHash })
+      if (link.role !== 'PARENT' && link.role !== 'TEACHER_OBSERVER') throw denied()
+      return buildPrivateAdultReport({ targetId: episode.id, assignmentId: link.id, role: link.role,
+        bindings: snapshot.materialBindings[link.role], plan, facts, factsHash })
+    },
     recordDeliveryFinalInTx: async (tx, reference) => {
       const touched = await tx.$executeRaw`
         UPDATE math_support_role_links

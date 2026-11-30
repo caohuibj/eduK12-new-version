@@ -68,6 +68,7 @@ import { InstrumentFinalSubmitError } from '../../services/instrumentFinalSubmit
 import type { StoredRelease } from '../measurement-content/repository'
 import type { TrainingFinalReceipt } from '../composite/training-content-final'
 import type { TrainingReferenceBinding } from '../composite/training-reference-binding'
+import { readMathSupportOpportunity } from '../math-learning-support/adult-opportunity'
 import { numericalMathSupportScaleAnswers } from '../math-learning-support/scale-responses'
 import { normalizeTrainingScaleTiming } from './training-scale-timing'
 
@@ -785,6 +786,18 @@ async function computeCompositeWholeFinal(
       unitType: 'FORM_SECTION',
       sectionId: slot.sectionId,
       answers: submitted.answers,
+    }
+  }
+
+  const opportunity = plan.mathSupportOpportunity
+  if (opportunity) {
+    const context = factsUnits[opportunity.contextSlotKey]
+    if (!context || context.unitType !== 'FORM_SECTION' || context.typedValues[opportunity.itemId] == null) {
+      throw new InstrumentFinalSubmitError('FORM_ANSWER_INVALID', '请先填写本次实际观察或教学机会', 400)
+    }
+    if (readMathSupportOpportunity(opportunity, context.typedValues) === 'SKIPPED_NO_OPPORTUNITY'
+      && Object.keys(effectiveUnits).some(key => key !== opportunity.contextSlotKey)) {
+      throw new InstrumentFinalSubmitError('FORM_ANSWER_INVALID', '本次没有观察或教学机会，请只提交情境记录', 400)
     }
   }
 

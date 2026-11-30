@@ -233,7 +233,7 @@ async function verifyGuardianConsent(tx: Tx, episode: MathSupportEpisode, lock: 
 
 export async function verifyMathSupportRoleConsent(tx: Tx, episode: MathSupportEpisode, link: MathSupportRoleLink, exactConsentId?: string, lock = false) {
   const role = independentRole.parse(link.role)
-  if (role === 'STUDENT') await verifyGuardianConsent(tx, episode, lock)
+  await verifyGuardianConsent(tx, episode, lock)
   const notice = consentNotice(episode, role, link.id)
   let consent = await readCurrentConsent(tx, episode, link.respondentId, notice, exactConsentId)
   if (lock && consent) {
@@ -249,7 +249,7 @@ export async function readMathSupportRole(actor: Person, id: string) {
   const notice = consentNotice(episode, independentRole.parse(link.role), id)
   const consentAccepted = Boolean(await readCurrentConsent(prisma, episode, actor.userId, notice))
   let waitingForGuardian = false
-  if (link.role === 'STUDENT' && link.status === 'INVITED') {
+  if (link.status === 'INVITED') {
     try {
       await verifyGuardianConsent(prisma, episode, false)
     } catch (error) {

@@ -8,14 +8,12 @@ import { canonicalHash } from '../assessment-runtime/canonical'
 import type { readMathSupportFrozenEpisode } from './role-publication'
 import { MathSupportEpisodeError } from './episode.service'
 import { loadMathSupportRole, verifyMathSupportRoleConsent } from './role-assignment.service'
+import { readMathSupportDimensions, type MathSupportCard, type MathSupportSource, type StoredMathSupportReport } from './report-payload'
 import reportRules from './materials/report_rules.json'
 
 function unavailable() {
   return new MathSupportEpisodeError(404, 'MATH_SUPPORT_REPORT_UNAVAILABLE')
 }
-
-type Metric = { value: number | null; unit: string; validN: number; plannedN: number; quality: 'complete' | 'limited' | 'unavailable' }
-type Card = { type: 'task' | 'self' | 'scope' | 'source_status' | 'action'; text: string; sourceRefIndices: number[]; metric?: Metric }
 
 function count(value: unknown) {
   if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0)
@@ -23,10 +21,13 @@ function count(value: unknown) {
   return value
 }
 
-export async function readMathSupportStudentReport(input: { actor: AuthenticatedPrincipal; episodeId: string; revision?: number }) {
-  const { episodeId, actor, revision } = input
+export async function readOwnMathSupportEpisodeReport(input: {
+  actor: AuthenticatedPrincipal; episodeId: string; audience: 'STUDENT' | 'PARENT' | 'TEACHER_CASE'; revision?: number
+}) {
+  const { episodeId, actor, revision, audience } = input
+  const role = { STUDENT: 'STUDENT', PARENT: 'PARENT', TEACHER_CASE: 'TEACHER_OBSERVER' }[audience]
   const id = await prisma.mathSupportRoleLink.findFirst({
-    where: { episodeId, respondentId: actor.userId, role: 'STUDENT' }, select: { id: true },
+    where: { episodeId, respondentId: actor.userId, role }, select: { id: true },
   })
   if (!id) throw unavailable()
   const { episode, link, snapshot } = await loadMathSupportRole(prisma, { id: id.id, actor })
@@ -58,10 +59,10 @@ export async function readMathSupportStudentReport(input: { actor: Authenticated
     throw error
   }
   if (!final.feedbackCipher) return { status: 'PENDING' as const }
-  const stored = decryptCompactField<ReturnType<typeof buildPrivateStudentReport>>(final.feedbackCipher)
+  const stored = decryptCompactField<StoredMathSupportReport>(final.feedbackCipher)
   const { bodyHash, ...body } = stored
   if (stored.episodeId !== episode.id || stored.assignmentId !== link.id || stored.factsHash !== final.factsHash
-    || stored.report.audience !== 'STUDENT' || stored.report.revision !== 1 || stored.generatedAt !== final.completedAt.toISOString()
+    || stored.report.audience !== audience || stored.report.revision !== 1 || stored.generatedAt !== final.completedAt.toISOString()
     || canonicalHash(body) !== bodyHash) throw unavailable()
   return { status: 'READY' as const, report: stored.report, generatedAt: stored.generatedAt }
 }
@@ -79,8 +80,8 @@ export function buildPrivateStudentReport(input: {
     throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
   }
 
-  const sourceRefs: Array<{ finalId: string; toolIdentity: object; sourceHash: string }> = []
-  const cards: Card[] = []
+  const sourceRefs: MathSupportSource[] = []
+  const cards: MathSupportCard[] = []
   let requestedConfidence: number | null = null
   let hasUsableEvidence = false
   let highBurden: number | null = null
@@ -100,24 +101,14 @@ export function buildPrivateStudentReport(input: {
       if (Array.isArray(goal) && goal.includes('confidence')) requestedConfidence = sourceRef()
     }
     if (fact.unitType === 'SCALE' && slot.unitType === 'SCALE' && slot.mathSupportScale?.sourceType === 'student') {
-      const dimensions = slot.mathSupportScale.dimensions
-      if (fact.scores.length !== dimensions.length) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
       const index = sourceRef()
-      for (const [i, [value, status, , indices]] of fact.scores.entries()) {
-        const dimension = dimensions[i]
-        const plannedN = dimension.items.length
-        const validN = indices?.length ?? plannedN
-        if (validN > plannedN || (status === 'not_calculable') !== (value === null) ||
-          (value === null) !== (validN < dimension.minimum) || value !== null && (value < 0 || value > 3)) {
-          throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
-        }
+      for (const { dimension, metric } of readMathSupportDimensions(slot.mathSupportScale.dimensions, fact)) {
+        const { value, validN, plannedN } = metric
         hasUsableEvidence ||= value !== null
         if (value !== null && value >= 2) {
           if (dimension.id === 'burden') highBurden = index
           if (dimension.id === 'tension') highTension = index
         }
-        const metric: Metric = { value, unit: '0–3', validN, plannedN,
-          quality: value === null ? 'unavailable' : validN < plannedN ? 'limited' : 'complete' }
         const range = value === null ? null : value < 1 ? '较少认同这些描述。' : value < 2 ? '回答在中间范围。' : '较多认同这些描述。'
         const text = dimension.label + '，有效作答 ' + validN + '/' + plannedN + ' 题。'
           + (value === null ? '本次回答还不足。' : '均值 ' + value.toFixed(2) + '/3。' + range)

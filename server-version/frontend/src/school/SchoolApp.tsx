@@ -305,7 +305,8 @@ function SchoolApplication(){
   const administratorWorkspace=(user?.role==='TEACHER'||user?.role==='ADMIN')&&schoolAdmin
   const groupedWorkspace=professionalWorkspace||administratorWorkspace
   const educatorEntries=user?schoolNavigation(user.role,studentStatus,access,campusParentReportEnabled,canAuthorPrivateTools).filter(item=>!['overview','account'].includes(item.id)):[]
-  const singleTeacherTaskPage=ordinaryTeacher&&educatorEntries.length===1&&educatorEntries[0].id==='tasks'
+  const educatorTopEntries=educatorEntries.filter(item=>!item.parentId)
+  const singleTeacherTaskPage=ordinaryTeacher&&educatorTopEntries.length===1&&educatorTopEntries[0].id==='tasks'
   const workspaceHome=singleTeacherTaskPage?'tasks':'overview'
   useEffect(()=>{
     if(!singleTeacherTaskPage||page!=='overview'||screen!=='workspace'||user?.mustChangePassword)return
@@ -500,15 +501,15 @@ function SchoolApplication(){
     {professionalScopePage&&contextSecurity}
   </section>:undefined
 
-  const managementLinks=(id:string)=><nav className="hs-management-actions" aria-label={id==='classes'?'班级相关事务':'关系与授权事务'}>{educatorEntries.filter(item=>item.parentId===id).map(item=><a key={item.id} href={workspaceHref(item.id)} onClick={e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateWorkspace(item.id)}}><item.icon size={17} aria-hidden="true"/>{item.label}</a>)}</nav>
+  const managementLinks=(id:string)=><nav className="hs-management-actions" aria-label={id==='classes'?'班级相关事务':id==='tasks'?'相关任务':'关系与授权事务'}>{educatorEntries.filter(item=>item.parentId===id).map(item=><a key={item.id} href={workspaceHref(item.id)} onClick={e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateWorkspace(item.id)}}><item.icon size={17} aria-hidden="true"/>{item.label}</a>)}</nav>
 
   return <div className={`hs-app${user?' hs-workspace':''}${user?.role==='STUDENT'?' hs-learner':''}${ordinaryTeacher?' hs-educator':''}${parentWorkspace?' hs-parent':''}${groupedWorkspace?' hs-professional':''}${administratorWorkspace?' hs-school-admin':''}`} data-theme={appearance.theme}>
     <a className="hs-skip-link" href="#hs-main">跳到主要内容</a>
     {!user?<SchoolPublicHeader onHome={()=>goPublic('home')} onLogin={()=>goPublic('login')}
       onRegister={()=>goPublic('code')} onExplore={explore} home={publicHome} appearance={appearance}/>:<header className="hs-header">
       <a href={workspaceHref(workspaceHome)} className="hs-workspace-brand" onClick={e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateWorkspace(workspaceHome)}}><SchoolMark/></a>
-      {(ordinaryTeacher||parentWorkspace)&&educatorEntries.length>1&&<nav className="hs-educator-navigation" aria-label="校园功能入口">
-        {educatorEntries.map(item=><a key={item.id} href={workspaceHref(item.id)} aria-current={page===item.id?'page':undefined}
+      {(ordinaryTeacher||parentWorkspace)&&educatorTopEntries.length>1&&<nav className="hs-educator-navigation" aria-label="校园功能入口">
+        {educatorTopEntries.map(item=><a key={item.id} href={workspaceHref(item.id)} aria-current={page===item.id?'page':undefined}
           onClick={e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateWorkspace(item.id)}}><item.icon size={18} aria-hidden="true"/>{item.label}</a>)}
       </nav>}
       {groupedWorkspace&&<SchoolProfessionalNavigation items={educatorEntries} page={page} onNavigate={navigateWorkspace}/>}
@@ -610,7 +611,7 @@ function SchoolApplication(){
           </div>
         </section>}
         {page==='account'&&schoolAdmin&&schoolId&&<SchoolMfaReset api={api} organizationId={schoolId}/>}
-        {page==='math-support'&&(user.role==='PARENT'||user.role==='STUDENT'&&studentStatus==='APPROVED')&&<SchoolMathSupport key={user.id} api={api}/>}
+        {page==='math-support'&&(user.role==='PARENT'||user.role==='STUDENT'&&studentStatus==='APPROVED'||(user.role==='TEACHER'||user.role==='ADMIN')&&access?.personas.includes('TEACHER'))&&<SchoolMathSupport key={user.id} api={api}/>}
         {user.role==='STUDENT'?
           studentStatus==='APPROVED'?<>
             {page==='tasks'&&<SchoolStudentTasks key={user.id} api={api} activityId={activityId} onNavigate={(id,activity)=>navigateWorkspace(id,undefined,activity)}/>}
@@ -666,7 +667,7 @@ function SchoolApplication(){
               load={()=>api<OwnToolLicenseView>('/organizations/'+schoolId+'/tool-licenses')}
               onOpenSources={canAuthorPrivateTools&&page!=='private-tools'?()=>navigateWorkspace('private-tools'):undefined}/>}
           {page==='private-tools'&&schoolId&&(canAuthorPrivateTools?<EducationPrivateToolStudio key={`SCHOOL:${user.id}:${schoolId}`} api={api} organizationId={schoolId} entry="SCHOOL" actorId={user.id} onDraftStateChange={setPrivateDraftState}/>:<section className="hs-panel"><h2>我的工具</h2><p>当前账号或学校暂无私有量表与表单编制权限。</p></section>)}
-          {page==='tasks'&&(user.role==='TEACHER'||user.role==='ADMIN')&&schoolId&&access?.personas.includes('TEACHER')&&<SchoolTeacherTasks compact={ordinaryTeacher} key={'SchoolTeacherTasks:'+user.id+':'+schoolId} api={api} organizationId={schoolId}/>}
+          {page==='tasks'&&(user.role==='TEACHER'||user.role==='ADMIN')&&schoolId&&access?.personas.includes('TEACHER')&&<><SchoolTeacherTasks compact={ordinaryTeacher} key={'SchoolTeacherTasks:'+user.id+':'+schoolId} api={api} organizationId={schoolId}/>{managementLinks('tasks')}</>}
           {page==='relationships'&&schoolAdmin&&schoolId&&<><section className="hs-management-related">{managementLinks('relationships')}<a href={workspaceHref('personnel')} onClick={e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateWorkspace('personnel')}}>按人员查看有效权限 →</a></section><SchoolRelationships compact={administratorWorkspace} key={'SchoolRelationships:'+schoolId} api={api} organizationId={schoolId} classes={units}/></>}
           {import.meta.env.VITE_REPORT_PRIVACY_PREFERENCES_V1_ENABLED==='true'
             &&page==='activities'&&schoolId

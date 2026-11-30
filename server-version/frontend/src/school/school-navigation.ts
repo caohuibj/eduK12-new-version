@@ -42,7 +42,10 @@ export function schoolNavigation(role:string,status:string,access:SchoolAccess|n
  }else if(role==='TEACHER'||role==='ADMIN'){
   if(canAuthorPrivateTools)add('private-tools','我的工具','校园活动','编制本人私有量表和表单，检查并固定版本。',BookOpen)
   if(access){
-   if(access.personas.includes('TEACHER'))add('tasks','学生观察任务','校园活动','查看你的教师观察任务。',ClipboardList)
+   if(access.personas.includes('TEACHER')){
+    add('tasks','学生观察任务','校园活动','查看你的教师观察任务。',ClipboardList)
+    add('math-support','数学学习支持','校园活动','填写数学学习支持任务，查看自己的观察记录。',ClipboardList,'tasks')
+   }
    if(canManageSchoolActivities(access))add('activities','活动管理','校园活动','查看校园活动、任务与参与安排。',CalendarDays)
    if(canReadSchoolClasses(access))add('classes',admin?'年级与班级':'学校与班级','学校管理','查看学校和班级；管理员可维护年级与班级。',School)
    if(admin||psych){
