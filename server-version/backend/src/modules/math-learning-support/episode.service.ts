@@ -91,8 +91,9 @@ const metadata = (row: MathSupportEpisode) => ({
 })
 
 export async function assertEditor(tx: Tx, actor: Person, row: MathSupportEpisode) {
-  await classAuthority(tx, actor, row)
+  const access = await classAuthority(tx, actor, row)
   await currentStudentGrade(tx, row)
+  return access
 }
 
 export async function createMathSupportEpisode(

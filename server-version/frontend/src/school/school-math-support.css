@@ -17,3 +17,15 @@
   .hs-math-list article { grid-template-columns: auto minmax(0, 1fr); }
   .hs-math-list article button { justify-self: start; grid-column: 2; }
 }
+.hs-math-actions, .hs-math-actions form { display: grid; gap: 0.75rem; }
+.hs-math-actions { margin-top: 1rem; }
+.hs-math-actions h3, .hs-math-actions h4, .hs-math-actions h5 { margin: 0; }
+.hs-math-actions article { display: grid; gap: 0.5rem; }
+.hs-math-actions form { padding: 0.75rem; border: 1px solid var(--hs-border, #d8e4e4); border-radius: 0.75rem; }
+.hs-math-actions form label { display: grid; gap: 0.35rem; min-width: 0; }
+.hs-math-actions form :is(input, textarea, select) { max-width: 100%; min-height: 2.5rem; }
+.hs-math-action-description { display: grid; gap: 0.25rem; }
+.hs-math-action-description summary { cursor: pointer; padding: 0.35rem 0; }
+.hs-math-action-description li { margin-bottom: 0.3rem; }
+.hs-math-action-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hs-math-followup-result { padding-top: 0.5rem; border-top: 1px solid var(--hs-border, #d8e4e4); }

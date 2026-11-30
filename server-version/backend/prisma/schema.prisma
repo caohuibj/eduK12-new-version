@@ -4852,6 +4852,7 @@ model MathSupportEpisode {
 
   classContext       MathSupportClassContext? @relation(fields: [schoolId, classId, periodId, band, classContextId], references: [schoolId, classId, periodId, band, id], onDelete: Restrict, onUpdate: Cascade)
   roleLinks          MathSupportRoleLink[]
+  actions            MathSupportAction[]
 
   @@index([schoolId, classId, status])
   @@index([classContextId], map: "math_support_episodes_class_context_idx")
@@ -4906,4 +4907,44 @@ model MathSupportClassContext {
   @@unique([schoolId, classId, periodId, band, id], map: "math_support_class_contexts_episode_scope_key")
   @@index([teacherId, status], map: "math_support_class_contexts_teacher_status_idx")
   @@map("math_support_class_contexts")
+}
+
+model MathSupportAction {
+  id                 String @id
+  episodeId          String @map("episode_id")
+  actionKey          String @map("action_key")
+  actionVersion      String @map("action_version")
+  sourceEvidenceRefs Json @map("source_evidence_refs")
+  proposerId         String @map("proposer_id")
+  ownerId            String @map("owner_id")
+  ownerRole          String @map("owner_role")
+  reviewerId         String? @map("reviewer_id")
+  acceptedBy         String? @map("accepted_by")
+  dueAt              DateTime @map("due_at") @db.Timestamptz(6)
+  status             String @default("PROPOSED")
+  revision           Int @default(1)
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  episode            MathSupportEpisode @relation(fields: [episodeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  followUps          MathSupportFollowUp[]
+
+  @@index([episodeId, status], map: "math_support_actions_episode_status_idx")
+  @@map("math_support_actions")
+}
+
+model MathSupportFollowUp {
+  id             String @id
+  actionId       String @map("action_id")
+  actionRevision Int @map("action_revision")
+  authorId       String @map("author_id")
+  doneCount      Int @map("done_count")
+  notesCipher    String @map("notes_cipher")
+  nextChoice     String @map("next_choice")
+  recordedAt     DateTime @default(now()) @map("recorded_at") @db.Timestamptz(6)
+  idempotencyKey String @map("idempotency_key")
+  action         MathSupportAction @relation(fields: [actionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([actionId, authorId, idempotencyKey], map: "math_support_followups_command_key")
+  @@index([actionId, recordedAt], map: "math_support_followups_action_time_idx")
+  @@map("math_support_followups")
 }

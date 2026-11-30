@@ -208,7 +208,7 @@ async function readCurrentConsent(tx: Tx, episode: MathSupportEpisode, responden
   })
 }
 
-async function verifyGuardianConsent(tx: Tx, episode: MathSupportEpisode, lock: boolean) {
+export async function verifyGuardianConsent(tx: Tx, episode: MathSupportEpisode, lock: boolean) {
   const notice = consentNotice(episode, 'GUARDIAN')
   const consents = await tx.assessmentAttemptConsent.findMany({
     where: { purpose: notice.purpose, visibilityScope: notice.visibilityScope, consentVersion,

@@ -323,6 +323,55 @@ suite('School math support assignment through student report in PostgreSQL', () 
     expect(await request(pupil, episodePath + '/report?audience=TEACHER_CASE')).toMatchObject({ code: 404 })
     expect(await request(secondParent, '/roles/' + teacherObservation.assignment.id)).toMatchObject({ code: 404 })
     expect(expectOk(await request(pupil, reportPath))).toEqual(ready)
+    const actionsPath = episodePath + '/actions'
+    expect(await request(outsider, actionsPath)).toMatchObject({ code: 404 })
+    const adultEvidence = teacherObservation.adult.attemptId + ':1'
+    const dueAt = new Date(Date.now() + 14 * 86_400_000).toISOString()
+    const proposed = { actionKey: 'math_task_quantity', ownerRole: 'STUDENT', dueAt,
+      evidenceRefs: [adultEvidence], reviewerId: secondParent.id }
+    const readActions = async (actor: typeof pupil) => expectOk(await request(actor, actionsPath))
+    const currentRevision = String((await readActions(pupil)).episodeRevision)
+    const createAction = async (actor: typeof pupil, body: object) =>
+      request(actor, actionsPath, body, 'POST', { 'If-Match': String((await readActions(actor)).episodeRevision) })
+    expect(await createAction(pupil, { ...proposed, reviewerId: undefined })).toMatchObject({ code: 422 })
+    const actionHeaders = { 'Idempotency-Key': randomUUID(), 'If-Match': currentRevision }
+    const proposals = await Promise.all([
+      request(teacher, actionsPath, proposed, 'POST', actionHeaders),
+      request(teacher, actionsPath, proposed, 'POST', actionHeaders),
+    ])
+    const action = expectOk(proposals[0], 201)
+    expect(expectOk(proposals[1], 201)).toEqual(action)
+    expect(action).toMatchObject({ status: 'PROPOSED', revision: 1, canDecide: false, canReview: false,
+      card: { key: 'math_task_quantity', version: '1.0.0', ageAdaptation: expect.any(String) },
+    })
+    expect(action).not.toHaveProperty('sourceEvidenceRefs')
+    const change = (actor: typeof pupil, revision: number, body: object) =>
+      request(actor, '/actions/' + action.id, { revision, ...body }, 'PATCH', { 'If-Match': String(revision) })
+    expect(await change(teacher, 1, { status: 'ACCEPTED' })).toMatchObject({ code: 404 })
+    expect(expectOk(await change(pupil, 1, { status: 'ACCEPTED' }))).toMatchObject({ status: 'ACCEPTED', revision: 2 })
+    expect(await change(pupil, 1, { status: 'IN_PROGRESS' })).toMatchObject({ code: 409 })
+    expect(expectOk(await change(pupil, 2, { status: 'IN_PROGRESS' }))).toMatchObject({ status: 'IN_PROGRESS', revision: 3 })
+    const ownAction = { actionKey: 'math_collect_example', ownerRole: 'STUDENT', dueAt, evidenceRefs: [] }
+    const addition = expectOk(await createAction(pupil, ownAction), 201)
+    expect(await createAction(pupil, ownAction)).toMatchObject({ code: 409, json: { code: 'MATH_SUPPORT_ACTION_LIMIT' } })
+    expectOk(await request(pupil, '/actions/' + addition.id, { revision: 1, status: 'DECLINED' }, 'PATCH', { 'If-Match': '1' }))
+
+    const reviewPath = '/actions/' + action.id + '/followups'
+    const reviewBody = { doneCount: 0, whatHelped: '', whatWasHard: '还未安排时间。', nextChoice: 'change' }
+    expect(await request(teacher, reviewPath, reviewBody, 'POST', { 'If-Match': '3' })).toMatchObject({ code: 404 })
+    const review = expectOk(await request(secondParent, reviewPath, reviewBody, 'POST', { 'If-Match': '3' }), 201)
+    expect(review.action).toMatchObject({ status: 'REVIEWED', revision: 4 })
+    expect((await readActions(pupil)).actions.find((entry: any) => entry.id === action.id).followups)
+      .toMatchObject([{ doneCount: 0, whatWasHard: '还未安排时间。', nextChoice: 'change' }])
+    expect((await readActions(teacher)).actions[0].followups).toEqual([])
+    expect(expectOk(await change(teacher, 4, { ownerRole: 'TEACHER', ownerId: teacher.id, reviewerId: parent.id })))
+      .toMatchObject({ status: 'PROPOSED', ownerRole: 'TEACHER', revision: 5 })
+    expect((await readActions(parent)).actions[0].followups).toEqual([])
+    expect((await readActions(teacher)).actions[0].followups).toEqual([])
+    const followupsAtRest = await prisma.mathSupportFollowUp.findMany({ where: { actionId: action.id } })
+    expect(followupsAtRest).toHaveLength(1)
+    expect(followupsAtRest[0].notesCipher).not.toContain(reviewBody.whatWasHard)
+
     await prisma.parentStudentRelationship.update({ where: { id: relationshipId }, data: { status: 'REVOKED', revokedAt: new Date() } })
     expect(await request(pupil, reportPath)).toMatchObject({ code: 404 })
     expect(expectOk(await request(teacher, classroomReportPath))).toEqual(classroomReport)

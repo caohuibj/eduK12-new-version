@@ -85,6 +85,7 @@ export async function executeCommand<T>(input: {
   organizationId: string | null
   meta: CommandMeta
   payload: unknown
+  serializeReceipt?: boolean
   work: (tx: Tx, domainEventId: string) => Promise<T>
 }): Promise<T> {
   if (!input.meta.commandKey.trim()) {
@@ -107,6 +108,10 @@ export async function executeCommand<T>(input: {
 
   try {
     return await prisma.$transaction(async (tx) => {
+      if (input.serializeReceipt) {
+        const key = JSON.stringify([input.organizationId, input.meta.actorUserId, input.meta.commandKey])
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${key}, 6562))`
+      }
       const replay = await findReceipt(
         tx,
         input.meta.actorUserId,

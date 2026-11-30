@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, BookOpen, ClipboardList } from 'lucide-react'
 import { deferredPage } from '../components/page-loading/deferredPage'
 import { createEducationWholeV2Client } from '../modules/composite/whole-v2.client'
+import { SchoolMathSupportActions, type MathSupportActionCard } from './SchoolMathSupportActions'
 import type { SchoolApi } from './SchoolRecovery'
 import './school-math-support.css'
 
@@ -16,8 +17,9 @@ type GuardianCase = { episodeId: string; studentName: string; band: string; acce
 type Notice = { title: string; detail: string; sourceAccess: string; retentionNotice: string; retentionDays: number; disclosureHash: string }
 type Detail = TaskScope & { status: TaskStatus; attemptId: string | null; notice: Notice;
   waitingForGuardian: boolean; consentAccepted: boolean }
-type Report = { status: 'PENDING' } | { status: 'READY'; report: {
+type Report = { status: 'PENDING' } | { status: 'READY'; actionCards?: MathSupportActionCard[]; report: {
   title: string; revision: number
+  sourceRefs?: Array<{ finalId: string }>
   cards: Array<{ type: 'task' | 'self' | 'observer' | 'action' | 'scope' | 'source_status'; text: string }>
 } }
 
@@ -122,6 +124,10 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
     {detail?.subjectLabel && !report && <p>{detail.subjectLabel}</p>}
     {report?.status === 'READY' ? <div className="hs-math-report">
       {report.report.cards.map((card, index) => <article key={index} className={'hs-math-report-' + card.type}><p>{card.text}</p></article>)}
+      {detail && detail.role !== 'TEACHER_CLASS' && report.actionCards && <SchoolMathSupportActions
+        key={detail.episodeId + ':' + detail.role} api={api} episodeId={detail.episodeId}
+        ownerRole={detail.role === 'TEACHER_OBSERVER' ? 'TEACHER' : detail.role} suggestions={report.actionCards}
+        evidenceRefs={[...new Set(report.report.sourceRefs?.map(ref => ref.finalId) ?? [])]} />}
     </div> : guardian ? <div>
       <h3>{guardian.name}</h3>
       <ParticipationNotice notice={guardian.notice} />

@@ -1,6 +1,8 @@
 import { Router, type Request, type Response, type NextFunction } from 'express'
 import { z } from 'zod'
 import { authenticateSchool } from '../../middleware/auth'
+import { createMathSupportAction, readMathSupportActions, recordMathSupportFollowup, updateMathSupportAction } from './actions.service'
+import { createMathSupportActionSchema, mathSupportFollowupSchema, updateMathSupportActionSchema } from './action-materials'
 import { readOwnMathSupportClassReport } from './class-report.service'
 import { acceptMathSupportClassroomConsent, readMathSupportClassroom, startMathSupportClassroom } from './class-context.service'
 import { readOwnMathSupportEpisodeReport } from './student-report.service'
@@ -29,6 +31,10 @@ mathSupportSchoolRouter.use((_req, res, next) => {
 const taskMessages: Record<string, string> = {
   MATH_SUPPORT_GUARDIAN_CONSENT_REQUIRED: '请先由监护人阅读并确认参与说明。',
   MATH_SUPPORT_CONSENT_REQUIRED: '请先阅读并确认本人的参与说明。',
+  MATH_SUPPORT_ACTION_LIMIT: '当前档案已有两项待确认或进行中的行动，请先处理其中一项。',
+  MATH_SUPPORT_ACTION_REVISION_CONFLICT: '行动已更新，请刷新后继续。',
+  MATH_SUPPORT_ACTION_REVIEW_DATE_INVALID: '请选择保留期限内的回看日期。',
+  MATH_SUPPORT_ACTION_EVIDENCE_UNAVAILABLE: '这项行动需要使用你可查阅的本档案记录。',
   MATH_SUPPORT_CLASS_CONTEXT_CHANGED: '本周期的课堂材料已经固定，请查看现有课堂任务。',
   MATH_SUPPORT_PERIOD_CLOSED: '本次活动的作答时间已经结束。',
   MATH_SUPPORT_PILOT_ADMISSION_REQUIRED: '该学校暂未获准使用这个试测版本。',
@@ -104,3 +110,21 @@ mathSupportSchoolRouter.get('/episodes/:episodeId/report', authenticateSchool, h
   if (audience === 'ADMIN_STATUS') throw new MathSupportEpisodeError(404, 'MATH_SUPPORT_REPORT_UNAVAILABLE')
   return readOwnMathSupportEpisodeReport({ actor: req.user!, ...path.parse(req.params), audience, revision })
 }))
+
+mathSupportSchoolRouter.get('/episodes/:episodeId/actions', authenticateSchool, handle(req =>
+  readMathSupportActions(req.user!, path.parse(req.params).episodeId)))
+mathSupportSchoolRouter.post('/episodes/:episodeId/actions', authenticateSchool, handle(req =>
+  createMathSupportAction({ actor: req.user!, ...path.parse(req.params), request: createMathSupportActionSchema.parse(req.body),
+    revision: episodeRevisionSchema.parse(req.get('If-Match')), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) }), 201))
+
+const actionPath = z.object({ id: z.string().guid() }).strict()
+mathSupportSchoolRouter.patch('/actions/:id', authenticateSchool, handle(req => {
+  const request = updateMathSupportActionSchema.parse(req.body)
+  const revision = episodeRevisionSchema.parse(req.get('If-Match'))
+  if (request.revision !== revision) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_ACTION_REVISION_CONFLICT')
+  return updateMathSupportAction({ actor: req.user!, ...actionPath.parse(req.params), request,
+    commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) })
+}))
+mathSupportSchoolRouter.post('/actions/:id/followups', authenticateSchool, handle(req =>
+  recordMathSupportFollowup({ actor: req.user!, ...actionPath.parse(req.params), request: mathSupportFollowupSchema.parse(req.body),
+    revision: episodeRevisionSchema.parse(req.get('If-Match')), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) }), 201))

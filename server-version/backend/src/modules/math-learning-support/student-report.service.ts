@@ -6,6 +6,7 @@ import type { CompositePublicationPlanV1 } from '../assessment-runtime/composite
 import { canonicalHash } from '../assessment-runtime/canonical'
 import type { readMathSupportFrozenEpisode } from './role-publication'
 import { MathSupportEpisodeError } from './episode.service'
+import { readMathSupportActionCard } from './action-materials'
 import { loadMathSupportRole, verifyMathSupportRoleConsent } from './role-assignment.service'
 import { readMathSupportDimensions, readMathSupportPrivateReport, type MathSupportCard, type MathSupportSource } from './report-payload'
 import reportRules from './materials/report_rules.json'
@@ -57,7 +58,14 @@ export async function readOwnMathSupportEpisodeReport(input: {
     if (error instanceof MathSupportEpisodeError) throw unavailable()
     throw error
   }
-  return readMathSupportPrivateReport({ target: { episodeId: episode.id }, assignmentId: link.id, audience, final })
+  const result = readMathSupportPrivateReport({ target: { episodeId: episode.id }, assignmentId: link.id, audience, final })
+  if (result.status === 'PENDING') return result
+  const ownerRole = audience === 'TEACHER_CASE' ? 'TEACHER' : audience
+  return { ...result, actionCards: result.report.primaryActionIds
+    .map(key => readMathSupportActionCard(key, episode.band))
+    .filter(card => card.ownerRoles.includes(ownerRole))
+    .map(card => ({ ...card, suggestedReviewDays: Math.min(card.suggestedReviewDays, snapshot.retentionPolicy.retentionDays) })),
+  }
 }
 
 export function buildPrivateStudentReport(input: {

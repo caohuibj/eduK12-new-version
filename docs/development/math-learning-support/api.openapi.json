@@ -367,9 +367,6 @@
               }
             }
           },
-          "202": {
-            "description": "The actor has an authorized assignment and their report is pending"
-          },
           "401": {
             "description": "Authentication required"
           },
@@ -392,6 +389,34 @@
       }
     },
     "/episodes/{episodeId}/actions": {
+      "get": {
+        "operationId": "get_episodes_episodeId_actions",
+        "summary": "List the actor’s visible support actions and the current episode revision",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized actions and current episode revision"
+          },
+          "404": {
+            "description": "Entity unavailable to this actor"
+          }
+        }
+      },
       "post": {
         "operationId": "post_episodes_episodeId_actions",
         "summary": "Propose support action",
@@ -471,7 +496,7 @@
     "/actions/{actionId}": {
       "patch": {
         "operationId": "patch_actions_actionId",
-        "summary": "Move allowed action state with revision",
+        "summary": "Move action state or revise the goal, time or participants",
         "security": [
           {
             "platformSession": []
@@ -1583,6 +1608,16 @@
               "TEACHER"
             ]
           },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Required when an authorized educator assigns an action to a specific caregiver."
+          },
+          "reviewerId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional explicitly invited case participant."
+          },
           "dueAt": {
             "type": "string",
             "format": "date-time"
@@ -1591,27 +1626,100 @@
         "additionalProperties": false
       },
       "UpdateAction": {
-        "type": "object",
-        "required": [
-          "status",
-          "revision"
-        ],
-        "properties": {
-          "status": {
-            "enum": [
-              "ACCEPTED",
-              "IN_PROGRESS",
-              "REVIEWED",
-              "DECLINED",
-              "CANCELLED"
-            ]
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "status",
+              "revision"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "ACCEPTED",
+                  "IN_PROGRESS",
+                  "DECLINED",
+                  "CANCELLED"
+                ]
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
           },
-          "revision": {
-            "type": "integer",
-            "minimum": 1
+          {
+            "type": "object",
+            "required": [
+              "revision"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "actionKey": {
+                "type": "string",
+                "pattern": "^math_[a-z0-9_]+$"
+              },
+              "dueAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "ownerRole": {
+                "enum": [
+                  "STUDENT",
+                  "PARENT",
+                  "TEACHER"
+                ]
+              },
+              "ownerId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "reviewerId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "anyOf": [
+              {
+                "required": [
+                  "actionKey"
+                ]
+              },
+              {
+                "required": [
+                  "dueAt"
+                ]
+              },
+              {
+                "required": [
+                  "ownerRole"
+                ]
+              },
+              {
+                "required": [
+                  "ownerId"
+                ]
+              },
+              {
+                "required": [
+                  "reviewerId"
+                ]
+              }
+            ]
           }
-        },
-        "additionalProperties": false
+        ]
       },
       "FollowUp": {
         "type": "object",
