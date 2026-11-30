@@ -41,6 +41,10 @@ import { readFrozenReport } from '../../modules/cognitive/profile-freeze'
 import { buildCognitiveSingleTaskReport } from '../../modules/cognitive/single-task-report'
 import { buildQuestionnaireCollectionReport } from '../../modules/reporting/questionnaire-collection-report'
 import { projectCompositeCollectionReport } from '../../modules/composite/composite-report.projector'
+import { decryptCompositeCollectionReport, encryptCompositeCollectionReport } from '../../modules/composite/composite-report-cache'
+import { decryptCompactCompositeReport, encryptCompactCompositeReport } from '../../modules/composite/compact-composite-report'
+import type { PublicTemplateStore } from '../../modules/assessment-runtime/public-templates'
+import { declaredCognitiveResult, declaredResultAudiences } from '../cognitive/report-disclosure.fixture'
 import {
   buildCompositeReport,
   getCompositeForTeacher,
@@ -582,6 +586,68 @@ describe('composite cognitive single-task report', () => {
       reference,
     })
     expect(composite.singleTaskReport).toEqual(direct)
+  })
+})
+
+describe('frozen Cognitive disclosure in composite reports', () => {
+  it.each(declaredResultAudiences)('shows scores and prose only to %s in fresh and saved views', async visibleTo => {
+    const snapshot = declaredCognitiveResult(visibleTo)
+    const base = completedAttemptForReport()
+    const session = {
+      id: 'session-1', compositeItemId: 'item-cog', attemptNo: 1, attemptEpoch: 1,
+      testType: snapshot.testType, finishedAt: new Date(snapshot.completedAt),
+      resultSnapshotEncrypted: encryptCognitivePayload(snapshot),
+    }
+    const attempt = completedAttemptForReport({
+      compositeAssessment: {
+        ...base.compositeAssessment,
+        items: base.compositeAssessment.items.filter(item => item.type === 'COGNITIVE'),
+      },
+      cognitiveSessions: [session], scaleAssessments: [], formAnswers: [],
+    })
+    const report = await buildCompositeReport(attempt)
+    const binding = {
+      attemptId: attempt.id, attemptEpoch: 1, slotSetHash: 'b'.repeat(64),
+      contextHash: null, aggregateInputHash: 'c'.repeat(64),
+    }
+    const saved = decryptCompositeCollectionReport(encryptCompositeCollectionReport(report, binding), binding)
+
+    let layout: unknown
+    const templates: PublicTemplateStore = {
+      saveMany: async requests => {
+        layout = requests[0].value
+        return ['d'.repeat(64)]
+      },
+      loadMany: async () => [layout],
+    }
+    vi.stubEnv('ASSESSMENT_COMPACT_FACTS_ENABLED', 'true')
+    vi.stubEnv('ASSESSMENT_SHARED_CONTROL_ENABLED', 'true')
+    let compact
+    try {
+      const encrypted = await encryptCompactCompositeReport(report, binding, [], templates, [session])
+      compact = await decryptCompactCompositeReport(encrypted, binding, {
+        templates,
+        readCognitiveRows: async () => [session],
+      })
+    } finally {
+      vi.unstubAllEnvs()
+    }
+    expect(compact).not.toBeNull()
+
+    for (const source of [report, saved, compact!]) {
+      const teacher = projectCompositeCollectionReport(source, 'teacher').unitReports[0]
+      const respondent = projectCompositeCollectionReport(source, 'participant').unitReports[0]
+      const visible = visibleTo === 'teacher' ? teacher : respondent
+      const withheld = visibleTo === 'teacher' ? respondent : teacher
+      expect(JSON.stringify(visible)).toContain('321')
+      expect(visible.singleTaskReport.interpretationSummary).toEqual(expect.stringContaining('表现'))
+      expect(visible.singleTaskReport.practicalTips).toContain('冻结报告前言')
+      expect(withheld.singleTaskReport).toMatchObject({ headline: null, primaryMetrics: [], secondaryMetrics: [], practicalTips: [] })
+      expect(withheld.singleTaskReport.interpretationSummary).toBe('')
+      expect(JSON.stringify(withheld)).not.toContain('321')
+      expect(teacher).not.toHaveProperty('__cognitiveTeacherReport')
+      expect(respondent).not.toHaveProperty('__cognitiveTeacherReport')
+    }
   })
 })
 

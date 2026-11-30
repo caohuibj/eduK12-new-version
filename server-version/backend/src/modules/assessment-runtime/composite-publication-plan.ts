@@ -14,7 +14,7 @@ import {
   type SituationRuntimeDefinition,
 } from '../situational/situation-runtime-definition'
 import type { CognitiveProfile, SessionConfigSnapshot } from '../cognitive/v2/types'
-import type { FrozenReportSnapshot } from '../cognitive/profile-freeze'
+import { cognitiveRunnerConfig, type FrozenReportSnapshot } from '../cognitive/profile-freeze'
 import type { AssessmentStaticImageAssetIdentityV1 } from '../assessment-media/assessment-image'
 import type { AssessmentVideoPresentationV1 } from '../assessment-media/assessment-video'
 
@@ -374,7 +374,7 @@ export function projectWholeV2Template(plan: CompositePublicationPlanV1): WholeV
         protocolSignature: slot.sessionSnapshot.protocolSignature,
         protocol: slot.sessionSnapshot.protocol,
         profile: slot.profile,
-        config: slot.sessionSnapshot.config,
+        config: cognitiveRunnerConfig(slot.sessionSnapshot.config),
         presentation: slot.sessionSnapshot.presentation ?? null,
       }
     }),

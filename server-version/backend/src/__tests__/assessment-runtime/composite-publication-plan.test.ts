@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { randomUUID } from 'node:crypto'
 import { buildFourFamilyTestSlots } from './phase2-test-fixtures'
+import { declaredCognitiveResult } from '../cognitive/report-disclosure.fixture'
 import { createPublicTemplateStore, type PublicTemplateRow } from '../../modules/assessment-runtime/public-templates'
 import {
   buildCompositePublicationPlan,
@@ -83,6 +84,30 @@ describe('composite-publication-plan & composite-slot-media', () => {
       slots: fixture.slots.filter(s => s.unitType !== 'COGNITIVE'),
     })
     expect(generateCompositeUnitSeeds(nonCogPlan, attemptId, 1)).toBeNull()
+  })
+
+  it('keeps a declared teacher report out of the respondent WHOLE template', () => {
+    const slot = buildFourFamilyTestSlots().slots.find(slot => slot.unitType === 'COGNITIVE')!
+    const config = slot.sessionSnapshot.config as { report: Record<string, unknown> }
+    const declaredRelease = {
+      parameterVersion: 'p1', title: '冻结教师报告', introduction: '仅教师可见的前言',
+      disclaimer: '仅供教师参考', practicalTips: ['仅教师可见的建议'],
+      effectiveDisclosure: declaredCognitiveResult('teacher').effectiveDisclosure!,
+    }
+    const plan = buildCompositePublicationPlan({
+      compositeId: randomUUID(), title: '冻结认知卷',
+      slots: [{ ...slot, sessionSnapshot: {
+        ...slot.sessionSnapshot, config: { ...config, report: { ...config.report, declaredRelease } },
+      } }],
+    })
+    const runnerSlot = projectWholeV2Template(plan).units[0]
+    expect(runnerSlot).toMatchObject({
+      unitType: 'COGNITIVE', definitionHash: slot.definitionHash,
+      config: { totalTrials: 8, report: config.report },
+    })
+    expect(JSON.stringify(runnerSlot)).not.toContain('仅教师可见')
+    expect(runnerSlot).not.toHaveProperty('config.report.declaredRelease')
+    expect(plan.slots[0]).toHaveProperty('sessionSnapshot.config.report.declaredRelease', declaredRelease)
   })
 
   it('fails closed (404) when media asset or video does not belong to frozen slot', async () => {

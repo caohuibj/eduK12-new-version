@@ -3,6 +3,7 @@ import type { ScaleResultV2 } from '../scale/scale-result'
 import type { CanonicalUnitResultCoreV1 } from './unit-result'
 import type { TypedFormValue } from './typed-form'
 import { trainingTimingFactSchema } from './training-scale-timing'
+import { frozenCognitiveReportDisclosureFields } from '../cognitive/v2/result-snapshot'
 
 export const HEX64_RE = /^[a-f0-9]{64}$/
 const hashSchema = z.string().regex(HEX64_RE)
@@ -126,6 +127,7 @@ export const compositeCognitiveUnitFactSchema = z.object({
   }).strict(),
   references: z.array(z.unknown()).max(200),
   reportSummary: z.record(z.string(), z.unknown()),
+  ...frozenCognitiveReportDisclosureFields,
   canonicalCore: z.record(z.string(), z.unknown()),
 }).strict()
 export type CompositeCognitiveUnitFactV1 = Omit<z.infer<typeof compositeCognitiveUnitFactSchema>, 'canonicalCore'> & {

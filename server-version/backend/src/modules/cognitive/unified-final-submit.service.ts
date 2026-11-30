@@ -34,8 +34,8 @@ import {
   runPreparedAuthoritativeScorer,
 } from './v2/authoritative-scorer'
 import { resolveCognitiveMetricReferences } from './v2/reference-adapter'
-import { projectThreeLayerReport, referencesForReportReading } from './v2/report'
-import { parseCognitiveResultSnapshot, referencesForCognitiveResult } from './v2/result-snapshot'
+import { freezeCognitiveResultReports } from './v2/report'
+import { cognitiveParticipantResult, parseCognitiveResultSnapshot } from './v2/result-snapshot'
 import type { CognitiveResultSnapshot, TrialEnvelope } from './v2/types'
 import { canonicalJsonBytes } from '../assessment-runtime/canonical'
 import { encryptUnifiedRuntimePayload } from '../assessment-runtime/security'
@@ -74,14 +74,7 @@ export type UnifiedCognitiveFinalSubmitInput = {
 export type UnifiedCognitiveAdmission = CognitiveAdmissionChildRow
 
 const responseFromSnapshot = (sessionId: string, snapshot: CognitiveResultSnapshot) => {
-  const result = {
-    metrics: snapshot.metrics,
-    quality: snapshot.quality,
-    qualityFlags: snapshot.quality.flags,
-    references: referencesForCognitiveResult(snapshot),
-    report: snapshot.report,
-    assessmentContext: snapshot.assessmentContext,
-  }
+  const result = cognitiveParticipantResult(snapshot)
   return {
     sessionId,
     status: 'COMPLETED' as const,
@@ -380,7 +373,7 @@ export const submitUnifiedCognitiveSessionFinal = async (
           quality: scored.quality,
           measurement: freeze,
         })
-  const report = projectThreeLayerReport({
+  const reports = freezeCognitiveResultReports({
     testType: prepared.snapshot.testType,
     configVersion: prepared.snapshot.configVersion,
     protocolSignature: prepared.snapshot.protocolSignature,
@@ -396,7 +389,7 @@ export const submitUnifiedCognitiveSessionFinal = async (
     score: scored,
     metricDefinitions: freeze.frozenReport?.v2MetricDefinitions ?? prepared.definition.metrics,
     qualityDefinitions: freeze.frozenReport?.v2QualityDefinitions ?? prepared.definition.quality,
-  })
+  }, resolvedReferences)
   const resultSnapshot = parseCognitiveResultSnapshot({
     schemaVersion: 1,
     completedAt: new Date().toISOString(),
@@ -408,8 +401,7 @@ export const submitUnifiedCognitiveSessionFinal = async (
     profile: freeze.profile,
     metrics: scored.metrics,
     quality: scored.quality,
-    references: referencesForReportReading(report, resolvedReferences) as unknown as Array<Record<string, unknown>>,
-    report: report as unknown as Record<string, unknown>,
+    ...reports,
     assessmentContext: contextState.reference,
   })
 

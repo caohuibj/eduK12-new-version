@@ -12,7 +12,18 @@ type Envelope = {
   binding: ReportBinding
   contentHash: string
   report: Record<string, any>
-  policies: Array<{ itemId: string; scaleProjectionPolicy?: unknown; scaleReportPresentation?: unknown; frozenMetricDefinitions?: unknown }>
+  policies: Array<{
+    itemId: string
+    scaleProjectionPolicy?: unknown
+    scaleReportPresentation?: unknown
+    frozenMetricDefinitions?: unknown
+    cognitiveTeacherReport?: object | null
+  }>
+}
+
+/** A null report records that a declared teacher view is unavailable. */
+export function attachCognitiveTeacherReport(unit: object, report: object | null) {
+  Object.defineProperty(unit, '__cognitiveTeacherReport', { value: report, enumerable: false })
 }
 
 /** Preserve server-only disclosure metadata that ordinary JSON would discard. */
@@ -24,6 +35,7 @@ export const encryptCompositeCollectionReport = (report: Record<string, any>, bi
     ...(unit.__scaleProjectionPolicy ? { scaleProjectionPolicy: unit.__scaleProjectionPolicy } : {}),
     ...(unit.__scaleReportPresentation ? { scaleReportPresentation: unit.__scaleReportPresentation } : {}),
     ...(unit.__frozenMetricDefinitions ? { frozenMetricDefinitions: unit.__frozenMetricDefinitions } : {}),
+    ...(unit.__cognitiveTeacherReport !== undefined ? { cognitiveTeacherReport: unit.__cognitiveTeacherReport } : {}),
   }))
   const content = JSON.parse(JSON.stringify({ report, policies })) as Pick<Envelope, 'report' | 'policies'>
   const envelope: Envelope = { schemaVersion: 1, binding, ...content, contentHash: canonicalHash(content) }
@@ -95,6 +107,7 @@ export const decryptCompositeCollectionReport = (encrypted: string, binding: Rep
     if (policy?.frozenMetricDefinitions) Object.defineProperty(unit, '__frozenMetricDefinitions', {
       value: policy.frozenMetricDefinitions, enumerable: false,
     })
+    if (policy?.cognitiveTeacherReport !== undefined) attachCognitiveTeacherReport(unit, policy.cognitiveTeacherReport)
   }
   return envelope.report
 }

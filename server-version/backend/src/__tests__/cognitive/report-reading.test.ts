@@ -4,7 +4,8 @@ import { listCognitiveRegistryEntries, requireCognitiveRegistryEntry } from '../
 import { resolveParticipantPresentation } from '../../modules/cognitive/participant-presentation'
 import { freezeAssignmentProfile, readFrozenReport } from '../../modules/cognitive/profile-freeze'
 import { getCognitiveV2TaskDefinition, buildCognitiveV2TaskDefinition } from '../../modules/cognitive/v2/registry'
-import { projectThreeLayerReport, referencesForReportReading } from '../../modules/cognitive/v2/report'
+import { freezeCognitiveResultReports, projectThreeLayerReport, referencesForReportReading } from '../../modules/cognitive/v2/report'
+import { compileEffectiveDisclosure } from '../../modules/scale/policy/disclosure'
 import { compileCognitiveRuntime } from '../../modules/assessment-runtime/compiler'
 import { cognitivePresentations } from '../../modules/cognitive/generated/presentation'
 import { COGNITIVE_SEEDS } from '../../../prisma/seeds/cognitive'
@@ -27,6 +28,37 @@ function project(testType: string, scoringVersion: string, metrics: Record<strin
 }
 
 describe('versioned participant report interpretation', () => {
+  it('keeps interpretations without disclosing interpolated R3 scores to a teacher denied numbers', () => {
+    const identity = {
+      testType: 'timedarithmetic', engineVersion: '1.0.0', scoringVersion: '1.0.0',
+      configVersion: 'declared-r1', protocolSignature: 'a'.repeat(64), profile: 'standard' as const,
+    }
+    const presentation = resolveParticipantPresentation(identity)!
+    expect(presentation.reportReading?.version).toBe('3.0.0')
+    const task = getCognitiveV2TaskDefinition(identity.testType, identity.engineVersion, identity.scoringVersion)!
+    const visibility = {
+      numericScores: true, references: false, scoreDerivedLabels: false,
+      individualInterpretations: true, educationalContent: false, artwork: false,
+    }
+    const effectiveDisclosure = compileEffectiveDisclosure(undefined, {
+      schemaVersion: 1, policyVersion: 'split-capabilities', unknownAudience: 'DENY',
+      audiences: { respondent: visibility, teacher: { ...visibility, numericScores: false } },
+    }, undefined)
+    const metrics = { answeredCount: 42, correctCount: 37, correctPerMinute: 18.5 }
+    const reports = freezeCognitiveResultReports({
+      ...identity, definition: task.report, metrics,
+      score: {
+        metrics, quality: { state: 'interpretable', flags: {}, reasons: [] },
+        audit: { trialCount: 42, scorerVersion: identity.scoringVersion },
+      },
+      metricDefinitions: task.metrics, qualityDefinitions: task.quality,
+      participantPresentation: { ...presentation, declaredRelease: { introduction: '', effectiveDisclosure } },
+    }, [])
+
+    expect(reports.report.conclusion).toContain('算对 37')
+    expect(reports.teacherReport).toMatchObject({ headline: [], user: [], detail: [], conclusion: expect.stringContaining('表现') })
+    expect(JSON.stringify(reports.teacherReport)).not.toContain('算对 37')
+  })
   it.each([5, 0])('withholds speed for %i/20 valid responses while preserving actual completion counts', valid => {
     const input = reactionInput(valid)
     const scored = getCognitiveV2TaskDefinition('reaction', '1.0.0', '1.1.0')!.scorer(input as never)

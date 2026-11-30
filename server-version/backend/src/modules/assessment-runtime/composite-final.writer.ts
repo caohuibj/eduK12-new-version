@@ -59,7 +59,7 @@ import { scoreSituationalModel } from '../situational/situation-model-resolver'
 import { buildSjtNarrative } from '../situational/authoring/narrative'
 import { getCognitiveV2TaskDefinition } from '../cognitive/v2/registry'
 import { runAuthoritativeScorer } from '../cognitive/v2/authoritative-scorer'
-import { projectThreeLayerReport, referencesForReportReading } from '../cognitive/v2/report'
+import { freezeCognitiveResultReports } from '../cognitive/v2/report'
 import { resolveCognitiveMetricReferences } from '../cognitive/v2/reference-adapter'
 import { parseCognitiveResultSnapshot } from '../cognitive/v2/result-snapshot'
 import type { CognitiveResultSnapshot } from '../cognitive/v2/types'
@@ -1011,7 +1011,7 @@ async function computeCompositeWholeFinal(
             resolvedConfigHash: slot.resolvedConfigHash,
           },
         })
-    const report = projectThreeLayerReport({
+    const reports = freezeCognitiveResultReports({
       testType: slot.sessionSnapshot.testType,
       configVersion: slot.sessionSnapshot.configVersion,
       protocolSignature: slot.sessionSnapshot.protocolSignature,
@@ -1027,7 +1027,7 @@ async function computeCompositeWholeFinal(
       score: scored,
       metricDefinitions: frozenReport?.v2MetricDefinitions ?? definition.metrics,
       qualityDefinitions: frozenReport?.v2QualityDefinitions ?? definition.quality,
-    })
+    }, resolvedReferences)
     const snapshot: CognitiveResultSnapshot = parseCognitiveResultSnapshot({
       schemaVersion: 1,
       completedAt: completedAtIso,
@@ -1039,8 +1039,9 @@ async function computeCompositeWholeFinal(
       profile: slot.profile,
       metrics: scored.metrics,
       quality: scored.quality,
-      references: referencesForReportReading(report, resolvedReferences) as unknown as Array<Record<string, unknown>>,
-      report: JSON.parse(JSON.stringify(report)) as Record<string, unknown>,
+      ...reports,
+      report: JSON.parse(JSON.stringify(reports.report)),
+      ...(reports.teacherReport ? { teacherReport: JSON.parse(JSON.stringify(reports.teacherReport)) } : {}),
       assessmentContext,
     })
     const canonicalCore = projectCognitiveCanonicalUnitResult({
@@ -1074,6 +1075,10 @@ async function computeCompositeWholeFinal(
       quality: snapshot.quality,
       references: snapshot.references,
       reportSummary: snapshot.report,
+      ...(snapshot.effectiveDisclosure ? {
+        effectiveDisclosure: snapshot.effectiveDisclosure,
+        teacherReport: snapshot.teacherReport,
+      } : {}),
       canonicalCore,
     }
     factsUnits[slot.slotKey] = cogFact
