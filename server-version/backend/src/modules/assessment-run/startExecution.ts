@@ -461,14 +461,22 @@ const executeTransactionalCompositeInTx = async (tx: Tx, input: {
       preloadedComposite = await compositeModule.loadStartComposite(input.launch.runtimeTargetRef, tx as any)
     }
   }
-  const createRuntime = () => startRelationalCompositeAttemptInTransaction(tx as any, {
-    compositeAssessmentId: input.launch.runtimeTargetRef,
-    respondentUserId: input.actorUserId,
-    attemptIdentity: admission.attemptIdentity,
-    educationStart: compositionStart??educationSource?.startProof,
-    preloadedComposite,
-    knownNoExistingAssignmentAttempt: true,
-  })
+  const createRuntime = async () => {
+    if (admission.assignment.resourceKey.startsWith('student-development-rehearsal:')) {
+      const { startRehearsalExecution } = await import('../student-development/rehearsal-resource')
+      return startRehearsalExecution(tx, { executionId: input.executionId, actorUserId: input.actorUserId, compositeId: input.launch.runtimeTargetRef,
+        ref: { family: admission.assignment.resourceKind, key: admission.assignment.resourceKey, version: admission.assignment.resourceVersion },
+        attemptIdentity: admission.attemptIdentity })
+    }
+    return startRelationalCompositeAttemptInTransaction(tx as any, {
+      compositeAssessmentId: input.launch.runtimeTargetRef,
+      respondentUserId: input.actorUserId,
+      attemptIdentity: admission.attemptIdentity,
+      educationStart: compositionStart??educationSource?.startProof,
+      preloadedComposite,
+      knownNoExistingAssignmentAttempt: true,
+    })
+  }
   const units = preloadedComposite?.items as { type: string; required: boolean }[] | undefined
   const attempt = input.admittedScaleBatch && compositionStart && !preloadedComposite?.formSections?.length && units?.length
     && units.every(unit => unit.required && unit.type === 'SCALE')

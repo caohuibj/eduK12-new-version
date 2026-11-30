@@ -68,7 +68,8 @@ const manifest = z.object({
   selectors: z.record(z.string(), z.unknown()),
 }).strict().parse(source)
 
-export const studentDevelopmentManifest = retainImmutableCanonicalValue(manifest)
+export const developmentManifestV1 = retainImmutableCanonicalValue(manifest)
+export const studentDevelopmentManifest = developmentManifestV1
 export const studentDevelopmentManifestHash = canonicalHash(studentDevelopmentManifest)
 
 export const studentDevelopmentSelection = z.object({
@@ -84,8 +85,8 @@ export class StudentDevelopmentError extends Error {
   }
 }
 
-export function selectStudentDevelopmentPlan(selection: StudentDevelopmentSelection) {
-  const plan = studentDevelopmentManifest.plans.find(row =>
+export function selectStudentDevelopmentPlan(selection: StudentDevelopmentSelection, manifest = studentDevelopmentManifest) {
+  const plan = manifest.plans.find(row =>
     row.planKey === selection.planKey && row.version === selection.version)
   if (!plan) throw new StudentDevelopmentError('PLAN_UNAVAILABLE')
   if (!plan.band.includes(selection.band)) throw new StudentDevelopmentError('AGE_UNSUPPORTED')

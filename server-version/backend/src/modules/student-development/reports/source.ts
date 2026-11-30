@@ -1,12 +1,11 @@
 import type { Prisma } from '@prisma/client'
-import { canonicalHash } from '../../assessment-runtime/canonical'
-import { loadCompositePublicationPlan, type CompositePublicationCognitiveSlot, type CompositePublicationSlotV1 } from '../../assessment-runtime/composite-publication-plan'
+import { loadCompositePublicationPlan, type CompositePublicationCognitiveSlot, type CompositePublicationScaleSlot, type CompositePublicationSlotV1 } from '../../assessment-runtime/composite-publication-plan'
 import { compositeFinalKeyString, type CompositeCognitiveUnitFactV1, type HydratedScaleUnitResult } from '../../assessment-runtime/composite-final.contract'
 import { hydrateCompositeScaleUnitsBatch, readCompositeFinalFacts, type LoadedCompositeFinalFacts } from '../../assessment-runtime/composite-final.reader'
 import { publicTemplatesForDatabase } from '../../assessment-runtime/public-templates'
-import { selectStudentDevelopmentPlan, StudentDevelopmentError, studentDevelopmentManifestHash, studentDevelopmentSelection } from '../plans'
-import { studentDevelopmentScaleDraft } from '../scale-materials'
-import { developmentReportIdentity, developmentReportText as text } from './report-content'
+import { StudentDevelopmentError } from '../plans'
+import { developmentReportSelection, historicalScaleContext } from './history'
+import type { DevelopmentReportEdition } from './report-content'
 import type { DevelopmentReportMetric, DevelopmentReportQuality, DevelopmentReportSource, DevelopmentReportUnit } from './projection'
 
 type Tx = Prisma.TransactionClient
@@ -27,26 +26,30 @@ function descriptor(unit: DevelopmentReportUnit, metricId: string, label: string
   }
 }
 
-function scaleMetrics(unit: DevelopmentReportUnit, source: HydratedScaleUnitResult, sourceResultHash: string, scope: DevelopmentReportSource['scope']) {
+function scaleMetrics(unit: DevelopmentReportUnit, source: HydratedScaleUnitResult, sourceResultHash: string,
+  frozen: CompositePublicationScaleSlot, text: DevelopmentReportEdition['text']) {
   const { result } = source
-  const draft = studentDevelopmentScaleDraft(unit.tool, scope)
-  if (result.method.scoringVersion !== draft.parameter.scoringVersion
-    || result.method.reportVersion !== draft.identity.reportVersion
-    || result.method.instrumentVersion !== draft.identity.contentVersion
+  const context = historicalScaleContext(unit.tool, frozen.instrumentVersion)
+  if (!context || context.informant !== unit.sourceRole
+    || result.method.scoringVersion !== frozen.definition.scoring.scoringVersion
+    || result.method.reportVersion !== frozen.definition.report.reportVersion
+    || result.method.instrumentVersion !== frozen.instrumentVersion
     || result.references.length || result.method.referenceVersions.length) return missing()
+  type ScaleFeedback = Record<'label' | 'highAnchor' | 'lowAnchor' | 'middleAnchor' | 'unavailable' | 'action', string>
+  const labels: Record<string, Record<string, ScaleFeedback>> = text.feedback.scales
   const itemValues = new Map(result.itemScores.map(item => [item.itemCode, item.score]))
   const rowFlags = result.quality.flags
   return result.scores.map(score => {
-    const feedback = draft.report.labels[score.key]
+    const feedback = labels[unit.tool]?.[score.key]
     if (!feedback || !score.answeredItems.every(id => itemValues.has(id))) return missing()
     const n = score.answeredItems.length
     const k = score.value
-    const { lowMax, highMin } = draft.report.anchors
+    const { lowMax, highMin } = text.feedback.cutpointsAreResponseAnchorsOnly
     return {
       ...descriptor(unit, score.key, feedback.label, k, {
         unit: '1-5', sourceHash: sourceResultHash, numerator: n ? score.answeredItems.reduce((sum, id) => sum + itemValues.get(id)!, 0) : null,
         plannedN: score.expectedItems.length, validN: n,
-        exclusions: rowFlags, applicability: draft.report.window, calculationVersion: draft.parameter.scoringVersion,
+        exclusions: rowFlags, applicability: context.window, calculationVersion: frozen.definition.scoring.scoringVersion,
       }),
       qualityStatus: k === null ? 'NOT_ESTIMABLE' as const : n < score.expectedItems.length ? 'PARTIAL' as const : 'OK' as const,
       feedback: k === null ? feedback.unavailable : k <= lowMax ? feedback.lowAnchor : k >= highMin ? feedback.highAnchor : feedback.middleAnchor,
@@ -87,7 +90,7 @@ function cognitiveDenominators(unit: DevelopmentReportUnit, fact: CompositeCogni
   return {}
 }
 
-function taskSummary(tool: string, fact: CompositeCognitiveUnitFactV1) {
+function taskSummary(tool: string, fact: CompositeCognitiveUnitFactV1, text: DevelopmentReportEdition['text']) {
   const notes = text.feedback.taskTexts
   const template = notes[tool as keyof typeof notes]
   if (!template || fact.quality.state === 'invalid' || tool === 'G05') return []
@@ -134,19 +137,12 @@ function instrumentVersion(slot: CompositePublicationSlotV1) {
 export async function developmentReportFromFinal(tx: Tx, entry: LoadedCompositeFinalFacts) {
   const { meta, facts } = entry
   const plan = await loadCompositePublicationPlan(meta.publicationHash, publicTemplatesForDatabase(tx))
-  const declaration = plan.studentDevelopment
-  if (!declaration || !plan.studentDevelopmentReport
-    || canonicalHash(plan.studentDevelopmentReport) !== canonicalHash(developmentReportIdentity)
-    || plan.compositeId !== meta.compositeId || plan.slotSetHash !== meta.slotSetHash
-    || declaration.declarationHash !== studentDevelopmentManifestHash) return missing()
-
-  const { declarationHash: _hash, ...rawSelection } = declaration
-  const scope = studentDevelopmentSelection.parse(rawSelection)
-  const selected = selectStudentDevelopmentPlan(scope)
-  if (selected.plan.maturity !== 'DRAFT_PILOT' || selected.slots.length !== plan.slots.length
+  const { scope, slots, report } = developmentReportSelection(plan)
+  const { text } = report
+  if (plan.compositeId !== meta.compositeId || plan.slotSetHash !== meta.slotSetHash
     || facts.executedSlotKeys.some(key => !plan.slots.some(slot => slot.slotKey === key))) return missing()
   const scaleResults = (await hydrateCompositeScaleUnitsBatch([entry], { db: tx })).get(compositeFinalKeyString(meta))
-  const units = selected.slots.map((slot, index): DevelopmentReportUnit => {
+  const units = slots.map((slot, index): DevelopmentReportUnit => {
     const frozen = plan.slots[index]
     if (!frozen || frozen.unitType !== slot.family || frozen.slotKey !== slot.slotKey) return missing()
     const fact = facts.units[slot.slotKey]
@@ -166,13 +162,13 @@ export async function developmentReportFromFinal(tx: Tx, entry: LoadedCompositeF
       const quality: DevelopmentReportQuality = scale.result.quality.status === 'invalid' ? 'NOT_ESTIMABLE'
         : scale.result.quality.status === 'limited' ? 'PARTIAL' : 'OK'
       const unit = { ...base, quality, summary: [], metrics: [] }
-      return { ...unit, metrics: scaleMetrics(unit, scale, fact.sourceResultHash, scope) }
+      return { ...unit, metrics: scaleMetrics(unit, scale, fact.sourceResultHash, frozen, text) }
     }
     if (fact.unitType === 'COGNITIVE' && frozen.unitType === 'COGNITIVE') {
       const pending = fact.quality.flags.pendingReview === true
       const quality: DevelopmentReportQuality = pending ? 'PENDING_REVIEW'
         : fact.quality.state === 'invalid' ? 'NOT_ESTIMABLE' : fact.quality.state === 'limited' ? 'PARTIAL' : 'OK'
-      const unit = { ...base, quality, metrics: [], summary: taskSummary(slot.logicalTool, fact) }
+      const unit = { ...base, quality, metrics: [], summary: taskSummary(slot.logicalTool, fact, text) }
       if (fact.quality.flags.ceiling === true) unit.summary.push('本题本不能进一步区分更高表现')
       if (pending) unit.summary.push(text.pendingReview)
       return { ...unit, metrics: cognitiveMetrics(unit, frozen, fact) }
@@ -180,7 +176,7 @@ export async function developmentReportFromFinal(tx: Tx, entry: LoadedCompositeF
     // Form records and SJT trajectories do not enter score or narrative projections.
     return { ...base, quality: 'OK', summary: [], metrics: [] }
   })
-  return { scope, title: plan.title, date: facts.completedAt, units } satisfies DevelopmentReportSource
+  return { scope, report, title: plan.title, date: facts.completedAt, units } satisfies DevelopmentReportSource
 }
 
 export async function readDevelopmentFinal(tx: Tx, binding: {
