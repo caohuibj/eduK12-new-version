@@ -42,7 +42,7 @@ export function verifyPracticeVersion(manifest:AttemptManifest,terms:unknown,act
   const plan=z.object({wavePlan:z.record(z.string(),z.unknown())}).safeParse(terms)
   const wavePlan=plan.data?.wavePlan
   if (!wavePlan || 'sha256:'+canonicalHash(wavePlan)!==manifest.wavePlanRef ||
-      (Object.hasOwn(wavePlan,'practiceHash') ? wavePlan.practiceHash : originalPractices[manifest.bankHash])!==actual)
+      (Object.prototype.hasOwnProperty.call(wavePlan,'practiceHash') ? wavePlan.practiceHash : originalPractices[manifest.bankHash])!==actual)
     throw new StudyCommandError(409,'PRACTICE_VERSION_CONFLICT','练习版本与原发布清单不一致')
 }
 
