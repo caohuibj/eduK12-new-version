@@ -47,6 +47,21 @@ export interface CognitiveResearchCaptureDeclaration {
 }
 
 const SCORING_DECLARATIONS: Record<string, CognitiveScoringContractDeclaration> = {
+  stu_matrix_hc: {
+    testType: 'stu_matrix_hc', clientObservedFacts: ['确认的选项、跳过及失焦'],
+    runtimeReconstructableFacts: ['冻结题本、同案前次计划、正式题序和设计复杂度'],
+    serverDerivedFacts: ['整体和各设计复杂度正确数、有效分母、呈现数、合格正确率'],
+  },
+  stu_logic_hc: {
+    testType: 'stu_logic_hc', clientObservedFacts: ['确认的选项、跳过及失焦'],
+    runtimeReconstructableFacts: ['冻结题本、同案前次计划、正式题序和设计复杂度'],
+    serverDerivedFacts: ['整体和各设计复杂度正确数、有效分母、呈现数、合格正确率'],
+  },
+  stu_rotation_hc: {
+    testType: 'stu_rotation_hc', clientObservedFacts: ['确认的选项、跳过及失焦'],
+    runtimeReconstructableFacts: ['冻结题本、同案前次计划、正式题序和设计复杂度'],
+    serverDerivedFacts: ['整体和各设计复杂度正确数、有效分母、呈现数、合格正确率'],
+  },
   stu_challenge_choice: {
     testType: 'stu_challenge_choice', clientObservedFacts: ['确认的算式选择、实际较难档选择、跳过和中断'],
     runtimeReconstructableFacts: ['校准及正式题号、奖励比、左右位置'], serverDerivedFacts: ['各档校准正确率、实际选择率和执行正确率'],
@@ -611,6 +626,18 @@ const COMMON_CURRENT_CAPTURE = [
 ]
 
 const RESEARCH_CAPTURE_DECLARATIONS: Record<string, CognitiveResearchCaptureDeclaration> = {
+  stu_matrix_hc: {
+    testType: 'stu_matrix_hc', currentlyAvailableFacts: ['冻结题本、正式题选项与遗漏原因、任务时限'],
+    futureCaptureFacts: ['经独立批准的实际输入方式（input modality）与设备可区分性'],
+  },
+  stu_logic_hc: {
+    testType: 'stu_logic_hc', currentlyAvailableFacts: ['冻结题本、正式题选项与遗漏原因、任务时限'],
+    futureCaptureFacts: ['经独立批准的实际输入方式（input modality）与设备可区分性'],
+  },
+  stu_rotation_hc: {
+    testType: 'stu_rotation_hc', currentlyAvailableFacts: ['冻结题本、正式题选项与遗漏原因、任务时限'],
+    futureCaptureFacts: ['经独立批准的实际输入方式（input modality）与设备可区分性'],
+  },
   stu_challenge_choice: {
     testType: 'stu_challenge_choice', currentlyAvailableFacts: ['精确题本与冻结种子', '校准与执行选项、选择区组、结束原因'],
     futureCaptureFacts: ['独立批准试测中的设备及实际输入方式（input modality）'],

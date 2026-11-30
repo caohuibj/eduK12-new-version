@@ -41,6 +41,7 @@ type PreviewMaterial =
       configurations: Array<{ form: 'A' | 'B'; configVersion: string }> }
 
 interface Preview {
+  visits?: Array<{ visit: number; slotKeys: string[]; plannedSec: number; ceilingSec: number }>
   slots: Array<{ slotKey: string; logicalTool: string; family: string; requiredForReport: boolean;
     material?: PreviewMaterial }>
 }
@@ -115,10 +116,17 @@ export default function StudentDevelopmentPlans() {
             {plan.roles.map(value => <option key={value} value={value}>{roleNames[value]}</option>)}
           </select></label>
           <ProductButton disabled={busy} onClick={() => void loadPreview()}>查看本角色的测评环节</ProductButton>
+          {preview?.visits && <ul aria-label="分次施测安排">
+            {preview.visits.map(visit => <li key={visit.visit}>
+              第 {visit.visit} 次 · 环节预算 {visit.plannedSec / 60} 分钟 · 安排上限 {visit.ceilingSec / 60} 分钟
+            </li>)}
+          </ul>}
           {preview && <table aria-label="本角色测评环节">
             <thead><tr><th scope="col">工具编号</th><th scope="col">类别</th><th scope="col">报告要求</th><th scope="col">已准备的材料</th></tr></thead>
             <tbody>{preview.slots.map(slot => <tr key={slot.slotKey}>
-              <td>{slot.logicalTool}</td><td>{familyNames[slot.family]}</td><td>{slot.requiredForReport ? '必需' : '可选'}</td>
+              <td>{slot.logicalTool}
+                {preview.visits?.map(visit => visit.slotKeys.includes(slot.slotKey) && <span key={visit.visit}> · 第 {visit.visit} 次</span>)}
+              </td><td>{familyNames[slot.family]}</td><td>{slot.requiredForReport ? '必需' : '可选'}</td>
               <td>{slot.material?.releaseState === 'DRAFT_PILOT' ? <>
                 <span>{slot.material.identity.testType} · DRAFT / PILOT</span><br />
                 <span>引擎 {slot.material.identity.engineVersion} · 计分 {slot.material.identity.scoringVersion} · 报告 {slot.material.identity.reportVersion}</span>

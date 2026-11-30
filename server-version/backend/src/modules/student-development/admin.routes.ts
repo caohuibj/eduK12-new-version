@@ -1,3 +1,6 @@
+import { reasoningConfig } from './reasoning/binding'
+import { reasoningConfigVersion, reasoningIdentities, reasoningReportVersion, reasoningVersion, type ReasoningPhase } from './reasoning/identity'
+import { frozenReasoningVisits } from './reasoning/schedule'
 import { learningConfig } from './learning/binding'
 import { learningConfigVersion, learningIdentities, learningReportVersion, learningVersion } from './learning/identity'
 import { canonicalHash } from '../assessment-runtime/canonical'
@@ -29,7 +32,9 @@ studentDevelopmentAdminRouter.get('/preview', (req, res, next) => {
   if (!selection.success) return error(res, '请选择完整的方案版本、年段、学科和施测角色', -1, 400)
   try {
     const { plan, slots } = selectStudentDevelopmentPlan(selection.data)
+    const visits = frozenReasoningVisits(plan.planKey, slots)
     return success(res, {
+      ...(visits ? { visits } : {}),
       selection: selection.data, maturity: plan.maturity, purpose: plan.purpose,
       blockers: plan.blocked ?? ['PILOT_ONLY'],
       slots: slots.map(({ slotKey, logicalTool, family, phase, requiredForReport }) => {
@@ -41,6 +46,18 @@ studentDevelopmentAdminRouter.get('/preview', (req, res, next) => {
         if (family === 'FORM_SECTION') {
           const { identity, releaseState, fields } = studentDevelopmentFormDraft(logicalTool, selection.data)
           return { ...base, material: { identity, releaseState, itemCount: fields.length } }
+        }
+        if (family === 'COGNITIVE' && Object.prototype.hasOwnProperty.call(reasoningIdentities, logicalTool)) {
+          const { testType } = reasoningIdentities[logicalTool as keyof typeof reasoningIdentities]
+          const frozenPhase: ReasoningPhase = phase === 'screen' ? 'G_A' : 'G_B'
+          const versions = { engineVersion: reasoningVersion, scoringVersion: reasoningVersion, reportVersion: reasoningReportVersion }
+          return { ...base, material: {
+            identity: { testType, ...versions }, releaseState: 'DRAFT_PILOT',
+            configurations: (['A', 'B'] as const).map(form => {
+              const config = reasoningConfig(selection.data.band, form, frozenPhase)
+              return { form, configVersion: reasoningConfigVersion(config), digest: canonicalHash(config) }
+            }),
+          } }
         }
         if (family === 'COGNITIVE' && Object.prototype.hasOwnProperty.call(learningIdentities, logicalTool)) {
           const task = logicalTool as keyof typeof learningIdentities
