@@ -13,6 +13,7 @@ import { readTeacherDelivery, saveTeacherNavigation } from './attempt-delivery'
 import { loadPublicationCatalog } from './study-publication'
 import { readTeacherAttemptStatus } from './attempt-status'
 import { lessonId, readDevelopmentSchedule } from './development-appointment'
+import { assignedEvidenceCommand, listEvidenceAssignments } from './assigned-evidence'
 import { selfObservationCommand } from './self-observation-service'
 import { startTeacherAttempt } from './attempt-start'
 import { withdrawTeacherParticipant } from './withdrawal'
@@ -196,9 +197,16 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
     }
   }
   teacherStudyRouter.get('/attempts/:attemptId/modules/C-PRACTICE/self-observation',publicSurveyFeatureGuard,observation('form'))
-  teacherStudyRouter.post('/attempts/:attemptId/evidence-artifacts',publicSurveyFeatureGuard,observation('create'))
-  teacherStudyRouter.get('/evidence-artifacts/:artifactId',publicSurveyFeatureGuard,observation('read'))
-  teacherStudyRouter.post('/evidence-artifacts/:artifactId/seal',publicSurveyFeatureGuard,observation('seal'))
+  // Once a participant credential is presented, the request stays in that realm even if a staff cookie is also present.
+  const participantEvidence:RequestHandler = (req,_res,next)=>{
+    if (req.get('Authorization') !== undefined || req.get('X-Survey-Research-Code') !== undefined) next()
+    else next('route')
+  }
+  const createEvidencePath='/attempts/:attemptId/evidence-artifacts'
+  const evidencePath='/evidence-artifacts/:artifactId'
+  teacherStudyRouter.post(createEvidencePath,participantEvidence,publicSurveyFeatureGuard,observation('create'))
+  teacherStudyRouter.get(evidencePath,participantEvidence,publicSurveyFeatureGuard,observation('read'))
+  teacherStudyRouter.post(evidencePath+'/seal',participantEvidence,publicSurveyFeatureGuard,observation('seal'))
   const navigation=(operation:'practice'|'checkpoint'):RequestHandler=>async(req,res,next)=>{
     try {
       const result=await saveTeacherNavigation(prisma,{attemptId:z.uuid().parse(req.params.attemptId).toLowerCase(),
@@ -218,6 +226,35 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
     } catch (error) { commandError(error,res,next) }
   })
   teacherStudyRouter.use(authenticateSurvey)
+  function staffPrincipal(req:Request) {
+    if (req.get('Authorization') !== undefined || req.get('X-Survey-Research-Code') !== undefined) {
+      throw new StudyCommandError(403,'SCOPE_DENIED','当前身份不能访问此任务')
+    }
+    return {userId:req.user!.userId,projectId:req.get('X-Survey-Project-Id')}
+  }
+  teacherStudyRouter.get('/evidence-assignments',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result=await listEvidenceAssignments(prisma,staffPrincipal(req),req.query.cursor,deliveryProvider)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
+  })
+  function assignedEvidence(operation:'form'|'create'|'read'|'seal'):RequestHandler {
+    return async(req,res,next)=>{
+      try {
+        const account=staffPrincipal(req)
+        const id=(name:string)=>z.uuid().parse(req.params[name]).toLowerCase()
+        const action=operation==='form'?{operation,assignmentId:id('assignmentId')}:
+          operation==='create'?{operation,attemptId:id('attemptId')}:{operation,artifactId:id('artifactId')}
+        const result=await assignedEvidenceCommand(prisma,account,
+          action,req.body,deliveryProvider,req.get('Idempotency-Key'),operation==='create'||operation==='seal'?ifMatch(req.get('If-Match')):undefined)
+        res.status(operation==='create'?201:200).json({...result,requestId:res.locals.teacherRequestId})
+      } catch(error) {commandError(error,res,next)}
+    }
+  }
+  teacherStudyRouter.get('/evidence-assignments/:assignmentId',publicSurveyFeatureGuard,assignedEvidence('form'))
+  teacherStudyRouter.post(createEvidencePath,publicSurveyFeatureGuard,assignedEvidence('create'))
+  teacherStudyRouter.get(evidencePath,publicSurveyFeatureGuard,assignedEvidence('read'))
+  teacherStudyRouter.post(evidencePath+'/seal',publicSurveyFeatureGuard,assignedEvidence('seal'))
   teacherStudyRouter.get('/attempts/:attemptId',async(req,res,next)=>{
     try {
       const result=await readTeacherAttemptStatus(prisma,z.uuid().parse(req.params.attemptId).toLowerCase(),{coordinatorId:req.user!.userId})

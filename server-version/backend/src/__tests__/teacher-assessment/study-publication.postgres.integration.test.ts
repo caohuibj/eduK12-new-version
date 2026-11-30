@@ -947,6 +947,106 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     } finally {release=undefined}
   },90000)
 
+  async function staffAuthor() {
+    const user=await db.user.create({data:{username:'synthetic-author-'+randomUUID(),accountDomain:'SURVEY',passwordHash:'synthetic-only'}})
+    const login='r'+randomUUID().replace(/-/g,'').slice(0,18)
+    await db.surveyAccount.create({data:{userId:user.id,loginName:login,normalizedLogin:login}})
+    await db.surveyResearcherGrant.create({data:{userId:user.id,status:'ACTIVE',grantedBy:ownerId}})
+    await db.surveyMfaCredential.create({data:{userId:user.id,enabled:true,secretCipher:'synthetic-only'}})
+    const token=generateToken({userId:user.id,username:user.username,role:user.role,accountDomain:'SURVEY',tokenVersion:user.tokenVersion,mfaVerifiedAt:Math.floor(Date.now()/1000)})
+    return {id:user.id,headers:{Cookie:'huisurvey_research_session='+token+'; huisurvey_research_csrf='+csrf}}
+  }
+
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT || !fixtureOwner).each(['A','C'] as const)(
+    'binds external evidence authors to their own assigned work in scenario %s',async scenario=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,scenario),delivery:loadPracticeCatalog(root,scenario)}
+      const host=scenario==='A',modules=host?['A-INTERVIEW','A-MICROTEACH']:['C-PRACTICE']
+      const date=(days:number)=>new Date(Date.now()-days*86400000).toISOString()
+      if (!host) await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[{...schedule,plannedStart:date(22),plannedEnd:date(21),actualStart:date(22),actualEnd:date(21)}]}})
+      const {path,studyId}=await activeTeacherStudy({...draft,scenario,selectedModules:[...new Set([...release.publication.required,...modules])]})
+      const person=await enrollVisit(path,host?null:'east'),other=await enrollVisit(path,host?null:'east')
+      const begin=(actor:typeof person)=>post('/enrollments/'+actor.id+'/attempts',{wave:host?'SINGLE':'T2',resume:true},randomUUID(),actor.headers)
+      const visit=await begin(person),wrong=await begin(other)
+      expect(visit.status).toBe(200)
+      const attemptId=visit.data.attemptId, endpoint='/attempts/'+attemptId+'/evidence-artifacts'
+      const author=await staffAuthor(),peer=await staffAuthor()
+      const get=async(url:string,headers:Record<string,string>)=>{
+        const result=await fetch(origin+url,{headers})
+        return {status:result.status,...await result.json()}
+      }
+      for (const itemId of host?['A-I01','A-T01']:['C-PRACTICE-OBSERVER']) {
+        const material=release.delivery.humanMaterials!.find(m=>m.itemId===itemId)!
+        const unit=randomUUID()
+        const assignment={id:randomUUID(),teacherAttemptId:attemptId,actorUserId:author.id,itemId,sourceType:material.sourceType,
+          observationUnitId:unit,seat:host?'HOST':'FIRST_OBSERVER',contentHash:material.contentHash,
+          authorityRef:'synthetic independent assignment',validFrom:date(1),validUntil:date(-1)}
+        await expect(runtime.teacherEvidenceAuthorAssignment.create({data:assignment})).rejects.toThrow()
+        await db.teacherEvidenceAuthorAssignment.create({data:assignment})
+        const inbox=await get('/evidence-assignments',author.headers)
+        expect(inbox.data).toEqual({items:[{assignmentId:assignment.id,itemId,sourceType:material.sourceType}],nextCursor:null})
+        expect((await get('/evidence-assignments',peer.headers)).data.items).toEqual([])
+        const form='/evidence-assignments/'+assignment.id
+        expect((await get(form,{Cookie:cookie})).status).toBe(403)
+        expect((await get(form,peer.headers)).status).toBe(403)
+        expect((await get(form,{...author.headers,Authorization:person.headers.Authorization})).status).toBe(403)
+        expect((await get(form,{...author.headers,'X-Survey-Project-Id':randomUUID()})).status).toBe(403)
+        const screen=await get(form,author.headers)
+        expect(screen.status,screen.error?.code).toBe(200)
+        expect(screen.data).toMatchObject({attemptId,assignmentId:assignment.id,itemId,observationUnitId:unit,observation:null})
+        expect(Object.keys(screen.data)).not.toContain('participantPseudonym')
+        if (host) expect(Object.keys(screen.data.material)).not.toContain('rubric')
+        const fields=host ? screen.data.material.fields.map((fieldId:string)=>({fieldId,text:'Synthetic host record'})) :
+          [{fieldId:'lessonPseudonym',text:'Synthetic lesson'},{fieldId:'context',text:'Synthetic classroom'},
+            ...screen.data.dimensions.map((d:{fields:{opportunityStatus:string}})=>({fieldId:d.fields.opportunityStatus,text:'NOT_OBSERVABLE'}))]
+        const body={itemId,sourceType:material.sourceType,observationUnitId:unit,observedAt:date(1),durationMinutes:15,expectedRevision:0,fields}
+        expect((await post(endpoint,body,randomUUID(),person.headers)).status).toBe(403)
+        expect((await post('/attempts/'+wrong.data.attemptId+'/evidence-artifacts',body,randomUUID(),author.headers)).status).toBe(403)
+        expect((await post(endpoint,{...body,observationUnitId:randomUUID()},randomUUID(),author.headers)).status).toBe(403)
+        expect((await post(endpoint,{...body,fields:[{fieldId:'private-extra',text:'synthetic'}]},randomUUID(),author.headers)).status).toBe(422)
+        const key=randomUUID()
+        const [first,retry]=await Promise.all([post(endpoint,body,key,author.headers),post(endpoint,body,key,author.headers)])
+        expect(first.status,first.error?.code).toBe(201)
+        expect(first.data).toEqual(retry.data)
+        const record='/evidence-artifacts/'+first.data.artifactId
+        expect((await get(record,person.headers)).status).toBe(403)
+        expect((await get(record,{Cookie:cookie})).status).toBe(403)
+        if (!host) {
+          const otherSeat={...assignment,id:randomUUID(),seat:'SECOND_OBSERVER',actorUserId:peer.id}
+          await expect(db.teacherEvidenceAuthorAssignment.create({data:{...otherSeat,actorUserId:author.id}})).rejects.toThrow()
+          await db.teacherEvidenceAuthorAssignment.create({data:otherSeat})
+          expect((await get('/evidence-assignments/'+otherSeat.id,peer.headers)).data.observation).toBeNull()
+          expect((await get(record,peer.headers)).status).toBe(403)
+          const second=await post(endpoint,{...body,fields:fields.map((f:{fieldId:string;text:string})=>f.fieldId==='context'?{...f,text:'Different synthetic observation'}:f)},randomUUID(),peer.headers)
+          expect(second.status).toBe(201)
+          expect(second.data.artifactId).not.toBe(first.data.artifactId)
+          expect((await get('/evidence-artifacts/'+second.data.artifactId,author.headers)).status).toBe(403)
+        }
+        const ending={expectedRevision:1,faithfulAndDeidentified:true}
+        expect((await post(record+'/seal',ending,randomUUID(),peer.headers)).status).toBe(403)
+        const sealed=await post(record+'/seal',ending,randomUUID(),author.headers)
+        expect(sealed.data).toMatchObject({revision:2,state:'SEALED',sourceHash:first.data.sourceHash})
+        expect((await get(record,author.headers)).data).toEqual(sealed.data)
+        const stored=await db.teacherEvidenceArtifact.findUniqueOrThrow({where:{id:first.data.artifactId}})
+        expect(stored.authorAssignmentId).toBe(assignment.id)
+        expect(stored.payloadCipher).not.toContain('Synthetic')
+        expect(await db.teacherStudyCommand.count({where:{evidenceArtifactId:stored.id}})).toBe(2)
+        await db.teacherEvidenceAuthorAssignment.update({where:{id:assignment.id},data:{revokedAt:new Date()}})
+        expect((await get(record,author.headers)).status).toBe(403)
+        expect((await post(endpoint,body,key,author.headers)).status).toBe(403)
+        expect((await get(form,author.headers)).status).toBe(403)
+        expect((await get('/evidence-assignments',author.headers)).data.items).toEqual([])
+      }
+      expect(await db.teacherModuleReceipt.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+      const deleted=await post('/enrollments/'+person.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:1},randomUUID(),person.headers)
+      expect(deleted.status,deleted.error?.code).toBe(202)
+      expect(await db.teacherEvidenceAuthorAssignment.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+      expect(await db.teacherEvidenceArtifact.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+      expect(await db.teacherStudyCommand.count({where:{studyId,actorId:{in:[author.id,peer.id]}}})).toBe(0)
+    } finally { release=undefined }
+  },90000)
+
   it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('creates updates and seals only the participant’s own C self observation',async()=>{
     const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
     try {
@@ -1005,7 +1105,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       const instant='2026-01-01T00:00:00.123456Z'
       const observed='2026-01-01T08:00:00.1234559+08:00'
       const precision=await post(endpoint,{...full,observationUnitId:randomUUID(),observedAt:observed,expectedRevision:0},randomUUID(),actor.headers)
-      const {sealTeacherObservation}=await import('../../modules/teacher-assessment/self-observation-service')
+      const {sealTeacherObservation}=await import('../../modules/teacher-assessment/evidence-record')
       await expect(runtime.$transaction(tx=>sealTeacherObservation(tx,precision.data.artifactId,1,observed,'2026-01-01T00:00:00.123455Z'))).rejects.toMatchObject({code:'INVALID_INPUT'})
       await runtime.$transaction(tx=>sealTeacherObservation(tx,precision.data.artifactId,1,observed,instant))
       const [auditClock]=await db.$queryRaw<{at:string}[]>`SELECT to_char(sealed_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS at

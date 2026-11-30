@@ -3034,6 +3034,7 @@ model CampusMfaResetRequest {
 //// Survey researcher realm — handwritten SQL migrations own FKs and checks.
 //// Kept separate from existing legacy/campus account identities.
 model SurveyAccount {
+  evidenceAssignments TeacherEvidenceAuthorAssignment[]
   userId          String   @id @map("user_id")
   loginName       String   @map("login_name")
   normalizedLogin String   @unique @map("normalized_login")
@@ -3276,6 +3277,7 @@ model TeacherAttempt {
   moduleReceipts  TeacherModuleReceipt[]
   reportJob       TeacherReportJob?
   evidenceArtifacts TeacherEvidenceArtifact[]
+  evidenceAssignments TeacherEvidenceAuthorAssignment[]
   sessionKey      String @default("CORE") @map("session_key")
   coreAttemptId   String? @map("core_attempt_id") @db.Uuid
   t1NativeId      String? @map("t1_native_id")
@@ -3288,6 +3290,27 @@ model TeacherAttempt {
   @@map("teacher_attempts")
 }
 
+model TeacherEvidenceAuthorAssignment {
+  id                String @id @db.Uuid
+  teacherAttemptId  String @map("teacher_attempt_id") @db.Uuid
+  actorUserId       String @map("actor_user_id")
+  itemId            String @map("item_id")
+  sourceType        String @map("source_type")
+  observationUnitId String @map("observation_unit_id") @db.Uuid
+  seat              String
+  contentHash       String @map("content_hash")
+  authorityRef      String @map("authority_ref")
+  validFrom         DateTime @map("valid_from") @db.Timestamptz(6)
+  validUntil        DateTime @map("valid_until") @db.Timestamptz(6)
+  revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(6)
+  attempt           TeacherAttempt @relation(fields:[teacherAttemptId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  account           SurveyAccount @relation(fields:[actorUserId],references:[userId],onDelete:Restrict,onUpdate:Restrict)
+  artifacts         TeacherEvidenceArtifact[]
+  @@unique([teacherAttemptId,itemId,observationUnitId,actorUserId],map:"teacher_evidence_assignment_author")
+  @@index([actorUserId,id],map:"teacher_evidence_assignment_inbox")
+  @@map("teacher_evidence_author_assignments")
+}
+
 model TeacherEvidenceArtifact {
   id                String @id @db.Uuid
   teacherAttemptId  String @map("teacher_attempt_id") @db.Uuid
@@ -3298,6 +3321,9 @@ model TeacherEvidenceArtifact {
   contentHash       String @map("content_hash")
   sourceHash        String @map("source_hash")
   payloadCipher     String @map("payload_cipher")
+  authorAssignmentId String? @map("author_assignment_id") @db.Uuid
+  authorAssignment  TeacherEvidenceAuthorAssignment? @relation(fields:[authorAssignmentId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  commandReceipts   TeacherStudyCommand[]
   revision          Int
   state             String
   sealedAt          DateTime? @map("sealed_at") @db.Timestamptz(6)
@@ -3420,6 +3446,9 @@ model TeacherManifest {
 }
 
 model TeacherStudyCommand {
+  evidenceArtifactId String? @map("evidence_artifact_id") @db.Uuid
+  evidenceArtifact   TeacherEvidenceArtifact? @relation(fields:[evidenceArtifactId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  @@index([evidenceArtifactId],map:"teacher_command_evidence_ref")
   id                String @id @db.Uuid
   actorId           String @map("actor_id")
   idempotencyKey    String @map("idempotency_key") @db.Uuid

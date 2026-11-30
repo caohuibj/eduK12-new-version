@@ -193,3 +193,13 @@ B 的首个模块按冻结顺序投放六个课堂案例。每次投放只含本
 - 当前删除结果限于此版本已经接入的在线数据。后续原生答卷、人工证据、报告、行动计划和可重算聚合接入时，须同时扩展撤回处理与验收。开发包规定备份最长 30 天自然淘汰，已下载副本由负责人按流程处理。
 
 迁移 `20261130133500_teacher_withdrawals` 新增撤回密钥与回执表。已执行的参与者删除应在应用回退后继续生效。有撤回记录时，只能回退到仍核对撤回凭证的版本，或先关闭教师采集。
+
+## PR3 人工作品的主持与观察记录
+
+合成 DEMO 使用冻结题库中的人工附件。A 的面试和微格教学由获分配的主持人记录；C 的 T2、T3 核心访次支持本人自评，以及两位观察者对同一课堂单元的独立记录。核心在线提交和人工记录分别封存。
+
+独立授权来源向 `teacher_evidence_author_assignments` 提供 Survey 工作人员账户、父访次、题号、来源、观察单元 UUID、席位、授权依据及起止时间。内容摘要取该访次冻结题库中 `loadTeacherBank(...).humanMaterials` 对应材料的 `contentHash`。面试和微格使用 `HOST`；同一独立观察单元使用 `FIRST_OBSERVER`、`SECOND_OBSERVER` 两个席位，并分配给不同账户。应用运行角色对这张表只有读取权。发放方负责核对工作人员与受测者的实际身份关系；Survey 参与者凭据与工作人员登录身份分开存储。
+
+工作人员以自己的 Survey MFA 会话通过 `GET /api/teacher-assessments/v1/evidence-assignments` 领取可见清单，通过 `GET /evidence-assignments/{assignmentId}` 打开原题材料和自己的记录。后续路径均使用同一版本化命名空间。创建或更新草稿使用 `POST /attempts/{attemptId}/evidence-artifacts`，读取使用 `GET /evidence-artifacts/{artifactId}`，确认忠实且已去标识后使用 `POST /evidence-artifacts/{artifactId}/seal`。个人作答凭据只进入本人自评流程。授权撤销或到期后，读取、写入和重放均重新检查权限；删除可识别资料会一并删除作者分配、加密记录及相应幂等回执。
+
+导师记录需要独立的教练授权。当前主持和独立观察授权只覆盖本表列明的题目与场次。研究者、教练报告和行动计划的披露分别遵循对应同意。

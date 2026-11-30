@@ -23,6 +23,13 @@ const invalid = (message: string): never => { throw new StudyCommandError(422,'I
 
 // The v1 envelope carries a flat array. Qualifying field IDs with the frozen dimension
 // keeps each opportunity and its proposed anchor together while preserving the exact authored text.
+export function observationFormFields<T extends {dimensionId:string}>(rubric:T[]) {
+  return {contextFields:['lessonPseudonym','context'],dimensions:rubric.map(d=>({...d,fields:{
+    opportunityStatus:d.dimensionId+'.opportunityStatus',evidenceText:d.dimensionId+'.evidenceText',
+    proposedAnchor:d.dimensionId+'.proposedAnchor',nextStep:d.dimensionId+'.nextStep',
+  }}))}
+}
+
 export function validateObservationFields(payload: ObservationPayload, dimensionIds: string[], seal: boolean) {
   const allowed = new Set(['context', 'lessonPseudonym',
     ...dimensionIds.flatMap(id => dimensionFields.map(key => id + '.' + key))])
