@@ -20,6 +20,7 @@ import { anonymousStudyRouter, publicAnonymousStudyRouter } from './modules/anon
 import { surveyOriginGuard, platformSurveyOriginGuard } from './modules/survey/originGuard'
 import { validateSurveyStartupConfig } from './modules/survey/startup.config'
 import { surveyAuthRouter } from './modules/survey/auth.routes'
+import { teacherApiPath, teacherRequest, teacherStudyRouter } from './modules/teacher-assessment/study.routes'
 import { surveyProjectsRouter } from './modules/survey/projects.routes'
 import { surveyReportDraftsRouter } from './modules/survey/report-drafts.routes'
 import { surveyToolLibraryRouter } from './modules/survey/tool-library.routes'
@@ -186,6 +187,7 @@ app.use(helmet({
 }))
 app.use(cors({ origin: config.corsOrigin, credentials: true }))
 app.post('/api/security/csp-report', createRedisRateLimiter({ name: 'csp_report', limit: 600, windowSeconds: 900 }), express.json({ type: 'application/csp-report', limit: '8kb' }), recordCspReport)
+app.use(teacherApiPath, teacherRequest)
 const jsonBodyParser = express.json({ limit: '2mb' })
 const urlencodedBodyParser = express.urlencoded({ extended: true, limit: '1mb' })
 app.use((req, res, next) => {
@@ -327,6 +329,7 @@ const surveyFeatureGuard: express.RequestHandler = (_req,res,next) => {
   next()
 }
 validateSurveyStartupConfig()
+app.use(teacherApiPath, surveyFeatureGuard, teacherStudyRouter)
 app.use('/api/survey', surveyFeatureGuard, surveyOriginGuard)
 app.use('/api/survey/reference-governance',surveyFormalReferenceRouter)
 app.use('/api/survey/scale-library-governance',surveyScaleLibraryGovernanceRouter)

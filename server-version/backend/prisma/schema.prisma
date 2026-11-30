@@ -9,6 +9,7 @@ datasource db {
 }
 
 model User {
+  teacherStudies TeacherStudy[]
   surveyToolPolicies SurveyToolPolicy[] @relation("SurveyPolicyReviewer")
   surveySystemExportsReceived SurveySystemExportGrant[] @relation("SurveyExportSubject")
   surveySystemExportsIssued SurveySystemExportGrant[] @relation("SurveyExportIssuer")
@@ -191,6 +192,7 @@ model AdminAuthorizationAudit {
 }
 
 model Organization {
+  teacherProjectScopes TeacherProjectScope[]
   homeroomDeliveryEnabled Boolean @default(true) @map("homeroom_delivery_enabled")
   productDomain String @default("LEGACY") @map("product_domain")
   id              String    @id
@@ -3082,6 +3084,7 @@ model SurveyMfaRecoveryCode {
   @@map("survey_mfa_recovery_codes")
 }
 model SurveyProject {
+  teacherScope TeacherProjectScope?
   longitudinalPlan Json? @map("longitudinal_plan")
   systemExportGrants SurveySystemExportGrant[]
   administratorDataAudits SurveyAdminDataAudit[]
@@ -3111,6 +3114,97 @@ model SurveyProject {
   @@index([ownerUserId, status, updatedAt, id], map: "survey_projects_owner_status_idx")
   @@map("survey_projects")
 }
+
+model TeacherProjectScope {
+  projectId         String @id @map("project_id")
+  organizationId    String @map("organization_id")
+  authorizedOwnerId String @map("authorized_owner_id")
+  canAdminister     Boolean @default(false) @map("can_administer")
+  canPublish        Boolean @default(false) @map("can_publish")
+  audiencePolicyHash String @map("audience_policy_hash")
+  wavePlanRef       String @map("wave_plan_ref")
+  authorityRef      String @map("authority_ref")
+  revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(6)
+  validUntil        DateTime? @map("valid_until") @db.Timestamptz(6)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  project           SurveyProject @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  studies           TeacherStudy[]
+  @@unique([projectId, organizationId])
+  @@map("teacher_project_scopes")
+}
+
+model TeacherStudy {
+  id                String @id @db.Uuid
+  code              String @unique
+  projectId         String @map("project_id")
+  organizationId    String @map("organization_id")
+  ownerId           String @map("owner_id")
+  draft             Json
+  status            String @default("DRAFT")
+  revision          Int @default(1)
+  studyEnabled      Boolean @default(false) @map("study_enabled")
+  allowedEntry      String @default("SURVEY") @map("allowed_entry")
+  reservedManifestId String @unique @map("reserved_manifest_id") @db.Uuid
+  approvalRecordRef String? @map("approval_record_ref")
+  participantContactRef String? @map("participant_contact_ref")
+  capabilitySnapshotHash String? @map("capability_snapshot_hash")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  scope             TeacherProjectScope @relation(fields: [projectId, organizationId], references: [projectId, organizationId], onDelete: Restrict, onUpdate: Restrict)
+  owner             User @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  manifest          TeacherManifest?
+  approvals         TeacherStudyApproval[]
+  commands          TeacherStudyCommand[]
+  @@unique([id, reservedManifestId])
+  @@index([projectId, status])
+  @@map("teacher_studies")
+}
+
+model TeacherStudyApproval {
+  id                String @id @db.Uuid
+  studyId           String @map("study_id") @db.Uuid
+  recordRef         String @map("record_ref")
+  contactRef        String @map("contact_ref")
+  manifestHash      String @map("manifest_hash")
+  revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(6)
+  validUntil        DateTime? @map("valid_until") @db.Timestamptz(6)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  study             TeacherStudy @relation(fields: [studyId], references: [id], onDelete: Restrict)
+  @@unique([studyId, recordRef])
+  @@map("teacher_study_approvals")
+}
+
+model TeacherManifest {
+  id                String @id @db.Uuid
+  studyId           String @unique @map("study_id") @db.Uuid
+  manifestHash      String @map("manifest_hash")
+  payload           Json
+  publicationTerms  Json @map("publication_terms")
+  createdBy         String @map("created_by")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  study             TeacherStudy @relation(fields: [studyId, id], references: [id, reservedManifestId], onDelete: Restrict, onUpdate: Restrict)
+  @@unique([studyId, id])
+  @@map("teacher_manifests")
+}
+
+model TeacherStudyCommand {
+  id                String @id @db.Uuid
+  actorId           String @map("actor_id")
+  idempotencyKey    String @map("idempotency_key") @db.Uuid
+  studyId           String @map("study_id") @db.Uuid
+  requestHash       String @map("request_hash")
+  result            Json
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  study             TeacherStudy @relation(fields: [studyId], references: [id], onDelete: Restrict)
+  @@unique([actorId, idempotencyKey])
+  @@map("teacher_study_commands")
+}
+
 model SurveyEvent {
   id            String   @id
   actorUserId   String?  @map("actor_user_id")

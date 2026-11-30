@@ -44,3 +44,23 @@ B 两个三轮案例使用同一原生 B-DYN 快照。明确选择、无法判�
 - **正式研究。** PR2 接同意、发布、恢复、撤回、C 微课程的持久阶段记录与原生回执，并为成人教师接入核验作答者身份、版本、分配和服务端确认历史的专用适配层；PR3 双评与仲裁；PR4 分受众报告、反馈与分享；PR5 纵向与入口；PR6 运行完整合成闭环。本批未引入数据库迁移。若需回退，可还原本 PR 的教师模块及配套原生运行时改动。
 
 A 文档的普通单选与信心计分条款要求显式“不知道”后跳过信心，而通用 08 文件允许对明确填写信心的二值“不知道”计入配对。A 在线流程可以同时满足两者。对于同时携带 A 的“不知道”和信心值的异常记录，本批返回错误，待冻结合同澄清后再接入外部导入。B 对明确给出的信心允许配对。C 仅对实质选择配对。
+
+## PR2 项目发布
+
+Survey 的项目负责人可以对具有独立组织授权的项目调用以下操作。
+
+| 操作 | 作用 |
+| --- | --- |
+| `POST /api/teacher-assessments/v1/studies` | 创建 DRAFT，返回发布缺项。 |
+| `POST /api/teacher-assessments/v1/studies/{studyId}/validate` | 核对冻结题库、模块和运行版本，返回预览与哈希。 |
+| `POST /api/teacher-assessments/v1/studies/{studyId}/activate` | 在数据库事务内检查发布权限、预览哈希、批准记录和联系入口，保存不可变清单并设为 ACTIVE。 |
+
+沿用 Survey 会话、来源和 CSRF。每次写请求发送 UUID 格式的 `Idempotency-Key`。同一负责人有多个获准项目时，用 `X-Survey-Project-Id` 选择项目。服务器同时核对项目归属、研究者资格、MFA 状态、组织状态和项目操作范围。修改时可用 `If-Match` 提交预期 revision。
+
+服务端从 `TEACHER_ASSESSMENT_DEVKIT_ROOT` 指定的私有目录获取冻结开发包。迁移 `20261130123000_teacher_study_publication` 新增项目授权范围、研究草稿、发布批准、冻结清单及写请求回执。各表初始为空。真实授权及批准引用由组织的行政流程提供。发布接口只接受已登记、与具体项目和清单匹配的批准记录。清单单独保存规范版本、同意、用途、保留期、时区、受众策略及波次规则。C 的四个候选题本按组轮换，每个波次的在线核心只含一套轮换题本和该波次规定的活动。
+
+六个可选外部量表默认关闭。现有 Survey 标准组合能核验 C/P/R，现有研究者工具授权的主体是用户。开放外部量表还需接入精确的 Survey 组织授权及原工具证据链。C 的可选微课程还需接到原生回执。选择这些扩展会返回具体预检缺项。入组、作答及撤回将在同一 PR2 中继续接入。
+
+在 backend 目录运行 `node_modules/.bin/tsx scripts/check-teacher-publication.ts /private/path/to/teacher_assessment_devkit` 可检查三种预设，同时输出供冻结 OpenAPI 核验的三条合成发布响应。发布事务测试使用一次性 PostgreSQL。将 `TEACHER_STUDY_TEST_DATABASE_URL` 与 `DATABASE_URL` 指向同一个已迁移的测试库，再运行 `node_modules/.bin/vitest run src/__tests__/teacher-assessment/study-publication{,.postgres.integration}.test.ts`。
+
+回退应用可恢复上一版本，新增表保留已生成的审批及冻结记录。此次迁移没有改写已有 Survey 答卷。审计与历史恢复依赖已发布清单，数据库阻止更新和删除清单行。

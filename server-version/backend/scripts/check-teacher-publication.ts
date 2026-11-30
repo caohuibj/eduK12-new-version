@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict'
+import { loadPublicationCatalog, previewStudyPublication } from '../src/modules/teacher-assessment/study-publication'
+
+const root = process.argv[2]
+if (!root) throw new Error('Pass the extracted frozen teacher development kit directory')
+for (const scenario of ['A','B','C'] as const) {
+  const catalog = loadPublicationCatalog(root,scenario)
+  const scope = {manifestId:'a5d336a8-0459-45d5-8de7-bf51e300d44c',organizationId:'synthetic',
+    wavePlanRef:'synthetic-wave-plan',audiencePolicyHash:'a'.repeat(64),scaleReceipts:[]}
+  const draft = {scenario,mode:'DEMO',purpose:'RESEARCH_AND_DEVELOPMENT',timezone:'Asia/Shanghai',
+    consentVersion:'1.0.0',retentionDays:365,selectedModules:catalog.required,optionalScaleBindings:[]}
+  const result = previewStudyPublication(draft,catalog,scope)
+  assert.deepEqual(result.blockingErrors,[])
+  assert.equal(catalog.external.length,6)
+  if (catalog.wavePlan.scenario === 'C') {
+    for (const group of catalog.wavePlan.waves) {
+      assert.equal(new Set(group.map(w => w.requiredOnline[0])).size,4)
+      for (const wave of group) {
+        assert.equal(wave.requiredOnline.filter(id => id.startsWith('C-FORM-')).length,1)
+        assert.ok(!wave.requiredOnline.includes('C-PRACTICE'))
+      }
+    }
+    const extensions = previewStudyPublication({...draft,selectedModules:[...catalog.required,'C-L01','C-L02']},catalog,scope)
+    assert.deepEqual(extensions.blockingErrors.map(e => e.code),['NATIVE_RUNTIME_UNAVAILABLE','NATIVE_RUNTIME_UNAVAILABLE'])
+  }
+  for (const b of result.frozenManifestPreview.moduleBindings) {
+    assert.equal(b.kind === 'PARTICIPANT_RUNTIME',b.compiledRuntimeHash !== null)
+    assert.equal(b.kind === 'PARTICIPANT_RUNTIME',b.definitionHash !== null)
+  }
+  assert.deepEqual(result,previewStudyPublication({...draft,selectedModules:[...catalog.required].reverse()},catalog,scope))
+  process.stdout.write(JSON.stringify({data:result,requestId:'synthetic-preflight'})+'\n')
+}
