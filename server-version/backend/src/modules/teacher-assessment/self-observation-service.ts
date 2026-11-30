@@ -41,7 +41,7 @@ export async function sealTeacherObservation(tx: Prisma.TransactionClient, id: s
 }
 
 export async function selfObservationCommand(db: PrismaClient, target: Target, proof: ActorProof, operation: Operation,
-    raw: unknown, commandKey: string | undefined, provider: DeliveryProvider) {
+    raw: unknown, commandKey: string | undefined, provider: DeliveryProvider, matchRevision?: number) {
   if (!actorProof.safeParse(proof).success) return denyAttempt()
   const writing = operation === 'create' || operation === 'seal'
   const key = writing ? z.uuid().parse(commandKey).toLowerCase() : undefined
@@ -109,7 +109,7 @@ export async function selfObservationCommand(db: PrismaClient, target: Target, p
       return result
     }
     await assertTeacherEnrollmentNotErased(tx, enrollment.projectId, enrollment.studyId, enrollment.existingIdentityRef, key!)
-    const requestHash = fingerprint(secret, 'teacher-observation-command-v1', canonicalHash({operation, target, input: input ?? seal}))
+    const requestHash = fingerprint(secret, 'teacher-observation-command-v1', canonicalHash({operation, target, input: input ?? seal, matchRevision:matchRevision ?? null}))
     const prior = await tx.teacherStudyCommand.findUnique({ where: { actorId_idempotencyKey: { actorId, idempotencyKey: key! } } })
     if (prior) {
       if (prior.studyId !== attempt.studyId || prior.requestHash !== requestHash) return conflict('IDEMPOTENCY_CONFLICT','请求键已用于其他操作')
@@ -117,7 +117,10 @@ export async function selfObservationCommand(db: PrismaClient, target: Target, p
       await verifyAttemptExpiry(tx, access)
       return decryptField<ReturnType<typeof resultFor>>(saved.protectedResult)
     }
-    if ((input ?? seal)!.expectedRevision !== (row?.revision ?? 0)) return conflict('REVISION_CONFLICT','观察记录版本已更新')
+    const currentRevision = row?.revision ?? 0
+    if ((input ?? seal)!.expectedRevision !== currentRevision || (matchRevision !== undefined && matchRevision !== currentRevision)) {
+      throw new StudyCommandError(409,'REVISION_CONFLICT','观察记录版本已更新',[{path:'expectedRevision',currentRevision}])
+    }
     if (row?.state === 'SEALED') return conflict('STAGE_LOCKED','观察记录已封存')
     const identity = { id: row?.id ?? randomUUID(), teacherAttemptId: attempt.id, observationUnitId, itemId: material.itemId,
       contentHash: material.contentHash, sourceType: material.sourceType, authorRef: actorId }

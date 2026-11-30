@@ -189,7 +189,8 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
       try {
         const target = operation === 'create' || operation === 'form' ? {attemptId:z.uuid().parse(req.params.attemptId).toLowerCase()} :
           {artifactId:z.uuid().parse(req.params.artifactId).toLowerCase()}
-        const result = await selfObservationCommand(prisma,target,participantIdentity(req),operation,operation === 'form' ? req.query.cursor : req.body,req.get('Idempotency-Key'),deliveryProvider)
+        const result = await selfObservationCommand(prisma,target,participantIdentity(req),operation,operation === 'form' ? req.query.cursor : req.body,req.get('Idempotency-Key'),deliveryProvider,
+          operation === 'create' || operation === 'seal' ? ifMatch(req.get('If-Match')) : undefined)
         res.status(operation === 'create' ? 201 : 200).json({...result,requestId:res.locals.teacherRequestId})
       } catch(error) { commandError(error,res,next) }
     }
