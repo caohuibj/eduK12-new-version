@@ -1,3 +1,5 @@
+import { assertStudentDevelopmentSupportStart } from '../student-development/support/admission.service'
+import { StudentDevelopmentError } from '../student-development/plans'
 import { isExaminerTask } from '../cognitive/school-performance/config'
 import { examinerAdministration, isAssignedOralExaminer } from '../cognitive/tasks/hanziwordreading/administration'
 import {claimAnonymousTokenUsage,withAnonymousTokenUsage} from './anonymous-token-usage'
@@ -4120,6 +4122,14 @@ const createAttempt = async (
   // Conditional flow & material-allocation composites remain on the stepped legacy runtime.
   if (wholeV2Plan) {
     const plan = wholeV2Plan
+    try {
+      await assertStudentDevelopmentSupportStart(db as Prisma.TransactionClient, { plan, episodeId: relationalIdentity?.episodeId,
+        subjectId: relationalIdentity?.subjectUserId, entry: educationProduct === 'SCHOOL' ? 'SCHOOL' : undefined })
+    } catch (cause) {
+      if (cause instanceof StudentDevelopmentError)
+        throw Object.assign(cause, { statusCode: cause.code === 'REPORT_RESTRICTED' || cause.code === 'PILOT_ONLY' ? 403 : 409 })
+      throw cause
+    }
     const generatedSeeds = generateCompositeUnitSeeds(plan, newAttemptId, attemptEpoch)
     // Only non-variant fixed whole questionnaires emit compact V2 refs;
     // probabilistic variants keep inline V1 with only their drawn units so

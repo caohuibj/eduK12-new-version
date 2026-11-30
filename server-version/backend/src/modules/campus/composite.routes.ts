@@ -1,3 +1,4 @@
+import studentDevelopmentSupportRouter from '../student-development/support/routes'
 import {isAssignedOralExaminer} from '../cognitive/tasks/hanziwordreading/administration'
 import { checkCampusCompositeAccessDetails } from './campus-composite-authority'
 import { readOrdinarySelfWholeAccess, readOrdinarySelfWholeProgress } from '../assessment-run/ordinarySelfWholeAccess'
@@ -265,6 +266,7 @@ router.post('/composite-attempts/:attemptId/whole/submit',authenticateSchool,asy
     return campusCompositeAccess(req,res,next)
   }catch(error){return next(error)}
 },compositeController.wholeSubmit)
+router.use('/student-development/support', authenticateSchool, studentDevelopmentSupportRouter)
 router.use('/student-development/work-reviews', authenticateSchool, schoolWorkReviewRouter)
 mountCompositeWholeV2Routes(router, {
   prefix: '/composite-attempts',

@@ -1,3 +1,4 @@
+import SchoolSupportQueue from './SchoolSupportQueue'
 import {deferredPage} from '../components/page-loading/deferredPage'
 import OwnToolLicense, { type OwnToolLicenseView } from '../components/tool-licensing/OwnToolLicense'
 import {finalDraftStore} from '../services/persistence/finalDraftStore'
@@ -688,6 +689,8 @@ function SchoolApplication(){
           {page==='individual-trends'&&psychologyStaff&&schoolId&&access?.capabilities.includes('PSYCHOLOGY_STAFF')
             &&!access?.explicitDenies.some(x=>['*','PSYCHOLOGY_STAFF','REPORT_READ','ORG_INDIVIDUAL_REPORT_V1'].includes(x))
             &&<SchoolIndividualLongitudinalStudio compact={professionalWorkspace} key={'SchoolIndividualLongitudinalStudio:'+schoolId} api={api} organizationId={schoolId}/>}
+          {page==='professional-reports'&&psychologyStaff&&schoolId&&access?.capabilities.includes('PSYCHOLOGY_STAFF')
+            &&<SchoolSupportQueue key={'SchoolSupportQueue:'+schoolId} api={api} organizationId={schoolId}/>}
           {page==='professional-reports'&&psychologyStaff&&schoolId&&<SchoolProfessionalReports compact={professionalWorkspace} key={'SchoolProfessionalReports:'+schoolId} api={api} organizationId={schoolId}/>}
           {page==='report-review'&&campusParentReportEnabled&&psychologyStaff&&schoolId
             &&access?.capabilities.includes('PARENT_REPORT_DISCLOSURE')

@@ -3,6 +3,7 @@ export type TaskGuide = { steps: [string, string, string]; result: string }
 const guide = (see: string, decide: string, act: string, result: string): TaskGuide => ({ steps: [see, decide, act], result })
 
 export const cognitiveTaskGuides: Record<string, TaskGuide> = {
+  stu_emotion_context: guide('读完一个校园情境', '找出文字中的明确线索', '选择并确认或跳过', '按本次文字证据完成独立教育练习。'),
   stu_gifted_dynamic: guide('先尝试推断', '观看讲解和引导', '分别完成单步、双步和按时回访', '各阶段分别记录有效分母。'),
   stu_math_structure: guide('理解反例与证明', '写出结论和推理过程', '确认提交作品', '由指定评分员依四个评分点独立复核。'),
   stu_science_evidence: guide('核对两组条件', '只根据本次数据判断', '选择并确认选项', '分别记录控制变量和证据判断。'),
