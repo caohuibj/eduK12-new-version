@@ -80,7 +80,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     vi.unstubAllEnvs()
   })
   it.skipIf(!fixtureOwner)('locks the observed authority version while the runtime cannot provision or rewrite grants',async()=>{
-    for (const table of ['teacher_project_scopes','teacher_study_approvals','teacher_participant_eligibility','teacher_early_wave_approvals','teacher_artifact_rating_assignments']) {
+    for (const table of ['teacher_project_scopes','teacher_study_approvals','teacher_participant_eligibility','teacher_early_wave_approvals','teacher_artifact_rating_assignments','teacher_artifact_rating_supervisors']) {
       const [row]=await runtime.$queryRaw<{readable:boolean;writable:boolean}[]>`SELECT has_table_privilege(${table},'SELECT') AS readable,
         (has_any_column_privilege(${table},'UPDATE') OR has_any_column_privilege(${table},'INSERT')
          OR has_table_privilege(${table},'DELETE,TRUNCATE,TRIGGER')) AS writable`
@@ -1364,6 +1364,104 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
           expect((await post('/ratings/'+id+'/submit',{expectedRevision:4},randomUUID(),judge.headers)).data.state).toBe('FINAL')
         }
       }
+    } finally {release=undefined}
+  },90000)
+
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('reopens only assigned frozen ratings and supersedes exactly the results that used them',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'A'),delivery:loadPracticeCatalog(root,'A')}
+      const {path}=await activeTeacherStudy({...draft,scenario:'A',selectedModules:[...new Set([...release.publication.required,'A-INTERVIEW'])]})
+      const person=await enrollVisit(path),host=await staffAuthor(),supervisor=await staffAuthor()
+      const reviewers=[await staffAuthor(),await staffAuthor(),await staffAuthor()]
+      const visit=await post('/enrollments/'+person.id+'/attempts',{wave:'SINGLE',resume:true},randomUUID(),person.headers)
+      const attemptId=visit.data.attemptId,itemId='A-I05',unit=randomUUID()
+      const material=release.delivery.humanMaterials!.find(m=>m.itemId===itemId)!
+      const window={validFrom:new Date(Date.now()-86400000),validUntil:new Date(Date.now()+86400000)}
+      await db.teacherEvidenceAuthorAssignment.create({data:{id:randomUUID(),teacherAttemptId:attemptId,actorUserId:host.id,itemId,
+        sourceType:material.sourceType,observationUnitId:unit,seat:'HOST',contentHash:material.contentHash,authorityRef:'Synthetic host',...window}})
+      const raw='Synthetic teaching evidence.'
+      const hostDraft=await post('/attempts/'+attemptId+'/evidence-artifacts',{itemId,sourceType:material.sourceType,observationUnitId:unit,
+        observedAt:window.validFrom.toISOString(),durationMinutes:15,expectedRevision:0,fields:[
+          {fieldId:'answerEvidence',text:raw},{fieldId:'probeEvidence',text:''},{fieldId:'administrationNotes',text:'Synthetic timing.'}]},randomUUID(),host.headers)
+      const artifactId=hostDraft.data.artifactId
+      const sealed=await post('/evidence-artifacts/'+artifactId+'/seal',{expectedRevision:1,faithfulAndDeidentified:true},randomUUID(),host.headers)
+      const base={artifactId,sourceHash:sealed.data.sourceHash,authorityRef:'Synthetic rating authority',...window}
+      const ids=[randomUUID(),randomUUID(),randomUUID()],roles=['FIRST','SECOND','ADJUDICATOR']
+      for(const [i,id] of ids.entries()) await db.teacherArtifactRatingAssignment.create({data:{...base,id,actorUserId:reviewers[i].id,seat:roles[i]}})
+      const grant={...base,id:randomUUID(),actorUserId:supervisor.id}
+      await expect(runtime.teacherArtifactRatingSupervisor.create({data:grant})).rejects.toThrow()
+      await db.teacherArtifactRatingSupervisor.create({data:grant})
+      const get=async(p:string,headers:Record<string,string>)=>{const r=await fetch(origin+p,{headers});return {status:r.status,...await r.json()}}
+      const work=(i:number,id=ids[i])=>get('/ratings/'+id+'/work',reviewers[i].headers)
+      const supervision=()=>get('/rating-supervision',supervisor.headers)
+      expect((await supervision()).data.items[0]).toEqual({assignmentId:grant.id,itemId,ratings:[]})
+      expect((await get('/rating-supervision',reviewers[0].headers)).status).toBe(403)
+      expect((await get('/ratings/'+ids[0]+'/work',supervisor.headers)).status).toBe(403)
+      const grade=async(i:number,score:number,id=ids[i])=>{
+        const page=await work(i,id)
+        expect(page.status,page.error?.code).toBe(200)
+        const values=Object.fromEntries(page.data.material.rubric.map((d:{dimensionId:string})=>[d.dimensionId,score]))
+        const marks={dimensionScores:values,revision:page.revision,responseSnapshotHash:page.data.item.responseSnapshotHash,
+          evidenceSpans:[{sourceKind:'EVIDENCE_ARTIFACT',sourceRef:artifactId,fieldId:'answerEvidence',start:0,end:raw.length,quote:raw}],
+          comment:'The synthetic reviewer checked the original teaching evidence.'}
+        const saved=await post('/ratings/'+id+'/draft',marks,randomUUID(),reviewers[i].headers,'PUT')
+        expect(saved.status,saved.error?.code).toBe(200)
+        return post('/ratings/'+id+'/submit',{expectedRevision:saved.revision},randomUUID(),reviewers[i].headers)
+      }
+      const reopen=(id:string,revision:number,key=randomUUID(),headers:Record<string,string>=supervisor.headers,reason='Synthetic correction of an evidence interpretation.')=>
+        post('/ratings/'+id+'/reopen',{reason,expectedRevision:revision},key,headers)
+      const one=await grade(0,1),two=await grade(1,3),three=await grade(2,2)
+      expect([one.data.state,two.data.state,three.data.state]).toEqual(['RATING_PENDING','ADJUDICATION_PENDING','FINAL'])
+      const snapshots=await db.teacherArtifactRatingResult.findMany({where:{artifactId},orderBy:{computedAt:'asc'}})
+      const initialThird=await db.teacherArtifactRating.findUniqueOrThrow({where:{id:ids[2]}})
+      expect((await supervision()).data.items[0].ratings).toHaveLength(3)
+      expect((await reopen(ids[2],three.revision,randomUUID(),reviewers[2].headers)).status).toBe(403)
+      expect((await reopen(ids[2],three.revision,randomUUID(),{Cookie:cookie})).status).toBe(403)
+      expect((await reopen(ids[2],three.revision,randomUUID(),{...supervisor.headers,'X-Survey-Project-Id':randomUUID()})).status).toBe(403)
+      expect((await reopen(ids[2],three.revision,randomUUID(),supervisor.headers,'   ')).status).toBe(422)
+      expect((await reopen(ids[2],three.revision-1)).error.code).toBe('REVISION_CONFLICT')
+      const key=randomUUID()
+      const both=await Promise.all([reopen(ids[2],three.revision,key),reopen(ids[2],three.revision,key)])
+      expect(both.map(r=>r.status)).toEqual([201,201])
+      expect(both[0].data).toEqual(both[1].data)
+      const newJudge=both[0].data.ratingId
+      expect(both[0].data).toEqual({ratingId:newJudge,revision:three.revision+1,supersedesId:ids[2],affectedReportState:'SUPERSEDED'})
+      expect((await reopen(ids[2],three.revision,key,supervisor.headers,'A different reason.')).error.code).toBe('IDEMPOTENCY_CONFLICT')
+      expect((await reopen(ids[2],three.revision)).error.code).toBe('RATING_SUPERSEDED')
+      expect((await work(2)).error.code).toBe('RATING_SUPERSEDED')
+      expect((await get('/rating-queue',reviewers[2].headers)).data.items[0].ratingId).toBe(newJudge)
+      expect((await work(2,newJudge)).data.ownRating.state).toBe('DRAFT')
+      const old=await db.teacherArtifactRating.findUniqueOrThrow({where:{id:ids[2]}})
+      expect(old).toEqual(initialThird)
+      const links=()=>db.teacherArtifactResultSupersession.findMany({where:{result:{artifactId}},select:{resultId:true}})
+      expect(await links()).toEqual([{resultId:snapshots[2].id}])
+      expect((await grade(2,1,newJudge)).data.state).toBe('FINAL')
+      const revised=await reopen(ids[1],two.revision)
+      expect(revised.status,revised.error?.code).toBe(201)
+      const newSecond=revised.data.ratingId
+      expect((await work(1)).error.code).toBe('RATING_SUPERSEDED')
+      expect((await work(2,newJudge)).error.code).toBe('RATING_SUPERSEDED')
+      expect((await get('/rating-queue',reviewers[2].headers)).status).toBe(403)
+      expect((await links()).map(r=>r.resultId)).not.toContain(snapshots[0].id)
+      expect(await db.teacherArtifactRatingResult.count({where:{artifactId,state:'FINAL',supersessions:{none:{}}}})).toBe(0)
+      const resubmitted=await grade(1,1,newSecond)
+      expect(resubmitted.data.state).toBe('FINAL')
+      expect(await db.teacherArtifactRatingResult.count({where:{artifactId,state:'FINAL',supersessions:{none:{}}}})).toBe(1)
+      expect((await get('/rating-queue',reviewers[2].headers)).status).toBe(403)
+      const audit=await db.teacherArtifactRatingCorrection.findMany({where:{supervisorId:grant.id}})
+      expect(audit).toHaveLength(2)
+      expect(audit.every(a=>!a.reasonCipher.includes('Synthetic'))).toBe(true)
+      await expect(db.teacherArtifactRatingSupervisor.delete({where:{id:grant.id}})).rejects.toThrow()
+      await expect(db.teacherArtifactRatingAssignment.delete({where:{id:ids[1]}})).rejects.toThrow()
+      await db.teacherArtifactRatingSupervisor.update({where:{id:grant.id},data:{revokedAt:new Date()}})
+      expect((await reopen(ids[2],three.revision,key)).status).toBe(403)
+      const erased=await post('/enrollments/'+person.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:1},randomUUID(),person.headers)
+      expect(erased.status,erased.error?.code).toBe(202)
+      expect(await db.teacherArtifactRatingCorrection.count({where:{id:{in:audit.map(a=>a.id)}}})).toBe(0)
+      expect(await db.teacherArtifactResultSupersession.count({where:{correctionId:{in:audit.map(a=>a.id)}}})).toBe(0)
+      expect(await db.teacherArtifactRating.count({where:{assignmentId:{in:ids}}})).toBe(0)
+      expect(await db.teacherStudyCommand.count({where:{actorId:supervisor.id}})).toBe(0)
     } finally {release=undefined}
   },90000)
 

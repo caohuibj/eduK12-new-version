@@ -3,7 +3,8 @@ import type { PrismaClient } from '@prisma/client'
 import { z } from 'zod'
 import { encryptField } from '../../utils/encryption'
 import { canonicalHash } from '../assessment-runtime/canonical'
-import { lockArtifactRatingSlot, type RatingAccount } from './artifact-rating-queue'
+import { lockArtifactRatingSlot } from './artifact-rating-queue'
+import type { RatingAccount } from './artifact-rating-access'
 import { protectRatingMarks, ratingDraft, readRatingMarks, reviseRatingMarks, submittedArtifactRatings, submittedSeat } from './artifact-rating-marks'
 import type { DeliveryProvider } from './attempt-delivery'
 import { resolveTeacherRatings, type TeacherRatingSeat } from './rating'
@@ -22,7 +23,7 @@ export async function writeArtifactRating(db:PrismaClient,account:RatingAccount,
   return db.$transaction(async tx=>{
     const commandLock=canonicalHash([account.userId,key])
     await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtextextended(${commandLock},0))`
-    const {item,work,studyId,secret,verify}=await lockArtifactRatingSlot(tx,account,ratingId,provider)
+    const {item,work,studyId,secret,verify,assignmentId,latest:row}=await lockArtifactRatingSlot(tx,account,{ratingId},provider)
     const hash=fingerprint(secret,'teacher-artifact-rating-command-v1',canonicalHash({
       ratingId,operation,input:draft??submit,responseSnapshotHash:work.responseSnapshotHash,...(matchRevision===undefined?{}:{matchRevision})}))
     const receiptKey={actorId:account.userId,idempotencyKey:key}
@@ -33,7 +34,6 @@ export async function writeArtifactRating(db:PrismaClient,account:RatingAccount,
       await verify()
       return saved
     }
-    const row=await tx.teacherArtifactRating.findUnique({where:{id:ratingId}})
     const current=row?.revision??1
     if((draft?.revision??submit?.expectedRevision)!==current || (matchRevision!==undefined && matchRevision!==current)){
       throw new StudyCommandError(409,'REVISION_CONFLICT','评分版本已更新',[{path:'revision',currentRevision:current}])
@@ -44,9 +44,9 @@ export async function writeArtifactRating(db:PrismaClient,account:RatingAccount,
     const savedMarks=readRatingMarks(row,work.responseSnapshotHash)
     if(draft){
       const value=reviseRatingMarks(work,savedMarks,draft)
-      const marksCipher=protectRatingMarks(ratingId,ratingId,work.responseSnapshotHash,value)
+      const marksCipher=protectRatingMarks(ratingId,assignmentId,work.responseSnapshotHash,value)
       if(row) await tx.teacherArtifactRating.update({where:{id:row.id,revision:current,state:'DRAFT'},data:{marksCipher,revision}})
-      else await tx.teacherArtifactRating.create({data:{id:ratingId,assignmentId:ratingId,generation:1,revision,state:'DRAFT',
+      else await tx.teacherArtifactRating.create({data:{id:ratingId,assignmentId,generation:1,revision,state:'DRAFT',
         responseSnapshotHash:work.responseSnapshotHash,rubricVersion:work.rubricVersion,marksCipher}})
     }else{
       if(!row) throw new StudyCommandError(422,'INVALID_INPUT','请先填写量规再提交')
@@ -56,7 +56,7 @@ export async function writeArtifactRating(db:PrismaClient,account:RatingAccount,
         return conflict('RATING_CONFLICT','该席位已有冻结评分')
       }
       const peerSeats=submitted.map(submittedSeat)
-      const mine:TeacherRatingSeat={raterId:ratingId,role:item.assignmentRole,state:'SUBMITTED',
+      const mine:TeacherRatingSeat={raterId:assignmentId,role:item.assignmentRole,state:'SUBMITTED',
         responseSnapshotHash:work.responseSnapshotHash,rubricVersion:work.rubricVersion,...savedMarks}
       let facts:ReturnType<typeof resolveTeacherRatings>
       try {facts=resolveTeacherRatings(work,[...peerSeats,mine])}

@@ -13,6 +13,7 @@ import { readTeacherDelivery, saveTeacherNavigation } from './attempt-delivery'
 import { loadPublicationCatalog } from './study-publication'
 import { readTeacherAttemptStatus } from './attempt-status'
 import { lessonId, readDevelopmentSchedule } from './development-appointment'
+import { listRatingSupervision, reopenArtifactRating } from './artifact-rating-reopen'
 import { writeArtifactRating } from './artifact-rating-command'
 import { listArtifactRatingQueue, readArtifactRatingWork, readRaterEvidence } from './artifact-rating-queue'
 import { assignedEvidenceCommand, listEvidenceAssignments } from './assigned-evidence'
@@ -275,6 +276,19 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
       } catch(error) {commandError(error,res,next)}
     }
   }
+  teacherStudyRouter.get('/rating-supervision',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try{
+      const result=await listRatingSupervision(prisma,staffPrincipal(req),req.query.cursor)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    }catch(error){commandError(error,res,next)}
+  })
+  teacherStudyRouter.post('/ratings/:ratingId/reopen',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try{
+      const result=await reopenArtifactRating(prisma,staffPrincipal(req),z.uuid().parse(req.params.ratingId).toLowerCase(),
+        req.body,req.get('Idempotency-Key'),ifMatch(req.get('If-Match')))
+      res.status(201).json({...result,requestId:res.locals.teacherRequestId})
+    }catch(error){commandError(error,res,next)}
+  })
   teacherStudyRouter.put('/ratings/:ratingId/draft',publicSurveyFeatureGuard,assignedRating('draft'))
   teacherStudyRouter.post('/ratings/:ratingId/submit',publicSurveyFeatureGuard,assignedRating('submit'))
   teacherStudyRouter.get('/evidence-assignments',publicSurveyFeatureGuard,async(req,res,next)=>{

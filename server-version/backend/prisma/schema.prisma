@@ -3035,6 +3035,7 @@ model CampusMfaResetRequest {
 //// Kept separate from existing legacy/campus account identities.
 model SurveyAccount {
   artifactRatingAssignments TeacherArtifactRatingAssignment[]
+  ratingSupervisorGrants TeacherArtifactRatingSupervisor[]
   evidenceAssignments TeacherEvidenceAuthorAssignment[]
   userId          String   @id @map("user_id")
   loginName       String   @map("login_name")
@@ -3326,7 +3327,47 @@ model TeacherMentorObservationDecision {
   @@map("teacher_mentor_observation_decisions")
 }
 
+model TeacherArtifactRatingSupervisor {
+  id           String @id @db.Uuid
+  artifactId   String @map("artifact_id") @db.Uuid
+  actorUserId  String @map("actor_user_id")
+  sourceHash   String @map("source_hash")
+  authorityRef String @map("authority_ref")
+  validFrom    DateTime @map("valid_from") @db.Timestamptz(6)
+  validUntil   DateTime @map("valid_until") @db.Timestamptz(6)
+  revokedAt    DateTime? @map("revoked_at") @db.Timestamptz(6)
+  artifact     TeacherEvidenceArtifact @relation(fields:[artifactId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  account      SurveyAccount @relation(fields:[actorUserId],references:[userId],onDelete:Restrict,onUpdate:Restrict)
+  corrections  TeacherArtifactRatingCorrection[]
+  @@unique([artifactId,actorUserId],map:"teacher_rating_supervisor_work")
+  @@map("teacher_artifact_rating_supervisors")
+}
+
+model TeacherArtifactRatingCorrection {
+  id                  String @id @db.Uuid
+  supervisorId        String @map("supervisor_id") @db.Uuid
+  previousRatingId    String @unique @map("previous_rating_id") @db.Uuid
+  replacementRatingId String @unique @map("replacement_rating_id") @db.Uuid
+  reasonCipher        String @map("reason_cipher")
+  createdAt           DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  supervisor          TeacherArtifactRatingSupervisor @relation(fields:[supervisorId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  previous            TeacherArtifactRating @relation("TeacherCorrectionPrevious",fields:[previousRatingId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  replacement         TeacherArtifactRating @relation("TeacherCorrectionReplacement",fields:[replacementRatingId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  results             TeacherArtifactResultSupersession[]
+  @@map("teacher_artifact_rating_corrections")
+}
+
+model TeacherArtifactResultSupersession {
+  resultId     String @map("result_id") @db.Uuid
+  correctionId String @map("correction_id") @db.Uuid
+  result       TeacherArtifactRatingResult @relation(fields:[resultId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  correction   TeacherArtifactRatingCorrection @relation(fields:[correctionId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  @@id([resultId,correctionId])
+  @@map("teacher_artifact_result_supersessions")
+}
+
 model TeacherArtifactRatingResult {
+  supersessions TeacherArtifactResultSupersession[]
   id          String @id @db.Uuid
   artifactId  String @map("artifact_id") @db.Uuid
   inputHash   String @map("input_hash")
@@ -3339,6 +3380,8 @@ model TeacherArtifactRatingResult {
 }
 
 model TeacherArtifactRating {
+  changedBy  TeacherArtifactRatingCorrection? @relation("TeacherCorrectionPrevious")
+  createdBy  TeacherArtifactRatingCorrection? @relation("TeacherCorrectionReplacement")
   id                   String @id @db.Uuid
   assignmentId         String @map("assignment_id") @db.Uuid
   supersedesId         String? @unique @map("supersedes_id") @db.Uuid
@@ -3377,6 +3420,7 @@ model TeacherArtifactRatingAssignment {
 model TeacherEvidenceArtifact {
   ratingAssignments TeacherArtifactRatingAssignment[]
   ratingResults     TeacherArtifactRatingResult[]
+  ratingSupervisors TeacherArtifactRatingSupervisor[]
   id                String @id @db.Uuid
   teacherAttemptId  String @map("teacher_attempt_id") @db.Uuid
   itemId            String @map("item_id")
