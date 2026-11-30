@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "decision": "M04_PRETEST_FEEDBACK",
+  "approvedOn": "2026-11-30",
+  "releaseState": "DRAFT_PILOT",
+  "task": "M04",
+  "sourceDigests": {
+    "00_README.md": "5f8fbaf819788e4a52f91c26d97ca1317d6316c7297be3f581221d8e181a20e8",
+    "01_platform_contract.md": "33996e5baa960b947079c6264e5d3d04f71942d394c48515347e606063d2955d",
+    "09_task_protocols.md": "6846bef838bfe4c72f747901449e950b98932dfce51c9eb738e81188043a3126"
+  },
+  "conditions": ["selected", "assigned"],
+  "presentedPretestCount": 12,
+  "openAfter": "ALL_PRETEST_RESPONSES_LOCKED",
+  "closeBefore": "FIRST_RESTUDY_PRESENTED",
+  "disclosure": "ONE_REQUESTED_ITEM_IN_CURRENT_ROUND",
+  "disclosedFields": ["selectedText", "correctText"]
+}
