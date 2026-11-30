@@ -493,6 +493,11 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "ecab_matrix",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "ecab_oralarithmetic",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
@@ -524,6 +529,16 @@
     },
     {
       "testType": "endstategrip",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "enmr_choice",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "enmr_construction",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -1204,6 +1219,10 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "ecab_matrix",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "ecab_oralarithmetic",
       "engineVersion": "1.0.0"
     },
@@ -1229,6 +1248,14 @@
     },
     {
       "testType": "endstategrip",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "enmr_choice",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "enmr_construction",
       "engineVersion": "1.0.0"
     },
     {

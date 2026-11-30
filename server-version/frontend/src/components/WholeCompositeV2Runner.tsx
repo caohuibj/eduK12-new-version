@@ -49,6 +49,13 @@ const LazySpecialtyPilotTask = deferredPage(async () => ({
 const LazyReasoningPilotTask = deferredPage(async () => ({
   default: (await import('../modules/cognitive/tasks/shared/ReasoningPilotTask')).ReasoningPilotTask,
 }))
+const LazyMatrixControlledTask = deferredPage(async () => ({
+  default: (await import('../modules/cognitive/tasks/shared/cognitive-ability/matrix/MatrixControlledTask')).MatrixControlledTask,
+}))
+const LazyAbilityReasoningTask = deferredPage(async () => ({
+  default: (await import('../modules/cognitive/tasks/shared/cognitive-ability/reasoning/ReasoningControlledTask')).ReasoningControlledTask,
+}))
+const abilityReasoningTasks = new Set(['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T08', 'T09', 'T10', 'T11'])
 const LazyLearningExperimentTask = deferredPage(async () => ({
   default: (await import('../modules/cognitive/tasks/shared/LearningExperimentTask')).LearningExperimentTask,
 }))
@@ -1477,6 +1484,46 @@ export function WholeCompositeV2Runner({
                 )}
               </div>
             </div>
+          ) : current.unit.cognitiveAbility && ['T07', 'R01', 'R02'].includes(current.unit.cognitiveAbility.taskId) && client.advanceMatrixStep ? (
+            <LazyMatrixControlledTask key={current.slotKey} initialRevision={revision}
+              advance={async (action, expectedRevision) => {
+                if (action.type === 'refresh') {
+                  const { data } = await client.readCheckpoint()
+                  if (!data) throw new Error('无法读取作答进度')
+                  expectedRevision = data.revision
+                }
+                const result = await client.advanceMatrixStep!(current.slotKey, { action, expectedRevision, attemptEpoch: meta.attemptEpoch })
+                setRevision(result.revision)
+                return result
+              }}
+              onLocked={async () => {
+                const { data } = await client.readCheckpoint()
+                if (!data?.envelope?.lockedUnits[current.slotKey]) throw new Error('服务端锁定记录暂未确认')
+                setLockedUnits(data.envelope.lockedUnits)
+                setRevision(data.revision)
+                advanceAfterUnitComplete()
+              }} />
+          ) : current.unit.cognitiveAbility && abilityReasoningTasks.has(current.unit.cognitiveAbility.taskId) && client.advanceAbilityReasoningStep ? (
+            <LazyAbilityReasoningTask key={current.slotKey} initialRevision={revision}
+              advance={async (action, expectedRevision) => {
+                if (action.type === 'refresh') {
+                  const { data } = await client.readCheckpoint()
+                  if (!data) throw new Error('无法读取作答进度')
+                  expectedRevision = data.revision
+                }
+                const result = await client.advanceAbilityReasoningStep!(current.slotKey, { action, expectedRevision, attemptEpoch: meta.attemptEpoch })
+                setRevision(result.revision)
+                return result
+              }}
+              onLocked={async () => {
+                const { data } = await client.readCheckpoint()
+                if (!data?.envelope?.lockedUnits[current.slotKey]) throw new Error('服务端锁定记录暂未确认')
+                setLockedUnits(data.envelope.lockedUnits)
+                setRevision(data.revision)
+                advanceAfterUnitComplete()
+              }} />
+          ) : current.unit.cognitiveAbility ? (
+            <p role="alert">此作答通道未开放当前测评协议。</p>
           ) : (learningTask || reasoningTask || specialtyTask) && client.advanceLearningStep ? (
             (() => {
               const props = {

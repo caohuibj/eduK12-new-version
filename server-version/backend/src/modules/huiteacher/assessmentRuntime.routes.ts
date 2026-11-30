@@ -220,6 +220,7 @@ export function createTeacherAssessmentRuntimeRouter<Identity extends TeacherSou
   submitMiddleware: [wholeBound(true)],
   replaceMiddlewareOnSubmit: true,
   authorizeAttempt: authorizeEducationWholeV2,
+  ...(audience === 'TEACHER_SELF' ? { cognitiveAbilityEntry: 'TEACHER' as const } : {}),
  })
  router.get(parent,wholeBound(false,true),wrapped(async req=>projectTeacherCompositeRuntime(
   await getAttemptState(req.params.attemptId,{userId:req.user!.userId},undefined,'current-unit'))))

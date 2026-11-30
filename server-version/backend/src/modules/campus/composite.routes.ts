@@ -273,6 +273,7 @@ mountCompositeWholeV2Routes(router, {
   middleware: [authenticateSchool, campusWholeAccess],
   authorizeAttempt: authorizeEducationWholeV2,
   schoolLearningSteps: true,
+  cognitiveAbilityEntry: 'SCHOOL',
 })
 router.get('/composite-attempts/:attemptId/form-sections/:sectionId/assets/:assetId/content',
   authenticateSchool,campusCompositeAccess,compositeImageController.educationFormImage)

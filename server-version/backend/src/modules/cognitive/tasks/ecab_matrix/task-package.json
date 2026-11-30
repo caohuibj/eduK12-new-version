@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "task": "ecab_matrix",
+  "identities": [
+    {
+      "testType": "ecab_matrix",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    }
+  ],
+  "backend": {
+    "file": "package.ts",
+    "export": "executionEntries"
+  },
+  "frontend": [
+    {
+      "testType": "ecab_matrix",
+      "engineVersion": "1.0.0",
+      "file": "server-version/frontend/src/modules/cognitive/tasks/ecab_matrix/task.registry.tsx",
+      "export": "entry"
+    }
+  ],
+  "catalog": {
+    "file": "governance.ts",
+    "export": "catalog"
+  },
+  "presentation": {
+    "file": "participant-presentation.ts",
+    "export": "participantPresentations"
+  },
+  "scientific": {
+    "file": "scientific.ts",
+    "export": "scientificGovernance"
+  },
+  "seeds": {
+    "file": "seeds.ts",
+    "export": "seeds",
+    "orders": []
+  }
+}

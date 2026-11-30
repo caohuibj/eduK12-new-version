@@ -1470,6 +1470,7 @@ export async function authorizeEducationWholeV2(req: Request, res?: import('expr
       userId: attempt.userId,
       compositeAssessmentId: attempt.compositeAssessmentId,
       subjectUserId: attempt.subjectUserId,
+      respondentUserId: attempt.respondentUserId ?? null,
       attemptEpoch: attempt.attemptEpoch,
       status: attempt.status,
       receiptOnly: attempt.receiptOnly,

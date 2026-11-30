@@ -1,4 +1,8 @@
 import { isStudentDevelopmentStepIdentity } from '../student-development/step-identity'
+import { resolveControlledMatrixTask } from '../cognitive-ability/runtime/matrix-material'
+import { controlledMatrixTranscriptSchema } from '../cognitive-ability/runtime/matrix-checkpoint'
+import { controlledReasoningTranscriptSchema } from '../cognitive-ability/reasoning/checkpoint'
+import { resolveControlledReasoningTask } from '../cognitive-ability/reasoning/material'
 import { prisma } from '../../config/database'
 import { captureFinalAuthorityReads, DynamicFinalAuthorityRead } from './prepared-final-authority'
 import { Prisma } from '@prisma/client'
@@ -221,7 +225,9 @@ export function validateCompositeCheckpointLockUnit(input: {
     throw new InstrumentFinalSubmitError('DEFINITION_MISMATCH', `锁定单元类型与冻结槽位不匹配：${input.slotKey}`, 409)
   }
   if (slot.unitType === 'COGNITIVE' && input.unit.unitType === 'COGNITIVE') {
-    if (isStudentDevelopmentStepIdentity(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)) {
+    if (slot.sessionSnapshot.cognitiveAbilityBinding || resolveControlledMatrixTask(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)
+      || resolveControlledReasoningTask(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)
+      || isStudentDevelopmentStepIdentity(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)) {
       throw new InstrumentFinalSubmitError('DEFINITION_MISMATCH', '学校试测仅接受服务端步骤记录', 409)
     }
     if (slot.itemId !== input.unit.itemId) {
@@ -984,6 +990,16 @@ async function computeCompositeWholeFinal(
     if (!definition) {
       throw new InstrumentFinalSubmitError('INSTRUMENT_NOT_AVAILABLE', `不支持的认知任务类型：${slot.testType}`, 409)
     }
+    const identity = [slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion] as const
+    const transcriptSchema = resolveControlledMatrixTask(...identity) ? controlledMatrixTranscriptSchema
+      : resolveControlledReasoningTask(...identity) ? controlledReasoningTranscriptSchema : null
+    if (transcriptSchema) {
+      const trial = submitted.trials[0] as { payload?: unknown } | undefined
+      const transcript = transcriptSchema.safeParse(trial?.payload)
+      if (!transcript.success || transcript.data.bindingHash !== slot.sessionSnapshot.cognitiveAbilityBinding?.bindingHash) {
+        throw new InstrumentFinalSubmitError('DEFINITION_MISMATCH', '认知测评试测记录与当前冻结绑定不一致', 409)
+      }
+    }
     const scored = runAuthoritativeScorer({
       definition,
       session: slot.sessionSnapshot,
@@ -1140,9 +1156,12 @@ function mergeLockedCompositeUnits(plan: CompositePublicationPlanV1, submit: Who
   const slotByKey = new Map(plan.slots.map(slot => [slot.slotKey, slot]))
   const effectiveUnits: Record<string, WholeV2UnitSubmitPayload> = { ...submit.units }
   for (const slot of plan.slots) {
-    if (slot.unitType === 'COGNITIVE' && submit.units[slot.slotKey] && isStudentDevelopmentStepIdentity(
-      slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion,
-    )) throw new InstrumentFinalSubmitError('DEFINITION_MISMATCH', '学校试测仅接受服务端锁定的原始记录', 409)
+    if (slot.unitType === 'COGNITIVE' && submit.units[slot.slotKey] && (slot.sessionSnapshot.cognitiveAbilityBinding
+      || resolveControlledMatrixTask(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)
+      || resolveControlledReasoningTask(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)
+      || isStudentDevelopmentStepIdentity(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion))) {
+      throw new InstrumentFinalSubmitError('DEFINITION_MISMATCH', '此试测仅接受服务端锁定的原始记录', 409)
+    }
   }
 
   for (const [slotKey, locked] of Object.entries(lockedUnits)) {
