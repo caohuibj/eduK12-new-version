@@ -23,6 +23,7 @@ import { requireRecentAdminKey, requireSystemAdmin } from './guards'
 import { ADMIN_ENTRY_ACTIVATION, createEntryAdmin, issueEntryAdminEnrollment } from './provisioning'
 import { inactiveAccountMessage } from '../../utils/accountStatus'
 import { cognitiveIntakeAdminRouter } from '../cognitive/onboarding/admin.routes'
+import { studentDevelopmentAdminRouter } from '../student-development/admin.routes'
 import {standardDelegationsRouter} from './standard-delegations.routes'
 import {standardDelegationReviewRouter} from './standard-delegation-review.routes'
 import { toolLicensesRouter } from '../tool-licensing/routes'
@@ -118,6 +119,7 @@ adminToolCatalogRouter.use(authenticate, originGuard, limiter, tagCatalogRouter)
 export const adminPermissionsRouter = Router()
 adminPermissionsRouter.use(authenticate, originGuard, requireSystemAdmin, limiter)
 adminPermissionsRouter.use('/cognitive-intake', cognitiveIntakeAdminRouter)
+adminPermissionsRouter.use('/student-development', studentDevelopmentAdminRouter)
 adminPermissionsRouter.use('/standard-delegations', standardDelegationsRouter)
 adminPermissionsRouter.use('/standard-delegation-review', standardDelegationReviewRouter)
 adminPermissionsRouter.use('/tool-licenses', toolLicensesRouter)
