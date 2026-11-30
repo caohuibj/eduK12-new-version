@@ -1,3 +1,4 @@
+import { studentDevelopmentRehearsalAvailable } from '../student-development/rehearsal-scope'
 import {privateFormTrackIdentitySql} from './educationPrivateFormIdentitySql'
 import {educationCompositionTrackIdentitySql} from './educationCompositionIdentitySql'
 import {privateScaleRegistryIdentitySql} from './educationPrivateScaleIdentitySql'
@@ -210,10 +211,11 @@ const huiteacherPopulationBranchSql = (purpose: RunAuthorityPurpose): Prisma.Sql
 const campusStudentActorCurrentSql = (
   alias: 'subject' | 'respondent',
   purpose: RunAuthorityPurpose,
+  requireStudent = false,
 ): Prisma.Sql => {
   const membershipId = Prisma.raw(`${alias}.membership_id`)
   const userId = Prisma.raw(`${alias}.user_id`)
-  const actorRole = Prisma.raw(`${alias}.actor_role`)
+  const actorRole = requireStudent ? Prisma.sql`'STUDENT'::text` : Prisma.raw(`${alias}.actor_role`)
   return Prisma.sql`(${actorRole}<>'STUDENT' OR EXISTS(
     SELECT 1 FROM campus_activity_runs ar
     JOIN campus_activities activity ON activity.course_id=ar.course_id
@@ -269,7 +271,17 @@ const campusPopulationBranchSql = (purpose: RunAuthorityPurpose): Prisma.Sql => 
         AND activity.organization_id=ar.organization_id
       WHERE ar.organization_id=org.id AND ar.run_id=x.run_id
         AND ${purpose === 'REPORT_READ' ? Prisma.sql`(activity.status IN ('OPEN','PAUSED','CLOSED') AND x.status='COMPLETED')` : Prisma.sql`activity.status='OPEN'`})
-    AND (subject.actor_role='STUDENT' OR respondent.actor_role='STUDENT')
+    AND (subject.actor_role='STUDENT' OR respondent.actor_role='STUDENT'
+      ${studentDevelopmentRehearsalAvailable() ? Prisma.sql`OR (subject.actor_role='CLIENT' AND respondent.actor_role='COUNSELOR'
+        AND relation.relationship_kind='COUNSELOR_CLIENT' AND EXISTS (
+          SELECT 1 FROM assessment_run_tracks t JOIN composite_assessments c ON c.creation_key=t.resource_key
+          JOIN campus_activity_runs ar ON ar.run_id=t.run_id AND ar.organization_id=t.organization_id AND ar.course_id=c.course_id
+          WHERE t.id=x.track_id AND t.run_id=x.run_id AND t.organization_id=org.id AND t.resource_family='BUNDLE'
+            AND t.resource_key LIKE ('student-development-rehearsal:' || t.run_id || ':%')
+            AND c.status='DRAFT' AND c.creation_hash IS NOT NULL AND c.id=t.frozen_resource_policy#>>'{runtimeLaunchTarget,ref}')
+        AND EXISTS (SELECT 1 FROM organization_persona_grants pg WHERE pg.membership_id=subject.membership_id
+          AND pg.organization_id=org.id AND pg.persona='STUDENT' AND pg.revoked_at IS NULL)
+        AND ${campusStudentActorCurrentSql('subject', purpose, true)})` : Prisma.empty})
     AND ${campusStudentActorCurrentSql('subject', purpose)}
     AND (x.respondent_actor_snapshot_id=x.subject_actor_snapshot_id OR ${campusStudentActorCurrentSql('respondent', purpose)})
     AND EXISTS(SELECT 1 FROM users actor_user WHERE actor_user.id=subject.user_id AND actor_user.account_domain='SCHOOL')

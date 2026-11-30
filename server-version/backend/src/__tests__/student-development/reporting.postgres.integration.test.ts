@@ -1,29 +1,27 @@
+import { acceptRunExecutionConsent } from '../../modules/assessment-run/consent'
+import { prepareRehearsalTrack } from '../../modules/student-development/rehearsal-prepare'
+import { specialtyConfigSchema } from '../../modules/student-development/specialty/identity'
+import { startAssessmentRunExecution } from '../../modules/assessment-run/startExecution'
+import { publishAssessmentRun } from '../../modules/assessment-run/publish'
 import { randomUUID } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { prisma } from '../../config/database'
 import { canonicalHash } from '../../modules/assessment-runtime/canonical'
 import { decodeCompositeUnitSeeds } from '../../modules/assessment-runtime/composite-final.codec'
 import { commitCompositeWholeFinal, type WholeV2UnitSubmitPayload } from '../../modules/assessment-runtime/composite-final.writer'
-import { saveCompositePublicationPlan, type CompositePublicationSlotV1 } from '../../modules/assessment-runtime/composite-publication-plan'
-import { compileCognitiveRuntime } from '../../modules/assessment-runtime/compiler'
-import { compositeFormSectionDefinitionHash, mapCompositeSection } from '../../modules/assessment-runtime/form-section-definition'
-import { getCognitiveRegistryEntry } from '../../modules/cognitive/cognitive.registry'
-import { freezeAssignmentProfile, hashResolvedConfig, readFrozenReport } from '../../modules/cognitive/profile-freeze'
-import { getCognitiveV2TaskDefinition } from '../../modules/cognitive/v2/registry'
-import { createSessionConfigSnapshot } from '../../modules/cognitive/v2/session-snapshot'
-import { createCampusActivity } from '../../modules/campus/activity.service'
+import { createCampusActivity, readCampusActivity, changeCampusActivityStatus } from '../../modules/campus/activity.service'
 import { createCampusActivityRunDraft } from '../../modules/campus/activity.runs'
 import { allocateCampusActivityParticipants } from '../../modules/campus/activity.allocation'
-import { startCompositeWholeV2Attempt } from '../../modules/composite/whole-v2.routes'
-import { compileStudentDevelopmentDraft, type StudentDevelopmentBindingCatalog } from '../../modules/student-development/compile'
-import { studentDevelopmentFormDraft } from '../../modules/student-development/form-materials'
-import { selectStudentDevelopmentPlan, type StudentDevelopmentSelection } from '../../modules/student-development/plans'
+import { selectStudentDevelopmentPlan } from '../../modules/student-development/plans'
 import { developmentReportIdentity } from '../../modules/student-development/reports/report-content'
+import * as history from '../../modules/student-development/reports/history'
+import * as reportContent from '../../modules/student-development/reports/report-content'
+import * as declarations from '../../modules/student-development/plans'
+import * as scaleMaterials from '../../modules/student-development/scale-materials'
+import { loadCompositePublicationPlan } from '../../modules/assessment-runtime/composite-publication-plan'
 import { developmentResearchDisclosureHash } from '../../modules/student-development/reports/authority'
 import { downloadDevelopmentExport, prepareDevelopmentExport } from '../../modules/student-development/reports/research-export'
 import { readSchoolDevelopmentReport, recordDevelopmentReportShare } from '../../modules/student-development/reports/service'
-import { studentDevelopmentScaleDraft } from '../../modules/student-development/scale-materials'
-import { specialtyConfig, specialtyConfigVersion, specialtyIdentities, specialtyReportVersion, specialtyVersion } from '../../modules/student-development/specialty/identity'
 import { boundSpecialtyBank } from '../../modules/student-development/specialty/materials'
 import { advanceScienceCheckpoint } from '../../modules/student-development/specialty/science-checkpoint'
 import { prepareSupportCase, saveRehearsalPolicy } from '../../modules/student-development/support/admission.service'
@@ -31,63 +29,25 @@ import { sendStudentContact } from '../../modules/student-development/support/de
 import type { AuthenticatedPrincipal } from '../../types'
 import { setupEducationRuntimeActors } from '../integration/educationLibraryRuntimeFixture'
 import { integrationDatabaseUrl, requireIsolatedReleaseDatabase } from '../integration/integration-env'
-import { syntheticSpecialtyBank } from './fixtures/specialty-synthetic'
 
 vi.mock('../../modules/student-development/specialty/materials', async importOriginal => {
   const original = await importOriginal<typeof import('../../modules/student-development/specialty/materials')>()
+  const { syntheticSpecialtyBank } = await import('./fixtures/specialty-synthetic')
+  const synthetic = { ...syntheticSpecialtyBank, G06: [
+    ...syntheticSpecialtyBank.G06,
+    ...syntheticSpecialtyBank.G06.map(item => ({ ...item, form: 'B' as const, id: item.id.replace('G06-A-', 'G06-B-') })),
+  ] }
   return { ...original, boundSpecialtyBank: () => process.env.STUDENT_DEVELOPMENT_PRIVATE_BANK_PATH
-    ? original.boundSpecialtyBank() : syntheticSpecialtyBank }
+    ? original.boundSpecialtyBank() : synthetic }
 })
 
 const url = integrationDatabaseUrl('COGNITIVE_INTEGRATION_DB_URL')
 const suite = url ? describe : describe.skip
 const uid = randomUUID
-const hash = canonicalHash({})
 const feature = 'student-development:'
 const day = 24 * 60 * 60_000
 const actor = (userId: string, role: AuthenticatedPrincipal['role']): AuthenticatedPrincipal =>
   ({ userId, role, username: 'synthetic', tokenVersion: 0, platformRole: 'STANDARD', accountDomain: 'SCHOOL', mustChangePassword: false })
-
-function materialize(scope: StudentDevelopmentSelection, row: ReturnType<typeof selectStudentDevelopmentPlan>['slots'][number]) {
-  const id = uid()
-  const base = { slotKey: row.slotKey, required: row.requiredForReport, position: row.position }
-  if (row.family === 'FORM_SECTION') {
-    const form = studentDevelopmentFormDraft(row.logicalTool, scope)
-    const section = mapCompositeSection({ id, title: form.definition.pages[0].title, position: base.position,
-      items: form.definition.pages[0].questions.map((question, position) => ({
-        id: uid(), formType: question.type, formLabel: question.prompt, formDefinition: question,
-        formOptions: null, position, required: question.required,
-      })),
-    })
-    const slot: CompositePublicationSlotV1 = { ...base, unitType: 'FORM_SECTION', section, sectionId: id,
-      title: section.title, contextSection: false, definitionHash: compositeFormSectionDefinitionHash(section) }
-    return { identity: form.identity, slot }
-  }
-  if (row.family === 'SCALE') {
-    const scale = studentDevelopmentScaleDraft(row.logicalTool, scope)
-    const slot: CompositePublicationSlotV1 = { ...base, unitType: 'SCALE', itemId: id, title: scale.title, name: scale.title,
-      scaleId: id, instrumentVersion: scale.identity.contentVersion, instrumentKey: row.logicalTool, instrumentClass: 'STANDARD',
-      definitionHash: scale.runtime.sourceDefinitionHash, definition: scale.content, compiledRuntime: scale.runtime,
-      referenceSets: [] }
-    return { identity: scale.identity, slot }
-  }
-  const { testType, name } = specialtyIdentities.G06
-  const config = specialtyConfig({ task: 'G06', band: scope.band, form: 'A', mode: 'standard' })
-  const configVersion = specialtyConfigVersion(config)
-  const definition = getCognitiveV2TaskDefinition(testType, specialtyVersion, specialtyVersion)!
-  const runtime = compileCognitiveRuntime({ definition, instrumentVersion: specialtyVersion })
-  const sessionSnapshot = createSessionConfigSnapshot({ definition, config, configVersion,
-    runtime: { runtimeGeneration: 'UNIFIED_V1', compiledRuntime: runtime } })
-  const report = freezeAssignmentProfile({ entry: getCognitiveRegistryEntry(testType, specialtyVersion, specialtyVersion)!,
-    profile: 'standard', baseConfig: config })
-  const digest = canonicalHash(sessionSnapshot)
-  const identity = { family: 'COGNITIVE' as const, testType, configVersion, engineVersion: specialtyVersion, scoringVersion: specialtyVersion,
-    reportVersion: specialtyReportVersion, profile: 'standard' as const, digest }
-  const slot: CompositePublicationSlotV1 = { ...base, unitType: 'COGNITIVE', itemId: id, testType, title: name,
-    sessionSnapshot, profile: 'standard', resolvedConfigHash: hashResolvedConfig(config), compiledRuntime: runtime, definitionHash: digest,
-    frozenReport: readFrozenReport(report.resolvedReportSnapshotEncrypted) }
-  return { identity, slot, config }
-}
 
 suite('S6 three complete synthetic School assessment and reporting chains', () => {
   let seed: Awaited<ReturnType<typeof setupEducationRuntimeActors>>
@@ -136,69 +96,49 @@ suite('S6 three complete synthetic School assessment and reporting chains', () =
   async function complete(planKey: 'G_D_SCI' | 'M_A' | 'H_A') {
     const scope = { planKey, version: '1.0.0', band: 'G46', subject: planKey === 'M_A' ? 'mathematics' : 'general', role: 'student' } as const
     const selected = selectStudentDevelopmentPlan(scope)
-    const compositeId = uid(), trackId = uid(), episodeId = uid(), assignmentId = uid(), executionId = uid(), attemptId = uid()
-    const actorId = uid(), relationshipId = uid(), studentConsentId = uid(), guardianConsentId = uid()
-    const materials = new Map(selected.slots.map(slot => [slot.logicalTool, materialize(scope, slot)]))
-    const slots: StudentDevelopmentBindingCatalog['slots'] = Object.fromEntries(selected.slots.map(slot => [slot.slotKey,
-      { logicalTool: slot.logicalTool, identity: materials.get(slot.logicalTool)!.identity }]))
-    const compiled = await compileStudentDevelopmentDraft({ selection: scope, compositeId, form: 'A',
-      catalog: { report: developmentReportIdentity, slots }, sources: {
-        resolveSlot: async binding => ({ ...materials.get(binding.logicalTool)!, entry: 'SCHOOL' }),
-        resolveReport: async () => developmentReportIdentity,
-      } })
-    if (!('publication' in compiled) || !compiled.publication) throw new Error('The exact draft could not be frozen')
-    const plan = compiled.publication
-    const activity = await createCampusActivity({ actor: counselor, organizationId, title: plan.title, purpose: 'STUDENT_WELLBEING' })
-    const activityId = activity.id
-    await allocateCampusActivityParticipants({ actor: counselor, organizationId, courseId: activityId,
-      classUnitIds: [seed.classUnitId!], requestKey: uid(), expectedVersion: 1 })
-    const runId = (await createCampusActivityRunDraft({ actor: counselor, organizationId, courseId: activityId, name: selected.plan.title })).id
-    const persona = await prisma.organizationPersonaGrant.findFirstOrThrow({ where: {
-      organizationId, membershipId: seed.participantMembershipId!, persona: 'STUDENT', revokedAt: null,
-    } })
-    await prisma.compositeAssessment.create({ data: { id: compositeId, code: 's6-' + compositeId, name: plan.title, createdBy: counselor.userId } })
-    await saveCompositePublicationPlan(plan)
-    await prisma.$transaction(async tx => {
-      await tx.$executeRaw`UPDATE campus_activities SET status='OPEN' WHERE course_id=${activityId}`
-      await tx.$executeRaw`UPDATE assessment_runs SET status='PUBLISHED', published_at=now() WHERE id=${runId}`
-      await tx.$executeRaw`INSERT INTO assessment_run_tracks (id,organization_id,run_id,resource_family,resource_key,resource_version,
-        subject_selector,respondent_selector,requested_policy,frozen_resource_policy,resource_policy_hash)
-        VALUES (${trackId},${organizationId},${runId},'BUNDLE',${compositeId},${scope.version},'{}'::jsonb,'{}'::jsonb,'{}'::jsonb,'{}'::jsonb,${hash})`
-      const snapshot = { personaGrantId: persona.id }
-      await tx.$executeRaw`INSERT INTO assessment_run_actor_snapshots (id,organization_id,run_id,provenance_kind,user_id,membership_id,
-        actor_role,snapshot_payload,snapshot_hash) VALUES (${actorId},${organizationId},${runId},'ORG_MEMBER',
-          ${student.userId},${seed.participantMembershipId},'STUDENT',${JSON.stringify(snapshot)}::jsonb,${canonicalHash(snapshot)})`
-      await tx.$executeRaw`INSERT INTO assessment_run_relationship_snapshots (id,organization_id,run_id,relationship_kind,
-        subject_actor_snapshot_id,respondent_actor_snapshot_id,snapshot_payload,snapshot_hash)
-        VALUES (${relationshipId},${organizationId},${runId},'SELF',${actorId},${actorId},'{}'::jsonb,${hash})`
-      await tx.assessmentEpisode.create({ data: { id: episodeId, courseId: activityId, subjectUserId: student.userId, initiationMode: 'TEACHER_CAMPAIGN' } })
-      const consentVersion = planKey === 'H_A' ? policy.consentVersion : developmentReportIdentity.version
-      const disclosureHash = planKey === 'H_A' ? policy.disclosureHash : developmentReportIdentity.digest
-      const consent = { subjectUserId: student.userId, purpose: feature + selected.plan.purpose + ':' + episodeId,
-        visibilityScope: feature + organizationId + ':' + disclosureHash, consentVersion, consentHash: disclosureHash,
-        acceptedAt: new Date(start.getTime() - 500) }
-      await tx.assessmentAttemptConsent.createMany({ data: [
-        { ...consent, id: studentConsentId, respondentType: 'SELF', respondentUserId: student.userId },
-        { ...consent, id: guardianConsentId, respondentType: 'PARENT', respondentUserId: guardian.userId },
-      ] })
-      await tx.relationalAssessmentAssignment.create({ data: {
-        id: assignmentId, episodeId, subjectUserId: student.userId, respondentUserId: student.userId,
-        createdByUserId: counselor.userId, subjectRole: 'STUDENT', respondentRole: 'STUDENT', relationshipKind: 'SELF',
-        relationshipSnapshotJson: {}, relationshipSnapshotHash: hash, perspective: 'SELF_REPORT',
-        resourceKind: 'BUNDLE', resourceKey: compositeId, resourceVersion: scope.version, visibilityPolicyKey: 'PRIVATE_RESPONDENT',
-        status: 'STARTED', startedAt: new Date(), consentId: studentConsentId,
-      } })
-      await tx.$executeRaw`UPDATE relational_assessment_assignments SET policy_domain='ORGANIZATION_RUN' WHERE id=${assignmentId}`
-      if (planKey === 'H_A') await prepareSupportCase(tx, seed.schoolAdmin!.userId, { organizationId, episodeId,
-        subjectId: student.userId, schoolYearId: policy.schoolYearId, publicationHash: plan.publicationHash, studentConsentId, guardianConsentId })
-      await startCompositeWholeV2Attempt(tx, { id: attemptId, compositeAssessmentId: compositeId, plan, userId: student.userId,
-        subjectUserId: student.userId, respondentUserId: student.userId, participantKey: student.userId, attemptNo: 1,
-        episodeId, assignmentRef: assignmentId, consentId: studentConsentId, receiptOnly: false })
-      await tx.$executeRaw`INSERT INTO assessment_run_executions (id,organization_id,run_id,track_id,subject_actor_snapshot_id,
-        respondent_actor_snapshot_id,relationship_snapshot_id,status,relational_assignment_id,runtime_binding_kind,runtime_binding_ref,started_at)
-        VALUES (${executionId},${organizationId},${runId},${trackId},${actorId},${actorId},${relationshipId},'STARTED',${assignmentId},'COMPOSITE',${attemptId},now())`
-    })
+    const activity = await createCampusActivity({ actor: counselor, organizationId, title: selected.plan.title, purpose: 'STUDENT_WELLBEING' })
+    const activityScope = { actor: counselor, organizationId, courseId: activity.id }
+    await allocateCampusActivityParticipants({ ...activityScope, classUnitIds: [seed.classUnitId!], requestKey: uid(), expectedVersion: 1 })
+    const run = await createCampusActivityRunDraft({ ...activityScope, name: selected.plan.title })
+    const workflow = { ...activityScope, runId: run.id }
+    const input = { requestId: uid(), selection: scope, subjectMembershipId: seed.participantMembershipId!, expectedVersion: run.version }
+    const prepare = (body: typeof input) => prisma.$transaction(tx => prepareRehearsalTrack(tx, workflow, body))
+    const prepared = await prepare(input)
+    expect(await prepare(input)).toEqual(prepared)
+    await expect(prepare({ ...input, subjectMembershipId: uid() })).rejects.toThrow('REFERENCE_MISMATCH')
+    const plan = await loadCompositePublicationPlan(prepared.publicationHash)
+    const draft = await readCampusActivity(activityScope)
+    const submitted = await changeCampusActivityStatus({ ...activityScope, action: 'SUBMIT', expectedVersion: draft.version })
+    await changeCampusActivityStatus({ ...activityScope, action: 'OPEN', expectedVersion: submitted.version })
+    await publishAssessmentRun({ organizationId, runId: run.id, actorUserId: counselor.userId, expectedVersion: run.version + 1 })
+    const [allocation] = await prisma.$queryRaw<{ executionId: string; episodeId: string; assignmentId: string }[]>`
+      SELECT e.id AS "executionId",a.episode_id AS "episodeId",a.id AS "assignmentId" FROM assessment_run_executions e
+      JOIN relational_assessment_assignments a ON a.id=e.relational_assignment_id
+      WHERE e.organization_id=${organizationId} AND e.run_id=${run.id} AND e.track_id=${prepared.trackId}
+        AND a.subject_user_id=${student.userId} AND a.respondent_user_id=${student.userId}`
+    expect(allocation).toBeDefined()
+    const { executionId, episodeId, assignmentId } = allocation
+    if (planKey === 'M_A') {
+      await expect(startAssessmentRunExecution({ executionId, actorUserId: student.userId })).rejects.toMatchObject({ code: 'CONSENT_MISSING' })
+      expect(await prisma.compositeAssessmentAttempt.count({ where: { assignmentRef: assignmentId } })).toBe(0)
+    }
+    // The two independent project consents are supplied by synthetic signers; the preparer cannot grant either.
+    const studentConsentId = uid(), guardianConsentId = uid()
+    const consentVersion = planKey === 'H_A' ? policy.consentVersion : developmentReportIdentity.version
+    const disclosureHash = planKey === 'H_A' ? policy.disclosureHash : developmentReportIdentity.digest
+    const consent = { subjectUserId: student.userId, purpose: feature + selected.plan.purpose + ':' + episodeId,
+      visibilityScope: feature + organizationId + ':' + disclosureHash, consentVersion, consentHash: disclosureHash, acceptedAt: new Date() }
+    await prisma.assessmentAttemptConsent.createMany({ data: [
+      { ...consent, id: studentConsentId, respondentType: 'SELF', respondentUserId: student.userId },
+      { ...consent, id: guardianConsentId, respondentType: 'PARENT', respondentUserId: guardian.userId },
+    ] })
+    if (planKey === 'H_A') await prisma.$transaction(tx => prepareSupportCase(tx, seed.schoolAdmin!.userId, { organizationId, episodeId,
+      subjectId: student.userId, schoolYearId: policy.schoolYearId, publicationHash: plan.publicationHash, studentConsentId, guardianConsentId }))
+    const started = await startAssessmentRunExecution({ executionId, actorUserId: student.userId })
+    if (started.state !== 'STARTED') throw new Error('Native School Run did not start the assigned rehearsal')
+    const attemptId = started.runtimeBindingRef
     const attempt = await prisma.compositeAssessmentAttempt.findUniqueOrThrow({ where: { id: attemptId } })
+    expect(attempt.publicationHash).toBe(prepared.publicationHash)
     const slotsForSubmit: Record<string, WholeV2UnitSubmitPayload> = {}
     for (const slot of plan.slots) {
       if (slot.unitType === 'FORM_SECTION') {
@@ -215,7 +155,8 @@ suite('S6 three complete synthetic School assessment and reporting chains', () =
           [...answerers].map(([itemCode, responseValue]) => ({ itemCode, responseValue })) }
       } else if (slot.unitType === 'COGNITIVE') {
         const bank = boundSpecialtyBank()
-        const config = materials.get('G06')!.config!
+        const config = specialtyConfigSchema.parse(slot.sessionSnapshot.config)
+        if (config.task !== 'G06') throw new Error('Expected the frozen science task')
         const binding = { attemptId, attemptEpoch: 1, publicationHash: plan.publicationHash,
           allowedSlotKeys: new Set(plan.slots.map(slot => slot.slotKey)),
           slotKey: slot.slotKey, itemId: slot.itemId, expiresAt: new Date(Date.now() + day) }
@@ -256,6 +197,49 @@ suite('S6 three complete synthetic School assessment and reporting chains', () =
     return { organizationId, executionId, episodeId, guardianConsentId, publicationHash: plan.publicationHash }
   }
 
+  it('allocates parent and authorized professional variants to the actual School relationship', async () => {
+    const counselorMembership = await prisma.organizationMembership.findFirstOrThrow({ where: { organizationId, userId: counselor.userId } })
+    for (const role of ['parent', 'psychologist_or_authorized_reviewer'] as const) {
+      const activity = await createCampusActivity({ actor: counselor, organizationId, title: '合成多角色排练', purpose: 'STUDENT_WELLBEING' })
+      const activityScope = { actor: counselor, organizationId, courseId: activity.id }
+      await allocateCampusActivityParticipants({ ...activityScope, classUnitIds: [seed.classUnitId!], requestKey: uid(), expectedVersion: 1 })
+      const run = await createCampusActivityRunDraft({ ...activityScope, name: '合成分配' })
+      const parent = role === 'parent'
+      const input = { requestId: uid(), expectedVersion: run.version, subjectMembershipId: seed.participantMembershipId!,
+        ...(!parent ? { respondentMembershipId: counselorMembership.id } : {}), selection: {
+          planKey: parent ? 'G_E_P' : 'H_C_REVIEW', version: '1.0.0', band: 'G46' as const, subject: 'general' as const, role } }
+      const prepared = await prisma.$transaction(tx => prepareRehearsalTrack(tx, { ...activityScope, runId: run.id }, input))
+      const draft = await readCampusActivity(activityScope)
+      const submitted = await changeCampusActivityStatus({ ...activityScope, action: 'SUBMIT', expectedVersion: draft.version })
+      await changeCampusActivityStatus({ ...activityScope, action: 'OPEN', expectedVersion: submitted.version })
+      await publishAssessmentRun({ organizationId, runId: run.id, actorUserId: counselor.userId, expectedVersion: run.version + 1 })
+      const pairs = await prisma.$queryRaw<{executionId: string; episodeId: string; subjectId: string; respondentId: string; relationship: string}[]>`
+        SELECT e.id AS "executionId",a.episode_id AS "episodeId",a.subject_user_id AS "subjectId",a.respondent_user_id AS "respondentId",a.relationship_kind AS relationship
+        FROM assessment_run_executions e JOIN relational_assessment_assignments a ON a.id=e.relational_assignment_id
+        WHERE e.run_id=${run.id} AND e.track_id=${prepared.trackId}`
+      expect(pairs).toHaveLength(1)
+      expect(pairs[0]).toMatchObject({ subjectId: student.userId, respondentId: parent ? guardian.userId : counselor.userId,
+        relationship: parent ? 'PARENT_CHILD' : 'COUNSELOR_CLIENT' })
+      const { executionId, episodeId, respondentId } = pairs[0]
+      if (parent) await acceptRunExecutionConsent({ executionId, actorUserId: respondentId })
+      const consentVersion = parent ? developmentReportIdentity.version : policy.consentVersion
+      const disclosureHash = parent ? developmentReportIdentity.digest : policy.disclosureHash
+      const purpose = selectStudentDevelopmentPlan(input.selection).plan.purpose
+      const consent = { subjectUserId: student.userId, purpose: feature + purpose + ':' + episodeId,
+        visibilityScope: feature + organizationId + ':' + disclosureHash, consentVersion, consentHash: disclosureHash, acceptedAt: new Date() }
+      const studentConsentId = uid(), guardianConsentId = uid()
+      await prisma.assessmentAttemptConsent.createMany({ data: [
+        { ...consent, id: studentConsentId, respondentType: 'SELF', respondentUserId: student.userId },
+        { ...consent, id: guardianConsentId, respondentType: 'PARENT', respondentUserId: guardian.userId },
+      ] })
+      if (!parent) await prisma.$transaction(tx => prepareSupportCase(tx, counselor.userId, { organizationId, episodeId,
+        subjectId: student.userId, schoolYearId: policy.schoolYearId, publicationHash: prepared.publicationHash,
+        studentConsentId, guardianConsentId, professionalReason: '合成专业复核' }))
+      const started = await startAssessmentRunExecution({ executionId, actorUserId: respondentId })
+      expect(started.state).toBe('STARTED')
+    }
+  }, 60_000)
+
   async function grantFixture(actorId: string, product: 'SCHOOL' | 'SURVEY', scopeId: string, publicationHash: string) {
     const grantId = uid()
     const capability = product === 'SCHOOL' ? 'report.publish' : 'data.reinterpret'
@@ -273,6 +257,34 @@ suite('S6 three complete synthetic School assessment and reporting chains', () =
     `
     return grantId
   }
+
+  it('E25 reads the original FINAL after a new report and declaration are registered and rejects revoked consent', async () => {
+    const execution = await complete('M_A')
+    const read = () => prisma.$transaction(tx => readSchoolDevelopmentReport(tx, student, execution))
+    const before = await read()
+    const publication = await loadCompositePublicationPlan(execution.publicationHash)
+    const original = reportContent.developmentReportV1
+    const nextText = { ...original.text, header: 'Synthetic R2' }
+    const next = { text: nextText, identity: { ...original.identity, version: '2.0.0', digest: canonicalHash(nextText) } }
+    const nextManifest = structuredClone(declarations.developmentManifestV1)
+    nextManifest.plans[0].title = 'Unrelated v2 declaration'
+    const resolve = history.createDevelopmentReportHistory([declarations.developmentManifestV1, nextManifest], [original, next])
+    try {
+      vi.spyOn(history, 'developmentReportSelection').mockImplementation(resolve)
+      vi.spyOn(reportContent, 'developmentReportIdentity', 'get').mockReturnValue(next.identity)
+      vi.spyOn(reportContent, 'developmentReportText', 'get').mockReturnValue(next.text)
+      vi.spyOn(declarations, 'studentDevelopmentManifestHash', 'get').mockReturnValue(canonicalHash(nextManifest))
+      // The old C/P/R has also been withdrawn from the new-assignment adapter.
+      vi.spyOn(scaleMaterials, 'studentDevelopmentScaleDraft').mockImplementation(() => { throw new Error('withdrawn for new use') })
+      expect(resolve({ ...publication, studentDevelopmentReport: next.identity,
+        studentDevelopment: { ...publication.studentDevelopment!, declarationHash: canonicalHash(nextManifest) },
+      }).report.identity.version).toBe('2.0.0')
+      expect(await read()).toEqual(before)
+      expect(before.header.templateVersion).toBe('1.0.0')
+      await prisma.assessmentAttemptConsent.update({ where: { id: execution.guardianConsentId }, data: { revokedAt: new Date() } })
+      await expect(read()).rejects.toThrow('REPORT_RESTRICTED')
+    } finally { vi.restoreAllMocks() }
+  }, 60_000)
 
   it('renders G science, M motivational and H support projections from canonical FINALs, then denies revoked print', async () => {
     const gifted = await complete('G_D_SCI')
@@ -330,7 +342,7 @@ suite('S6 three complete synthetic School assessment and reporting chains', () =
       await tx.surveyResearcherGrant.create({ data: { userId: researcherId, grantedBy: seed.schoolAdmin!.userId, status: 'ACTIVE' } })
       await tx.surveyMfaCredential.create({ data: { userId: researcherId, enabled: true, secretCipher: 'synthetic fixture' } })
       await tx.surveyProject.create({ data: { id: projectId, ownerUserId: researcherId, title: '合成研究', collectionMode: 'SINGLE_UNLINKED' } })
-      const digest = developmentResearchDisclosureHash(projectId, motivation.publicationHash)
+      const digest = developmentResearchDisclosureHash(projectId, motivation.publicationHash, developmentReportIdentity.digest)
       const consent = { subjectUserId: student.userId, purpose: feature + 'research:' + projectId + ':' + motivation.episodeId,
         visibilityScope: feature + organizationId + ':' + digest, consentHash: digest,
         consentVersion: developmentReportIdentity.version, acceptedAt: new Date() }

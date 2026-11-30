@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "task": "ecab_visualassembly",
+  "identities": [
+    {
+      "testType": "ecab_visualassembly",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    }
+  ],
+  "backend": {
+    "file": "package.ts",
+    "export": "executionEntries"
+  },
+  "frontend": [
+    {
+      "testType": "ecab_visualassembly",
+      "engineVersion": "1.0.0",
+      "file": "server-version/frontend/src/modules/cognitive/tasks/ecab_visualassembly/task.registry.tsx",
+      "export": "entry"
+    }
+  ],
+  "catalog": {
+    "file": "governance.ts",
+    "export": "catalog"
+  },
+  "presentation": {
+    "file": "participant-presentation.ts",
+    "export": "participantPresentations"
+  },
+  "scientific": {
+    "file": "scientific.ts",
+    "export": "scientificGovernance"
+  },
+  "seeds": {
+    "file": "seeds.ts",
+    "export": "seeds",
+    "orders": []
+  },
+  "acceptance": {
+    "frontendSuites": [
+      "src/modules/cognitive/tasks/shared/cognitive-ability/reasoning/ReasoningItemStage.test.tsx"
+    ]
+  }
+}

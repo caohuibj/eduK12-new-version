@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ecab_patternconstruction",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "materialSha256": "d3d2ccb2c5821359d35ae1cb2980f854567ff4675848e9226ba0383c7618d41f",
+          "formSha256": "68171649f962c3a35afb6f6a3c4ceb7c1b0781df7ed489d327fd2c433daff714",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_REASONING_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "state": {
+                "formHash": "68171649f962c3a35afb6f6a3c4ceb7c1b0781df7ed489d327fd2c433daff714",
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 2500,
+                "presentedAt": null,
+                "position": 2,
+                "practiceRound": 0,
+                "passed": 2,
+                "observations": [
+                  {
+                    "presentedAt": 0,
+                    "answeredAt": 1000,
+                    "observation": {
+                      "itemId": "fixture-t05-formal-1",
+                      "status": "ANSWER",
+                      "answer": [
+                        {
+                          "tileId": "fixture-triangle",
+                          "turns": 0
+                        },
+                        {
+                          "tileId": "fixture-triangle",
+                          "turns": 1
+                        },
+                        {
+                          "tileId": "fixture-triangle",
+                          "turns": 2
+                        },
+                        {
+                          "tileId": "fixture-triangle",
+                          "turns": 3
+                        }
+                      ],
+                      "durationMs": 800,
+                      "repeated": false
+                    }
+                  },
+                  {
+                    "presentedAt": 1000,
+                    "answeredAt": 2000,
+                    "observation": {
+                      "itemId": "fixture-t05-formal-2",
+                      "status": "ANSWER",
+                      "answer": [
+                        {
+                          "tileId": "fixture-triangle",
+                          "turns": 0
+                        },
+                        {
+                          "tileId": "fixture-triangle",
+                          "turns": 1
+                        },
+                        {
+                          "tileId": "fixture-triangle",
+                          "turns": 2
+                        },
+                        {
+                          "tileId": "fixture-triangle",
+                          "turns": 3
+                        }
+                      ],
+                      "durationMs": 800,
+                      "repeated": false
+                    }
+                  }
+                ],
+                "endReason": "COMPLETED"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": 2,
+          "denominator": 2,
+          "validItems": 2,
+          "pendingItems": 0,
+          "missingItems": 0,
+          "medianMs": 800
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "materialSha256": "d3d2ccb2c5821359d35ae1cb2980f854567ff4675848e9226ba0383c7618d41f",
+          "formSha256": "68171649f962c3a35afb6f6a3c4ceb7c1b0781df7ed489d327fd2c433daff714",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": []
+      },
+      "expectedError": "PROTOCOL_DEVIATION"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "materialSha256": "d3d2ccb2c5821359d35ae1cb2980f854567ff4675848e9226ba0383c7618d41f",
+          "formSha256": "68171649f962c3a35afb6f6a3c4ceb7c1b0781df7ed489d327fd2c433daff714",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_REASONING_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "state": {
+                "formHash": "68171649f962c3a35afb6f6a3c4ceb7c1b0781df7ed489d327fd2c433daff714",
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 2500,
+                "presentedAt": null,
+                "position": 1,
+                "practiceRound": 0,
+                "passed": 2,
+                "observations": [
+                  {
+                    "presentedAt": 0,
+                    "answeredAt": 1000,
+                    "observation": {
+                      "itemId": "fixture-t05-formal-1",
+                      "status": "MISSING",
+                      "reason": "TECHNICAL_INTERRUPTION",
+                      "repeated": false
+                    }
+                  }
+                ],
+                "endReason": "WITHDRAWN"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": null,
+          "denominator": null,
+          "validItems": 0,
+          "pendingItems": 0,
+          "missingItems": 2,
+          "medianMs": null
+        },
+        "qualityFlags": {
+          "missing": true,
+          "pending": false
+        }
+      }
+    }
+  ]
+}
