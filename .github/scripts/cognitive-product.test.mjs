@@ -70,3 +70,16 @@ test('the real PostgreSQL intake and scorer freeze cannot qualify when opt-in te
  const skipped=structuredClone(report);skipped.testResults[1].assertionResults[0].status='pending';assert.throws(()=>verifyBehaviorReport(skipped));
  const missing=structuredClone(report);missing.testResults.pop();assert.throws(()=>verifyBehaviorReport(missing));
 });
+
+test('shared memory and speed changes require both actual task suites and the existing product checks',()=>{
+ const files=[entry('server-version/backend/src/modules/cognitive-ability/memory-speed/protocol.ts'),
+   entry('server-version/frontend/src/modules/cognitive/tasks/shared/cognitive-ability/memory-speed/MemorySpeedStep.tsx')];
+ const p=cognitiveProductPlan(files,base,head,read,read);
+ assert.equal(p.focus,'memory-speed');
+ assert.deepEqual(requiredChecks(needs(p),false),['scope','cognitive-product','docker','codeql']);
+ const commands=productCommands('/candidate',p);
+ assert.ok(commands.find(c=>c.name==='memory-speed-backend').args.includes('src/__tests__/cognitive-ability/memory-speed.test.ts'));
+ assert.ok(commands.find(c=>c.name==='memory-speed-frontend').args.some(a=>a.endsWith('/MemorySpeedStep.test.tsx')));
+ for(const extra of [entry('server-version/backend/prisma/schema.prisma'),{...files[0],status:'D',newMode:'000000'},entry(files[0].file.replace('protocol.ts','../routes.ts'))])
+  assert.equal(cognitiveProductPlan([...files,extra],base,head,read,read),null);
+});
