@@ -6,6 +6,7 @@ import {
   serializeCognitiveOnboardingDecision,
   formatCognitiveOnboardingDecision,
   cognitiveOnboardingExitCode,
+  cognitiveEngineeringMergeReady,
   type CognitiveBlockerV1,
 } from '../modules/cognitive/onboarding/decision'
 const manifests = require('../../../scripts/cognitive/manifests.cjs')
@@ -142,6 +143,9 @@ async function main() {
       }
   }
   const decisions = []
+  const engineeringCandidates = new Set<string>()
+  const identityKey = (id: { testType: string; engineVersion: string; scoringVersion: string }) =>
+    JSON.stringify([id.testType, id.engineVersion, id.scoringVersion])
   try {
     const { getCognitiveRegistryEntry } = await import(
       '../modules/cognitive/cognitive.registry'
@@ -171,6 +175,9 @@ async function main() {
     const { catalogTaxonomyIssues, catalogConfigTaxonomyIssues } = await import('../modules/cognitive/onboarding/taxonomy')
     const { validateExecutableFixtures } = await import(
       '../modules/cognitive/onboarding/fixtures'
+    )
+    const { createSyntheticCognitiveAbilityFixture, withSyntheticCognitiveAbilityFixture } = await import(
+      '../modules/cognitive/onboarding/synthetic-ability-fixtures'
     )
     const taxonomyOverrides = listNativeTaxonomyConfigOverrides()
     for (const selected of selectedPackages)
@@ -233,7 +240,11 @@ async function main() {
             s.engineVersion === id.engineVersion &&
             s.scoringVersion === id.scoringVersion,
         )
-        if (!seeds.length)
+        const synthetic = createSyntheticCognitiveAbilityFixture({
+          testType: id.testType, engineVersion: id.engineVersion, scoringVersion: id.scoringVersion,
+        })
+        const readinessConfigs = seeds.length ? seeds.map(seed => seed.config) : synthetic ? [synthetic.config] : []
+        if (!readinessConfigs.length)
           pilot.push({
             ...add(
               'COG_CONFIG_FIXTURE_MISSING',
@@ -243,10 +254,10 @@ async function main() {
             ),
             gate: 'PILOT_PUBLISH',
           })
-        for (const seed of seeds)
+        for (const config of readinessConfigs)
           for (const issue of evaluateCognitiveProductReadiness(
             definition,
-            seed.config,
+            config,
           ).blockers)
             pilot.push({
               ...add(
@@ -275,15 +286,9 @@ async function main() {
         stage('presentation',local)
         const file = `${selected.directory}/fixtures/${id.engineVersion}-${id.scoringVersion}.json`
         try {
-          pilot.push(
-            ...validateExecutableFixtures(
-              entry,
-              JSON.parse(
-                fs.readFileSync(path.join(manifests.ROOT, file), 'utf8'),
-              ),
-              file,
-            ),
-          )
+          const rawFixture = JSON.parse(fs.readFileSync(path.join(manifests.ROOT, file), 'utf8'))
+          pilot.push(...withSyntheticCognitiveAbilityFixture(synthetic, rawFixture, () =>
+            validateExecutableFixtures(entry, rawFixture, file)))
         } catch (e) {
           pilot.push({
             ...add(
@@ -296,6 +301,21 @@ async function main() {
           })
         }
         stage('fixtures-scorer-report',pilot)
+        if (synthetic) {
+          if (seeds.length === 0) engineeringCandidates.add(identityKey(id))
+          const missingLiveSource: CognitiveBlockerV1 = {
+            ...add(
+              'COG_APPROVED_MATERIAL_REQUIRED',
+              'ASSET',
+              'Participant pilot use requires approved exact private material and native entry authority independently of synthetic scorer validation.',
+              selected.seedFile,
+            ),
+            gate: 'PILOT_PUBLISH',
+            remediation: { type: 'ADD_EVIDENCE', hint: 'Provide the approved exact private material source and native entry authority.' },
+          }
+          pilot.push(missingLiveSource)
+          stage('live-pilot-source', [missingLiveSource])
+        }
         const governance = cognitiveGovernance.filter(
           (g) =>
             g.testType === id.testType &&
@@ -365,7 +385,11 @@ async function main() {
       }),
     )
   }
-  const exitCode = cognitiveOnboardingExitCode(decisions)
+  let exitCode = cognitiveOnboardingExitCode(decisions)
+  if (selection.engineeringMerge && decisions.length && decisions.every(decision =>
+    cognitiveEngineeringMergeReady(decision, engineeringCandidates.has(identityKey(decision.identity))))) {
+    exitCode = 0
+  }
   if(selection.batch) {
     process.stdout.write(JSON.stringify({schemaVersion:1,kind:'cognitive-onboarding-batch',selectedTasks:selection.tasks,
       selectedIdentities:selectedPackages.flatMap((p: any)=>p.identities.map(({testType,engineVersion,scoringVersion}: any)=>({testType,engineVersion,scoringVersion}))),

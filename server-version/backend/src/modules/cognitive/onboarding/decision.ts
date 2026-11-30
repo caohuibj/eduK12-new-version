@@ -168,6 +168,15 @@ export const cognitiveOnboardingExitCode = (decisions: readonly CognitiveOnboard
   }) ? 0 : 1
 )
 
+/** Full-registry CI can verify a seedless private task while its live publication stays blocked. */
+export function cognitiveEngineeringMergeReady(decision: CognitiveOnboardingDecisionV1, seedlessSynthetic: boolean): boolean {
+  if (decision.pilotPublish.ready) return true
+  const errors = decision.pilotPublish.blockers.filter(blocker => blocker.severity === 'ERROR')
+  return seedlessSynthetic && decision.technical.ready && decision.scientific.declarationValid
+    && errors.length === 1 && errors[0].code === 'COG_APPROVED_MATERIAL_REQUIRED'
+    && errors[0].domain === 'ASSET' && errors[0].gate === 'PILOT_PUBLISH'
+}
+
 /** Text and JSON render the same decision; technical and scientific gates stay separate. */
 export const formatCognitiveOnboardingDecision = (decision: CognitiveOnboardingDecisionV1): string => {
   const parsed = JSON.parse(serializeCognitiveOnboardingDecision(decision)) as CognitiveOnboardingDecisionV1

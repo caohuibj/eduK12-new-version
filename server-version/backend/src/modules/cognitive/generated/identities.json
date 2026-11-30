@@ -468,6 +468,56 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "ecab_conceptabstraction",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_expressivevocabulary",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_factrecall",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_figuralbalance",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_figuralconcept",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_oralarithmetic",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_patternconstruction",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_practicalreasoning",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_setrelations",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_visualassembly",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "effortdiscount",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
@@ -1131,6 +1181,46 @@
     },
     {
       "testType": "dynamicworld",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_conceptabstraction",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_expressivevocabulary",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_factrecall",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_figuralbalance",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_figuralconcept",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_oralarithmetic",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_patternconstruction",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_practicalreasoning",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_setrelations",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_visualassembly",
       "engineVersion": "1.0.0"
     },
     {
