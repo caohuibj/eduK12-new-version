@@ -11,7 +11,7 @@ export const runnerTasks=['lineangle','sharegame','embeddedfigures','icarmatrix'
 export function verifyRegistrationReport(report){
  const rows=(report.testResults||[]).flatMap(file=>file.assertionResults||[]);
  assert.equal(report.numFailedTests,0,'Runner failures');
- for(const title of [registrationTitle,...runnerTasks.map(t=>t+' current report seed enters its actual introduction through the host')])
+ for(const title of [registrationTitle,...runnerTasks.map(t=>t+' current report seed starts its task-specific practice directly from the shared host')])
   assert.equal(rows.filter(row=>row.title===title&&row.status==='passed').length,1,'Missing actual runner assertion: '+title);
 }
 export function verifyBehaviorReport(report){

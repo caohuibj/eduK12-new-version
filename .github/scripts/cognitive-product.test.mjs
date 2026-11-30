@@ -48,7 +48,7 @@ test('the directed recipe runs real behavior without unrelated catalog suites or
  assert.match(text,/cognitive-union-readiness/);
 });
 test('empty filtered wrong-title and failed registration output cannot pass the selected assertion',()=>{
- verifyRegistrationReport({numFailedTests:0,testResults:[{assertionResults:[registrationTitle,...runnerTasks.map(t=>t+' current report seed enters its actual introduction through the host')].map(title=>({title,status:'passed'}))}]});
+ verifyRegistrationReport({numFailedTests:0,testResults:[{assertionResults:[registrationTitle,...runnerTasks.map(t=>t+' current report seed starts its task-specific practice directly from the shared host')].map(title=>({title,status:'passed'}))}]});
  for(const row of [{title:registrationTitle,status:'pending'},{title:'not the selected test',status:'passed'}])assert.throws(()=>verifyRegistrationReport({numFailedTests:0,testResults:[{assertionResults:[row]}]}));
  assert.throws(()=>verifyRegistrationReport({numFailedTests:0,testResults:[]}));
  assert.throws(()=>verifyRegistrationReport({numFailedTests:1,testResults:[{assertionResults:[{title:registrationTitle,status:'passed'}]}]}));
