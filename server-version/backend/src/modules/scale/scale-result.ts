@@ -2,6 +2,8 @@ import { matchRawScoreFeedback, rawScoreFeedbackMatchSchema, type RawScoreFeedba
 import {
   hashScaleDefinition,
   scaleDirectionSchema,
+  scaleQualityForScores,
+  usesIndependentAvailableMeans,
   type ScaleDefinitionV2,
   type ScaleInterpretationDefinition,
 } from './scale-definition'
@@ -178,17 +180,12 @@ const scaleResultV2Schema = z.object({
       })
     }
   })
-  const canonicalScores = result.scores.filter((score) => score.canonical)
-  const expectedQualityStatus = canonicalScores.some((score) => score.status === 'not_calculable')
-    ? 'invalid'
-    : canonicalScores.some((score) => score.status === 'limited')
-      ? 'limited'
-      : 'interpretable'
+  const expectedQualityStatus = scaleQualityForScores(result.method.scoringVersion, result.scores)
   if (result.quality.status !== expectedQualityStatus) {
     context.addIssue({
       code: z.ZodIssueCode.custom,
       path: ['quality', 'status'],
-      message: `quality.status must be ${expectedQualityStatus} for canonical score statuses`,
+      message: `quality.status must be ${expectedQualityStatus} for this scoring version`,
     })
   }
   if (expectedQualityStatus === 'invalid' && !result.quality.flags.includes('score_not_calculable')) {
@@ -287,7 +284,8 @@ const caveatsFor = (
 ): string[] => {
   const caveats = [...definition.report.limitations]
   if (scoring.quality.status === 'limited') caveats.push('部分题目未回答，结果按量表定义以有限数据计算。')
-  if (scoring.quality.status === 'invalid') caveats.push('至少一个 canonical score 无法计算，因此不提供解释或群体参考。')
+  if (scoring.quality.status === 'invalid') caveats.push(usesIndependentAvailableMeans(definition)
+    ? '本部分回答不足，暂不形成描述。' : '至少一个 canonical score 无法计算，因此不提供解释或群体参考。')
   if (definition.referencePolicy.type === 'none') caveats.push('未提供群体参考。')
   references.forEach((reference) => {
     if (reference.percentile?.estimated) caveats.push('百分位由文献均值、标准差和正态分布假设估算。')

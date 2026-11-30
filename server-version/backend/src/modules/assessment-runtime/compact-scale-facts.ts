@@ -1,3 +1,4 @@
+import { scaleQualityForScores } from '../scale/scale-definition'
 import { sharedControlWritesEnabled } from './shared-control-records'
 import { canonicalHash } from './canonical'
 import { decryptCompactField, isCompactEncryptedField } from './compact-field-codec'
@@ -187,7 +188,7 @@ export const restoreCompactScaleFacts = async (facts: Facts, options: { full?: b
     return {...meta,value:row[0],status:row[1],prorated:row[2],answeredItems:answered,...row[4]}
   })
   if(!facts.quality||!['interpretable','limited','invalid'].includes(facts.quality.status)||!Array.isArray(facts.quality.flags)||facts.quality.flags.some(flag=>!['missing_items','insufficient_items','score_not_calculable'].includes(flag)))throw new Error('Invalid compact result quality')
-  const canonicalScores=scores.filter(score=>score.canonical),quality=canonicalScores.some(s=>s.status==='not_calculable')?'invalid':canonicalScores.some(s=>s.status==='limited')?'limited':'interpretable'
+  const quality = scaleQualityForScores(base.method.scoringVersion, scores)
   if(quality!==facts.quality.status||(quality==='invalid'&&!facts.quality.flags.includes('score_not_calculable'))||(quality==='limited'&&!facts.quality.flags.some(f=>f==='missing_items'||f==='insufficient_items')))throw new Error('Compact result quality mismatch')
   if(scores.some(score=>(score.status==='not_calculable')!==(score.value===null)))throw new Error('Compact score status mismatch')
   if(facts.context!==null&&(!facts.context||facts.context.schemaVersion!==1||typeof facts.context.snapshotHash!=='string'||!facts.context.snapshotHash))throw new Error('Invalid result context binding')

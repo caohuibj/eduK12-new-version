@@ -290,7 +290,7 @@ const submitScaleAssessmentFinalImpl = async (input: FinalScaleSubmitInput, loca
     where: { id: input.assessmentId },
     include: {
       scale: {
-        select: { id: true, code: true, name: true, instrumentVersion: true, instrumentClass: true, definition: true, definitionHash: true },
+        select: { id: true, code: true, name: true, instrumentVersion: true, instrumentClass: true, standardSourceKind: true, definition: true, definitionHash: true },
       },
       questionnaireAssessment: {
         select: {
@@ -731,6 +731,7 @@ export const restartStandaloneScaleAssessment = async (assessmentId: string, use
             name: true,
             instrumentVersion: true,
             instrumentClass: true,
+            standardSourceKind: true,
             definition: true,
             status: true,
             visibility: true,

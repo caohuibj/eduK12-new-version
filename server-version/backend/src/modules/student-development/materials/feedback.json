@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "rulesVersion": "1.0.0",
+  "cutpointsAreResponseAnchorsOnly": {
+    "lowMax": 2,
+    "highMin": 4
+  },
+  "scales": {
+    "stu_gifted_observe_t_v1": {
+      "creative": {
+        "label": "创造性行为",
+        "description": "关注产生不同方案、修改与说明约束的行为。",
+        "action": "安排开放作品任务，允许多种合理解法。",
+        "highAnchor": "较经常观察到",
+        "lowAnchor": "较少观察到",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "curiosity": {
+        "label": "自主探索",
+        "description": "关注自主提问、探索和继续了解问题的体验或行为。",
+        "action": "留出一个学生自选的问题，提供材料及时间。",
+        "highAnchor": "较经常观察到",
+        "lowAnchor": "较少观察到",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "rule_discovery": {
+        "label": "规律发现",
+        "description": "观察在新任务中寻找规律、提出并修正猜想的行为。",
+        "action": "可提供未练习过的图形或规则问题，让学生解释发现。",
+        "highAnchor": "较经常观察到",
+        "lowAnchor": "较少观察到",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "transfer": {
+        "label": "应用与迁移",
+        "description": "观察把已学方法用于新例子的情况。",
+        "action": "提供一次同等学习机会后换用新材料，记录提示及解释。",
+        "highAnchor": "较经常观察到",
+        "lowAnchor": "较少观察到",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      }
+    },
+    "stu_gifted_observe_p_v1": {
+      "creation": {
+        "label": "日常创意",
+        "description": "关注普通材料的不同用途、改进与选择。",
+        "action": "提供安全的材料制作小作品，邀请解释不同方案。",
+        "highAnchor": "较经常观察到",
+        "lowAnchor": "较少观察到",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "exploration": {
+        "label": "日常探索",
+        "description": "关注家庭日常中的好奇、查找和选择活动。",
+        "action": "在日常活动提供可自主选择的探索机会，不强求表演。",
+        "highAnchor": "较经常观察到",
+        "lowAnchor": "较少观察到",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "learning": {
+        "label": "日常学习行为",
+        "description": "关注新规则的学习和后续应用。",
+        "action": "一起尝试陌生小游戏并观察学习过程，而不评价聪明程度。",
+        "highAnchor": "较经常观察到",
+        "lowAnchor": "较少观察到",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      }
+    },
+    "stu_gifted_interest_v1": {
+      "challenge": {
+        "label": "挑战兴趣",
+        "description": "描述主动尝试新任务的意愿。",
+        "action": "自主选择一个有适度挑战的任务；也可以暂缓。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "curiosity": {
+        "label": "自主探索",
+        "description": "关注自主提问、探索和继续了解问题的体验或行为。",
+        "action": "留出一个学生自选的问题，提供材料及时间。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      }
+    },
+    "stu_motive_reasons_v1": {
+      "external": {
+        "label": "外部要求",
+        "description": "描述来自检查、要求、奖励等学习理由。",
+        "action": "与老师讨论任务目标及可自主选择的方式。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "identified": {
+        "label": "个人认同",
+        "description": "描述对学习价值和个人目标的认可。",
+        "action": "将近期学习任务和自己在意的目标联系起来。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "intrinsic": {
+        "label": "兴趣理由",
+        "description": "描述因学习活动本身有趣而学习的认同。",
+        "action": "选择一个感兴趣的概念，花少量时间深入探索。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "introjected": {
+        "label": "自我评价压力",
+        "description": "描述因担心自我否定、内疚等而学习的认同，不是诊断。",
+        "action": "将评价焦点转到具体过程和进步，减少自我贬低。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "uncertain": {
+        "label": "理由不明确",
+        "description": "描述尚不清楚学习意义、机械完成的体验。",
+        "action": "讨论这门课能帮助理解的真实问题，尝试一个小目标。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      }
+    },
+    "stu_expect_value_cost_v1": {
+      "attainment": {
+        "label": "个人重要性",
+        "description": "描述该学科对自身成长目标的重要程度。",
+        "action": "写下一个自己重视的成长目标，不必与同学比较。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "effort_cost": {
+        "label": "精力成本",
+        "description": "描述完成该学科学习任务感受到的精力负担。",
+        "action": "和老师协商任务梯度、必要帮助和休息。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "emotion_cost": {
+        "label": "情绪成本",
+        "description": "描述因任务或评价产生的紧张、压力体验。",
+        "action": "可选择低压力练习、具体反馈及合适的支持。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "expectancy": {
+        "label": "成功期望",
+        "description": "描述对完成适切学习任务的把握。",
+        "action": "把难任务分为可完成步骤，收集具体成功证据。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "interest_value": {
+        "label": "兴趣价值",
+        "description": "描述所选学科的趣味和好奇。",
+        "action": "选择真实问题或可自主探索的材料。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "opportunity_cost": {
+        "label": "机会成本",
+        "description": "描述任务占用其他重要时间的程度。",
+        "action": "共同梳理任务优先顺序和可调整的安排。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "utility": {
+        "label": "用途价值",
+        "description": "描述所选学科与生活、目标和其他领域的关联。",
+        "action": "举出一个用该知识解决生活问题的例子。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      }
+    },
+    "stu_goal_engagement_v1": {
+      "behavior_engagement": {
+        "label": "行为投入",
+        "description": "描述实际参与、求助和完成课堂活动的自评。",
+        "action": "选一项可承担的课堂任务，确定完成步骤。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "cognitive_engagement": {
+        "label": "认知投入",
+        "description": "描述主动联系、解释、检查与比较方法。",
+        "action": "在一道题后写下为什么、何时能用这一方法。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "emotional_engagement": {
+        "label": "情感投入",
+        "description": "描述参与课堂的兴趣、期待和满足。",
+        "action": "与老师讨论哪类活动更容易产生参与感。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "mastery": {
+        "label": "掌握目标",
+        "description": "描述理解、改进和学习新方法的目标。",
+        "action": "尝试解释方法为何有效，并记录一次具体改进。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "performance_approach": {
+        "label": "表现趋近目标",
+        "description": "描述希望展示表现或获得突出成绩的目标。",
+        "action": "将展示机会与个人进步目标并列，避免公开排名。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "performance_avoidance": {
+        "label": "表现回避目标",
+        "description": "描述担心暴露错误或负面评价的体验。",
+        "action": "提供私下练习、允许提问的渠道及非比较反馈。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      }
+    },
+    "stu_school_needs_v1": {
+      "autonomy": {
+        "label": "自主支持",
+        "description": "描述课堂提供选择、表达与方法自主的感知。",
+        "action": "共同选择任务方法或顺序，保留共同学习目标。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "competence": {
+        "label": "胜任支持",
+        "description": "描述适度挑战、具体反馈及帮助的感知。",
+        "action": "安排分层任务及可操作的下一步反馈。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "pressure": {
+        "label": "感知压力",
+        "description": "描述受固定要求、比较或表达受限的体验。",
+        "action": "减少公开比较，讨论可以调整的课堂要求。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "relatedness": {
+        "label": "关系支持",
+        "description": "描述被老师同伴尊重、听见与参与的机会。",
+        "action": "安排安全的小组角色和可向信任对象求助的机会。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      }
+    },
+    "stu_srl_v1": {
+      "adjustment": {
+        "label": "策略调整",
+        "description": "描述改变方法、针对复习和具体求助习惯。",
+        "action": "根据自测结果选择下一次需要复习的内容。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "monitoring": {
+        "label": "学习监控",
+        "description": "描述自测、理解检查和错误觉察习惯。",
+        "action": "合上材料做一次小自测，再比较实际掌握。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "planning": {
+        "label": "学习计划",
+        "description": "描述目标、顺序、时间和休息的安排习惯。",
+        "action": "学习前写下一个目标与预计所需时间。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      }
+    },
+    "stu_school_wellbeing_v1": {
+      "agency": {
+        "label": "行动与求助资源",
+        "description": "描述知道如何开始行动和获取帮助。",
+        "action": "记下一个可信任的老师和可以使用的求助渠道。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "belonging": {
+        "label": "学校归属体验",
+        "description": "描述与同伴、班级及他人的连接。",
+        "action": "选择一个低压力合作活动，或向信任的人表达希望。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "joy": {
+        "label": "学校愉悦体验",
+        "description": "描述近两周学校中的愉悦和期待。",
+        "action": "选择一项自己期待的学校活动，必要时与老师商量。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "purpose": {
+        "label": "学校意义体验",
+        "description": "描述学校活动的意义和成长方向。",
+        "action": "寻找一个对自己有意义的学校活动或目标。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      }
+    },
+    "stu_school_context_v1": {
+      "adult_support": {
+        "label": "成人支持资源",
+        "description": "描述学校可信任成人及求助机会。",
+        "action": "学校明确可联系人员与实际渠道；学生可自主选择。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "load": {
+        "label": "学习负担体验",
+        "description": "描述学习任务占用休息与自主时间的感知。",
+        "action": "与老师和家长协商任务优先顺序，保留休息时间。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "peer_support": {
+        "label": "同伴支持资源",
+        "description": "描述同伴倾听、参与及合作机会。",
+        "action": "提供自愿、安全的合作机会和同伴支持。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "rest": {
+        "label": "休息与恢复机会",
+        "description": "描述作息、放松和精力体验。",
+        "action": "讨论如何保障实际休息，并了解影响休息的条件。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "safety": {
+        "label": "学校安全资源",
+        "description": "描述在校园感到安全、了解保护和求助方式。",
+        "action": "明确保护途径和可信任成人；可单独联系学校。",
+        "highAnchor": "较多认同",
+        "lowAnchor": "较少认同",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      }
+    },
+    "stu_support_function_t_v1": {
+      "change": {
+        "label": "近期变化观察",
+        "description": "描述与平时相比是否发生变化，不判断变化方向或性质。",
+        "action": "记录变化情境、开始时间和具体行为；与本人及专业人员核实。",
+        "highAnchor": "较经常观察到",
+        "lowAnchor": "较少观察到",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "interaction": {
+        "label": "学校人际互动",
+        "description": "描述合作、求助及日常互动机会。",
+        "action": "创造低压力互动机会，记录实际观察。",
+        "highAnchor": "较经常观察到",
+        "lowAnchor": "较少观察到",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "participation": {
+        "label": "学校活动参与",
+        "description": "描述有机会时的课堂参与行为，不代表临床状态。",
+        "action": "提供可进入的任务和适当支持，记录具体情境。",
+        "highAnchor": "较经常观察到",
+        "lowAnchor": "较少观察到",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      }
+    },
+    "stu_support_function_p_v1": {
+      "change": {
+        "label": "近期变化观察",
+        "description": "描述与平时相比是否发生变化，不判断变化方向或性质。",
+        "action": "记录变化情境、开始时间和具体行为；与本人及专业人员核实。",
+        "highAnchor": "较经常观察到",
+        "lowAnchor": "较少观察到",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      },
+      "daily": {
+        "label": "家庭生活参与",
+        "description": "描述家庭日常、休息和表达需求的观察。",
+        "action": "倾听孩子近期需求，协商作息和可获得的帮助。",
+        "highAnchor": "较经常观察到",
+        "lowAnchor": "较少观察到",
+        "middleAnchor": "回答处于中间程度或呈现不同体验",
+        "unavailable": "回答或观察机会不足，暂不形成描述。",
+        "noClinicalOrRanking": true
+      }
+    }
+  },
+  "taskTexts": {
+    "G01": "本次图形规律选择答对{correct}/{valid}道。可尝试解释图形变化的依据。",
+    "G02": "本次满足全部条件的排列答对{correct}/{valid}道。可尝试逐条检查约束。",
+    "G03": "本次空间旋转答对{correct}/{valid}道。可尝试画出不同方向的视图。",
+    "G04": "初始、教学后、双步及复访各自报告；未访次不评价保持。可尝试将规则用于新问题。",
+    "G05": "本次经人工复核的数学论证得分{points}/{maxPoints}，可从具体论证步骤继续探索。",
+    "G06": "分别观察实验比较与证据解释；可以尝试区分变量控制和结论范围。",
+    "G07": "按作品中的具体证据反馈，不用创意总分；可以提出另一种方法并说明如何检验。",
+    "M01": "在本次不同点数和难度下选择挑战{hard}/{choices}次，选择没有优劣；请考虑任务的成功机会与兴趣。",
+    "M02": "本次真实答错后记录了重试、提示、换题或结束的选择。它们都可能是合理的策略。",
+    "M03": "将自己判断答对的概率与实际作答配对，可以练习自测和反馈。",
+    "M04": "比较本次相同重学时间下的前后表现，可尝试根据自测分配复习时间。",
+    "H01": "依据场景信息作解释；当信息不足时，先询问而不是直接猜测。此任务不判断心理健康。"
+  },
+  "globalDisclaimer": "仅描述本次回答或任务表现；不作诊断、排名、录取或能力定型。"
+}

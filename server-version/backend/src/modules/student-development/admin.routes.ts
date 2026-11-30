@@ -1,3 +1,5 @@
+import { studentDevelopmentFormDraft } from './form-materials'
+import { studentDevelopmentScaleDraft } from './scale-materials'
 import { Router } from 'express'
 import { error, instrumentError, success } from '../../utils/response'
 import { listStudentDevelopmentPlans, selectStudentDevelopmentPlan, StudentDevelopmentError,
@@ -27,8 +29,18 @@ studentDevelopmentAdminRouter.get('/preview', (req, res, next) => {
     return success(res, {
       selection: selection.data, maturity: plan.maturity, purpose: plan.purpose,
       blockers: plan.blocked ?? ['PILOT_ONLY'],
-      slots: slots.map(({ slotKey, logicalTool, family, phase, requiredForReport }) =>
-        ({ slotKey, logicalTool, family, phase, requiredForReport })),
+      slots: slots.map(({ slotKey, logicalTool, family, phase, requiredForReport }) => {
+        const base = { slotKey, logicalTool, family, phase, requiredForReport }
+        if (family === 'SCALE') {
+          const { identity, releaseState, content } = studentDevelopmentScaleDraft(logicalTool, selection.data)
+          return { ...base, material: { identity, releaseState, itemCount: content.items.length } }
+        }
+        if (family === 'FORM_SECTION') {
+          const { identity, releaseState, fields } = studentDevelopmentFormDraft(logicalTool, selection.data)
+          return { ...base, material: { identity, releaseState, itemCount: fields.length } }
+        }
+        return base
+      }),
     })
   } catch (cause) {
     if (cause instanceof StudentDevelopmentError) return instrumentError(res, cause.code, selectionMessages[cause.code] ?? '该方案组合不可用', 422)
