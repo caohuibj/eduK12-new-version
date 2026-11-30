@@ -6,6 +6,7 @@ import {
   serializeCognitiveOnboardingDecision,
   formatCognitiveOnboardingDecision,
   cognitiveOnboardingExitCode,
+  cognitiveEngineeringMergeReady,
   type CognitiveBlockerV1,
 } from '../modules/cognitive/onboarding/decision'
 const manifests = require('../../../scripts/cognitive/manifests.cjs')
@@ -142,6 +143,9 @@ async function main() {
       }
   }
   const decisions = []
+  const engineeringCandidates = new Set<string>()
+  const identityKey = (id: { testType: string; engineVersion: string; scoringVersion: string }) =>
+    JSON.stringify([id.testType, id.engineVersion, id.scoringVersion])
   try {
     const { getCognitiveRegistryEntry } = await import(
       '../modules/cognitive/cognitive.registry'
@@ -298,6 +302,7 @@ async function main() {
         }
         stage('fixtures-scorer-report',pilot)
         if (synthetic) {
+          if (seeds.length === 0) engineeringCandidates.add(identityKey(id))
           const missingLiveSource: CognitiveBlockerV1 = {
             ...add(
               'COG_APPROVED_MATERIAL_REQUIRED',
@@ -380,7 +385,11 @@ async function main() {
       }),
     )
   }
-  const exitCode = cognitiveOnboardingExitCode(decisions)
+  let exitCode = cognitiveOnboardingExitCode(decisions)
+  if (selection.engineeringMerge && decisions.length && decisions.every(decision =>
+    cognitiveEngineeringMergeReady(decision, engineeringCandidates.has(identityKey(decision.identity))))) {
+    exitCode = 0
+  }
   if(selection.batch) {
     process.stdout.write(JSON.stringify({schemaVersion:1,kind:'cognitive-onboarding-batch',selectedTasks:selection.tasks,
       selectedIdentities:selectedPackages.flatMap((p: any)=>p.identities.map(({testType,engineVersion,scoringVersion}: any)=>({testType,engineVersion,scoringVersion}))),
