@@ -11,6 +11,7 @@ import { decodeCompositeFinalFacts, decodeCompositeFinalRaw } from '../../module
 import { getMathSupportScaleDraft } from '../../modules/math-learning-support/scale-materials'
 import { mathSupportMissingResponseValue } from '../../modules/math-learning-support/scale-responses'
 import { hasMathSupportClassSharing } from '../../modules/math-learning-support/class-sharing.service'
+import { loadMathLearningBank } from '../../modules/math-learning-support/learning-materials'
 import { loadMathSituationModule } from '../../modules/math-learning-support/situation-materials'
 import { loadMathCoreBank } from '../../modules/math-learning-support/core-materials'
 import { validateStorageKey } from '../../services/exportArtifactService'
@@ -618,8 +619,11 @@ suite('School math support assignment through student report in PostgreSQL', () 
     }), 201)
     const episodePath = '/episodes/' + episode.id
     const profile = listMathSupportProfiles().find(row => row.band === 'P1' && row.form === episode.form)!
+    const taskId = profile.optionalStudentTools.find(id => id.endsWith('_reengage'))!
+    const exposure = getMathSupportExposure(taskId)!.confirmationKey
     const frozen = expectOk(await request(teacher, episodePath + '/compile', {
-      protocolKey: profile.protocolKey, form: profile.form, knowledgeStates: {},
+      protocolKey: profile.protocolKey, form: profile.form, knowledgeStates: { [exposure]: 'TAUGHT' },
+      optionalStudentTools: [taskId],
       accommodations: { neutralReadAloud: false, inputMode: 'SELF' },
     }, 'POST', { 'If-Match': '1' }))
     const { assignmentIds: [assignmentId] } = expectOk(await request(teacher, episodePath + '/assign',
@@ -633,6 +637,40 @@ suite('School math support assignment through student report in PostgreSQL', () 
     const runtime = '/composite-attempts/' + started.attemptId + '/v2'
     const page = expectOk(await request(primary, runtime + '/whole'))
     const template = expectOk(await request(primary, runtime + '/whole/template/' + page.templateHash))
+    const behavior = template.units.find((row: any) => row.slotKey === taskId)
+    expect(behavior).toMatchObject({ unitType: 'COGNITIVE', testType: 'ml_math_reengage' })
+    const material = loadMathLearningBank().get(taskId)!
+    if (material.test_type !== 'ml_math_reengage') throw new Error('Wrong test material')
+    let revision = 0
+    const step = async (command?: object) => {
+      const response = expectOk(await request(primary, runtime + '/learning/' + taskId, { attemptEpoch: 1, expectedRevision: revision,
+        action: command ? { type: 'commit', command } : { type: 'start' } }))
+      revision = response.revision
+      return response
+    }
+    const phasePath = runtime + '/learning/' + taskId
+    const phaseKey = { 'Idempotency-Key': randomUUID() }
+    const startCommand = { attemptEpoch: 1, expectedRevision: 0, action: { type: 'start' } }
+    const firstStep = expectOk(await request(primary, phasePath, startCommand, 'POST', phaseKey))
+    expect(expectOk(await request(primary, phasePath, startCommand, 'POST', phaseKey))).toEqual(firstStep)
+    expect(await request(primary, phasePath, { ...startCommand, action: { type: 'refresh' } }, 'POST', phaseKey))
+      .toMatchObject({ code: 409, json: { code: 'IDEMPOTENCY_CONFLICT' } })
+    revision = firstStep.revision
+    await step({ kind: 'practice' })
+    for (const item of material.practice) {
+      await step({ kind: 'answer', itemId: item.item_id, optionKey: item.answer_key })
+      await step({ kind: 'next' })
+    }
+    const first = await step({ kind: 'beginFormal' })
+    expect(JSON.stringify(first.view)).not.toMatch(/answer_key|rationale/)
+    const item = material.items[0]
+    const wrong = item.options.find(option => option.key !== item.answer_key)!
+    expect((await step({ kind: 'answer', itemId: item.item_id, optionKey: wrong.key })).view)
+      .toMatchObject({ phase: 'mathReengageDecision', itemId: item.item_id })
+    expect((await step({ kind: 'choose', itemId: item.item_id, selection: 'hint_retry' })).view)
+      .toMatchObject({ phase: 'mathReengageItem', retry: true, hint: item.hint })
+    await step({ kind: 'answer', itemId: item.item_id, optionKey: item.answer_key })
+    expect((await step({ kind: 'stop' })).status).toBe('LOCKED')
     const key = 'math_student_experience_p1_zh_cn'
     const slot = template.units.find((row: any) => row.slotKey === key)
     const draft = getMathSupportScaleDraft(key, 'P1')
@@ -650,7 +688,14 @@ suite('School math support assignment through student report in PostgreSQL', () 
     } } })
     expect(decodeCompositeFinalRaw(final.rawCipher, final.rawHash).units[key]).toMatchObject({ values: ['0', 2, refused] })
     expect(decodeCompositeFinalFacts(final.factsCipher, final.factsHash).units[key]).toMatchObject({ quality: { status: 'limited' } })
+    const taskFact = decodeCompositeFinalFacts(final.factsCipher, final.factsHash).units[taskId]
+    expect(taskFact).toMatchObject({ unitType: 'COGNITIVE', metrics: {
+      errorOpportunities: 1, reengaged: 1, hintChosen: 1, retryCorrect: 1, retryAccuracy: null, reengageRate: null,
+    } })
     const report = expectOk(await request(primary, episodePath + '/report?audience=STUDENT')).report
+    expect(report.cards.find((card: any) => card.text.includes('真实错误机会'))).toMatchObject({
+      metric: { value: null, validN: 1, plannedN: 6 },
+    })
     expect(report.cards.find((card: any) => card.type === 'self' && card.text.startsWith('数学兴趣'))).toMatchObject({
       metric: { value: null, validN: 2, plannedN: 3, quality: 'unavailable' },
     })

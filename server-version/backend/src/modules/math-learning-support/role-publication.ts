@@ -22,6 +22,10 @@ import {
   getMathCoreType, mathCoreConfigVersion, mathCoreMaterialSha256, mathCoreVersion, type MathCoreConfig,
 } from './core-identity'
 import { bindMathCoreTask } from './core-materials'
+import {
+  isMathReengageIdentity, mathLearningBand, mathLearningConfigVersion, mathLearningMaterialSha256, mathLearningVersion, type MathLearningConfig,
+} from './learning-identity'
+import { bindMathLearningMaterial } from './learning-materials'
 import { MathSupportEpisodeError } from './episode.service'
 
 const digest = z.string().regex(/^[a-f0-9]{64}$/)
@@ -107,20 +111,29 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
         definition: draft.definition, compiledRuntime: draft.runtime, referenceSets: [], mathSupportScale: mathSupportFrozenScale(draft) })
     } else if (tool.kind === 'SITUATIONAL' && (role === 'PARENT' || role === 'TEACHER_CLASS')) {
       slots.push(buildNativeMathSituationSlot({ toolId: tool.id, slotKey, band: materialBand, position }))
-    } else if (tool.kind === 'COGNITIVE' && role === 'STUDENT') {
+    } else if (role === 'STUDENT' && (tool.kind === 'COGNITIVE' || tool.testType === 'ml_math_reengage')) {
       const engine = tool.engineVersion
       const scoring = tool.scoringVersion
-      const type = engine && scoring && getMathCoreType(tool.testType ?? '', engine, scoring)
+      const coreType = engine && scoring && getMathCoreType(tool.testType ?? '', engine, scoring)
+      const reengagement = engine && scoring && isMathReengageIdentity(tool.testType ?? '', engine, scoring)
+      const type = coreType || (reengagement ? 'ml_math_reengage' : null)
       const profile = 'standard'
       if (!type || !tool.form || !engine || !scoring || tool.form !== definition.form)
         throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
-      bindMathCoreTask(tool.id, materialBand, tool.form)
-      const config: MathCoreConfig = {
-        band: materialBand, form: tool.form, materialDigest: mathCoreMaterialSha256,
+      const { form } = tool
+      const coreConfig: MathCoreConfig = {
+        band: materialBand, form, materialDigest: mathCoreMaterialSha256,
         neutralReadAloud: definition.accommodations.neutralReadAloud,
         report: { reportVersion: mathCoreVersion, referenceMode: 'none' },
       }
-      const configVersion = mathCoreConfigVersion(config)
+      const reengageConfig: MathLearningConfig | null = coreType ? null : {
+        band: mathLearningBand.parse(materialBand), form, materialDigest: mathLearningMaterialSha256,
+        report: { reportVersion: mathLearningVersion, referenceMode: 'none' as const },
+      }
+      if (reengageConfig) bindMathLearningMaterial('ml_math_reengage', reengageConfig)
+      else bindMathCoreTask(tool.id, materialBand, form)
+      const config = reengageConfig ?? coreConfig
+      const configVersion = reengageConfig ? mathLearningConfigVersion(reengageConfig) : mathCoreConfigVersion(coreConfig)
       const entry = getCognitiveRegistryEntry(type, engine, scoring)
       const cognitive = getCognitiveV2TaskDefinition(type, engine, scoring)
       if (configVersion !== tool.configVersion || !entry || !cognitive)

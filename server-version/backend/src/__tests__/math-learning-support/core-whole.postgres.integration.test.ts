@@ -132,7 +132,7 @@ suite('math support core WHOLE_V2 in isolated PostgreSQL with the frozen source'
     const stepPath = '/learning/' + encodeURIComponent(slot.slotKey)
     let revision = 0
     const send = async (path: string, body?: object, method = 'POST', headers: Record<string, string> = {}) => {
-      const result = await fetch(base + '/' + id + '/v2' + path, { method, headers: { 'content-type': 'application/json', ...headers },
+      const result = await fetch(base + '/' + id + '/v2' + path, { method, headers: { 'content-type': 'application/json', 'Idempotency-Key': randomUUID(), ...headers },
         ...(body ? { body: JSON.stringify(body) } : {}) })
       return { status: result.status, cache: result.headers.get('cache-control'), body: await result.json() }
     }

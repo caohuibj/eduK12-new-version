@@ -84,6 +84,7 @@ export function buildPrivateStudentReport(input: {
   const sourceRefs: MathSupportSource[] = []
   const cards: MathSupportCard[] = []
   let requestedConfidence: number | null = null
+  let reengagementObserved = false
   let hasUsableEvidence = false
   let highBurden: number | null = null
   let highTension: number | null = null
@@ -118,6 +119,32 @@ export function buildPrivateStudentReport(input: {
       continue
     }
     if (fact.unitType !== 'COGNITIVE' || slot.unitType !== 'COGNITIVE') continue
+    if (fact.testType === 'ml_math_reengage') {
+      const { planned, errorOpportunities, reengaged, hintChosen, validRetryResponses, retryCorrect } =
+        Object.fromEntries(['planned', 'errorOpportunities', 'reengaged', 'hintChosen', 'validRetryResponses', 'retryCorrect']
+          .map(key => [key, count(fact.metrics[key])]))
+      const rate = errorOpportunities >= 3 ? reengaged / errorOpportunities : null
+      const accuracy = validRetryResponses >= 3 ? retryCorrect / validRetryResponses : null
+      if (planned !== 6 || errorOpportunities > planned || reengaged > errorOpportunities
+        || hintChosen > reengaged || validRetryResponses > reengaged || retryCorrect > validRetryResponses
+        || fact.metrics.reengageRate !== rate || fact.metrics.retryAccuracy !== accuracy)
+        throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+      reengagementObserved = errorOpportunities > 0
+      hasUsableEvidence ||= reengagementObserved
+      const ref = sourceRef()
+      cards.push({ type: 'task', sourceRefIndices: [ref],
+        text: errorOpportunities ? '本次出现 ' + errorOpportunities + ' 次真实错误机会，你有 ' + reengaged
+          + ' 次选择继续，其中 ' + hintChosen + ' 次先看一步提示。' : '这次活动没有出现可观察的错误机会。',
+        metric: { value: rate, unit: 'ratio', validN: errorOpportunities, plannedN: planned,
+          quality: rate === null ? 'unavailable' : 'complete' },
+      })
+      if (validRetryResponses > 0) cards.push({ type: 'task', sourceRefIndices: [ref],
+        text: '本次有效重试 ' + validRetryResponses + ' 次，答对 ' + retryCorrect + ' 次。',
+        metric: { value: accuracy, unit: 'ratio', validN: validRetryResponses, plannedN: reengaged,
+          quality: accuracy === null ? 'unavailable' : 'complete' },
+      })
+      continue
+    }
     const counts = { valid: count(fact.metrics.valid), correct: count(fact.metrics.correct),
       planned: count(fact.metrics.planned), notTaught: count(fact.metrics.notTaught) }
     const { valid, correct, planned, notTaught } = counts
@@ -147,7 +174,8 @@ export function buildPrivateStudentReport(input: {
   const actionRules = reportRules.rules.filter(rule => Object.prototype.hasOwnProperty.call(ruleEvidence, rule.id)
     && ruleEvidence[rule.id] !== null).sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id))
   const primaryActionIds = [...new Set(actionRules.flatMap(rule => rule.actionIds))].slice(0, reportRules.maximumPrimaryActions)
-  if (!primaryActionIds.length) primaryActionIds.push(hasUsableEvidence ? 'math_task_quantity' : reportRules.defaultActionWhenNoUsableEvidence)
+  if (!primaryActionIds.length) primaryActionIds.push(reengagementObserved ? 'math_student_error_help'
+    : hasUsableEvidence ? 'math_task_quantity' : reportRules.defaultActionWhenNoUsableEvidence)
   for (const rule of actionRules) {
     if (rule.actionIds.some(id => primaryActionIds.includes(id))) {
       cards.push({ type: 'action', text: rule.shortText, sourceRefIndices: [ruleEvidence[rule.id]!] })

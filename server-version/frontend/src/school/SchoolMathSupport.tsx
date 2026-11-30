@@ -55,7 +55,7 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
   const [error, setError] = useState('')
   const commandKeys = useRef(new Map<string, string>())
   const client = useMemo(() => attemptId && createEducationWholeV2Client(api,
-    apiPath + '/composite-attempts/' + encodeURIComponent(attemptId), { schoolLearningSteps: true, cacheTemplate: false }), [api, attemptId])
+    apiPath + '/composite-attempts/' + encodeURIComponent(attemptId), { schoolLearningSteps: true, cacheTemplate: false, idempotentLearningSteps: true }), [api, attemptId])
   const load = useCallback(() => api<{ assignments: Assignment[]; guardianCases: GuardianCase[] }>(apiPath + '/my-work'), [api])
   useEffect(() => {
     let current = true

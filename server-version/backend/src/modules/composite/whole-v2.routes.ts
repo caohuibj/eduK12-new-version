@@ -1,4 +1,9 @@
+import { decryptCompactField, encryptCompactField } from '../assessment-runtime/compact-field-codec'
+import { executeCommand } from '../organization/service'
+import { OrganizationDomainError } from '../organization/types'
 import { advanceMathCoreCheckpoint } from '../math-learning-support/core-checkpoint'
+import { advanceMathReengageCheckpoint } from '../math-learning-support/reengage-checkpoint'
+import { isMathReengageIdentity, mathLearningConfigSchema } from '../math-learning-support/learning-identity'
 import { getMathCoreType, mathCoreConfigSchema } from '../math-learning-support/core-identity'
 import { advanceReasoningCheckpoint } from '../student-development/reasoning/checkpoint'
 import { assertReasoningConfig, boundReasoningMaterials } from '../student-development/reasoning/binding'
@@ -287,21 +292,27 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       const learningTask = learningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
       const reasoningTask = reasoningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
       const mathTask = getMathCoreType(slot.testType, engineVersion, scoringVersion)
-      if (ctx.schoolMathSupport && !mathTask) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+      const reengagement = ctx.schoolMathSupport && isMathReengageIdentity(slot.testType, engineVersion, scoringVersion)
+      if (ctx.schoolMathSupport && !mathTask && !reengagement) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
       const seeds = ctx.attempt.unitSeedsEncrypted ? decodeCompositeUnitSeeds(ctx.attempt.unitSeedsEncrypted) : null
       const seed = seeds?.seeds[slot.slotKey]
-      if ((!learningTask && !reasoningTask && !mathTask) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch
+      if ((!learningTask && !reasoningTask && !mathTask && !reengagement) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch
         || (slot.profile !== 'standard' && slot.profile !== 'research')) throw new LearningProtocolError('REFERENCE_MISMATCH')
       const now = new Date()
       const expiresAt = ctx.checkpointExpiresAt?.(now) ?? new Date(ctx.attempt.startedAt.getTime() + 86_400_000)
       const binding = { attemptId: ctx.attempt.id, attemptEpoch, publicationHash: ctx.plan.publicationHash,
         allowedSlotKeys, slotKey: slot.slotKey, itemId: slot.itemId, expiresAt }
-      const result = await prisma.$transaction(async tx => {
+      const step = async (tx: Prisma.TransactionClient) => {
         await ctx.verifyAuthorityInTx!(tx)
         if (mathTask) {
           if (ctx.attempt.userId !== ctx.attempt.subjectUserId) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
           const config = mathCoreConfigSchema.parse(slot.sessionSnapshot.config)
           return advanceMathCoreCheckpoint(tx, { type: mathTask, config, configVersion, seed, binding, action, expectedRevision, now })
+        }
+        if (reengagement) {
+          if (ctx.attempt.userId !== ctx.attempt.subjectUserId) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+          const config = mathLearningConfigSchema.parse(slot.sessionSnapshot.config)
+          return advanceMathReengageCheckpoint(tx, { config, configVersion, seed, binding, action, expectedRevision, now })
         }
         if (learningTask) {
           const config = learningConfigSchema.parse(slot.sessionSnapshot.config)
@@ -319,9 +330,20 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
         const { plan, prior } = await bindSchoolReasoningPlan(tx, { attemptId: ctx.attempt.id, ...ctx.educationRun!,
           actorId: userId, organizationId, task: reasoningTask, config, seed, materials })
         return advanceReasoningCheckpoint(tx, { binding, plan, prior, materials, action, expectedRevision, now })
-      })
-      return success(res, result)
+      }
+      if (ctx.schoolMathSupport && ctx.attempt.organizationId) {
+        const commandKey = z.string().regex(/^[A-Za-z0-9_-]{16,128}$/).parse(req.get('Idempotency-Key'))
+        const receipt = await executeCommand({
+          organizationId: ctx.attempt.organizationId,
+          meta: { actorUserId: req.user.userId, commandKey }, serializeReceipt: true,
+          payload: { operation: 'MATH_SUPPORT_STEP', attemptId: ctx.attempt.id, slotKey: slot.slotKey, attemptEpoch, expectedRevision, action },
+          work: async tx => ({ cipher: encryptCompactField(await step(tx)) }),
+        })
+        return success(res, decryptCompactField<Awaited<ReturnType<typeof step>>>(receipt.cipher))
+      }
+      return success(res, await prisma.$transaction(step))
     } catch (err) {
+      if (err instanceof OrganizationDomainError) return instrumentError(res, err.code, err.message, err.statusCode)
       return respondError(res, err, '学校试测步骤暂不可用')
     }
   })

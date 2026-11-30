@@ -3,9 +3,10 @@ import type { MathSupportSlot } from './compile'
 import { mathCoreMaterialSha256 } from './core-identity'
 import { buildMathSupportFormSlot } from './form-materials'
 import { getMathSupportScaleDraft } from './scale-materials'
+import { mathLearningMaterialSha256 } from './learning-identity'
 import { describeMathSituationMaterial } from './situation-materials'
 
-export const learningBankSha256 = '77d170b05384163b397e0f9a6d995b39e6bafe84018fd71bff8a4a2982198e35'
+export const learningBankSha256 = mathLearningMaterialSha256
 
 /** Freezes immutable material requirements. The assignment transaction resolves current School admission separately. */
 export function bindPlannedMathSupportMaterial(slot: MathSupportSlot, position: number) {

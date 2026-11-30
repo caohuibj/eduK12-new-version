@@ -83,46 +83,47 @@ import { catalog as task80 } from '../tasks/hanziwordreading/governance'
 import { catalog as task81 } from '../tasks/hierarchicalshift/governance'
 import { catalog as task82 } from '../tasks/mandarinphonology/governance'
 import { catalog as task83 } from '../tasks/mandarinstory/governance'
-import { catalog as task84 } from '../tasks/ml_number_relations/governance'
-import { catalog as task85 } from '../tasks/ml_reasoning_evidence/governance'
-import { catalog as task86 } from '../tasks/ml_representation_model/governance'
-import { catalog as task87 } from '../tasks/modelconstruction/governance'
-import { catalog as task88 } from '../tasks/mot/governance'
-import { catalog as task89 } from '../tasks/motorretention/governance'
-import { catalog as task90 } from '../tasks/nineholepeg/governance'
-import { catalog as task91 } from '../tasks/orthographicposition/governance'
-import { catalog as task92 } from '../tasks/perceptual-confidence/governance'
-import { catalog as task93 } from '../tasks/personorientation/governance'
-import { catalog as task94 } from '../tasks/picturenarration/governance'
-import { catalog as task95 } from '../tasks/picturesource/governance'
-import { catalog as task96 } from '../tasks/picturewriting/governance'
-import { catalog as task97 } from '../tasks/pitchdiscrimination/governance'
-import { catalog as task98 } from '../tasks/placeorientation/governance'
-import { catalog as task99 } from '../tasks/posterroradjustment/governance'
-import { catalog as task100 } from '../tasks/rapidnaming/governance'
-import { catalog as task101 } from '../tasks/recognitionconfidence/governance'
-import { catalog as task102 } from '../tasks/referentialcommunication/governance'
-import { catalog as task103 } from '../tasks/repetitionpriming/governance'
-import { catalog as task104 } from '../tasks/revealedpreference/governance'
-import { catalog as task105 } from '../tasks/rhythmtapping/governance'
-import { catalog as task106 } from '../tasks/rotationadapt/governance'
-import { catalog as task107 } from '../tasks/sceneperspective/governance'
-import { catalog as task108 } from '../tasks/selectiverestudy/governance'
-import { catalog as task109 } from '../tasks/sentencereadingfluency/governance'
-import { catalog as task110 } from '../tasks/smelltasteid/governance'
-import { catalog as task111 } from '../tasks/soundflash/governance'
-import { catalog as task112 } from '../tasks/stu_challenge_choice/governance'
-import { catalog as task113 } from '../tasks/stu_learning_judgment/governance'
-import { catalog as task114 } from '../tasks/stu_logic_hc/governance'
-import { catalog as task115 } from '../tasks/stu_matrix_hc/governance'
-import { catalog as task116 } from '../tasks/stu_motive_reengage/governance'
-import { catalog as task117 } from '../tasks/stu_rotation_hc/governance'
-import { catalog as task118 } from '../tasks/stu_study_allocation/governance'
-import { catalog as task119 } from '../tasks/symbolquantity/governance'
-import { catalog as task120 } from '../tasks/timedarithmetic/governance'
-import { catalog as task121 } from '../tasks/timeorientation/governance'
-import { catalog as task122 } from '../tasks/tonedelaymatch/governance'
-import { catalog as task123 } from '../tasks/voiceemotion/governance'
+import { catalog as task84 } from '../tasks/ml_math_reengage/governance'
+import { catalog as task85 } from '../tasks/ml_number_relations/governance'
+import { catalog as task86 } from '../tasks/ml_reasoning_evidence/governance'
+import { catalog as task87 } from '../tasks/ml_representation_model/governance'
+import { catalog as task88 } from '../tasks/modelconstruction/governance'
+import { catalog as task89 } from '../tasks/mot/governance'
+import { catalog as task90 } from '../tasks/motorretention/governance'
+import { catalog as task91 } from '../tasks/nineholepeg/governance'
+import { catalog as task92 } from '../tasks/orthographicposition/governance'
+import { catalog as task93 } from '../tasks/perceptual-confidence/governance'
+import { catalog as task94 } from '../tasks/personorientation/governance'
+import { catalog as task95 } from '../tasks/picturenarration/governance'
+import { catalog as task96 } from '../tasks/picturesource/governance'
+import { catalog as task97 } from '../tasks/picturewriting/governance'
+import { catalog as task98 } from '../tasks/pitchdiscrimination/governance'
+import { catalog as task99 } from '../tasks/placeorientation/governance'
+import { catalog as task100 } from '../tasks/posterroradjustment/governance'
+import { catalog as task101 } from '../tasks/rapidnaming/governance'
+import { catalog as task102 } from '../tasks/recognitionconfidence/governance'
+import { catalog as task103 } from '../tasks/referentialcommunication/governance'
+import { catalog as task104 } from '../tasks/repetitionpriming/governance'
+import { catalog as task105 } from '../tasks/revealedpreference/governance'
+import { catalog as task106 } from '../tasks/rhythmtapping/governance'
+import { catalog as task107 } from '../tasks/rotationadapt/governance'
+import { catalog as task108 } from '../tasks/sceneperspective/governance'
+import { catalog as task109 } from '../tasks/selectiverestudy/governance'
+import { catalog as task110 } from '../tasks/sentencereadingfluency/governance'
+import { catalog as task111 } from '../tasks/smelltasteid/governance'
+import { catalog as task112 } from '../tasks/soundflash/governance'
+import { catalog as task113 } from '../tasks/stu_challenge_choice/governance'
+import { catalog as task114 } from '../tasks/stu_learning_judgment/governance'
+import { catalog as task115 } from '../tasks/stu_logic_hc/governance'
+import { catalog as task116 } from '../tasks/stu_matrix_hc/governance'
+import { catalog as task117 } from '../tasks/stu_motive_reengage/governance'
+import { catalog as task118 } from '../tasks/stu_rotation_hc/governance'
+import { catalog as task119 } from '../tasks/stu_study_allocation/governance'
+import { catalog as task120 } from '../tasks/symbolquantity/governance'
+import { catalog as task121 } from '../tasks/timedarithmetic/governance'
+import { catalog as task122 } from '../tasks/timeorientation/governance'
+import { catalog as task123 } from '../tasks/tonedelaymatch/governance'
+import { catalog as task124 } from '../tasks/voiceemotion/governance'
 export const cognitiveCatalog = {
   'reaction': task0,
   'memory': task1,
@@ -208,44 +209,45 @@ export const cognitiveCatalog = {
   'hierarchicalshift': task81,
   'mandarinphonology': task82,
   'mandarinstory': task83,
-  'ml_number_relations': task84,
-  'ml_reasoning_evidence': task85,
-  'ml_representation_model': task86,
-  'modelconstruction': task87,
-  'mot': task88,
-  'motorretention': task89,
-  'nineholepeg': task90,
-  'orthographicposition': task91,
-  'perceptual-confidence': task92,
-  'personorientation': task93,
-  'picturenarration': task94,
-  'picturesource': task95,
-  'picturewriting': task96,
-  'pitchdiscrimination': task97,
-  'placeorientation': task98,
-  'posterroradjustment': task99,
-  'rapidnaming': task100,
-  'recognitionconfidence': task101,
-  'referentialcommunication': task102,
-  'repetitionpriming': task103,
-  'revealedpreference': task104,
-  'rhythmtapping': task105,
-  'rotationadapt': task106,
-  'sceneperspective': task107,
-  'selectiverestudy': task108,
-  'sentencereadingfluency': task109,
-  'smelltasteid': task110,
-  'soundflash': task111,
-  'stu_challenge_choice': task112,
-  'stu_learning_judgment': task113,
-  'stu_logic_hc': task114,
-  'stu_matrix_hc': task115,
-  'stu_motive_reengage': task116,
-  'stu_rotation_hc': task117,
-  'stu_study_allocation': task118,
-  'symbolquantity': task119,
-  'timedarithmetic': task120,
-  'timeorientation': task121,
-  'tonedelaymatch': task122,
-  'voiceemotion': task123,
+  'ml_math_reengage': task84,
+  'ml_number_relations': task85,
+  'ml_reasoning_evidence': task86,
+  'ml_representation_model': task87,
+  'modelconstruction': task88,
+  'mot': task89,
+  'motorretention': task90,
+  'nineholepeg': task91,
+  'orthographicposition': task92,
+  'perceptual-confidence': task93,
+  'personorientation': task94,
+  'picturenarration': task95,
+  'picturesource': task96,
+  'picturewriting': task97,
+  'pitchdiscrimination': task98,
+  'placeorientation': task99,
+  'posterroradjustment': task100,
+  'rapidnaming': task101,
+  'recognitionconfidence': task102,
+  'referentialcommunication': task103,
+  'repetitionpriming': task104,
+  'revealedpreference': task105,
+  'rhythmtapping': task106,
+  'rotationadapt': task107,
+  'sceneperspective': task108,
+  'selectiverestudy': task109,
+  'sentencereadingfluency': task110,
+  'smelltasteid': task111,
+  'soundflash': task112,
+  'stu_challenge_choice': task113,
+  'stu_learning_judgment': task114,
+  'stu_logic_hc': task115,
+  'stu_matrix_hc': task116,
+  'stu_motive_reengage': task117,
+  'stu_rotation_hc': task118,
+  'stu_study_allocation': task119,
+  'symbolquantity': task120,
+  'timedarithmetic': task121,
+  'timeorientation': task122,
+  'tonedelaymatch': task123,
+  'voiceemotion': task124,
 }

@@ -1,3 +1,4 @@
+import type { MathReengageAction, MathReengageView } from './math-reengage-types'
 import type { MathCoreAction, MathCoreView } from './math-core-types'
 import type { ReasoningAction, ReasoningView } from './reasoning-types'
 import { useRef, useState } from 'react'
@@ -6,9 +7,9 @@ import {
   LearningExperimentGuide, LearningExperimentStep, type LearningExperimentAction, type LearningExperimentView, type RestudyAnswerDetail,
 } from './LearningExperimentStep'
 
-type StepAction = { type: 'start' | 'present' | 'refresh' } | { type: 'commit'; command: LearningExperimentAction | ReasoningAction | MathCoreAction }
+type StepAction = { type: 'start' | 'present' | 'refresh' } | { type: 'commit'; command: LearningExperimentAction | ReasoningAction | MathCoreAction | MathReengageAction }
 export type LearningStepRequest = { action: StepAction; expectedRevision: number; attemptEpoch: number }
-export type LearningStepResponse = { revision: number; status: 'ACTIVE' | 'LOCKED'; view: LearningExperimentView | RestudyAnswerDetail | ReasoningView | MathCoreView | null }
+export type LearningStepResponse = { revision: number; status: 'ACTIVE' | 'LOCKED'; view: LearningExperimentView | RestudyAnswerDetail | ReasoningView | MathCoreView | MathReengageView | null }
 
 export function LearningExperimentTask({ task, initialRevision, advance, onLocked }: {
   task: LearningTask
@@ -39,7 +40,10 @@ export function LearningExperimentTask({ task, initialRevision, advance, onLocke
         setScreen(null)
         await onLocked()
       } else if (result.view?.phase === 'restudyAnswerDetail') setDetail(result.view)
-      else if (result.view && result.view.phase !== 'reasoningItem' && result.view.phase !== 'reasoningControl' && result.view.phase !== 'mathCoreItem' && result.view.phase !== 'mathCoreControl') setScreen({ view: result.view, revision: result.revision })
+      else if (result.view && result.view.phase !== 'reasoningItem' && result.view.phase !== 'reasoningControl'
+        && result.view.phase !== 'mathCoreItem' && result.view.phase !== 'mathCoreControl'
+        && result.view.phase !== 'mathReengageItem' && result.view.phase !== 'mathReengageDecision'
+        && result.view.phase !== 'mathReengageControl') setScreen({ view: result.view, revision: result.revision })
       else throw new Error('缺少服务端任务步骤')
     } catch {
       setScreen(null)

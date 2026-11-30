@@ -33,7 +33,7 @@ export type EducationRawApi = <T>(
   path: string,
   method?: string,
   data?: unknown,
-  options?: { responseType?: 'blob' },
+  options?: { responseType?: 'blob'; headers?: Record<string, string> },
 ) => Promise<T>
 
 /** Training authenticated & public Whole V2 client (reuses shared apiClient + sessionFetch). */
@@ -87,12 +87,20 @@ export function createTrainingWholeV2Client(
 export function createEducationWholeV2Client(
   api: EducationRawApi,
   attemptBasePath: string,
-  options?: { schoolLearningSteps?: boolean; cacheTemplate?: boolean },
+  options?: { schoolLearningSteps?: boolean; cacheTemplate?: boolean; idempotentLearningSteps?: boolean },
 ): WholeV2Client {
+  let pendingStep: { signature: string; key: string } | undefined
   return {
     ...(options?.schoolLearningSteps === true ? {
-      advanceLearningStep: (slotKey: string, request: Parameters<NonNullable<WholeV2Client['advanceLearningStep']>>[1]) =>
-        api<LearningStepResponse>(`${attemptBasePath}/v2/learning/${encodeURIComponent(slotKey)}`, 'POST', request),
+      advanceLearningStep: async (slotKey: string, request: Parameters<NonNullable<WholeV2Client['advanceLearningStep']>>[1]) => {
+        const path = `${attemptBasePath}/v2/learning/${encodeURIComponent(slotKey)}`
+        if (!options.idempotentLearningSteps) return api<LearningStepResponse>(path, 'POST', request)
+        const signature = JSON.stringify([slotKey, request])
+        if (pendingStep?.signature !== signature) pendingStep = { signature, key: crypto.randomUUID() }
+        const result = await api<LearningStepResponse>(path, 'POST', request, { headers: { 'Idempotency-Key': pendingStep.key } })
+        if (pendingStep?.signature === signature) pendingStep = undefined
+        return result
+      },
     } : {}),
     loadMeta: async () => wrapped(await api<WholeV2Meta>(`${attemptBasePath}/v2/whole`)),
     loadTemplate: async (templateHash: string) => {
