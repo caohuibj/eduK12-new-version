@@ -13,6 +13,7 @@ import { readTeacherDelivery, saveTeacherNavigation } from './attempt-delivery'
 import { loadPublicationCatalog } from './study-publication'
 import { readTeacherAttemptStatus } from './attempt-status'
 import { lessonId, readDevelopmentSchedule } from './development-appointment'
+import { listArtifactRatingQueue, readArtifactRatingWork, readRaterEvidence } from './artifact-rating-queue'
 import { assignedEvidenceCommand, listEvidenceAssignments } from './assigned-evidence'
 import { decideMentorObservation, listMentorRequests } from './mentor-observation-consent'
 import { selfObservationCommand } from './self-observation-service'
@@ -252,6 +253,18 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
     }
     return {userId:req.user!.userId,tokenVersion:req.user!.tokenVersion,projectId:req.get('X-Survey-Project-Id')}
   }
+  teacherStudyRouter.get('/rating-queue',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result = await listArtifactRatingQueue(prisma,staffPrincipal(req),req.query.cursor,deliveryProvider)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
+  })
+  teacherStudyRouter.get('/ratings/:ratingId/work',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result = await readArtifactRatingWork(prisma,staffPrincipal(req),z.uuid().parse(req.params.ratingId).toLowerCase(),deliveryProvider)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
+  })
   teacherStudyRouter.get('/evidence-assignments',publicSurveyFeatureGuard,async(req,res,next)=>{
     try {
       const result=await listEvidenceAssignments(prisma,staffPrincipal(req),req.query.cursor,deliveryProvider)
@@ -266,7 +279,13 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
         const action=operation==='form'?{operation,assignmentId:id('assignmentId')}:
           operation==='create'?{operation,attemptId:id('attemptId')}:{operation,artifactId:id('artifactId')}
         const result=await assignedEvidenceCommand(prisma,account,
-          action,req.body,deliveryProvider,req.get('Idempotency-Key'),operation==='create'||operation==='seal'?ifMatch(req.get('If-Match')):undefined)
+          action,req.body,deliveryProvider,req.get('Idempotency-Key'),operation==='create'||operation==='seal'?ifMatch(req.get('If-Match')):undefined
+        ).catch(error=>{
+          if (action.operation==='read' && error instanceof StudyCommandError && error.status===403) {
+            return readRaterEvidence(prisma,account,action.artifactId,deliveryProvider)
+          }
+          throw error
+        })
         res.status(operation==='create'?201:200).json({...result,requestId:res.locals.teacherRequestId})
       } catch(error) {commandError(error,res,next)}
     }

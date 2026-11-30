@@ -228,6 +228,7 @@
     "survey_wave_finals": "RUNTIME_RW",
     "survey_waves": "RUNTIME_RW",
     "teacher_allocation_cohorts": "RUNTIME_RW",
+    "teacher_artifact_rating_assignments": "RUNTIME_READ",
     "teacher_attempts": "RUNTIME_RW",
     "teacher_codes": "RUNTIME_RW",
     "teacher_early_wave_approvals": "RUNTIME_READ",

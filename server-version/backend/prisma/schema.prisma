@@ -3034,6 +3034,7 @@ model CampusMfaResetRequest {
 //// Survey researcher realm — handwritten SQL migrations own FKs and checks.
 //// Kept separate from existing legacy/campus account identities.
 model SurveyAccount {
+  artifactRatingAssignments TeacherArtifactRatingAssignment[]
   evidenceAssignments TeacherEvidenceAuthorAssignment[]
   userId          String   @id @map("user_id")
   loginName       String   @map("login_name")
@@ -3325,7 +3326,25 @@ model TeacherMentorObservationDecision {
   @@map("teacher_mentor_observation_decisions")
 }
 
+model TeacherArtifactRatingAssignment {
+  id            String @id @db.Uuid
+  artifactId    String @map("artifact_id") @db.Uuid
+  actorUserId   String @map("actor_user_id")
+  seat          String
+  sourceHash    String @map("source_hash")
+  authorityRef  String @map("authority_ref")
+  validFrom     DateTime @map("valid_from") @db.Timestamptz(6)
+  validUntil    DateTime @map("valid_until") @db.Timestamptz(6)
+  revokedAt     DateTime? @map("revoked_at") @db.Timestamptz(6)
+  artifact      TeacherEvidenceArtifact @relation(fields:[artifactId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  account       SurveyAccount @relation(fields:[actorUserId],references:[userId],onDelete:Restrict,onUpdate:Restrict)
+  @@unique([artifactId,actorUserId],map:"teacher_artifact_rating_reviewer")
+  @@index([actorUserId,id],map:"teacher_artifact_rating_inbox")
+  @@map("teacher_artifact_rating_assignments")
+}
+
 model TeacherEvidenceArtifact {
+  ratingAssignments TeacherArtifactRatingAssignment[]
   id                String @id @db.Uuid
   teacherAttemptId  String @map("teacher_attempt_id") @db.Uuid
   itemId            String @map("item_id")
