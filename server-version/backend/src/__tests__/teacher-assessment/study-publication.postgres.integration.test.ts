@@ -1398,6 +1398,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect((await supervision()).data.items[0]).toEqual({assignmentId:grant.id,itemId,ratings:[]})
       expect((await get('/rating-supervision',reviewers[0].headers)).status).toBe(403)
       expect((await get('/ratings/'+ids[0]+'/work',supervisor.headers)).status).toBe(403)
+      const sent=new Map<string,{draftBody:unknown;draftKey:string;submitKey:string;submitRevision:number}>()
       const grade=async(i:number,score:number,id=ids[i])=>{
         const page=await work(i,id)
         expect(page.status,page.error?.code).toBe(200)
@@ -1405,9 +1406,11 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         const marks={dimensionScores:values,revision:page.revision,responseSnapshotHash:page.data.item.responseSnapshotHash,
           evidenceSpans:[{sourceKind:'EVIDENCE_ARTIFACT',sourceRef:artifactId,fieldId:'answerEvidence',start:0,end:raw.length,quote:raw}],
           comment:'The synthetic reviewer checked the original teaching evidence.'}
-        const saved=await post('/ratings/'+id+'/draft',marks,randomUUID(),reviewers[i].headers,'PUT')
+        const draftKey=randomUUID(),submitKey=randomUUID()
+        const saved=await post('/ratings/'+id+'/draft',marks,draftKey,reviewers[i].headers,'PUT')
         expect(saved.status,saved.error?.code).toBe(200)
-        return post('/ratings/'+id+'/submit',{expectedRevision:saved.revision},randomUUID(),reviewers[i].headers)
+        sent.set(id,{draftBody:marks,draftKey,submitKey,submitRevision:saved.revision})
+        return post('/ratings/'+id+'/submit',{expectedRevision:saved.revision},submitKey,reviewers[i].headers)
       }
       const reopen=(id:string,revision:number,key=randomUUID(),headers:Record<string,string>=supervisor.headers,reason='Synthetic correction of an evidence interpretation.')=>
         post('/ratings/'+id+'/reopen',{reason,expectedRevision:revision},key,headers)
@@ -1430,16 +1433,30 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect((await reopen(ids[2],three.revision,key,supervisor.headers,'A different reason.')).error.code).toBe('IDEMPOTENCY_CONFLICT')
       expect((await reopen(ids[2],three.revision)).error.code).toBe('RATING_SUPERSEDED')
       expect((await work(2)).error.code).toBe('RATING_SUPERSEDED')
+      const past=sent.get(ids[2])!
+      const replayThird=()=>post('/ratings/'+ids[2]+'/submit',{expectedRevision:past.submitRevision},past.submitKey,reviewers[2].headers)
+      expect((await replayThird()).data).toEqual(three.data)
+      expect((await post('/ratings/'+ids[2]+'/draft',past.draftBody,past.draftKey,reviewers[2].headers,'PUT')).data).toEqual({
+        ratingId:ids[2],revision:past.submitRevision,state:'DRAFT'})
+      expect((await post('/ratings/'+ids[2]+'/draft',past.draftBody,randomUUID(),reviewers[2].headers,'PUT')).error.code).toBe('RATING_SUPERSEDED')
       expect((await get('/rating-queue',reviewers[2].headers)).data.items[0].ratingId).toBe(newJudge)
       expect((await work(2,newJudge)).data.ownRating.state).toBe('DRAFT')
       const old=await db.teacherArtifactRating.findUniqueOrThrow({where:{id:ids[2]}})
       expect(old).toEqual(initialThird)
       const links=()=>db.teacherArtifactResultSupersession.findMany({where:{result:{artifactId}},select:{resultId:true}})
       expect(await links()).toEqual([{resultId:snapshots[2].id}])
-      expect((await grade(2,1,newJudge)).data.state).toBe('FINAL')
+      const newRuling=await grade(2,1,newJudge)
+      expect(newRuling.data.state).toBe('FINAL')
+      const pendingJudge=await reopen(newJudge,newRuling.revision)
+      expect(pendingJudge.status).toBe(201)
+      const oldDraft=await db.teacherArtifactRating.findUniqueOrThrow({where:{id:pendingJudge.data.ratingId}})
+      expect(oldDraft.state).toBe('DRAFT')
       const revised=await reopen(ids[1],two.revision)
       expect(revised.status,revised.error?.code).toBe(201)
       const newSecond=revised.data.ratingId
+      await expect(runtime.teacherArtifactRating.update({where:{id:oldDraft.id},data:{revision:{increment:1}}})).rejects.toThrow()
+      expect(await db.teacherArtifactRating.findUniqueOrThrow({where:{id:oldDraft.id}})).toEqual(oldDraft)
+      expect((await replayThird()).data).toEqual(three.data)
       expect((await work(1)).error.code).toBe('RATING_SUPERSEDED')
       expect((await work(2,newJudge)).error.code).toBe('RATING_SUPERSEDED')
       expect((await get('/rating-queue',reviewers[2].headers)).status).toBe(403)
@@ -1450,7 +1467,9 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(await db.teacherArtifactRatingResult.count({where:{artifactId,state:'FINAL',supersessions:{none:{}}}})).toBe(1)
       expect((await get('/rating-queue',reviewers[2].headers)).status).toBe(403)
       const audit=await db.teacherArtifactRatingCorrection.findMany({where:{supervisorId:grant.id}})
-      expect(audit).toHaveLength(2)
+      expect(audit).toHaveLength(3)
+      await db.teacherArtifactRatingAssignment.update({where:{id:ids[2]},data:{revokedAt:new Date()}})
+      expect((await replayThird()).status).toBe(403)
       expect(audit.every(a=>!a.reasonCipher.includes('Synthetic'))).toBe(true)
       await expect(db.teacherArtifactRatingSupervisor.delete({where:{id:grant.id}})).rejects.toThrow()
       await expect(db.teacherArtifactRatingAssignment.delete({where:{id:ids[1]}})).rejects.toThrow()

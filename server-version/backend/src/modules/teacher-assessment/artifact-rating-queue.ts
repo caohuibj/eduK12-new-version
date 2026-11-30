@@ -20,7 +20,7 @@ const allowedFields:Record<string,readonly string[]> = {
   MICROTEACH_LOG:['preparationEvidence','teachingObservation','learnerScriptResponses','revisionEvidence'],
 }
 
-type RatingTarget={ratingId:string}|{assignmentId:string}
+type RatingTarget={ratingId:string;command?:true}|{assignmentId:string}
 export async function lockArtifactRatingSlot(tx:Tx,account:RatingAccount,target:RatingTarget,provider:DeliveryProvider) {
   const requested='ratingId' in target?{OR:[{id:target.ratingId},{ratings:{some:{id:target.ratingId}}}]}:{id:target.assignmentId}
   const grant = await tx.teacherArtifactRatingAssignment.findFirst({
@@ -32,7 +32,9 @@ export async function lockArtifactRatingSlot(tx:Tx,account:RatingAccount,target:
   const {access,verify} = await lockRatingAuthority(tx,account,subject,grant.id,'REVIEWER')
   const latest=await tx.teacherArtifactRating.findFirst({where:{assignmentId:grant.id},orderBy:{generation:'desc'}})
   const ratingId=latest?.id??grant.id
-  if ('ratingId' in target && target.ratingId!==ratingId) throw new StudyCommandError(409,'RATING_SUPERSEDED','评分已有新版本，请重新打开队列')
+  const superseded='ratingId' in target && target.ratingId!==ratingId
+  const historicalCommand=superseded && 'command' in target && target.command
+  if (superseded && !historicalCommand) throw new StudyCommandError(409,'RATING_SUPERSEDED','评分已有新版本，请重新打开队列')
   const [current] = await tx.$queryRaw<{id:string}[]>`SELECT a.id FROM teacher_attempts a
     JOIN teacher_evidence_artifacts ev ON ev.teacher_attempt_id=a.id
     WHERE a.enrollment_id=${subject.id}::uuid AND a.session_key='CORE' AND a.wave='SINGLE' AND a.state<>'INVALIDATED'
@@ -66,7 +68,7 @@ export async function lockArtifactRatingSlot(tx:Tx,account:RatingAccount,target:
     rubricHash:canonicalHash(projection.rubric),dimensions:projection.rubric.map(d=>({dimensionId:d.dimensionId,
       allowedNullReasons:['NO_RESPONSE','TECHNICAL_FAILURE','NO_OPPORTUNITY','INSUFFICIENT_EVIDENCE']})),sources:[source]})
   let independentReviews:{dimensions:Record<string,Omit<TeacherMark,'score'>>;evidenceSummary?:string}[]|undefined
-  if (seat==='ADJUDICATOR') {
+  if (seat==='ADJUDICATOR' && !historicalCommand) {
     const originals=(await submittedArtifactRatings(tx,artifact.id)).filter(r=>r.assignment.seat!=='ADJUDICATOR').map(submittedSeat)
     if (resolveTeacherRatings(work,originals).state!=='ADJUDICATION_PENDING') return denyAttempt()
     // Only the independent reviewers' frozen reasons and supporting quotes are available to the third reviewer.
@@ -82,7 +84,7 @@ export async function lockArtifactRatingSlot(tx:Tx,account:RatingAccount,target:
     rubricVersion:work.rubricVersion,responseSnapshotHash:work.responseSnapshotHash,evidenceSourceRefs:[artifact.id],assignmentRole:seat}
   await verify()
   const evidence = {...original,data:{...original.data,fields:payload.fields.filter(f=>Object.prototype.hasOwnProperty.call(fields,f.fieldId))}}
-  return {item,material:projection,sources:work.sources,evidence,work,verify,secret,assignmentId:grant.id,latest,studyId:attempt.studyId,independentReviews}
+  return {item,material:projection,sources:work.sources,evidence,work,verify,secret,assignmentId:grant.id,latest,superseded,studyId:attempt.studyId,independentReviews}
 }
 
 export async function readArtifactRatingWork(db:PrismaClient,account:RatingAccount,ratingId:string,provider:DeliveryProvider) {

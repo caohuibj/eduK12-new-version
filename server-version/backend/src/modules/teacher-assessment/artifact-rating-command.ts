@@ -23,17 +23,18 @@ export async function writeArtifactRating(db:PrismaClient,account:RatingAccount,
   return db.$transaction(async tx=>{
     const commandLock=canonicalHash([account.userId,key])
     await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtextextended(${commandLock},0))`
-    const {item,work,studyId,secret,verify,assignmentId,latest:row}=await lockArtifactRatingSlot(tx,account,{ratingId},provider)
+    const {item,work,studyId,secret,verify,assignmentId,latest:row,superseded}=await lockArtifactRatingSlot(tx,account,{ratingId,command:true},provider)
     const hash=fingerprint(secret,'teacher-artifact-rating-command-v1',canonicalHash({
       ratingId,operation,input:draft??submit,responseSnapshotHash:work.responseSnapshotHash,...(matchRevision===undefined?{}:{matchRevision})}))
     const receiptKey={actorId:account.userId,idempotencyKey:key}
     const previous=await tx.teacherStudyCommand.findUnique({where:{actorId_idempotencyKey:receiptKey}})
     if(previous){
-      if(previous.studyId!==studyId || previous.requestHash!==hash) return conflict('IDEMPOTENCY_CONFLICT','请求键已用于其他操作')
+      if(previous.studyId!==studyId || previous.evidenceArtifactId!==work.sources[0].sourceRef || previous.requestHash!==hash) return conflict('IDEMPOTENCY_CONFLICT','请求键已用于其他操作')
       const saved=received.parse(previous.result)
       await verify()
       return saved
     }
+    if(superseded) return conflict('RATING_SUPERSEDED','评分已有新版本，请重新打开队列')
     const current=row?.revision??1
     if((draft?.revision??submit?.expectedRevision)!==current || (matchRevision!==undefined && matchRevision!==current)){
       throw new StudyCommandError(409,'REVISION_CONFLICT','评分版本已更新',[{path:'revision',currentRevision:current}])
