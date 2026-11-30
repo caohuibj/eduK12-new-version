@@ -32,12 +32,16 @@ export function compileCaptureStages(module: { moduleId: string; title: string }
       : { channelKey: f.fieldId, purpose: 'APPRAISAL', responseType: 'SINGLE_CHOICE', prompt: f.fieldId,
         options: f.options.map(o => ({ optionKey: o.optionId, label: o.optionId, ...(o.nonanswerReason ? { nonanswerReason: o.nonanswerReason } : {}) })) }),
   }))
-  const nodes: SituationalBranchSceneNode[] = stages.map((s, i) => ({
-    nodeType: 'SCENE', nodeKey: s.nodeKey, sceneKey: s.nodeKey, motherSceneKey: s.itemId, roundKey: s.stageId, stepKey: 'response',
-    channelPolicies: s.responseFields.map(f => ({ channelKey: f.fieldId, required: f.type === 'CHOICE' && f.required === true,
-      ...(f.requireAnswerOrReason ? { requireAnswerOrReason: true } : {}), interactionRole: transitions?.get(s.nodeKey)?.type === 'DECISION' ? 'DECISION' : 'DIAGNOSTIC', measurementRole: 'RAW_ONLY' })),
-    transition: transitions?.get(s.nodeKey) ?? { type: 'NEXT', nextNodeKey: stages[i + 1]?.nodeKey ?? terminal },
-  }))
+  const nodes: SituationalBranchSceneNode[] = stages.map((s, i) => {
+    const transition = transitions?.get(s.nodeKey)
+    const decisionChannel = transition?.type === 'DECISION' ? transition.channelKey : null
+    return {
+      nodeType: 'SCENE', nodeKey: s.nodeKey, sceneKey: s.nodeKey, motherSceneKey: s.itemId, roundKey: s.stageId, stepKey: 'response',
+      channelPolicies: s.responseFields.map(f => ({ channelKey: f.fieldId, required: f.type === 'CHOICE' && f.required === true,
+        ...(f.requireAnswerOrReason ? { requireAnswerOrReason: true } : {}), interactionRole: decisionChannel === f.fieldId ? 'DECISION' : 'DIAGNOSTIC', measurementRole: 'RAW_ONLY' })),
+      transition: transition ?? { type: 'NEXT', nextNodeKey: stages[i + 1]?.nodeKey ?? terminal },
+    }
+  })
   const definition = situationDefinitionV2Schema.parse({
     schemaVersion: 2, respondentType: 'ADULT_TEACHER', license: { status: 'self_authored', redistribution: 'restricted' },
     source: { title: module.title, citation: canonicalHash({ bankHash, stages }) }, sampling: { strategy: 'BRANCH_REACHABLE' },

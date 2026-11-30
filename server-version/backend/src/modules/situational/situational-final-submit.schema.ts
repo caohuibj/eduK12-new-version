@@ -1,5 +1,5 @@
 import { sjtOnlineResponseSchema } from './authoring/online'
-import { researchCaptureSchema, type SituationalResearchCapture } from './situation-scientific-contract'
+import { researchCaptureSchema, teacherResearchCaptureSchema, type SituationalResearchCapture } from './situation-scientific-contract'
 import { z } from 'zod'
 
 const responseSchema = z.object({
@@ -37,6 +37,7 @@ export const situationalOnlineResponseSchema = sjtOnlineResponseSchema
 export type SituationalOnlineResponse = z.infer<typeof situationalOnlineResponseSchema>
 
 export const situationalLegacyFinalSubmitSchema = z.object({ ...finalIdentityShape, responses: z.array(responseSchema).min(1).max(1000) }).strict()
+export const teacherSituationalFinalSubmitSchema=situationalLegacyFinalSubmitSchema.extend({researchCapture:teacherResearchCaptureSchema.optional()})
 export const situationalOnlineFinalSubmitSchema = z.object({
   ...finalIdentityShape,
   responseProtocol: z.literal('sjt-online-response-v1'),

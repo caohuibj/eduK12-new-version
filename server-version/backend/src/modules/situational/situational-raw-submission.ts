@@ -1,5 +1,5 @@
 import { situationalOnlineResponseSchema, type SituationalOnlineResponse } from './situational-final-submit.schema'
-import { researchCaptureSchema, type SituationalResearchCapture } from './situation-scientific-contract'
+import { researchCaptureSchema, teacherResearchCaptureSchema, type SituationalResearchCapture } from './situation-scientific-contract'
 import { z } from 'zod'
 import type { SituationalResponse } from './situation-scoring'
 
@@ -26,6 +26,8 @@ export const situationalRawSubmissionPayloadSchema = z.object({
   responses: z.array(situationalResponseSchema).min(1).max(1000),
 }).strict()
 
+export const teacherSituationalRawSubmissionPayloadSchema=situationalRawSubmissionPayloadSchema.extend({researchCapture:teacherResearchCaptureSchema.optional()})
+
 export type SituationalRawSubmissionPayloadV1 = {
   schemaVersion: typeof SITUATIONAL_RAW_PAYLOAD_SCHEMA_VERSION
   attemptEpoch: number
@@ -37,7 +39,7 @@ export const createSituationalRawSubmissionPayload = (input: {
   attemptEpoch: number
   responses: SituationalResponse[]
   researchCapture?: SituationalResearchCapture
-}): SituationalRawSubmissionPayloadV1 => situationalRawSubmissionPayloadSchema.parse({
+},host:'STANDARD'|'TEACHER'='STANDARD'): SituationalRawSubmissionPayloadV1 => (host==='TEACHER'?teacherSituationalRawSubmissionPayloadSchema:situationalRawSubmissionPayloadSchema).parse({
   schemaVersion: SITUATIONAL_RAW_PAYLOAD_SCHEMA_VERSION,
   attemptEpoch: input.attemptEpoch,
   responses: input.responses,
