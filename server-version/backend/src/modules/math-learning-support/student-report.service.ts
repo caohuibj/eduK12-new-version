@@ -3,12 +3,11 @@ import { prisma } from '../../config/database'
 import type { MathSupportEpisode } from '@prisma/client'
 import type { CompositeFinalFactsV1 } from '../assessment-runtime/composite-final.contract'
 import type { CompositePublicationPlanV1 } from '../assessment-runtime/composite-publication-plan'
-import { decryptCompactField } from '../assessment-runtime/compact-field-codec'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import type { readMathSupportFrozenEpisode } from './role-publication'
 import { MathSupportEpisodeError } from './episode.service'
 import { loadMathSupportRole, verifyMathSupportRoleConsent } from './role-assignment.service'
-import { readMathSupportDimensions, type MathSupportCard, type MathSupportSource, type StoredMathSupportReport } from './report-payload'
+import { readMathSupportDimensions, readMathSupportPrivateReport, type MathSupportCard, type MathSupportSource } from './report-payload'
 import reportRules from './materials/report_rules.json'
 
 function unavailable() {
@@ -58,13 +57,7 @@ export async function readOwnMathSupportEpisodeReport(input: {
     if (error instanceof MathSupportEpisodeError) throw unavailable()
     throw error
   }
-  if (!final.feedbackCipher) return { status: 'PENDING' as const }
-  const stored = decryptCompactField<StoredMathSupportReport>(final.feedbackCipher)
-  const { bodyHash, ...body } = stored
-  if (stored.episodeId !== episode.id || stored.assignmentId !== link.id || stored.factsHash !== final.factsHash
-    || stored.report.audience !== audience || stored.report.revision !== 1 || stored.generatedAt !== final.completedAt.toISOString()
-    || canonicalHash(body) !== bodyHash) throw unavailable()
-  return { status: 'READY' as const, report: stored.report, generatedAt: stored.generatedAt }
+  return readMathSupportPrivateReport({ target: { episodeId: episode.id }, assignmentId: link.id, audience, final })
 }
 
 export function buildPrivateStudentReport(input: {

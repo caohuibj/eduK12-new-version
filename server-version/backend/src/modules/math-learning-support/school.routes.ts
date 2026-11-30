@@ -1,6 +1,8 @@
 import { Router, type Request, type Response, type NextFunction } from 'express'
 import { z } from 'zod'
 import { authenticateSchool } from '../../middleware/auth'
+import { readOwnMathSupportClassReport } from './class-report.service'
+import { acceptMathSupportClassroomConsent, readMathSupportClassroom, startMathSupportClassroom } from './class-context.service'
 import { readOwnMathSupportEpisodeReport } from './student-report.service'
 import { success } from '../../utils/response'
 import { requireRecentSchoolMfa } from '../campus/mfa.middleware'
@@ -27,6 +29,7 @@ mathSupportSchoolRouter.use((_req, res, next) => {
 const taskMessages: Record<string, string> = {
   MATH_SUPPORT_GUARDIAN_CONSENT_REQUIRED: '请先由监护人阅读并确认参与说明。',
   MATH_SUPPORT_CONSENT_REQUIRED: '请先阅读并确认本人的参与说明。',
+  MATH_SUPPORT_CLASS_CONTEXT_CHANGED: '本周期的课堂材料已经固定，请查看现有课堂任务。',
   MATH_SUPPORT_PERIOD_CLOSED: '本次活动的作答时间已经结束。',
   MATH_SUPPORT_PILOT_ADMISSION_REQUIRED: '该学校暂未获准使用这个试测版本。',
   MATH_SUPPORT_PRESCHOOL_AGE_NOT_ELIGIBLE: '开卷前请核实学前学生的月龄，满 48 个月方可参加。',
@@ -71,6 +74,21 @@ mathSupportSchoolRouter.post('/roles/:roleId/consent', authenticateSchool, handl
     request: consentRequestSchema.parse(req.body), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) })))
 mathSupportSchoolRouter.post('/roles/:roleId/start', authenticateSchool, handle(req =>
   startMathSupportRole(req.user!, rolePath.parse(req.params).roleId, commandKeySchema.parse(req.get('Idempotency-Key')))))
+
+const classContextPath = z.object({ classContextId: z.string().guid() }).strict()
+const classReportQuery = z.object({ revision: episodeRevisionSchema.optional() }).strict()
+mathSupportSchoolRouter.get('/class-contexts/:classContextId', authenticateSchool, handle(req =>
+  readMathSupportClassroom(req.user!, classContextPath.parse(req.params).classContextId)))
+mathSupportSchoolRouter.post('/class-contexts/:classContextId/consent', authenticateSchool, handle(req =>
+  acceptMathSupportClassroomConsent({
+    actor: req.user!, id: classContextPath.parse(req.params).classContextId,
+    request: consentRequestSchema.parse(req.body), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')),
+  })))
+mathSupportSchoolRouter.post('/class-contexts/:classContextId/start', authenticateSchool, handle(req =>
+  startMathSupportClassroom(req.user!, classContextPath.parse(req.params).classContextId,
+    commandKeySchema.parse(req.get('Idempotency-Key')))))
+mathSupportSchoolRouter.get('/class-contexts/:classContextId/report', authenticateSchool, handle(req =>
+  readOwnMathSupportClassReport(req.user!, classContextPath.parse(req.params).classContextId, classReportQuery.parse(req.query).revision)))
 
 mathSupportSchoolRouter.get('/episodes/:episodeId/guardian-notice', authenticateSchool, handle(req =>
   readMathSupportGuardianNotice(req.user!, path.parse(req.params).episodeId)))

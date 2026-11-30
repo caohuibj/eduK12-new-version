@@ -52,4 +52,25 @@ describe('School math support workspace', () => {
     expect(screen.getByText('有效作答 8/8 道，答对 6 道。')).toBeVisible()
     expect(api).toHaveBeenCalledWith('/math-support/episodes/episode/report?audience=STUDENT')
   })
+
+  it('opens classroom self-assessment through its own assignment and report', async () => {
+    const assignments = [
+      { id: 'classroom', classContextId: 'classroom', role: 'TEACHER_CLASS', status: 'FINAL', band: 'K', subjectLabel: '向日葵班' },
+      { id: 'case', episodeId: 'episode', role: 'TEACHER_OBSERVER', status: 'INVITED', band: 'K', subjectLabel: '合成学生' },
+    ]
+    const api = vi.fn(async (path: string) => {
+      if (path.endsWith('/my-work')) return { guardianCases: [], assignments }
+      if (path.endsWith('/report')) return { status: 'READY', report: { title: '我的课堂数学支持记录', revision: 1,
+        cards: [{ type: 'scope', text: '本次没有相应的教学机会。' }] } }
+      return { ...assignments[0], notice }
+    })
+    render(<SchoolMathSupport api={api as unknown as SchoolApi} />)
+    expect(await screen.findByText('向日葵班 · 学前 · 已完成')).toBeVisible()
+    expect(screen.getByText('合成学生 · 学前 · 待参加')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '查看记录' }))
+    expect(await screen.findByRole('heading', { name: '我的课堂数学支持记录' })).toBeVisible()
+    expect(api.mock.calls.flat()).toEqual([
+      '/math-support/my-work', '/math-support/class-contexts/classroom', '/math-support/class-contexts/classroom/report',
+    ])
+  })
 })

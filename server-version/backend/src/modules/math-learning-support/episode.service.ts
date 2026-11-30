@@ -50,7 +50,7 @@ export function gradeBandFromRosterLabel(label: string) {
   return mathSupportBandForGrade(number)
 }
 
-export async function classAuthority(tx: Tx, actor: Person, scope: Scope, requireTeacher = false) {
+export async function classAuthority(tx: Tx, actor: Person, scope: Pick<Scope, 'schoolId' | 'classId'>, requireTeacher = false) {
   const context = await resolveOrganizationAccessContext({ principal: actor, organizationId: scope.schoolId }, tx)
   if (!context?.membershipId || context.organizationStatus !== 'ACTIVE' || context.productDomain !== 'SCHOOL'
     || context.explicitDenies.some(value => ['*', 'ORGANIZATION_GOVERNANCE', 'ASSESSMENT_DELIVERY', 'ASSESSMENT_RUN_PUBLISH', 'RUN_PUBLISH'].includes(value)))
@@ -87,6 +87,7 @@ async function currentStudentGrade(tx: Tx, scope: Scope) {
 const metadata = (row: MathSupportEpisode) => ({
   id: row.id, revision: row.revision, status: row.status,
   actualBand: row.band, form: row.form, formAlgorithm: row.formAlgorithm, snapshotHash: row.snapshotHash,
+  ...(row.classContextId ? { classContextId: row.classContextId } : {}),
 })
 
 export async function assertEditor(tx: Tx, actor: Person, row: MathSupportEpisode) {

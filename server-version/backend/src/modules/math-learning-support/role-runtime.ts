@@ -1,8 +1,10 @@
-import type { Prisma } from '@prisma/client'
+import type { CompositeAssessmentAttempt, Prisma } from '@prisma/client'
 import type { Request } from 'express'
 import { prisma } from '../../config/database'
-import { loadCompositePublicationPlan } from '../assessment-runtime/composite-publication-plan'
+import { loadCompositePublicationPlan, type CompositePublicationPlanV1 } from '../assessment-runtime/composite-publication-plan'
 import type { AuthorizedWholeV2Attempt } from '../composite/whole-v2.routes'
+import type { AuthenticatedPrincipal } from '../../types'
+import { loadMathSupportClassContext, verifyMathSupportClassroomConsent } from './class-context.service'
 import { buildPrivateAdultReport } from './adult-report'
 import { buildPrivateStudentReport } from './student-report.service'
 import { MathSupportEpisodeError } from './episode.service'
@@ -16,38 +18,18 @@ export async function authorizeMathSupportWholeV2(req: Request): Promise<Authori
   if (!req.user || req.user.accountDomain !== 'SCHOOL') throw denied()
   const { attemptId } = req.params
   const actor = req.user
+  const classroom = await prisma.mathSupportClassContext.findUnique({ where: { attemptId }, select: { id: true } })
+  if (classroom) return authorizeClassroomAttempt(actor, attemptId)
   const { episode, link, snapshot } = await loadMathSupportRole(prisma, { attemptId, actor })
   const attempt = await prisma.compositeAssessmentAttempt.findUnique({ where: { id: attemptId } })
-  if (!attempt || !attempt.consentId || attempt.userId !== actor.userId || attempt.subjectUserId !== episode.subjectStudentId
-    || attempt.compositeAssessmentId !== link.compositeId || attempt.publicationHash !== link.publicationHash
-    || !((link.status === 'STARTED' && attempt.status === 'IN_PROGRESS') || (link.status === 'FINAL' && attempt.status === 'COMPLETED'))) {
-    throw denied()
-  }
+  assertMathSupportAttempt(attempt, link, actor.userId, episode.subjectStudentId)
   const consentId = attempt.consentId
-  const checkpointCutoff = Math.min(new Date(snapshot.period.endsOn + 'T16:00:00Z').getTime(),
-    attempt.startedAt.getTime() + snapshot.retentionPolicy.retentionDays * 86_400_000)
-  const assertOpen = () => {
-    if (attempt.status === 'IN_PROGRESS' && checkpointCutoff <= Date.now()) {
-      throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_PERIOD_CLOSED')
-    }
-  }
-  assertOpen()
   await verifyMathSupportRoleConsent(prisma, episode, link, consentId)
   const plan = await loadCompositePublicationPlan(link.publicationHash)
   if (plan.compositeId !== link.compositeId) throw denied()
-  // Operate on native WHOLE records and scope the role's own read to the
-  // current relationship and the disclosure actually accepted at START.
+  const { authority, assertOpen } = wholeAuthority(attempt, episode.schoolId, snapshot, plan)
   return {
-    attempt: {
-      id: attempt.id, userId: attempt.userId, subjectUserId: attempt.subjectUserId,
-      compositeAssessmentId: attempt.compositeAssessmentId, organizationId: episode.schoolId,
-      attemptEpoch: attempt.attemptEpoch, status: attempt.status, receiptOnly: true,
-      startedAt: attempt.startedAt, publicationHash: link.publicationHash, unitSeedsEncrypted: attempt.unitSeedsEncrypted,
-    },
-    plan, audience: 'authenticated', schoolMathSupport: true,
-    timingEnabled: false,
-    persistencePolicy: { draftCheckpointEnabled: true, draftTtlHours: null, localCognitiveEnabled: false, localCognitiveTtlHours: null },
-    checkpointExpiresAt: () => new Date(checkpointCutoff),
+    ...authority,
     verifyAuthorityInTx: async writerTx => {
       assertOpen()
       const tx = writerTx as Prisma.TransactionClient
@@ -76,6 +58,75 @@ export async function authorizeMathSupportWholeV2(req: Request): Promise<Authori
           WHERE id = ${episode.id} AND status IN ('ASSIGNED', 'IN_PROGRESS')
         `
       }
+    },
+  }
+}
+
+function assertMathSupportAttempt(
+  attempt: CompositeAssessmentAttempt | null,
+  expected: { compositeId: string; publicationHash: string; status: string },
+  respondentId: string, subjectId: string,
+): asserts attempt is CompositeAssessmentAttempt & { consentId: string } {
+  if (!attempt?.consentId || attempt.userId !== respondentId || attempt.respondentUserId !== respondentId
+    || attempt.subjectUserId !== subjectId || attempt.compositeAssessmentId !== expected.compositeId
+    || attempt.publicationHash !== expected.publicationHash
+    || !((expected.status === 'STARTED' && attempt.status === 'IN_PROGRESS')
+      || (expected.status === 'FINAL' && attempt.status === 'COMPLETED'))) throw denied()
+}
+
+function wholeAuthority(attempt: CompositeAssessmentAttempt, schoolId: string,
+  snapshot: { period: { endsOn: string }; retentionPolicy: { retentionDays: number } }, plan: CompositePublicationPlanV1) {
+  const checkpointCutoff = Math.min(new Date(snapshot.period.endsOn + 'T16:00:00Z').getTime(),
+    attempt.startedAt.getTime() + snapshot.retentionPolicy.retentionDays * 86_400_000)
+  const assertOpen = () => {
+    if (attempt.status === 'IN_PROGRESS' && checkpointCutoff <= Date.now()) {
+      throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_PERIOD_CLOSED')
+    }
+  }
+  assertOpen()
+  const authority: AuthorizedWholeV2Attempt = {
+    attempt: {
+      id: attempt.id, userId: attempt.userId, subjectUserId: attempt.subjectUserId,
+      compositeAssessmentId: attempt.compositeAssessmentId, organizationId: schoolId,
+      attemptEpoch: attempt.attemptEpoch, status: attempt.status, receiptOnly: true,
+      startedAt: attempt.startedAt, publicationHash: plan.publicationHash, unitSeedsEncrypted: attempt.unitSeedsEncrypted,
+    },
+    plan, audience: 'authenticated', schoolMathSupport: true, timingEnabled: false,
+    persistencePolicy: { draftCheckpointEnabled: true, draftTtlHours: null, localCognitiveEnabled: false, localCognitiveTtlHours: null },
+    checkpointExpiresAt: () => new Date(checkpointCutoff),
+  }
+  return { authority, assertOpen }
+}
+
+async function authorizeClassroomAttempt(actor: AuthenticatedPrincipal, attemptId: string): Promise<AuthorizedWholeV2Attempt> {
+  const { context, snapshot } = await loadMathSupportClassContext(prisma, { attemptId, actor })
+  const attempt = await prisma.compositeAssessmentAttempt.findUnique({ where: { id: attemptId } })
+  assertMathSupportAttempt(attempt, context, actor.userId, actor.userId)
+  const consentId = attempt.consentId
+  await verifyMathSupportClassroomConsent(prisma, context, snapshot, consentId)
+  const plan = await loadCompositePublicationPlan(context.publicationHash)
+  if (plan.compositeId !== context.compositeId) throw denied()
+  const { authority, assertOpen } = wholeAuthority(attempt, context.schoolId, snapshot, plan)
+  return {
+    ...authority,
+    verifyAuthorityInTx: async writerTx => {
+      assertOpen()
+      const tx = writerTx as Prisma.TransactionClient
+      const current = await loadMathSupportClassContext(tx, { attemptId, actor, lock: true })
+      if (current.context.id !== context.id || current.context.publicationHash !== context.publicationHash) throw denied()
+      await verifyMathSupportClassroomConsent(tx, current.context, current.snapshot, consentId, true)
+    },
+    buildPrivateDeliveryFeedback: (facts, factsHash) => buildPrivateAdultReport({
+      targetId: context.id, assignmentId: context.id, role: 'TEACHER_CLASS', bindings: snapshot.bindings, plan, facts, factsHash,
+    }),
+    recordDeliveryFinalInTx: async (tx, reference) => {
+      const touched = await tx.$executeRaw`
+        UPDATE math_support_class_contexts
+        SET status = 'FINAL', source_final_epoch = ${reference.attemptEpoch}, source_hash = ${reference.factsHash}
+        WHERE id = ${context.id} AND attempt_id = ${reference.attemptId} AND status = 'STARTED'
+          AND publication_hash = ${reference.publicationHash}
+      `
+      if (touched !== 1) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_SCOPE_CHANGED')
     },
   }
 }

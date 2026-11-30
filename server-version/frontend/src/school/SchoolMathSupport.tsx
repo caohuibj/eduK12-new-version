@@ -6,10 +6,15 @@ import type { SchoolApi } from './SchoolRecovery'
 import './school-math-support.css'
 
 const Runner = deferredPage(() => import('../components/WholeCompositeV2Runner'))
-type Assignment = { id: string; episodeId: string; role: 'STUDENT' | 'PARENT' | 'TEACHER_OBSERVER'; status: 'INVITED' | 'STARTED' | 'FINAL'; band: string; assignedAt: string }
+type TaskScope = { id: string; subjectLabel?: string } & (
+  { role: 'STUDENT' | 'PARENT' | 'TEACHER_OBSERVER'; episodeId: string } |
+  { role: 'TEACHER_CLASS'; classContextId: string }
+)
+type TaskStatus = 'INVITED' | 'STARTED' | 'FINAL'
+type Assignment = TaskScope & { status: TaskStatus; band: string; assignedAt: string }
 type GuardianCase = { episodeId: string; studentName: string; band: string; accepted: boolean }
 type Notice = { title: string; detail: string; sourceAccess: string; retentionNotice: string; retentionDays: number; disclosureHash: string }
-type Detail = { id: string; episodeId: string; role: Assignment['role']; status: Assignment['status']; attemptId: string | null; notice: Notice;
+type Detail = TaskScope & { status: TaskStatus; attemptId: string | null; notice: Notice;
   waitingForGuardian: boolean; consentAccepted: boolean }
 type Report = { status: 'PENDING' } | { status: 'READY'; report: {
   title: string; revision: number
@@ -17,10 +22,12 @@ type Report = { status: 'PENDING' } | { status: 'READY'; report: {
 } }
 
 const bandNames: Record<string, string> = { K: '学前', P1: '小学一至二年级', P2: '小学三至四年级', P3: '小学五至六年级', J: '初中', H: '高中' }
-const taskNames = { STUDENT: '我的数学学习活动', PARENT: '家庭数学学习支持', TEACHER_OBSERVER: '学生数学学习观察' }
+const taskNames = { STUDENT: '我的数学学习活动', PARENT: '家庭数学学习支持', TEACHER_OBSERVER: '学生数学学习观察', TEACHER_CLASS: '我的班级数学教学支持' }
 const audiences = { STUDENT: 'STUDENT', PARENT: 'PARENT', TEACHER_OBSERVER: 'TEACHER_CASE' } as const
 const statusNames = { INVITED: '待参加', STARTED: '进行中', FINAL: '已完成' }
 const apiPath = '/math-support'
+
+const taskPath = (task: TaskScope) => (task.role === 'TEACHER_CLASS' ? '/class-contexts/' : '/roles/') + encodeURIComponent(task.id)
 
 function ParticipationNotice({ notice }: { notice: Notice }) {
   return <div className="hs-math-notice">
@@ -71,13 +78,15 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
     return api<T>(apiPath + path, 'POST', payload, { headers: { 'Idempotency-Key': value } })
   }
 
-  const refreshRole = useCallback(async (id: string) => {
-    const next = await api<Detail>(apiPath + '/roles/' + encodeURIComponent(id))
+  const refreshRole = useCallback(async (task: TaskScope) => {
+    const next = await api<Detail>(apiPath + taskPath(task))
     setDetail(next)
     return next
   }, [api])
   const loadReport = useCallback(async (role: Detail) => {
-    setReport(await api<Report>(apiPath + '/episodes/' + encodeURIComponent(role.episodeId) + '/report?audience=' + audiences[role.role]))
+    const path = role.role === 'TEACHER_CLASS' ? taskPath(role) + '/report'
+      : '/episodes/' + encodeURIComponent(role.episodeId) + '/report?audience=' + audiences[role.role]
+    setReport(await api<Report>(apiPath + path))
   }, [api])
   const close = async () => {
     setDetail(undefined)
@@ -90,7 +99,7 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
   const completeAttempt = useCallback(() => {
     setAttemptId(undefined)
     if (detail) {
-      void refreshRole(detail.id).then(loadReport).catch(cause => { setError(cause instanceof Error ? cause.message : '记录暂不可用') })
+      void refreshRole(detail).then(loadReport).catch(cause => { setError(cause instanceof Error ? cause.message : '记录暂不可用') })
     }
   }, [detail, refreshRole, loadReport])
 
@@ -98,7 +107,7 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
     return <Runner attemptId={attemptId} title={detail ? taskNames[detail.role] : '数学学习支持'} client={client}
       onExit={() => {
         setAttemptId(undefined)
-        if (detail) void act(async () => { await refreshRole(detail.id) })
+        if (detail) void act(async () => { await refreshRole(detail) })
       }} onCompleted={completeAttempt} />
   }
 
@@ -110,6 +119,7 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
     {error && <p role="alert">{error}</p>}
     {busy && <p role="status">正在处理…</p>}
 
+    {detail?.subjectLabel && !report && <p>{detail.subjectLabel}</p>}
     {report?.status === 'READY' ? <div className="hs-math-report">
       {report.report.cards.map((card, index) => <article key={index} className={'hs-math-report-' + card.type}><p>{card.text}</p></article>)}
     </div> : guardian ? <div>
@@ -126,16 +136,16 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
         {!detail.consentAccepted && <>
           <ParticipationNotice notice={detail.notice} />
           <button type="button" disabled={busy} onClick={() => void act(async () => {
-            await command('/roles/' + encodeURIComponent(detail.id) + '/consent',
+            await command(taskPath(detail) + '/consent',
               { disclosureHash: detail.notice.disclosureHash, accepted: true })
-            await refreshRole(detail.id)
+            await refreshRole(detail)
           })}>我已阅读，同意参加</button>
         </>}
         {detail.waitingForGuardian ? <div className="hs-math-wait">
           <p>等待监护人确认参与说明。</p>
-          <button type="button" disabled={busy} onClick={() => void act(async () => { await refreshRole(detail.id) })}>刷新确认状态</button>
+          <button type="button" disabled={busy} onClick={() => void act(async () => { await refreshRole(detail) })}>刷新确认状态</button>
         </div> : detail.consentAccepted && <button type="button" disabled={busy} onClick={() => void act(async () => {
-          const result = await command<{ attemptId: string }>('/roles/' + encodeURIComponent(detail.id) + '/start', {})
+          const result = await command<{ attemptId: string }>(taskPath(detail) + '/start', {})
           setAttemptId(result.attemptId)
         })}>{detail.status === 'STARTED' ? '继续作答' : '开始作答'}</button>}
       </>}
@@ -145,9 +155,9 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
       <div className="hs-math-list">
         {work.assignments.map(item => <article key={item.id}>
           <ClipboardList size={21} aria-hidden="true" />
-          <div><h3>{taskNames[item.role]}</h3><p>{bandNames[item.band]} · {statusNames[item.status]}</p></div>
+          <div><h3>{taskNames[item.role]}</h3><p>{[item.subjectLabel, bandNames[item.band], statusNames[item.status]].filter(Boolean).join(' · ')}</p></div>
           <button type="button" disabled={busy} onClick={() => void act(async () => {
-            const next = await refreshRole(item.id)
+            const next = await refreshRole(item)
             if (next.status === 'FINAL') await loadReport(next)
           })}>{item.status === 'FINAL' ? '查看记录' : '查看任务'}</button>
         </article>)}

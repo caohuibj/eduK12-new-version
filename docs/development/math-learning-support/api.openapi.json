@@ -835,7 +835,7 @@
     "/my-work": {
       "get": {
         "operationId": "get_math_support_own_work",
-        "summary": "Read own assignments and currently linked guardian participation notices",
+        "summary": "Read own individual tasks, classroom self-assessments and guardian participation notices",
         "security": [
           {
             "platformSession": []
@@ -1002,6 +1002,203 @@
             "schema": {
               "type": "string",
               "minLength": 16
+            }
+          }
+        ]
+      }
+    },
+    "/class-contexts/{classContextId}": {
+      "get": {
+        "operationId": "get_math_support_classroom",
+        "summary": "Read the teacher’s classroom assignment and own notice",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized School result"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Current role or relationship unavailable"
+          },
+          "409": {
+            "description": "Current admission, state, or consent prevents the operation"
+          }
+        },
+        "parameters": [
+          {
+            "name": "classContextId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/class-contexts/{classContextId}/consent": {
+      "post": {
+        "operationId": "accept_math_support_classroom_consent",
+        "summary": "Accept the teacher’s classroom participation notice",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized School result"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Current role or relationship unavailable"
+          },
+          "409": {
+            "description": "Current admission, state, or consent prevents the operation"
+          }
+        },
+        "parameters": [
+          {
+            "name": "classContextId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "disclosureHash",
+                  "accepted"
+                ],
+                "properties": {
+                  "disclosureHash": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "accepted": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/class-contexts/{classContextId}/start": {
+      "post": {
+        "operationId": "start_math_support_classroom",
+        "summary": "Start or resume the teacher’s classroom WHOLE_V2 attempt",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized School result"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Current role or relationship unavailable"
+          },
+          "409": {
+            "description": "Current admission, state, or consent prevents the operation"
+          }
+        },
+        "parameters": [
+          {
+            "name": "classContextId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ]
+      }
+    },
+    "/class-contexts/{classContextId}/report": {
+      "get": {
+        "operationId": "get_math_support_classroom_report",
+        "summary": "Read the teacher’s own completed classroom self-assessment",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized School result"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Current role or relationship unavailable"
+          },
+          "409": {
+            "description": "Current admission, state, or consent prevents the operation"
+          },
+          "202": {
+            "description": "The authorized classroom report is pending"
+          }
+        },
+        "parameters": [
+          {
+            "name": "classContextId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
             }
           }
         ]
@@ -1309,6 +1506,11 @@
               "teacherObserverId": {
                 "type": "string",
                 "format": "uuid"
+              },
+              "teacherClassId": {
+                "type": "string",
+                "format": "uuid",
+                "description": "The teaching respondent for the shared classroom context for this school, class, band and period."
               }
             }
           }

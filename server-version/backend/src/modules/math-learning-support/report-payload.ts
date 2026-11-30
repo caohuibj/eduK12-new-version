@@ -1,4 +1,6 @@
 import type { CompositeScaleUnitFactV1 } from '../assessment-runtime/composite-final.contract'
+import { canonicalHash } from '../assessment-runtime/canonical'
+import { decryptCompactField } from '../assessment-runtime/compact-field-codec'
 import { MathSupportEpisodeError } from './episode.service'
 import type { MathScaleDimension } from './scale-responses'
 
@@ -19,7 +21,8 @@ export type MathSupportCard = {
 export type MathSupportSource = { finalId: string; toolIdentity: object; sourceHash: string }
 
 export interface StoredMathSupportReport {
-  episodeId: string
+  episodeId?: string
+  classContextId?: string
   assignmentId: string
   factsHash: string
   generatedAt: string
@@ -35,6 +38,24 @@ export interface StoredMathSupportReport {
     cards: MathSupportCard[]
     sourceRefs: MathSupportSource[]
   }
+}
+
+export function readMathSupportPrivateReport(input: {
+  target: { episodeId: string } | { classContextId: string }
+  assignmentId: string
+  audience: string
+  final: { feedbackCipher: string | null; factsHash: string; completedAt: Date }
+}) {
+  const { target, assignmentId, audience, final } = input
+  if (!final.feedbackCipher) return { status: 'PENDING' as const }
+  const stored = decryptCompactField<StoredMathSupportReport>(final.feedbackCipher)
+  const { bodyHash, ...body } = stored
+  const targetMatches = 'episodeId' in target ? stored.episodeId === target.episodeId && !stored.classContextId
+    : stored.classContextId === target.classContextId && !stored.episodeId
+  if (!targetMatches || stored.assignmentId !== assignmentId || stored.factsHash !== final.factsHash
+    || stored.report.audience !== audience || stored.report.revision !== 1 || stored.generatedAt !== final.completedAt.toISOString()
+    || canonicalHash(body) !== bodyHash) throw new MathSupportEpisodeError(404, 'MATH_SUPPORT_REPORT_UNAVAILABLE')
+  return { status: 'READY' as const, report: stored.report, generatedAt: stored.generatedAt }
 }
 
 export function readMathSupportDimensions(dimensions: readonly MathScaleDimension[], fact: CompositeScaleUnitFactV1) {

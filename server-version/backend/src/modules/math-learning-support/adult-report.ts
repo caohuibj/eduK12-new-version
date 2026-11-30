@@ -19,7 +19,8 @@ export function buildPrivateAdultReport(input: {
   const { targetId, assignmentId, role, bindings, plan, facts, factsHash } = input
   const gate = plan.mathSupportOpportunity
   const context = gate && facts.units[gate.contextSlotKey]
-  if (!gate || context?.unitType !== 'FORM_SECTION' || facts.publicationHash !== plan.publicationHash || facts.compositeId !== plan.compositeId)
+  if (!gate || context?.unitType !== 'FORM_SECTION' || facts.publicationHash !== plan.publicationHash
+    || facts.compositeId !== plan.compositeId || facts.slotSetHash !== plan.slotSetHash)
     throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
   const opportunity = readMathSupportOpportunity(gate, context.typedValues)
   const sourceRefs: MathSupportSource[] = []
@@ -60,7 +61,7 @@ export function buildPrivateAdultReport(input: {
   const rule = takeover !== null ? reportRules.rules.find(entry => entry.id === 'RF06') : null
   if (rule && takeover !== null) cards.push({ type: 'action', text: rule.shortText, sourceRefIndices: [takeover] })
   const body = {
-    episodeId: targetId, assignmentId, factsHash, generatedAt: facts.completedAt, ruleVersion: reportRules.version,
+    ...(role === 'TEACHER_CLASS' ? { classContextId: targetId } : { episodeId: targetId }), assignmentId, factsHash, generatedAt: facts.completedAt, ruleVersion: reportRules.version,
     report: {
       reportKey: reportRules.reportIdentity.key, reportVersion: reportRules.reportIdentity.version, revision: 1,
       audience: role === 'PARENT' ? 'PARENT' : role === 'TEACHER_CLASS' ? 'TEACHER_CLASS' : 'TEACHER_CASE',

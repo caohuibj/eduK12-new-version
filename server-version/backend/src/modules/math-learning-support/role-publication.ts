@@ -1,11 +1,12 @@
 import { randomUUID } from 'node:crypto'
-import type { MathSupportEpisode } from '@prisma/client'
+import type { MathSupportEpisode, Prisma } from '@prisma/client'
 import { z } from 'zod'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { compileCognitiveRuntime } from '../assessment-runtime/compiler'
 import {
-  buildCompositePublicationPlan, type CompositePublicationSlotV1,
+  buildCompositePublicationPlan, saveCompositePublicationPlan, type CompositePublicationSlotV1,
 } from '../assessment-runtime/composite-publication-plan'
+import { publicTemplatesForDatabase } from '../assessment-runtime/public-templates'
 import { getCognitiveRegistryEntry } from '../cognitive/cognitive.registry'
 import { getCognitiveV2TaskDefinition } from '../cognitive/v2/registry'
 import { createSessionConfigSnapshot } from '../cognitive/v2/session-snapshot'
@@ -58,7 +59,7 @@ export function readMathSupportFrozenEpisode(row: MathSupportEpisode) {
   return snapshot
 }
 
-export function assertMathSupportIntakeOpen(snapshot: ReturnType<typeof readMathSupportFrozenEpisode>, now = new Date()) {
+export function assertMathSupportIntakeOpen(snapshot: Pick<ReturnType<typeof readMathSupportFrozenEpisode>, 'period'>, now = new Date()) {
   // School periods are calendar dates in the School product's operating time zone.
   const today = new Date(now.getTime() + 8 * 3_600_000).toISOString().slice(0, 10)
   if (today < snapshot.period.startsOn || today > snapshot.period.endsOn)
@@ -141,4 +142,16 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
   return { plan: buildCompositePublicationPlan({ compositeId: randomUUID(), title: titles[role], slots,
     ...(role === 'STUDENT' ? {} : { mathSupportOpportunity: mathSupportOpportunityBinding(context.slotKey) }),
   }), coverage }
+}
+
+export async function persistMathSupportRolePublication(tx: Prisma.TransactionClient, input: {
+  plan: ReturnType<typeof buildCompositePublicationPlan>; creatorId: string; scopeId: string
+}) {
+  const { plan, creatorId, scopeId } = input
+  await tx.compositeAssessment.create({ data: {
+    id: plan.compositeId, code: 'math-support-' + plan.compositeId, name: plan.title,
+    creationKey: 'math-support:' + scopeId + ':' + plan.compositeId,
+    createdBy: creatorId, publicEnabled: false, productKind: 'ORGANIZATION_RESOURCE',
+  } })
+  return saveCompositePublicationPlan(plan, publicTemplatesForDatabase(tx))
 }

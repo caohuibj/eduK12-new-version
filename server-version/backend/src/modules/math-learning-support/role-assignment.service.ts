@@ -5,13 +5,14 @@ import { prisma } from '../../config/database'
 import type { AuthenticatedPrincipal } from '../../types'
 import { createAttemptConsent } from '../assessment-identity/identity'
 import { canonicalHash } from '../assessment-runtime/canonical'
-import { loadCompositePublicationPlan, saveCompositePublicationPlan } from '../assessment-runtime/composite-publication-plan'
+import { loadCompositePublicationPlan } from '../assessment-runtime/composite-publication-plan'
 import { publicTemplatesForDatabase } from '../assessment-runtime/public-templates'
 import { startCompositeWholeV2Attempt } from '../composite/whole-v2.routes'
 import { appendAudit, executeCommand } from '../organization/service'
+import { ensureMathSupportClassContext, listOwnMathSupportClassrooms } from './class-context.service'
 import { assertEditor, classAuthority, MathSupportEpisodeError } from './episode.service'
 import {
-  assertMathSupportIntakeOpen, assertMathSupportPilotAdmission, prepareMathSupportRolePublication, readMathSupportFrozenEpisode,
+  assertMathSupportIntakeOpen, assertMathSupportPilotAdmission, persistMathSupportRolePublication, prepareMathSupportRolePublication, readMathSupportFrozenEpisode,
 } from './role-publication'
 
 type Tx = Prisma.TransactionClient
@@ -24,7 +25,7 @@ type IndependentRole = z.infer<typeof independentRole>
 export const assignmentRequestSchema = z.object({
   snapshotHash: digest,
   permittedRespondents: z.object({
-    parentIds: z.array(uuid).max(2).default([]), teacherObserverId: uuid.optional(),
+    parentIds: z.array(uuid).max(2).default([]), teacherObserverId: uuid.optional(), teacherClassId: uuid.optional(),
   }).strict().default({ parentIds: [] }),
 }).strict().refine(({ permittedRespondents }) => new Set(permittedRespondents.parentIds).size === permittedRespondents.parentIds.length)
 export const consentRequestSchema = z.object({ disclosureHash: digest, accepted: z.literal(true) }).strict()
@@ -152,15 +153,16 @@ export async function assignMathSupportEpisode(input: {
         await classAuthority(tx, { userId: teacher, platformRole: 'STANDARD' }, episode, true)
         selected.push({ role: 'TEACHER_OBSERVER', respondentId: teacher, relationshipId: null })
       }
+      const classroomTeacherId = request.permittedRespondents.teacherClassId
+      const classContextId = classroomTeacherId ? await ensureMathSupportClassContext(tx, {
+        episode, frozen: snapshot, teacherId: classroomTeacherId, creatorId: input.actor.userId,
+      }) : null
       const assignmentIds: string[] = []
       for (const entry of selected) {
         const { plan, coverage } = prepareMathSupportRolePublication(episode, entry.role)
-        await tx.compositeAssessment.create({ data: {
-          id: plan.compositeId, code: 'math-support-' + plan.compositeId, name: plan.title,
-          creationKey: 'math-support:' + episode.id + ':' + plan.compositeId,
-          createdBy: input.actor.userId, publicEnabled: false, productKind: 'ORGANIZATION_RESOURCE',
-        } })
-        const publicationHash = await saveCompositePublicationPlan(plan, publicTemplatesForDatabase(tx))
+        const publicationHash = await persistMathSupportRolePublication(tx, {
+          plan, creatorId: input.actor.userId, scopeId: episode.id,
+        })
         const id = randomUUID()
         await tx.mathSupportRoleLink.create({ data: {
           id, episodeId: episode.id, ...entry, compositeId: plan.compositeId, publicationHash, coverage,
@@ -168,13 +170,13 @@ export async function assignMathSupportEpisode(input: {
         assignmentIds.push(id)
       }
       await tx.mathSupportEpisode.update({ where: { id: episode.id }, data: {
-        status: 'ASSIGNED', revision: { increment: 1 },
+        status: 'ASSIGNED', revision: { increment: 1 }, classContextId,
       } })
       await appendAudit(tx, { organizationId: episode.schoolId, actorUserId: input.actor.userId, domainEventId,
         action: 'MATH_SUPPORT_ROLES_ASSIGNED', targetType: 'MATH_SUPPORT_EPISODE', targetId: episode.id,
-        payload: { snapshotHash: snapshot.snapshotHash, roles: selected.map(entry => entry.role) } })
+        payload: { snapshotHash: snapshot.snapshotHash, roles: selected.map(entry => entry.role), classContextId } })
       return { id: episode.id, revision: episode.revision + 1, snapshotHash: snapshot.snapshotHash,
-        status: 'ASSIGNED', assignmentIds }
+        status: 'ASSIGNED', assignmentIds, ...(classContextId ? { classContextId } : {}) }
     },
   })
 }
@@ -244,6 +246,12 @@ export async function verifyMathSupportRoleConsent(tx: Tx, episode: MathSupportE
   return consent
 }
 
+async function subjectLabel(episode: MathSupportEpisode, role: string) {
+  if (role === 'STUDENT') return undefined
+  const student = await prisma.user.findUnique({ where: { id: episode.subjectStudentId }, select: { username: true } })
+  return student?.username
+}
+
 export async function readMathSupportRole(actor: Person, id: string) {
   const { episode, link } = await loadMathSupportRole(prisma, { id, actor })
   const notice = consentNotice(episode, independentRole.parse(link.role), id)
@@ -258,7 +266,7 @@ export async function readMathSupportRole(actor: Person, id: string) {
     }
   }
   return { id, episodeId: episode.id, role: link.role, status: link.status, attemptId: link.attemptId,
-    coverage: link.coverage, notice, consentAccepted, waitingForGuardian }
+    subjectLabel: await subjectLabel(episode, link.role), coverage: link.coverage, notice, consentAccepted, waitingForGuardian }
 }
 
 async function guardianScope(tx: Tx, actor: Person, episode: MathSupportEpisode) {
@@ -352,16 +360,18 @@ export async function listOwnMathSupportWork(actor: Person) {
     where: { respondentId: actor.userId, status: { in: ['INVITED', 'STARTED', 'FINAL'] } },
     select: { id: true }, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: 30,
   })
-  const assignments = []
+  const assignments: Array<{ id: string; episodeId?: string; classContextId?: string; role: string; status: string; band: string; assignedAt: string; subjectLabel?: string }> =
+    await listOwnMathSupportClassrooms(actor)
   for (const { id } of sourceRows) {
     try {
       const { episode, link } = await loadMathSupportRole(prisma, { id, actor })
       assignments.push({ id, episodeId: episode.id, role: link.role, status: link.status, band: episode.band,
-        assignedAt: link.createdAt.toISOString() })
+        subjectLabel: await subjectLabel(episode, link.role), assignedAt: link.createdAt.toISOString() })
     } catch (error) {
       if (!(error instanceof MathSupportEpisodeError)) throw error
     }
   }
+  assignments.sort((a, b) => b.assignedAt.localeCompare(a.assignedAt) || b.id.localeCompare(a.id))
   const guardianCases = []
   if (actor.role === 'PARENT' && actor.accountDomain === 'SCHOOL') {
     const relationships = await prisma.parentStudentRelationship.findMany({
@@ -385,5 +395,5 @@ export async function listOwnMathSupportWork(actor: Person) {
       }
     }
   }
-  return { assignments, guardianCases }
+  return { assignments: assignments.slice(0, 30), guardianCases }
 }

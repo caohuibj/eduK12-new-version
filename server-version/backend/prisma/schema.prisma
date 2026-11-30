@@ -4801,7 +4801,8 @@ model MathSupportPeriod {
   endsOn   DateTime @map("ends_on") @db.Date
   school   Organization @relation(fields: [schoolId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
-  episodes MathSupportEpisode[]
+  episodes      MathSupportEpisode[]
+  classContexts MathSupportClassContext[]
 
   @@id([schoolId, id])
   @@map("math_support_periods")
@@ -4817,7 +4818,8 @@ model MathSupportRetentionPolicy {
   active        Boolean @default(true)
   school        Organization @relation(fields: [schoolId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
-  episodes MathSupportEpisode[]
+  episodes      MathSupportEpisode[]
+  classContexts MathSupportClassContext[]
 
   @@id([schoolId, id])
   @@index([schoolId, active])
@@ -4831,6 +4833,7 @@ model MathSupportEpisode {
   classId            String @map("class_id")
   periodId           String @map("period_id")
   retentionPolicyId  String @map("retention_policy_id")
+  classContextId     String? @map("class_context_id")
   responsibleActorId String @map("responsible_actor_id")
   gradeLabel         String @map("grade_label")
   band               String
@@ -4847,9 +4850,11 @@ model MathSupportEpisode {
   period             MathSupportPeriod @relation(fields: [schoolId, periodId], references: [schoolId, id], onDelete: Restrict, onUpdate: Cascade)
   retentionPolicy    MathSupportRetentionPolicy @relation(fields: [schoolId, retentionPolicyId], references: [schoolId, id], onDelete: Restrict, onUpdate: Cascade)
 
+  classContext       MathSupportClassContext? @relation(fields: [schoolId, classId, periodId, band, classContextId], references: [schoolId, classId, periodId, band, id], onDelete: Restrict, onUpdate: Cascade)
   roleLinks          MathSupportRoleLink[]
 
   @@index([schoolId, classId, status])
+  @@index([classContextId], map: "math_support_episodes_class_context_idx")
   @@index([subjectStudentId, status])
   @@map("math_support_episodes")
 }
@@ -4873,4 +4878,32 @@ model MathSupportRoleLink {
   @@unique([episodeId, role, respondentId], map: "math_support_role_links_scope_key")
   @@index([respondentId, status], map: "math_support_role_links_respondent_status_idx")
   @@map("math_support_role_links")
+}
+
+model MathSupportClassContext {
+  id                String @id
+  schoolId          String @map("school_id")
+  classId           String @map("class_id")
+  periodId          String @map("period_id")
+  band              String
+  teacherId         String @map("teacher_id")
+  retentionPolicyId String @map("retention_policy_id")
+  snapshot          Json
+  snapshotHash      String @map("snapshot_hash")
+  compositeId       String @map("composite_id")
+  publicationHash   String @map("publication_hash")
+  attemptId         String? @unique @map("attempt_id")
+  sourceFinalEpoch  Int? @map("source_final_epoch")
+  sourceHash        String? @map("source_hash")
+  coverage          Json
+  status            String @default("INVITED")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  period            MathSupportPeriod @relation(fields: [schoolId, periodId], references: [schoolId, id], onDelete: Restrict, onUpdate: Cascade)
+  retentionPolicy   MathSupportRetentionPolicy @relation(fields: [schoolId, retentionPolicyId], references: [schoolId, id], onDelete: Restrict, onUpdate: Cascade)
+  episodes          MathSupportEpisode[]
+
+  @@unique([schoolId, classId, periodId, band, teacherId], map: "math_support_class_contexts_teacher_scope_key")
+  @@unique([schoolId, classId, periodId, band, id], map: "math_support_class_contexts_episode_scope_key")
+  @@index([teacherId, status], map: "math_support_class_contexts_teacher_status_idx")
+  @@map("math_support_class_contexts")
 }
