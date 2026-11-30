@@ -92,11 +92,11 @@ export function currentPractice(catalog:PracticeCatalog,manifest:AttemptManifest
   return {slot,next,page}
 }
 
-export function publicPracticeItem(moduleId:string,entry:Page|null) {
+export function publicPracticeItem(moduleId:string,entry:Page|null,entryGuidance='') {
   const page=entry?.page
   return {itemId:entry?.pageId??(moduleId+'-ENTRY'),moduleId,type:page?'PRACTICE_'+page.kind:'MODULE_INSTRUCTION',
     currentStage:entry?.practiceId??'ENTRY',stem:page && 'stem' in page ? page.stem : page?.kind==='FEEDBACK'?'练习反馈':page?.text??'我已理解，开始本模块',
-    stimulusText:'',unlockedTeachingText:page?.kind==='FEEDBACK'?page.text:'',
+    stimulusText:page?'':entryGuidance,unlockedTeachingText:page?.kind==='FEEDBACK'?page.text:'',
     frames:page?.kind==='STORYBOARD'?page.frames.map(f=>({frameId:f.frameId,caption:f.text,accessibleText:f.text,assetUrl:null,width:0,height:0})):[],
     options:page?.kind==='CHOICE'?page.options.map(o=>({optionId:o.optionId,text:o.text})):[],
     responseFields:page?.kind==='TEXT'?[{fieldId:'text',prompt:page.stem,maxUtf16Length:page.maxLength}]:[],

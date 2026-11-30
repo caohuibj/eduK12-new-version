@@ -62,7 +62,8 @@ export function loadTeacherBank(root: string, scenario: TeacherScenario) {
   const evidenceModules = bank.modules.filter(m => evidenceModuleIds.some(id => id === m.moduleId)).map(m =>
     compileEvidenceModule({ ...m, items: m.itemIds.map(id => items.get(id)) }, release.sha256))
   const reflection = evidenceModules.find(m=>m.moduleId==='A-REFLECTION')
-  const reflectionModule = reflection ? compileReflection(reflection, bank.modules.find(m=>m.moduleId===reflection.moduleId)!.itemIds.map(id=>items.get(id))) : null
+  const reflectionModule = reflection ? compileReflection(reflection, bank.modules.find(m=>m.moduleId===reflection.moduleId)!.itemIds.map(id=>items.get(id)),
+    pinnedTeacherText(root,'docs/02_A_new_teacher.md','ab6697dc8e7203856dfe6f8049521ac3b082c59384d0c67c63eb521845cc6079')) : null
   const learning = bank.modules.find(m => m.moduleId === 'A-LEARNING')
   const newTeacherLearning = scenario === 'A' && learning ? compileNewTeacherLearning(source,
     { ...learning, items: learning.itemIds.map(id => items.get(id)) }, release.sha256) : null

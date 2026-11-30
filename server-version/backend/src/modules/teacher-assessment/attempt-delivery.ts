@@ -70,7 +70,7 @@ export async function deliveryFor(tx:Tx,context:Awaited<ReturnType<typeof loadAt
   const lessonDraft=child && current.slot.learning?readLearningDraft(child):null
   const reflectionDraft=child && current.slot.reflection?readReflectionDraft(child):null
   const item=reflectionDraft && current.slot.reflection?reflectionItem(current.slot.reflection,reflectionDraft):lessonDraft && current.slot.learning?learningItem(current.slot.learning,lessonDraft):pathDraft && current.slot.dynamic?dynamicItem(current.slot.dynamic,pathDraft):boardDraft && current.slot.storyboard?storyboardItem(current.slot.storyboard,boardDraft,attempt.id):
-    draft?fixedFormalItem(current.slot.fixed?.source,draft):publicPracticeItem(moduleId,current.page)
+    draft?fixedFormalItem(current.slot.fixed?.source,draft):publicPracticeItem(moduleId,current.page,current.slot.reflection?.entryGuidance)
   const nativeDraft=reflectionDraft??lessonDraft??pathDraft??boardDraft??draft
   return {...current,session,state,practice:catalog.practice,item,child,draft,boardDraft,pathDraft,lessonDraft,reflectionDraft,nativeDraft,currentNodeKey:pathDraft && item.currentStage!=='END'?item.currentStage:item.itemId}
 }

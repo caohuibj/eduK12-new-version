@@ -1088,7 +1088,10 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       }[]
       const fixture=source.find(example=>example.caseId==='A-FX-09-REFLECTION-NO-TOTAL')!
       const entryPage=await read(reflectionSlot+'/delivery')
-      expect(entryPage.data.items[0].type).toBe('MODULE_INSTRUCTION')
+      const spec=readFileSync(join(root,'docs/02_A_new_teacher.md'),'utf8')
+      const guidance=spec.split('### 3.5 ')[1].split('引导：“')[1].split('”')[0]
+      expect(guidance.length).toBeGreaterThan(0)
+      expect(entryPage.data.items[0]).toMatchObject({type:'MODULE_INSTRUCTION',stimulusText:guidance})
       const launch=await post(reflectionSlot+'/native/start',{revision:entryPage.revision,pageId:'A-REFLECTION-ENTRY',instructionConfirm:'ACKNOWLEDGED'},randomUUID(),actor.headers)
       expect(launch.status).toBe(200)
       const target=launch.data.nativeAttemptId, proof={...actor.headers,'X-Teacher-Launch-Context':launch.data.launchContextToken}
