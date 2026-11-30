@@ -3326,7 +3326,38 @@ model TeacherMentorObservationDecision {
   @@map("teacher_mentor_observation_decisions")
 }
 
+model TeacherArtifactRatingResult {
+  id          String @id @db.Uuid
+  artifactId  String @map("artifact_id") @db.Uuid
+  inputHash   String @map("input_hash")
+  state       String
+  factsCipher String @map("facts_cipher")
+  computedAt  DateTime @default(dbgenerated("clock_timestamp()")) @map("computed_at") @db.Timestamptz(6)
+  artifact    TeacherEvidenceArtifact @relation(fields:[artifactId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  @@unique([artifactId,inputHash],map:"teacher_rating_result_input")
+  @@map("teacher_artifact_rating_results")
+}
+
+model TeacherArtifactRating {
+  id                   String @id @db.Uuid
+  assignmentId         String @map("assignment_id") @db.Uuid
+  supersedesId         String? @unique @map("supersedes_id") @db.Uuid
+  generation           Int
+  revision             Int
+  state                String
+  responseSnapshotHash String @map("response_snapshot_hash")
+  rubricVersion        String @map("rubric_version")
+  marksCipher          String @map("marks_cipher")
+  submittedAt          DateTime? @map("submitted_at") @db.Timestamptz(6)
+  assignment           TeacherArtifactRatingAssignment @relation(fields:[assignmentId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  previous             TeacherArtifactRating? @relation("TeacherArtifactRatingLineage",fields:[supersedesId],references:[id],onDelete:NoAction,onUpdate:Restrict)
+  successor            TeacherArtifactRating? @relation("TeacherArtifactRatingLineage")
+  @@unique([assignmentId,generation],map:"teacher_artifact_rating_generation")
+  @@map("teacher_artifact_ratings")
+}
+
 model TeacherArtifactRatingAssignment {
+  ratings       TeacherArtifactRating[]
   id            String @id @db.Uuid
   artifactId    String @map("artifact_id") @db.Uuid
   actorUserId   String @map("actor_user_id")
@@ -3345,6 +3376,7 @@ model TeacherArtifactRatingAssignment {
 
 model TeacherEvidenceArtifact {
   ratingAssignments TeacherArtifactRatingAssignment[]
+  ratingResults     TeacherArtifactRatingResult[]
   id                String @id @db.Uuid
   teacherAttemptId  String @map("teacher_attempt_id") @db.Uuid
   itemId            String @map("item_id")

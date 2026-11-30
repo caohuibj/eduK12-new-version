@@ -6,12 +6,13 @@ import { denyAttempt, loadLockedTeacherEnrollment, verifyAttemptExpiry } from '.
 import type { DeliveryProvider } from './attempt-delivery'
 import { attemptManifest } from './attempt-plan'
 import { evidenceResult } from './evidence-record'
+import { readRatingMarks } from './artifact-rating-marks'
 import { observationPayload } from './observation-artifact'
 import { bindTeacherRatingWork } from './rating'
 import { StudyCommandError } from './study-service'
 import { withdrawalKey } from './withdrawal-index'
 
-type Account = {userId:string;tokenVersion:number;projectId?:string}
+export type RatingAccount = {userId:string;tokenVersion:number;projectId?:string}
 type Tx = Prisma.TransactionClient
 const role = z.enum(['FIRST','SECOND'])
 const allowedFields:Record<string,readonly string[]> = {
@@ -19,7 +20,7 @@ const allowedFields:Record<string,readonly string[]> = {
   MICROTEACH_LOG:['preparationEvidence','teachingObservation','learnerScriptResponses','revisionEvidence'],
 }
 
-async function ratingSlot(tx:Tx,account:Account,ratingId:string,provider:DeliveryProvider) {
+export async function lockArtifactRatingSlot(tx:Tx,account:RatingAccount,ratingId:string,provider:DeliveryProvider) {
   const grant = await tx.teacherArtifactRatingAssignment.findFirst({
     where:{id:ratingId,actorUserId:account.userId,revokedAt:null},
     include:{artifact:{include:{attempt:{select:{enrollment:{select:{id:true,existingIdentityRef:true,projectId:true}}}}}}},
@@ -67,7 +68,8 @@ async function ratingSlot(tx:Tx,account:Account,ratingId:string,provider:Deliver
   const projection = material.project(actor,slot,{...slot,actorId:actor,role:'RATER'})
   if (!('rubric' in projection)) return denyAttempt()
   const payload = observationPayload.parse(decryptField(artifact.payloadCipher))
-  const original = evidenceResult(await withdrawalKey(tx,project.id),artifact,payload)
+  const secret = await withdrawalKey(tx,project.id)
+  const original = evidenceResult(secret,artifact,payload)
   // Administration notes describe how the interview ran. Only literal scorable evidence enters the reviewer's work.
   const fields = Object.fromEntries(payload.fields.filter(f=>allowedFields[artifact.sourceType].includes(f.fieldId)).map(f=>[f.fieldId,f.text]))
   const source = {sourceKind:'EVIDENCE_ARTIFACT' as const,sourceRef:artifact.id,sourceHash:artifact.sourceHash,fields}
@@ -76,32 +78,40 @@ async function ratingSlot(tx:Tx,account:Account,ratingId:string,provider:Deliver
       allowedNullReasons:['NO_RESPONSE','TECHNICAL_FAILURE','NO_OPPORTUNITY','INSUFFICIENT_EVIDENCE']})),sources:[source]})
   const item = {ratingId:grant.id,itemId:artifact.itemId,taskTitle:artifact.sourceType==='INTERVIEW_LOG'?'结构化面试':'微格教学',
     rubricVersion:work.rubricVersion,responseSnapshotHash:work.responseSnapshotHash,evidenceSourceRefs:[artifact.id],assignmentRole:seat}
-  await verifyAttemptExpiry(tx,access)
-  const [live] = await tx.$queryRaw<{ok:boolean}[]>`SELECT g.valid_from<=clock_timestamp() AND g.valid_until>clock_timestamp()
-    AND (u.expires_at IS NULL OR u.expires_at>clock_timestamp()) AS ok FROM teacher_artifact_rating_assignments g
-    JOIN users u ON u.id=g.actor_user_id WHERE g.id=${ratingId}::uuid`
-  if (!live?.ok) return denyAttempt()
+  const verify=async()=>{
+    await verifyAttemptExpiry(tx,access)
+    const [live] = await tx.$queryRaw<{ok:boolean}[]>`SELECT g.valid_from<=clock_timestamp() AND g.valid_until>clock_timestamp()
+      AND (u.expires_at IS NULL OR u.expires_at>clock_timestamp()) AS ok FROM teacher_artifact_rating_assignments g
+      JOIN users u ON u.id=g.actor_user_id WHERE g.id=${ratingId}::uuid`
+    if (!live?.ok) return denyAttempt()
+  }
+  await verify()
   const evidence = {...original,data:{...original.data,fields:payload.fields.filter(f=>Object.prototype.hasOwnProperty.call(fields,f.fieldId))}}
-  return {item,material:projection,sources:work.sources,evidence}
+  return {item,material:projection,sources:work.sources,evidence,work,verify,secret,studyId:attempt.studyId}
 }
 
-export async function readArtifactRatingWork(db:PrismaClient,account:Account,ratingId:string,provider:DeliveryProvider) {
-  const {item,material,sources} = await db.$transaction(tx=>ratingSlot(tx,account,ratingId,provider))
-  return {revision:1,data:{item,material,sources}}
-}
-
-export async function readRaterEvidence(db:PrismaClient,account:Account,artifactId:string,provider:DeliveryProvider) {
+export async function readArtifactRatingWork(db:PrismaClient,account:RatingAccount,ratingId:string,provider:DeliveryProvider) {
   return db.$transaction(async tx=>{
-    const grant = await tx.teacherArtifactRatingAssignment.findUnique({where:{artifactId_actorUserId:{artifactId,actorUserId:account.userId}},select:{id:true}})
-    if (!grant) return denyAttempt()
-    return (await ratingSlot(tx,account,grant.id,provider)).evidence
+    const {item,material,sources,work,verify}=await lockArtifactRatingSlot(tx,account,ratingId,provider)
+    const row=await tx.teacherArtifactRating.findUnique({where:{id:ratingId}})
+    const ownRating={state:row?.state??'DRAFT',...readRatingMarks(row,work.responseSnapshotHash)}
+    await verify()
+    return {revision:row?.revision??1,data:{item,material,sources,ownRating}}
   })
 }
 
-export async function listArtifactRatingQueue(db:PrismaClient,account:Account,rawCursor:unknown,provider:DeliveryProvider) {
+export async function readRaterEvidence(db:PrismaClient,account:RatingAccount,artifactId:string,provider:DeliveryProvider) {
+  return db.$transaction(async tx=>{
+    const grant = await tx.teacherArtifactRatingAssignment.findUnique({where:{artifactId_actorUserId:{artifactId,actorUserId:account.userId}},select:{id:true}})
+    if (!grant) return denyAttempt()
+    return (await lockArtifactRatingSlot(tx,account,grant.id,provider)).evidence
+  })
+}
+
+export async function listArtifactRatingQueue(db:PrismaClient,account:RatingAccount,rawCursor:unknown,provider:DeliveryProvider) {
   const cursor = z.uuid().optional().parse(rawCursor)?.toLowerCase()
   let after = cursor
-  const items:Awaited<ReturnType<typeof ratingSlot>>['item'][] = []
+  const items:Awaited<ReturnType<typeof lockArtifactRatingSlot>>['item'][] = []
   // UUIDs are independently generated per seat and have no relation to the order in which the participant was seen.
   while (items.length<21) {
     const candidates = await db.teacherArtifactRatingAssignment.findMany({where:{actorUserId:account.userId,revokedAt:null,
@@ -109,7 +119,7 @@ export async function listArtifactRatingQueue(db:PrismaClient,account:Account,ra
         ...(account.projectId?{projectId:account.projectId}:{})}}}},select:{id:true},orderBy:{id:'asc'},take:21})
     for (const candidate of candidates) {
       try {
-        const {item} = await db.$transaction(tx=>ratingSlot(tx,account,candidate.id,provider))
+        const {item} = await db.$transaction(tx=>lockArtifactRatingSlot(tx,account,candidate.id,provider))
         items.push(item)
         if (items.length===21) break
       } catch (error) {
@@ -122,7 +132,7 @@ export async function listArtifactRatingQueue(db:PrismaClient,account:Account,ra
   if (!items.length) {
     if (!cursor) return denyAttempt()
     // An empty final page still requires a live reviewer assignment.
-    await db.$transaction(tx=>ratingSlot(tx,account,cursor,provider))
+    await db.$transaction(tx=>lockArtifactRatingSlot(tx,account,cursor,provider))
   }
   return {revision:1,data:{items:items.slice(0,20),nextCursor:items.length>20?items[19].ratingId:null}}
 }

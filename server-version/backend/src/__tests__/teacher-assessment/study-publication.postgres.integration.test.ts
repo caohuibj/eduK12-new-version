@@ -1098,6 +1098,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       const started=await post('/enrollments/'+person.id+'/attempts',{wave:'SINGLE',resume:true},randomUUID(),person.headers)
       const attemptId=started.data.attemptId,writePath='/attempts/'+attemptId+'/evidence-artifacts'
       const author=await staffAuthor(),first=await staffAuthor(),second=await staffAuthor()
+      const ratingIds:string[]=[],resultIds:string[]=[]
       const get=async(url:string,headers:Record<string,string>)=>{
         const res=await fetch(origin+url,{headers})
         return {status:res.status,...await res.json()}
@@ -1181,6 +1182,55 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         expect(independent.data.item.responseSnapshotHash).toBe(own.responseSnapshotHash)
         expect((await get(record,first.headers)).data.fields).toEqual(visible)
         expect((await post(record+'/seal',{expectedRevision:2,faithfulAndDeidentified:true},randomUUID(),first.headers)).status).toBe(403)
+        const dimIds:string[]=detail.data.material.rubric.map((d:{dimensionId:string})=>d.dimensionId)
+        const source=detail.data.sources[0],fieldId=visible[0].fieldId,quote=visible[0].text
+        const span={sourceKind:'EVIDENCE_ARTIFACT',sourceRef:source.sourceRef,fieldId,start:0,end:quote.length,quote}
+        const summary='Synthetic reviewer independently recorded literal evidence in the observed work.'
+        const draftFor=(scores:number[],revision=1)=>({dimensionScores:Object.fromEntries(dimIds.map((d,i)=>[d,scores[i]])),
+          evidenceSpans:[span],comment:summary,responseSnapshotHash:own.responseSnapshotHash,revision})
+        const firstScores=dimIds.map((_,i)=>itemId==='A-I01'?2:[3,1,2,2][i])
+        const secondScores=dimIds.map((_,i)=>itemId==='A-I01'?2:[1,3,2,2][i])
+        const save=(seat:string,body:unknown,headers:Record<string,string>,key=randomUUID())=>post('/ratings/'+seat+'/draft',body,key,headers,'PUT')
+        const submit=(seat:string,rev:number,headers:Record<string,string>,key=randomUUID())=>post('/ratings/'+seat+'/submit',{expectedRevision:rev},key,headers)
+        expect((await save(seat1.id,draftFor(firstScores),second.headers)).status).toBe(403)
+        expect((await submit(seat1.id,1,first.headers)).status).toBe(422)
+        expect((await save(seat1.id,{...draftFor(firstScores),responseSnapshotHash:'e'.repeat(64)},first.headers)).error.code).toBe('SNAPSHOT_CONFLICT')
+        expect((await save(seat1.id,{...draftFor(firstScores),evidenceSpans:[{...span,sourceRef:randomUUID()}]},first.headers)).status).toBe(422)
+        expect((await save(seat1.id,{...draftFor(firstScores),evidenceSpans:[{...span,end:span.end-1}]},first.headers)).status).toBe(422)
+        const one={...draftFor(firstScores),dimensionScores:{[dimIds[0]]:firstScores[0]}}
+        const key=randomUUID()
+        const draftPair=await Promise.all([save(seat1.id,one,first.headers,key),save(seat1.id,one,first.headers,key)])
+        expect(draftPair.map(r=>r.status)).toEqual([200,200])
+        expect(draftPair[0].data).toEqual({ratingId:seat1.id,revision:2,state:'DRAFT'})
+        expect(draftPair[1].data).toEqual(draftPair[0].data)
+        expect((await submit(seat1.id,2,first.headers)).status).toBe(422)
+        expect((await save(seat1.id,draftFor(firstScores),first.headers)).error.code).toBe('REVISION_CONFLICT')
+        expect((await save(seat1.id,{...one,comment:'Different synthetic summary'},first.headers,key)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+        expect((await get(work,first.headers)).data.ownRating.dimensions[dimIds[0]].evidenceSpans).toEqual([span])
+        expect((await get('/ratings/'+seat2.id+'/work',second.headers)).data.ownRating.dimensions).toEqual({})
+        const remaining=draftFor(firstScores,2)
+        delete remaining.dimensionScores[dimIds[0]]
+        expect((await save(seat1.id,remaining,first.headers)).data.revision).toBe(3)
+        expect((await submit(seat1.id,3,first.headers)).data).toEqual({ratingId:seat1.id,revision:4,state:'RATING_PENDING'})
+        expect((await save(seat1.id,draftFor(firstScores,4),first.headers)).error.code).toBe('STAGE_LOCKED')
+        const sealed=await db.teacherArtifactRating.findUniqueOrThrow({where:{id:seat1.id}})
+        expect(sealed.marksCipher.includes(summary)).toBe(false)
+        await expect(db.teacherArtifactRating.update({where:{id:sealed.id},data:{revision:{increment:1}}})).rejects.toThrow()
+        expect((await save(seat2.id,draftFor(secondScores),second.headers)).data.revision).toBe(2)
+        const finishKey=randomUUID()
+        const finished=await submit(seat2.id,2,second.headers,finishKey)
+        const phase=itemId==='A-I01'?'FINAL':'ADJUDICATION_PENDING'
+        expect(finished.data).toEqual({ratingId:seat2.id,revision:3,state:phase})
+        expect((await submit(seat2.id,2,second.headers,finishKey)).data).toEqual(finished.data)
+        const results=await db.teacherArtifactRatingResult.findMany({where:{artifactId:id},orderBy:{computedAt:'asc'}})
+        expect(results.map(r=>r.state)).toEqual(['RATING_PENDING',phase])
+        const {decryptField}=await import('../../utils/encryption')
+        const scored=decryptField<{facts:{earned:number|null;meanAbsoluteDifference:number;adjudicationRequired:boolean}}>(results[1].factsCipher)
+        expect(scored.facts.earned).toBe(itemId==='A-I01'?6:null)
+        expect(scored.facts.adjudicationRequired).toBe(itemId==='A-T01')
+        expect(scored.facts.meanAbsoluteDifference).toBe(itemId==='A-I01'?0:1)
+        ratingIds.push(seat1.id,seat2.id)
+        resultIds.push(...results.map(r=>r.id))
         if (itemId==='A-T01') {
           let queued:ReturnType<typeof get>|undefined
           try {
@@ -1202,6 +1252,8 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       }
       expect((await post('/enrollments/'+person.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:1},randomUUID(),person.headers)).status).toBe(202)
       expect(await db.teacherArtifactRatingAssignment.count({where:{actorUserId:second.id}})).toBe(0)
+      expect(await db.teacherArtifactRating.count({where:{id:{in:ratingIds}}})).toBe(0)
+      expect(await db.teacherArtifactRatingResult.count({where:{id:{in:resultIds}}})).toBe(0)
       expect((await get('/rating-queue',second.headers)).status).toBe(403)
     } finally {release=undefined}
   },90000)

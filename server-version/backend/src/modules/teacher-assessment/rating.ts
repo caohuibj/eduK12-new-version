@@ -22,14 +22,14 @@ const work = z.object({
   dimensions: z.array(dimension).min(1),
   sources: z.array(source).min(1),
 }).strict()
-const span = z.object({
+export const teacherRatingSpan = z.object({
   sourceKind, sourceRef: key, fieldId: key,
   start: z.number().int().nonnegative(), end: z.number().int().positive(), quote: key,
 }).strict()
-const mark = z.object({
+export const teacherRatingMark = z.object({
   score: z.number().int().min(0).max(3).nullable(),
   nullReason: nullReason.nullable(),
-  evidenceSpans: z.array(span),
+  evidenceSpans: z.array(teacherRatingSpan),
   comment: z.string().max(2000).optional(),
   absentEvidenceReason: z.string().trim().min(1).max(2000).optional(),
 }).strict()
@@ -39,12 +39,12 @@ const seat = z.object({
   state: z.enum(['DRAFT', 'SUBMITTED']),
   responseSnapshotHash: digest,
   rubricVersion: z.literal('1.0.0'),
-  dimensions: z.record(key, mark),
+  dimensions: z.record(key, teacherRatingMark),
   evidenceSummary: z.string().max(2000).optional(),
 }).strict()
 
 export type TeacherRatingSeat = z.infer<typeof seat>
-export type TeacherMark = z.infer<typeof mark>
+export type TeacherMark = z.infer<typeof teacherRatingMark>
 
 // The caller supplies only sealed, authorized fields and their known observation opportunities.
 export function bindTeacherRatingWork(value: unknown) {
@@ -64,7 +64,7 @@ function splitsSurrogate(text: string, at: number) {
   return left >= 0xd800 && left <= 0xdbff && right >= 0xdc00 && right <= 0xdfff
 }
 
-function validateEvidenceSpan(frozen: Work, evidence: z.infer<typeof span>) {
+function validateEvidenceSpan(frozen: Work, evidence: z.infer<typeof teacherRatingSpan>) {
   const source = frozen.sources.find(s => s.sourceKind === evidence.sourceKind && s.sourceRef === evidence.sourceRef)
   if (!source || !Object.prototype.hasOwnProperty.call(source.fields, evidence.fieldId)) {
     throw new Error('Evidence does not belong to this work')
@@ -82,7 +82,7 @@ function hasSubmittedText(frozen: Work) {
 }
 
 export function validateTeacherMark(frozen: Work, dimensionId: string, value: unknown) {
-  const decision = mark.parse(value)
+  const decision = teacherRatingMark.parse(value)
   const dimension = frozen.dimensions.find(entry => entry.dimensionId === dimensionId)
   if (!dimension) throw new Error('Dimension does not belong to this rubric')
   if (dimension.requiredNullReason && (decision.score !== null || decision.nullReason !== dimension.requiredNullReason)) {
