@@ -26,6 +26,8 @@ import {
   getSchoolMathLearningType, mathLearningBand, mathLearningConfigVersion, mathLearningMaterialSha256, mathLearningVersion, defaultMathSupportAdministrationTimeZone, type MathLearningConfig,
 } from './learning-identity'
 import { bindMathLearningMaterial } from './learning-materials'
+import type { EducationCognitiveLeaf } from '../education-tools/native-source.cognitive'
+import { buildMathSupportReusedCognitive } from './reuse-cognitive'
 import type { EducationStandardLeaf } from '../education-tools/public-source.standard'
 import { buildMathSupportReusedScale, mathSupportReusePinSchema } from './reuse-measurements'
 import { MathSupportEpisodeError } from './episode.service'
@@ -61,7 +63,8 @@ export function readMathSupportFrozenEpisode(row: MathSupportEpisode) {
     || snapshot.snapshotHash !== row.snapshotHash || !digest.safeParse(snapshot.snapshotHash).success) {
     throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
   }
-  if (snapshot.reuseScalePins && !z.record(z.string(), mathSupportReusePinSchema).safeParse(snapshot.reuseScalePins).success)
+  if ([snapshot.reuseScalePins, snapshot.reuseCognitivePins].some(pins =>
+    pins && !z.record(z.string(), mathSupportReusePinSchema).safeParse(pins).success))
     throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
   const { snapshotHash, ...body } = snapshot
   if (canonicalHash(body) !== snapshotHash) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
@@ -76,7 +79,8 @@ export function assertMathSupportIntakeOpen(snapshot: Pick<ReturnType<typeof rea
 }
 
 export function prepareMathSupportRolePublication(row: MathSupportEpisode, role: MathSupportRole,
-  reusedScales: ReadonlyMap<string, EducationStandardLeaf> = new Map()) {
+  reusedScales: ReadonlyMap<string, EducationStandardLeaf> = new Map(),
+  reusedCognitive: ReadonlyMap<string, EducationCognitiveLeaf> = new Map()) {
   const snapshot = readMathSupportFrozenEpisode(row)
   const { definition, materialBindings } = snapshot
   if (snapshot.mathSupportManifestHash !== mathSupportManifestHash)
@@ -102,8 +106,12 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
     }
     if (tool.origin === 'REUSE') {
       const original = reusedScales.get(slotKey)
+      const native = reusedCognitive.get(slotKey)
       if (original && role === 'STUDENT' && tool.kind === 'SCALE') {
         slots.push(buildMathSupportReusedScale(position, slotKey, original))
+        coverage.push({ ...metadata, status: 'READY' })
+      } else if (native && role === 'STUDENT' && tool.kind === 'COGNITIVE') {
+        slots.push(buildMathSupportReusedCognitive({ position, slotKey, material: native, frozenAt: snapshot.frozenAt }))
         coverage.push({ ...metadata, status: 'READY' })
       } else coverage.push({ ...metadata, status: 'SOURCE_ADMISSION_PENDING' })
       continue

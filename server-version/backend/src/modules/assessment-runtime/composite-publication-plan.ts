@@ -105,6 +105,7 @@ export type CompositePublicationCognitiveSlot = CompositeSlotMediaManifest & {
   profile: CognitiveProfile
   sessionSnapshot: SessionConfigSnapshot
   compiledRuntime: CompiledInstrumentRuntimeV1
+  mathSupportReusedCognitive?: { configId: string; sourceHash: string }
   frozenReport?: FrozenReportSnapshot | null
   referenceSets?: AssessmentReferenceSetDefinition[]
 }

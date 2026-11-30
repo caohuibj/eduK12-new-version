@@ -51,7 +51,7 @@ const taskMessages: Record<string, string> = {
   MATH_SUPPORT_ACTION_REVIEW_DATE_INVALID: '请选择保留期限内的回看日期。',
   MATH_SUPPORT_ACTION_EVIDENCE_UNAVAILABLE: '这项行动需要使用你可查阅的本档案记录。',
   MATH_SUPPORT_CLASS_CONTEXT_CHANGED: '本周期的课堂材料已经固定，请查看现有课堂任务。',
-  MATH_SUPPORT_EXACT_SCHOOL_SOURCE_REQUIRED: '现有量表的精确学校入口授权未就绪。可以选择完整原创体验方案并重新冻结。',
+  MATH_SUPPORT_EXACT_SCHOOL_SOURCE_REQUIRED: '现有工具的精确学校授权未就绪。请确认授权，或按提示调整本次材料。',
   MATH_SUPPORT_EXACT_SCHOOL_SOURCE_CHOICE_INVALID: '所选来源已不可用于这份档案，请重新读取可用配置。',
   MATH_SUPPORT_EXACT_SCHOOL_SOURCE_CHANGED: '冻结的现有工具或授权发生变化，请重新核对方案。',
   MATH_SUPPORT_RETEST_INTERVAL_INSUFFICIENT: '正式复测至少间隔 14 天。较早使用可选择教学复看。',

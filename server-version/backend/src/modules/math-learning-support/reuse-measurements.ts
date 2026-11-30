@@ -44,7 +44,7 @@ export function matchesMathSupportStandardVersion(tool: MathSupportTool, source:
     && Boolean(registered?.content.hash === source.contentHash && registered.reports.some(part => part.hash === source.reportHash))
 }
 
-async function authorContext(tx: Prisma.TransactionClient, schoolId: string, holderId: string) {
+export async function mathSupportReuseAuthor(tx: Prisma.TransactionClient, schoolId: string, holderId: string) {
   const context: PrivateToolContext = { entry: 'SCHOOL', organizationId: schoolId, principal: { userId: holderId, accountDomain: 'SCHOOL' } }
   const current = await resolveEducationToolAuthoringContext(context, tx)
   return current ? context : null
@@ -58,7 +58,7 @@ export async function discoverMathSupportScalePins(tx: Prisma.TransactionClient,
   const pins: Record<string, MathSupportReusePin> = {}
   const available: Record<string, Array<{ sourceKey: string; title: string }>> = {}
   if (!slots.length) return { pins, available }
-  const context = await authorContext(tx, input.schoolId, input.holderId)
+  const context = await mathSupportReuseAuthor(tx, input.schoolId, input.holderId)
   if (!context) return { pins, available }
   const rows = await tx.$queryRaw<StandardHeader[]>`
     SELECT id, tool_key AS "toolKey", combination_hash AS "combinationHash",
@@ -103,7 +103,7 @@ export async function readMathSupportScalePins(tx: Prisma.TransactionClient, inp
   const result = new Map<string, EducationStandardLeaf>()
   const entries = Object.entries(input.pins)
   if (!entries.length) return { valid: true as const, materials: result }
-  const context = await authorContext(tx, input.schoolId, input.holderId)
+  const context = await mathSupportReuseAuthor(tx, input.schoolId, input.holderId)
   if (!context) return { valid: false as const, materials: result }
   const expected = new Map<string, readonly NonNullable<MathSupportReusePin['selectedBinding']>[]>()
   const parsed = entries.flatMap(([slotKey, pin]) => {

@@ -23,12 +23,12 @@ type StudentSettings = { guardians: Option[]; episodes: Episode[] }
 type SavedSelection = {
   ageMonths?: number; accommodations: { neutralReadAloud: boolean; inputMode: 'SELF' | 'POINT_AND_RECORDER'; administrationTimeZone?: string }
   materialBandOverride?: Band; overrideReason?: string; knowledgeStates: Record<string, Knowledge>
-  optionalStudentTools: string[]; reuseSourceChoices: Record<string, string>; fullOriginal: boolean
+  optionalStudentTools: string[]; skipUnavailableSources?: string[]; reuseSourceChoices: Record<string, string>; fullOriginal: boolean
   includeParentSituations: boolean; includeTeacherSituations: boolean
 }
 type Frozen = {
   id: string; revision: number; snapshotHash: string; coverageIncomplete: boolean
-  roleSlots: Record<string, Array<{ id: string; state: string; materialBand: Band; label?: string }>>
+  roleSlots: Record<string, Array<{ id: string; state: string; materialBand: Band; label?: string; slotKey?: string; skippable?: boolean; reason?: string }>>
   configuration?: SavedSelection
   sourceChoices?: Record<string, Array<{ sourceKey: string; title: string }>>
 }
@@ -72,6 +72,7 @@ export function SchoolMathSupportPlanning({ api, schoolId, actorId }: { api: Sch
   const [overrideReason, setOverrideReason] = useState('')
   const [knowledge, setKnowledge] = useState<Record<string, Knowledge>>({})
   const [optional, setOptional] = useState<string[]>([])
+  const [skipSources, setSkipSources] = useState<string[]>([])
   const [sourceDirty, setSourceDirty] = useState(false)
   const [sourceChoice, setSourceChoice] = useState<Record<string, string>>({})
   const [guardianIds, setGuardianIds] = useState<string[]>([])
@@ -127,7 +128,7 @@ export function SchoolMathSupportPlanning({ api, schoolId, actorId }: { api: Sch
     setAlternative(false)
     setMaterialBand('')
     setOverrideReason('')
-    setKnowledge({}); setOptional([]); setSourceChoice({}); setSourceDirty(false); setGuardianIds([]); setObserver(''); setClassTeacher('')
+    setKnowledge({}); setOptional([]); setSourceChoice({}); setSkipSources([]); setSourceDirty(false); setGuardianIds([]); setObserver(''); setClassTeacher('')
     setParentSituations(false); setTeacherSituations(false); setNotice(''); setError('')
   }
 
@@ -196,7 +197,9 @@ export function SchoolMathSupportPlanning({ api, schoolId, actorId }: { api: Sch
           ...(administrationTimeZone.trim() ? { administrationTimeZone: administrationTimeZone.trim() } : {}),
         },
         knowledgeStates: knowledge, optionalStudentTools: optional,
-        reuseSourceChoices: alternative ? {} : Object.fromEntries(Object.entries(sourceChoice).filter(([, value]) => value)),
+        skipUnavailableSources: skipSources,
+        reuseSourceChoices: Object.fromEntries(Object.entries(sourceChoice).filter(([slot, value]) => value && !skipSources.includes(slot)
+          && (!alternative || !slot.endsWith('@1.0.0')))),
         ...(alternative ? { explicitAlternative: 'FULL_ORIGINAL_EXPERIENCE' } : {}),
         ...(materialBand ? { materialBandOverride: materialBand, overrideReason } : {}),
         includeParentSituations: parentSituations, includeTeacherSituations: teacherSituations,
@@ -256,6 +259,7 @@ export function SchoolMathSupportPlanning({ api, schoolId, actorId }: { api: Sch
       setKnowledge(config.knowledgeStates)
       setOptional(config.optionalStudentTools)
       setSourceChoice(config.reuseSourceChoices)
+      setSkipSources(config.skipUnavailableSources ?? [])
       setParentSituations(config.includeParentSituations)
       setTeacherSituations(config.includeTeacherSituations)
     })
@@ -378,8 +382,15 @@ export function SchoolMathSupportPlanning({ api, schoolId, actorId }: { api: Sch
         {Object.entries(frozen.roleSlots).map(([role, slots]) => <details key={role} open={role === 'STUDENT'}>
           <summary>{roles[role] ?? role} · {slots.filter(slot => slot.state === 'READY_TO_RESOLVE').length} 项计划施测</summary>
           <ul>{slots.map(slot => <li key={slot.id}>
-            {slot.label ?? slot.id} · {slot.state === 'NOT_ADMINISTERED' ? '先备未确认'
-              : slot.state === 'SOURCE_ADMISSION_PENDING' ? '现有来源待确认' : '材料已选定'}
+            {slot.label ?? slot.id} · {slot.reason === 'SOURCE_ADMISSION_UNAVAILABLE' ? '授权未就绪，本次暂不施测'
+              : slot.state === 'NOT_ADMINISTERED' ? '先备未确认'
+                : slot.state === 'SOURCE_ADMISSION_PENDING' ? '现有来源待确认' : '材料已选定'}
+            {role === 'STUDENT' && slot.slotKey && slot.skippable && (slot.state === 'SOURCE_ADMISSION_PENDING' || slot.reason === 'SOURCE_ADMISSION_UNAVAILABLE') && <label>
+              <input type="checkbox" checked={skipSources.includes(slot.slotKey)} disabled={busy} onChange={() => {
+                setSkipSources(current => checkbox(current, slot.slotKey!))
+                setSourceDirty(true)
+              }} /> 本次暂不施测
+            </label>}
           </li>)}</ul>
         </details>)}
         {Object.entries(frozen.sourceChoices ?? {}).filter(([, choices]) => choices.length > 1).map(([slot, choices]) => <label key={slot}>
@@ -406,7 +417,7 @@ export function SchoolMathSupportPlanning({ api, schoolId, actorId }: { api: Sch
             <OptionList items={settings?.teachers ?? []} /></select></label>
         </div>
         {sourceDirty && <p>来源已调整，请重新冻结方案。</p>}
-        {missingSource && <p>请确认现有工具来源，或选用完整原创体验方案并重新冻结。</p>}
+        {missingSource && <p>请确认现有工具来源。可按各工具提示调整材料并重新冻结。</p>}
         <button type="button" className="hs-primary" disabled={busy || missingSource || sourceDirty} onClick={distribute}>分配已冻结方案</button>
       </section>}
     </>}

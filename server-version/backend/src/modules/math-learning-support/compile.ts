@@ -21,7 +21,7 @@ export type MathSupportSlot = {
   tool: MathSupportTool
   confirmationKey?: string
   state: 'READY_TO_RESOLVE' | 'NOT_ADMINISTERED'
-  reason?: 'PREREQUISITE_NOT_CONFIRMED'
+  reason?: 'PREREQUISITE_NOT_CONFIRMED' | 'SOURCE_ADMISSION_UNAVAILABLE'
   replacedToolId?: string
 }
 
@@ -32,6 +32,8 @@ export function planMathSupportSlots(actualBand: MathSupportBand, raw: CompileRe
     throw new MathSupportPlanError('PROFILE_MISMATCH')
 
   const optional = new Set(input.optionalStudentTools)
+  const skipped = new Set(input.skipUnavailableSources)
+  if (skipped.size !== input.skipUnavailableSources.length) throw new MathSupportPlanError('INVALID_OPTIONAL_TOOL')
   if (optional.size !== input.optionalStudentTools.length || [...optional].some(id => !profile.optionalStudentTools.includes(id))
     || [...optional].filter(id => getMathSupportTool(id).kind === 'COGNITIVE_LEARNING').length > profile.optionalLearningMaxPerSession)
     throw new MathSupportPlanError('INVALID_OPTIONAL_TOOL')
@@ -49,6 +51,10 @@ export function planMathSupportSlots(actualBand: MathSupportBand, raw: CompileRe
       slotKey: replacedToolId ?? id, segment, materialBand, tool,
       ...(exposure ? { confirmationKey: exposure.confirmationKey } : {}),
       ...(replacedToolId ? { replacedToolId } : {}),
+    }
+    if (skipped.has(base.slotKey)) {
+      if (tool.origin !== 'REUSE' || tool.defaultDependency) throw new MathSupportPlanError('INVALID_OPTIONAL_TOOL')
+      return { ...base, state: 'NOT_ADMINISTERED', reason: 'SOURCE_ADMISSION_UNAVAILABLE' }
     }
     return exposure && input.knowledgeStates[exposure.confirmationKey] !== 'TAUGHT'
       ? { ...base, state: 'NOT_ADMINISTERED', reason: 'PREREQUISITE_NOT_CONFIRMED' }
@@ -114,6 +120,7 @@ export function freezeMathSupportSelection(input: {
   selection: CompileRequest
   curriculumConfirmation?: unknown
   reuseScalePins?: Record<string, MathSupportReusePin>
+  reuseCognitivePins?: Record<string, MathSupportReusePin>
 }) {
   const period = schoolPeriodSchema.parse(input.period)
   const retentionPolicy = schoolRetentionPolicySchema.parse(input.retentionPolicy)
@@ -133,6 +140,7 @@ export function freezeMathSupportSelection(input: {
     schemaVersion: 2 as const, kitVersion, mathSupportManifestHash, reportIdentity,
     schoolId: input.schoolId, episodeId: input.episodeId, confirmedBy: input.confirmedBy, frozenAt,
     period, retentionPolicy, definition, materialBindings, curriculumConfirmation,
+    ...(input.reuseCognitivePins && Object.keys(input.reuseCognitivePins).length ? { reuseCognitivePins: input.reuseCognitivePins } : {}),
     ...(input.reuseScalePins && Object.keys(input.reuseScalePins).length ? { reuseScalePins: input.reuseScalePins } : {}),
     ...(input.selection.ageMonths !== undefined ? { ageMonths: input.selection.ageMonths } : {}),
   }

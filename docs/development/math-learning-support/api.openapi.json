@@ -2014,6 +2014,16 @@
               "maxLength": 200
             },
             "description": "Exact currently authorized source choices keyed by the frozen slot key."
+          },
+          "skipUnavailableSources": {
+            "type": "array",
+            "maxItems": 12,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "description": "Current unavailable, eligible existing sources explicitly omitted from this episode. Classroom prerequisite confirmations are preserved."
           }
         },
         "additionalProperties": false

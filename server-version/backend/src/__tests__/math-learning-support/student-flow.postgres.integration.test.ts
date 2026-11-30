@@ -177,6 +177,74 @@ suite('School math support assignment through student report in PostgreSQL', () 
     return answers
   }
 
+  it('preserves original cognitive configuration and safely skips unavailable optional sources', async () => {
+    const created = expectOk(await request(teacher, '/episodes', {
+      subjectStudentId: pupil.id, classId, periodId, band: 'K', purpose: 'TARGETED', responsibleActorId: teacher.id, retentionPolicyId,
+    }), 201)
+    const episodePath = '/episodes/' + created.id
+    const profile = listMathSupportProfiles().find(row => row.band === 'K' && row.form === created.form)!
+    const sourceId = 'existing_symbolquantity'
+    const exposure = getMathSupportExposure(sourceId)!.confirmationKey
+    const selection = { protocolKey: profile.protocolKey, form: created.form, ageMonths: 60,
+      knowledgeStates: { [exposure]: 'TAUGHT' }, optionalStudentTools: [sourceId],
+      accommodations: { neutralReadAloud: true, inputMode: 'POINT_AND_RECORDER' } }
+    const compile = (revision: number, extra = {}) => request(teacher, episodePath + '/compile',
+      { ...selection, ...extra }, 'POST', { 'If-Match': String(revision) })
+    const unavailable = expectOk(await compile(1))
+    expect(unavailable.roleSlots.STUDENT).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: sourceId, state: 'SOURCE_ADMISSION_PENDING', skippable: true }),
+    ]))
+    const omitted = expectOk(await compile(2, { skipUnavailableSources: [sourceId] }))
+    expect(omitted.roleSlots.STUDENT).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: sourceId, state: 'NOT_ADMINISTERED', reason: 'SOURCE_ADMISSION_UNAVAILABLE' }),
+    ]))
+    const { cognitiveSeeds } = await import('../../modules/cognitive/generated/seeds')
+    const { publishCognitiveConfig } = await import('../../modules/cognitive/release.service')
+    const { issueAdminContentRoot } = await import('../../modules/measurement-content/admin-authority.service')
+    const { educationPublicSourceKey } = await import('../../modules/education-tools/public-source.identity')
+    const { getContentRelease } = await import('../../modules/measurement-content/repository')
+    const publisher = await prisma.user.create({ data: { username: name(randomUUID()), passwordHash: '!synthetic-no-login',
+      role: 'STUDENT', accountDomain: 'TRAINING', platformRole: 'SYSTEM_ADMIN' } })
+    await prisma.organizationPersonaGrant.create({ data: { id: randomUUID(), membershipId, organizationId: schoolId,
+      persona: 'COUNSELOR', grantedByUserId: publisher.id } })
+    await prisma.organizationCapabilityGrant.create({ data: { id: randomUUID(), membershipId, organizationId: schoolId,
+      capability: 'PSYCHOLOGY_STAFF', grantedByUserId: publisher.id } })
+    const seed = cognitiveSeeds.find(row => row.testType === 'symbolquantity' && row.configVersion === '1.0.0')!
+    const config = await prisma.cognitiveTestConfig.upsert({
+      where: { testType_configVersion: { testType: seed.testType, configVersion: seed.configVersion } }, update: {},
+      create: { ...seed, config: seed.config as import('@prisma/client').Prisma.InputJsonValue, accessPolicy: 'OPEN' },
+    })
+    const published = config.status === 'PUBLISHED' && config.measurementReleaseId
+      ? config : await publishCognitiveConfig(config.id, publisher.id)
+    const measurement = await getContentRelease(prisma, published.measurementReleaseId!)
+    await issueAdminContentRoot(publisher.id, { tokenVersion: publisher.tokenVersion, adminSessionId: randomUUID(),
+      adminVerifiedAt: Math.floor(Date.now() / 1_000) }, {
+      requestId: randomUUID(), expectedVersion: 0, reason: 'Synthetic School native task authority',
+      grant: { subjectId: teacher.id, scope: { product: 'SCHOOL', scopeKind: 'ORGANIZATION', scopeId: schoolId,
+        resourceKind: 'material', resourceKeys: [educationPublicSourceKey({ kind: 'COGNITIVE_CONFIG', id: published.id, hash: measurement!.contentHash })] },
+        capabilities: ['material.use'], delegableCapabilities: [], remainingDelegationDepth: 0,
+        validFrom: '2020-01-01T00:00:00Z', expiresAt: '2090-01-01T00:00:00Z' },
+    })
+    const admitted = expectOk(await compile(3))
+    expect(admitted.roleSlots.STUDENT).toEqual(expect.arrayContaining([expect.objectContaining({ id: sourceId, state: 'READY_TO_RESOLVE' })]))
+    const initialPilot = process.env.MATH_SUPPORT_SCHOOL_PILOT_GRANTS
+    vi.stubEnv('MATH_SUPPORT_SCHOOL_PILOT_GRANTS', JSON.stringify([{
+      schoolId, manifestHash: mathSupportManifestHash, bands: ['K'], expiresAt: '2090-01-01T00:00:00Z',
+    }]))
+    try {
+      const assigned = expectOk(await request(teacher, episodePath + '/assign', { snapshotHash: admitted.snapshotHash }, 'POST', { 'If-Match': '4' }))
+      const saved = await prisma.mathSupportRoleLink.findUniqueOrThrow({ where: { id: assigned.assignmentIds[0] } })
+      const { loadCompositePublicationPlan } = await import('../../modules/assessment-runtime/composite-publication-plan')
+      const plan = await loadCompositePublicationPlan(saved.publicationHash)
+      expect(plan.slots.find(slot => slot.slotKey === sourceId)).toMatchObject({
+        testType: 'symbolquantity', profile: 'standard', mathSupportReusedCognitive: { configId: config.id, sourceHash: measurement!.contentHash },
+        sessionSnapshot: { configVersion: '1.0.0', config: { totalTrials: 32, report: { reportVersion: '3.0.0', referenceMode: 'none' } } },
+      })
+    } finally {
+      vi.stubEnv('MATH_SUPPORT_SCHOOL_PILOT_GRANTS', initialPilot)
+    }
+  }, 60_000)
+
   it('accepts a frozen school case, starts only with both consents, then materializes revision 1 from one FINAL', async () => {
     const episode = expectOk(await request(teacher, '/episodes', {
       subjectStudentId: pupil.id, classId, periodId, band: 'K', purpose: 'COMPREHENSIVE',

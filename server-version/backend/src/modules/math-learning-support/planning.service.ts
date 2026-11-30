@@ -137,7 +137,7 @@ export async function readMathSupportPlanningDraft(actor: AuthenticatedPrincipal
   if (scope.schoolId !== episode.schoolId || (!scope.admin && episode.responsibleActorId !== actor.userId)) throw unavailable()
   const snapshot = readMathSupportFrozenEpisode(episode)
   const unresolved = snapshot.definition.roles.STUDENT.filter(slot => slot.state === 'READY_TO_RESOLVE' && slot.tool.origin === 'REUSE'
-    && slot.tool.kind === 'SCALE' && !snapshot.reuseScalePins?.[slot.slotKey])
+    && !snapshot.reuseScalePins?.[slot.slotKey] && !snapshot.reuseCognitivePins?.[slot.slotKey])
   const unresolvedIds = new Set(unresolved.map(slot => slot.slotKey))
   const profile = getMathSupportProfile(snapshot.definition.protocolKey)
   const original = profile?.explicitAlternatives.find(choice => choice.when === 'EXPLICIT_FULL_ORIGINAL_SELECTION')
@@ -146,7 +146,8 @@ export async function readMathSupportPlanningDraft(actor: AuthenticatedPrincipal
     id: episodeId, revision: episode.revision, snapshotHash: snapshot.snapshotHash,
     coverageIncomplete: snapshot.definition.coverageIncomplete || unresolved.length > 0,
     roleSlots: Object.fromEntries(Object.entries(snapshot.definition.roles).map(([role, slots]) => [role, slots.map(slot => ({
-      id: slot.tool.id, label: mathSupportToolLabel(slot.tool, slot.materialBand), materialBand: slot.materialBand,
+      id: slot.tool.id, slotKey: slot.slotKey, label: mathSupportToolLabel(slot.tool, slot.materialBand), materialBand: slot.materialBand,
+      skippable: slot.tool.origin === 'REUSE' && !slot.tool.defaultDependency, reason: slot.reason,
       state: unresolvedIds.has(slot.slotKey) ? 'SOURCE_ADMISSION_PENDING' : slot.state,
     }))])),
     configuration: {
@@ -157,7 +158,9 @@ export async function readMathSupportPlanningDraft(actor: AuthenticatedPrincipal
       fullOriginal: original?.with.some(id => learnerTools.includes(id)) ?? false,
       includeParentSituations: snapshot.definition.roles.PARENT.some(slot => slot.tool.kind === 'SITUATIONAL'),
       includeTeacherSituations: snapshot.definition.roles.TEACHER_CLASS.some(slot => slot.tool.kind === 'SITUATIONAL'),
-      reuseSourceChoices: Object.fromEntries(Object.entries(snapshot.reuseScalePins ?? {}).map(([key, pin]) => [key, pin.sourceKey])),
+      skipUnavailableSources: snapshot.definition.roles.STUDENT.filter(slot => slot.reason === 'SOURCE_ADMISSION_UNAVAILABLE').map(slot => slot.slotKey),
+      reuseSourceChoices: Object.fromEntries(Object.entries({ ...snapshot.reuseScalePins, ...snapshot.reuseCognitivePins })
+        .map(([key, pin]) => [key, pin.sourceKey])),
     },
   }
 }

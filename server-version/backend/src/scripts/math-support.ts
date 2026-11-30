@@ -6,7 +6,7 @@ import {
 import { planMathSupportSlots } from '../modules/math-learning-support/compile'
 
 const testRoot = 'src/__tests__/math-learning-support/'
-const materialSuites = ['contracts', 'forms', 'scales', 'core', 'learning-materials', 'situations-kit', 'native-situation', 'reuse-measurements']
+const materialSuites = ['contracts', 'forms', 'scales', 'core', 'learning-materials', 'situations-kit', 'native-situation', 'reuse-measurements', 'reuse-cognitive']
 const goldenSuites = ['scale-kit-golden', 'class-aggregate', 'math-challenge', 'math-monitor', 'math-restudy']
 
 function preview() {

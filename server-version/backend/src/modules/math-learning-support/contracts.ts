@@ -30,7 +30,9 @@ export const compileRequestSchema = z.object({
   explicitAlternative: z.literal('FULL_ORIGINAL_EXPERIENCE').nullish(),
   materialBandOverride: bandSchema.nullish(),
   overrideReason: z.string().trim().min(1).max(300).optional(),
-  reuseSourceChoices: z.record(key, key.refine(value => parseEducationPublicSourceKey(value)?.kind === 'STANDARD_SCALE'))
+  skipUnavailableSources: z.array(key).max(12).default([]),
+  reuseSourceChoices: z.record(key, key.refine(value =>
+    ['STANDARD_SCALE', 'COGNITIVE_CONFIG', 'COGNITIVE_PROFILE'].includes(parseEducationPublicSourceKey(value)?.kind ?? '')))
     .refine(choices => Object.keys(choices).length <= 8).optional(),
   optionalStudentTools: z.array(key).max(8).default([]),
   includeParentSituations: z.boolean().default(false),

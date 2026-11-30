@@ -10,6 +10,7 @@ import { bandSchema, kitVersion, mathSupportBandForGrade } from './catalog'
 import { assignMathSupportForm, freezeMathSupportSelection, planMathSupportSlots } from './compile'
 import { compileRequestSchema, curriculumConfirmationSchema, purposeSchema } from './contracts'
 import { minimumMathSupportRetestDays, readMathSupportRetestOrigin } from './retest-origin'
+import { discoverMathSupportCognitivePins } from './reuse-cognitive'
 import { discoverMathSupportScalePins } from './reuse-measurements'
 import { mathSupportToolLabel } from './planning-materials'
 import { resolveMathSupportSchoolSettings } from './school-settings'
@@ -185,18 +186,23 @@ export async function compileMathSupportEpisode(input: {
       if (row.form !== selection.form) throw new MathSupportEpisodeError(422, 'MATH_SUPPORT_FROZEN_FORM_MISMATCH')
       const curriculumConfirmation = await authorizeCurriculumConfirmation(tx, row, input.actor, selection.knowledgeStates)
       const settings = await resolveMathSupportSchoolSettings(tx, row.schoolId, row)
-      const { roles } = planMathSupportSlots(bandSchema.parse(row.band), selection)
-      const { pins: reuseScalePins, available: sourceChoices } = await discoverMathSupportScalePins(tx, {
-        schoolId: row.schoolId, holderId: row.responsibleActorId, slots: roles.STUDENT, choices: selection.reuseSourceChoices,
-      })
-      if (Object.entries(selection.reuseSourceChoices ?? {}).some(([slotKey, choice]) => reuseScalePins[slotKey]?.sourceKey !== choice))
+      const { roles } = planMathSupportSlots(bandSchema.parse(row.band), { ...selection, skipUnavailableSources: [] })
+      const discovery = { schoolId: row.schoolId, holderId: row.responsibleActorId, slots: roles.STUDENT, choices: selection.reuseSourceChoices }
+      const scales = await discoverMathSupportScalePins(tx, discovery)
+      const cognitive = await discoverMathSupportCognitivePins(tx, discovery)
+      const reuseScalePins = scales.pins
+      const reuseCognitivePins = cognitive.pins
+      const knownPins = { ...reuseScalePins, ...reuseCognitivePins }
+      const sourceChoices = { ...scales.available, ...cognitive.available }
+      if (Object.entries(selection.reuseSourceChoices ?? {}).some(([slotKey, choice]) => knownPins[slotKey]?.sourceKey !== choice))
         throw new MathSupportEpisodeError(422, 'MATH_SUPPORT_EXACT_SCHOOL_SOURCE_CHOICE_INVALID')
-      const unresolved = roles.STUDENT.filter(slot => slot.state === 'READY_TO_RESOLVE' && slot.tool.origin === 'REUSE'
-        && slot.tool.kind === 'SCALE' && !reuseScalePins[slot.slotKey])
+      const unresolved = roles.STUDENT.filter(slot => slot.state === 'READY_TO_RESOLVE' && slot.tool.origin === 'REUSE' && !knownPins[slot.slotKey])
       const unresolvedIds = new Set(unresolved.map(slot => slot.slotKey))
+      if (selection.skipUnavailableSources.some(slotKey => !unresolvedIds.has(slotKey)))
+        throw new MathSupportEpisodeError(422, 'MATH_SUPPORT_EXACT_SCHOOL_SOURCE_CHOICE_INVALID')
       const snapshot = freezeMathSupportSelection({
         schoolId: row.schoolId, episodeId: row.id, confirmedBy: input.actor.userId, frozenAt: new Date(),
-        ...settings, actualBand: bandSchema.parse(row.band), selection, curriculumConfirmation, reuseScalePins,
+        ...settings, actualBand: bandSchema.parse(row.band), selection, curriculumConfirmation, reuseScalePins, reuseCognitivePins,
       })
       const updated = await tx.mathSupportEpisode.updateMany({
         where: { id: row.id, revision: input.revision, status: 'DRAFT' },
@@ -209,9 +215,10 @@ export async function compileMathSupportEpisode(input: {
         coverageIncomplete: snapshot.definition.coverageIncomplete || unresolved.length > 0,
         ...(Object.keys(sourceChoices).length ? { sourceChoices } : {}),
         roleSlots: Object.fromEntries(Object.entries(snapshot.definition.roles).map(([role, slots]) => [role, slots.map(slot => ({
-          id: slot.tool.id, label: mathSupportToolLabel(slot.tool, slot.materialBand), state: unresolvedIds.has(slot.slotKey) ? 'SOURCE_ADMISSION_PENDING' : slot.state, materialBand: slot.materialBand,
-          ...(unresolvedIds.has(slot.slotKey) ? { reason: 'EXACT_SCHOOL_SOURCE_REQUIRED' }
-            : slot.reason ? { reason: slot.reason } : {}),
+          id: slot.tool.id, slotKey: slot.slotKey, label: mathSupportToolLabel(slot.tool, slot.materialBand),
+          state: slot.state === 'READY_TO_RESOLVE' && unresolvedIds.has(slot.slotKey) ? 'SOURCE_ADMISSION_PENDING' : slot.state,
+          materialBand: slot.materialBand, skippable: !slot.tool.defaultDependency && slot.tool.origin === 'REUSE',
+          ...(slot.reason ? { reason: slot.reason } : unresolvedIds.has(slot.slotKey) ? { reason: 'EXACT_SCHOOL_SOURCE_REQUIRED' } : {}),
         }))])),
       }
     },

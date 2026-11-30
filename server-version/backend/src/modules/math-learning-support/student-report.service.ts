@@ -1,6 +1,8 @@
 import type { AuthenticatedPrincipal } from '../../types'
 import { prisma } from '../../config/database'
 import type { MathSupportEpisode } from '@prisma/client'
+import type { AudienceDisclosurePolicyV1 } from '../scale/policy/types'
+import { resolveAudienceDisclosure } from '../scale/policy/disclosure'
 import { calculateScoreRanges } from '../scale/scale-scoring'
 import type { CompositeFinalFactsV1 } from '../assessment-runtime/composite-final.contract'
 import type { CompositePublicationPlanV1 } from '../assessment-runtime/composite-publication-plan'
@@ -100,7 +102,10 @@ export function buildPrivateStudentReport(input: {
       finalId: [facts.attemptId, facts.attemptEpoch].join(':'),
       toolIdentity: { ...binding, definitionHash: slot.definitionHash, sourceResultHash: fact.sourceResultHash,
         ...(slot.unitType === 'SCALE' && slot.mathSupportReuse ? { sourceId: slot.mathSupportReuse.combinationId,
-          materialHash: slot.mathSupportReuse.combinationHash, parameterVersion: slot.mathSupportReuse.parameterVersion } : {}) },
+          materialHash: slot.mathSupportReuse.combinationHash, parameterVersion: slot.mathSupportReuse.parameterVersion } : {}),
+        ...(slot.unitType === 'COGNITIVE' && slot.mathSupportReusedCognitive ? {
+          sourceId: slot.mathSupportReusedCognitive.configId, materialHash: slot.mathSupportReusedCognitive.sourceHash,
+        } : {}) },
       sourceHash: factsHash,
     }) - 1
 
@@ -157,6 +162,23 @@ export function buildPrivateStudentReport(input: {
       continue
     }
     if (fact.unitType !== 'COGNITIVE' || slot.unitType !== 'COGNITIVE') continue
+    if (slot.mathSupportReusedCognitive) {
+      const ref = sourceRef()
+      const disclosure = fact.effectiveDisclosure
+        ? resolveAudienceDisclosure(fact.effectiveDisclosure as AudienceDisclosurePolicyV1, 'respondent') : null
+      const metrics = disclosure?.numericScores === false ? [] : ['headline', 'user'].flatMap(layer => {
+        const entries = fact.reportSummary[layer]
+        return Array.isArray(entries) ? entries.flatMap(item => (
+          item && typeof item.key === 'string' && typeof item.label === 'string'
+          && typeof item.value === 'number' && Number.isFinite(item.value) && item.value === fact.metrics[item.key]
+          && typeof item.formatted === 'string' ? [item.label + ' ' + item.formatted] : []
+        )) : []
+      }).slice(0, 3)
+      hasUsableEvidence ||= metrics.length > 0
+      cards.push({ type: 'task', sourceRefIndices: [ref], text: slot.title + '。'
+        + (metrics.length ? metrics.join('，') + '。本次结果使用冻结的原配置。' : '已记录本次任务。') })
+      continue
+    }
     if (fact.testType === 'ml_math_challenge') {
       const validN = count(fact.metrics.validChoices)
       const higher = count(fact.metrics.higherChoices)
