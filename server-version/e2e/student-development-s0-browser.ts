@@ -67,6 +67,30 @@ async function main() {
       assert.equal(await page.getByRole('button', { name: '查看本角色的测评环节' }).count(), 0)
       assert.equal(await table.count(), 0)
 
+      if (process.argv.includes('--materials')) {
+        const selector = page.getByRole('combobox', { name: '方案', exact: true })
+        await selector.selectOption('M_A')
+        await page.getByRole('combobox', { name: '学科', exact: true }).selectOption('biology')
+        const preview = page.getByRole('button', { name: '查看本角色的测评环节' })
+        await preview.click()
+        const scale = table.getByRole('row').filter({ hasText: 'stu_motive_reasons_v1' })
+        await scale.getByText('20 项 · HOLD', { exact: true }).waitFor()
+        await scale.getByText(/题本 1.0.0.*参数 1.0.0.*报告 1.0.0/).waitFor()
+        const form = table.getByRole('row').filter({ hasText: 'stu_context_v1' })
+        await form.getByText('8 项 · HOLD', { exact: true }).waitFor()
+        await selector.selectOption('G_E_P')
+        await preview.click()
+        await table.getByText('stu_gifted_observe_p_v1', { exact: true }).waitFor()
+        assert.equal(await table.getByText('stu_gifted_observe_t_v1', { exact: true }).count(), 0)
+        const wrongRole = await page.request.get(base + route
+          + '/preview?planKey=G_E_P&version=1.0.0&band=G79&subject=general&role=teacher', { headers })
+        assert.equal(wrongRole.status(), 422)
+        const metadata = await (await page.request.get(base + route
+          + '/preview?planKey=H_C_REVIEW&version=1.0.0&band=G79&subject=general&role=psychologist_or_authorized_reviewer', { headers })).json()
+        assert.deepEqual(metadata.data.slots.map((slot: { logicalTool: string }) => slot.logicalTool), ['stu_review_record_v1'])
+        assert.doesNotMatch(JSON.stringify(metadata), /evidenceIds|interpretation|contactPreference|staff_id/)
+        console.log('PASS: draft scale C/P/R, form C/R, role separation and withheld sensitive fields in Chromium')
+      }
       const forbiddenScope = await page.request.get(base + route
         + '/preview?planKey=M_A&version=1.0.0&band=G79&subject=general&role=student', { headers })
       assert.equal(forbiddenScope.status(), 422)

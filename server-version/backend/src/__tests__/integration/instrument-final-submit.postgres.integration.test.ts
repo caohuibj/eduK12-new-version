@@ -144,18 +144,26 @@ const scaleDefinitionFor = (size: number, prefix: string): ScaleDefinitionV2 => 
   }
 }
 
-const createScaleFixture = async (size: number, suffix = randomUUID().slice(0, 8), customize?: (definition: ScaleDefinitionV2) => void) => {
+const createScaleFixture = async (size: number, suffix = randomUUID().slice(0, 8), customize?: (definition: ScaleDefinitionV2) => void,
+  source?: { standardToolKey: string }) => {
   const definition = scaleDefinitionFor(size, `FINAL-SCALE-${size}-${suffix}`)
   customize?.(definition)
+  // Imported C rows are intentionally immutable, including DELETE. Tests
+  // using one supply a separate owner in the disposable fixture database.
+  const fixtureOwner = source ? (await prisma.user.create({
+    data: { username: `stud-dev-c-fixture-${suffix}`, passwordHash: 'test-only', role: 'TEACHER' },
+  })).id : userId
   const scale = await prisma.scale.create({
     data: {
       code: `FINAL-SCALE-${size}-${suffix}`,
       name: `Final submit scale ${size}`,
-      creatorId: userId,
+      creatorId: fixtureOwner,
       status: 'PUBLISHED',
       visibility: 'PUBLIC',
       legacyPublicAccess: true, // Synthetic pre-governance public fixture, not a new platform approval.
-      instrumentClass: 'CUSTOM_DESCRIPTIVE',
+      instrumentClass: source ? 'STANDARD' : 'CUSTOM_DESCRIPTIVE',
+      ...(source ? { standardSourceKind: 'DB_IMPORTED', standardToolKey: source.standardToolKey + '-' + suffix,
+        visibility: 'HIDDEN', legacyPublicAccess: false } : {}),
       instrumentVersion: '2.0.0',
       definition: definition as unknown as Prisma.InputJsonValue,
       definitionHash: hashScaleDefinition(definition),
@@ -163,7 +171,7 @@ const createScaleFixture = async (size: number, suffix = randomUUID().slice(0, 8
       dimensionCount: 1,
     },
   })
-  createdScaleIds.push(scale.id)
+  if (!source) createdScaleIds.push(scale.id)
   const assessment = await prisma.assessment.create({
     data: {
       scaleId: scale.id,
@@ -593,6 +601,52 @@ suite('instrument final submit (real PostgreSQL)', () => {
     expect(replayed.replayed).toBe(true)
     const reread = await prisma.assessment.findUniqueOrThrow({ where: { id: row.id } })
     expect((await loadScaleResult(reread.result, reread, { full: true })).result!.rawScoreFeedback).toEqual(restored.result!.rawScoreFeedback)
+  }, 30_000)
+
+  it('keeps student-development missing dimensions and accepted FINAL frozen across retries', async () => {
+    requireIsolatedReleaseDatabase(DB_URL!)
+    const { studentDevelopmentScaleDraft } = await import('../../modules/student-development/scale-materials')
+    const draft = studentDevelopmentScaleDraft('stu_motive_reasons_v1', {
+      planKey: 'M_A', version: '1.0.0', band: 'G79', subject: 'mathematics', role: 'student',
+    })
+    const fixture = await createScaleFixture(draft.content.items.length, randomUUID().slice(0, 8), definition => {
+      Object.assign(definition, structuredClone(draft.content))
+    }, { standardToolKey: draft.identity.toolKey })
+    const [first, second] = fixture.definition.scoring.scores
+    if (first.source.type !== 'items' || second.source.type !== 'items') throw new Error('expected independent items')
+    const answers = [
+      ...first.source.items.slice(0, 3).map(({ itemCode }, index) => ({ itemCode, responseValue: [5, 4, 3][index] })),
+      ...second.source.items.slice(0, 2).map(({ itemCode }, index) => ({ itemCode, responseValue: [5, 4][index] })),
+    ]
+    const input = { ...fixture.input, answers }
+    const { createFrozenScaleRuntimeSnapshot, freezeScaleRuntimeAtAttemptStart, persistFrozenScaleRuntimeSnapshot } =
+      await import('../../modules/assessment-runtime/runtime-snapshot')
+    const source = {
+      instrumentKey: fixture.scale.code, instrumentVersion: fixture.scale.instrumentVersion, definition: fixture.definition,
+    }
+    await expect(prisma.$transaction(tx => freezeScaleRuntimeAtAttemptStart(tx, source))).rejects.toThrow('EXECUTABLE_RUNTIME_POLICY_MISSING')
+    // Simulate an already-admitted attempt in the isolated test database.
+    const frozen = createFrozenScaleRuntimeSnapshot(source)
+    await prisma.$transaction(async tx => {
+      await tx.assessment.update({ where: { id: fixture.assessment.id }, data: {
+        runtimeSnapshotEncrypted: await persistFrozenScaleRuntimeSnapshot(frozen, tx),
+        compiledRuntimeHash: frozen.compiledRuntime.compiledRuntimeHash,
+      } })
+    })
+    expect((await submitScaleAssessmentFinal(input)).replayed).toBe(false)
+    expect((await submitScaleAssessmentFinal(input)).replayed).toBe(true)
+    await expectInstrumentError(() => submitScaleAssessmentFinal({
+      ...input, answers: answers.map((entry, index) => index === 0 ? { ...entry, responseValue: 1 } : entry),
+    }), 'SUBMISSION_PAYLOAD_CONFLICT')
+
+    const resultRow = await prisma.assessment.findUniqueOrThrow({ where: { id: fixture.assessment.id } })
+    const { loadScaleResult } = await import('../../modules/scale/scale-workflow.service')
+    const restored = await loadScaleResult(resultRow.result, resultRow, { full: true })
+    expect(restored.decryptError).toBe(false)
+    expect(restored.result?.scores[0]).toMatchObject({ value: 4, status: 'limited', prorated: false,
+      answeredItems: first.source.items.slice(0, 3).map(item => item.itemCode) })
+    expect(restored.result?.scores[1]).toMatchObject({ value: null, status: 'not_calculable', prorated: false })
+    expect(restored.result?.scores.every(score => score.type === 'dimension')).toBe(true)
   }, 30_000)
 
   it('submits scale answers as one final mutation for sizes 1, 5, and 10', async () => {

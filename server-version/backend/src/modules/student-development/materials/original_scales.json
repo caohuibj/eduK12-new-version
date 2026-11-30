@@ -1,0 +1,1698 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_PILOT",
+  "scales": [
+    {
+      "toolKey": "stu_gifted_observe_t_v1",
+      "title": "学习潜能行为观察（教师）",
+      "informant": "teacher",
+      "window": "近8周，在有机会的活动中",
+      "scope": "G46-G1012",
+      "anchors": [
+        {
+          "value": 1,
+          "label": "从未观察到"
+        },
+        {
+          "value": 2,
+          "label": "偶尔观察到"
+        },
+        {
+          "value": 3,
+          "label": "有时观察到"
+        },
+        {
+          "value": 4,
+          "label": "经常观察到"
+        },
+        {
+          "value": 5,
+          "label": "几乎每次有机会均观察到"
+        }
+      ],
+      "skip": {
+        "value": null,
+        "label": "不愿回答/不适用"
+      },
+      "items": [
+        {
+          "id": "stu_gifted_observe_t_v1_01",
+          "dimension": "rule_discovery",
+          "text": "在新任务中主动比较不同例子，寻找共同规律。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_02",
+          "dimension": "rule_discovery",
+          "text": "在没有示范完整解法时提出可检验的猜想。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_03",
+          "dimension": "rule_discovery",
+          "text": "能用自己发现的规律解释另一个例子。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_04",
+          "dimension": "rule_discovery",
+          "text": "遇到反例后会修正规律。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_05",
+          "dimension": "transfer",
+          "text": "把一个活动中学到的方法用于新的问题。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_06",
+          "dimension": "transfer",
+          "text": "能说明两个表面不同的问题为何相似。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_07",
+          "dimension": "transfer",
+          "text": "在少量提示后尝试完成后续步骤。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_08",
+          "dimension": "transfer",
+          "text": "能用新学到的概念解决未练过的例子。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_09",
+          "dimension": "curiosity",
+          "text": "主动提出课堂之外的相关问题。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_10",
+          "dimension": "curiosity",
+          "text": "会为一个感兴趣的问题查找不同资料。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_11",
+          "dimension": "curiosity",
+          "text": "在有选择机会时探索尚未学过的内容。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_12",
+          "dimension": "curiosity",
+          "text": "会提出后续可以验证的问题。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_13",
+          "dimension": "creative",
+          "text": "为同一个问题提出不同类型的方案。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_14",
+          "dimension": "creative",
+          "text": "能指出现有方案的具体不足。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_15",
+          "dimension": "creative",
+          "text": "能根据反馈修改自己的作品。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_t_v1_16",
+          "dimension": "creative",
+          "text": "在解释想法时兼顾任务要求与新意。",
+          "reverse": false
+        }
+      ],
+      "score": {
+        "method": "mean",
+        "minAnsweredFraction": 0.75,
+        "reverseFormula": 6,
+        "reportUnit": "1-5",
+        "missing": "null",
+        "noTotal": true
+      },
+      "maturity": "PILOT",
+      "note": "无观察机会用缺失；另录具体行为、情境、日期；不评价人格，不作选拔门槛。"
+    },
+    {
+      "toolKey": "stu_gifted_observe_p_v1",
+      "title": "学习潜能行为观察（家长）",
+      "informant": "parent",
+      "window": "近8周，在家中或日常活动有机会时",
+      "scope": "G46-G1012",
+      "anchors": [
+        {
+          "value": 1,
+          "label": "从未观察到"
+        },
+        {
+          "value": 2,
+          "label": "偶尔观察到"
+        },
+        {
+          "value": 3,
+          "label": "有时观察到"
+        },
+        {
+          "value": 4,
+          "label": "经常观察到"
+        },
+        {
+          "value": 5,
+          "label": "几乎每次有机会均观察到"
+        }
+      ],
+      "skip": {
+        "value": null,
+        "label": "不愿回答/不适用"
+      },
+      "items": [
+        {
+          "id": "stu_gifted_observe_p_v1_01",
+          "dimension": "exploration",
+          "text": "会主动弄清一个陌生事物的工作原理。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_p_v1_02",
+          "dimension": "exploration",
+          "text": "为了兴趣问题寻找或比较多种资料。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_p_v1_03",
+          "dimension": "exploration",
+          "text": "会把自己的问题讲给家人并追问原因。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_p_v1_04",
+          "dimension": "exploration",
+          "text": "自主选择新的活动来探索。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_p_v1_05",
+          "dimension": "learning",
+          "text": "在掌握一个规则后尝试解决新的例子。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_p_v1_06",
+          "dimension": "learning",
+          "text": "遇到不熟悉的材料会尝试不同方法。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_p_v1_07",
+          "dimension": "learning",
+          "text": "能说出自己从一次尝试中学到了什么。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_p_v1_08",
+          "dimension": "learning",
+          "text": "隔一段时间仍会应用自己学过的方法。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_p_v1_09",
+          "dimension": "creation",
+          "text": "能用普通材料制作不同于通常用途的东西。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_p_v1_10",
+          "dimension": "creation",
+          "text": "在家务或游戏中提出不同解决办法。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_p_v1_11",
+          "dimension": "creation",
+          "text": "能考虑方案的限制并修改。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_observe_p_v1_12",
+          "dimension": "creation",
+          "text": "会说明自己为什么选择某个方案。",
+          "reverse": false
+        }
+      ],
+      "score": {
+        "method": "mean",
+        "minAnsweredFraction": 0.75,
+        "reverseFormula": 6,
+        "reportUnit": "1-5",
+        "missing": "null",
+        "noTotal": true
+      },
+      "maturity": "PILOT",
+      "note": "没有机会请选不适用；不和教师分数强行合并。"
+    },
+    {
+      "toolKey": "stu_gifted_interest_v1",
+      "title": "兴趣与自主探索问卷",
+      "informant": "student",
+      "window": "近4周",
+      "scope": "G46-G1012",
+      "anchors": [
+        {
+          "value": 1,
+          "label": "完全不符合"
+        },
+        {
+          "value": 2,
+          "label": "较不符合"
+        },
+        {
+          "value": 3,
+          "label": "有时符合"
+        },
+        {
+          "value": 4,
+          "label": "比较符合"
+        },
+        {
+          "value": 5,
+          "label": "非常符合"
+        }
+      ],
+      "skip": {
+        "value": null,
+        "label": "不愿回答/不适用"
+      },
+      "items": [
+        {
+          "id": "stu_gifted_interest_v1_01",
+          "dimension": "curiosity",
+          "text": "遇到不懂的现象，我会想知道它为什么发生。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_interest_v1_02",
+          "dimension": "curiosity",
+          "text": "我会追着一个问题找更多解释。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_interest_v1_03",
+          "dimension": "curiosity",
+          "text": "我喜欢尝试没学过的办法。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_interest_v1_04",
+          "dimension": "curiosity",
+          "text": "我想看看不同知识之间有什么联系。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_interest_v1_05",
+          "dimension": "challenge",
+          "text": "我愿意试一试需要思考的新任务。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_interest_v1_06",
+          "dimension": "challenge",
+          "text": "我喜欢先自己探索再听别人讲解。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_interest_v1_07",
+          "dimension": "challenge",
+          "text": "有时间时我会选择能学到新东西的活动。",
+          "reverse": false
+        },
+        {
+          "id": "stu_gifted_interest_v1_08",
+          "dimension": "challenge",
+          "text": "我愿意把感兴趣的问题继续做下去。",
+          "reverse": false
+        }
+      ],
+      "score": {
+        "method": "mean",
+        "minAnsweredFraction": 0.75,
+        "reverseFormula": 6,
+        "reportUnit": "1-5",
+        "missing": "null",
+        "noTotal": true
+      },
+      "maturity": "PILOT",
+      "note": "兴趣不作资优门槛；分学科兴趣通过 context 表。"
+    },
+    {
+      "toolKey": "stu_motive_reasons_v1",
+      "title": "学习理由（原创）",
+      "informant": "student",
+      "window": "近4周，所选学科",
+      "scope": "G46-G1012",
+      "anchors": [
+        {
+          "value": 1,
+          "label": "完全不符合"
+        },
+        {
+          "value": 2,
+          "label": "较不符合"
+        },
+        {
+          "value": 3,
+          "label": "有时符合"
+        },
+        {
+          "value": 4,
+          "label": "比较符合"
+        },
+        {
+          "value": 5,
+          "label": "非常符合"
+        }
+      ],
+      "skip": {
+        "value": null,
+        "label": "不愿回答/不适用"
+      },
+      "items": [
+        {
+          "id": "stu_motive_reasons_v1_01",
+          "dimension": "intrinsic",
+          "text": "我学习这门课，因为探索它的问题让我觉得有趣。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_02",
+          "dimension": "intrinsic",
+          "text": "我享受弄懂一个新概念的过程。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_03",
+          "dimension": "intrinsic",
+          "text": "即使没人检查，我也想了解其中有趣的内容。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_04",
+          "dimension": "intrinsic",
+          "text": "我喜欢发现这门课新的解题或表达方法。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_05",
+          "dimension": "identified",
+          "text": "我学习这门课，因为它对我想做的事情有帮助。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_06",
+          "dimension": "identified",
+          "text": "我觉得掌握这门课的内容值得花时间。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_07",
+          "dimension": "identified",
+          "text": "我希望把这门课学到的方法用在其他地方。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_08",
+          "dimension": "identified",
+          "text": "即使某些内容不太有趣，我也认可学习它的意义。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_09",
+          "dimension": "introjected",
+          "text": "我主要是为了不让自己觉得丢脸而努力。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_10",
+          "dimension": "introjected",
+          "text": "我担心没做好会让自己觉得不够好。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_11",
+          "dimension": "introjected",
+          "text": "我怕比别人落后就看不起自己。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_12",
+          "dimension": "introjected",
+          "text": "我有时为了不内疚才完成任务。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_13",
+          "dimension": "external",
+          "text": "如果没有老师检查，我可能就不做这门课的任务。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_14",
+          "dimension": "external",
+          "text": "我努力主要是为了获得外部奖励。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_15",
+          "dimension": "external",
+          "text": "我做作业主要是为了避免受到批评。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_16",
+          "dimension": "external",
+          "text": "我主要是因为别人要求才学习这门课。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_17",
+          "dimension": "uncertain",
+          "text": "我常弄不清学习这门课有什么意义。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_18",
+          "dimension": "uncertain",
+          "text": "我有时不知道自己为什么要继续学这门课。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_19",
+          "dimension": "uncertain",
+          "text": "我不知道怎样投入才会有帮助。",
+          "reverse": false
+        },
+        {
+          "id": "stu_motive_reasons_v1_20",
+          "dimension": "uncertain",
+          "text": "我做任务时常觉得只是机械完成。",
+          "reverse": false
+        }
+      ],
+      "score": {
+        "method": "mean",
+        "minAnsweredFraction": 0.75,
+        "reverseFormula": 6,
+        "reportUnit": "1-5",
+        "missing": "null",
+        "noTotal": true
+      },
+      "maturity": "PILOT",
+      "note": "不是SRQ-A；五维各自均值，不计算RAI。"
+    },
+    {
+      "toolKey": "stu_expect_value_cost_v1",
+      "title": "学习期望、价值与成本（原创）",
+      "informant": "student",
+      "window": "近4周，所选学科",
+      "scope": "G46-G1012",
+      "anchors": [
+        {
+          "value": 1,
+          "label": "完全不符合"
+        },
+        {
+          "value": 2,
+          "label": "较不符合"
+        },
+        {
+          "value": 3,
+          "label": "有时符合"
+        },
+        {
+          "value": 4,
+          "label": "比较符合"
+        },
+        {
+          "value": 5,
+          "label": "非常符合"
+        }
+      ],
+      "skip": {
+        "value": null,
+        "label": "不愿回答/不适用"
+      },
+      "items": [
+        {
+          "id": "stu_expect_value_cost_v1_01",
+          "dimension": "expectancy",
+          "text": "我相信通过合适的方法能理解这门课的新内容。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_02",
+          "dimension": "expectancy",
+          "text": "我有把握完成适合当前水平的新任务。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_03",
+          "dimension": "expectancy",
+          "text": "遇到较难的问题时，我相信能找到开始的方法。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_04",
+          "dimension": "expectancy",
+          "text": "在得到具体反馈后，我能继续改进自己的表现。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_05",
+          "dimension": "interest_value",
+          "text": "我对这门课的内容感到好奇。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_06",
+          "dimension": "interest_value",
+          "text": "我喜欢探究这门课的真实问题。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_07",
+          "dimension": "interest_value",
+          "text": "我愿意了解课堂之外的相关知识。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_08",
+          "dimension": "interest_value",
+          "text": "我在学习这门课时会发现有趣的地方。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_09",
+          "dimension": "utility",
+          "text": "这门课能帮助我理解生活中的一些事情。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_10",
+          "dimension": "utility",
+          "text": "我觉得这门课的某些方法以后会用到。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_11",
+          "dimension": "utility",
+          "text": "学习这门课对我自己的目标有帮助。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_12",
+          "dimension": "utility",
+          "text": "它能帮助我解决其他领域的部分问题。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_13",
+          "dimension": "attainment",
+          "text": "学好这门课对我个人来说很重要。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_14",
+          "dimension": "attainment",
+          "text": "我希望自己能真正理解它的核心内容。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_15",
+          "dimension": "attainment",
+          "text": "掌握它是我在意的一项成长目标。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_16",
+          "dimension": "attainment",
+          "text": "我重视自己在这门课中的进步。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_17",
+          "dimension": "effort_cost",
+          "text": "学习这门课常让我觉得精力不够。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_18",
+          "dimension": "effort_cost",
+          "text": "完成任务需要的努力超出我目前能承受的范围。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_19",
+          "dimension": "effort_cost",
+          "text": "我经常需要花很多力气才能跟上。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_20",
+          "dimension": "effort_cost",
+          "text": "即使想学，我也会因为任务太费力而犹豫。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_21",
+          "dimension": "opportunity_cost",
+          "text": "学习这门课占去了我需要休息的时间。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_22",
+          "dimension": "opportunity_cost",
+          "text": "我常因它而无法参加自己重视的其他活动。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_23",
+          "dimension": "opportunity_cost",
+          "text": "这门课的任务与其他学习任务常发生时间冲突。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_24",
+          "dimension": "opportunity_cost",
+          "text": "为了它，我常要放弃其他重要安排。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_25",
+          "dimension": "emotion_cost",
+          "text": "想到这门课的困难任务我会紧张。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_26",
+          "dimension": "emotion_cost",
+          "text": "我担心犯错后受到负面评价。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_27",
+          "dimension": "emotion_cost",
+          "text": "我会因这门课的任务感到压力。",
+          "reverse": false
+        },
+        {
+          "id": "stu_expect_value_cost_v1_28",
+          "dimension": "emotion_cost",
+          "text": "有时我不敢尝试，因为担心失败。",
+          "reverse": false
+        }
+      ],
+      "score": {
+        "method": "mean",
+        "minAnsweredFraction": 0.75,
+        "reverseFormula": 6,
+        "reportUnit": "1-5",
+        "missing": "null",
+        "noTotal": true
+      },
+      "maturity": "PILOT",
+      "note": "原创；成本维度越高代表感知成本较高，不反向为低价值。"
+    },
+    {
+      "toolKey": "stu_goal_engagement_v1",
+      "title": "学习目标与课堂投入（原创）",
+      "informant": "student",
+      "window": "近4周，所选学科",
+      "scope": "G46-G1012",
+      "anchors": [
+        {
+          "value": 1,
+          "label": "完全不符合"
+        },
+        {
+          "value": 2,
+          "label": "较不符合"
+        },
+        {
+          "value": 3,
+          "label": "有时符合"
+        },
+        {
+          "value": 4,
+          "label": "比较符合"
+        },
+        {
+          "value": 5,
+          "label": "非常符合"
+        }
+      ],
+      "skip": {
+        "value": null,
+        "label": "不愿回答/不适用"
+      },
+      "items": [
+        {
+          "id": "stu_goal_engagement_v1_01",
+          "dimension": "mastery",
+          "text": "我想理解为什么一种方法有效。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_02",
+          "dimension": "mastery",
+          "text": "我愿意纠正自己之前的理解。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_03",
+          "dimension": "mastery",
+          "text": "我把学会新方法看作进步。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_04",
+          "dimension": "mastery",
+          "text": "我会比较现在和之前的理解有什么不同。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_05",
+          "dimension": "performance_approach",
+          "text": "我希望展示自己在这门课的长处。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_06",
+          "dimension": "performance_approach",
+          "text": "我希望自己的表现能比同学更出色。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_07",
+          "dimension": "performance_approach",
+          "text": "我会关注自己是否获得突出的成绩。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_08",
+          "dimension": "performance_approach",
+          "text": "我想在公开展示时表现得很好。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_09",
+          "dimension": "performance_avoidance",
+          "text": "我会避免在别人面前做自己不擅长的题。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_10",
+          "dimension": "performance_avoidance",
+          "text": "我怕同学发现我不会。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_11",
+          "dimension": "performance_avoidance",
+          "text": "有时我宁可不提问也不愿被认为不懂。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_12",
+          "dimension": "performance_avoidance",
+          "text": "我担心表现落后时别人怎么看我。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_13",
+          "dimension": "behavior_engagement",
+          "text": "在课堂任务中我会完成自己负责的部分。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_14",
+          "dimension": "behavior_engagement",
+          "text": "我会在有问题时寻求合适的帮助。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_15",
+          "dimension": "behavior_engagement",
+          "text": "我会在规定时间内尝试完成学习活动。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_16",
+          "dimension": "behavior_engagement",
+          "text": "我会主动参与适合自己的讨论或练习。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_17",
+          "dimension": "cognitive_engagement",
+          "text": "我会把新知识和旧知识联系起来。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_18",
+          "dimension": "cognitive_engagement",
+          "text": "我会尝试用自己的话解释学习内容。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_19",
+          "dimension": "cognitive_engagement",
+          "text": "我会检查答案背后的理由。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_20",
+          "dimension": "cognitive_engagement",
+          "text": "我会比较不同方法的适用条件。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_21",
+          "dimension": "emotional_engagement",
+          "text": "我在这门课中常感到有兴趣。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_22",
+          "dimension": "emotional_engagement",
+          "text": "我愿意参与课堂活动。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_23",
+          "dimension": "emotional_engagement",
+          "text": "我在学习过程中能感到一些满足。",
+          "reverse": false
+        },
+        {
+          "id": "stu_goal_engagement_v1_24",
+          "dimension": "emotional_engagement",
+          "text": "我期待下一次适合自己的学习活动。",
+          "reverse": false
+        }
+      ],
+      "score": {
+        "method": "mean",
+        "minAnsweredFraction": 0.75,
+        "reverseFormula": 6,
+        "reportUnit": "1-5",
+        "missing": "null",
+        "noTotal": true
+      },
+      "maturity": "PILOT",
+      "note": "不是PALS或SEI；目标三维和投入三维独立。"
+    },
+    {
+      "toolKey": "stu_school_needs_v1",
+      "title": "学校心理需要与教学支持（原创）",
+      "informant": "student",
+      "window": "近4周，所选学科",
+      "scope": "G46-G1012",
+      "anchors": [
+        {
+          "value": 1,
+          "label": "完全不符合"
+        },
+        {
+          "value": 2,
+          "label": "较不符合"
+        },
+        {
+          "value": 3,
+          "label": "有时符合"
+        },
+        {
+          "value": 4,
+          "label": "比较符合"
+        },
+        {
+          "value": 5,
+          "label": "非常符合"
+        }
+      ],
+      "skip": {
+        "value": null,
+        "label": "不愿回答/不适用"
+      },
+      "items": [
+        {
+          "id": "stu_school_needs_v1_01",
+          "dimension": "autonomy",
+          "text": "老师允许我用合适的不同方法完成任务。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_02",
+          "dimension": "autonomy",
+          "text": "我有机会说明自己选择某种学习方式的理由。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_03",
+          "dimension": "autonomy",
+          "text": "我能在部分活动中选择任务或顺序。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_04",
+          "dimension": "autonomy",
+          "text": "老师愿意听我对学习任务的看法。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_05",
+          "dimension": "competence",
+          "text": "任务难度通常让我有机会体验进步。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_06",
+          "dimension": "competence",
+          "text": "我能得到具体说明下一步怎样改进的反馈。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_07",
+          "dimension": "competence",
+          "text": "我有机会按自己的基础获得适当帮助。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_08",
+          "dimension": "competence",
+          "text": "课堂中有机会让我展示自己学会了什么。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_09",
+          "dimension": "relatedness",
+          "text": "在这门课上我可以向同学寻求合理帮助。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_10",
+          "dimension": "relatedness",
+          "text": "老师尊重我提出的问题。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_11",
+          "dimension": "relatedness",
+          "text": "我在小组活动中有参与机会。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_12",
+          "dimension": "relatedness",
+          "text": "我感到课堂里有人愿意听我的想法。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_13",
+          "dimension": "pressure",
+          "text": "我觉得只有照着固定方式做才能被认可。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_14",
+          "dimension": "pressure",
+          "text": "我担心尝试不同方法会被批评。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_15",
+          "dimension": "pressure",
+          "text": "有时我因怕被比较而不敢学习。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_needs_v1_16",
+          "dimension": "pressure",
+          "text": "我在课堂中常感觉自己没有发言的机会。",
+          "reverse": false
+        }
+      ],
+      "score": {
+        "method": "mean",
+        "minAnsweredFraction": 0.75,
+        "reverseFormula": 6,
+        "reportUnit": "1-5",
+        "missing": "null",
+        "noTotal": true
+      },
+      "maturity": "PILOT",
+      "note": "感知教学环境而非标准BPNSFS；pressure独立正向计分。"
+    },
+    {
+      "toolKey": "stu_srl_v1",
+      "title": "自主学习调节问卷（原创）",
+      "informant": "student",
+      "window": "近4周，所选学科",
+      "scope": "G46-G1012",
+      "anchors": [
+        {
+          "value": 1,
+          "label": "完全不符合"
+        },
+        {
+          "value": 2,
+          "label": "较不符合"
+        },
+        {
+          "value": 3,
+          "label": "有时符合"
+        },
+        {
+          "value": 4,
+          "label": "比较符合"
+        },
+        {
+          "value": 5,
+          "label": "非常符合"
+        }
+      ],
+      "skip": {
+        "value": null,
+        "label": "不愿回答/不适用"
+      },
+      "items": [
+        {
+          "id": "stu_srl_v1_01",
+          "dimension": "planning",
+          "text": "开始学习前我会确定这次要弄懂什么。",
+          "reverse": false
+        },
+        {
+          "id": "stu_srl_v1_02",
+          "dimension": "planning",
+          "text": "我会考虑哪些材料需要先学。",
+          "reverse": false
+        },
+        {
+          "id": "stu_srl_v1_03",
+          "dimension": "planning",
+          "text": "我会估计完成任务需要多少时间。",
+          "reverse": false
+        },
+        {
+          "id": "stu_srl_v1_04",
+          "dimension": "planning",
+          "text": "我会安排合适的休息或转换时间。",
+          "reverse": false
+        },
+        {
+          "id": "stu_srl_v1_05",
+          "dimension": "monitoring",
+          "text": "学习中我会检查自己是否真的理解。",
+          "reverse": false
+        },
+        {
+          "id": "stu_srl_v1_06",
+          "dimension": "monitoring",
+          "text": "我会用新例子测试自己是否掌握。",
+          "reverse": false
+        },
+        {
+          "id": "stu_srl_v1_07",
+          "dimension": "monitoring",
+          "text": "我会发现自己对哪些部分没有把握。",
+          "reverse": false
+        },
+        {
+          "id": "stu_srl_v1_08",
+          "dimension": "monitoring",
+          "text": "我会把错误与导致错误的步骤联系起来。",
+          "reverse": false
+        },
+        {
+          "id": "stu_srl_v1_09",
+          "dimension": "adjustment",
+          "text": "发现一种方法没效果时我会尝试另一种。",
+          "reverse": false
+        },
+        {
+          "id": "stu_srl_v1_10",
+          "dimension": "adjustment",
+          "text": "我会针对没掌握的内容安排复习。",
+          "reverse": false
+        },
+        {
+          "id": "stu_srl_v1_11",
+          "dimension": "adjustment",
+          "text": "遇到需要帮助的问题我会提出具体问题。",
+          "reverse": false
+        },
+        {
+          "id": "stu_srl_v1_12",
+          "dimension": "adjustment",
+          "text": "学习结束后我会想下一次怎样调整。",
+          "reverse": false
+        }
+      ],
+      "score": {
+        "method": "mean",
+        "minAnsweredFraction": 0.75,
+        "reverseFormula": 6,
+        "reportUnit": "1-5",
+        "missing": "null",
+        "noTotal": true
+      },
+      "maturity": "PILOT",
+      "note": "不是Jr.MAI；行为任务并列，不合成。"
+    },
+    {
+      "toolKey": "stu_school_wellbeing_v1",
+      "title": "学校积极发展体验（原创）",
+      "informant": "student",
+      "window": "近2周",
+      "scope": "G46-G1012",
+      "anchors": [
+        {
+          "value": 1,
+          "label": "完全不符合"
+        },
+        {
+          "value": 2,
+          "label": "较不符合"
+        },
+        {
+          "value": 3,
+          "label": "有时符合"
+        },
+        {
+          "value": 4,
+          "label": "比较符合"
+        },
+        {
+          "value": 5,
+          "label": "非常符合"
+        }
+      ],
+      "skip": {
+        "value": null,
+        "label": "不愿回答/不适用"
+      },
+      "items": [
+        {
+          "id": "stu_school_wellbeing_v1_01",
+          "dimension": "joy",
+          "text": "上学时我有一些期待的活动。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_02",
+          "dimension": "joy",
+          "text": "我在学校能体验到学习的乐趣。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_03",
+          "dimension": "joy",
+          "text": "我在学校有让自己感到愉快的时刻。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_04",
+          "dimension": "joy",
+          "text": "我会为自己的小进步感到高兴。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_05",
+          "dimension": "belonging",
+          "text": "在学校我有可以交谈的人。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_06",
+          "dimension": "belonging",
+          "text": "我感到自己在班级中有位置。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_07",
+          "dimension": "belonging",
+          "text": "我可以在学校找到愿意听我想法的人。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_08",
+          "dimension": "belonging",
+          "text": "我能参与适合自己的集体活动。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_09",
+          "dimension": "purpose",
+          "text": "学校里有对我有意义的事情。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_10",
+          "dimension": "purpose",
+          "text": "我能找到自己愿意努力的目标。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_11",
+          "dimension": "purpose",
+          "text": "我觉得在学校的某些活动值得投入。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_12",
+          "dimension": "purpose",
+          "text": "我能看到自己在学校成长的方向。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_13",
+          "dimension": "agency",
+          "text": "遇到学习困难时我知道可以向谁求助。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_14",
+          "dimension": "agency",
+          "text": "我知道怎样开始解决一个学校里的小困难。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_15",
+          "dimension": "agency",
+          "text": "我有机会做出与自己有关的合理选择。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_wellbeing_v1_16",
+          "dimension": "agency",
+          "text": "我能找到让自己继续学习的办法。",
+          "reverse": false
+        }
+      ],
+      "score": {
+        "method": "mean",
+        "minAnsweredFraction": 0.75,
+        "reverseFormula": 6,
+        "reportUnit": "1-5",
+        "missing": "null",
+        "noTotal": true
+      },
+      "maturity": "PILOT",
+      "note": "教育性体验问卷，不等价WHO-5/SSWQ，不设临床阈值。"
+    },
+    {
+      "toolKey": "stu_school_context_v1",
+      "title": "学校生活与支持资源（原创）",
+      "informant": "student",
+      "window": "近2周",
+      "scope": "G46-G1012",
+      "anchors": [
+        {
+          "value": 1,
+          "label": "完全不符合"
+        },
+        {
+          "value": 2,
+          "label": "较不符合"
+        },
+        {
+          "value": 3,
+          "label": "有时符合"
+        },
+        {
+          "value": 4,
+          "label": "比较符合"
+        },
+        {
+          "value": 5,
+          "label": "非常符合"
+        }
+      ],
+      "skip": {
+        "value": null,
+        "label": "不愿回答/不适用"
+      },
+      "items": [
+        {
+          "id": "stu_school_context_v1_01",
+          "dimension": "adult_support",
+          "text": "我知道学校里可以向哪位成年人求助。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_02",
+          "dimension": "adult_support",
+          "text": "我觉得可以向信任的老师说出困难。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_03",
+          "dimension": "adult_support",
+          "text": "学校有人会尊重我的感受。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_04",
+          "dimension": "adult_support",
+          "text": "当我需要帮助时有适合的求助方式。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_05",
+          "dimension": "peer_support",
+          "text": "我有可以一起活动的同伴。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_06",
+          "dimension": "peer_support",
+          "text": "我遇到困难时有同学愿意听我说。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_07",
+          "dimension": "peer_support",
+          "text": "小组活动中我有机会参与。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_08",
+          "dimension": "peer_support",
+          "text": "我可以找到愿意与我合作的同学。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_09",
+          "dimension": "load",
+          "text": "我常感觉学习任务挤占了休息时间。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_10",
+          "dimension": "load",
+          "text": "我有时来不及完成多个同时到来的任务。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_11",
+          "dimension": "load",
+          "text": "我担心任务太多而难以安排。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_12",
+          "dimension": "load",
+          "text": "我常觉得一天里缺少可自由安排的时间。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_13",
+          "dimension": "rest",
+          "text": "我通常有足够的时间准备睡觉。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_14",
+          "dimension": "rest",
+          "text": "我有机会在一天中适当休息。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_15",
+          "dimension": "rest",
+          "text": "我能够安排自己喜欢的放松活动。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_16",
+          "dimension": "rest",
+          "text": "早晨醒来时通常有精力开始一天。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_17",
+          "dimension": "safety",
+          "text": "我知道受到不公平对待时可以告诉谁。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_18",
+          "dimension": "safety",
+          "text": "我在常去的校园场所感到安全。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_19",
+          "dimension": "safety",
+          "text": "我认为可以拒绝让自己不舒服的同伴要求。",
+          "reverse": false
+        },
+        {
+          "id": "stu_school_context_v1_20",
+          "dimension": "safety",
+          "text": "我知道如何获得学校的保护和帮助。",
+          "reverse": false
+        }
+      ],
+      "score": {
+        "method": "mean",
+        "minAnsweredFraction": 0.75,
+        "reverseFormula": 6,
+        "reportUnit": "1-5",
+        "missing": "null",
+        "noTotal": true
+      },
+      "maturity": "PILOT",
+      "note": "资源与环境描述，不是欺凌或睡眠障碍筛查。"
+    },
+    {
+      "toolKey": "stu_support_function_t_v1",
+      "title": "学校功能观察（教师）",
+      "informant": "teacher",
+      "window": "近2周，有观察机会时",
+      "scope": "G46-G1012",
+      "anchors": [
+        {
+          "value": 1,
+          "label": "从未观察到"
+        },
+        {
+          "value": 2,
+          "label": "偶尔观察到"
+        },
+        {
+          "value": 3,
+          "label": "有时观察到"
+        },
+        {
+          "value": 4,
+          "label": "经常观察到"
+        },
+        {
+          "value": 5,
+          "label": "几乎每次有机会均观察到"
+        }
+      ],
+      "skip": {
+        "value": null,
+        "label": "不愿回答/不适用"
+      },
+      "items": [
+        {
+          "id": "stu_support_function_t_v1_01",
+          "dimension": "participation",
+          "text": "能参与适合其水平的课堂任务。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_t_v1_02",
+          "dimension": "participation",
+          "text": "有机会时能向老师或同伴提出问题。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_t_v1_03",
+          "dimension": "participation",
+          "text": "可以完成自己的小组活动部分。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_t_v1_04",
+          "dimension": "participation",
+          "text": "能在适当帮助下继续参与活动。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_t_v1_05",
+          "dimension": "interaction",
+          "text": "能与同伴进行基本合作。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_t_v1_06",
+          "dimension": "interaction",
+          "text": "需要时会向可信任的人寻求帮助。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_t_v1_07",
+          "dimension": "interaction",
+          "text": "在冲突后有机会恢复日常互动。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_t_v1_08",
+          "dimension": "interaction",
+          "text": "能参与自己选择的集体活动。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_t_v1_09",
+          "dimension": "change",
+          "text": "与其通常表现相比，出勤或参与有明显变化。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_t_v1_10",
+          "dimension": "change",
+          "text": "与其通常表现相比，任务完成方式有明显变化。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_t_v1_11",
+          "dimension": "change",
+          "text": "与其通常表现相比，与同伴的互动有明显变化。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_t_v1_12",
+          "dimension": "change",
+          "text": "与其通常表现相比，日常精力或状态有明显变化。",
+          "reverse": false
+        }
+      ],
+      "score": {
+        "method": "mean",
+        "minAnsweredFraction": 0.75,
+        "reverseFormula": 6,
+        "reportUnit": "1-5",
+        "missing": "null",
+        "noTotal": true
+      },
+      "maturity": "PILOT",
+      "note": "变化维度仅反映观察变化，方向不确定；需要描述事实。"
+    },
+    {
+      "toolKey": "stu_support_function_p_v1",
+      "title": "家庭生活功能观察（家长）",
+      "informant": "parent",
+      "window": "近2周，有观察机会时",
+      "scope": "G46-G1012",
+      "anchors": [
+        {
+          "value": 1,
+          "label": "从未观察到"
+        },
+        {
+          "value": 2,
+          "label": "偶尔观察到"
+        },
+        {
+          "value": 3,
+          "label": "有时观察到"
+        },
+        {
+          "value": 4,
+          "label": "经常观察到"
+        },
+        {
+          "value": 5,
+          "label": "几乎每次有机会均观察到"
+        }
+      ],
+      "skip": {
+        "value": null,
+        "label": "不愿回答/不适用"
+      },
+      "items": [
+        {
+          "id": "stu_support_function_p_v1_01",
+          "dimension": "daily",
+          "text": "能够在适当支持下安排基本生活。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_p_v1_02",
+          "dimension": "daily",
+          "text": "有机会参与自己喜欢的活动。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_p_v1_03",
+          "dimension": "daily",
+          "text": "能在需要时向家中可信任的人表达需求。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_p_v1_04",
+          "dimension": "daily",
+          "text": "能在日常学习与休息之间获得适当安排。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_p_v1_05",
+          "dimension": "change",
+          "text": "与平时相比，睡眠作息出现明显变化。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_p_v1_06",
+          "dimension": "change",
+          "text": "与平时相比，参与日常活动的方式出现明显变化。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_p_v1_07",
+          "dimension": "change",
+          "text": "与平时相比，与家人的交流出现明显变化。",
+          "reverse": false
+        },
+        {
+          "id": "stu_support_function_p_v1_08",
+          "dimension": "change",
+          "text": "与平时相比，完成日常事务的方式出现明显变化。",
+          "reverse": false
+        }
+      ],
+      "score": {
+        "method": "mean",
+        "minAnsweredFraction": 0.75,
+        "reverseFormula": 6,
+        "reportUnit": "1-5",
+        "missing": "null",
+        "noTotal": true
+      },
+      "maturity": "PILOT",
+      "note": "变化方向不确定，不推断疾病。"
+    }
+  ]
+}

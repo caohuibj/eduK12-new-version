@@ -3,6 +3,7 @@ import {
   isScaleContentItem,
   responseSetForItem,
   scaleDefinitionSchema,
+  scaleQualityForScores,
   type ScaleAggregation,
   type ScaleDefinitionV2,
   type ScaleItemDefinition,
@@ -429,7 +430,8 @@ const calculateItemScore = (
   if (policy.type === 'complete_required') return { value: null, status: 'not_calculable', answeredItems: answered.map(({ entry }) => entry.itemCode), prorated: false }
   if (policy.type === 'source_defined') return { value: null, status: 'not_calculable', answeredItems: answered.map(({ entry }) => entry.itemCode), prorated: false }
   if (answered.length === 0) return { value: null, status: 'not_calculable', answeredItems: [], prorated: false }
-  if (policy.type === 'prorate_if_min_answered' && answered.length < policy.minimumAnswered) {
+  if ((policy.type === 'prorate_if_min_answered' || policy.type === 'mean_of_available_if_min_answered')
+    && answered.length < policy.minimumAnswered) {
     return { value: null, status: 'not_calculable', answeredItems: answered.map(({ entry }) => entry.itemCode), prorated: false }
   }
   const partialValue = aggregate(answered.map(({ entry, scored }) => ({ value: scored.score, weight: entry.weight })), score.source.aggregation)
@@ -710,7 +712,7 @@ export const scoreScale = (
       if (calculation.status === 'not_calculable') {
         addFlag(flags, 'score_not_calculable')
         const policy = policyFor(parsed, score)
-        if (policy.type === 'prorate_if_min_answered') addFlag(flags, 'insufficient_items')
+        if (policy.type === 'prorate_if_min_answered' || policy.type === 'mean_of_available_if_min_answered') addFlag(flags, 'insufficient_items')
       }
     })
     if (!progressed) break
@@ -725,12 +727,7 @@ export const scoreScale = (
   })
 
   const scores = parsed.scoring.scores.map((score) => calculated.get(score.key) as ScaleScoreValue)
-  const canonicalScores = scores.filter((score) => score.canonical)
-  const qualityStatus: ScaleQualityStatus = canonicalScores.some((score) => score.status === 'not_calculable')
-    ? 'invalid'
-    : canonicalScores.some((score) => score.status === 'limited')
-      ? 'limited'
-      : 'interpretable'
+  const qualityStatus = scaleQualityForScores(parsed.scoring.scoringVersion, scores)
 
   if (parsed.scoring.scorerKey) {
     const scorer = customScorerRegistry.get(parsed.scoring.scorerKey)
