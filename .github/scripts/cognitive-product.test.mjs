@@ -48,7 +48,7 @@ test('the directed recipe runs real behavior without unrelated catalog suites or
  assert.match(text,/cognitive-union-readiness/);
 });
 test('empty filtered wrong-title and failed registration output cannot pass the selected assertion',()=>{
- verifyRegistrationReport({numFailedTests:0,testResults:[{assertionResults:[registrationTitle,...runnerTasks.map(t=>t+' current report seed enters its actual introduction through the host')].map(title=>({title,status:'passed'}))}]});
+ verifyRegistrationReport({numFailedTests:0,testResults:[{assertionResults:[registrationTitle,...runnerTasks.map(t=>t+' current report seed starts its task-specific practice directly from the shared host')].map(title=>({title,status:'passed'}))}]});
  for(const row of [{title:registrationTitle,status:'pending'},{title:'not the selected test',status:'passed'}])assert.throws(()=>verifyRegistrationReport({numFailedTests:0,testResults:[{assertionResults:[row]}]}));
  assert.throws(()=>verifyRegistrationReport({numFailedTests:0,testResults:[]}));
  assert.throws(()=>verifyRegistrationReport({numFailedTests:1,testResults:[{assertionResults:[{title:registrationTitle,status:'passed'}]}]}));
@@ -69,4 +69,20 @@ test('the real PostgreSQL intake and scorer freeze cannot qualify when opt-in te
  verifyBehaviorReport(report);
  const skipped=structuredClone(report);skipped.testResults[1].assertionResults[0].status='pending';assert.throws(()=>verifyBehaviorReport(skipped));
  const missing=structuredClone(report);missing.testResults.pop();assert.throws(()=>verifyBehaviorReport(missing));
+});
+
+test('shared memory and speed changes require both actual task suites and the existing product checks',()=>{
+ const files=[entry('server-version/backend/src/modules/cognitive-ability/memory-speed/protocol.ts'),
+   entry('server-version/frontend/src/modules/cognitive/tasks/shared/cognitive-ability/memory-speed/MemorySpeedStep.tsx')];
+ const p=cognitiveProductPlan(files,base,head,read,read);
+ assert.equal(p.focus,'memory-speed');
+ assert.deepEqual(failedChecks(needs(p),false),[]);
+ assert.ok(failedChecks(needs({...p,required:p.required.filter(k=>k!=='memory-speed-backend')}),false).includes('scope'));
+ assert.ok(failedChecks(needs({...p,focus:'unknown'}),false).includes('scope'));
+ assert.deepEqual(requiredChecks(needs(p),false),['scope','cognitive-product','docker','codeql']);
+ const commands=productCommands('/candidate',p);
+ assert.ok(commands.find(c=>c.name==='memory-speed-backend').args.includes('src/__tests__/cognitive-ability/memory-speed.test.ts'));
+ assert.ok(commands.find(c=>c.name==='memory-speed-frontend').args.some(a=>a.endsWith('/MemorySpeedStep.test.tsx')));
+ for(const extra of [entry('server-version/backend/prisma/schema.prisma'),{...files[0],status:'D',newMode:'000000'},entry(files[0].file.replace('protocol.ts','../routes.ts'))])
+  assert.equal(cognitiveProductPlan([...files,extra],base,head,read,read),null);
 });
