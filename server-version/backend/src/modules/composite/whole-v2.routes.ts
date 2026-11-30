@@ -16,6 +16,7 @@ import { reasoningConfigSchema, reasoningTaskFromIdentity } from '../student-dev
 import { bindSchoolReasoningPlan } from '../student-development/reasoning/school-binding'
 import { isStudentDevelopmentStepIdentity } from '../student-development/step-identity'
 import { parseFrozenCognitiveAbilityBinding } from '../cognitive-ability/contract/freeze'
+import { readCognitiveAbilityNativeFinalReport } from '../cognitive-ability/report/native-final'
 import { matrixStepCommandSchema } from '../cognitive-ability/runtime/matrix-checkpoint'
 import { advanceMatrixCheckpoint } from '../cognitive-ability/runtime/matrix-transport'
 import { loadControlledMatrixMaterial, resolveControlledMatrixTask } from '../cognitive-ability/runtime/matrix-material'
@@ -450,6 +451,40 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       return success(res, result)
     } catch (err) {
       return respondError(res, err, '学校试测步骤暂不可用')
+    }
+  })
+
+  if (adapter.cognitiveAbilityEntry) router.get(`${base}/v2/cognitive-ability/report`, ...mw, async (req, res) => {
+    res.setHeader('Cache-Control', 'private, no-store')
+    try {
+      const ctx = await adapter.authorizeAttempt(req, res)
+      const actorId = req.user?.userId
+      if (!actorId || ctx.audience !== 'authenticated' || ctx.attempt.status !== 'COMPLETED' || ctx.attempt.receiptOnly
+        || req.user?.accountDomain !== adapter.cognitiveAbilityEntry
+        || ctx.attempt.userId !== actorId || ctx.attempt.subjectUserId !== actorId) {
+        return instrumentError(res, 'REPORT_NOT_FOUND', '当前报告不可用', 404)
+      }
+      const permittedSlotKeys = new Set(ctx.plan.slots.flatMap(slot => {
+        if (slot.unitType !== 'COGNITIVE' || (ctx.activeSlotKeys && !ctx.activeSlotKeys.has(slot.slotKey))) return []
+        const binding = slot.sessionSnapshot.cognitiveAbilityBinding
+        return binding?.entryType === adapter.cognitiveAbilityEntry ? [slot.slotKey] : []
+      }))
+      const report = await readCognitiveAbilityNativeFinalReport(prisma, {
+        plan: ctx.plan,
+        authorization: {
+          attemptId: ctx.attempt.id,
+          attemptEpoch: ctx.attempt.attemptEpoch,
+          organizationId: ctx.attempt.organizationId ?? null,
+          audience: 'participant',
+          permittedSlotKeys,
+        },
+      })
+      return success(res, report)
+    } catch (cause) {
+      if (cause instanceof Error && cause.message === 'REPORT_NOT_FOUND') {
+        return instrumentError(res, 'REPORT_NOT_FOUND', '当前报告不可用', 404)
+      }
+      return respondError(res, cause, '读取认知任务报告失败')
     }
   })
 
