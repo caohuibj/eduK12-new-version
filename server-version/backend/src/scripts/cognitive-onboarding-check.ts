@@ -172,6 +172,9 @@ async function main() {
     const { validateExecutableFixtures } = await import(
       '../modules/cognitive/onboarding/fixtures'
     )
+    const { createSyntheticCognitiveAbilityFixture, withSyntheticCognitiveAbilityFixture } = await import(
+      '../modules/cognitive/onboarding/synthetic-ability-fixtures'
+    )
     const taxonomyOverrides = listNativeTaxonomyConfigOverrides()
     for (const selected of selectedPackages)
       for (const id of selected.identities) {
@@ -233,7 +236,11 @@ async function main() {
             s.engineVersion === id.engineVersion &&
             s.scoringVersion === id.scoringVersion,
         )
-        if (!seeds.length)
+        const synthetic = createSyntheticCognitiveAbilityFixture({
+          testType: id.testType, engineVersion: id.engineVersion, scoringVersion: id.scoringVersion,
+        })
+        const readinessConfigs = seeds.length ? seeds.map(seed => seed.config) : synthetic ? [synthetic.config] : []
+        if (!readinessConfigs.length)
           pilot.push({
             ...add(
               'COG_CONFIG_FIXTURE_MISSING',
@@ -243,10 +250,10 @@ async function main() {
             ),
             gate: 'PILOT_PUBLISH',
           })
-        for (const seed of seeds)
+        for (const config of readinessConfigs)
           for (const issue of evaluateCognitiveProductReadiness(
             definition,
-            seed.config,
+            config,
           ).blockers)
             pilot.push({
               ...add(
@@ -275,15 +282,9 @@ async function main() {
         stage('presentation',local)
         const file = `${selected.directory}/fixtures/${id.engineVersion}-${id.scoringVersion}.json`
         try {
-          pilot.push(
-            ...validateExecutableFixtures(
-              entry,
-              JSON.parse(
-                fs.readFileSync(path.join(manifests.ROOT, file), 'utf8'),
-              ),
-              file,
-            ),
-          )
+          const rawFixture = JSON.parse(fs.readFileSync(path.join(manifests.ROOT, file), 'utf8'))
+          pilot.push(...withSyntheticCognitiveAbilityFixture(synthetic, rawFixture, () =>
+            validateExecutableFixtures(entry, rawFixture, file)))
         } catch (e) {
           pilot.push({
             ...add(
@@ -296,6 +297,20 @@ async function main() {
           })
         }
         stage('fixtures-scorer-report',pilot)
+        if (synthetic) {
+          const missingLiveSource: CognitiveBlockerV1 = {
+            ...add(
+              'COG_APPROVED_MATERIAL_REQUIRED',
+              'ASSET',
+              'Participant pilot use requires approved exact private material and native entry authority independently of synthetic scorer validation.',
+              selected.seedFile,
+            ),
+            gate: 'PILOT_PUBLISH',
+            remediation: { type: 'ADD_EVIDENCE', hint: 'Provide the approved exact private material source and native entry authority.' },
+          }
+          pilot.push(missingLiveSource)
+          stage('live-pilot-source', [missingLiveSource])
+        }
         const governance = cognitiveGovernance.filter(
           (g) =>
             g.testType === id.testType &&
