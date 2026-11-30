@@ -1,3 +1,5 @@
+import { learningConfig } from './learning/binding'
+import { learningConfigSchema, learningConfigVersion, learningIdentities, learningReportVersion, learningTaskFromIdentity } from './learning/identity'
 import { emotionConfigSchema, emotionConfigVersion, emotionReportVersion, isEmotionIdentity } from './emotion/identity'
 import { specialtyConfigSchema, specialtyConfigVersion, specialtyReportVersion, specialtyTaskFromIdentity } from './specialty/identity'
 import { plannedSpecialtyConfig } from './specialty/slot'
@@ -47,6 +49,20 @@ function slotMatches(identity: ContentIdentity, declaration: StudentDevelopmentS
         || slot.sessionSnapshot.scoringVersion !== identity.scoringVersion
         || slot.sessionSnapshot.configVersion !== identity.configVersion
         || slot.profile !== declaration.mode || slot.profile !== identity.profile) return false
+      const learningTask = learningTaskFromIdentity(identity.testType, identity.engineVersion, identity.scoringVersion)
+      if (learningTask || Object.prototype.hasOwnProperty.call(learningIdentities, declaration.logicalTool)) {
+        if (!learningTask || learningTask !== declaration.logicalTool || form === 'fixed') return false
+        const config = learningConfigSchema.safeParse(slot.sessionSnapshot.config)
+        const expectedHash = canonicalHash(learningConfig(learningTask, band, form))
+        const report = slot.frozenReport
+        const presentation = report?.participantPresentation
+        return config.success && canonicalHash(config.data) === expectedHash
+          && slot.sessionSnapshot.configHash === expectedHash && slot.resolvedConfigHash === expectedHash
+          && identity.configVersion === learningConfigVersion(band, form) && identity.reportVersion === learningReportVersion
+          && report?.reportDefinitionVersion === learningReportVersion && report.profile === identity.profile
+          && presentation?.testType === identity.testType && presentation.engineVersion === identity.engineVersion
+          && presentation.scoringVersion === identity.scoringVersion
+      }
       const emotion = isEmotionIdentity(identity.testType, identity.engineVersion, identity.scoringVersion)
       if (emotion || declaration.logicalTool === 'H01') {
         const config = emotionConfigSchema.safeParse(slot.sessionSnapshot.config)

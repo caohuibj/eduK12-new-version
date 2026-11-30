@@ -5,6 +5,7 @@ import { canonicalHash } from '../../assessment-runtime/canonical'
 import { loadCompositePublicationPlan } from '../../assessment-runtime/composite-publication-plan'
 import { publicTemplatesForDatabase } from '../../assessment-runtime/public-templates'
 import { readCompositeFinalRaw } from '../../assessment-runtime/composite-final.reader'
+import { ContentAuthorityError } from '../../measurement-content/content-authority'
 import { assertContentAuthority } from '../../measurement-content/content-authority.repository'
 import { resolveEducationProductMemberScope } from '../../organization/educationProductAccess'
 import { parentPortalService } from '../../parent-portal/service'
@@ -15,15 +16,19 @@ import { StudentDevelopmentError } from '../plans'
 import { readStudentContactReceipt } from '../support/delivery.service'
 import { assureDevelopmentReportConsents, developmentResearchDisclosureHash, identifyDevelopmentExecution,
   reportUnavailable, requireReportConsentPair } from './authority'
-import { developmentReportIdentity, developmentReportText as text } from './report-content'
 import { developmentReportDomain, projectDevelopmentReport, type DevelopmentReportOptions } from './projection'
-import { developmentReportFromFinal, readDevelopmentFinal } from './source'
+import { readDevelopmentFinal } from './source'
+import { reviewedDevelopmentReport } from './reviewed-work'
 
 type Tx = Prisma.TransactionClient
 type Source = Awaited<ReturnType<typeof identifyDevelopmentExecution>>
-type Share = 'TEACHER' | 'RESEARCHER'
+type Share = 'TEACHER' | 'RESEARCHER' | 'STUDENT'
 type Scope = { executionId: string; organizationId: string }
 type Grant = { audience: Share; viewerId: string; projectId?: string }
+
+function isProctoredWork(scope: { role: string; planKey: string }) {
+  return scope.role === 'school_proctor' && (scope.planKey === 'G_D_MATH' || scope.planKey === 'G_D_CREATIVE')
+}
 
 async function assureTeacherScope(tx: Tx, source: Source, actorId: string) {
   const member = await resolveEducationProductMemberScope({ actorUserId: actorId, organizationId: source.organizationId, product: 'HUISCHOOL' }, tx)
@@ -115,25 +120,37 @@ async function assureProfessional(tx: Tx, actor: AuthenticatedPrincipal, source:
   if (!client) return reportUnavailable()
 }
 
+function studentWorkDigest(report: Awaited<ReturnType<typeof reviewedDevelopmentReport>>) {
+  if (!isProctoredWork(report.scope) || !report.units.length || report.units.some(unit =>
+    !['G05', 'G07'].includes(unit.tool) || !['OK', 'PARTIAL'].includes(unit.quality)
+    || !unit.metrics.some(metric => metric.value !== null))) return reportUnavailable()
+  return canonicalHash(report.units)
+}
+
 export async function recordDevelopmentReportShare(tx: Tx, actor: AuthenticatedPrincipal, input: Scope & Grant & {
   contentGrantId: string; approvalRef: string; decision: 'APPROVE' | 'REVOKE'
 }, mfaVerified: boolean) {
   const source = await identifyDevelopmentExecution(tx, input)
   const support = await assureDevelopmentReportConsents(tx, source)
   await assureProfessional(tx, actor, source, support, mfaVerified)
+  if (input.audience === 'STUDENT' && (!isProctoredWork(source.scope) || input.viewerId !== source.subjectUserId || input.projectId)) return reportUnavailable()
   if (input.audience === 'RESEARCHER' && (!input.projectId || developmentReportDomain(source.scope) === 'H')) return reportUnavailable()
   await assertContentAuthority(tx, {
     actorId: actor.userId, grantId: input.contentGrantId, capability: 'report.publish',
     scope: { product: 'SCHOOL', scopeKind: 'ORGANIZATION', scopeId: source.organizationId, resourceKind: 'report',
       resourceKeys: [source.publicationHash] },
   })
+  let workSummaryHash: string | undefined
   // Only live recipient authority can be approved. It is checked again on every read.
   if (input.decision === 'APPROVE') {
-    if (input.audience === 'TEACHER') await assureTeacherScope(tx, source, input.viewerId)
-    else {
+    if (input.audience === 'STUDENT') {
+      const final = await readDevelopmentFinal(tx, source)
+      workSummaryHash = studentWorkDigest(await reviewedDevelopmentReport(tx, final, 'STUDENT'))
+    } else if (input.audience === 'TEACHER') await assureTeacherScope(tx, source, input.viewerId)
+    else if (input.audience === 'RESEARCHER') {
       const project = await tx.surveyProject.findFirst({ where: { id: input.projectId, ownerUserId: input.viewerId, status: 'DRAFT' }, select: { id: true } })
       if (!project || !await isActiveResearcher(input.viewerId)) return reportUnavailable()
-      await requireReportConsentPair(tx, source, developmentResearchDisclosureHash(project.id, source.publicationHash), project.id)
+      await requireReportConsentPair(tx, source, developmentResearchDisclosureHash(project.id, source.publicationHash, source.report.identity.digest), project.id)
     }
   }
   const targetId = shareTarget(source, input)
@@ -141,7 +158,7 @@ export async function recordDevelopmentReportShare(tx: Tx, actor: AuthenticatedP
   const action = input.decision === 'APPROVE' ? approvedAction : revokedAction
   await disclosureAudit(tx, { actorId: actor.userId, organizationId: source.organizationId, action, targetId },
     { contentGrantId: input.contentGrantId, approvalRefHash: canonicalHash(input.approvalRef),
-      audience: input.audience, template: developmentReportIdentity.digest })
+      ...(workSummaryHash ? { workSummaryHash } : {}), audience: input.audience, template: source.report.identity.digest })
   return { decision: input.decision }
 }
 
@@ -152,7 +169,7 @@ async function parentProjection(actor: AuthenticatedPrincipal, source: Source, a
   const domain = developmentReportDomain(source.scope)
   if (domain === 'E' || artifact.organizationId !== source.organizationId || bound.runId !== source.runId || bound.trackId !== source.trackId
     || bound.subjectUserId !== source.subjectUserId || verified.mode !== 'EDUCATIONAL_SUMMARY') return reportUnavailable()
-  const action = text.parentActions[domain]
+  const action = source.report.text.parentActions[domain]
   if (![verified.summary, ...verified.blocks.map(block => block.text)].includes(action)) return reportUnavailable()
   return { audience: 'PARENT' as const, action }
 }
@@ -172,7 +189,8 @@ async function readOtherSchoolObservations(tx: Tx, actor: AuthenticatedPrincipal
     JOIN composite_assessment_attempts p ON e.runtime_binding_kind = 'COMPOSITE' AND e.runtime_binding_ref = p.id
       AND p.publication_hash IS NOT NULL AND p.receipt_only = false
     WHERE e.id <> anchor.id AND e.status = 'COMPLETED'
-      AND (${audience === 'PROFESSIONAL'}::boolean OR p.respondent_user_id = ${actor.userId})
+      AND (${audience === 'PROFESSIONAL'}::boolean OR p.respondent_user_id = ${actor.userId}
+        OR (${domain === 'G'}::boolean AND p.subject_user_id = ${actor.userId}))
     ORDER BY e.created_at, e.id LIMIT 25
   `
   if (siblings.length > 24) return []
@@ -182,17 +200,24 @@ async function readOtherSchoolObservations(tx: Tx, actor: AuthenticatedPrincipal
     const selection = publication.studentDevelopment
     if (!selection || !selection.planKey.startsWith(domain + '_')
       || selection.band !== source.scope.band || selection.subject !== source.scope.subject) continue
+    if (audience === 'STUDENT' && selection.role !== 'student' && !isProctoredWork(selection)) continue
     try {
       const observed = await identifyDevelopmentExecution(tx, {
         executionId: sibling.executionId, organizationId: source.organizationId, subjectUserId: source.subjectUserId,
       })
       await assureDevelopmentReportConsents(tx, observed)
-      if (audience === 'STUDENT' && (observed.scope.role !== 'student' || observed.respondentUserId !== actor.userId)) continue
+      let workGrant: Awaited<ReturnType<typeof assureShared>> | undefined
+      if (audience === 'STUDENT' && (observed.scope.role !== 'student' || observed.respondentUserId !== actor.userId)) {
+        if (!isProctoredWork(observed.scope) || observed.subjectUserId !== actor.userId) continue
+        workGrant = await assureShared(tx, observed, { audience, viewerId: actor.userId })
+      }
       if (audience === 'PROFESSIONAL') await assureProfessional(tx, actor, observed, null, mfaVerified)
       const final = await readDevelopmentFinal(tx, observed)
-      const row = await developmentReportFromFinal(tx, final)
+      const row = await reviewedDevelopmentReport(tx, final, audience)
+      if (workGrant && workGrant.workSummaryHash !== studentWorkDigest(row)) continue
       units.push(...row.units.map(unit => ({ ...unit, date: row.date, slot: final.meta.factsHash + ':' + unit.slot })))
     } catch (cause) {
+      if (cause instanceof ContentAuthorityError && cause.code === 'CONTENT_AUTHORITY_DENIED') continue
       if (!(cause instanceof StudentDevelopmentError) || !['REPORT_RESTRICTED', 'CONSENT_MISSING'].includes(cause.code)) throw cause
     }
   }
@@ -210,12 +235,16 @@ export async function readSchoolDevelopmentReport(tx: Tx, actor: AuthenticatedPr
   `
   if (deny) return reportUnavailable()
   const support = await assureDevelopmentReportConsents(tx, source)
+  let workGrant: Awaited<ReturnType<typeof assureShared>> | undefined
   let options: DevelopmentReportOptions
   if (input.professional) {
     await assureProfessional(tx, actor, source, support, mfaVerified)
     options = { audience: 'PROFESSIONAL' }
   } else if (actor.role === 'STUDENT') {
-    if (source.respondentUserId !== actor.userId || source.scope.role !== 'student') return reportUnavailable()
+    if (source.respondentUserId !== actor.userId || source.scope.role !== 'student') {
+      if (!isProctoredWork(source.scope) || source.subjectUserId !== actor.userId) return reportUnavailable()
+      workGrant = await assureShared(tx, source, { audience: 'STUDENT', viewerId: actor.userId })
+    }
     options = { audience: 'STUDENT' }
     if (source.scope.planKey === 'H_A') options.contact = await readStudentContactReceipt(tx, actor.userId, source.attemptId)
   } else if (actor.role === 'PARENT') {
@@ -224,7 +253,7 @@ export async function readSchoolDevelopmentReport(tx: Tx, actor: AuthenticatedPr
   } else {
     await assureTeacherScope(tx, source, actor.userId)
     await assureShared(tx, source, { audience: 'TEACHER', viewerId: actor.userId })
-    options = { audience: 'TEACHER', share: { audience: 'TEACHER', action: text.teacherSupport } }
+    options = { audience: 'TEACHER', share: { audience: 'TEACHER', action: source.report.text.teacherSupport } }
   }
   const final = await readDevelopmentFinal(tx, source)
   if (input.professional && support) {
@@ -236,8 +265,9 @@ export async function readSchoolDevelopmentReport(tx: Tx, actor: AuthenticatedPr
         ? [{ slot, fields: unit.codes.map((key, index) => ({ key, value: unit.values[index] })) }] : []),
     }
   }
-  const sourceView = await developmentReportFromFinal(tx, final)
-  const linked = await readOtherSchoolObservations(tx, actor, source, options.audience, mfaVerified)
+  const sourceView = await reviewedDevelopmentReport(tx, final, options.audience)
+  if (workGrant && workGrant.workSummaryHash !== studentWorkDigest(sourceView)) return reportUnavailable()
+  const linked = workGrant ? [] : await readOtherSchoolObservations(tx, actor, source, options.audience, mfaVerified)
   const report = projectDevelopmentReport({ ...sourceView, units: [...sourceView.units, ...linked] }, options)
   if (!report) return reportUnavailable()
   if (input.professional || input.format === 'print') {
@@ -263,8 +293,8 @@ export async function resolveDevelopmentResearchSource(tx: Tx, actorId: string, 
   })
   await assureShared(tx, source, { audience: 'RESEARCHER', viewerId: actorId, projectId: project.id })
   await assureDevelopmentReportConsents(tx, source)
-  await requireReportConsentPair(tx, source, developmentResearchDisclosureHash(project.id, source.publicationHash), project.id)
-  const report = projectDevelopmentReport(await developmentReportFromFinal(tx, await readDevelopmentFinal(tx, source)), { audience: 'RESEARCHER' })
+  await requireReportConsentPair(tx, source, developmentResearchDisclosureHash(project.id, source.publicationHash, source.report.identity.digest), project.id)
+  const report = projectDevelopmentReport(await reviewedDevelopmentReport(tx, await readDevelopmentFinal(tx, source), 'RESEARCHER'), { audience: 'RESEARCHER' })
   if (!report) return reportUnavailable()
   return { source, report }
 }

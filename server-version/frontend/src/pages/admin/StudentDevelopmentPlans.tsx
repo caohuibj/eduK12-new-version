@@ -1,3 +1,4 @@
+import { bandNames, planVersionKey, roleNames, subjectNames, type StudentDevelopmentPlan as Plan } from '../../modules/assessment-core/student-development-plan'
 import { useState } from 'react'
 import apiClient from '../../api/client'
 import { ProductButton } from '../../components/product-ui'
@@ -5,15 +6,6 @@ import { apiErrorMessage } from '../../utils/apiErrorMessage'
 import StudentDevelopmentStandardIntake from './StudentDevelopmentStandardIntake'
 
 const endpoint = '/admin/permissions/student-development'
-const roleNames: Record<string, string> = {
-  student: '学生', parent: '家长', teacher: '教师', school_proctor: '学校主试',
-  psychologist_or_authorized_reviewer: '心理教师或授权审核人员',
-}
-const subjectNames: Record<string, string> = {
-  general: '通用', mathematics: '数学', chinese: '语文', english: '英语', physics: '物理', chemistry: '化学',
-  biology: '生物', science: '科学', technology: '技术',
-}
-const bandNames: Record<string, string> = { G46: '小学四至六年级', G79: '初中', G1012: '高中' }
 const blockerNames: Record<string, string> = {
   PILOT_ONLY: '仅供试测准备',
   WHO5_SCHOOL_NOT_APPROVED: 'WHO-5 尚未获 School 入口批准',
@@ -29,18 +21,6 @@ const reviewChecks: Record<string, string> = {
   AGE_DEVICE: '适用年段、设备与便利措施', POLICY_ETHICS: '校方流程与伦理审批',
   DISCLOSURE: '报告披露范围', SUPPORT_RESPONSE: '支持响应流程',
 }
-interface Plan {
-  planKey: string
-  version: string
-  title: string
-  maturity: 'DRAFT_PILOT' | 'HOLD'
-  band: string[]
-  subjects: string[]
-  roles: string[]
-  annualLimit: number | null
-  blockers: string[]
-}
-const planVersionKey = (plan: Plan) => `${plan.planKey}:${plan.version}`
 type PreviewMaterial =
   | { releaseState: 'HOLD'; itemCount: number;
       identity: { contentVersion: string; parameterVersion?: string; reportVersion: string } }

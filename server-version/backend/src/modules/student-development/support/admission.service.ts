@@ -1,3 +1,4 @@
+import { studentDevelopmentRehearsalAvailable } from '../rehearsal-scope'
 import { Prisma } from '@prisma/client'
 import { z } from 'zod'
 import { canonicalHash } from '../../assessment-runtime/canonical'
@@ -8,6 +9,7 @@ import { resolveEducationProductMemberScope } from '../../organization/education
 import { assertDevelopmentConsents, assertDevelopmentPilotUse, guardDevelopmentAnnualUse } from '../admission'
 import { selectStudentDevelopmentPlan, StudentDevelopmentError, studentDevelopmentManifest, studentDevelopmentManifestHash,
   studentDevelopmentSelection } from '../plans'
+import { developmentReportIdentity } from '../reports/report-content'
 import { isStudentDevelopmentStepIdentity } from '../step-identity'
 import { supportDeadlines, supportPlanKey, supportPolicySchema, type SupportPlanKey, type SupportPolicy } from './policy'
 
@@ -29,26 +31,21 @@ const developmentScales = new Set(studentDevelopmentManifest.plans.flatMap(plan 
   .filter(slot => slot.family === 'SCALE').map(slot => slot.logicalTool)))
 export const stopSupport = (code: Code): never => { throw new StudentDevelopmentError(code) }
 
-export function studentDevelopmentRehearsalAvailable() {
-  let url: URL
-  try { url = new URL(process.env.DATABASE_URL ?? '') } catch { return false }
-  const named = /(?:test|ci)/i.test(url.pathname) || (process.env.CI === 'true' && url.pathname === '/ptool')
-  return process.env.NODE_ENV === 'test' && process.env.STUDENT_DEVELOPMENT_SUPPORT_REHEARSAL === 'true'
-    && ['127.0.0.1', 'localhost'].includes(url.hostname) && named
-}
+export { studentDevelopmentRehearsalAvailable } from '../rehearsal-scope'
 
 export function assertSupportRehearsal() {
   if (!studentDevelopmentRehearsalAvailable()) return stopSupport('PILOT_ONLY')
 }
 
-function supportDeclaration(publication: CompositePublicationPlanV1) {
+function developmentDeclaration(publication: CompositePublicationPlanV1) {
   const binding = publication.studentDevelopment
-  if (!binding || binding.declarationHash !== studentDevelopmentManifestHash || !supportPlanKey.safeParse(binding.planKey).success)
+  if (!binding || binding.declarationHash !== studentDevelopmentManifestHash)
     return stopSupport('REFERENCE_MISMATCH')
   const { declarationHash: _, ...scope } = binding
   const selection = studentDevelopmentSelection.safeParse(scope)
   if (!selection.success) return stopSupport('REFERENCE_MISMATCH')
   const { plan, slots } = selectStudentDevelopmentPlan(selection.data)
+  if (plan.maturity === 'HOLD') return stopSupport('PILOT_ONLY')
   if (slots.length !== publication.slots.length || slots.some((slot, i) => {
     const frozen = publication.slots[i]
     return slot.slotKey !== frozen.slotKey || slot.family !== frozen.unitType
@@ -106,8 +103,10 @@ export async function prepareSupportCase(tx: Tx, actorId: string, input: z.infer
   const { organizationId, episodeId, subjectId, schoolYearId, publicationHash } = input
   const { policy, policyHash } = await loadPolicy(tx, organizationId, schoolYearId)
   const publication = await loadCompositePublicationPlan(publicationHash, publicTemplatesForDatabase(tx))
-  const plan = supportDeclaration(publication)
-  const planKey = supportPlanKey.parse(plan.planKey)
+  const plan = developmentDeclaration(publication)
+  const key = supportPlanKey.safeParse(plan.planKey)
+  if (!key.success) return stopSupport('REFERENCE_MISMATCH')
+  const planKey = key.data
   if (planKey === 'H_A') {
     const admin = await resolveEducationProductMemberScope({ actorUserId: actorId, organizationId, product: 'HUISCHOOL' }, tx)
     if (!admin?.productAdmin || input.professionalReason) return stopSupport('REPORT_RESTRICTED')
@@ -181,16 +180,15 @@ export async function assertStudentDevelopmentStart(tx: Tx, input: {
   if (!draft) return
   assertSupportRehearsal()
   if (!episodeId || !subjectId || entry !== 'SCHOOL') return stopSupport('PILOT_ONLY')
-  if (plan.studentDevelopment) {
-    const { declarationHash, ...identity } = plan.studentDevelopment
-    const selection = studentDevelopmentSelection.safeParse(identity)
-    if (declarationHash !== studentDevelopmentManifestHash || !selection.success) return stopSupport('REFERENCE_MISMATCH')
-    if (selectStudentDevelopmentPlan(selection.data).plan.maturity === 'HOLD') return stopSupport('PILOT_ONLY')
+  const declaration = developmentDeclaration(plan)
+  if (!supportPlanKey.safeParse(declaration.planKey).success) {
+    if (plan.slots.some(slot => slot.unitType === 'SCALE' && harmPlans.has(slot.instrumentKey))
+      || canonicalHash(plan.studentDevelopmentReport ?? null) !== canonicalHash(developmentReportIdentity)) {
+      return stopSupport('REFERENCE_MISMATCH')
+    }
+    return assertDevelopmentConsents(tx, { episodeId, subjectId, purpose: declaration.purpose,
+      disclosureHash: developmentReportIdentity.digest, consentVersion: developmentReportIdentity.version }, now)
   }
-  const identified = supportPlanKey.safeParse(plan.studentDevelopment?.planKey).success
-  const containsHealthScale = plan.slots.some(slot => slot.unitType === 'SCALE' && harmPlans.has(slot.instrumentKey))
-  if (!identified && !containsHealthScale) return
-  const declaration = supportDeclaration(plan)
   const row = await readSupportCase(tx, episodeId, true)
   if (row.publicationHash !== plan.publicationHash || row.subjectId !== subjectId || row.planKey !== declaration.planKey
     || row.planVersion !== declaration.version) return stopSupport('REFERENCE_MISMATCH')
