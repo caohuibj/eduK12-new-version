@@ -111,20 +111,21 @@ import { executionEntries as task108 } from '../tasks/smelltasteid/package'
 import { executionEntries as task109 } from '../tasks/soundflash/package'
 import { executionEntries as task110 } from '../tasks/stu_challenge_choice/package'
 import { executionEntries as task111 } from '../tasks/stu_creative_problem/package'
-import { executionEntries as task112 } from '../tasks/stu_gifted_dynamic/package'
-import { executionEntries as task113 } from '../tasks/stu_learning_judgment/package'
-import { executionEntries as task114 } from '../tasks/stu_logic_hc/package'
-import { executionEntries as task115 } from '../tasks/stu_math_structure/package'
-import { executionEntries as task116 } from '../tasks/stu_matrix_hc/package'
-import { executionEntries as task117 } from '../tasks/stu_motive_reengage/package'
-import { executionEntries as task118 } from '../tasks/stu_rotation_hc/package'
-import { executionEntries as task119 } from '../tasks/stu_science_evidence/package'
-import { executionEntries as task120 } from '../tasks/stu_study_allocation/package'
-import { executionEntries as task121 } from '../tasks/symbolquantity/package'
-import { executionEntries as task122 } from '../tasks/timedarithmetic/package'
-import { executionEntries as task123 } from '../tasks/timeorientation/package'
-import { executionEntries as task124 } from '../tasks/tonedelaymatch/package'
-import { executionEntries as task125 } from '../tasks/voiceemotion/package'
+import { executionEntries as task112 } from '../tasks/stu_emotion_context/package'
+import { executionEntries as task113 } from '../tasks/stu_gifted_dynamic/package'
+import { executionEntries as task114 } from '../tasks/stu_learning_judgment/package'
+import { executionEntries as task115 } from '../tasks/stu_logic_hc/package'
+import { executionEntries as task116 } from '../tasks/stu_math_structure/package'
+import { executionEntries as task117 } from '../tasks/stu_matrix_hc/package'
+import { executionEntries as task118 } from '../tasks/stu_motive_reengage/package'
+import { executionEntries as task119 } from '../tasks/stu_rotation_hc/package'
+import { executionEntries as task120 } from '../tasks/stu_science_evidence/package'
+import { executionEntries as task121 } from '../tasks/stu_study_allocation/package'
+import { executionEntries as task122 } from '../tasks/symbolquantity/package'
+import { executionEntries as task123 } from '../tasks/timedarithmetic/package'
+import { executionEntries as task124 } from '../tasks/timeorientation/package'
+import { executionEntries as task125 } from '../tasks/tonedelaymatch/package'
+import { executionEntries as task126 } from '../tasks/voiceemotion/package'
 export const cognitiveExecutionEntries = [
   task0[0],
   task1[0],
@@ -276,6 +277,7 @@ export const cognitiveExecutionEntries = [
   task122[0],
   task123[0],
   task124[0],
-  task19[1],
   task125[0],
+  task19[1],
+  task126[0],
 ]

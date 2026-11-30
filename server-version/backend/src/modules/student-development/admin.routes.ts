@@ -1,3 +1,4 @@
+import { emotionConfig, emotionConfigVersion, emotionTestType, emotionVersion, emotionReportVersion } from './emotion/identity'
 import { specialtyIdentities, specialtyConfigVersion, specialtyReportVersion, specialtyVersion, type SpecialtyTask } from './specialty/identity'
 import { plannedSpecialtyConfig } from './specialty/slot'
 import { reasoningConfig } from './reasoning/binding'
@@ -49,6 +50,15 @@ studentDevelopmentAdminRouter.get('/preview', (req, res, next) => {
         if (family === 'FORM_SECTION') {
           const { identity, releaseState, fields } = studentDevelopmentFormDraft(logicalTool, selection.data)
           return { ...base, material: { identity, releaseState, itemCount: fields.length } }
+        }
+        if (family === 'COGNITIVE' && logicalTool === 'H01') {
+          return { ...base, material: { identity: { testType: emotionTestType, engineVersion: emotionVersion,
+            scoringVersion: emotionVersion, reportVersion: emotionReportVersion }, releaseState: 'DRAFT_PILOT',
+            configurations: (['A', 'B'] as const).map(form => {
+              const config = emotionConfig(selection.data.band, form)
+              return { form, configVersion: emotionConfigVersion(config), digest: canonicalHash(config) }
+            }),
+          } }
         }
         if (family === 'COGNITIVE' && Object.prototype.hasOwnProperty.call(specialtyIdentities, logicalTool)) {
           const { testType } = specialtyIdentities[logicalTool as SpecialtyTask]
