@@ -1,3 +1,4 @@
+import { SUPPORTED_SITUATIONAL_MODEL_VERSIONS } from '../situational/situation-model-resolver'
 import { compileSituationRuntime } from '../assessment-runtime/compiler'
 import { situationDefinitionV2Schema, type SituationalBranchSceneNode } from '../situational/situation-branching'
 import type { SituationalChannelDefinition } from '../situational/situation-definition'
@@ -71,7 +72,7 @@ export function compileFixedChoiceModule(module: FixedChoiceModule) {
     license: { status: 'self_authored', redistribution: 'restricted' }, sampling: { strategy: 'BRANCH_REACHABLE' },
     scenes, flow: { strategy: 'BRANCHING_DAG_V1', entryNodeKey: entry, nodes: [...nodes, { nodeKey: end, nodeType: 'TERMINAL' }] },
     scoring: { scoringVersion: module.scoringVersion, publishedMetrics: metrics,
-      model: { contractVersion: 'situational-model-v1', modelKey: 'AUTHOR_KEY_SUM', modelVersion: module.scoringVersion, expertKey } },
+      model: { contractVersion: 'situational-model-v1', modelKey: 'AUTHOR_KEY_SUM', modelVersion: SUPPORTED_SITUATIONAL_MODEL_VERSIONS.AUTHOR_KEY_SUM, expertKey } },
     report: { reportVersion: module.reportVersion, primaryMetricKeys: metrics.map(m => m.key), metricOrder: metrics.map(m => m.key),
       interpretations: module.items.map(item => ({ metricKey: item.itemId, headline: item.itemId, summary: item.stem })),
       disclaimer: '研究开发阶段的任务描述，不构成职业资格评价。' },

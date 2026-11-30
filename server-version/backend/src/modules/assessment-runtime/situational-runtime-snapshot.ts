@@ -126,11 +126,11 @@ const unsignedSnapshot = (input: Omit<FrozenSituationalRuntimeSnapshotV1, 'snaps
   ...(input.scientificContext ? { scientificContext: input.scientificContext } : {}),
 })
 
-const assertSituationalCapabilities = (runtime: CompiledInstrumentRuntimeV1): void => {
+const assertSituationalCapabilities = (runtime: CompiledInstrumentRuntimeV1, definition: SituationRuntimeDefinition): void => {
   const expected = {
     standalone: true,
     embedded: true,
-    aggregateEligible: true,
+    aggregateEligible: definition.scoring.model?.modelKey !== 'RAW_CAPTURE',
     collectionFacts: false,
     supported: true,
   }
@@ -169,7 +169,7 @@ const buildFrozenSnapshot = (input: {
     definition,
     sourceDefinitionHash: definitionHash,
   })
-  assertSituationalCapabilities(compiledRuntime)
+  assertSituationalCapabilities(compiledRuntime, definition)
   const scientificContext = input.scientificContext ? situationalScientificContextSchema.parse(input.scientificContext) : undefined
   if (scientificContext && canonicalHash(scientificContext.executionRef) !== canonicalHash({ instrumentKey: input.instrumentKey, instrumentVersion: input.instrumentVersion, scorerKey: compiledRuntime.scorerKey, scoringVersion: definition.scoring.scoringVersion, definitionHash })) throw new Error('Scientific context execution identity mismatch')
   const frozenAt = input.frozenAt ?? new Date()
@@ -235,7 +235,7 @@ export const parseFrozenSituationalRuntimeSnapshot = (value: unknown): FrozenSit
   ) {
     throw new Error('Frozen Situational compiled runtime identity mismatch')
   }
-  assertSituationalCapabilities(compiledRuntime)
+  assertSituationalCapabilities(compiledRuntime, definition)
   if (parsed.scientificContext && canonicalHash(parsed.scientificContext.executionRef) !== canonicalHash({ instrumentKey: parsed.instrumentKey, instrumentVersion: parsed.instrumentVersion, scorerKey: parsed.scorerKey, scoringVersion: parsed.scoringVersion, definitionHash })) throw new Error('Frozen scientific context execution identity mismatch')
   const unsigned = unsignedSnapshot({
     schemaVersion: parsed.schemaVersion,

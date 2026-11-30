@@ -11,6 +11,12 @@ import { factsFromNativeChoices } from '../src/modules/teacher-assessment/native
 import { projectDynamicCase, scoreDynamicCase } from '../src/modules/teacher-assessment/dynamic-case'
 import type { SituationalRawSubmissionPayloadV1 } from '../src/modules/situational/situational-raw-submission'
 
+import { freezeSituationalRuntimeAtAttemptStart, parseFrozenSituationalRuntimeSnapshot } from '../src/modules/assessment-runtime/situational-runtime-snapshot'
+import { deriveAuthoritativeSituationalTrajectory, projectReachableSituationDefinitionForScoring } from '../src/modules/situational/situation-trajectory'
+import { scoreSituationalModel } from '../src/modules/situational/situation-model-resolver'
+import type { SituationalResearchCapture } from '../src/modules/situational/situation-scientific-contract'
+import { evidenceModuleIds } from '../src/modules/teacher-assessment/evidence-module'
+
 const root = process.argv[2]
 if (!root) throw new Error('Pass the extracted private teacher_assessment_devkit directory.')
 const manifestBytes = readFileSync(join(root, 'manifest.json'))
@@ -36,19 +42,86 @@ function checkFields(id: string, actual: Record<string, unknown>, expected: Reco
   if (!verified.includes(id)) verified.push(id)
 }
 const digests: Record<string, string> = {}
+type CompiledModule = ReturnType<typeof compileFixedChoiceModule>
+function verifyFrozen(moduleId: string, compiled: CompiledModule) {
+  const snapshot = freezeSituationalRuntimeAtAttemptStart({ instrumentKey: moduleId, instrumentVersion: '1.0.0', definition: compiled.definition })
+  const parsed = parseFrozenSituationalRuntimeSnapshot(snapshot)
+  assert.equal(parsed.compiledRuntimeHash, compiled.runtime.compiledRuntimeHash, moduleId)
+  assert.equal(parsed.definitionHash, compiled.runtime.sourceDefinitionHash, moduleId)
+  digests[moduleId] = parsed.compiledRuntimeHash
+  return parsed
+}
+const rawItems = new Set<string>()
+let fixedKeyChecks = 0
 let branchPaths = 0
 let frameCount = 0
 for (const scenario of ['A', 'B', 'C'] as const) {
   const bank = loadTeacherBank(root, scenario)
   assert.equal(bank.studyEnabled, false)
   for (const module of bank.fixedModules) {
-    digests[module.moduleId] = compileFixedChoiceModule(module).runtime.compiledRuntimeHash
+    const compiled = compileFixedChoiceModule(module)
+    verifyFrozen(module.moduleId, compiled)
+    // Score each option through the registered native engine; expected values come from the pinned bank.
+    for (let index = 0; index < 5; index++) {
+      const responses = module.items.map(item => ({ sceneKey: item.itemId, channelKey: 'answer',
+        responseValue: item.options[index]?.optionId ?? (item.binary ? 'DONT_KNOW' : 'UNABLE_TO_JUDGE') }))
+      const entry = { sceneKey: module.moduleId + '-ENTRY', channelKey: 'instruction_confirm', responseValue: 'ACKNOWLEDGED' }
+      const trajectory = deriveAuthoritativeSituationalTrajectory(compiled.definition, [entry, ...responses])
+      assert.ok(trajectory.reachedTerminal)
+      const scoring = projectReachableSituationDefinitionForScoring(compiled.definition, trajectory)
+      const result = scoreSituationalModel(scoring, responses)
+      assert.equal(result.metrics.length, module.items.length)
+      for (const item of module.items) {
+        assert.equal(result.metrics.find(m => m.key === item.itemId)?.value, item.options[index]?.score ?? (item.binary ? 0 : null), item.itemId)
+        fixedKeyChecks++
+      }
+    }
     for (const item of module.items) {
       const delivery = projectChoiceItem(item)
       assert.equal(delivery.options.length, 5)
       for (const opt of delivery.options) assert.deepEqual(Object.keys(opt).sort(), ['optionId', 'text'])
       assert.doesNotMatch(JSON.stringify(delivery), /"(?:key|score|rationale|feedback|rubric|anchorRationale|expertKey)":/)
     }
+  }
+  const source: { items: { itemId: string; stem: string; targetSeconds: number;
+    stages?: { stageId: string; text?: string; prompt?: string }[] }[] } = JSON.parse(readFileSync(join(root, 'seeds', scenario + '_bank.json'), 'utf8'))
+  for (const module of bank.evidenceModules) {
+    const snapshot = verifyFrozen(module.moduleId, module)
+    assert.equal(snapshot.compiledRuntime.runtimeCapabilities.aggregateEligible, false)
+    assert.deepEqual(snapshot.compiledRuntime.metricDefinitions, {})
+    const sequential = module.definition.flow.confirmationOrder === 'SEQUENTIAL'
+    const events: SituationalResearchCapture['events'] = []
+    for (const scene of module.definition.scenes) {
+      const stage = sequential ? module.currentStage(events) : module.itemStage(scene.sceneKey)
+      assert.ok(stage && stage.nodeKey === scene.sceneKey)
+      assert.doesNotMatch(JSON.stringify(stage), /"(?:rubric|expertKey|anchorRationale|score|key|stages)":/)
+      if (stage.stageId !== 'ENTRY') {
+        const item = source.items.find(i => i.itemId === stage.itemId)
+        assert.ok(item)
+        assert.equal(stage.itemTargetSeconds, item.targetSeconds)
+        assert.equal(stage.itemStem ?? stage.stem, item.stem)
+        rawItems.add(item.itemId)
+        if (item.stages) {
+          const authored = item.stages.find(s => s.stageId === stage.stageId)
+          assert.ok(authored)
+          assert.equal(stage.stem, authored.text ?? authored.prompt)
+          for (const other of item.stages.filter(s => s.stageId !== stage.stageId)) {
+            const privateText = other.text ?? other.prompt
+            if (privateText && privateText !== stage.stem) assert.ok(!JSON.stringify(stage).includes(JSON.stringify(privateText)), stage.nodeKey)
+          }
+        }
+      }
+      if (sequential) {
+        const base = { nodeKey: scene.sceneKey, historyIdentity: '0'.repeat(64) }
+        events.push({ ...base, type: 'NODE_EXPOSED', relativeTimeMs: events.length })
+        for (const field of stage.responseFields) if (field.type === 'CHOICE' && field.required) events.push({
+          ...base, type: 'RESPONSE_FIRST_COMMITTED', channelKey: field.fieldId, responseValue: 'ACKNOWLEDGED',
+          responseRevision: 1, relativeTimeMs: events.length,
+        })
+        events.push({ ...base, type: 'NODE_CONFIRMED', relativeTimeMs: events.length })
+      }
+    }
+    if (sequential) assert.equal(module.currentStage(events), null)
   }
   for (const storyboard of bank.storyboards) {
     assert.ok(storyboard.stimulus.altText.trim())
@@ -164,7 +237,10 @@ for (const test of cases('common')) {
     checkFields(test.id, confidenceFacts(test.input.pairs.map(([probability, outcome]: [number, number]) => ({ probability, outcome }))), test.expected)
   }
 }
-assert.equal(Object.keys(digests).length, 9)
+assert.equal(Object.keys(digests).length, 15)
+for (const id of evidenceModuleIds) assert.ok(digests[id], id)
+assert.equal(rawItems.size, 31)
+assert.equal(fixedKeyChecks, 600)
 assert.equal(branchPaths, 128)
 assert.equal(frameCount, 24)
-console.log(JSON.stringify({ compiledRuntimeHashes: digests, checkedFixtureIds: verified, completeDynamicPaths: branchPaths, storyboardFrames: frameCount }, null, 2))
+console.log(JSON.stringify({ compiledRuntimeHashes: digests, nativeChoiceScoresChecked: fixedKeyChecks, rawEvidenceItems: rawItems.size, checkedFixtureIds: verified, completeDynamicPaths: branchPaths, storyboardFrames: frameCount }, null, 2))

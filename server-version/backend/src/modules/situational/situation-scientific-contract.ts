@@ -32,7 +32,7 @@ export const optionEvidenceSchema = z.object({
 
 export const scoringModelSchema = z.object({
   contractVersion: z.literal('situational-model-v1'),
-  modelKey: z.enum(['PROVISIONAL_SCALAR', 'EXPERT_KEY', 'AUTHOR_KEY_SUM', 'CONSENSUS_KEY', 'CRITERION_KEY', 'NOMINAL_UNIDIMENSIONAL', 'NOMINAL_MULTIDIMENSIONAL']),
+  modelKey: z.enum(['PROVISIONAL_SCALAR', 'EXPERT_KEY', 'AUTHOR_KEY_SUM', 'RAW_CAPTURE', 'CONSENSUS_KEY', 'CRITERION_KEY', 'NOMINAL_UNIDIMENSIONAL', 'NOMINAL_MULTIDIMENSIONAL']),
   modelVersion: text,
   // Calibration is a content-addressed offline artifact, never executable code.
   parameterSet: z.object({

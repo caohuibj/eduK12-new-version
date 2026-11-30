@@ -150,6 +150,17 @@ export const normalizeSituationalSubmission = (
   }
 
   const requiredKeys = requiredReachableSituationalResponseKeys(definition, trajectory)
+  if (definition.scoring.model?.modelKey === 'RAW_CAPTURE') {
+    const required = new Set(requiredKeys)
+    for (const scene of definition.scenes) for (const channel of scene.channels) {
+      if (channel.responseType !== 'SINGLE_CHOICE') continue
+      const pair = `${scene.sceneKey}:${channel.channelKey}`
+      const answer = byPair.get(pair)
+      if (required.has(pair) && answer && channel.options.some(o => o.optionKey === answer.responseValue && o.nonanswerReason)) {
+        throw new InstrumentFinalSubmitError('SUBMISSION_PAYLOAD_CONFLICT', '采集入口需要明确确认', 409)
+      }
+    }
+  }
   const missing = requiredKeys.filter((pairKey) => !byPair.has(pairKey))
   if (missing.length > 0 && !options.requiredValidated) {
     throw new InstrumentFinalSubmitError(

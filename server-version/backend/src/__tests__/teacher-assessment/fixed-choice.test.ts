@@ -6,7 +6,11 @@ import { factsFromNativeChoices } from '../../modules/teacher-assessment/native-
 import type { FixedChoiceModule } from '../../modules/teacher-assessment/release.manifest'
 import { confidenceFacts } from '../../modules/teacher-assessment/confidence'
 import { compileDynamicCase, projectDynamicCase, scoreDynamicCase } from '../../modules/teacher-assessment/dynamic-case'
-import { runnerSituationRuntimeDefinition } from '../../modules/situational/situation-runtime-definition'
+import { runnerSituationRuntimeDefinition, validateSituationRuntimeDefinition } from '../../modules/situational/situation-runtime-definition'
+
+import { freezeSituationalRuntimeAtAttemptStart } from '../../modules/assessment-runtime/situational-runtime-snapshot'
+import { deriveAuthoritativeSituationalTrajectory, projectReachableSituationDefinitionForScoring } from '../../modules/situational/situation-trajectory'
+import { scoreSituationalModel } from '../../modules/situational/situation-model-resolver'
 
 const source = {
   itemId: 'TEST-1', moduleId: 'TEST-MODULE', type: 'SINGLE_CHOICE', construct: 'demo', stem: 'Synthetic prompt',
@@ -33,6 +37,18 @@ describe('teacher fixed choices', () => {
     expect(definition.scoring.model?.expertKey).toHaveLength(5)
     const delivery = JSON.stringify(runnerSituationRuntimeDefinition(definition))
     expect(delivery).not.toMatch(/expertKey|contribution|private answer explanation/)
+  })
+  it('freezes the bank scoring version and runs its registered native engine', () => {
+    const { definition, runtime } = compileFixedChoiceModule(module)
+    const snapshot = freezeSituationalRuntimeAtAttemptStart({ instrumentKey: module.moduleId, instrumentVersion: module.contentVersion, definition })
+    const invalid = structuredClone(definition)
+    invalid.flow.confirmationOrder = 'SEQUENTIAL'
+    expect(validateSituationRuntimeDefinition(invalid).issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: 'flow.confirmationOrder', severity: 'error' })]))
+    expect(() => freezeSituationalRuntimeAtAttemptStart({ instrumentKey: module.moduleId, instrumentVersion: module.contentVersion, definition: invalid })).toThrow()
+    expect(snapshot.scoringVersion).toBe(module.scoringVersion)
+    expect(snapshot.compiledRuntimeHash).toBe(runtime.compiledRuntimeHash)
+    const projected = projectReachableSituationDefinitionForScoring(definition, deriveAuthoritativeSituationalTrajectory(definition, [entry, answer]))
+    expect(scoreSituationalModel(projected, [answer]).metrics[0]).toMatchObject({ key: item.itemId, value: 1 })
   })
   it('counts an actual acknowledgement separately and rejects a missing or declined one', () => {
     expect(native([entry]).groups[0]).toMatchObject({ assignedCount: 1, validCount: 0, earned: null })

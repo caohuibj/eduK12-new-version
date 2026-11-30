@@ -20,6 +20,9 @@ export function validateSituationalScientificDesign(definition: SituationDefinit
     } else if (scene.channels.length > 3) fail(`flow.${node.nodeKey}`, 'More than three channels requires an explicit measurement bundle')
     for (const channel of scene.channels) {
       const role = policy(channel.channelKey)?.measurementRole ?? 'SCORED'
+      if (definition.scoring.model?.modelKey === 'RAW_CAPTURE' && (role !== 'RAW_ONLY' || channel.scoredConstruct !== undefined)) {
+        fail(`scenes.${scene.sceneKey}.${channel.channelKey}`, 'Capture-only channels must explicitly be RAW_ONLY without a scored construct')
+      }
       if (channel.responseType === 'FREE_TEXT' && (role !== 'RAW_ONLY' || policy(channel.channelKey)?.required !== false)) fail(`scenes.${scene.sceneKey}.${channel.channelKey}`, 'Free text must be optional RAW_ONLY')
       if (channel.responseType === 'SINGLE_CHOICE' && channel.options.some(o => o.nonanswerReason) && role === 'SCORED' && definition.scoring.model?.modelKey !== 'AUTHOR_KEY_SUM') fail(`scenes.${scene.sceneKey}.${channel.channelKey}`, 'Scored nonanswers require AUTHOR_KEY_SUM')
       if (role === 'SCORED' && !channel.scoredConstruct && (!definition.scoring.model || definition.scoring.model.modelKey === 'PROVISIONAL_SCALAR')) fail(`scenes.${scene.sceneKey}.${channel.channelKey}`, 'Scalar SCORED channels require a scoredConstruct')

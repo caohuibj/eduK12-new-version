@@ -51,7 +51,7 @@ export type SituationalQualityStatus = 'interpretable' | 'limited' | 'invalid'
 
 export interface SituationalQuality {
   status: SituationalQualityStatus
-  flags: Array<'missing_responses' | 'metric_not_calculable'>
+  flags: Array<'missing_responses' | 'metric_not_calculable' | 'raw_capture_only'>
 }
 
 export interface SituationalResultV1 {

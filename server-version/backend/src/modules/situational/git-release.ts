@@ -7,7 +7,7 @@ import { validateReferenceSetDefinition } from '../assessment-reference/referenc
 import { gitReleaseManifestFields, gitReleaseSelectionFields, resolveGitReleaseStates } from '../measurement-content/git-release-manifest'
 import { compileEffectiveDisclosure } from '../scale/policy/disclosure'
 import { scaleDataCeilingSchema, scaleReportVisibilitySchema } from '../scale/policy/schema'
-import { situationDefinitionV2Schema } from './situation-branching'
+import { situationalV2ContentShape } from './situation-branching'
 import { situationDefinitionSchema, situationalAssetReferences } from './situation-definition'
 import { evaluateSituationalPublicationGate } from './onboarding/publication-gate'
 import { scientificSchema } from './onboarding/scientific-schema'
@@ -26,7 +26,7 @@ const modelIdentity = runtimeScoring.shape.model.unwrap().pick({ modelKey: true,
 export const sjtGitContentSchema = z.object({
   schemaVersion: z.literal(1),
   identity: sourceIdentitySchema,
-  definition: z.union([situationDefinitionSchema.omit(axes).strict(), situationDefinitionV2Schema.omit(axes).strict()]),
+  definition: z.union([situationDefinitionSchema.omit(axes).strict(), situationalV2ContentShape.omit(axes).strict()]),
   scorer: z.object({ scoringVersion: z.string().min(1).max(120), model: modelIdentity.optional() }).strict(),
   dataCeiling: scaleDataCeilingSchema,
 }).strict()

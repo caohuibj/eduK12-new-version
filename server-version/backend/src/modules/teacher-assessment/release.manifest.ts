@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { compileEvidenceModule, evidenceModuleIds } from './evidence-module'
 import { projectStoryboard } from './storyboard'
 import { compileDynamicCase } from './dynamic-case'
 import { bankEnvelope, parseChoiceItem } from './bank.schema'
@@ -39,6 +40,8 @@ export function loadTeacherBank(root: string, scenario: TeacherScenario) {
   })
   const dynamicCases = bank.items.filter(item => item.type === 'DYNAMIC_THREE_ROUND').map(compileDynamicCase)
   const storyboards = bank.items.filter(item => item.type === 'FRAME_SEQUENCE_OPEN').map(projectStoryboard)
-  return { storyboards, dynamicCases, bankId: bank.bankId, bankHash: release.sha256, studyEnabled: bank.studyEnabled, itemCount: items.size, fixedModules }
+  const evidenceModules = bank.modules.filter(m => evidenceModuleIds.some(id => id === m.moduleId)).map(m =>
+    compileEvidenceModule({ ...m, items: m.itemIds.map(id => items.get(id)) }, release.sha256))
+  return { evidenceModules, storyboards, dynamicCases, bankId: bank.bankId, bankHash: release.sha256, studyEnabled: bank.studyEnabled, itemCount: items.size, fixedModules }
 }
 export type FixedChoiceModule = ReturnType<typeof loadTeacherBank>['fixedModules'][number]
