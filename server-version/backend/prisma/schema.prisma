@@ -4801,6 +4801,8 @@ model MathSupportPeriod {
   endsOn   DateTime @map("ends_on") @db.Date
   school   Organization @relation(fields: [schoolId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
+  episodes MathSupportEpisode[]
+
   @@id([schoolId, id])
   @@map("math_support_periods")
 }
@@ -4815,7 +4817,37 @@ model MathSupportRetentionPolicy {
   active        Boolean @default(true)
   school        Organization @relation(fields: [schoolId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
+  episodes MathSupportEpisode[]
+
   @@id([schoolId, id])
   @@index([schoolId, active])
   @@map("math_support_retention_policies")
+}
+
+model MathSupportEpisode {
+  id                 String @id
+  schoolId           String @map("school_id")
+  subjectStudentId   String @map("subject_student_id")
+  classId            String @map("class_id")
+  periodId           String @map("period_id")
+  retentionPolicyId  String @map("retention_policy_id")
+  responsibleActorId String @map("responsible_actor_id")
+  gradeLabel         String @map("grade_label")
+  band               String
+  form               String
+  formAlgorithm      String @map("form_algorithm")
+  purpose            String
+  kitVersion         String @map("kit_version")
+  status             String @default("DRAFT")
+  revision           Int @default(1)
+  snapshot           Json?
+  snapshotHash       String? @map("snapshot_hash")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  period             MathSupportPeriod @relation(fields: [schoolId, periodId], references: [schoolId, id], onDelete: Restrict, onUpdate: Cascade)
+  retentionPolicy    MathSupportRetentionPolicy @relation(fields: [schoolId, retentionPolicyId], references: [schoolId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([schoolId, classId, status])
+  @@index([subjectStudentId, status])
+  @@map("math_support_episodes")
 }
