@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient, type Prisma } from '@prisma/client'
 import express from 'express'
 import type { Server } from 'node:http'
 import { createHash, randomUUID } from 'node:crypto'
@@ -286,7 +286,7 @@ suite('School language review from immutable at-rest PostgreSQL FINAL', () => {
                 AND subject_user_id=${student} AND status='STARTED' FOR SHARE
             `
             if (!active) throw new RelationalAssessmentError('STALE_ATTEMPT', '当前分配不可用')
-            await assertCognitiveAbilityEducationGuardianCurrent(tx, { plan, subjectId: student, consentId, schoolScope })
+            await assertCognitiveAbilityEducationGuardianCurrent(tx as Prisma.TransactionClient, { plan, subjectId: student, consentId, schoolScope })
           },
         }
       },
