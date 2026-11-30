@@ -8,6 +8,8 @@ import {deferredPage} from '../components/page-loading/deferredPage'
 import type {CampusExecutionRef} from './SchoolCompositeRunner'
 import {createEducationAssessmentFeedback} from '../components/education-tools/educationAssessmentFeedbackAdapter'
 
+import SchoolWorkReviews from './SchoolWorkReviews'
+
 const SchoolCompositeRunner=deferredPage(async()=>({default:(await import('./SchoolCompositeRunner')).SchoolCompositeRunner}),{
  label:'返回任务列表',run:props=>props.onExit(),
 })
@@ -110,6 +112,7 @@ function TeacherTasksSession({api,organizationId,compact=false}:Props) {
     </div>}
     {inbox?.truncated&&!hasMore&&<p>任务数量较多，仅展示最近的部分任务；请联系学校管理员核查分配。</p>}
     </details>
+    {!compact&&!active&&!feedback&&<SchoolWorkReviews api={api} organizationId={organizationId}/>}
     {feedback&&renderFeedback({executionId:feedback.executionId,title:feedback.runTitle,mode:'COMPOSITION',onClose:()=>setFeedback(null)})}
     {active&&<SchoolCompositeRunner key={active.execution.executionId} api={api} execution={active.execution} observer={compact||active.task.feedbackMode==='COMPOSITION'} observerRole="teacher"
       observerTaskTitle={active.task.runTitle}
