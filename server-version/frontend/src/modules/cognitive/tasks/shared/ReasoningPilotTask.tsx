@@ -152,7 +152,7 @@ export function ReasoningPilotTask({ task, initialRevision, advance, onLocked }:
       if (result.status === 'LOCKED') {
         setView(null)
         await onLocked()
-      } else if (result.view?.phase === 'reasoningItem' || result.view?.phase === 'reasoningControl') setView(result.view)
+      } else if (result.view && 'phase' in result.view && (result.view.phase === 'reasoningItem' || result.view.phase === 'reasoningControl')) setView(result.view)
       else throw new Error('缺少推理任务步骤')
     } catch {
       setView(null)

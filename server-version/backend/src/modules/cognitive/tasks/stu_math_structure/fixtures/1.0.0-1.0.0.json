@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "stu_math_structure",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic stop without formal responses. Counts and rule accuracy are tested against the original bank separately.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "task": "G05",
+          "band": "G46",
+          "form": "A",
+          "digest": "c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          },
+          "mode": "standard"
+        },
+        "randomSeed": "s4-synthetic",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "STUDENT_DEVELOPMENT_WORK_V1",
+              "task": "G05",
+              "state": {
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 0,
+                "planHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "endReason": "STOPPED",
+                "records": [],
+                "visibleAt": null,
+                "formalAt": null,
+                "pausedAt": null,
+                "pausedMs": 0
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "submittedN": null,
+          "presentedN": null,
+          "plannedN": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true,
+          "pendingReview": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "task": "G05",
+          "band": "G46",
+          "form": "A",
+          "digest": "c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          },
+          "mode": "standard"
+        },
+        "randomSeed": "s4-synthetic",
+        "trials": []
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "submittedN": null,
+          "presentedN": null,
+          "plannedN": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true,
+          "pendingReview": false
+        }
+      }
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "task": "G05",
+          "band": "G46",
+          "form": "A",
+          "digest": "c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          },
+          "mode": "standard"
+        },
+        "randomSeed": "s4-synthetic",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "STUDENT_DEVELOPMENT_WORK_V1",
+              "task": "G05",
+              "state": {
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 0,
+                "planHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "endReason": "STOPPED",
+                "records": [],
+                "visibleAt": null,
+                "formalAt": null,
+                "pausedAt": null,
+                "pausedMs": 0
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "submittedN": null,
+          "presentedN": null,
+          "plannedN": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true,
+          "pendingReview": false
+        }
+      }
+    }
+  ]
+}
