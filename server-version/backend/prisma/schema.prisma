@@ -3256,6 +3256,8 @@ model TeacherAttempt {
   state           String @default("CREATED")
   reportState     String @default("NOT_READY") @map("report_state")
   moduleOrder     String[] @map("module_order")
+  practiceState   Json? @map("practice_state")
+  navigation      Json?
   windowSnapshot  Json @map("window_snapshot")
   startedAt       DateTime @map("started_at") @db.Timestamptz(6)
   submittedAt     DateTime? @map("submitted_at") @db.Timestamptz(6)

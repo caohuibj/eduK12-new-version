@@ -93,6 +93,14 @@ C 的 T0 可依据计划开始时间开放，并明确保留计划锚点。T1 �
 
 `GET /api/teacher-assessments/v1/attempts/{attemptId}` 向本人返回模块状态，向具有项目管理权限的 Survey 负责人仅返回完成元数据。迁移 `20261130142000_teacher_attempt_start` 新增父作答、累计启动序号及提前授权。下一阶段将练习确认、原生草稿和 FINAL 回执接入这些记录。
 
+## PR2 练习、说明页与导航
+
+`GET /api/teacher-assessments/v1/attempts/{attemptId}/modules/{moduleId}/delivery` 给已同意且获分配的参与者投放当前页。服务端核对冻结的题库标识、题库哈希和原生模块哈希、父作答 epoch、模块顺序和已确认的练习记录。练习选项、自由文本输入、分镜、信心、教学说明及固定反馈共用开发包的 `SafeItem` 格式。当前实现覆盖正式模块入口前的练习和说明页。
+
+参与者确认当前页时，调用同一路径前缀下的 `POST .../modules/{moduleId}/practice`，提交 `action=CONFIRM_PAGE`、服务器给出的 `pageId` 和 `revision`。正式开始前可通过 `REPEAT_PRACTICE` 重做。该辅助操作只保存必要的练习确认记录；练习的选择、自由文本、对错和正式答卷分别处理。结尾的模块说明页需经独立的原生开始操作确认。
+
+`PATCH .../attempts/{attemptId}/checkpoint` 按冻结合同保存当前模块、页标识和原生草稿版本。在练习或说明阶段草稿版本为 0。保存本页后再次打开仍显示同一页，响应丢失可用同一请求键重试。并发使用旧版本返回冲突。迁移 `20261130151000_teacher_practice_progress` 将进度保存在父作答上，删除本研究的入组会同时清理这些记录。
+
 ## PR2 本人撤回
 
 `POST /api/teacher-assessments/v1/enrollments/{enrollmentId}/withdraw` 需要本人的 Survey 项目参与者凭据、CSRF、幂等键及预期版本。Survey 工作区可用时，即使采集关闭、研究结束或参与者的入场资格已撤销，仍可用相符的现行凭据撤回。更换凭据后须使用新凭据。

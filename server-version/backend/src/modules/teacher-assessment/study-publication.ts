@@ -43,6 +43,13 @@ export type TeacherPublicationAuthority = z.infer<typeof authoritySchema>
 type Issue = { code: string; path: string; message: string }
 type RuntimeIdentity = { instrumentKey: string; instrumentVersion: string; definitionHash: string; compiledRuntimeHash: string }
 
+export function compiledTeacherModules(bank:ReturnType<typeof loadTeacherBank>) {
+  const modules = [...bank.fixedModules.map(m => ({moduleId:m.moduleId,...compileFixedChoiceModule(m)})),...bank.evidenceModules]
+  if (bank.newTeacherLearning) modules.push(bank.newTeacherLearning)
+  if (bank.dynamicModule) modules.push(bank.dynamicModule)
+  return modules
+}
+
 export function loadPublicationCatalog(root: string, scenario: TeacherScenario) {
   const bank = loadTeacherBank(root,scenario)
   const policy = presets.parse(JSON.parse(pinnedTeacherText(root,'seeds/runtime_contract.json',runtimeDigest)))
@@ -51,8 +58,7 @@ export function loadPublicationCatalog(root: string, scenario: TeacherScenario) 
   const preset = policy.publicationPresets[scenario]
   const required = 'bankForms' in preset ? [...preset.bankForms,...preset.requiredActivityModules] : preset.requiredModules
   const runtimes: Record<string, RuntimeIdentity> = {}
-  const compiled = [...bank.fixedModules.map(m => ({ moduleId: m.moduleId, ...compileFixedChoiceModule(m) })), ...bank.evidenceModules]
-  for (const m of [...compiled, bank.newTeacherLearning, bank.dynamicModule]) if (m) {
+  for (const m of compiledTeacherModules(bank)) {
     runtimes[m.moduleId] = { instrumentKey: m.runtime.instrumentKey, instrumentVersion: m.runtime.instrumentVersion, definitionHash: m.runtime.sourceDefinitionHash,
       compiledRuntimeHash: m.runtime.compiledRuntimeHash }
   }

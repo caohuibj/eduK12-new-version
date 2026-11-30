@@ -58,7 +58,7 @@ async function createAttempt(tx:Prisma.TransactionClient,access:Access,wave:Wave
   return row
 }
 
-async function allowResume(tx:Prisma.TransactionClient,access:Access,attempt:TeacherAttempt) {
+export async function allowTeacherResume(tx:Prisma.TransactionClient,access:Access,attempt:TeacherAttempt) {
   if (attempt.manifestId!==access.manifest.id) return conflict('MANIFEST_CONFLICT','作答与原发布清单不一致')
   if (attempt.state==='INVALIDATED') return conflict('ATTEMPT_INVALIDATED','本次作答已被技术作废，请联系研究负责人')
   if (access.study.status==='CLOSED' && !attempt.submittedAt) {
@@ -83,7 +83,7 @@ export async function startTeacherAttempt(db:PrismaClient,request:ActorProof & {
     if (previous && (!attempt || z.object({data:z.object({attemptId:z.uuid()})}).parse(previous.result).data.attemptId!==attempt.id))
       return conflict('ATTEMPT_UNAVAILABLE','原作答记录不可用，请联系研究负责人')
     if (attempt) {
-      await allowResume(tx,access,attempt)
+      await allowTeacherResume(tx,access,attempt)
       if (!previous && attempt.state==='PAUSED') attempt=await tx.teacherAttempt.update({where:{id:attempt.id,revision:attempt.revision,state:'PAUSED'},
         data:{state:'IN_PROGRESS',revision:{increment:1}}})
     } else attempt=await createAttempt(tx,access,input.wave)

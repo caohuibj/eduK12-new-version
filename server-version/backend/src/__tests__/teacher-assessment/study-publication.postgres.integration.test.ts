@@ -9,12 +9,19 @@ import { createWave } from '../../modules/survey/waves.service'
 import { prepareWave, openWave } from '../../modules/survey/waves.publish'
 import { createLinkedResearchIdentity, hashResearchCredential } from '../../modules/survey/identity.service'
 import { generateToken } from '../../utils/jwt'
+import { compilePractice } from '../../modules/teacher-assessment/practice'
+import { loadPracticeCatalog, type PracticeCatalog } from '../../modules/teacher-assessment/practice-delivery'
+import { loadPublicationCatalog, type PublicationCatalog } from '../../modules/teacher-assessment/study-publication'
+import { practiceSeeds, localPractice } from './practice-fixture'
 import { catalog, cohortCatalog, cohortDraft, schedule, draft, digest } from './publication-fixture'
 
 const url = process.env.TEACHER_STUDY_TEST_DATABASE_URL
 describe.skipIf(!url)('teacher study publication through Survey HTTP and PostgreSQL',() => {
   let server: Server, origin: string, ownerId: string, projectId: string, organizationId: string, cookie: string
   const csrf = randomUUID()
+  const fakePractice:PracticeCatalog={bankId:catalog.bankId,bankHash:digest,scenario:'A',practice:compilePractice('A',practiceSeeds,localPractice,digest),
+    slots:new Map([['test-core',{...catalog.runtimes['test-core'],interactions:['SINGLE_CHOICE']}]])}
+  let release:{publication:PublicationCatalog;delivery:PracticeCatalog}|undefined
   beforeAll(async() => {
     if (url !== process.env.DATABASE_URL) throw new Error('Explicit teacher integration database must match the application database')
     vi.stubEnv('SURVEY_WORKSPACE_ENABLED','true')
@@ -38,7 +45,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     app.use(teacherApiPath,teacherRequest)
     app.use(express.json({limit:'2mb'}))
     app.use('/api',csrfProtection)
-    app.use(teacherApiPath,teacherStudyRoutes(scenario => scenario === 'C' ? cohortCatalog : catalog))
+    app.use(teacherApiPath,teacherStudyRoutes(scenario => release?.publication ?? (scenario === 'C' ? cohortCatalog : catalog),()=>release?.delivery??fakePractice))
     server = createServer(app)
     await new Promise<void>(resolve => server.listen(0,'127.0.0.1',resolve))
     origin = 'http://127.0.0.1:'+(server.address() as {port:number}).port+teacherApiPath
@@ -48,8 +55,8 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     await db.$disconnect()
     vi.unstubAllEnvs()
   })
-  async function post(path:string,body:unknown,key:string=randomUUID(),headers:Record<string,string>={}) {
-    const result = await fetch(origin+path,{method:'POST',headers:{'Content-Type':'application/json',Cookie:cookie,
+  async function post(path:string,body:unknown,key:string=randomUUID(),headers:Record<string,string>={},method='POST') {
+    const result = await fetch(origin+path,{method,headers:{'Content-Type':'application/json',Cookie:cookie,
       'X-CSRF-Token':csrf,'Idempotency-Key':key,'X-Survey-Project-Id':projectId,...headers},body:JSON.stringify(body)})
     return {status:result.status,...await result.json()}
   }
@@ -431,6 +438,91 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     await db.teacherStudy.update({where:{id:studyId},data:{status:'CLOSED'}})
     expect((await post(later,follow,randomUUID(),past.headers)).error.code).toBe('RESUME_WINDOW_CLOSED')
   })
+  it('confirms one practice page at a time and persists navigation without starting a native attempt',async()=>{
+    const {path,studyId}=await activeTeacherStudy()
+    const owner=await enrollVisit(path), other=await enrollVisit(path)
+    const started=await post('/enrollments/'+owner.id+'/attempts',{wave:'SINGLE',resume:true},randomUUID(),owner.headers)
+    const id=started.data.attemptId, base='/attempts/'+id, slot=base+'/modules/test-core'
+    const get=async(part:string,headers=owner.headers)=>{
+      const response=await fetch(origin+part,{headers})
+      return {status:response.status,...await response.json()}
+    }
+    expect((await get(slot+'/delivery',other.headers)).status).toBe(403)
+    expect((await fetch(origin+slot+'/delivery',{headers:{Cookie:cookie}})).status).toBe(403)
+    expect((await get(base+'/modules/test-human/delivery')).status).toBe(403)
+    const opening=await get(slot+'/delivery')
+    expect(opening.status).toBe(200)
+    const prompt=opening.data.items[0]
+    expect(prompt).toMatchObject({type:'PRACTICE_CHOICE',currentStage:'local0',unlockedTeachingText:''})
+    expect(prompt.options[0]).toEqual({optionId:'a',text:'a'})
+    expect(JSON.stringify(opening)).not.toContain('fixed')
+    const navigation={revision:1,currentModuleId:'test-core',currentNodeKey:prompt.itemId,nativeDraftRevision:0}
+    const checkpoint=(payload:unknown,key=randomUUID(),headers=owner.headers)=>post(base+'/checkpoint',payload,key,headers,'PATCH')
+    expect((await checkpoint({...navigation,nativeDraftRevision:1})).error.code).toBe('NATIVE_DRAFT_CONFLICT')
+    expect((await checkpoint({...navigation,currentNodeKey:'future'})).error.code).toBe('STAGE_LOCKED')
+    const checkKey=randomUUID()
+    const saved=await checkpoint(navigation,checkKey)
+    expect(saved).toMatchObject({status:200,revision:2,data:{revision:2,savedAt:expect.any(String)}})
+    expect((await checkpoint(navigation,checkKey)).data).toEqual(saved.data)
+    expect((await get(slot+'/delivery')).data.items).toEqual(opening.data.items)
+    const approve=(pageId:string,revision:number,key=randomUUID())=>post(slot+'/practice',{action:'CONFIRM_PAGE',pageId,revision},key,owner.headers)
+    expect((await approve(prompt.itemId,1)).error.code).toBe('REVISION_CONFLICT')
+    expect((await approve(prompt.itemId,2,checkKey)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+    const key=randomUUID()
+    const [a,b]=await Promise.all([approve(prompt.itemId,2,key),approve(prompt.itemId,2,key)])
+    expect(a.data).toEqual(b.data)
+    expect(a.revision).toBe(3)
+    expect((await get(slot+'/delivery')).data.items[0]).toMatchObject({type:'PRACTICE_CONFIDENCE',confidenceOptions:[25,50,75,95]})
+    expect((await approve(prompt.itemId,3)).error.code).toBe('STAGE_LOCKED')
+    let detail=await get(slot+'/delivery')
+    const seen:string[]=[]
+    for (let n=0;n<8 && detail.data.items[0].type!=='MODULE_INSTRUCTION';n++) {
+      const item=detail.data.items[0]
+      seen.push(item.currentStage+'/'+item.type)
+      expect((await approve(item.itemId,detail.revision)).status).toBe(200)
+      detail=await get(slot+'/delivery')
+    }
+    expect(seen).toEqual(['local0/PRACTICE_CONFIDENCE','local0/PRACTICE_FEEDBACK','local1/PRACTICE_CHOICE','local1/PRACTICE_FEEDBACK'])
+    expect(detail.data.items[0]).toMatchObject({type:'MODULE_INSTRUCTION',itemId:'test-core-ENTRY'})
+    expect((await approve('test-core-ENTRY',detail.revision)).error.code).toBe('STAGE_LOCKED')
+    const repeat=await post(slot+'/practice',{action:'REPEAT_PRACTICE',pageId:'test-core-ENTRY',revision:detail.revision},randomUUID(),owner.headers)
+    expect(repeat.status).toBe(200)
+    expect((await get(slot+'/delivery')).data.items).toEqual(opening.data.items)
+    const row=await db.teacherAttempt.findUniqueOrThrow({where:{id}})
+    expect(row.state).toBe('CREATED')
+    expect(row.navigation).toBeNull()
+    expect(row.practiceState).toMatchObject({confirmed:[],completed:[]})
+    await post('/enrollments/'+owner.id+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),owner.headers)
+    expect((await approve(prompt.itemId,2,key)).error.code).toBe('WITHDRAWN')
+    expect((await get(slot+'/delivery')).error.code).toBe('WITHDRAWN')
+    await post('/enrollments/'+owner.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),owner.headers)
+    expect(await db.teacherAttempt.count({where:{id}})).toBe(0)
+    expect(await db.teacherStudyCommand.count({where:{studyId,actorId:'survey-participant:'+owner.person.id}})).toBe(0)
+  })
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('serves the pinned A/B/C practice via real Survey credentials without disclosing other modules',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      for (const scenario of ['A','B','C'] as const) {
+        release={publication:loadPublicationCatalog(root,scenario),delivery:loadPracticeCatalog(root,scenario)}
+        if (scenario==='C') {
+          const now=Date.now(), end=new Date(now-3600000).toISOString(), start=new Date(now-86400000).toISOString()
+          await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[{...schedule,actualStart:start,actualEnd:end}]}})
+        }
+        const {path}=await activeTeacherStudy({...draft,scenario,selectedModules:[...release.publication.required]})
+        const actor=await enrollVisit(path,scenario==='C'?'east':null)
+        const started=await post('/enrollments/'+actor.id+'/attempts',{wave:scenario==='C'?'T1':'SINGLE',resume:true},randomUUID(),actor.headers)
+        expect(started.status).toBe(200)
+        const url=origin+'/attempts/'+started.data.attemptId+'/modules/'
+        const [first,second]=started.data.modules
+        const response=await fetch(url+first.moduleId+'/delivery',{headers:actor.headers})
+        const data=await response.json()
+        expect(response.status).toBe(200)
+        expect(data.data.items).toHaveLength(1)
+        expect(data.data.items[0]).toMatchObject({type:'PRACTICE_CHOICE',moduleId:first.moduleId,unlockedTeachingText:''})
+        expect((await fetch(url+second.moduleId+'/delivery',{headers:actor.headers})).status).toBe(409)
+      }
+    } finally {release=undefined}
+  },60000)
   it('rolls activation back when its project scope expires while waiting for approval',async() => {
     const created = await post('/studies',draft)
     const id = created.data.studyId, path='/studies/'+id

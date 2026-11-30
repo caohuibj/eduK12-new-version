@@ -5,7 +5,9 @@ import { prisma } from '../../config/database'
 import { authenticateSurvey } from '../../middleware/auth'
 import { publicSurveyFeatureGuard } from '../survey/public-feature-guard'
 import { surveyOriginGuard } from '../survey/originGuard'
-import { loadPublicationCatalog, type PublicationCatalog } from './study-publication'
+import { loadPracticeCatalog } from './practice-delivery'
+import { readTeacherDelivery, saveTeacherNavigation } from './attempt-delivery'
+import { loadPublicationCatalog } from './study-publication'
 import { readTeacherAttemptStatus } from './attempt-status'
 import { startTeacherAttempt } from './attempt-start'
 import { withdrawTeacherParticipant } from './withdrawal'
@@ -36,19 +38,23 @@ export const teacherRequest: RequestHandler = (req,res,next) => {
   })
 }
 
-const cached = new Map<string,PublicationCatalog>()
-function catalogFor(scenario: 'A'|'B'|'C') {
-  const root = process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT
-  if (!root) throw new StudyCommandError(503,'CONTENT_UNAVAILABLE','尚未安装冻结的私有开发包')
-  const key = root + ':' + scenario
-  let catalog = cached.get(key)
-  if (!catalog) {
-    try { catalog = loadPublicationCatalog(root,scenario) }
-    catch { throw new StudyCommandError(503,'CONTENT_UNAVAILABLE','冻结内容校验失败') }
-    cached.set(key,catalog)
+function cachedCatalog<T extends object>(loader:(root:string,scenario:'A'|'B'|'C')=>T) {
+  const cached=new Map<string,T>()
+  return (scenario:'A'|'B'|'C')=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT
+    if (!root) throw new StudyCommandError(503,'CONTENT_UNAVAILABLE','尚未安装冻结的私有开发包')
+    const key=root+':'+scenario
+    const previous=cached.get(key)
+    if (previous) return previous
+    try {
+      const catalog=loader(root,scenario)
+      cached.set(key,catalog)
+      return catalog
+    } catch { throw new StudyCommandError(503,'CONTENT_UNAVAILABLE','冻结内容校验失败') }
   }
-  return catalog
 }
+const catalogFor=cachedCatalog(loadPublicationCatalog)
+const practiceFor=cachedCatalog(loadPracticeCatalog)
 
 function commandError(error: unknown, res: Response, next: NextFunction) {
   if (error instanceof z.ZodError) { res.status(422).json({message:'请求字段不合法'}); return }
@@ -73,7 +79,7 @@ function ifMatch(match:string|undefined) {
   return match === undefined ? undefined : z.string().regex(/^(?:[1-9]\d*|"[1-9]\d*")$/).transform(value => Number(value.replace(/"/g,''))).parse(match)
 }
 
-export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor) {
+export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deliveryProvider:typeof practiceFor=practiceFor) {
   const teacherStudyRouter = Router()
   teacherStudyRouter.use(surveyOriginGuard)
   teacherStudyRouter.post('/studies/:studyId/enroll',publicSurveyFeatureGuard,async(req,res,next) => {
@@ -97,6 +103,23 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor) {
       res.json({...result,requestId:res.locals.teacherRequestId})
     } catch(error) { commandError(error,res,next) }
   })
+  teacherStudyRouter.get('/attempts/:attemptId/modules/:moduleId/delivery',publicSurveyFeatureGuard,async(req,res,next)=>{
+    try {
+      const result=await readTeacherDelivery(prisma,{attemptId:z.uuid().parse(req.params.attemptId).toLowerCase(),
+        moduleId:z.string().min(1).max(128).parse(req.params.moduleId),...participantIdentity(req)},deliveryProvider)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) { commandError(error,res,next) }
+  })
+  const navigation=(operation:'practice'|'checkpoint'):RequestHandler=>async(req,res,next)=>{
+    try {
+      const result=await saveTeacherNavigation(prisma,{attemptId:z.uuid().parse(req.params.attemptId).toLowerCase(),
+        moduleId:operation==='practice'?z.string().min(1).max(128).parse(req.params.moduleId):undefined,
+        matchRevision:ifMatch(req.get('If-Match')),...participantProof(req)},operation,req.body,deliveryProvider)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) { commandError(error,res,next) }
+  }
+  teacherStudyRouter.patch('/attempts/:attemptId/checkpoint',publicSurveyFeatureGuard,navigation('checkpoint'))
+  teacherStudyRouter.post('/attempts/:attemptId/modules/:moduleId/practice',publicSurveyFeatureGuard,navigation('practice'))
   // Withdrawal stays available when collection, the study or the participant's admission is closed.
   teacherStudyRouter.post('/enrollments/:enrollmentId/withdraw',async(req,res,next) => {
     try {
