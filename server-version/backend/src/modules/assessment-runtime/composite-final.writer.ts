@@ -68,6 +68,7 @@ import { InstrumentFinalSubmitError } from '../../services/instrumentFinalSubmit
 import type { StoredRelease } from '../measurement-content/repository'
 import type { TrainingFinalReceipt } from '../composite/training-content-final'
 import type { TrainingReferenceBinding } from '../composite/training-reference-binding'
+import { numericalMathSupportScaleAnswers } from '../math-learning-support/scale-responses'
 import { normalizeTrainingScaleTiming } from './training-scale-timing'
 
 const hashSchema = z.string().regex(HEX64_RE)
@@ -827,13 +828,18 @@ async function computeCompositeWholeFinal(
         ...(a.answeredAt !== undefined ? { answeredAt: a.answeredAt } : {}),
         ...(a.changeCount !== undefined ? { changeCount: a.changeCount } : {}),
       }))
+      let scoreAnswers = answers
+      if (slot.mathSupportScale) {
+        try { scoreAnswers = numericalMathSupportScaleAnswers(slot.mathSupportScale, answers) }
+        catch { throw new InstrumentFinalSubmitError('SUBMISSION_PAYLOAD_CONFLICT', '请核对本量表的选项和未回答原因', 400) }
+      }
       const result = buildScaleResult({
         scaleId: slot.scaleId,
         instrumentKey: slot.instrumentKey,
         name: slot.name,
         instrumentVersion: slot.instrumentVersion,
         definition: slot.definition,
-        answers,
+        answers: scoreAnswers,
         referenceSets: slot.referenceSets,
         ...(hasContext ? { participantContext: contextFields as ReferenceContext } : {}),
         participantContextHash: contextHash,

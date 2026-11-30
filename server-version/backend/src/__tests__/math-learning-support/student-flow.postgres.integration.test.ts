@@ -5,6 +5,9 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { prisma } from '../../config/database'
 import { mathSupportSchoolRouter } from '../../modules/math-learning-support/school.routes'
 import { getMathSupportExposure, listMathSupportProfiles, mathSupportManifestHash } from '../../modules/math-learning-support/catalog'
+import { decodeCompositeFinalFacts, decodeCompositeFinalRaw } from '../../modules/assessment-runtime/composite-final.codec'
+import { getMathSupportScaleDraft } from '../../modules/math-learning-support/scale-materials'
+import { mathSupportMissingResponseValue } from '../../modules/math-learning-support/scale-responses'
 import { loadMathCoreBank } from '../../modules/math-learning-support/core-materials'
 import { generateToken } from '../../utils/jwt'
 import { SCHOOL_AUTH_COOKIE_NAME } from '../../utils/authCookies'
@@ -195,4 +198,75 @@ suite('School math support assignment through student report in PostgreSQL', () 
     await prisma.parentStudentRelationship.update({ where: { id: relationshipId }, data: { status: 'REVOKED', revokedAt: new Date() } })
     expect(await request(pupil, reportPath)).toMatchObject({ code: 404 })
   }, 45_000)
+
+  it('carries a P1 refusal into the native FINAL without counting it as a zero or a valid response', async () => {
+    const primary = { id: randomUUID(), role: UserRole.STUDENT }
+    const grade = randomUUID(), room = randomUUID()
+    await prisma.user.create({ data: { id: primary.id, username: name(primary.id), role: primary.role,
+      accountDomain: 'SCHOOL', passwordHash: 'synthetic', mustChangePassword: false, tokenVersion: 0 } })
+    await prisma.$executeRaw`
+      INSERT INTO organization_units (id, organization_id, unit_kind, name, parent_unit_id)
+      VALUES (${grade}, ${schoolId}, 'GRADE', '小学一年级', NULL), (${room}, ${schoolId}, 'CLASS', '合成一年级', ${grade})
+    `
+    await prisma.$executeRaw`
+      INSERT INTO organization_staff_class_assignments (id, organization_id, membership_id, class_unit_id, staff_role)
+      VALUES (${randomUUID()}, ${schoolId}, ${membershipId}, ${room}, 'HOMEROOM')
+    `
+    await prisma.campusClassAdmission.create({ data: { organizationId: schoolId, classUnitId: room, status: 'APPROVED' } })
+    const eligibility = await prisma.campusStudentEligibility.create({ data: {
+      id: randomUUID(), organizationId: schoolId, classUnitId: room, studentNoDigest: randomUUID(), rosterVersion: 1, claimedUserId: primary.id,
+    } })
+    await prisma.campusStudentEnrollment.create({ data: {
+      userId: primary.id, organizationId: schoolId, classUnitId: room, status: 'APPROVED', rosterVersion: 1, eligibilityId: eligibility.id,
+    } })
+    await prisma.parentStudentRelationship.create({ data: {
+      id: randomUUID(), parentUserId: parent.id, studentUserId: primary.id, status: 'ACTIVE', approvedAt: new Date(), approvedByUserId: teacher.id,
+    } })
+    vi.stubEnv('MATH_SUPPORT_SCHOOL_PILOT_GRANTS', JSON.stringify([{
+      schoolId, manifestHash: mathSupportManifestHash, bands: ['P1'], expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+    }]))
+    const episode = expectOk(await request(teacher, '/episodes', {
+      subjectStudentId: primary.id, classId: room, periodId, band: 'P1', purpose: 'COMPREHENSIVE',
+      responsibleActorId: teacher.id, retentionPolicyId,
+    }), 201)
+    const episodePath = '/episodes/' + episode.id
+    const profile = listMathSupportProfiles().find(row => row.band === 'P1' && row.form === episode.form)!
+    const frozen = expectOk(await request(teacher, episodePath + '/compile', {
+      protocolKey: profile.protocolKey, form: profile.form, knowledgeStates: {},
+      accommodations: { neutralReadAloud: false, inputMode: 'SELF' },
+    }, 'POST', { 'If-Match': '1' }))
+    const { assignmentIds: [assignmentId] } = expectOk(await request(teacher, episodePath + '/assign',
+      { snapshotHash: frozen.snapshotHash }, 'POST', { 'If-Match': '2' }))
+    const rolePath = '/roles/' + assignmentId
+    const guardian = expectOk(await request(parent, episodePath + '/guardian-notice'))
+    expectOk(await request(parent, episodePath + '/guardian-consent', { disclosureHash: guardian.disclosureHash, accepted: true }))
+    const role = expectOk(await request(primary, rolePath))
+    expectOk(await request(primary, rolePath + '/consent', { disclosureHash: role.notice.disclosureHash, accepted: true }))
+    const started = expectOk(await request(primary, rolePath + '/start', {}))
+    const runtime = '/composite-attempts/' + started.attemptId + '/v2'
+    const page = expectOk(await request(primary, runtime + '/whole'))
+    const template = expectOk(await request(primary, runtime + '/whole/template/' + page.templateHash))
+    const key = 'math_student_experience_p1_zh_cn'
+    const slot = template.units.find((row: any) => row.slotKey === key)
+    const draft = getMathSupportScaleDraft(key, 'P1')
+    const items = draft.dimensions[0].items
+    const refused = mathSupportMissingResponseValue('prefer_not_answer')
+    const publicItem = slot.definition.items.find((row: any) => row.itemCode === items[2])
+    expect(publicItem.options).toContainEqual({ value: refused, label: '暂时不想回答' })
+    const submit = { attemptEpoch: started.attemptEpoch, submissionId: randomUUID(), publicationHash: page.publicationHash,
+      slotSetHash: page.slotSetHash, units: { [key]: { unitType: 'SCALE', definitionHash: slot.definitionHash, answers: [
+        { itemCode: items[0], responseValue: '0' }, { itemCode: items[1], responseValue: 2 }, { itemCode: items[2], responseValue: refused },
+      ] } } }
+    expectOk(await request(primary, runtime + '/whole/submit', submit))
+    const final = await prisma.compositeAttemptFinal.findUniqueOrThrow({ where: { attemptId_attemptEpoch: {
+      attemptId: started.attemptId, attemptEpoch: started.attemptEpoch,
+    } } })
+    expect(decodeCompositeFinalRaw(final.rawCipher, final.rawHash).units[key]).toMatchObject({ values: ['0', 2, refused] })
+    expect(decodeCompositeFinalFacts(final.factsCipher, final.factsHash).units[key]).toMatchObject({ quality: { status: 'limited' } })
+    const report = expectOk(await request(primary, episodePath + '/report?audience=STUDENT')).report
+    expect(report.cards.find((card: any) => card.type === 'self' && card.text.startsWith('数学兴趣'))).toMatchObject({
+      metric: { value: null, validN: 2, plannedN: 3, quality: 'unavailable' },
+    })
+  }, 30_000)
+
 })

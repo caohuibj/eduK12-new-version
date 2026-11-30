@@ -202,15 +202,23 @@ export const scaleDefinitionSchema = z.object({
 export type ScaleDefinitionV2 = z.infer<typeof scaleDefinitionSchema>
 
 export const INDEPENDENT_DIMENSION_MEAN_VERSION = 'student-development-mean-v1'
+export const MATH_SUPPORT_DIMENSION_MEAN_VERSION = 'math-support-available-mean-v1'
+
+const independentDimensionVersion = (scoringVersion: string) =>
+  scoringVersion === INDEPENDENT_DIMENSION_MEAN_VERSION || scoringVersion === MATH_SUPPORT_DIMENSION_MEAN_VERSION
 
 export const usesIndependentAvailableMeans = (definition: ScaleDefinitionV2): boolean =>
-  definition.scoring.scoringVersion === INDEPENDENT_DIMENSION_MEAN_VERSION
+  independentDimensionVersion(definition.scoring.scoringVersion)
   && definition.scoring.scores.length > 0 && definition.scoring.scores.every(score =>
     score.type === 'dimension' && !score.canonical
     && (score.missingPolicy ?? definition.scoring.defaultMissingPolicy).type === 'mean_of_available_if_min_answered',
   )
 
-export function scaleQualityForScores(scoringVersion: string, scores: readonly { canonical: boolean; status: string }[]) {
+export function scaleQualityForScores(scoringVersion: string, scores: readonly { canonical: boolean; status: string; answeredItems?: readonly string[] }[]) {
+  if (scoringVersion === MATH_SUPPORT_DIMENSION_MEAN_VERSION) {
+    if (scores.every(score => !score.answeredItems?.length)) return 'invalid'
+    return scores.some(score => score.status !== 'calculated') ? 'limited' : 'interpretable'
+  }
   if (scoringVersion === INDEPENDENT_DIMENSION_MEAN_VERSION) {
     if (scores.every(score => score.status === 'not_calculable')) return 'invalid'
     return scores.some(score => score.status !== 'calculated') ? 'limited' : 'interpretable'
@@ -427,7 +435,7 @@ const validateDefinition = (
   definition.scoring.scores.forEach((score) => visit(score.key, new Set<string>(), visited))
 
   const canonicalScores = definition.scoring.scores.filter((score) => score.canonical)
-  if (definition.scoring.scoringVersion === INDEPENDENT_DIMENSION_MEAN_VERSION && !usesIndependentAvailableMeans(definition)) {
+  if (independentDimensionVersion(definition.scoring.scoringVersion) && !usesIndependentAvailableMeans(definition)) {
     issues.push({ path: 'scoring.scoringVersion', message: '该计分版本仅用于独立维度的有效作答均值', severity: 'error' })
   }
   if (!allowIncomplete && canonicalScores.length === 0 && !usesIndependentAvailableMeans(definition)) issues.push({ path: 'scoring.scores', message: '至少需要一个 canonical score', severity: 'error' })

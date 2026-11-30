@@ -2,10 +2,11 @@ import { z } from 'zod'
 import { canonicalHash, retainImmutableCanonicalValue } from '../assessment-runtime/canonical'
 import { compileScaleRuntime } from '../assessment-runtime/compiler'
 import {
-  hashScaleDefinition, INDEPENDENT_DIMENSION_MEAN_VERSION, validateScaleDefinition, type ScaleDefinitionV2,
+  hashScaleDefinition, MATH_SUPPORT_DIMENSION_MEAN_VERSION, validateScaleDefinition, type ScaleDefinitionV2,
 } from '../scale/scale-definition'
 import { scoreScale } from '../scale/scale-scoring'
 import { bandSchema, getMathSupportTool, type MathSupportBand } from './catalog'
+import type { MathScaleDimension, MathSupportFrozenScale, MissingOption } from './scale-responses'
 import adapters from './materials/adapters.json'
 import adultSource from './materials/adult_scales.json'
 import studentSource from './materials/student_scales.json'
@@ -48,9 +49,7 @@ const adultBankHash = canonicalHash(adultSource)
 const studentMissing = z.enum(Object.keys(adapters.missingMappings.student))
 const adultMissing = z.enum(Object.keys(adapters.missingMappings.adult))
 
-type MissingOption = { reason: string; label: string }
 type MathScaleItem = { id: string; position: number; dimension: string; text: string; setKey: string; missing: MissingOption[] }
-type MathScaleDimension = { id: string; reportId: string; label: string; minimum: number; items: string[]; feedback: string[] }
 type SourceType = 'student' | 'adult'
 type SourceScale = {
   sourceType: SourceType; key: string; title: string; instruction: string; bankHash: string; band: MathSupportBand;
@@ -122,7 +121,7 @@ function buildDraft(source: SourceScale) {
       type: 'single', required: false, randomizeOptions: false,
     })),
     scoring: {
-      scoringVersion: INDEPENDENT_DIMENSION_MEAN_VERSION,
+      scoringVersion: MATH_SUPPORT_DIMENSION_MEAN_VERSION,
       itemRules: sorted.map(row => ({ itemCode: row.id, transform: { type: 'identity' } })),
       defaultMissingPolicy: { type: 'mean_of_available_if_min_answered', minimumAnswered: 3 },
       scores: source.dimensions.map(entry => ({
@@ -237,4 +236,9 @@ export function scoreMathSupportScale(draft: DraftScale, input: readonly MathSup
   return { identity: draft.identity, quality: !valid.length ? 'invalid' : valid.length === rows.length ? 'complete' : 'limited',
     rows, dimensions,
   }
+}
+
+export function mathSupportFrozenScale(draft: DraftScale): MathSupportFrozenScale {
+  return { sourceType: draft.sourceType, missing: Object.fromEntries(draft.items.map(item => [item.id, item.missing])),
+    dimensions: draft.dimensions }
 }

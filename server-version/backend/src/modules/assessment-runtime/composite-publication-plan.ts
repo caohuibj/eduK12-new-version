@@ -16,6 +16,7 @@ import {
 import type { CognitiveProfile, SessionConfigSnapshot } from '../cognitive/v2/types'
 import { cognitiveRunnerConfig, type FrozenReportSnapshot } from '../cognitive/profile-freeze'
 import type { AssessmentStaticImageAssetIdentityV1 } from '../assessment-media/assessment-image'
+import { mathSupportMissingResponseValue, type MathSupportFrozenScale } from '../math-learning-support/scale-responses'
 import type { AssessmentVideoPresentationV1 } from '../assessment-media/assessment-video'
 
 export interface CompositeSlotVideoEntry {
@@ -53,6 +54,7 @@ export type CompositePublicationScaleSlot = CompositeSlotMediaManifest & {
   runtimePolicyHash?: string
   referenceSets: AssessmentReferenceSetDefinition[]
   referencePolicy?: unknown
+  mathSupportScale?: MathSupportFrozenScale
 }
 
 export type CompositePublicationFormSectionSlot = CompositeSlotMediaManifest & {
@@ -292,6 +294,20 @@ export async function loadCompositePublicationPlan(
 
 /** Projects a safe participant-facing runner template (strips scoring weights,
  * expert keys, and normative tables) covering all 4 instrument families. */
+function scaleRunnerDefinition(slot: CompositePublicationScaleSlot) {
+  const definition = runnerDefinition(slot.definition)
+  if (!slot.mathSupportScale) return definition
+  const missing = slot.mathSupportScale.missing
+  return {
+    ...definition,
+    items: definition.items.map(item => ({
+      ...item,
+      options: [...item.options, ...(missing[item.itemCode] ?? []).map(option =>
+        ({ value: mathSupportMissingResponseValue(option.reason), label: option.label }))],
+    })),
+  }
+}
+
 export function projectWholeV2Template(plan: CompositePublicationPlanV1): WholeV2TemplatePayload {
   return {
     schemaVersion: 2,
@@ -314,7 +330,7 @@ export function projectWholeV2Template(plan: CompositePublicationPlanV1): WholeV
           position: slot.position,
           definitionHash: slot.definitionHash,
           instruction: slot.instruction ?? null,
-          definition: runnerDefinition(slot.definition),
+          definition: scaleRunnerDefinition(slot),
         }
       }
       if (slot.unitType === 'FORM_SECTION') {

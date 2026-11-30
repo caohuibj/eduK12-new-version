@@ -13,7 +13,7 @@ type Detail = { id: string; episodeId: string; role: Assignment['role']; status:
   waitingForGuardian: boolean; consentAccepted: boolean }
 type Report = { status: 'PENDING' } | { status: 'READY'; report: {
   title: string; revision: number
-  cards: Array<{ type: 'task' | 'action' | 'scope' | 'source_status'; text: string }>
+  cards: Array<{ type: 'task' | 'self' | 'action' | 'scope' | 'source_status'; text: string }>
 } }
 
 const bandNames: Record<string, string> = { K: '学前', P1: '小学一至二年级', P2: '小学三至四年级', P3: '小学五至六年级', J: '初中', H: '高中' }

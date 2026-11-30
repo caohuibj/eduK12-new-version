@@ -15,7 +15,7 @@ function unavailable() {
 }
 
 type Metric = { value: number | null; unit: string; validN: number; plannedN: number; quality: 'complete' | 'limited' | 'unavailable' }
-type Card = { type: 'task' | 'scope' | 'source_status' | 'action'; text: string; sourceRefIndices: number[]; metric?: Metric }
+type Card = { type: 'task' | 'self' | 'scope' | 'source_status' | 'action'; text: string; sourceRefIndices: number[]; metric?: Metric }
 
 function count(value: unknown) {
   if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0)
@@ -82,7 +82,9 @@ export function buildPrivateStudentReport(input: {
   const sourceRefs: Array<{ finalId: string; toolIdentity: object; sourceHash: string }> = []
   const cards: Card[] = []
   let requestedConfidence: number | null = null
-  let hasUsableTask = false
+  let hasUsableEvidence = false
+  let highBurden: number | null = null
+  let highTension: number | null = null
   for (const [position, binding] of snapshot.materialBindings.STUDENT.entries()) {
     const slot = plan.slots.find(unit => unit.slotKey === binding.slotKey)
     const fact = facts.units[binding.slotKey]
@@ -97,6 +99,32 @@ export function buildPrivateStudentReport(input: {
       const goal = fact.typedValues[binding.slotKey + ':learning_goal']
       if (Array.isArray(goal) && goal.includes('confidence')) requestedConfidence = sourceRef()
     }
+    if (fact.unitType === 'SCALE' && slot.unitType === 'SCALE' && slot.mathSupportScale?.sourceType === 'student') {
+      const dimensions = slot.mathSupportScale.dimensions
+      if (fact.scores.length !== dimensions.length) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+      const index = sourceRef()
+      for (const [i, [value, status, , indices]] of fact.scores.entries()) {
+        const dimension = dimensions[i]
+        const plannedN = dimension.items.length
+        const validN = indices?.length ?? plannedN
+        if (validN > plannedN || (status === 'not_calculable') !== (value === null) ||
+          (value === null) !== (validN < dimension.minimum) || value !== null && (value < 0 || value > 3)) {
+          throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+        }
+        hasUsableEvidence ||= value !== null
+        if (value !== null && value >= 2) {
+          if (dimension.id === 'burden') highBurden = index
+          if (dimension.id === 'tension') highTension = index
+        }
+        const metric: Metric = { value, unit: '0–3', validN, plannedN,
+          quality: value === null ? 'unavailable' : validN < plannedN ? 'limited' : 'complete' }
+        const range = value === null ? null : value < 1 ? '较少认同这些描述。' : value < 2 ? '回答在中间范围。' : '较多认同这些描述。'
+        const text = dimension.label + '，有效作答 ' + validN + '/' + plannedN + ' 题。'
+          + (value === null ? '本次回答还不足。' : '均值 ' + value.toFixed(2) + '/3。' + range)
+        cards.push({ type: 'self', text, sourceRefIndices: [index], metric })
+      }
+      continue
+    }
     if (fact.unitType !== 'COGNITIVE' || slot.unitType !== 'COGNITIVE') continue
     const counts = { valid: count(fact.metrics.valid), correct: count(fact.metrics.correct),
       planned: count(fact.metrics.planned), notTaught: count(fact.metrics.notTaught) }
@@ -105,7 +133,7 @@ export function buildPrivateStudentReport(input: {
       throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
     const value = valid >= 6 ? correct / valid : null
     if (fact.metrics.accuracy !== value) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
-    hasUsableTask ||= value !== null
+    hasUsableEvidence ||= value !== null
     cards.push({ type: 'task',
       text: slot.title + '，有效作答 ' + valid + '/' + planned + ' 道，答对 ' + correct + ' 道。'
         + (notTaught ? notTaught + ' 道尚未学习。' : '') + (value === null ? '这部分观察还不足。' : ''),
@@ -123,11 +151,15 @@ export function buildPrivateStudentReport(input: {
   }
   cards.push({ type: 'source_status', text: '这是本次学生作答的记录，可以先选一个愿意尝试的小步骤。', sourceRefIndices: [] })
 
-  const action = reportRules.rules.find(rule => rule.predicate === 'LEARNER_GOAL_SELECTED')
-  const primaryActionIds = requestedConfidence !== null && action ? action.actionIds
-    : hasUsableTask ? ['math_task_quantity'] : [reportRules.defaultActionWhenNoUsableEvidence]
-  if (requestedConfidence !== null && action) {
-    cards.push({ type: 'action', text: action.shortText, sourceRefIndices: [requestedConfidence] })
+  const ruleEvidence: Record<string, number | null> = { RF03: requestedConfidence, RF04: highBurden, RF05: highTension }
+  const actionRules = reportRules.rules.filter(rule => Object.prototype.hasOwnProperty.call(ruleEvidence, rule.id)
+    && ruleEvidence[rule.id] !== null).sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id))
+  const primaryActionIds = [...new Set(actionRules.flatMap(rule => rule.actionIds))].slice(0, reportRules.maximumPrimaryActions)
+  if (!primaryActionIds.length) primaryActionIds.push(hasUsableEvidence ? 'math_task_quantity' : reportRules.defaultActionWhenNoUsableEvidence)
+  for (const rule of actionRules) {
+    if (rule.actionIds.some(id => primaryActionIds.includes(id))) {
+      cards.push({ type: 'action', text: rule.shortText, sourceRefIndices: [ruleEvidence[rule.id]!] })
+    }
   }
   const body = {
     episodeId: episode.id, assignmentId, factsHash, generatedAt: facts.completedAt, ruleVersion: reportRules.version,

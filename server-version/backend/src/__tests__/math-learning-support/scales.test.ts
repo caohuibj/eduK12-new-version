@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { getMathSupportScaleDraft, scoreMathSupportScale } from '../../modules/math-learning-support/scale-materials'
+import { getMathSupportScaleDraft, scoreMathSupportScale, mathSupportFrozenScale } from '../../modules/math-learning-support/scale-materials'
+import { mathSupportMissingResponseValue, numericalMathSupportScaleAnswers } from '../../modules/math-learning-support/scale-responses'
 import { listMathSupportProfiles } from '../../modules/math-learning-support/catalog'
 import { planMathSupportSlots } from '../../modules/math-learning-support/compile'
 
@@ -67,4 +68,16 @@ describe('original math support scale scoring', () => {
       { itemId: items[0], presented: true, value: 1 }, { itemId: items[0], presented: true, value: 0 },
     ])).toThrow()
   })
+  it('interprets only source-bound non-response options in native submission', () => {
+    const adult = getMathSupportScaleDraft('math_parent_support_k', 'K')
+    const itemCode = adult.items[0].id
+    const frozen = mathSupportFrozenScale(adult)
+    expect(numericalMathSupportScaleAnswers(frozen, [{ itemCode, responseValue: mathSupportMissingResponseValue('CANNOT_OBSERVE') }])).toEqual([])
+    expect(() => numericalMathSupportScaleAnswers(frozen, [{ itemCode, responseValue: '0' }])).toThrow()
+    expect(() => numericalMathSupportScaleAnswers(frozen, [{ itemCode, responseValue: mathSupportMissingResponseValue('not_taught') }])).toThrow()
+    const student = getMathSupportScaleDraft('math_student_experience_p1_zh_cn', 'P1')
+    expect(numericalMathSupportScaleAnswers(mathSupportFrozenScale(student), [{ itemCode: student.items[0].id, responseValue: '0' }]))
+      .toEqual([{ itemCode: student.items[0].id, responseValue: 0 }])
+  })
+
 })

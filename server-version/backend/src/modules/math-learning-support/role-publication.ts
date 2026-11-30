@@ -13,6 +13,7 @@ import { freezeAssignmentProfile, readFrozenReport } from '../cognitive/profile-
 import { bandSchema, mathSupportManifestHash, type MathSupportRole } from './catalog'
 import type { freezeMathSupportSelection } from './compile'
 import { bindPlannedMathSupportMaterial } from './material-bindings'
+import { getMathSupportScaleDraft, mathSupportFrozenScale } from './scale-materials'
 import { buildMathSupportFormSlot } from './form-materials'
 import {
   getMathCoreType, mathCoreConfigVersion, mathCoreMaterialSha256, mathCoreVersion, type MathCoreConfig,
@@ -93,6 +94,12 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
     }
     if (tool.kind === 'FORM_SECTION') {
       slots.push(buildMathSupportFormSlot({ toolId: tool.id, slotKey, band: materialBand, position }).slot)
+    } else if (tool.kind === 'SCALE' && role === 'STUDENT') {
+      const draft = getMathSupportScaleDraft(tool.id, materialBand)
+      slots.push({ unitType: 'SCALE', slotKey, itemId: randomUUID(), scaleId: tool.id,
+        instrumentKey: tool.id, instrumentVersion: draft.identity.contentVersion, name: draft.title, title: draft.title,
+        instruction: draft.instruction, position, required: false, definitionHash: draft.identity.definitionHash,
+        definition: draft.definition, compiledRuntime: draft.runtime, referenceSets: [], mathSupportScale: mathSupportFrozenScale(draft) })
     } else if (tool.kind === 'COGNITIVE' && role === 'STUDENT') {
       const engine = tool.engineVersion
       const scoring = tool.scoringVersion
