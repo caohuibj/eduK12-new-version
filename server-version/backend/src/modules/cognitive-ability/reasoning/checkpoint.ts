@@ -1,8 +1,5 @@
 import { z } from 'zod'
-import type { CompositeCheckpointDb } from '../../assessment-runtime/composite-checkpoint.service'
-import { advanceControlledCheckpoint, type ControlledSlotBinding } from '../../student-development/controlled-checkpoint'
 import { StudentDevelopmentProtocolError } from '../../student-development/private-bank'
-import type { FrozenCognitiveAbilityBinding } from '../contract/freeze'
 import { controlledReasoningForm, type ControlledReasoningMaterial, type ControlledReasoningTask } from './material'
 import { reasoningObservationSchema, scoreReasoningItems } from './scoring'
 
@@ -24,12 +21,12 @@ const storedState = z.object({
 }).strict()
 type State = z.infer<typeof storedState>
 
-const storedTranscript = z.object({
+export const storedReasoningCheckpointTranscript = z.object({
   kind: z.literal('COGNITIVE_ABILITY_REASONING_V1'),
   bindingHash: digest,
   state: storedState,
 }).strict()
-export const controlledReasoningTranscriptSchema = storedTranscript.extend({
+export const controlledReasoningTranscriptSchema = storedReasoningCheckpointTranscript.extend({
   state: storedState.extend({ phase: z.literal('finished'), endReason }),
 })
 export type ControlledReasoningTranscript = z.infer<typeof controlledReasoningTranscriptSchema>
@@ -131,30 +128,6 @@ export function advanceControlledReasoningState(
       assessorMode: form.binding.assessorMode,
     },
   }
-}
-
-export function advanceReasoningCheckpoint(db: CompositeCheckpointDb, input: {
-  task: ControlledReasoningTask
-  reasoningBinding: FrozenCognitiveAbilityBinding
-  material: ControlledReasoningMaterial
-  binding: ControlledSlotBinding
-  seed: string
-  action: ReasoningStepCommand
-  expectedRevision: number
-  now: Date
-  verifiedExaminer: boolean
-}) {
-  const { task, material, reasoningBinding, action, verifiedExaminer } = input
-  const form = controlledReasoningForm(task, material, reasoningBinding)
-  return advanceControlledCheckpoint(db, {
-    ...input,
-    advance(stored, now) {
-      const prior = stored ? storedTranscript.parse(stored) : undefined
-      if (prior && prior.bindingHash !== reasoningBinding.bindingHash) throw mismatch()
-      return advanceControlledReasoningState(form, prior?.state, action, now, verifiedExaminer)
-    },
-    serialize: state => ({ kind: 'COGNITIVE_ABILITY_REASONING_V1', bindingHash: reasoningBinding.bindingHash, state }),
-  })
 }
 
 export function scoreControlledReasoningTranscript(
