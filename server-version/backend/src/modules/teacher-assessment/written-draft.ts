@@ -8,7 +8,7 @@ import { teacherNativeDigest, type TeacherNativeChild } from './native-host'
 import { confirmedEvidence } from './ordered-evidence'
 import { StudyCommandError } from './study-service'
 
-const moduleKey=z.enum(['B-CREATE','B-EXP'])
+const moduleKey=z.enum(['B-CREATE','B-EXP','C-REVISION'])
 const key=z.string().min(1).max(160),time=z.iso.datetime()
 const fields=z.record(key,z.string().max(2000))
 const issue=z.object({firstAt:time,lastAt:time,count:z.number().int().positive()}).strict()
@@ -40,7 +40,7 @@ export function readWrittenDraft(child:TeacherNativeChild & {teacherDraftCipher:
 export function writtenProgress(source:NativeWrittenWork,draft:WrittenDraft) {
   const evidence=confirmedEvidence(source,draft,draft.steps)
   const nextId=source.itemIds[draft.steps.length]
-  const stage=source.moduleId==='B-CREATE'?source.currentStage(evidence.capture.events,evidence.capture.unansweredReasons):
+  const stage=source.definition.flow.confirmationOrder?source.currentStage(evidence.capture.events,evidence.capture.unansweredReasons):
     nextId?source.itemStage(nextId+'-RESPONSE'):null
   if (draft.pending && draft.pending.nodeKey!==stage?.nodeKey) return inconsistentFinal()
   return {evidence,stage}
@@ -49,20 +49,21 @@ export function writtenProgress(source:NativeWrittenWork,draft:WrittenDraft) {
 export function writtenItem(source:NativeWrittenWork,draft:WrittenDraft) {
   const {stage}=writtenProgress(source,draft)
   const isFeedback=stage?.stageId==='FEEDBACK'
-  const initial=stage?.stageId==='REVISION'?draft.steps.find(step=>step.nodeKey===stage.itemId+'-INITIAL'):null
+  const reviewing=stage && ['REVISION','REVISED','RATIONALE'].includes(stage.stageId)
+  const initial=reviewing?draft.steps.find(step=>step.nodeKey===stage.itemId+'-INITIAL'):null
+  const revised=stage?.stageId==='RATIONALE'?draft.steps.find(step=>step.nodeKey===stage.itemId+'-REVISED'):null
   const material=stage?.stimulus
   const stimulus=typeof material==='string'?material:material && 'audience' in material?
     [material.audience,material.material,material.optionalDrawing].join('\n\n'):''
-  const original=initial?.fields.map(field=>field.fieldId+'：'+(field.value??'已跳过')).join('\n')
+  const describe=(step:typeof initial|undefined)=>step?.fields.map(field=>field.fieldId+'：'+(field.value??'已跳过')).join('\n')
   const priorFeedback=initial?draft.steps.find(step=>step.nodeKey===stage!.itemId+'-FEEDBACK'):null
   // The authored feedback itself is protected by the confirmed path. Recovery of the revision page must also work on a new device.
-  const feedbackText=priorFeedback?source.currentStage(
-    confirmedEvidence(source,draft,draft.steps.slice(0,draft.steps.indexOf(priorFeedback))).capture.events
-  )?.stem:undefined
+  const beforeFeedback=priorFeedback?confirmedEvidence(source,draft,draft.steps.slice(0,draft.steps.indexOf(priorFeedback))).capture:null
+  const feedbackText=beforeFeedback?source.currentStage(beforeFeedback.events,beforeFeedback.unansweredReasons)?.stem:undefined
   return {itemId:stage?.nodeKey??source.moduleId+'-END',moduleId:source.moduleId,type:!stage?'MODULE_END':isFeedback?'FEEDBACK':
-    source.moduleId==='B-EXP'?'EXPLANATION_OPEN':'CREATE_REVISE_OPEN',currentStage:stage?.stageId??'END',
+    source.moduleId==='B-EXP'?'EXPLANATION_OPEN':source.moduleId==='C-REVISION'?'MULTISTAGE_CONSTRUCTED_RESPONSE':'CREATE_REVISE_OPEN',currentStage:stage?.stageId??'END',
     stem:isFeedback?stage.responseFields[0].prompt:stage?.stem??'本模块已完成',
-    stimulusText:[stage?.itemStem,stimulus,original?'已确认的初稿\n'+original:''].filter(Boolean).join('\n\n'),
+    stimulusText:[stage?.itemStem,stimulus,initial?'已确认的初稿\n'+describe(initial):'',revised?'已确认的修订稿\n'+describe(revised):''].filter(Boolean).join('\n\n'),
     unlockedTeachingText:isFeedback?stage.stem:feedbackText??'',frames:[],options:[],confidenceOptions:[],
     responseFields:stage?.responseFields.flatMap(f=>f.type==='TEXT'?[{fieldId:f.fieldId,prompt:f.prompt,maxUtf16Length:f.maxLength}]:[])??[],
     targetSeconds:stage && (stage.stageId==='INITIAL'||stage.stageId==='RESPONSE')?stage.itemTargetSeconds:0,allowSkip:true as const}

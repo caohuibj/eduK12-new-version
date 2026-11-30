@@ -63,10 +63,10 @@ export function loadTeacherBank(root: string, scenario: TeacherScenario) {
     compileEvidenceModule({ ...m, items: m.itemIds.map(id => items.get(id)) }, release.sha256))
   const writtenWorks = evidenceModules.flatMap(compiled=>{
     const {moduleId}=compiled
-    if (moduleId!=='B-CREATE' && moduleId!=='B-EXP') return []
+    if (moduleId!=='B-CREATE' && moduleId!=='B-EXP' && moduleId!=='C-REVISION') return []
     const section=bank.modules.find(m=>m.moduleId===moduleId)!
     const minutes=section.itemIds.reduce((sum,id)=>sum+Number(items.get(id)!.targetSeconds),0)/60
-    return [{...compiled,moduleId:moduleId as 'B-CREATE'|'B-EXP',itemIds:section.itemIds,
+    return [{...compiled,moduleId:moduleId as 'B-CREATE'|'B-EXP'|'C-REVISION',itemIds:section.itemIds,
       entryGuidance:section.assignedCount+' 项任务，预计 '+minutes+' 分钟。可暂停并恢复，每项作品都可跳过。'+
         (moduleId==='B-EXP'?'请用文字填写解释与图示描述。':'初稿确认后保存原文，阅读反馈后填写修订稿。')}]
   })

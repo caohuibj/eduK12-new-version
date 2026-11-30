@@ -768,7 +768,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(await db.situationalAttempt.count({where:{id:childId}})).toBe(0)
     } finally {release=undefined}
   },60000)
-  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each(['answers','skips'] as const)('seals a C form with %s through native FINAL and binds only the verified receipt',async mode=>{
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each(['answers','skips','incomplete'] as const)('seals a C form with %s through native FINAL and binds only the verified receipt',async mode=>{
     const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
     try {
       release={publication:loadPublicationCatalog(root,'C'),delivery:loadPracticeCatalog(root,'C')}
@@ -853,7 +853,89 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect((await get('/attempts/'+attemptId)).data.modules[0]).toMatchObject({state:'SUBMITTED',nativeAttemptId:child,launchContextToken:null})
       expect((await get(slot+'/delivery')).error.code).toBe('MODULE_LOCKED')
       expect((await get(prefix+modules[1].moduleId+'/delivery')).status).toBe(200)
-      const sealed=await post('/attempts/'+attemptId+'/finalize',{receiptRefs:[receipt],finalizeIncomplete:true,expectedRevision:one.revision},randomUUID(),actor.headers)
+      const slotId=modules[1].moduleId
+      expect(slotId).toBe('C-REVISION')
+      const refs=[receipt]
+      if (mode!=='incomplete') {
+        const work=prefix+slotId
+        let workPage=await get(work+'/delivery')
+        for (let n=0;n<24 && workPage.data.items[0].type!=='MODULE_INSTRUCTION';n++) {
+          expect((await post(work+'/practice',{revision:workPage.revision,pageId:workPage.data.items[0].itemId,action:'CONFIRM_PAGE'},randomUUID(),actor.headers)).status).toBe(200)
+          workPage=await get(work+'/delivery')
+        }
+        const source=JSON.parse(readFileSync(join(root,'seeds/C_bank.json'),'utf8')).items as {itemId:string;moduleId:string;
+          stages:{stageId:string;text?:string;responseFields?:{fieldId:string;maxCharacters:number}[];responseMaxCharacters?:number}[]}[]
+        const task=source.find(item=>item.moduleId===slotId)!
+        const launch=await post(work+'/native/start',{revision:workPage.revision,pageId:slotId+'-ENTRY',instructionConfirm:'ACKNOWLEDGED'},randomUUID(),actor.headers)
+        expect(launch.status).toBe(200)
+        const proof={...actor.headers,'X-Teacher-Launch-Context':launch.data.launchContextToken}
+        let rev=1
+        const saveWork=async(action:string,nodeKey:string,more:Record<string,unknown>={},expected=200)=>{
+          const result=await post(work+'/native/draft',{action,nodeKey,revision:rev,...more},randomUUID(),proof,'PATCH')
+          expect(result.status).toBe(expected)
+          if (result.status===200) rev=result.data.nativeDraftRevision
+        }
+        const recover=async()=>{
+          const res=await fetch(origin+work+'/native/draft',{headers:proof})
+          expect(res.status).toBe(200)
+          return (await res.json()).data
+        }
+        const rawFields=[{sceneKey:slotId+'-ENTRY',channelKey:'instruction_confirm',responseValue:'ACKNOWLEDGED'}]
+        for (const stage of task.stages) {
+          const res=await fetch(origin+work+'/delivery',{headers:actor.headers}),screen=(await res.json()).data.items[0]
+          const node=task.itemId+'-'+stage.stageId
+          expect(screen).toMatchObject({itemId:node,currentStage:stage.stageId})
+          if (stage.stageId==='FEEDBACK') {
+            await saveWork('READ_FEEDBACK',node,{},409)
+            expect(screen.unlockedTeachingText===stage.text).toBe(true)
+            await saveWork('PRESENTED',node,{deliveryRef:res.headers.get('X-Teacher-Feedback-Delivery'),
+              feedbackHash:createHash('sha256').update(screen.unlockedTeachingText).digest('hex')})
+            await saveWork('READ_FEEDBACK',node)
+            rawFields.push({sceneKey:node,channelKey:'feedback_confirm',responseValue:'ACKNOWLEDGED'})
+            continue
+          }
+          if (stage.stageId==='INITIAL') {
+            expect(screen.unlockedTeachingText).toBe('')
+            await saveWork('PRESENTED',task.itemId+'-REVISED',{},409)
+          } else {
+            expect(screen.unlockedTeachingText===task.stages[1].text).toBe(true)
+            await saveWork('WRITE_FIELD',task.itemId+'-INITIAL',{fieldId:'text',text:'旧稿'},409)
+          }
+          const columns=stage.responseFields??[{fieldId:'text',maxCharacters:stage.responseMaxCharacters!}]
+          expect(screen.responseFields.map((v:{fieldId:string;maxUtf16Length:number})=>[v.fieldId,v.maxUtf16Length])).toEqual(columns.map(v=>[v.fieldId,v.maxCharacters]))
+          await saveWork('PRESENTED',node)
+          if ((mode==='answers' && stage.stageId==='INITIAL') || (mode==='skips' && stage.stageId==='REVISED')) {
+            await saveWork('SKIP',node)
+            continue
+          }
+          if (stage.stageId==='RATIONALE' && mode==='answers') expect(screen.stimulusText).toContain('合成 REVISED')
+          for (const col of columns) {
+            const value='  合成 '+stage.stageId+' '+col.fieldId+'  '
+            await saveWork('WRITE_FIELD',node,{fieldId:col.fieldId,text:value})
+            rawFields.push({sceneKey:node,channelKey:col.fieldId,responseValue:value})
+          }
+          const resumed=await post('/enrollments/'+actor.id+'/attempts',{wave:'T1',resume:true},randomUUID(),actor.headers)
+          proof['X-Teacher-Launch-Context']=resumed.data.modules.find((v:{moduleId:string})=>v.moduleId===slotId).launchContextToken
+          expect(await recover()).toMatchObject({currentNodeKey:node,presented:true,fields:Object.fromEntries(rawFields.filter(f=>f.sceneKey===node).map(f=>[f.channelKey,f.responseValue]))})
+          await saveWork('CONFIRM_WORK',node)
+        }
+        const end=await recover()
+        expect(end.confirmedResponses).toEqual(rawFields)
+        const result=await post(work+'/submit',{expectedModuleRevision:rev,nativeFinal:{submissionId:randomUUID(),attemptEpoch,
+          definitionHash:workPage.data.definitionHash,responses:end.confirmedResponses}},randomUUID(),actor.headers)
+        expect(result.status).toBe(200)
+        refs.push(result.data.receipt)
+        const raw=await db.situationalRawSubmission.findUniqueOrThrow({where:{attemptId:launch.data.nativeAttemptId}})
+        const payload=decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(raw.payloadEncrypted)
+        const missingStage=task.itemId+(mode==='answers'?'-INITIAL':'-REVISED')
+        expect(payload.researchCapture?.unansweredReasons).toHaveLength(mode==='answers'?1:3)
+        expect(payload.researchCapture?.unansweredReasons?.every(r=>r.nodeKey===missingStage && r.reason==='PARTICIPANT_SKIPPED')).toBe(true)
+        const snapshot=await db.situationalAttempt.findUniqueOrThrow({where:{id:launch.data.nativeAttemptId}})
+        expect(decryptUnifiedRuntimePayload<{metrics:unknown[]}>(snapshot.resultEncrypted!).metrics).toEqual([])
+      }
+      const latest=await get('/attempts/'+attemptId+'/receipts')
+      expect(latest.data.receiptRefs).toHaveLength(refs.length)
+      const sealed=await post('/attempts/'+attemptId+'/finalize',{receiptRefs:refs,finalizeIncomplete:mode==='incomplete',expectedRevision:latest.revision},randomUUID(),actor.headers)
       expect(sealed.status).toBe(202)
       expect((await post(slot+'/submit',body,key,actor.headers)).data).toEqual(one.data)
       expect((await get(prefix+modules[1].moduleId+'/delivery')).error.code).toBe('STAGE_LOCKED')
