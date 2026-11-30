@@ -2,6 +2,7 @@ import { useState } from 'react'
 import apiClient from '../../api/client'
 import { ProductButton } from '../../components/product-ui'
 import { apiErrorMessage } from '../../utils/apiErrorMessage'
+import StudentDevelopmentStandardIntake from './StudentDevelopmentStandardIntake'
 
 const endpoint = '/admin/permissions/student-development'
 const roleNames: Record<string, string> = {
@@ -23,6 +24,11 @@ const blockerNames: Record<string, string> = {
   LICENSE_AND_LOCAL_PROTOCOL_REQUIRED: '需要许可和学校本地流程审批',
 }
 const familyNames: Record<string, string> = { FORM_SECTION: '表单', SCALE: '问卷', COGNITIVE: '认知测验', SITUATIONAL: '情境判断测验' }
+const reviewChecks: Record<string, string> = {
+  TECHNICAL: '技术材料', RIGHTS: '题本与数字使用权', SCIENCE: '目标人群的科学证据',
+  AGE_DEVICE: '适用年段、设备与便利措施', POLICY_ETHICS: '校方流程与伦理审批',
+  DISCLOSURE: '报告披露范围', SUPPORT_RESPONSE: '支持响应流程',
+}
 interface Plan {
   planKey: string
   version: string
@@ -34,6 +40,7 @@ interface Plan {
   annualLimit: number | null
   blockers: string[]
 }
+const planVersionKey = (plan: Plan) => `${plan.planKey}:${plan.version}`
 type PreviewMaterial =
   | { releaseState: 'HOLD'; itemCount: number;
       identity: { contentVersion: string; parameterVersion?: string; reportVersion: string } }
@@ -42,6 +49,7 @@ type PreviewMaterial =
 
 interface Preview {
   visits?: Array<{ visit: number; slotKeys: string[]; plannedSec: number; ceilingSec: number }>
+  releaseReview: { formalState: 'HOLD'; scopeDigest: string; checks: Array<{ check: string; status: string }> }
   slots: Array<{ slotKey: string; logicalTool: string; family: string; requiredForReport: boolean;
     material?: PreviewMaterial }>
 }
@@ -97,9 +105,11 @@ export default function StudentDevelopmentPlans() {
     {busy && <p role="status">正在读取方案…</p>}
     {error && <p role="alert">{error}</p>}
     {plans.length > 0 && <div className="sys-form">
-      <label>方案<select disabled={busy} value={plan?.planKey ?? ''}
-        onChange={event => select(plans.find(item => item.planKey === event.target.value))}>
-        {plans.map(item => <option key={item.planKey} value={item.planKey}>{item.planKey} · {item.title}</option>)}
+      <label>方案<select disabled={busy} value={plan ? planVersionKey(plan) : ''}
+        onChange={event => select(plans.find(item => planVersionKey(item) === event.target.value))}>
+        {plans.map(item => <option key={planVersionKey(item)} value={planVersionKey(item)}>
+          {item.planKey} · {item.title} · {item.version}
+        </option>)}
       </select></label>
       {plan && <>
         <p>版本 {plan.version} · {plan.maturity === 'HOLD' ? '暂缓（HOLD）' : '试测草稿（DRAFT / PILOT）'}</p>
@@ -140,8 +150,17 @@ export default function StudentDevelopmentPlans() {
               </> : '待接入'}</td>
             </tr>)}</tbody>
           </table>}
+          {preview?.releaseReview && <details>
+            <summary>正式施测门禁（{preview.releaseReview.formalState}）</summary>
+            <ul aria-label="待审事项">{preview.releaseReview.checks.map(({ check, status }) =>
+              <li key={check}>{reviewChecks[check]} · {
+                status === 'REHEARSAL_ONLY' ? '仅供隔离演练' : status === 'HOLD' ? '暂缓' : '待独立签发'
+              }</li>)}</ul>
+            <p>审核范围摘要 <code style={{ overflowWrap: 'anywhere' }}>{preview.releaseReview.scopeDigest}</code></p>
+          </details>}
         </>}
       </>}
     </div>}
+    <StudentDevelopmentStandardIntake />
   </details>
 }
