@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { Prisma, type PrismaClient } from '@prisma/client'
 import { z } from 'zod'
 import { canonicalHash } from '../assessment-runtime/canonical'
+import { dynamicItem, readDynamicDraft } from './dynamic-draft'
 import { fixedFormalItem, readFixedDraft } from './native-fixed-draft'
 import { nativeIdentitySelect, verifyNativeChild } from './native-host'
 import { attemptManifest } from './attempt-plan'
@@ -62,10 +63,11 @@ export async function deliveryFor(tx:Tx,context:Awaited<ReturnType<typeof loadAt
   }
   const current=currentPractice(catalog,manifest,moduleId,attempt.moduleOrder,session,state,earlier)
   const boardDraft=child && current.slot.storyboard?readStoryboardDraft(child):null
-  const draft=child && !boardDraft?readFixedDraft(child):null
-  const item=boardDraft && current.slot.storyboard?storyboardItem(current.slot.storyboard,boardDraft,attempt.id):
+  const pathDraft=child && current.slot.dynamic?readDynamicDraft(child):null
+  const draft=child && current.slot.fixed?readFixedDraft(child):null
+  const item=pathDraft && current.slot.dynamic?dynamicItem(current.slot.dynamic,pathDraft):boardDraft && current.slot.storyboard?storyboardItem(current.slot.storyboard,boardDraft,attempt.id):
     draft?fixedFormalItem(current.slot.fixed?.source,draft):publicPracticeItem(moduleId,current.page)
-  return {...current,session,state,practice:catalog.practice,item,child,draft,boardDraft}
+  return {...current,session,state,practice:catalog.practice,item,child,draft,boardDraft,pathDraft,currentNodeKey:pathDraft && item.currentStage!=='END'?item.currentStage:item.itemId}
 }
 
 export async function readTeacherDelivery(db:PrismaClient,request:ParticipantRequest,provider:DeliveryProvider) {
@@ -99,7 +101,7 @@ export async function saveTeacherNavigation(db:PrismaClient,request:CommandReque
       throw new StudyCommandError(409,'REVISION_CONFLICT','作答版本已更新',[{path:'revision',currentRevision:attempt.revision}])
     const current=await deliveryFor(tx,ctx,moduleId,provider)
     const nodeKey='currentNodeKey' in input ? input.currentNodeKey : input.pageId
-    if (nodeKey!==current.item.itemId) return conflict('STAGE_LOCKED','仅可确认或暂存当前开放的页面')
+    if (nodeKey!==current.currentNodeKey) return conflict('STAGE_LOCKED','仅可确认或暂存当前开放的页面')
     const [clock]=await tx.$queryRaw<{savedAt:Date}[]>`SELECT clock_timestamp() AS "savedAt"`
     const savedAt=clock.savedAt.toISOString()
     let update:Prisma.TeacherAttemptUpdateInput

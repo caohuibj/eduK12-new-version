@@ -18,6 +18,7 @@ import { deriveSituationalAssignment } from '../../modules/situational/situation
 import { validateSituationalResearchCapture } from '../../modules/situational/situation-research-capture'
 import { compileStoryboardAssets } from '../../modules/teacher-assessment/storyboard-asset'
 import type { StoryboardDraft } from '../../modules/teacher-assessment/storyboard-native'
+import { loadTeacherBank } from '../../modules/teacher-assessment/release.manifest'
 import { factsFromNativeChoices } from '../../modules/teacher-assessment/native-choice-facts'
 import { compilePractice } from '../../modules/teacher-assessment/practice'
 import { loadPracticeCatalog, type PracticeCatalog } from '../../modules/teacher-assessment/practice-delivery'
@@ -1043,7 +1044,8 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     } finally {release=undefined}
   },90000)
 
-  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each([false,true])('seals three revisable B choice modules, then finalizes with an optional module pending=%s', async optionalModule => {
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each(['core','deferred','dynamic'] as const)('seals three revisable B choice modules and finalizes the %s path', async mode => {
+    const optionalModule = mode !== 'core', deferred = mode === 'deferred'
     const root = process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
     try {
       release = { publication: loadPublicationCatalog(root, 'B'), delivery: loadPracticeCatalog(root, 'B') }
@@ -1161,6 +1163,88 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         }
       }
       if (optionalModule) expect((await read(prefix + 'B-DYN/delivery')).data.items).toHaveLength(1)
+      if (mode === 'dynamic') {
+        const dyn = prefix + 'B-DYN', compiled = release.delivery.slots.get('B-DYN')!.dynamic!
+        const cases = loadTeacherBank(root,'B').dynamicCases
+        let page = await read(dyn+'/delivery')
+        for (let i=0; i<24 && page.data.items[0].type !== 'MODULE_INSTRUCTION'; i++) {
+          expect((await post(dyn+'/practice',{revision:page.revision,pageId:page.data.items[0].itemId,action:'CONFIRM_PAGE'},randomUUID(),actor.headers)).status).toBe(200)
+          page = await read(dyn+'/delivery')
+        }
+        const entry = await post(dyn+'/native/start',{revision:page.revision,pageId:page.data.items[0].itemId,instructionConfirm:'ACKNOWLEDGED'},randomUUID(),actor.headers)
+        expect(entry.status).toBe(200)
+        let revision = 1
+        const headers = {...actor.headers,'X-Teacher-Launch-Context':entry.data.launchContextToken}, child=entry.data.nativeAttemptId
+        const save = async (action:string,nodeKey:string,more:Record<string,unknown>={},expected=200) => {
+          const result = await post(dyn+'/native/draft',{revision,action,nodeKey,...more},randomUUID(),headers,'PATCH')
+          expect(result.status).toBe(expected)
+          if (result.status===200) revision=result.data.nativeDraftRevision
+          return result
+        }
+        const responses = [{sceneKey:'B-DYN-ENTRY',channelKey:'instruction_confirm',responseValue:'ACKNOWLEDGED'}]
+        const nativeFinal = {attemptEpoch,definitionHash:page.data.definitionHash,submissionId:randomUUID(),responses}
+        expect((await post(dyn+'/submit',{expectedModuleRevision:revision,nativeFinal},randomUUID(),actor.headers)).error.code).toBe('MODULES_PENDING')
+        const rounds=cases[0].stimulus.rounds, first=rounds[0], selected=first.actions[1]
+        const screen=async()=>(await read(dyn+'/delivery')).data.items[0]
+        const initial=await screen()
+        expect(initial).toMatchObject({itemId:cases[0].itemId,currentStage:first.nodeId,unlockedTeachingText:''})
+        expect(initial.stimulusText).toContain(first.commonEvidence)
+        expect(JSON.stringify(initial)).not.toContain(selected.consequence)
+        expect(JSON.stringify(initial)).not.toContain(rounds[1].commonEvidence)
+        await save('PRESENTED',rounds[1].nodeId,{},409)
+        await save('SELECT',first.nodeId,{optionId:first.actions[0].optionId},409)
+        await save('PRESENTED',first.nodeId)
+        await save('SELECT',first.nodeId,{optionId:first.actions[0].optionId})
+        await save('SELECT',first.nodeId,{optionId:selected.optionId})
+        const checkpoint={revision:(await read('/attempts/'+attemptId)).revision,currentModuleId:'B-DYN',currentNodeKey:first.nodeId,nativeDraftRevision:revision}
+        expect((await post('/attempts/'+attemptId+'/checkpoint',{...checkpoint,currentNodeKey:rounds[1].nodeId},randomUUID(),actor.headers,'PATCH')).error.code).toBe('STAGE_LOCKED')
+        expect((await post('/attempts/'+attemptId+'/checkpoint',checkpoint,randomUUID(),actor.headers,'PATCH')).status).toBe(200)
+        expect((await screen()).unlockedTeachingText).toBe('')
+        const key=randomUUID(), confirm={revision,action:'CONTINUE',nodeKey:first.nodeId}
+        const submitted=await post(dyn+'/native/draft',confirm,key,headers,'PATCH')
+        expect(submitted.status).toBe(200)
+        revision=submitted.data.nativeDraftRevision
+        expect((await post(dyn+'/native/draft',confirm,key,headers,'PATCH')).data).toEqual(submitted.data)
+        responses.push({sceneKey:first.nodeId,channelKey:'action',responseValue:selected.optionId})
+        const consequence=(await screen()).currentStage
+        expect((await screen()).unlockedTeachingText).toBe(selected.consequence)
+        expect(JSON.stringify(await screen())).not.toContain(rounds[1].commonEvidence)
+        await save('SELECT',first.nodeId,{optionId:first.actions[0].optionId},409)
+        await save('CONTINUE',consequence,{},409)
+        const resume=await post(visit,{wave:'SINGLE',resume:true},randomUUID(),actor.headers)
+        headers['X-Teacher-Launch-Context']=resume.data.modules.find((m:{moduleId:string})=>m.moduleId==='B-DYN').launchContextToken
+        const restored=await fetch(origin+dyn+'/native/draft',{headers})
+        expect((await restored.json()).data).toMatchObject({currentNodeKey:consequence,presented:false,optionId:null})
+        await save('PRESENTED',consequence)
+        await save('CONTINUE',consequence)
+        responses.push({sceneKey:consequence,channelKey:'continue',responseValue:'CONTINUE'})
+        expect((await screen()).stimulusText).toContain(rounds[1].commonEvidence)
+        await save('PRESENTED',rounds[1].nodeId)
+        await save('SELECT',rounds[1].nodeId,{optionId:'DONT_KNOW'})
+        await save('CONTINUE',rounds[1].nodeId)
+        responses.push({sceneKey:rounds[1].nodeId,channelKey:'action',responseValue:'DONT_KNOW'})
+        await save('PRESENTED',rounds[2].nodeId)
+        await save('SKIP',rounds[2].nodeId)
+        responses.push({sceneKey:rounds[2].nodeId,channelKey:'action',responseValue:'SKIPPED'})
+        const last=cases[1].stimulus.rounds[0].nodeId
+        await save('PRESENTED',last)
+        await save('STOP_CASE',last)
+        responses.push({sceneKey:last,channelKey:'action',responseValue:'STOPPED'})
+        expect((await screen()).type).toBe('MODULE_END')
+        const body={expectedModuleRevision:revision,nativeFinal}, submitKey=randomUUID()
+        const replaced=responses.map(r=>r.sceneKey===first.nodeId?{...r,responseValue:first.actions[0].optionId}:r)
+        expect((await post(dyn+'/submit',{...body,nativeFinal:{...nativeFinal,responses:replaced}},randomUUID(),actor.headers)).error.code).toBe('NATIVE_FINAL_CONFLICT')
+        const done=await post(dyn+'/submit',body,submitKey,actor.headers)
+        expect(done.status).toBe(200)
+        expect((await post(dyn+'/submit',body,submitKey,actor.headers)).data).toEqual(done.data)
+        const raw=await db.situationalRawSubmission.findUniqueOrThrow({where:{attemptId:child}})
+        const payload=decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(raw.payloadEncrypted)
+        const facts=compiled.factsFromFinal({id:child,attemptEpoch},payload)
+        expect(facts[0]).toMatchObject({validRounds:1,roundScores:[selected.score,null,null]})
+        expect(facts[1]).toMatchObject({stoppedAt:last,validRounds:0,roundScores:[null,null,null]})
+        expect(payload.researchCapture?.events.filter(e=>e.type==='NODE_EXPOSED').map(e=>e.nodeKey)).toEqual(responses.map(r=>r.sceneKey))
+        receipts.push(done.data.receipt)
+      }
       const parent = '/attempts/' + attemptId, expectedRevision = (await read(parent)).revision, key = randomUUID()
       const input = { receiptRefs: [...receipts].reverse(), expectedRevision, finalizeIncomplete: false }
       const finalize = (body: unknown) => post(parent + '/finalize', body, key, actor.headers)
@@ -1168,16 +1252,16 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         receipts.map((r,i)=>({...r,attemptId:receipts[(i+1)%receipts.length].attemptId}))]) {
         expect((await finalize({...input,receiptRefs:invalid})).error.code).toBe('NATIVE_RECEIPT_CONFLICT')
       }
-      if (optionalModule) expect((await finalize(input)).error.code).toBe('MODULES_PENDING')
-      const body = {...input,finalizeIncomplete:optionalModule}
+      if (deferred) expect((await finalize(input)).error.code).toBe('MODULES_PENDING')
+      const body = {...input,finalizeIncomplete:deferred}
       const pending = await finalize(body)
       expect(pending.status).toBe(202)
       expect((await finalize({...body,receiptRefs:receipts})).data).toEqual(pending.data)
       const {snapshot,snapshotHash} = await db.teacherReportJob.findUniqueOrThrow({where:{id:pending.data.reportJobId}})
       expect((await db.teacherAttempt.findUniqueOrThrow({where:{id:attemptId}})).snapshotHash).toBe(snapshotHash)
-      expect(snapshot).toMatchObject({incomplete:optionalModule,modules:expect.arrayContaining(receipts.map(r=>expect.objectContaining({
+      expect(snapshot).toMatchObject({incomplete:deferred,modules:expect.arrayContaining(receipts.map(r=>expect.objectContaining({
         state:'SUBMITTED',receipt:expect.objectContaining({...r,canonicalResultHash:expect.stringMatching(/^[a-f0-9]{64}$/)})})))})
-      if (optionalModule) expect(snapshot).toMatchObject({modules:expect.arrayContaining([expect.objectContaining({moduleId:'B-DYN',state:'NOT_REACHED',receipt:null})])})
+      if (deferred) expect(snapshot).toMatchObject({modules:expect.arrayContaining([expect.objectContaining({moduleId:'B-DYN',state:'NOT_REACHED',receipt:null})])})
       expect((await fetch(origin+prefix+(optionalModule?'B-DYN':'B-OBS')+'/delivery',{headers:actor.headers})).status).toBe(409)
     } finally { release = undefined }
   }, 90000)

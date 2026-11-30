@@ -43,7 +43,7 @@ export function compileDynamicModule(module: { moduleId: string; title: string }
     if (!Number.isSafeInteger(attempt.attemptEpoch) || attempt.attemptEpoch < 1 || raw.attemptEpoch !== attempt.attemptEpoch) throw new Error('Dynamic attempt epoch mismatch')
     const definitionHash = compiled.runtime.sourceDefinitionHash
     validateSituationalResearchCapture({ definition: compiled.definition, definitionHash,
-      assignment: deriveSituationalAssignment(compiled.definition, attempt.id, definitionHash), responses: raw.responses, capture: raw.researchCapture })
+      assignment: deriveSituationalAssignment(compiled.definition, attempt.id, definitionHash), responses: raw.responses, capture: raw.researchCapture }, 'TEACHER')
     const decisions = new Map(raw.responses.filter(r => r.channelKey === 'action').map(r => [r.sceneKey, r.responseValue]))
     return cases.map(item => {
       const rounds = item.stimulus.rounds.map(r => {

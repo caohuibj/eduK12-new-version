@@ -19,7 +19,7 @@ export const inconsistentFinal=():never=>{throw new StudyCommandError(409,'NATIV
 
 type DraftIdentity=Pick<TeacherNativeDraft,'moduleId'|'childId'|'definitionHash'|'epoch'|'acknowledgedAt'|'entryResponse'>
 
-export function beginTeacherCapture(moduleId:string,draft:DraftIdentity,snapshot:FrozenSituationalRuntimeSnapshotV1,input:NativeFinal,choices:SituationalResponse[]=[]) {
+export function beginTeacherCapture(moduleId:string,draft:DraftIdentity,snapshot:Pick<FrozenSituationalRuntimeSnapshotV1,'definitionHash'|'definition'>,input:Pick<NativeFinal,'definitionHash'|'attemptEpoch'>,choices:SituationalResponse[]=[]) {
   if (snapshot.definitionHash!==draft.definitionHash || input.definitionHash!==draft.definitionHash ||
       draft.moduleId!==moduleId || input.attemptEpoch!==draft.epoch) return inconsistentFinal()
   const entry=draft.moduleId+'-ENTRY'
