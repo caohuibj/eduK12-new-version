@@ -20,6 +20,7 @@ import { anonymousStudyRouter, publicAnonymousStudyRouter } from './modules/anon
 import { surveyOriginGuard, platformSurveyOriginGuard } from './modules/survey/originGuard'
 import { validateSurveyStartupConfig } from './modules/survey/startup.config'
 import { surveyAuthRouter } from './modules/survey/auth.routes'
+import { publicSurveyFeatureGuard } from './modules/survey/public-feature-guard'
 import { teacherApiPath, teacherRequest, teacherStudyRouter } from './modules/teacher-assessment/study.routes'
 import { surveyProjectsRouter } from './modules/survey/projects.routes'
 import { surveyReportDraftsRouter } from './modules/survey/report-drafts.routes'
@@ -343,11 +344,6 @@ app.use('/api/survey/projects', surveyMediaRouter)
 app.use('/api/survey/projects', surveyWavesRouter)
 app.use('/api/survey/projects', surveyAnalyticsRouter)
 app.use('/api/survey/projects', surveyExportsRouter)
-const publicSurveyFeatureGuard: express.RequestHandler = (_req,res,next)=>{
-  if(process.env.SURVEY_WORKSPACE_ENABLED!=='true'||process.env.SURVEY_PUBLICATION_ENABLED!=='true')
-    return res.status(404).json({code:-1,message:'Survey 研究采集尚未启用',data:null})
-  next()
-}
 app.use('/api/public/survey', publicSurveyFeatureGuard, surveyOriginGuard, publicSurveyRouter)
 app.use('/api/survey/projects', surveyProjectsRouter)
 // Shared tool governance also serves Training while Survey collection is off.

@@ -3119,6 +3119,7 @@ model TeacherProjectScope {
   projectId         String @id @map("project_id")
   organizationId    String @map("organization_id")
   authorizedOwnerId String @map("authorized_owner_id")
+  allowsDeclaredAdult Boolean @default(false) @map("allows_declared_adult")
   canAdminister     Boolean @default(false) @map("can_administer")
   canPublish        Boolean @default(false) @map("can_publish")
   audiencePolicyHash String @map("audience_policy_hash")
@@ -3157,9 +3158,56 @@ model TeacherStudy {
   manifest          TeacherManifest?
   approvals         TeacherStudyApproval[]
   commands          TeacherStudyCommand[]
+  enrollments       TeacherEnrollment[]
+  @@unique([id,projectId])
   @@unique([id, reservedManifestId])
   @@index([projectId, status])
   @@map("teacher_studies")
+}
+
+model TeacherParticipantEligibility {
+  id                 String @id @db.Uuid
+  participantId      String @map("participant_id")
+  projectId          String @map("project_id")
+  evidenceRef        String @map("evidence_ref")
+  synthetic          Boolean @default(false)
+  adultStatus        String @map("adult_status")
+  teachingStatus     String @map("teaching_status")
+  readsChinese       Boolean @map("reads_chinese")
+  ordinaryK12        Boolean @map("ordinary_k12")
+  currentlyTeaching  Boolean @map("currently_teaching")
+  taughtInLastYear   Boolean @map("taught_in_last_year")
+  teachingMonths     Int? @map("teaching_months")
+  verifiedAt         DateTime @map("verified_at") @db.Timestamptz(6)
+  validUntil         DateTime? @map("valid_until") @db.Timestamptz(6)
+  revokedAt          DateTime? @map("revoked_at") @db.Timestamptz(6)
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  identity           SurveyParticipant @relation(fields:[participantId,projectId],references:[id,projectId],onDelete:Restrict,onUpdate:Restrict)
+  @@unique([participantId,projectId])
+  @@map("teacher_participant_eligibility")
+}
+
+model TeacherEnrollment {
+  id                   String @id @db.Uuid
+  studyId              String @map("study_id") @db.Uuid
+  projectId            String @map("project_id")
+  existingIdentityRef  String @map("existing_identity_ref")
+  participantPseudonym String @unique @map("participant_pseudonym") @db.Uuid
+  adultEvidence        String @map("adult_evidence")
+  teachingStatus       String @map("teaching_status")
+  synthetic            Boolean
+  eligibilityDigest    String @map("eligibility_digest")
+  consentAt            DateTime @map("consent_at") @db.Timestamptz(6)
+  consentVersion       String @map("consent_version")
+  revision             Int @default(1)
+  withdrawnAt          DateTime? @map("withdrawn_at") @db.Timestamptz(6)
+  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  study                TeacherStudy @relation(fields:[studyId,projectId],references:[id,projectId],onDelete:Restrict,onUpdate:Restrict)
+  identity             SurveyParticipant @relation(fields:[existingIdentityRef,projectId],references:[id,projectId],onDelete:Restrict,onUpdate:Restrict)
+  @@unique([studyId,existingIdentityRef])
+  @@map("teacher_enrollments")
 }
 
 model TeacherStudyApproval {
@@ -3313,6 +3361,8 @@ model SurveyWave {
   @@map("survey_waves")
 }
 model SurveyParticipant {
+  teacherEligibility TeacherParticipantEligibility?
+  teacherEnrollments TeacherEnrollment[]
   longitudinalSnapshots Json @default("{}") @map("longitudinal_snapshots")
   memorableCode SurveyParticipantCode?
   id                String        @id

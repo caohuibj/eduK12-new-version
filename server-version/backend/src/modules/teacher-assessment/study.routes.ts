@@ -1,10 +1,12 @@
 import { randomUUID } from 'node:crypto'
-import express, { Router, type RequestHandler } from 'express'
+import express, { Router, type RequestHandler, type Response, type NextFunction } from 'express'
 import { z } from 'zod'
 import { prisma } from '../../config/database'
 import { authenticateSurvey } from '../../middleware/auth'
+import { publicSurveyFeatureGuard } from '../survey/public-feature-guard'
 import { surveyOriginGuard } from '../survey/originGuard'
 import { loadPublicationCatalog, type PublicationCatalog } from './study-publication'
+import { enrollTeacherParticipant } from './enrollment'
 import { runStudyCommand, StudyCommandError } from './study-service'
 
 export const teacherApiPath = '/api/teacher-assessments/v1'
@@ -44,9 +46,28 @@ function catalogFor(scenario: 'A'|'B'|'C') {
   return catalog
 }
 
+function commandError(error: unknown, res: Response, next: NextFunction) {
+  if (error instanceof z.ZodError) { res.status(422).json({message:'请求字段不合法'}); return }
+  if (error instanceof StudyCommandError) {
+    res.status(error.status).json({error:{code:error.code,message:error.message,retryable:error.status >= 500,
+      ...(error.fieldErrors ? {fieldErrors:error.fieldErrors} : {})},requestId:res.locals.teacherRequestId})
+    return
+  }
+  next(error)
+}
+
 export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor) {
   const teacherStudyRouter = Router()
-  teacherStudyRouter.use(surveyOriginGuard,authenticateSurvey)
+  teacherStudyRouter.use(surveyOriginGuard)
+  teacherStudyRouter.post('/studies/:studyId/enroll',publicSurveyFeatureGuard,async(req,res,next) => {
+    try {
+      const credential = /^Bearer ([A-Za-z0-9_-]{43})$/i.exec(req.get('Authorization') ?? '')
+      const result = await enrollTeacherParticipant(prisma,{studyId:z.uuid().parse(req.params.studyId),key:z.uuid().parse(req.get('Idempotency-Key')),
+        accessCredential:credential?.[1] ?? '',researchCode:req.get('X-Survey-Research-Code') ?? ''},req.body)
+      res.status(201).json({...result,requestId:res.locals.teacherRequestId})
+    } catch (error) { commandError(error,res,next) }
+  })
+  teacherStudyRouter.use(authenticateSurvey)
   for (const [operation,path] of [['create','/studies'],['validate','/studies/:studyId/validate'],['activate','/studies/:studyId/activate']] as const) {
     teacherStudyRouter.post(path,async(req,res,next) => {
       const requestId = res.locals.teacherRequestId
@@ -57,12 +78,7 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor) {
           studyId:'studyId' in req.params ? req.params.studyId : undefined,projectId:req.get('X-Survey-Project-Id'),revision},req.body,provider)
         res.status(operation === 'create' ? 201 : 200).json({...result,requestId})
       } catch (error) {
-        if (error instanceof z.ZodError) { res.status(422).json({message:'请求字段不合法'}); return }
-        if (error instanceof StudyCommandError) {
-          res.status(error.status).json({error:{code:error.code,message:error.message,retryable:error.status >= 500,...(error.fieldErrors ? {fieldErrors:error.fieldErrors} : {})},requestId})
-          return
-        }
-        next(error)
+        commandError(error,res,next)
       }
     })
   }

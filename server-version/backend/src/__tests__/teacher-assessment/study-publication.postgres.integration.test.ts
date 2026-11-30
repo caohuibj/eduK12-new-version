@@ -1,10 +1,13 @@
-import { randomUUID } from 'node:crypto'
+import { randomBytes, randomUUID } from 'node:crypto'
 import { createServer, type Server } from 'node:http'
 import express from 'express'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { prisma as db } from '../../config/database'
 import { csrfProtection } from '../../middleware/csrf'
 import { teacherApiPath, teacherRequest, teacherStudyRoutes } from '../../modules/teacher-assessment/study.routes'
+import { createWave } from '../../modules/survey/waves.service'
+import { prepareWave, openWave } from '../../modules/survey/waves.publish'
+import { createLinkedResearchIdentity, hashResearchCredential } from '../../modules/survey/identity.service'
 import { generateToken } from '../../utils/jwt'
 import { catalog, draft, digest } from './publication-fixture'
 
@@ -14,6 +17,9 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
   const csrf = randomUUID()
   beforeAll(async() => {
     if (url !== process.env.DATABASE_URL) throw new Error('Explicit teacher integration database must match the application database')
+    vi.stubEnv('SURVEY_WORKSPACE_ENABLED','true')
+    vi.stubEnv('SURVEY_PUBLICATION_ENABLED','true')
+    vi.stubEnv('DATA_ENCRYPTION_KEY','34'.repeat(32))
     const user = await db.user.create({data:{username:'teacher-study-'+randomUUID(),accountDomain:'SURVEY',passwordHash:'synthetic-only'}})
     ownerId = user.id
     const login = 'r'+randomUUID().replace(/-/g,'').slice(0,18)
@@ -21,7 +27,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     await db.surveyResearcherGrant.create({data:{userId:ownerId,status:'ACTIVE',grantedBy:ownerId}})
     await db.surveyMfaCredential.create({data:{userId:ownerId,enabled:true,secretCipher:'synthetic-only'}})
     projectId = randomUUID()
-    await db.surveyProject.create({data:{id:projectId,ownerUserId:ownerId,title:'Synthetic teacher study',collectionMode:'SINGLE_UNLINKED'}})
+    await db.surveyProject.create({data:{id:projectId,ownerUserId:ownerId,title:'Synthetic teacher study',collectionMode:'LINKED_WAVES'}})
     organizationId = randomUUID()
     await db.organization.create({data:{id:organizationId,name:'Synthetic integration organization',createdByUserId:ownerId}})
     await db.teacherProjectScope.create({data:{projectId,organizationId,authorizedOwnerId:ownerId,canAdminister:true,canPublish:false,
@@ -40,6 +46,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
   afterAll(async() => {
     if (server) await new Promise<void>(resolve => server.close(() => resolve()))
     await db.$disconnect()
+    vi.unstubAllEnvs()
   })
   async function post(path:string,body:unknown,key:string=randomUUID(),headers:Record<string,string>={}) {
     const result = await fetch(origin+path,{method:'POST',headers:{'Content-Type':'application/json',Cookie:cookie,
@@ -57,6 +64,18 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     expect((await post('/studies',{...draft,ownerId})).status).toBe(422)
     expect((await post('/studies',{text:'x'.repeat(1048576)})).status).toBe(413)
   })
+  it('keeps unlinked Survey projects in draft with a specific publication blocker',async() => {
+    const unlinked=await db.surveyProject.create({data:{id:randomUUID(),ownerUserId:ownerId,title:'Synthetic single session',collectionMode:'SINGLE_UNLINKED'}})
+    await db.teacherProjectScope.create({data:{projectId:unlinked.id,organizationId,authorizedOwnerId:ownerId,canAdminister:true,canPublish:true,
+      audiencePolicyHash:digest,wavePlanRef:'test-wave',authorityRef:'test-scope'}})
+    const headers={'X-Survey-Project-Id':unlinked.id}
+    const result=await post('/studies',draft,randomUUID(),headers)
+    expect(result.data.preflight.blockingErrors).toMatchObject([{code:'SURVEY_LINKED_IDENTITY_REQUIRED'}])
+    const path='/studies/'+result.data.studyId
+    const report=await post(path+'/validate',{},randomUUID(),headers)
+    const activation=await post(path+'/activate',{expectedManifestHash:report.data.manifestHash,approvalRecordRef:'test',participantContactRef:'test'},randomUUID(),headers)
+    expect(activation.error).toMatchObject({code:'PUBLICATION_NOT_READY',fieldErrors:[{code:'SURVEY_LINKED_IDENTITY_REQUIRED'}]})
+  })
   it('serializes parallel duplicate commands and checks authority again before replay',async() => {
     const key = randomUUID(), count = await db.teacherStudy.count({where:{projectId}})
     const [one,two] = await Promise.all([post('/studies',draft,key),post('/studies',draft,key.toUpperCase())])
@@ -67,6 +86,55 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     await db.teacherProjectScope.update({where:{projectId},data:{revokedAt:new Date()}})
     try { expect((await post('/studies',draft,key)).status).toBe(403) }
     finally { await db.teacherProjectScope.update({where:{projectId},data:{revokedAt:null}}) }
+  })
+  it('binds consent to the current Survey participant and excludes researcher-only, revoked and cross-project credentials',async() => {
+    const {studyId} = (await post('/studies',draft)).data, path='/studies/'+studyId
+    const hash=(await post(path+'/validate',{})).data.manifestHash
+    await db.teacherProjectScope.update({where:{projectId},data:{canPublish:true}})
+    await db.teacherStudyApproval.create({data:{id:randomUUID(),studyId,recordRef:'enroll-approval',contactRef:'test-contact',manifestHash:hash}})
+    expect((await post(path+'/activate',{expectedManifestHash:hash,approvalRecordRef:'enroll-approval',participantContactRef:'test-contact'})).status).toBe(200)
+    const tool=await db.surveyInstrumentDraft.create({data:{id:randomUUID(),projectId,instrumentKey:'syntheticintake',kind:'FORM',title:'Synthetic intake',
+      definition:{schemaVersion:2,pages:[{pageKey:'intro',title:'Intake',questions:[{itemKey:'choice',type:'SINGLE',prompt:'Synthetic choice',required:true,
+        options:[{optionKey:'one',label:'One'},{optionKey:'two',label:'Two'}]}]}]}}})
+    const wave=await createWave(ownerId,projectId,{requestId:randomUUID(),title:'Synthetic intake',instrumentIds:[tool.id],
+      consentText:'Synthetic test consent to link repeated participation. Participation is voluntary and withdrawal is available.',generalText:'Synthetic test',
+      linkageNoticeConfirmed:true,allowNewParticipants:true})
+    await prepareWave(ownerId,projectId,wave.id,wave.revision)
+    const ready=await db.surveyWave.findUniqueOrThrow({where:{id:wave.id}})
+    const opened=await openWave(ownerId,projectId,wave.id,ready.revision)
+    const entry=new URLSearchParams(new URL(opened.researchUrl!,'http://survey.localhost').hash.slice(1)).get('entry')!
+    const {researchCode,accessCredential:secret}=await createLinkedResearchIdentity({projectId,waveId:wave.id,entryToken:entry,consentVersion:1,consent:true})
+    const person=await db.surveyParticipant.findUniqueOrThrow({where:{projectId_researchCode:{projectId,researchCode}}})
+    const headers={Cookie:'huisurvey_research_csrf='+csrf,Authorization:'Bearer '+secret,'X-Survey-Research-Code':researchCode}
+    const input={consentAccepted:true,consentVersion:'1.0.0',eligibilityDeclarations:{adult:true,teachingStatus:'NEW_TEACHER'}}
+    expect((await post(path+'/enroll',input)).status).toBe(403)
+    expect((await post(path+'/enroll',input,randomUUID(),headers)).error.code).toBe('INELIGIBLE')
+    await db.teacherParticipantEligibility.create({data:{id:randomUUID(),participantId:person.id,projectId,evidenceRef:'synthetic-declaration',
+      adultStatus:'ADULT',synthetic:true,teachingStatus:'NEW_TEACHER',readsChinese:true,ordinaryK12:true,currentlyTeaching:true,taughtInLastYear:true,
+      teachingMonths:6,verifiedAt:new Date()}})
+    expect((await post(path+'/enroll',{...input,consentAccepted:false},randomUUID(),headers)).error.code).toBe('CONSENT_REQUIRED')
+    expect((await post(path+'/enroll',{...input,synthetic:true},randomUUID(),headers)).status).toBe(422)
+    const otherProject=await db.surveyProject.create({data:{id:randomUUID(),ownerUserId:ownerId,title:'Other synthetic project',collectionMode:'LINKED_WAVES'}})
+    const otherSecret=randomBytes(32).toString('base64url')
+    await db.surveyParticipant.create({data:{id:randomUUID(),projectId:otherProject.id,researchCode,credentialHash:hashResearchCredential(otherSecret)}})
+    expect((await post(path+'/enroll',input,randomUUID(),{...headers,Authorization:'Bearer '+otherSecret})).status).toBe(403)
+    vi.stubEnv('SURVEY_PUBLICATION_ENABLED','false')
+    try {
+      expect((await post(path+'/enroll',input,randomUUID(),headers)).status).toBe(404)
+      expect(await db.teacherEnrollment.count({where:{studyId}})).toBe(0)
+    } finally { vi.stubEnv('SURVEY_PUBLICATION_ENABLED','true') }
+    const key=randomUUID()
+    const [a,b,c]=await Promise.all([post(path+'/enroll',input,key,headers),post(path+'/enroll',input,key.toUpperCase(),headers),post(path+'/enroll',input,randomUUID(),headers)])
+    expect([a.status,b.status,c.status]).toEqual([201,201,201])
+    expect(a.data).toEqual(b.data)
+    expect(a.data).toEqual(c.data)
+    expect(a.data).toEqual({enrollmentId:expect.any(String),adultEvidence:'VERIFIED',allowedWaves:['SINGLE']})
+    expect(await db.teacherEnrollment.count({where:{studyId}})).toBe(1)
+    const row=await db.teacherEnrollment.findUniqueOrThrow({where:{id:a.data.enrollmentId}})
+    expect(row.participantPseudonym).not.toBe(person.id)
+    expect(row.existingIdentityRef).toBe(person.id)
+    await db.surveyParticipant.update({where:{id:person.id},data:{credentialRevokedAt:new Date()}})
+    expect((await post(path+'/enroll',input,key,headers)).status).toBe(403)
   })
   it('rolls activation back when its project scope expires while waiting for approval',async() => {
     const created = await post('/studies',draft)

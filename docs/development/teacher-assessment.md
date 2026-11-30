@@ -59,8 +59,16 @@ Survey 的项目负责人可以对具有独立组织授权的项目调用以下�
 
 服务端从 `TEACHER_ASSESSMENT_DEVKIT_ROOT` 指定的私有目录获取冻结开发包。迁移 `20261130123000_teacher_study_publication` 新增项目授权范围、研究草稿、发布批准、冻结清单及写请求回执。各表初始为空。真实授权及批准引用由组织的行政流程提供。发布接口只接受已登记、与具体项目和清单匹配的批准记录。清单单独保存规范版本、同意、用途、保留期、时区、受众策略及波次规则。C 的四个候选题本按组轮换，每个波次的在线核心只含一套轮换题本和该波次规定的活动。
 
-六个可选外部量表默认关闭。现有 Survey 标准组合能核验 C/P/R，现有研究者工具授权的主体是用户。开放外部量表还需接入精确的 Survey 组织授权及原工具证据链。C 的可选微课程还需接到原生回执。选择这些扩展会返回具体预检缺项。入组、作答及撤回将在同一 PR2 中继续接入。
+六个可选外部量表默认关闭。现有 Survey 标准组合能核验 C/P/R，现有研究者工具授权的主体是用户。开放外部量表还需接入精确的 Survey 组织授权及原工具证据链。C 的可选微课程还需接到原生回执。选择这些扩展会返回具体预检缺项。作答及撤回将在同一 PR2 中继续接入。
 
 在 backend 目录运行 `node_modules/.bin/tsx scripts/check-teacher-publication.ts /private/path/to/teacher_assessment_devkit` 可检查三种预设，同时输出供冻结 OpenAPI 核验的三条合成发布响应。发布事务测试使用一次性 PostgreSQL。将 `TEACHER_STUDY_TEST_DATABASE_URL` 与 `DATABASE_URL` 指向同一个已迁移的测试库，再运行 `node_modules/.bin/vitest run src/__tests__/teacher-assessment/study-publication{,.postgres.integration}.test.ts`。
 
 回退应用可恢复上一版本，新增表保留已生成的审批及冻结记录。此次迁移没有改写已有 Survey 答卷。审计与历史恢复依赖已发布清单，数据库阻止更新和删除清单行。
+
+## PR2 参与者入组
+
+`POST /api/teacher-assessments/v1/studies/{studyId}/enroll` 使用 Survey 参与者原有的项目内研究编号和访问凭据。研究编号放在 `X-Survey-Research-Code`，凭据放在 `Authorization: Bearer …`，同时发送 Survey CSRF 与幂等键。服务端将凭据与当前项目中有效的参与者匹配，研究者登录态单独校验项目管理操作。项目预检要求 Survey 使用 LINKED_WAVES 身份模式。参与者通过已开放的 Survey 波次入口取得或恢复本项目的研究凭据，再同意教师研究的具体条款。Survey 关闭采集时，教师入组同步关闭。
+
+入组读取该研究的冻结同意版本、模式和成人声明策略，以及该参与者在项目内带来源引用的资格记录。A 核对教师培养、拟入职或新教师阶段及教龄上限，B 核对目前任教，C 允许目前或近一年任教。成年人经既有身份资料核验时记录 `VERIFIED`。资料未知且冻结项目允许成人声明时记录 `DECLARED`。已知未成年、研究同意缺失或案件与运行模式不匹配时拒绝入组。DEMO 仅接受合成人员。
+
+迁移 `20261130130500_teacher_enrollments` 新增资格记录和入组表。服务端保存项目内身份引用、研究伪名和同意时间。真实环境需由获准的身份或资格来源提供对应记录和有效截止时间；该时间应覆盖教龄、当前任教或近一年任教资格的最早失效点，并由管理流程配置组织范围和批准引用。入组成功返回允许的波次，具体题本、开放窗口和模块启动在作答阶段核验。
