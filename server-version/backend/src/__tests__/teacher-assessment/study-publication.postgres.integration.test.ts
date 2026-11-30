@@ -972,7 +972,8 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(start.data.modules.filter((m:{kind:string})=>m.kind==='PARTICIPANT_RUNTIME').map((m:{moduleId:string})=>m.moduleId)).toEqual(moduleIds)
       expect((await fetch(origin+prefix+'C-RESOURCES/delivery',{headers:actor.headers})).status).toBe(409)
       const kit=JSON.parse(readFileSync(join(root,'fixtures/C_scoring_examples.json'),'utf8'))
-      const fixture=kit.fixtures.find((example:{fixtureId:string})=>example.fixtureId==='C-FX-19')
+      const fixture=kit.cases.find((example:{fixtureId:string})=>example.fixtureId==='C-FX-19')
+      expect(fixture).toBeDefined()
       const source=release.delivery.slots.get('C-RESOURCES')!.selfReport!
       if (source.moduleId!=='C-RESOURCES') throw new Error('Missing C resource source')
       let childId=''
