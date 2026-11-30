@@ -1,11 +1,13 @@
 import type { SituationDefinitionV1 } from './situation-definition'
 import { createSituationalResponseValidator, scoreSituational, type SituationalResponse, type SituationalResultV1, type SituationalScoringOptions } from './situation-scoring'
 
-export const SUPPORTED_SITUATIONAL_MODEL_VERSIONS = { PROVISIONAL_SCALAR: '1', EXPERT_KEY: '1', AUTHOR_KEY_SUM: '1' } as const
+export const SUPPORTED_SITUATIONAL_MODEL_VERSIONS = { PROVISIONAL_SCALAR: '1', EXPERT_KEY: '1', AUTHOR_KEY_SUM: '1', RAW_CAPTURE: '1' } as const
 
 export function assertSituationalScorerAvailable(definition: Pick<SituationDefinitionV1, 'scoring'>): void {
   const model = definition.scoring.model
   if (!model) return
+  if (model.modelKey === 'RAW_CAPTURE' && (definition.scoring.publishedMetrics.length || definition.scoring.choiceScores.length ||
+      model.expertKey || model.parameterSet)) throw new Error('Raw capture cannot define scores or calibration parameters')
   if (!(model.modelKey in SUPPORTED_SITUATIONAL_MODEL_VERSIONS) || SUPPORTED_SITUATIONAL_MODEL_VERSIONS[model.modelKey as keyof typeof SUPPORTED_SITUATIONAL_MODEL_VERSIONS] !== model.modelVersion) throw new Error(`Unsupported Situational scorer: ${model.modelKey}@${model.modelVersion}; no scalar fallback`)
 }
 
@@ -21,6 +23,10 @@ export function scoreSituationalModel(definition: SituationDefinitionV1, respons
   if (!options.responsesValidated) {
     const validate = createSituationalResponseValidator(definition), seen = new Set<string>()
     for (const response of responses) { validate(response); const pair = `${response.sceneKey}:${response.channelKey}`; if (seen.has(pair)) throw new Error(`Duplicate raw observation: ${pair}`); seen.add(pair) }
+  }
+  if (model.modelKey === 'RAW_CAPTURE') {
+    return { metrics: [], quality: { status: 'limited', flags: ['raw_capture_only'] },
+      model: { modelKey: model.modelKey, modelVersion: model.modelVersion, scoringVersion: definition.scoring.scoringVersion } }
   }
   const isSum = model.modelKey === 'AUTHOR_KEY_SUM'
   const nonanswers = new Set(definition.scenes.flatMap(s => s.channels.flatMap(c => c.responseType === 'SINGLE_CHOICE' ? c.options.filter(o => o.nonanswerReason).map(o => `${s.sceneKey}:${c.channelKey}:${o.optionKey}`) : [])))

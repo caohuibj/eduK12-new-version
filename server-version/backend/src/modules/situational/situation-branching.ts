@@ -8,6 +8,7 @@ import {
   situationalMeasurementSceneSchema,
   situationalOpaqueKeySchema,
   validateSituationDefinition,
+  situationalPublicationIssues,
   type DefinitionIssue,
   type SituationDefinitionV1,
   type SituationDefinitionValidationOptions,
@@ -28,6 +29,7 @@ export const situationalBranchChannelPolicySchema = z.object({
   channelKey: situationalOpaqueKeySchema,
   measurementRole: situationalMeasurementRoleSchema.optional(),
   required: z.boolean().optional(),
+  requireAnswerOrReason: z.literal(true).optional(),
   interactionRole: situationalInteractionRoleSchema.optional(),
 }).strict()
 export type SituationalBranchChannelPolicy = z.infer<typeof situationalBranchChannelPolicySchema>
@@ -92,6 +94,7 @@ export type SituationalBranchSceneNode = z.infer<typeof situationalBranchSceneNo
 export const situationalBranchFlowSchema = z.object({
   strategy: z.literal('BRANCHING_DAG_V1'),
   entryNodeKey: situationalOpaqueKeySchema,
+  confirmationOrder: z.enum(['SEQUENTIAL', 'CONFIRMED_PATH']).optional(),
   nodes: z.array(situationalBranchFlowNodeSchema).min(2),
 }).strict()
 export type SituationalBranchFlow = z.infer<typeof situationalBranchFlowSchema>
@@ -111,14 +114,36 @@ export const situationalBranchSamplingSchema = z.object({
  * presentation/traversal graph. Keeping V1 as a separate exported contract
  * prevents V2 policy from mutating published V1 definitions or hashes.
  */
-export const situationDefinitionV2Schema = situationDefinitionSchema.extend({
+export const situationalV2ContentShape = situationDefinitionSchema.extend({
   schemaVersion: z.literal(2),
   scenes: z.array(situationalMeasurementSceneSchema).min(1).max(120),
   sampling: situationalBranchSamplingSchema,
   flow: situationalBranchFlowSchema,
   researchAssignment: researchAssignmentSchema.optional(),
 })
+// Keep the original scored schema intact. Only an explicit raw-capture model can omit all metrics.
+const captureScoring = situationDefinitionSchema.shape.scoring.extend({
+  model: situationDefinitionSchema.shape.scoring.shape.model.unwrap().extend({
+    modelKey: z.literal('RAW_CAPTURE'), parameterSet: z.never().optional(), expertKey: z.never().optional(),
+  }),
+  publishedMetrics: situationDefinitionSchema.shape.scoring.shape.publishedMetrics.element.array().length(0),
+  choiceScores: situationDefinitionSchema.shape.scoring.shape.choiceScores.unwrap().element.array().length(0).default([]),
+})
+const captureReport = situationDefinitionSchema.shape.report.extend({
+  primaryMetricKeys: z.array(z.string()).length(0), metricOrder: z.array(z.string()).length(0),
+  interpretations: situationDefinitionSchema.shape.report.shape.interpretations.unwrap().element.array().length(0).default([]),
+  narrative: z.never().optional(),
+})
+const scoredBranchingSchema = situationalV2ContentShape.refine(
+  d => d.scoring.model?.modelKey !== 'RAW_CAPTURE', { path: ['scoring', 'model'] },
+)
+const captureBranchingSchema = situationalV2ContentShape.extend({ scoring: captureScoring, report: captureReport })
+export const situationDefinitionV2Schema = z.union([scoredBranchingSchema, captureBranchingSchema])
 export type SituationDefinitionV2 = z.infer<typeof situationDefinitionV2Schema>
+
+const captureDiagnosticDiscriminator = z.object({
+  scoring: z.object({ model: z.object({ modelKey: z.literal('RAW_CAPTURE') }) }),
+})
 
 const asV1Definition = (definition: SituationDefinitionV2): SituationDefinitionV1 => {
   const {
@@ -199,8 +224,14 @@ export const validateBranchingSituationDefinition = (
 ): { definition?: SituationDefinitionV2; issues: DefinitionIssue[] } => {
   const parsed = situationDefinitionV2Schema.safeParse(value)
   if (!parsed.success) {
+    // Keep the union as the acceptance contract. For an invalid definition,
+    // report the applicable branch's field errors rather than the root union error.
+    const diagnosticSchema = captureDiagnosticDiscriminator.safeParse(value).success
+      ? captureBranchingSchema : scoredBranchingSchema
+    const diagnostic = diagnosticSchema.safeParse(value)
+    const diagnosticIssues = diagnostic.success ? parsed.error.issues : diagnostic.error.issues
     return {
-      issues: parsed.error.issues.map((entry) => ({
+      issues: diagnosticIssues.map((entry) => ({
         path: entry.path.join('.') || 'definition',
         message: entry.message,
         severity: 'error',
@@ -209,12 +240,18 @@ export const validateBranchingSituationDefinition = (
   }
 
   const definition = parsed.data
-  const commonValidation = validateSituationDefinition(asScoredV1Definition(definition), { ...options, allowMeasurementBundle: true })
+  const captureOnly = definition.scoring.model?.modelKey === 'RAW_CAPTURE'
+  const commonValidation = captureOnly
+    ? { issues: situationalPublicationIssues(asV1Definition(definition), options) }
+    : validateSituationDefinition(asScoredV1Definition(definition), { ...options, allowMeasurementBundle: true })
   // Expert models own construct × response mappings; retain common report/media/identity gates.
   if (definition.scoring.model && definition.scoring.model.modelKey !== 'PROVISIONAL_SCALAR') {
     commonValidation.issues = commonValidation.issues.filter(i => !(i.path.startsWith('scoring.choiceScores') || i.path.startsWith('scoring.publishedMetrics') && !i.path.endsWith('.key') || /scenes\.\d+\.channels/.test(i.path)))
   }
   const issues: DefinitionIssue[] = [...commonValidation.issues, ...validateSituationalScientificDesign(definition)]
+  if (definition.flow.confirmationOrder && !captureOnly) {
+    issues.push(issue('flow.confirmationOrder', 'Sequential confirmation requires the capture-only model'))
+  }
   const nodeIndexByKey = new Map<string, number>()
   const nodeByKey = new Map<string, SituationalBranchFlowNode>()
   const sceneNodeIndexBySceneKey = new Map<string, number>()
@@ -270,6 +307,9 @@ export const validateBranchingSituationDefinition = (
     }
 
     if (node.nodeType !== 'SCENE') return
+    if (definition.flow.confirmationOrder === 'SEQUENTIAL' && node.transition.type !== 'NEXT') {
+      issues.push(issue(`flow.nodes.${nodeIndex}.transition`, 'Sequential confirmations require fixed NEXT transitions'))
+    }
 
     if (sceneNodeIndexBySceneKey.has(node.sceneKey)) {
       issues.push(issue(`flow.nodes.${nodeIndex}.sceneKey`, `同一场景只能绑定一个分支节点：${node.sceneKey}`))
@@ -321,6 +361,10 @@ export const validateBranchingSituationDefinition = (
     const channelByKey = new Map(scene.channels.map((channel) => [channel.channelKey, channel] as const))
     const policyKeys = new Set<string>()
     node.channelPolicies?.forEach((policy, policyIndex) => {
+      if (policy.requireAnswerOrReason && (!captureOnly || definition.flow.confirmationOrder !== 'SEQUENTIAL' ||
+          policy.required !== false || policy.measurementRole !== 'RAW_ONLY')) {
+        issues.push(issue(`flow.nodes.${nodeIndex}.channelPolicies.${policyIndex}.requireAnswerOrReason`, 'Missingness confirmation requires an optional sequential raw channel'))
+      }
       if (policyKeys.has(policy.channelKey)) {
         issues.push(issue(
           `flow.nodes.${nodeIndex}.channelPolicies.${policyIndex}.channelKey`,

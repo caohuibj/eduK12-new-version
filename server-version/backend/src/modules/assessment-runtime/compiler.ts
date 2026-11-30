@@ -307,7 +307,7 @@ export const compileSituationRuntime = (input: {
     runtimeCapabilities: {
       standalone: true,
       embedded: true,
-      aggregateEligible: true,
+      aggregateEligible: definition.scoring.model?.modelKey !== 'RAW_CAPTURE',
       collectionFacts: false,
       supported: true,
     },

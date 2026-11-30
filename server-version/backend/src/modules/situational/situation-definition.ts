@@ -528,6 +528,12 @@ export const validateSituationDefinition = (
     }
   })
 
+  issues.push(...situationalPublicationIssues(definition, options))
+  return { definition, issues }
+}
+
+export function situationalPublicationIssues(definition: SituationDefinitionV1, options: SituationDefinitionValidationOptions): DefinitionIssue[] {
+  const issues: DefinitionIssue[] = []
   if (options.forPublish) {
     definition.scenes.forEach((scene, sceneIndex) => {
       if (scene.stimulus.type !== 'TEXT_V1' && !hasText(scene.stimulus.text)) {
@@ -548,7 +554,7 @@ export const validateSituationDefinition = (
     issues.push({ path: 'license', message: '自有内容将按描述性自定义测评展示', severity: 'warning' })
   }
 
-  return { definition, issues }
+  return issues
 }
 
 const stableValue = (value: unknown): unknown => {

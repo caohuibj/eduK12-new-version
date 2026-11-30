@@ -1,0 +1,110 @@
+import { describe, expect, it } from 'vitest'
+import { compileFixedChoiceModule, projectChoiceItem } from '../../modules/teacher-assessment/bank.compiler'
+import { parseChoiceItem } from '../../modules/teacher-assessment/bank.schema'
+import { aggregateGroup, deriveChoiceFacts } from '../../modules/teacher-assessment/derived-scoring'
+import { factsFromNativeChoices } from '../../modules/teacher-assessment/native-choice-facts'
+import type { FixedChoiceModule } from '../../modules/teacher-assessment/release.manifest'
+import { confidenceFacts } from '../../modules/teacher-assessment/confidence'
+import { compileDynamicCase, projectDynamicCase, scoreDynamicCase } from '../../modules/teacher-assessment/dynamic-case'
+import { runnerSituationRuntimeDefinition, validateSituationRuntimeDefinition } from '../../modules/situational/situation-runtime-definition'
+
+import { freezeSituationalRuntimeAtAttemptStart } from '../../modules/assessment-runtime/situational-runtime-snapshot'
+import { deriveAuthoritativeSituationalTrajectory, projectReachableSituationDefinitionForScoring } from '../../modules/situational/situation-trajectory'
+import { scoreSituationalModel } from '../../modules/situational/situation-model-resolver'
+
+const source = {
+  itemId: 'TEST-1', moduleId: 'TEST-MODULE', type: 'SINGLE_CHOICE', construct: 'demo', stem: 'Synthetic prompt',
+  stimulus: 'Synthetic material', targetSeconds: 15, maxScore: 1, key: 'a', confidencePrompt: 'Confidence?',
+  confidenceValues: [25, 50, 75, 95], options: ['a', 'b', 'c', 'd'].map((optionId, i) => ({
+    optionId, text: 'Option ' + optionId, score: i === 0 ? 1 : 0, feedback: 'private answer explanation',
+  })),
+}
+const item = parseChoiceItem(source)
+const module: FixedChoiceModule = { scenario: 'A', moduleId: 'A-REASONING', contentVersion: '1.0.0',
+  scoringVersion: '1.0.0', reportVersion: '1.0.0', title: 'Synthetic', items: [{ ...item, moduleId: 'A-REASONING' }] }
+const entry = { sceneKey: 'A-REASONING-ENTRY', channelKey: 'instruction_confirm', responseValue: 'ACKNOWLEDGED' }
+const answer = { sceneKey: item.itemId, channelKey: 'answer', responseValue: 'a' }
+const native = (responses: typeof entry[]) => factsFromNativeChoices(module, { schemaVersion: 1, attemptEpoch: 1, responses,
+  researchCapture: { captureVersion: 'situational-capture-v1', definitionHash: '0'.repeat(64), assignmentIdentity: '0'.repeat(64), events: [] } })
+
+describe('teacher fixed choices', () => {
+  it('rejects inconsistent server keys and never projects author fields', () => {
+    expect(() => parseChoiceItem({ ...source, key: 'b' })).toThrow()
+    expect(() => parseChoiceItem({ ...source, options: [...source.options.slice(0, 3), source.options[0]] })).toThrow()
+    expect(projectChoiceItem(item).options[0]).toEqual({ optionId: 'a', text: 'Option a' })
+    const { definition, runtime } = compileFixedChoiceModule(module)
+    expect(runtime.sourceDefinitionHash).toMatch(/^[a-f0-9]{64}$/)
+    expect(definition.scoring.model?.expertKey).toHaveLength(5)
+    const delivery = JSON.stringify(runnerSituationRuntimeDefinition(definition))
+    expect(delivery).not.toMatch(/expertKey|contribution|private answer explanation/)
+  })
+  it('freezes the bank scoring version and runs its registered native engine', () => {
+    const { definition, runtime } = compileFixedChoiceModule(module)
+    const snapshot = freezeSituationalRuntimeAtAttemptStart({ instrumentKey: module.moduleId, instrumentVersion: module.contentVersion, definition })
+    const invalid = structuredClone(definition)
+    invalid.flow.confirmationOrder = 'SEQUENTIAL'
+    expect(validateSituationRuntimeDefinition(invalid).issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: 'flow.confirmationOrder', severity: 'error' })]))
+    expect(() => freezeSituationalRuntimeAtAttemptStart({ instrumentKey: module.moduleId, instrumentVersion: module.contentVersion, definition: invalid })).toThrow()
+    expect(snapshot.scoringVersion).toBe(module.scoringVersion)
+    expect(snapshot.compiledRuntimeHash).toBe(runtime.compiledRuntimeHash)
+    const projected = projectReachableSituationDefinitionForScoring(definition, deriveAuthoritativeSituationalTrajectory(definition, [entry, answer]))
+    expect(scoreSituationalModel(projected, [answer]).metrics[0]).toMatchObject({ key: item.itemId, value: 1 })
+  })
+  it('counts an actual acknowledgement separately and rejects a missing or declined one', () => {
+    expect(native([entry]).groups[0]).toMatchObject({ assignedCount: 1, validCount: 0, earned: null })
+    expect(native([entry, answer]).groups[0]).toMatchObject({ assignedCount: 1, earned: 1 })
+    expect(() => factsFromNativeChoices(module, { schemaVersion: 1, attemptEpoch: 1, responses: [entry] })).toThrow('MISSING_EXPOSURE_EVIDENCE')
+    expect(() => native([answer])).toThrow('CONFIRMATION_REQUIRED')
+    expect(() => native([{ ...entry, responseValue: 'DECLINED' }])).toThrow('INVALID_INSTRUCTION')
+    expect(() => native([entry, answer, answer])).toThrow('INVALID_NATIVE_CHANNEL')
+  })
+  it('separates explicit unknown from absence and preserves the scenario confidence policy', () => {
+    const unknown = { itemId: item.itemId, status: 'DONT_KNOW', confidence: 95 }
+    for (const scenario of ['B', 'C'] as const) {
+      const facts = deriveChoiceFacts({ ...module, scenario }, [unknown])
+      expect(facts.groups[0]).toMatchObject({ validCount: 1, earned: 0 })
+      expect(facts.confidence.pairedCount).toBe(scenario === 'B' ? 1 : 0)
+    }
+    expect(() => deriveChoiceFacts(module, [unknown])).toThrow('UNEXPECTED_CONFIDENCE')
+    expect(native([entry]).results[0]).toMatchObject({ status: 'NOT_REACHED', score: null })
+    expect(() => deriveChoiceFacts(module, [{ itemId: item.itemId, status: 'TIMEOUT' }])).toThrow()
+    expect(deriveChoiceFacts(module, [{ itemId: item.itemId, status: 'TIMEOUT', origin: 'IMPORT',
+      sourceDigest: 'a'.repeat(64) }]).results[0]).toMatchObject({ status: 'TIMEOUT', score: null })
+    expect(() => deriveChoiceFacts(module, [{ itemId: item.itemId, status: 'ANSWERED', optionId: 'a', score: 1 }])).toThrow()
+  })
+  it('keeps missingness and insufficient coverage out of displayed aggregates', () => {
+    expect(aggregateGroup([...Array(9).fill(1), null, null, null], 1).displayPercent).toBeNull()
+    expect(aggregateGroup([...Array(10).fill(1), null, null], 1).displayPercent).toBe(100)
+    expect(aggregateGroup([3, 2, 1, 2], 3)).toMatchObject({ earned: 8, validMax: 12, displayPercent: null })
+    const pair = { probability: 0.75, outcome: 1 }
+    expect(confidenceFacts(Array(7).fill(pair)).brierDisplayable).toBe(false)
+    expect(confidenceFacts(Array(8).fill(pair))).toMatchObject({ brierDisplayable: true, discrimination: null })
+  })
+})
+
+describe('teacher dynamic case delivery', () => {
+  const rounds = ['one', 'two', 'three'].map((nodeId, i, ids) => {
+    const next = ids[i + 1] ?? 'end'
+    return { nodeId, round: i + 1, title: nodeId, prompt: 'choose', commonEvidence: 'evidence-' + nodeId,
+      actions: ['a', 'b'].map((optionId, score) => ({ optionId, text: optionId, score, nextNodeId: next,
+        consequence: nodeId + '-' + optionId + '-consequence' })), allowSkip: true, allowStopCase: true, maxScore: 3, skipNextNodeId: next }
+  })
+  const source = { itemId: 'B-example', moduleId: 'B-DYN', type: 'DYNAMIC_THREE_ROUND', title: 'demo', stem: 'demo',
+    stimulus: { entryNodeId: 'one', terminalNodeId: 'end', rounds } }
+  const item = compileDynamicCase(source)
+  it('releases only evidence for the current round and the last confirmed action', () => {
+    expect(JSON.stringify(projectDynamicCase(item, []))).not.toMatch(/one-a-consequence|one-b-consequence|evidence-two|evidence-three|"score"/)
+    const history = [{ nodeId: 'one', status: 'ANSWERED' as const, optionId: 'b' }]
+    const view = projectDynamicCase(item, history)
+    expect(view.consequence).toBe('one-b-consequence')
+    expect(JSON.stringify(view)).not.toMatch(/one-a-consequence|evidence-three/)
+    expect(scoreDynamicCase(item, history).roundScores).toEqual([1, null, null])
+    expect(() => projectDynamicCase(item, [{ nodeId: 'two', status: 'SKIPPED' }])).toThrow('INVALID_DYNAMIC_HISTORY')
+  })
+  it('rejects cycles and a decision after early stop', () => {
+    expect(() => compileDynamicCase({ ...source, stimulus: { ...source.stimulus, rounds: [
+      { ...rounds[0], skipNextNodeId: 'one' }, ...rounds.slice(1),
+    ] } })).toThrow('INVALID_DYNAMIC_EDGE')
+    expect(() => projectDynamicCase(item, [{ nodeId: 'one', status: 'STOPPED' }, { nodeId: 'two', status: 'SKIPPED' }])).toThrow()
+  })
+})

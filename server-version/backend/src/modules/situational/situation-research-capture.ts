@@ -1,3 +1,4 @@
+import { currentOrderedNode } from './ordered-node-confirmation'
 import { createHash } from 'node:crypto'
 import type { SituationRuntimeDefinition } from './situation-runtime-definition'
 import { deriveAuthoritativeSituationalTrajectory } from './situation-trajectory'
@@ -30,10 +31,12 @@ export function validateSituationalResearchCapture(input: {
 }): SituationalResearchCapture | undefined {
   const { definition, responses } = input
   const staged = definition.schemaVersion === 2 && definition.flow.nodes.some(n => n.nodeType === 'SCENE' && n.responseStages)
-  if (!input.capture) { if (staged || definition.schemaVersion === 2 && definition.researchAssignment) throw new Error('Frozen research design requires capture evidence'); return undefined }
+  const sequential = definition.schemaVersion === 2 && Boolean(definition.flow.confirmationOrder)
+  if (!input.capture) { if (sequential || staged || definition.schemaVersion === 2 && definition.researchAssignment) throw new Error('Frozen research design requires capture evidence'); return undefined }
   const capture = researchCaptureSchema.parse(input.capture)
   if (capture.definitionHash !== input.definitionHash || capture.assignmentIdentity !== input.assignment.assignmentIdentity) throw new Error('Research capture frozen identity mismatch')
   if (definition.schemaVersion !== 2) throw new Error('Research capture requires V2')
+  if (sequential && currentOrderedNode(definition, capture.events, capture.unansweredReasons) !== null) throw new Error('Final submission has unconfirmed stages')
   const validator = createSituationalResponseValidator(asLinearSituationDefinition(definition))
   const current = new Map<string, SituationalResponse>(), first = new Set<string>(), exposures = new Set<string>(), confirmed = new Set<string>(), probeExposed = new Set<string>()
   let lastTime = -1
