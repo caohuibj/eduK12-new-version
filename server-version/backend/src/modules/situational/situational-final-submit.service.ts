@@ -2,7 +2,7 @@ import {assertCurrentStudyPrincipal} from '../anonymous-study/admission-principa
 import { lockTrainingFlowFinalAdmission, requiresTrainingFlowFinalLock } from '../composite/training-variant-child-scope'
 import { onlineSituationalTaskSatisfied, SJT_ONLINE_PROTOCOL_FLAG, SJT_ONLINE_UNSATISFIED_FLAG } from './situational-task-satisfaction'
 import { normalizeSjtOnlineResponses } from './authoring/online'
-import { situationalLegacyFinalSubmitSchema, situationalOnlineFinalSubmitSchema } from './situational-final-submit.schema'
+import { situationalLegacyFinalSubmitSchema, situationalOnlineFinalSubmitSchema, teacherSituationalFinalSubmitSchema } from './situational-final-submit.schema'
 import { buildSjtNarrative } from './authoring/narrative'
 import { deriveSituationalAssignment, assignedSituationalDefinition } from './situation-assignment'
 import { situationalResponseHistoryIdentities, validateSituationalResearchCapture } from './situation-research-capture'
@@ -250,7 +250,8 @@ export function prepareSituationalFinalSubmission(input: SituationalFinalSubmitS
   const assignedDefinition = assignedSituationalDefinition(snapshot.definition, assignment)
   // Protocol authority belongs to the frozen release, never the request.
   const onlineInput = snapshot.online ? situationalOnlineFinalSubmitSchema.safeParse(inputForValidation(input)) : undefined
-  const legacyInput = !snapshot.online ? situationalLegacyFinalSubmitSchema.safeParse(inputForValidation(input)) : undefined
+  const legacySchema=row.teacherAttemptId!=null?teacherSituationalFinalSubmitSchema:situationalLegacyFinalSubmitSchema
+  const legacyInput = !snapshot.online ? legacySchema.safeParse(inputForValidation(input)) : undefined
   if (onlineInput && !onlineInput.success || legacyInput && !legacyInput.success) {
     throw new InstrumentFinalSubmitError('SUBMISSION_PAYLOAD_CONFLICT', '提交协议与冻结运行时不一致', 400)
   }
@@ -262,7 +263,7 @@ export function prepareSituationalFinalSubmission(input: SituationalFinalSubmitS
   }
   const normalized = normalizeSituationalSubmission(assignedDefinition, onlineNormalized?.responses ?? (legacyInput?.success ? legacyInput.data.responses : []), { requiredValidated: Boolean(onlineNormalized) })
   let researchCapture: typeof input.researchCapture
-  try { researchCapture = validateSituationalResearchCapture({ definition: assignedDefinition, definitionHash: snapshot.definitionHash, assignment, responses: normalized.responses, capture: input.researchCapture }) }
+  try { researchCapture = validateSituationalResearchCapture({ definition: assignedDefinition, definitionHash: snapshot.definitionHash, assignment, responses: normalized.responses, capture: input.researchCapture },row.teacherAttemptId!=null?'TEACHER':'STANDARD') }
   catch (error) { throw new InstrumentFinalSubmitError('SUBMISSION_PAYLOAD_CONFLICT', String(error), 400) }
   const responses = normalized.responses
   const canonical = prepareCanonicalSubmission({ responses, ...(onlineNormalized ? { responseProtocol: 'sjt-online-response-v1', rawResponses: onlineNormalized.rawResponses } : {}), ...(researchCapture ? { researchCapture } : {}) })
@@ -314,11 +315,13 @@ export function deriveSituationalFinalFacts(prepared: PreparedSituationalFinal, 
     attemptEpoch: row.attemptEpoch,
     responses,
     ...(researchCapture ? { researchCapture } : {}),
-  })
+  },row.teacherAttemptId!=null?'TEACHER':'STANDARD')
   const encryptedRawPayload = encryptUnifiedRuntimePayload(rawPayload)
   const encryptedResult = encryptUnifiedRuntimePayload(result)
   const encryptedCanonicalResult = encryptUnifiedRuntimePayload(canonicalResult)
-  const totalTime = Math.max(0, completedAt.getTime() - row.startedAt.getTime())
+  const elapsedMs=Math.max(0,completedAt.getTime()-row.startedAt.getTime())
+  // Teacher visits may span a long pause. The timestamps retain the exact interval when the legacy Int column cannot.
+  const totalTime=row.teacherAttemptId!=null && elapsedMs>2_147_483_647 ? null : elapsedMs
 
   return { result, canonicalResult, rawPayload, encryptedRawPayload, encryptedResult, encryptedCanonicalResult, completedAt, totalTime }
 }

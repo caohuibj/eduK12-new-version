@@ -1,4 +1,10 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { randomBytes, randomUUID } from 'node:crypto'
+import { longitudinalFormFinal } from '../../modules/teacher-assessment/fixed-form-final'
+import { deriveSituationalFinalFacts, prepareSituationalFinalSubmission } from '../../modules/situational/situational-final-submit.service'
+import { situationalLegacyFinalSubmitSchema } from '../../modules/situational/situational-final-submit.schema'
+import { teacherSituationalRawSubmissionPayloadSchema } from '../../modules/situational/situational-raw-submission'
+import { decryptUnifiedRuntimePayload } from '../../modules/assessment-runtime/security'
 import { compileFixedChoiceModule, projectChoiceItem } from '../../modules/teacher-assessment/bank.compiler'
 import { advanceFixedDraft, fixedFormalItem } from '../../modules/teacher-assessment/native-fixed-draft'
 import type { TeacherNativeDraft } from '../../modules/teacher-assessment/native-host'
@@ -59,6 +65,32 @@ describe('teacher fixed choices', () => {
     save({action:'CONTINUE',revision,nodeKey})
     expect(fixedFormalItem(fixed,draft).stem).toBe('本模块有0题形成选择记录，1题未形成选择记录。')
     expect(()=>save({action:'BACK',revision,nodeKey:fixedFormalItem(fixed,draft).itemId})).toThrow()
+  })
+
+  it('preserves a 35-day pause through teacher native validation, scoring and encrypted raw storage',()=>{
+    vi.stubEnv('DATA_ENCRYPTION_KEY',randomBytes(32).toString('hex'))
+    try {
+      const fixed={...module,scenario:'C' as const}
+      const {definition}=compileFixedChoiceModule(fixed)
+      const gap=35*86400000, now=new Date(),start=new Date(now.getTime()-gap)
+      const snapshot=freezeSituationalRuntimeAtAttemptStart({instrumentKey:fixed.moduleId,instrumentVersion:fixed.contentVersion,definition,frozenAt:start})
+      const id=randomUUID(),ackAt=start.toISOString(),at=now.toISOString()
+      const draft:TeacherNativeDraft={version:1,childId:id,moduleId:fixed.moduleId,definitionHash:snapshot.definitionHash,epoch:1,
+        acknowledgedAt:ackAt,entryResponse:'ACKNOWLEDGED',index:1,history:[],items:{[item.itemId]:{presentedAt:at,updatedAt:at,
+          answerConfirmedAt:at,optionId:null,confidence:null,skipped:true}}}
+      const native=longitudinalFormFinal(fixed,draft,snapshot,{submissionId:randomUUID(),attemptEpoch:1,definitionHash:snapshot.definitionHash,
+        responses:[{sceneKey:fixed.moduleId+'-ENTRY',channelKey:'instruction_confirm',responseValue:'ACKNOWLEDGED'}]})
+      expect(situationalLegacyFinalSubmitSchema.safeParse(native).success).toBe(false)
+      const row={id,teacherAttemptId:randomUUID(),status:'IN_PROGRESS',deliveryMode:'FINAL_ONLY',attemptEpoch:1,startedAt:start,
+        definitionHash:snapshot.definitionHash,compiledRuntimeHash:snapshot.compiledRuntimeHash,scoringVersion:snapshot.scoringVersion,instrumentVersion:snapshot.instrumentVersion}
+      const runtime={row,snapshot} as Parameters<typeof prepareSituationalFinalSubmission>[1]
+      const prepared=prepareSituationalFinalSubmission({...native,attemptId:id},runtime)
+      const derived=deriveSituationalFinalFacts(prepared,'SITUATIONAL_ATTEMPT')
+      const raw=teacherSituationalRawSubmissionPayloadSchema.parse(decryptUnifiedRuntimePayload(derived.encryptedRawPayload))
+      expect(raw.researchCapture?.events.at(-1)?.relativeTimeMs).toBe(gap)
+      expect(derived.totalTime).toBeNull()
+      expect(derived.completedAt.getTime()-row.startedAt.getTime()).toBeGreaterThanOrEqual(gap)
+    } finally {vi.unstubAllEnvs()}
   })
 
   it('rejects inconsistent server keys and never projects author fields', () => {

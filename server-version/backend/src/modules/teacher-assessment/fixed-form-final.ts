@@ -5,14 +5,14 @@ import { deriveSituationalAssignment } from '../situational/situation-assignment
 import { situationalResponseHistoryIdentities } from '../situational/situation-research-capture'
 import type { SituationalResponse } from '../situational/situation-scoring'
 import type { SituationalResearchCapture } from '../situational/situation-scientific-contract'
-import { situationalLegacyFinalSubmitSchema } from '../situational/situational-final-submit.schema'
+import { teacherSituationalFinalSubmitSchema } from '../situational/situational-final-submit.schema'
 import { instructionChannel } from './bank.compiler'
 import type { TeacherNativeDraft } from './native-host'
 import type { FixedChoiceModule } from './release.manifest'
 import { StudyCommandError } from './study-service'
 
 export const moduleSubmitInput=z.object({
-  nativeFinal:situationalLegacyFinalSubmitSchema.extend({submissionId:z.uuid().transform(id=>id.toLowerCase())}),
+  nativeFinal:teacherSituationalFinalSubmitSchema.extend({submissionId:z.uuid().transform(id=>id.toLowerCase())}),
   expectedModuleRevision:z.number().int().positive(),
 }).strict()
 type Final=z.infer<typeof moduleSubmitInput>['nativeFinal']

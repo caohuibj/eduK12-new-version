@@ -92,4 +92,7 @@ export const researchCaptureSchema = z.object({
   events: z.array(researchEventSchema).max(4096),
   unansweredReasons: z.array(z.object({ nodeKey: key, channelKey: key, reason: z.enum(['PARTICIPANT_SKIPPED', 'TECHNICAL_FAILURE']) }).strict()).max(480).optional(),
 }).strict()
+// Teacher visits can resume after a long pause. Preserve the observed interval in the same raw encoding.
+const teacherResearchEventSchema=researchEventSchema.safeExtend({relativeTimeMs:z.number().int().nonnegative()})
+export const teacherResearchCaptureSchema=researchCaptureSchema.extend({events:z.array(teacherResearchEventSchema).max(4096)})
 export type SituationalResearchCapture = z.infer<typeof researchCaptureSchema>

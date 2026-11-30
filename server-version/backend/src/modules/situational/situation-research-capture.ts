@@ -5,7 +5,7 @@ import { deriveAuthoritativeSituationalTrajectory } from './situation-trajectory
 import { createSituationalResponseValidator, type SituationalResponse } from './situation-scoring'
 import { asLinearSituationDefinition } from './situation-runtime-definition'
 import type { SituationalAssignmentManifest } from './situation-assignment'
-import { researchCaptureSchema, type SituationalResearchCapture } from './situation-scientific-contract'
+import { researchCaptureSchema, teacherResearchCaptureSchema, type SituationalResearchCapture } from './situation-scientific-contract'
 
 export function situationalResponseHistoryIdentities(definition: SituationRuntimeDefinition, responses: SituationalResponse[]): Map<string, string> {
   if (definition.schemaVersion === 1) return new Map()
@@ -28,12 +28,12 @@ export function situationalResponseHistoryIdentities(definition: SituationRuntim
 export function validateSituationalResearchCapture(input: {
   definition: SituationRuntimeDefinition; definitionHash: string; assignment: SituationalAssignmentManifest;
   responses: SituationalResponse[]; capture?: SituationalResearchCapture;
-}): SituationalResearchCapture | undefined {
+},host:'STANDARD'|'TEACHER'='STANDARD'): SituationalResearchCapture | undefined {
   const { definition, responses } = input
   const staged = definition.schemaVersion === 2 && definition.flow.nodes.some(n => n.nodeType === 'SCENE' && n.responseStages)
   const sequential = definition.schemaVersion === 2 && Boolean(definition.flow.confirmationOrder)
   if (!input.capture) { if (sequential || staged || definition.schemaVersion === 2 && definition.researchAssignment) throw new Error('Frozen research design requires capture evidence'); return undefined }
-  const capture = researchCaptureSchema.parse(input.capture)
+  const capture = (host==='TEACHER'?teacherResearchCaptureSchema:researchCaptureSchema).parse(input.capture)
   if (capture.definitionHash !== input.definitionHash || capture.assignmentIdentity !== input.assignment.assignmentIdentity) throw new Error('Research capture frozen identity mismatch')
   if (definition.schemaVersion !== 2) throw new Error('Research capture requires V2')
   if (sequential && currentOrderedNode(definition, capture.events, capture.unansweredReasons) !== null) throw new Error('Final submission has unconfirmed stages')
