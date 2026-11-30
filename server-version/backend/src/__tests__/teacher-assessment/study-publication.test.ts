@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { previewStudyPublication, studyCreateSchema } from '../../modules/teacher-assessment/study-publication'
-import { attemptManifest, singleVisitPlan } from '../../modules/teacher-assessment/attempt-plan'
+import { attemptManifest, longitudinalVisitPlan, singleVisitPlan } from '../../modules/teacher-assessment/attempt-plan'
 import { allocateTeacherGroup } from '../../modules/teacher-assessment/cohort-allocation'
 import { classifyTeacherWave, teacherWaveWindow } from '../../modules/teacher-assessment/wave-window'
 import { cohortPlanSchema } from '../../modules/teacher-assessment/wave-plan'
@@ -26,6 +26,20 @@ describe('teacher study publication contract',() => {
       const manifest={...frozen,scenario,moduleBindings:[...order2].reverse().map(moduleId=>({...frozen.moduleBindings[0],moduleId}))}
       expect(singleVisitPlan(manifest,1).moduleOrder).toEqual(order1)
       expect(singleVisitPlan(manifest,2).moduleOrder).toEqual(order2)
+    }
+  })
+  it('keeps both optional learning cases outside the T1 and T2 core visits',()=>{
+    const approved={...schedule,actualStart:schedule.plannedStart,actualEnd:schedule.plannedEnd}
+    const plan=cohortCatalog.wavePlan
+    if (plan.scenario!=='C') throw new Error('Expected C wave plan')
+    const frozen=attemptManifest.parse(previewStudyPublication(cohortDraft,cohortCatalog,{...authority,cohortPlan:[approved]}).frozenManifestPreview)
+    const lessons=['C-L01','C-L02'].map(moduleId=>({...frozen.moduleBindings[0],moduleId}))
+    const manifest={...frozen,moduleBindings:[...frozen.moduleBindings,...lessons]}
+    const assignment={cohortCode:schedule.cohortCode,groupIndex:0,formsByWave:{T0:'A',T1:'B',T2:'C',T3:'D'},learningCondition:plan.rules.learningConditions.G0}
+    const terms={wavePlan:{rules:plan,cohortPlan:[approved]}}
+    for (const wave of ['T1','T2'] as const) {
+      const row=plan.waves[0].find(w=>w.wave===wave)!
+      expect(longitudinalVisitPlan(manifest,terms,assignment,wave,approved.plannedEnd,null).moduleOrder).toEqual([...row.requiredOnline,...row.humanEvidence])
     }
   })
   it('compares exact UTC edges and requires independent exposure evidence at the T0 boundary',()=>{

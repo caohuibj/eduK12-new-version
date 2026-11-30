@@ -3,6 +3,8 @@ import { compileNewTeacherLearning } from '../../modules/teacher-assessment/lear
 import { compileDevelopmentLesson, restudyFacts, type DevelopmentLessonReceipt } from '../../modules/teacher-assessment/learning-c'
 import { freezeSituationalRuntimeAtAttemptStart } from '../../modules/assessment-runtime/situational-runtime-snapshot'
 import { prepareSituationalFinalSubmission } from '../../modules/situational/situational-final-submit.service'
+import type { DevelopmentRecord } from '../../modules/teacher-assessment/development-native'
+import type { DevelopmentLessonAssignment } from '../../modules/teacher-assessment/learning-c'
 import { learningCapture } from '../../../scripts/teacher-learning-capture'
 
 const bankHash = '0'.repeat(64)
@@ -90,6 +92,62 @@ describe('new teacher learning through native stage confirmations', () => {
 })
 
 describe('development learning delivery', () => {
+  it('seals only the agreed review cards and the corresponding delayed tasks',()=>{
+    const lesson=development(), t1={...selfSlot,contentHash:lesson.contentHash}
+    const epochStart='2026-03-01T00:00:00Z'
+    function make(assignment:DevelopmentLessonAssignment,skipPlan=false) {
+      const records:DevelopmentRecord[]=[]
+      const session={epoch:1,childId:'synthetic-child',teacherAttemptId:assignment.attemptId,
+        definitionHash:lesson.native.runtime.sourceDefinitionHash,acknowledgedAt:epochStart}
+      let step
+      while ((step=lesson.currentStage(assignment,records.map(r=>r.receipt)))) {
+        const at=(offset:number)=>new Date(Date.parse(epochStart)+1000*(1+records.length)+offset).toISOString()
+        const skip=step.kind==='TASK' && step.task.itemId.endsWith('02')
+        const action:DevelopmentLessonReceipt=step.kind==='RESTUDY_PLAN' ? skipPlan?{stepId:step.stepId,action:'SKIP_RESTUDY'}:
+          {stepId:step.stepId,action:'CONFIRM_PLAN',...(step.condition==='SELF'?{allocation:[0,2,0,1,0,0],confirmUnused:true}:{})} :
+          {stepId:step.stepId,action:skip?'SKIPPED':'CONFIRMED'}
+        records.push({receipt:action,presentedAt:at(0),confirmedAt:at(40),...(skip?{skipReason:'participant chose to skip'}:{}),
+          ...(step.kind==='TASK' && !skip?{text:'synthetic work'}:{}),
+          ...(step.kind==='RESTUDY_CARD'?{observations:[{cardId:step.card.cardId,activeVisibleMs:20,hiddenMs:5,revisitCount:0}]}:{})})
+      }
+      const capture=(rows=records)=>lesson.native.capture(assignment,session,rows)
+      return {capture,records,session}
+    }
+    const run=make(t1)
+    const {capture,responses}=run.capture()
+    const exposed=capture.events.filter(e=>e.type==='NODE_EXPOSED').map(e=>e.nodeKey)
+    expect(exposed.filter(id=>id.includes('RESTUDY-R'))).toEqual(['C-L01-RESTUDY-R2','C-L01-RESTUDY-R4'])
+    expect(exposed.some(id=>id.includes('DELAYED'))).toBe(false)
+    expect(capture.unansweredReasons).toHaveLength(3)
+    expect(responses.find(r=>r.channelKey==='allocation')?.responseValue).toBe('SELF_020100')
+    expect(responses.filter(r=>r.channelKey==='telemetry')).toHaveLength(2)
+    expect(()=>run.capture(run.records.slice(0,-1))).toThrow()
+    expect(()=>lesson.native.capture(t1,{...run.session,teacherAttemptId:'other'},run.records)).toThrow()
+    const invalid=(index:number,updates:Partial<DevelopmentRecord>)=>run.records.map((r,i)=>i===index?{...r,...updates}:r)
+    expect(()=>run.capture(invalid(1,{text:' '}))).toThrow()
+    expect(()=>run.capture(invalid(2,{text:'forged'}))).toThrow()
+    const failure={stepId:run.records[1].receipt.stepId,action:'TECHNICAL_FAILURE' as const,eventRef:'1796d101-9f67-40f7-80ec-7341d2a78016'}
+    const technical=run.capture(invalid(1,{receipt:failure,text:undefined}))
+    expect(technical.capture.unansweredReasons).toContainEqual({nodeKey:'C-L01-BASELINE-01',channelKey:'text',reason:'TECHNICAL_FAILURE'})
+    expect(technical.responses.find(r=>r.responseValue===failure.eventRef)?.channelKey).toBe('dispositionDetail')
+    expect(()=>run.capture(invalid(1,{receipt:{...failure,eventRef:'unverified'},text:undefined}))).toThrow()
+    expect(()=>run.capture(invalid(0,{presentedAt:'2027-01-01T00:00:00Z'}))).toThrow()
+    const review=run.records.findIndex(r=>r.observations)
+    expect(()=>run.capture(invalid(review,{observations:[{cardId:'R1',activeVisibleMs:1,hiddenMs:0,revisitCount:0}]}))).toThrow()
+    expect(()=>run.capture(invalid(review,{observations:[{cardId:'R2',activeVisibleMs:41,hiddenMs:0,revisitCount:0}]}))).toThrow()
+    const none=make({...t1,condition:'ASSIGNED'},true).capture()
+    expect(none.responses.find(r=>r.channelKey==='allocation')?.responseValue).toBe('ASSIGNED_SKIP')
+    expect(none.capture.events.some(e=>e.nodeKey.includes('RESTUDY-R'))).toBe(false)
+
+    const t2={...t1,wave:'T2' as const,attemptId:'synthetic-second',t1Start:{...t1,startedAt:'2026-02-01T00:00:00Z'}}
+    const delayed=make(t2).capture()
+    expect(delayed.capture.events.filter(e=>e.type==='NODE_EXPOSED').map(e=>e.nodeKey)).toEqual(['C-L01-ENTRY','C-L01-DELAYED-01','C-L01-DELAYED-02'])
+    expect(delayed.responses.some(r=>r.channelKey==='elapsedHours')).toBe(false)
+    const timed=make({...t2,t1Start:{...t2.t1Start,endedAt:'2026-02-28T00:00:01Z'}}).capture()
+    expect(timed.responses.find(r=>r.channelKey==='elapsedHours')?.responseValue).toBe('24')
+    expect(()=>make({...t2,t1Start:{...t2.t1Start,endedAt:'2026-03-02T00:00:00Z'}}).capture()).toThrow()
+  })
+
   it('unlocks only the scheduled exemplars, hides the course after study and keeps T2 separate', () => {
     const m = development(), self = { ...selfSlot, contentHash: m.contentHash }, history: DevelopmentLessonReceipt[] = []
     let step

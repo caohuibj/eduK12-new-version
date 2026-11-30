@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import { freezeSituationalRuntimeAtAttemptStart } from '../src/modules/assessment-runtime/situational-runtime-snapshot'
+import { prepareSituationalFinalSubmission } from '../src/modules/situational/situational-final-submit.service'
+import type { DevelopmentRecord } from '../src/modules/teacher-assessment/development-native'
 import { z } from 'zod'
 import type { loadTeacherBank } from '../src/modules/teacher-assessment/release.manifest'
 import { restudyFacts, type DevelopmentLessonReceipt } from '../src/modules/teacher-assessment/learning-c'
@@ -64,6 +67,7 @@ export function checkDevelopmentLearning(lessons: Bank['developmentLessons'], so
         attemptId: 'first-attempt', attemptEpoch: 1 }
       const assignment = wave === 'T1' ? t1 : { ...t1, wave, attemptId: 'followup-attempt', t1Start: { ...t1, startedAt: '2026-02-01T10:00:00Z' } }
       const history: DevelopmentLessonReceipt[] = []
+      const records: DevelopmentRecord[] = []
       const observed: string[] = [], examples: string[] = [], reviewed: number[] = [], material: string[] = []
       let step
       while ((step = lesson.currentStage(assignment, history)) !== null) {
@@ -102,9 +106,22 @@ export function checkDevelopmentLearning(lessons: Bank['developmentLessons'], so
             alternate.push({ stepId: next.stepId, action: 'CONFIRMED' })
           }
         }
-        history.push(step.kind === 'RESTUDY_PLAN' ? { stepId: step.stepId, action: 'CONFIRM_PLAN',
-          ...(condition === 'SELF' ? { allocation: sample.input.allocation } : {}) } : { stepId: step.stepId, action: 'CONFIRMED' })
+        const receipt:DevelopmentLessonReceipt = step.kind === 'RESTUDY_PLAN' ? { stepId: step.stepId, action: 'CONFIRM_PLAN',
+          ...(condition === 'SELF' ? { allocation: sample.input.allocation } : {}) } : { stepId: step.stepId, action: 'CONFIRMED' }
+        const at=new Date(Date.UTC(2026,2,1,0,0,history.length+1)).toISOString()
+        records.push({receipt,presentedAt:at,confirmedAt:at,...(step.kind==='TASK'?{text:'synthetic work'}:{})})
+        history.push(receipt)
       }
+      const snapshot=freezeSituationalRuntimeAtAttemptStart({instrumentKey:lesson.caseId,instrumentVersion:'1.0.0',definition:lesson.native.definition})
+      const session={teacherAttemptId:assignment.attemptId,childId:assignment.attemptId+'-child',epoch:1,definitionHash:snapshot.definitionHash,acknowledgedAt:'2026-03-01T00:00:00Z'}
+      const final=lesson.native.capture(assignment,session,records)
+      const row={id:session.childId,teacherAttemptId:session.teacherAttemptId,teacherModuleId:lesson.caseId,status:'IN_PROGRESS',deliveryMode:'FINAL_ONLY',attemptEpoch:1,
+        definitionHash:snapshot.definitionHash,compiledRuntimeHash:snapshot.compiledRuntimeHash,instrumentVersion:'1.0.0',scoringVersion:snapshot.scoringVersion,startedAt:new Date(session.acknowledgedAt)}
+      const normalized=prepareSituationalFinalSubmission({attemptId:row.id,submissionId:'teacher-lesson-fixture',attemptEpoch:1,definitionHash:row.definitionHash,
+        responses:final.responses,researchCapture:final.capture},{row,snapshot} as Parameters<typeof prepareSituationalFinalSubmission>[1])
+      assert.deepEqual(normalized.responses.filter(r=>r.channelKey==='text').map(r=>r.sceneKey).sort(),[...observed].sort())
+      const reviewExposures=final.capture.events.filter(e=>e.type==='NODE_EXPOSED' && e.nodeKey.includes('-RESTUDY-R')).map(e=>e.nodeKey)
+      assert.deepEqual(reviewExposures,reviewed.map(i=>lesson.caseId+'-RESTUDY-R'+(i+1)))
       assert.deepEqual(observed, wave === 'T1' ? m.itemIds.slice(0,6) : m.itemIds.slice(6))
       assert.deepEqual(examples, wave === 'T1' ? m.itemIds.slice(0,4) : [])
       assert.equal(material.length, wave === 'T1' ? 3 : 0)

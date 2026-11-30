@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { compileDevelopmentNative } from './development-native'
 import { canonicalHash } from '../assessment-runtime/canonical'
 
 const text = z.string().min(1)
@@ -18,19 +19,22 @@ const frozenSlot = z.object({ caseId: text, condition, contentHash: z.string().r
   enrollmentId: text, attemptId: text, attemptEpoch: z.number().int().positive() }).strict()
 const assignmentSchema = z.discriminatedUnion('wave', [
   frozenSlot.extend({ wave: z.literal('T1') }).strict(),
-  frozenSlot.extend({ wave: z.literal('T2'), t1Start: frozenSlot.extend({ wave: z.literal('T1'), startedAt: z.iso.datetime({ offset: true }) }).strict() }).strict(),
+  frozenSlot.extend({ wave: z.literal('T2'), t1Start: frozenSlot.extend({ wave: z.literal('T1'), startedAt: z.iso.datetime({ offset: true }),
+    endedAt: z.iso.datetime({ offset: true }).nullable().optional() }).strict() }).strict(),
 ])
 export type DevelopmentLessonAssignment = z.infer<typeof assignmentSchema>
 type Assignment = DevelopmentLessonAssignment
 const receipt = z.discriminatedUnion('action', [
   z.object({ stepId: text, action: z.enum(['CONFIRMED', 'SKIPPED']) }).strict(),
+  z.object({ stepId: text, action: z.literal('TECHNICAL_FAILURE'), eventRef: z.uuid() }).strict(),
   z.object({ stepId: text, action: z.literal('CONFIRM_PLAN'), allocation: tokens.optional(), confirmUnused: z.boolean().optional() }).strict(),
   z.object({ stepId: text, action: z.literal('SKIP_RESTUDY') }).strict(),
 ])
 export type DevelopmentLessonReceipt = z.infer<typeof receipt>
 type OpenTask = Pick<z.infer<typeof itemSchema>, 'itemId' | 'type' | 'stem' | 'stimulus' | 'maxCharacters' | 'recommendedCharacters' | 'targetSeconds'>
 type Card = z.infer<typeof card>
-type Step = { stepId: string } & (
+type Step = DevelopmentLessonStep
+export type DevelopmentLessonStep = { stepId: string } & (
   { kind: 'INSTRUCTION' | 'STANDARD_FEEDBACK'; text: string } |
   { kind: 'TASK'; task: OpenTask } |
   { kind: 'MATERIAL'; current: Card; revisitable: Card[] } |
@@ -91,6 +95,7 @@ export function compileDevelopmentLesson(value: unknown, rawItems: unknown[], ba
       const event = receipt.parse(record), step = steps[i]
       if (!step || step.stepId !== event.stepId) throw new Error('Stage is locked or belongs to another assignment')
       if (step.kind !== 'RESTUDY_PLAN') {
+        if (step.kind === 'TASK' && event.action === 'TECHNICAL_FAILURE') continue
         if (event.action !== 'CONFIRMED' && event.action !== 'SKIPPED') throw new Error('Unexpected lesson confirmation')
         continue
       }
@@ -107,5 +112,6 @@ export function compileDevelopmentLesson(value: unknown, rawItems: unknown[], ba
     }
     return structuredClone(steps[history.length] ?? null)
   }
-  return { caseId, contentHash, currentStage }
+  const native = compileDevelopmentNative(module, items, m.cards.map(c=>c.cardId), contentHash, currentStage)
+  return { caseId, contentHash, currentStage, native }
 }

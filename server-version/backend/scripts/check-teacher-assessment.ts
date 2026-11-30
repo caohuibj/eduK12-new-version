@@ -175,6 +175,7 @@ for (const scenario of ['A', 'B', 'C'] as const) {
     verifyFrozen(bank.newTeacherLearning.moduleId, bank.newTeacherLearning)
     checkNewTeacherLearning(bank.newTeacherLearning, source, samples, checkFields)
   }
+  for (const lesson of bank.developmentLessons) verifyFrozen(lesson.caseId,lesson.native)
   if (scenario === 'C') developmentLessonPaths = checkDevelopmentLearning(bank.developmentLessons, source, samples.find((s: { fixtureId: string }) => s.fixtureId === 'C-FX-22'), checkFields)
   if (scenario === 'B') {
     for (const id of ['B-FX-16', 'B-FX-17']) {
@@ -275,7 +276,7 @@ for (const test of cases('common')) {
   }
 }
 assert.equal(developmentLessonPaths, 8)
-assert.equal(Object.keys(digests).length, 17)
+assert.equal(Object.keys(digests).length, 19)
 assert.equal(humanEvidenceItems, 10)
 assert.equal(nativeDecisionPaths, 312)
 for (const id of evidenceModuleIds) assert.ok(digests[id], id)

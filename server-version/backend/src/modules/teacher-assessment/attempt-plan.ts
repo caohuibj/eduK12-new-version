@@ -48,8 +48,8 @@ export function longitudinalVisitPlan(manifest:AttemptManifest,terms:unknown,raw
   const window=teacherWaveWindow(frozen.rules.rules,schedule,requested)
   if (!window) return invalid('WAVE_ANCHOR_PENDING','尚未登记本波次需要的实际培训时间')
   const condition=classifyTeacherWave(window,at,firstExposureAt)
-  const lessons=requested==='T1' || requested==='T2' ? allocation.learningCondition.order.filter(id=>selected.has(id)) : []
-  return {moduleOrder:[...row.requiredOnline,...lessons,...row.humanEvidence.filter(id=>selected.has(id))],
+  // Optional learning appointments are distinct from the wave's core attempt.
+  return {moduleOrder:[...row.requiredOnline,...row.humanEvidence.filter(id=>selected.has(id))],
     orderCondition:null,formId,formSequenceRow:allocation.groupIndex,
     windowSnapshot:{...window,stateAtStart:condition.status,firstExposureAt,cohortCode:schedule.cohortCode}}
 }
