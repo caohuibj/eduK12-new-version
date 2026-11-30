@@ -3084,6 +3084,7 @@ model SurveyMfaRecoveryCode {
   @@map("survey_mfa_recovery_codes")
 }
 model SurveyProject {
+  teacherWithdrawalKey TeacherWithdrawalKey?
   teacherScope TeacherProjectScope?
   longitudinalPlan Json? @map("longitudinal_plan")
   systemExportGrants SurveySystemExportGrant[]
@@ -3157,6 +3158,7 @@ model TeacherStudy {
   owner             User @relation(fields: [ownerId], references: [id], onDelete: Restrict)
   manifest          TeacherManifest?
   approvals         TeacherStudyApproval[]
+  withdrawalReceipts TeacherWithdrawalReceipt[]
   commands          TeacherStudyCommand[]
   enrollments       TeacherEnrollment[]
   @@unique([id,projectId])
@@ -3208,6 +3210,32 @@ model TeacherEnrollment {
   identity             SurveyParticipant @relation(fields:[existingIdentityRef,projectId],references:[id,projectId],onDelete:Restrict,onUpdate:Restrict)
   @@unique([studyId,existingIdentityRef])
   @@map("teacher_enrollments")
+}
+
+// A wrapped project HMAC key with study-specific subject digests keeps withdrawal checks stable across Survey credential resets.
+model TeacherWithdrawalKey {
+  projectId  String @id @map("project_id")
+  keyCipher  String @map("key_cipher")
+  receipts   TeacherWithdrawalReceipt[]
+  project    SurveyProject @relation(fields:[projectId],references:[id],onDelete:Restrict,onUpdate:Restrict)
+  @@map("teacher_withdrawal_keys")
+}
+
+// No Survey identity, original enrollment UUID, credential, reason or response text is stored here.
+model TeacherWithdrawalReceipt {
+  id               String @id @db.Uuid
+  studyId          String @map("study_id") @db.Uuid
+  enrollmentDigest String @map("enrollment_digest")
+  subjectDigest    String @map("subject_digest")
+  scope            String
+  revision         Int
+  receivedAt       DateTime @default(now()) @map("received_at") @db.Timestamptz(6)
+  projectId        String @map("project_id")
+  key              TeacherWithdrawalKey @relation(fields:[projectId],references:[projectId],onDelete:Restrict,onUpdate:Restrict)
+  study            TeacherStudy @relation(fields:[studyId,projectId],references:[id,projectId],onDelete:Restrict,onUpdate:Restrict)
+  @@unique([enrollmentDigest, scope])
+  @@unique([studyId, subjectDigest, scope])
+  @@map("teacher_withdrawal_receipts")
 }
 
 model TeacherStudyApproval {

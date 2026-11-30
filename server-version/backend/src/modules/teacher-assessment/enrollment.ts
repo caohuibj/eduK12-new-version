@@ -3,6 +3,7 @@ import { z } from 'zod'
 import type { PrismaClient } from '@prisma/client'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { hashResearchCredential } from '../survey/identity.service'
+import { assertTeacherEnrollmentNotErased } from './withdrawal-index'
 import { StudyCommandError } from './study-service'
 
 const teachingStatus = z.enum(['PRE_SERVICE','APPLICANT','NEW_TEACHER','IN_SERVICE'])
@@ -62,6 +63,7 @@ export async function enrollTeacherParticipant(db:PrismaClient, request:z.infer<
       FOR SHARE OF st,s,o,p FOR UPDATE OF identity`
     if (!scope) return denied()
     const terms = frozenTerms.parse(scope.terms)
+    await assertTeacherEnrollmentNotErased(tx,scope.projectId,studyId,scope.identityId,key)
     requireConsent(payload,terms)
     const existing = await tx.teacherEnrollment.findUnique({where:{studyId_existingIdentityRef:{studyId,existingIdentityRef:scope.identityId}}})
     if (existing?.withdrawnAt) throw new StudyCommandError(403,'WITHDRAWN','已撤回参加')

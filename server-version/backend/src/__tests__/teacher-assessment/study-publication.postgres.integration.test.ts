@@ -53,6 +53,35 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       'X-CSRF-Token':csrf,'Idempotency-Key':key,'X-Survey-Project-Id':projectId,...headers},body:JSON.stringify(body)})
     return {status:result.status,...await result.json()}
   }
+  async function activeTeacherStudy() {
+    const {studyId}=(await post('/studies',draft)).data
+    const path='/studies/'+studyId
+    const hash=(await post(path+'/validate',{})).data.manifestHash
+    await db.teacherProjectScope.update({where:{projectId},data:{canPublish:true}})
+    await db.teacherStudyApproval.create({data:{id:randomUUID(),studyId,recordRef:'test-approval',contactRef:'test-contact',manifestHash:hash}})
+    expect((await post(path+'/activate',{expectedManifestHash:hash,approvalRecordRef:'test-approval',participantContactRef:'test-contact'})).status).toBe(200)
+    return {studyId,path}
+  }
+  let intake:{waveId:string;entryToken:string}|undefined
+  async function issuedParticipant() {
+    if (!intake) {
+      const tool=await db.surveyInstrumentDraft.create({data:{id:randomUUID(),projectId,instrumentKey:'syntheticintake',kind:'FORM',title:'Synthetic intake',
+        definition:{schemaVersion:2,pages:[{pageKey:'intro',title:'Intake',questions:[{itemKey:'choice',type:'SINGLE',prompt:'Synthetic choice',required:true,
+          options:[{optionKey:'one',label:'One'},{optionKey:'two',label:'Two'}]}]}]}}})
+      const wave=await createWave(ownerId,projectId,{requestId:randomUUID(),title:'Synthetic intake',instrumentIds:[tool.id],
+        consentText:'Synthetic test consent to link repeated participation. Participation is voluntary and withdrawal is available.',generalText:'Synthetic test',
+        linkageNoticeConfirmed:true,allowNewParticipants:true})
+      await prepareWave(ownerId,projectId,wave.id,wave.revision)
+      const ready=await db.surveyWave.findUniqueOrThrow({where:{id:wave.id}})
+      const opened=await openWave(ownerId,projectId,wave.id,ready.revision)
+      const entry=new URLSearchParams(new URL(opened.researchUrl!,'http://survey.localhost').hash.slice(1)).get('entry')!
+      intake={waveId:wave.id,entryToken:entry}
+    }
+    const {researchCode,accessCredential:secret}=await createLinkedResearchIdentity({projectId,...intake,consentVersion:1,consent:true})
+    const person=await db.surveyParticipant.findUniqueOrThrow({where:{projectId_researchCode:{projectId,researchCode}}})
+    const headers={Cookie:'huisurvey_research_csrf='+csrf,Authorization:'Bearer '+secret,'X-Survey-Research-Code':researchCode}
+    return {person,headers,researchCode}
+  }
   it('enforces Survey session, CSRF, project scope, strict body and the one MiB limit',async() => {
     for (const [headers,status] of [[{Cookie:'huisurvey_research_csrf='+csrf},401],[{'X-CSRF-Token':'wrong'},403],
       [{'X-Survey-Project-Id':randomUUID()},403],[{Origin:'https://example.invalid'},403]] as const) {
@@ -88,24 +117,8 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     finally { await db.teacherProjectScope.update({where:{projectId},data:{revokedAt:null}}) }
   })
   it('binds consent to the current Survey participant and excludes researcher-only, revoked and cross-project credentials',async() => {
-    const {studyId} = (await post('/studies',draft)).data, path='/studies/'+studyId
-    const hash=(await post(path+'/validate',{})).data.manifestHash
-    await db.teacherProjectScope.update({where:{projectId},data:{canPublish:true}})
-    await db.teacherStudyApproval.create({data:{id:randomUUID(),studyId,recordRef:'enroll-approval',contactRef:'test-contact',manifestHash:hash}})
-    expect((await post(path+'/activate',{expectedManifestHash:hash,approvalRecordRef:'enroll-approval',participantContactRef:'test-contact'})).status).toBe(200)
-    const tool=await db.surveyInstrumentDraft.create({data:{id:randomUUID(),projectId,instrumentKey:'syntheticintake',kind:'FORM',title:'Synthetic intake',
-      definition:{schemaVersion:2,pages:[{pageKey:'intro',title:'Intake',questions:[{itemKey:'choice',type:'SINGLE',prompt:'Synthetic choice',required:true,
-        options:[{optionKey:'one',label:'One'},{optionKey:'two',label:'Two'}]}]}]}}})
-    const wave=await createWave(ownerId,projectId,{requestId:randomUUID(),title:'Synthetic intake',instrumentIds:[tool.id],
-      consentText:'Synthetic test consent to link repeated participation. Participation is voluntary and withdrawal is available.',generalText:'Synthetic test',
-      linkageNoticeConfirmed:true,allowNewParticipants:true})
-    await prepareWave(ownerId,projectId,wave.id,wave.revision)
-    const ready=await db.surveyWave.findUniqueOrThrow({where:{id:wave.id}})
-    const opened=await openWave(ownerId,projectId,wave.id,ready.revision)
-    const entry=new URLSearchParams(new URL(opened.researchUrl!,'http://survey.localhost').hash.slice(1)).get('entry')!
-    const {researchCode,accessCredential:secret}=await createLinkedResearchIdentity({projectId,waveId:wave.id,entryToken:entry,consentVersion:1,consent:true})
-    const person=await db.surveyParticipant.findUniqueOrThrow({where:{projectId_researchCode:{projectId,researchCode}}})
-    const headers={Cookie:'huisurvey_research_csrf='+csrf,Authorization:'Bearer '+secret,'X-Survey-Research-Code':researchCode}
+    const {studyId,path}=await activeTeacherStudy()
+    const {person,headers,researchCode}=await issuedParticipant()
     const input={consentAccepted:true,consentVersion:'1.0.0',eligibilityDeclarations:{adult:true,teachingStatus:'NEW_TEACHER'}}
     expect((await post(path+'/enroll',input)).status).toBe(403)
     expect((await post(path+'/enroll',input,randomUUID(),headers)).error.code).toBe('INELIGIBLE')
@@ -135,6 +148,84 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     expect(row.existingIdentityRef).toBe(person.id)
     await db.surveyParticipant.update({where:{id:person.id},data:{credentialRevokedAt:new Date()}})
     expect((await post(path+'/enroll',input,key,headers)).status).toBe(403)
+  })
+  it('stops future participation and deletes only the requested study, including retries after erasure',async() => {
+    const a=await activeTeacherStudy(), b=await activeTeacherStudy()
+    const {person,headers}=await issuedParticipant()
+    const other=await issuedParticipant()
+    const profile=await db.teacherParticipantEligibility.create({data:{id:randomUUID(),participantId:person.id,projectId,evidenceRef:'shared synthetic eligibility',
+      adultStatus:'ADULT',synthetic:true,teachingStatus:'NEW_TEACHER',readsChinese:true,ordinaryK12:true,currentlyTeaching:true,taughtInLastYear:true,teachingMonths:8,verifiedAt:new Date()}})
+    const consent={consentAccepted:true,consentVersion:'1.0.0',eligibilityDeclarations:{adult:true,teachingStatus:'NEW_TEACHER'}}
+    const enrollKey=randomUUID(), enrolled=await post(a.path+'/enroll',consent,enrollKey,headers)
+    expect(enrolled.status).toBe(201)
+    const id=enrolled.data.enrollmentId, path='/enrollments/'+id+'/withdraw'
+    const stop={scope:'STOP_FUTURE',expectedRevision:1,reason:'private synthetic reason'}
+    expect((await post(path,stop)).status).toBe(403)
+    expect((await post(path,stop,randomUUID(),other.headers)).status).toBe(403)
+    expect((await post(path,stop,enrollKey,headers)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+    expect((await post(path,stop,randomUUID(),{...headers,'If-Match':'2'})).error.code).toBe('REVISION_CONFLICT')
+    const stopKey=randomUUID()
+    const [one,two]=await Promise.all([post(path,stop,stopKey,headers),post(path,stop,stopKey.toUpperCase(),headers)])
+    expect(one).toMatchObject({status:202,revision:2,data:{state:'STOPPED',scope:'STOP_FUTURE'}})
+    expect(two.data).toEqual(one.data)
+    expect((await post(path,{...stop,reason:'changed'},stopKey,headers)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+    expect((await post(a.path+'/enroll',consent,enrollKey,headers)).error.code).toBe('WITHDRAWN')
+    expect((await db.teacherEnrollment.findUniqueOrThrow({where:{id}})).existingIdentityRef).toBe(person.id)
+    const erase={scope:'DELETE_IDENTIFIABLE',expectedRevision:2,reason:'private synthetic erase reason'}
+    const priorSurveyAttempts=await db.surveyWaveAttempt.count({where:{participantId:person.id}})
+    // Use the raw enrollment UUID itself as the caller's key. Erasure must not retain it.
+    vi.stubEnv('SURVEY_PUBLICATION_ENABLED','false')
+    await db.teacherStudy.update({where:{id:a.studyId},data:{status:'CLOSED',studyEnabled:false}})
+    await db.surveyParticipant.update({where:{id:person.id},data:{status:'REVOKED',credentialRevokedAt:new Date()}})
+    try {
+      const [deleted,retry]=await Promise.all([post(path,erase,id,headers),post(path,erase,id,headers)])
+      expect(deleted).toMatchObject({status:202,revision:3,data:{state:'DELETED',scope:'DELETE_IDENTIFIABLE'}})
+      expect(retry.data).toEqual(deleted.data)
+      expect((await post(path,erase,id,other.headers)).status).toBe(403)
+      expect((await post(path,{...erase,reason:'different'},id,headers)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+      expect((await post(path,{scope:'STOP_FUTURE',expectedRevision:3},randomUUID(),headers)).error.code).toBe('STATE_CONFLICT')
+      expect((await post(path,stop,stopKey,headers)).data).toEqual(one.data)
+    } finally { vi.stubEnv('SURVEY_PUBLICATION_ENABLED','true') }
+    expect(await db.teacherEnrollment.findUnique({where:{id}})).toBeNull()
+    const receipts=await db.teacherWithdrawalReceipt.findMany({where:{studyId:a.studyId}})
+    const commands=await db.teacherStudyCommand.findMany({where:{studyId:a.studyId,actorId:{not:ownerId}}})
+    expect(receipts).toHaveLength(2)
+    expect(commands).toHaveLength(2)
+    const surviving=JSON.stringify({receipts,commands})
+    for (const secret of [id,person.id,person.researchCode,stop.reason,erase.reason,stopKey]) expect(surviving).not.toContain(secret)
+    expect(await db.surveyWaveAttempt.count({where:{participantId:person.id}})).toBe(priorSurveyAttempts)
+    expect(await db.teacherParticipantEligibility.findUnique({where:{id:profile.id}})).toBeTruthy()
+    await db.surveyParticipant.update({where:{id:person.id},data:{status:'ACTIVE',credentialRevokedAt:null}})
+    await db.teacherStudy.update({where:{id:a.studyId},data:{status:'ACTIVE',studyEnabled:true}})
+    expect((await post(a.path+'/enroll',consent,randomUUID(),headers)).error.code).toBe('WITHDRAWN')
+    expect((await post(b.path+'/enroll',consent,id,headers)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+    const sibling=await post(b.path+'/enroll',consent,randomUUID(),headers)
+    expect(sibling.status).toBe(201)
+    const fresh='/enrollments/'+sibling.data.enrollmentId+'/withdraw'
+    const direct=await post(fresh,{scope:'DELETE_IDENTIFIABLE',expectedRevision:1},randomUUID(),headers)
+    expect(direct).toMatchObject({status:202,revision:2,data:{state:'DELETED'}})
+  })
+  it('serializes deletion against an enrollment retry for the same Survey identity',async() => {
+    const {studyId,path}=await activeTeacherStudy()
+    const {person,headers}=await issuedParticipant()
+    await db.teacherParticipantEligibility.create({data:{id:randomUUID(),participantId:person.id,projectId,evidenceRef:'synthetic-race',
+      synthetic:true,adultStatus:'ADULT',teachingStatus:'PRE_SERVICE',readsChinese:true,ordinaryK12:true,currentlyTeaching:false,
+      taughtInLastYear:false,verifiedAt:new Date()}})
+    const body={consentAccepted:true,consentVersion:'1.0.0',eligibilityDeclarations:{adult:true,teachingStatus:'PRE_SERVICE'}}
+    const first=await post(path+'/enroll',body,randomUUID(),headers)
+    expect(first.status).toBe(201)
+    const [removed,raced]=await Promise.all([
+      post('/enrollments/'+first.data.enrollmentId+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:1},randomUUID(),headers),
+      post(path+'/enroll',body,randomUUID(),headers),
+    ])
+    expect(removed.status).toBe(202)
+    expect(Object.keys(removed.data).sort()).toEqual(['receivedAt','scope','state','withdrawalReceiptId'])
+    expect(new Date(removed.data.receivedAt).toISOString()).toBe(removed.data.receivedAt)
+    expect([201,403]).toContain(raced.status)
+    if (raced.status===201) expect(raced.data.enrollmentId).toBe(first.data.enrollmentId)
+    expect(await db.teacherEnrollment.count({where:{studyId}})).toBe(0)
+    expect(await db.teacherWithdrawalReceipt.count({where:{studyId}})).toBe(1)
+    expect((await post(path+'/enroll',body,randomUUID(),headers)).error.code).toBe('WITHDRAWN')
   })
   it('rolls activation back when its project scope expires while waiting for approval',async() => {
     const created = await post('/studies',draft)

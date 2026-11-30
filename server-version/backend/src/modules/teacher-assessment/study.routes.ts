@@ -1,11 +1,12 @@
 import { randomUUID } from 'node:crypto'
-import express, { Router, type RequestHandler, type Response, type NextFunction } from 'express'
+import express, { Router, type RequestHandler, type Request, type Response, type NextFunction } from 'express'
 import { z } from 'zod'
 import { prisma } from '../../config/database'
 import { authenticateSurvey } from '../../middleware/auth'
 import { publicSurveyFeatureGuard } from '../survey/public-feature-guard'
 import { surveyOriginGuard } from '../survey/originGuard'
 import { loadPublicationCatalog, type PublicationCatalog } from './study-publication'
+import { withdrawTeacherParticipant } from './withdrawal'
 import { enrollTeacherParticipant } from './enrollment'
 import { runStudyCommand, StudyCommandError } from './study-service'
 
@@ -56,15 +57,30 @@ function commandError(error: unknown, res: Response, next: NextFunction) {
   next(error)
 }
 
+function participantProof(req:Request) {
+  const credential=/^Bearer ([A-Za-z0-9_-]{43})$/i.exec(req.get('Authorization') ?? '')
+  return {key:z.uuid().parse(req.get('Idempotency-Key')),accessCredential:credential?.[1] ?? '',researchCode:req.get('X-Survey-Research-Code') ?? ''}
+}
+
+function ifMatch(match:string|undefined) {
+  return match === undefined ? undefined : z.string().regex(/^(?:[1-9]\d*|"[1-9]\d*")$/).transform(value => Number(value.replace(/"/g,''))).parse(match)
+}
+
 export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor) {
   const teacherStudyRouter = Router()
   teacherStudyRouter.use(surveyOriginGuard)
   teacherStudyRouter.post('/studies/:studyId/enroll',publicSurveyFeatureGuard,async(req,res,next) => {
     try {
-      const credential = /^Bearer ([A-Za-z0-9_-]{43})$/i.exec(req.get('Authorization') ?? '')
-      const result = await enrollTeacherParticipant(prisma,{studyId:z.uuid().parse(req.params.studyId),key:z.uuid().parse(req.get('Idempotency-Key')),
-        accessCredential:credential?.[1] ?? '',researchCode:req.get('X-Survey-Research-Code') ?? ''},req.body)
+      const result = await enrollTeacherParticipant(prisma,{studyId:z.uuid().parse(req.params.studyId),...participantProof(req)},req.body)
       res.status(201).json({...result,requestId:res.locals.teacherRequestId})
+    } catch (error) { commandError(error,res,next) }
+  })
+  // Withdrawal stays available when collection, the study or the participant's admission is closed.
+  teacherStudyRouter.post('/enrollments/:enrollmentId/withdraw',async(req,res,next) => {
+    try {
+      const result = await withdrawTeacherParticipant(prisma,{enrollmentId:z.uuid().parse(req.params.enrollmentId),
+        ...participantProof(req),matchRevision:ifMatch(req.get('If-Match'))},req.body)
+      res.status(202).json({...result,requestId:res.locals.teacherRequestId})
     } catch (error) { commandError(error,res,next) }
   })
   teacherStudyRouter.use(authenticateSurvey)
@@ -72,8 +88,7 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor) {
     teacherStudyRouter.post(path,async(req,res,next) => {
       const requestId = res.locals.teacherRequestId
       try {
-        const match = req.get('If-Match')
-        const revision = match === undefined ? undefined : z.string().regex(/^(?:[1-9]\d*|"[1-9]\d*")$/).transform(value => Number(value.replace(/"/g,''))).parse(match)
+        const revision=ifMatch(req.get('If-Match'))
         const result = await runStudyCommand(prisma,{actorId:req.user!.userId,operation,key:z.uuid().parse(req.get('Idempotency-Key')),
           studyId:'studyId' in req.params ? req.params.studyId : undefined,projectId:req.get('X-Survey-Project-Id'),revision},req.body,provider)
         res.status(operation === 'create' ? 201 : 200).json({...result,requestId})
