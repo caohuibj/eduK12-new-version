@@ -146,6 +146,7 @@ export interface CognitiveResultSnapshot {
   quality: QualityAssessment
   references: Array<Record<string, unknown>>
   report: Record<string, unknown>
+  teacherReport?: Record<string, unknown>
   effectiveDisclosure?: AudienceDisclosurePolicyV1
   assessmentContext: CognitiveAssessmentContextReference | null
 }

@@ -118,7 +118,7 @@ import { readWholeReportFeedbackHint } from '../../services/reportFeedbackHints'
 import { assertNoAcceptedWholeQuestionnaire } from '../assessment-runtime/report-outbox.service'
 import { acceptsAsyncCompositeReport, acceptsEducationWholeMaterialization, assessmentReportConfig } from '../../config/assessmentReports'
 import { assertReportJobIdentity, compositeReportJobState, readCompositeReportMaterialization, readCompositeReportJobHeader, retryCompositeReport, REPORT_PARENT_SELECT, type ReportJobIdentity } from '../assessment-runtime/report-outbox.service'
-import { encryptCompositeCollectionReport, decryptCompositeCollectionReport } from './composite-report-cache'
+import { attachCognitiveTeacherReport, encryptCompositeCollectionReport, decryptCompositeCollectionReport } from './composite-report-cache'
 import { assertCognitiveProductEligible, assertCognitiveNewAdmissionEnabled } from '../cognitive/product-eligibility'
 import { loadFrozenCompositeProgress, loadFrozenMeasurementFinalHeaders } from './frozen-progress'
 import { frozenSituationalScientificProjection } from '../situational/onboarding/scientific-schema'
@@ -154,9 +154,9 @@ import {
 import { encryptCognitivePayload, decryptCognitivePayload, getParticipantKey } from '../cognitive/cognitive.security'
 import { requireCognitiveRegistryEntry } from '../cognitive/cognitive.registry'
 import * as cognitiveSessionService from '../cognitive/session.service'
-import { parseCognitiveResultSnapshot, referencesForCognitiveResult } from '../cognitive/v2/result-snapshot'
+import { cognitiveParticipantResult, parseCognitiveResultSnapshot, referencesForCognitiveResult } from '../cognitive/v2/result-snapshot'
 import { resolveCognitiveReferenceForResult } from '../cognitive/reference'
-import { readFrozenReport } from '../cognitive/profile-freeze'
+import { cognitiveRunnerConfig, readFrozenReport } from '../cognitive/profile-freeze'
 import { buildCognitiveSingleTaskReport } from '../cognitive/single-task-report'
 import { isTaskSatisfied } from '../assessment-runtime/form-policy'
 import { loadCompositeTypedFormValues } from '../assessment-runtime/typed-form-facts'
@@ -5416,14 +5416,7 @@ const cognitiveRunnerPayload = async (session: any, contextSnapshotHash?: string
     ? parseCognitiveResultSnapshot(decryptCognitivePayload<unknown>(session.resultSnapshotEncrypted))
     : null
   const result = resultSnapshot
-    ? {
-        metrics: resultSnapshot.metrics,
-        quality: resultSnapshot.quality,
-        qualityFlags: resultSnapshot.quality.flags,
-        references: referencesForCognitiveResult(resultSnapshot),
-        report: resultSnapshot.report,
-        assessmentContext: resultSnapshot.assessmentContext,
-      }
+    ? cognitiveParticipantResult(resultSnapshot)
     : !feedbackDeferred && session.status === 'COMPLETED' && session.scoreEncrypted && session.metricsEncrypted && session.qualityFlagsEncrypted
     ? {
         score: decryptCognitivePayload<number>(session.scoreEncrypted),
@@ -5447,7 +5440,7 @@ const cognitiveRunnerPayload = async (session: any, contextSnapshotHash?: string
     configVersion: session.configVersion,
     engineVersion: session.engineVersion,
     scoringVersion: session.scoringVersion,
-    config,
+    config: cognitiveRunnerConfig(config),
     ...(storedConfig.snapshot ? { protocol: storedConfig.snapshot.protocol, protocolSignature: storedConfig.snapshot.protocolSignature } : {}),
     randomSeed: session.randomSeed,
     nextTrialIndex: (session.trials?.[0]?.trialIndex ?? -1) + 1,
@@ -7397,6 +7390,8 @@ export const buildCompositeReport = async (attempt: any, verifiedContext?: Whole
               quality: cogFact.quality,
               references: cogFact.references ?? [],
               report: cogFact.reportSummary ?? {},
+              effectiveDisclosure: cogFact.effectiveDisclosure,
+              teacherReport: cogFact.teacherReport,
               assessmentContext: v2LoadedFinal!.facts.contextHash
                 ? { schemaVersion: 1 as const, snapshotHash: v2LoadedFinal!.facts.contextHash }
                 : null,
@@ -7419,6 +7414,9 @@ export const buildCompositeReport = async (attempt: any, verifiedContext?: Whole
           references: resultReferences,
           assessmentContext: resultSnapshot?.assessmentContext ?? null,
           singleTaskReport: resultSnapshot?.report ?? null,
+        }
+        if (resultSnapshot?.effectiveDisclosure || frozenReport?.participantPresentation?.declaredRelease) {
+          attachCognitiveTeacherReport(unitReport, resultSnapshot?.teacherReport ?? null)
         }
         Object.defineProperty(unitReport, '__frozenMetricDefinitions', {
           value: frozenReport?.metricDefinitions,
@@ -7470,22 +7468,20 @@ export const buildCompositeReport = async (attempt: any, verifiedContext?: Whole
         })
         : undefined
       const reference = resultSnapshot ? resultReferences[0] : legacyReference
-      const singleTaskReport = resultSnapshot
-        ? resultSnapshot.report
-        : session && score !== null
-        ? buildCognitiveSingleTaskReport({
-          testType: session.testType,
-          engineVersion: session.engineVersion ?? '',
-          scoringVersion: session.scoringVersion ?? '',
-          configVersion: session.configVersion ?? '',
-          profile,
-          frozenReport,
-          score,
-          metrics,
-          qualityFlags,
-          reference: legacyReference ?? null,
-        })
-        : null
+      const legacyReportInput = session && score !== null ? {
+        testType: session.testType,
+        engineVersion: session.engineVersion ?? '',
+        scoringVersion: session.scoringVersion ?? '',
+        configVersion: session.configVersion ?? '',
+        profile,
+        frozenReport,
+        score,
+        metrics,
+        qualityFlags,
+        reference: legacyReference ?? null,
+      } : null
+      const singleTaskReport = resultSnapshot?.report
+        ?? (legacyReportInput ? buildCognitiveSingleTaskReport(legacyReportInput) : null)
       const unitReport = {
         itemId: item.id,
         type: item.type,
@@ -7502,6 +7498,10 @@ export const buildCompositeReport = async (attempt: any, verifiedContext?: Whole
         references: resultReferences,
         assessmentContext: resultSnapshot?.assessmentContext ?? null,
         singleTaskReport,
+      }
+      if (resultSnapshot?.effectiveDisclosure || frozenReport?.participantPresentation?.declaredRelease) {
+        attachCognitiveTeacherReport(unitReport, resultSnapshot?.teacherReport
+          ?? (legacyReportInput ? buildCognitiveSingleTaskReport({ ...legacyReportInput, audience: 'teacher' }) : null))
       }
       Object.defineProperty(unitReport, '__frozenMetricDefinitions', {
         value: frozenReport?.metricDefinitions,

@@ -28,7 +28,7 @@ import { parseTrialEnvelope } from './v2/trial-envelope'
 import { runAuthoritativeScorer } from './v2/authoritative-scorer'
 import { readCognitiveAssessmentContext } from './v2/assessment-context'
 import { loadCognitiveReferenceSets, resolveCognitiveMetricReferences } from './v2/reference-adapter'
-import { projectThreeLayerReport, referencesForReportReading } from './v2/report'
+import { freezeCognitiveResultReports } from './v2/report'
 import { cognitiveParticipantResult, parseCognitiveResultSnapshot } from './v2/result-snapshot'
 import type { CognitiveResultSnapshot, TrialEnvelope } from './v2/types'
 import { measureRequestPhase, measureRequestPhaseSync } from '../../services/runtimeObservability'
@@ -239,7 +239,7 @@ const prepareFinalCognitiveData = async (
         quality: scored.quality,
         measurement: freeze,
       })
-  const report = projectThreeLayerReport({
+  const reports = freezeCognitiveResultReports({
     testType: session.testType,
     configVersion: session.configVersion,
     protocolSignature: snapshot.protocolSignature,
@@ -255,7 +255,7 @@ const prepareFinalCognitiveData = async (
     score: scored,
     metricDefinitions: freeze.frozenReport?.v2MetricDefinitions ?? definition.metrics,
     qualityDefinitions: freeze.frozenReport?.v2QualityDefinitions ?? definition.quality,
-  })
+  }, resolvedReferences)
   const resultSnapshot = parseCognitiveResultSnapshot({
     schemaVersion: 1,
     completedAt: new Date().toISOString(),
@@ -264,14 +264,10 @@ const prepareFinalCognitiveData = async (
     engineVersion: session.engineVersion,
     scoringVersion: session.scoringVersion,
     protocolSignature: snapshot.protocolSignature,
-    profile: report.method.profile,
+    profile: reports.report.method.profile,
     metrics: scored.metrics,
     quality: scored.quality,
-    ...(freeze.frozenReport?.participantPresentation?.declaredRelease
-      ? {effectiveDisclosure:freeze.frozenReport.participantPresentation.declaredRelease.effectiveDisclosure}
-      : {}),
-    references: referencesForReportReading(report, resolvedReferences) as unknown as Array<Record<string, unknown>>,
-    report: report as unknown as Record<string, unknown>,
+    ...reports,
     assessmentContext: contextState.reference,
   })
 

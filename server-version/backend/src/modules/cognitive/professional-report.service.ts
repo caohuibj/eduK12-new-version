@@ -40,7 +40,7 @@ export async function listProfessionalReports(input: { userId: string; role: Use
     }
     try {
       const result = parseCognitiveResultSnapshot(decryptCognitivePayload<unknown>(session.resultSnapshotEncrypted))
-      const report = result.report
+      const report = result.effectiveDisclosure ? result.teacherReport ?? result.report : result.report
       if (typeof report.title !== 'string' || !Array.isArray(report.headline) || !Array.isArray(report.user)
         || !Array.isArray(report.detail) || !Array.isArray(report.quality) || !report.method || typeof report.method !== 'object'
         || !['interpretable', 'limited', 'invalid'].includes(String(report.qualityState))
@@ -50,7 +50,7 @@ export async function listProfessionalReports(input: { userId: string; role: Use
       if (policy) {
         if (!policy.numericScores) teacherReport.headline = teacherReport.user = teacherReport.detail = []
         if (!policy.resultQualityDetails) teacherReport.quality = []
-        if (!policy.individualInterpretations) teacherReport.conclusion = ''
+        if (!policy.individualInterpretations || (!policy.numericScores && !result.teacherReport)) teacherReport.conclusion = ''
         if (!policy.educationalContent) teacherReport.practicalTips = []
         if (!policy.methods) teacherReport.method = {}
         delete teacherReport.reading

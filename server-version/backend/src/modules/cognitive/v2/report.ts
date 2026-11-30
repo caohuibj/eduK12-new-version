@@ -191,23 +191,29 @@ const legacyProfileLabel = (profile: CognitiveProfile | null): string | null => 
   return null
 }
 
-function applyDeclaredCognitiveDisclosure(report:ThreeLayerReport,presentation?:CognitiveParticipantPresentationV1){
-  const declaration=presentation?.declaredRelease
-  if(!declaration)return report
-  const visibility=resolveAudienceDisclosure(declaration.effectiveDisclosure,'respondent')
-  if(!visibility.numericScores)report.headline=report.user=report.detail=[]
-  if(!visibility.resultQualityDetails)report.quality=[]
-  if(!visibility.individualInterpretations)report.conclusion=''
-  if(!visibility.educationalContent)report.practicalTips=[]
-  // Installed R3 reading can contain method/config details and per-trial plots.
-  // Declarative reports expose only the audited top-level projection and prose.
-  delete report.reading
-  delete report.schemaVersion
-  if(visibility.educationalContent&&declaration.introduction)report.practicalTips=[declaration.introduction,...report.practicalTips]
-  return report
+function projectDeclaredCognitiveReport(
+  report: ThreeLayerReport,
+  declaration: NonNullable<CognitiveParticipantPresentationV1['declaredRelease']>,
+  audience: 'respondent' | 'teacher',
+): ThreeLayerReport {
+  const visibility = resolveAudienceDisclosure(declaration.effectiveDisclosure, audience)
+  const view = { ...report }
+  if (!visibility.numericScores) view.headline = view.user = view.detail = []
+  if (!visibility.resultQualityDetails) view.quality = []
+  if (!visibility.individualInterpretations) view.conclusion = ''
+  else if (!visibility.numericScores && report.reading) {
+    // R3 templates can interpolate individual scores into the summary.
+    view.conclusion = conclusionFor(report.qualityState, report.method.profile)
+  }
+  if (!visibility.educationalContent) view.practicalTips = []
+  else if (declaration.introduction) view.practicalTips = [declaration.introduction, ...view.practicalTips]
+  // R3 reading can contain method/config details and per-trial plots.
+  delete view.reading
+  delete view.schemaVersion
+  return view
 }
 
-export const projectThreeLayerReport = (input: {
+type CognitiveReportInput = {
   participantPresentation?: CognitiveParticipantPresentationV1
   testType: string
   configVersion: string
@@ -224,7 +230,9 @@ export const projectThreeLayerReport = (input: {
   reportCaveats?: string[]
   trials?: unknown[]
   config?: Record<string, unknown>
-}): ThreeLayerReport => {
+}
+
+function buildThreeLayerReport(input: CognitiveReportInput): ThreeLayerReport {
   const qualityEntries = Object.entries(input.score.quality.flags).map(([key, active]) => ({
     key,
     label: input.qualityDefinitions[key]?.label ?? key,
@@ -284,7 +292,7 @@ export const projectThreeLayerReport = (input: {
     practicalTips: (input.participantPresentation ? input.participantPresentation.suppressTips : legacySuppressTips(input.testType)) ? [] : input.participantPresentation?.practicalTips ?? input.definition.practicalTips,
   }
   const policy = input.participantPresentation?.reportReading
-  if (!policy) return applyDeclaredCognitiveDisclosure(report,input.participantPresentation)
+  if (!policy) return report
   const globalWithheld = input.score.quality.state === 'invalid'
     || policy.withholdFlags.some(flag => input.score.quality.flags[flag]
       && (flag !== 'legacyUninterpretable' || !Object.entries(input.score.quality.flags).some(([key, active]) => active && key !== 'legacyUninterpretable' && key !== 'interrupted')))
@@ -397,5 +405,28 @@ export const projectThreeLayerReport = (input: {
       labels: Object.fromEntries(Object.keys(input.metricDefinitions).map(key => [key, input.participantPresentation?.metrics[key]?.label ?? input.metricDefinitions[key].label])),
       units: Object.fromEntries(Object.entries(input.metricDefinitions).map(([key, value]) => [key, value.unit])) }),
   }
-  return applyDeclaredCognitiveDisclosure(report,input.participantPresentation)
+  return report
+}
+
+export function projectThreeLayerReport(input: CognitiveReportInput): ThreeLayerReport {
+  const report = buildThreeLayerReport(input)
+  const declaration = input.participantPresentation?.declaredRelease
+  return declaration ? projectDeclaredCognitiveReport(report, declaration, 'respondent') : report
+}
+
+/** Freeze each audience's view from the same result and installed quality gates. */
+export function freezeCognitiveResultReports<T extends { metricKey?: unknown; scoreKey?: unknown }>(
+  input: CognitiveReportInput,
+  references: T[],
+) {
+  const report = buildThreeLayerReport(input)
+  const allowedReferences = referencesForReportReading(report, references)
+  const declaration = input.participantPresentation?.declaredRelease
+  if (!declaration) return { report, references: allowedReferences }
+  return {
+    report: projectDeclaredCognitiveReport(report, declaration, 'respondent'),
+    teacherReport: projectDeclaredCognitiveReport(report, declaration, 'teacher'),
+    effectiveDisclosure: declaration.effectiveDisclosure,
+    references: allowedReferences,
+  }
 }

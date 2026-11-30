@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { UserRole } from '../../types'
 import { compileEffectiveDisclosure } from '../../modules/scale/policy/disclosure'
+import { cognitiveParticipantResult } from '../../modules/cognitive/v2/result-snapshot'
+import { declaredCognitiveResult, declaredResultAudiences } from './report-disclosure.fixture'
 
 const mocks = vi.hoisted(() => ({
   assignment: vi.fn(), cohort: vi.fn(), count: vi.fn(), findMany: vi.fn(),
@@ -50,6 +52,29 @@ describe('professional frozen report reading', () => {
     expect(row.report).toMatchObject({headline:[],user:[],detail:[],quality:[],conclusion:'',practicalTips:[],method:{}})
     expect(row.references).toEqual([])
   })
+  it.each(declaredResultAudiences)('preserves the frozen scores and prose only for %s', async visibleTo => {
+    const result = declaredCognitiveResult(visibleTo)
+    mocks.findMany.mockResolvedValueOnce([{
+      id: 'report', attemptNo: 1, compositeAttemptId: null,
+      resultSnapshotEncrypted: encryptCognitivePayload(result),
+    }])
+    const teacher = (await listProfessionalReports(input)).records[0]
+    const respondent = cognitiveParticipantResult(result)
+    const visible = visibleTo === 'teacher' ? teacher : respondent
+    const withheld = visibleTo === 'teacher' ? respondent : teacher
+
+    const shownReport = visible.report!
+    expect([...(shownReport.headline as object[]), ...(shownReport.user as object[]), ...(shownReport.detail as object[])])
+      .toEqual(expect.arrayContaining([expect.objectContaining({ key: 'medianRtMs', value: 321 })]))
+    expect(shownReport.conclusion).toEqual(expect.stringContaining('表现'))
+    expect(shownReport.practicalTips).toContain('冻结报告前言')
+    expect(visible.references).toContainEqual({ metricKey: 'medianRtMs', label: '冻结参考' })
+    expect(withheld.report).toMatchObject({ headline: [], user: [], detail: [], conclusion: '', practicalTips: [] })
+    expect(withheld.references).toEqual([])
+    expect(respondent).not.toHaveProperty('teacherReport')
+    if (visibleTo === 'teacher') expect(respondent.metrics).toEqual({})
+  })
+
   it('keeps record references stable when new records change their page position', async () => {
     const first = (await listProfessionalReports(input)).records[0]
     mocks.findMany.mockResolvedValueOnce([

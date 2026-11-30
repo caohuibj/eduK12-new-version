@@ -5,6 +5,11 @@ import { resolveAudienceDisclosure } from '../../scale/policy/disclosure'
 
 const qualityStateSchema = z.enum(['interpretable', 'limited', 'invalid'])
 
+export const frozenCognitiveReportDisclosureFields = {
+  effectiveDisclosure: effectiveDisclosurePolicySchema.optional(),
+  teacherReport: z.record(z.string(), z.unknown()).optional(),
+}
+
 export const cognitiveResultSnapshotSchema = z.object({
   schemaVersion: z.literal(1),
   completedAt: z.string().datetime({ offset: true }),
@@ -22,7 +27,7 @@ export const cognitiveResultSnapshotSchema = z.object({
   }).strict(),
   references: z.array(z.record(z.string(), z.unknown())),
   report: z.record(z.string(), z.unknown()),
-  effectiveDisclosure: effectiveDisclosurePolicySchema.optional(),
+  ...frozenCognitiveReportDisclosureFields,
   assessmentContext: z.object({
     schemaVersion: z.literal(1),
     snapshotHash: z.string().min(1),

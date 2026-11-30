@@ -127,6 +127,7 @@ export const buildCognitiveSingleTaskReport = (input: {
   configVersion: string
   profile: CognitiveProfile | null
   frozenReport: FrozenReportSnapshot | null
+  audience?: 'respondent' | 'teacher'
   score: number
   metrics: Record<string, unknown>
   qualityFlags: Record<string, unknown>
@@ -150,7 +151,7 @@ export const buildCognitiveSingleTaskReport = (input: {
     profile: input.profile,
   })
   const declaration=presentation?.declaredRelease
-  const visibility=declaration?resolveAudienceDisclosure(declaration.effectiveDisclosure,'respondent'):undefined
+  const visibility=declaration?resolveAudienceDisclosure(declaration.effectiveDisclosure,input.audience ?? 'respondent'):undefined
   const scoresVisible=!visibility||visibility.numericScores
   const interpretable = input.qualityFlags.interpretable !== false
   const metricVisible = (key: string) => {

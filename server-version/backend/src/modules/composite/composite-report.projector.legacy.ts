@@ -330,6 +330,9 @@ export const projectCompositeUnitReports = (
       })
       continue
     }
+    const report = audience === 'teacher' && unit.__cognitiveTeacherReport !== undefined
+      ? unit.__cognitiveTeacherReport
+      : unit.singleTaskReport
     projected.push({
       itemId: unit.itemId,
       type: unit.type,
@@ -337,8 +340,8 @@ export const projectCompositeUnitReports = (
       label: unit.label ?? null,
       testType: unit.testType ?? null,
       finishedAt: unit.finishedAt ?? null,
-      qualityState: unit.singleTaskReport?.qualityState ?? null,
-      singleTaskReport: projectSafeSingleTaskReport(unit.singleTaskReport, unit.__frozenMetricDefinitions),
+      qualityState: report?.qualityState ?? null,
+      singleTaskReport: projectSafeSingleTaskReport(report, unit.__frozenMetricDefinitions),
     })
   }
   return projected

@@ -3,6 +3,7 @@ import { createReportReadTemplateStore } from './composite-report-read-batch'
 import type { TrainingAttemptScope } from './training-variant-scope'
 import { trainingVariantProvenance } from './training-variant-export'
 import { createHash } from 'node:crypto'
+import { attachCognitiveTeacherReport } from './composite-report-cache'
 import { decryptCognitivePayload } from '../cognitive/cognitive.security'
 import { parseCognitiveResultSnapshot, referencesForCognitiveResult } from '../cognitive/v2/result-snapshot'
 import { sharedControlWritesEnabled } from '../assessment-runtime/shared-control-records'
@@ -172,6 +173,7 @@ export const decryptCompactCompositeReport=async(encrypted:string,binding:Bindin
       const snapshot=parseCognitiveResultSnapshot(decryptCognitivePayload(row.resultSnapshotEncrypted)),references=referencesForCognitiveResult(snapshot)
       const unit={...header,sessionId:row.id,testType:snapshot.testType,score:null,metrics:snapshot.metrics,qualityFlags:snapshot.quality.flags,quality:snapshot.quality,
         finishedAt:row.finishedAt,reference:references[0],references,assessmentContext:snapshot.assessmentContext,singleTaskReport:snapshot.report}
+      if (snapshot.effectiveDisclosure) attachCognitiveTeacherReport(unit, snapshot.teacherReport ?? null)
       if(frozenMetricDefinitions)Object.defineProperty(unit,'__frozenMetricDefinitions',{value:frozenMetricDefinitions,enumerable:false})
       unitReports.push(unit);continue
     }
