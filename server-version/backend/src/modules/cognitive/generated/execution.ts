@@ -85,47 +85,48 @@ import { executionEntries as task82 } from '../tasks/hierarchicalshift/package'
 import { executionEntries as task83 } from '../tasks/mandarinphonology/package'
 import { executionEntries as task84 } from '../tasks/mandarinstory/package'
 import { executionEntries as task85 } from '../tasks/ml_math_challenge/package'
-import { executionEntries as task86 } from '../tasks/ml_math_reengage/package'
-import { executionEntries as task87 } from '../tasks/ml_number_relations/package'
-import { executionEntries as task88 } from '../tasks/ml_reasoning_evidence/package'
-import { executionEntries as task89 } from '../tasks/ml_representation_model/package'
-import { executionEntries as task90 } from '../tasks/modelconstruction/package'
-import { executionEntries as task91 } from '../tasks/mot/package'
-import { executionEntries as task92 } from '../tasks/motorretention/package'
-import { executionEntries as task93 } from '../tasks/nineholepeg/package'
-import { executionEntries as task94 } from '../tasks/orthographicposition/package'
-import { executionEntries as task95 } from '../tasks/perceptual-confidence/package'
-import { executionEntries as task96 } from '../tasks/personorientation/package'
-import { executionEntries as task97 } from '../tasks/picturenarration/package'
-import { executionEntries as task98 } from '../tasks/picturesource/package'
-import { executionEntries as task99 } from '../tasks/picturewriting/package'
-import { executionEntries as task100 } from '../tasks/pitchdiscrimination/package'
-import { executionEntries as task101 } from '../tasks/placeorientation/package'
-import { executionEntries as task102 } from '../tasks/posterroradjustment/package'
-import { executionEntries as task103 } from '../tasks/rapidnaming/package'
-import { executionEntries as task104 } from '../tasks/recognitionconfidence/package'
-import { executionEntries as task105 } from '../tasks/referentialcommunication/package'
-import { executionEntries as task106 } from '../tasks/repetitionpriming/package'
-import { executionEntries as task107 } from '../tasks/revealedpreference/package'
-import { executionEntries as task108 } from '../tasks/rhythmtapping/package'
-import { executionEntries as task109 } from '../tasks/rotationadapt/package'
-import { executionEntries as task110 } from '../tasks/sceneperspective/package'
-import { executionEntries as task111 } from '../tasks/selectiverestudy/package'
-import { executionEntries as task112 } from '../tasks/sentencereadingfluency/package'
-import { executionEntries as task113 } from '../tasks/smelltasteid/package'
-import { executionEntries as task114 } from '../tasks/soundflash/package'
-import { executionEntries as task115 } from '../tasks/stu_challenge_choice/package'
-import { executionEntries as task116 } from '../tasks/stu_learning_judgment/package'
-import { executionEntries as task117 } from '../tasks/stu_logic_hc/package'
-import { executionEntries as task118 } from '../tasks/stu_matrix_hc/package'
-import { executionEntries as task119 } from '../tasks/stu_motive_reengage/package'
-import { executionEntries as task120 } from '../tasks/stu_rotation_hc/package'
-import { executionEntries as task121 } from '../tasks/stu_study_allocation/package'
-import { executionEntries as task122 } from '../tasks/symbolquantity/package'
-import { executionEntries as task123 } from '../tasks/timedarithmetic/package'
-import { executionEntries as task124 } from '../tasks/timeorientation/package'
-import { executionEntries as task125 } from '../tasks/tonedelaymatch/package'
-import { executionEntries as task126 } from '../tasks/voiceemotion/package'
+import { executionEntries as task86 } from '../tasks/ml_math_monitor/package'
+import { executionEntries as task87 } from '../tasks/ml_math_reengage/package'
+import { executionEntries as task88 } from '../tasks/ml_number_relations/package'
+import { executionEntries as task89 } from '../tasks/ml_reasoning_evidence/package'
+import { executionEntries as task90 } from '../tasks/ml_representation_model/package'
+import { executionEntries as task91 } from '../tasks/modelconstruction/package'
+import { executionEntries as task92 } from '../tasks/mot/package'
+import { executionEntries as task93 } from '../tasks/motorretention/package'
+import { executionEntries as task94 } from '../tasks/nineholepeg/package'
+import { executionEntries as task95 } from '../tasks/orthographicposition/package'
+import { executionEntries as task96 } from '../tasks/perceptual-confidence/package'
+import { executionEntries as task97 } from '../tasks/personorientation/package'
+import { executionEntries as task98 } from '../tasks/picturenarration/package'
+import { executionEntries as task99 } from '../tasks/picturesource/package'
+import { executionEntries as task100 } from '../tasks/picturewriting/package'
+import { executionEntries as task101 } from '../tasks/pitchdiscrimination/package'
+import { executionEntries as task102 } from '../tasks/placeorientation/package'
+import { executionEntries as task103 } from '../tasks/posterroradjustment/package'
+import { executionEntries as task104 } from '../tasks/rapidnaming/package'
+import { executionEntries as task105 } from '../tasks/recognitionconfidence/package'
+import { executionEntries as task106 } from '../tasks/referentialcommunication/package'
+import { executionEntries as task107 } from '../tasks/repetitionpriming/package'
+import { executionEntries as task108 } from '../tasks/revealedpreference/package'
+import { executionEntries as task109 } from '../tasks/rhythmtapping/package'
+import { executionEntries as task110 } from '../tasks/rotationadapt/package'
+import { executionEntries as task111 } from '../tasks/sceneperspective/package'
+import { executionEntries as task112 } from '../tasks/selectiverestudy/package'
+import { executionEntries as task113 } from '../tasks/sentencereadingfluency/package'
+import { executionEntries as task114 } from '../tasks/smelltasteid/package'
+import { executionEntries as task115 } from '../tasks/soundflash/package'
+import { executionEntries as task116 } from '../tasks/stu_challenge_choice/package'
+import { executionEntries as task117 } from '../tasks/stu_learning_judgment/package'
+import { executionEntries as task118 } from '../tasks/stu_logic_hc/package'
+import { executionEntries as task119 } from '../tasks/stu_matrix_hc/package'
+import { executionEntries as task120 } from '../tasks/stu_motive_reengage/package'
+import { executionEntries as task121 } from '../tasks/stu_rotation_hc/package'
+import { executionEntries as task122 } from '../tasks/stu_study_allocation/package'
+import { executionEntries as task123 } from '../tasks/symbolquantity/package'
+import { executionEntries as task124 } from '../tasks/timedarithmetic/package'
+import { executionEntries as task125 } from '../tasks/timeorientation/package'
+import { executionEntries as task126 } from '../tasks/tonedelaymatch/package'
+import { executionEntries as task127 } from '../tasks/voiceemotion/package'
 export const cognitiveExecutionEntries = [
   task0[0],
   task1[0],
@@ -263,8 +264,8 @@ export const cognitiveExecutionEntries = [
   task109[0],
   task110[0],
   task111[0],
-  task40[1],
   task112[0],
+  task40[1],
   task113[0],
   task114[0],
   task115[0],
@@ -278,6 +279,7 @@ export const cognitiveExecutionEntries = [
   task123[0],
   task124[0],
   task125[0],
-  task19[1],
   task126[0],
+  task19[1],
+  task127[0],
 ]

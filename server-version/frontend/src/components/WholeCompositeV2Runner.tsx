@@ -1,3 +1,4 @@
+import { isMathMonitorUnit } from '../modules/cognitive/tasks/shared/math-monitor-types'
 import { isMathChallengeUnit } from '../modules/cognitive/tasks/shared/math-challenge-types'
 import { isMathReengageUnit } from '../modules/cognitive/tasks/shared/math-reengage-types'
 import { isMathCoreUnit } from '../modules/cognitive/tasks/shared/math-core-types'
@@ -44,6 +45,9 @@ import {
 } from '../modules/scale/item-timing'
 import { TrainingTimingBoundary } from '../modules/scale/TrainingTimingBoundary'
 
+const LazyMathSupportMonitorTask = deferredPage(async () => ({
+  default: (await import('../modules/cognitive/tasks/shared/MathSupportMonitorTask')).MathSupportMonitorTask,
+}))
 const LazyMathSupportChallengeTask = deferredPage(async () => ({
   default: (await import('../modules/cognitive/tasks/shared/MathSupportChallengeTask')).MathSupportChallengeTask,
 }))
@@ -1110,6 +1114,7 @@ export function WholeCompositeV2Runner({
 
   const current = steps[index]
   const mathCore = current?.kind === 'COGNITIVE_UNIT' && isMathCoreUnit(current.unit)
+  const mathMonitor = current?.kind === 'COGNITIVE_UNIT' && isMathMonitorUnit(current.unit)
   const mathChallenge = current?.kind === 'COGNITIVE_UNIT' && isMathChallengeUnit(current.unit)
   const mathReengage = current?.kind === 'COGNITIVE_UNIT' && isMathReengageUnit(current.unit)
   const reasoningTask = current?.kind === 'COGNITIVE_UNIT' ? reasoningTaskForUnit(current.unit) : undefined
@@ -1483,7 +1488,7 @@ export function WholeCompositeV2Runner({
                 )}
               </div>
             </div>
-          ) : (learningTask || reasoningTask || mathCore || mathReengage || mathChallenge) && client.advanceLearningStep ? (
+          ) : (learningTask || reasoningTask || mathCore || mathReengage || mathChallenge || mathMonitor) && client.advanceLearningStep ? (
             (() => {
               const props = {
                 initialRevision: revision,
@@ -1500,6 +1505,7 @@ export function WholeCompositeV2Runner({
                   advanceAfterUnitComplete()
                 },
               }
+              if (mathMonitor) return <LazyMathSupportMonitorTask key={current.slotKey} {...props} />
               if (mathChallenge) return <LazyMathSupportChallengeTask key={current.slotKey} {...props} />
               if (mathReengage) return <LazyMathSupportReengageTask key={current.slotKey} {...props} />
               if (mathCore) return <LazyMathSupportCoreTask key={current.slotKey} {...props} />

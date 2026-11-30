@@ -86,6 +86,7 @@ export function buildPrivateStudentReport(input: {
   let requestedConfidence: number | null = null
   let reengagementObserved = false
   let challengeObserved = false
+  let monitoringObserved = false
   let hasUsableEvidence = false
   let highBurden: number | null = null
   let highTension: number | null = null
@@ -136,6 +137,46 @@ export function buildPrivateStudentReport(input: {
       cards.push({ type: 'task', text, sourceRefIndices: [sourceRef()],
         metric: { value, unit: 'ratio', validN, plannedN: 12, quality: value === null ? 'unavailable' : validN < 12 ? 'limited' : 'complete' },
       })
+      continue
+    }
+    if (fact.testType === 'ml_math_monitor') {
+      const { planned, validAnswers, correctAnswers, pairedN, exposureValid } = Object.fromEntries(
+        ['planned', 'validAnswers', 'correctAnswers', 'pairedN', 'exposureValid'].map(key => [key, count(fact.metrics[key])]))
+      const accuracy = validAnswers ? correctAnswers / validAnswers : null
+      const { brier, biasPP, absoluteErrorPP, auc } = fact.metrics
+      const calibrationReady = exposureValid === 1 && pairedN >= 6
+      const inRange = (value: unknown, minimum: number, maximum: number): value is number =>
+        typeof value === 'number' && Number.isFinite(value) && value >= minimum && value <= maximum
+      if (planned !== 8 || validAnswers > planned || correctAnswers > validAnswers || pairedN > validAnswers
+        || exposureValid > 1 || fact.metrics.accuracy !== accuracy
+        || (calibrationReady ? !inRange(brier, 0, 1) || !inRange(biasPP, -100, 100) || !inRange(absoluteErrorPP, 0, 100)
+          || (auc !== null && !inRange(auc, 0, 1)) : [brier, biasPP, absoluteErrorPP, auc].some(value => value !== null)))
+        throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+      monitoringObserved = pairedN > 0
+      hasUsableEvidence ||= accuracy !== null
+      const ref = sourceRef()
+      cards.push({ type: 'task', sourceRefIndices: [ref],
+        text: validAnswers ? '新规则应用题有效作答 ' + validAnswers + ' 道，答对 ' + correctAnswers + ' 道。'
+          : '本次新规则应用题没有有效作答。',
+        metric: { value: accuracy, unit: 'ratio', validN: validAnswers, plannedN: planned,
+          quality: accuracy === null ? 'unavailable' : validAnswers < planned ? 'limited' : 'complete' },
+      })
+      const examples: string[] = []
+      for (const index of [1, 2]) {
+        const item = fact.metrics['example' + index + 'Item']
+        const judgment = fact.metrics['example' + index + 'Judgment']
+        const correct = fact.metrics['example' + index + 'Correct']
+        if (item === null && judgment === null && correct === null) continue
+        if (!inRange(item, 1, planned) || !Number.isSafeInteger(item) || !inRange(judgment, 0, 1) || (correct !== 0 && correct !== 1))
+          throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+        examples.push('第 ' + item + ' 题，答题前估计 ' + Math.round(judgment * 100) + '%，实际' + (correct ? '答对' : '未答对') + '。')
+      }
+      const summary = typeof brier === 'number' && typeof biasPP === 'number' && typeof absoluteErrorPP === 'number'
+        ? '这次有 ' + pairedN + ' 道题可以对照把握和实际结果。概率预测误差为 ' + brier.toFixed(3)
+          + '，平均偏差为 ' + biasPP.toFixed(1) + ' 个百分点，平均绝对差为 ' + absoluteErrorPP.toFixed(1)
+          + ' 个百分点。' + (typeof auc === 'number' ? '把握排序 AUC 为 ' + auc.toFixed(3) + '。' : '本次配对只有一种答题结果，无法计算把握排序 AUC。')
+        : !exposureValid ? '本次学习卡未完整呈现。' : '有效把握和答案的配对不足六题。'
+      cards.push({ type: 'task', text: summary + examples.join(''), sourceRefIndices: [ref] })
       continue
     }
     if (fact.testType === 'ml_math_reengage') {
@@ -194,7 +235,7 @@ export function buildPrivateStudentReport(input: {
     && ruleEvidence[rule.id] !== null).sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id))
   const primaryActionIds = [...new Set(actionRules.flatMap(rule => rule.actionIds))].slice(0, reportRules.maximumPrimaryActions)
   if (!primaryActionIds.length) primaryActionIds.push(reengagementObserved ? 'math_student_error_help'
-    : challengeObserved ? 'math_student_autonomy' : hasUsableEvidence ? 'math_task_quantity' : reportRules.defaultActionWhenNoUsableEvidence)
+    : monitoringObserved ? 'math_student_monitoring' : challengeObserved ? 'math_student_autonomy' : hasUsableEvidence ? 'math_task_quantity' : reportRules.defaultActionWhenNoUsableEvidence)
   for (const rule of actionRules) {
     if (rule.actionIds.some(id => primaryActionIds.includes(id))) {
       cards.push({ type: 'action', text: rule.shortText, sourceRefIndices: [ruleEvidence[rule.id]!] })

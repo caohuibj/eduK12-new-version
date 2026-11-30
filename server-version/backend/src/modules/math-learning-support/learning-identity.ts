@@ -25,5 +25,5 @@ export const mathLearningModuleId = (type: MathLearningType, config: Pick<MathLe
 
 export function getSchoolMathLearningType(testType: string, engineVersion: string, scoringVersion: string) {
   const type = getMathLearningType(testType, engineVersion, scoringVersion)
-  return type === 'ml_math_reengage' || type === 'ml_math_challenge' ? type : null
+  return type === 'ml_math_reengage' || type === 'ml_math_challenge' || type === 'ml_math_monitor' ? type : null
 }

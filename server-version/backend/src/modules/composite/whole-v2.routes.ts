@@ -3,6 +3,7 @@ import { executeCommand } from '../organization/service'
 import { OrganizationDomainError } from '../organization/types'
 import { advanceMathCoreCheckpoint } from '../math-learning-support/core-checkpoint'
 import { advanceMathChallengeCheckpoint } from '../math-learning-support/challenge-checkpoint'
+import { advanceMathMonitorCheckpoint } from '../math-learning-support/monitor-checkpoint'
 import { advanceMathReengageCheckpoint } from '../math-learning-support/reengage-checkpoint'
 import { getSchoolMathLearningType, mathLearningConfigSchema } from '../math-learning-support/learning-identity'
 import { getMathCoreType, mathCoreConfigSchema } from '../math-learning-support/core-identity'
@@ -314,7 +315,11 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
           if (ctx.attempt.userId !== ctx.attempt.subjectUserId) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
           const config = mathLearningConfigSchema.parse(slot.sessionSnapshot.config)
           const input = { config, configVersion, seed, binding, action, expectedRevision, now }
-          return mathLearning === 'ml_math_challenge' ? advanceMathChallengeCheckpoint(tx, input) : advanceMathReengageCheckpoint(tx, input)
+          switch (mathLearning) {
+            case 'ml_math_challenge': return advanceMathChallengeCheckpoint(tx, input)
+            case 'ml_math_monitor': return advanceMathMonitorCheckpoint(tx, input)
+            case 'ml_math_reengage': return advanceMathReengageCheckpoint(tx, input)
+          }
         }
         if (learningTask) {
           const config = learningConfigSchema.parse(slot.sessionSnapshot.config)

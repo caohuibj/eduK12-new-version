@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises'
 import { createHash, randomUUID } from 'node:crypto'
 import { once } from 'node:events'
 import { unlink } from 'node:fs/promises'
@@ -763,6 +764,64 @@ suite('School math support assignment through student report in PostgreSQL', () 
     expect(challengeReport.cards.find((card: any) => card.text.includes('负荷较高'))).toMatchObject({
       metric: { value: 0.75, validN: 8, plannedN: 12 },
     })
+
+    const monitorEpisode = expectOk(await request(teacher, '/episodes', {
+      subjectStudentId: primary.id, classId: room, periodId, band: 'P1', purpose: 'TARGETED',
+      responsibleActorId: teacher.id, retentionPolicyId,
+    }), 201)
+    const monitorPath = '/episodes/' + monitorEpisode.id
+    const monitorProfile = listMathSupportProfiles().find(row => row.band === 'P1' && row.form === monitorEpisode.form)!
+    const monitorKey = monitorProfile.optionalStudentTools.find(id => id.endsWith('_monitor'))!
+    const monitorSource = loadMathLearningBank().get(monitorKey)!
+    if (monitorSource.test_type !== 'ml_math_monitor') throw new Error('Wrong monitoring material')
+    const monitorFrozen = expectOk(await request(teacher, monitorPath + '/compile', {
+      protocolKey: monitorProfile.protocolKey, form: monitorProfile.form,
+      knowledgeStates: { [getMathSupportExposure(monitorKey)!.confirmationKey]: 'TAUGHT' }, optionalStudentTools: [monitorKey],
+      accommodations: { neutralReadAloud: true, inputMode: 'POINT_AND_RECORDER' },
+    }, 'POST', { 'If-Match': '1' }))
+    const { assignmentIds: [monitorRoleId] } = expectOk(await request(teacher, monitorPath + '/assign',
+      { snapshotHash: monitorFrozen.snapshotHash }, 'POST', { 'If-Match': '2' }))
+    const monitorNotice = expectOk(await request(parent, monitorPath + '/guardian-notice'))
+    expectOk(await request(parent, monitorPath + '/guardian-consent', { disclosureHash: monitorNotice.disclosureHash, accepted: true }))
+    const monitorRolePath = '/roles/' + monitorRoleId
+    const monitorRole = expectOk(await request(primary, monitorRolePath))
+    expectOk(await request(primary, monitorRolePath + '/consent', { disclosureHash: monitorRole.notice.disclosureHash, accepted: true }))
+    const monitorAttempt = expectOk(await request(primary, monitorRolePath + '/start', {}))
+    const monitorRuntime = '/composite-attempts/' + monitorAttempt.attemptId + '/v2'
+    const monitorPage = expectOk(await request(primary, monitorRuntime + '/whole'))
+    let monitorRevision = 0
+    const monitorStep = async (action: object) => {
+      const result = expectOk(await request(primary, monitorRuntime + '/learning/' + monitorKey,
+        { attemptEpoch: 1, expectedRevision: monitorRevision, action }))
+      monitorRevision = result.revision
+      return result
+    }
+    const monitorCommit = (command: object) => monitorStep({ type: 'commit', command })
+    await monitorStep({ type: 'start' })
+    await monitorCommit({ kind: 'practice' })
+    for (const item of monitorSource.practice) {
+      await monitorCommit({ kind: 'answer', itemId: item.item_id, optionKey: item.answer_key })
+      await monitorCommit({ kind: 'next' })
+    }
+    expect((await monitorCommit({ kind: 'beginStudy' })).view.phase).toBe('mathMonitorStudy')
+    expect((await monitorCommit({ kind: 'interrupt' })).view).toMatchObject({ phase: 'mathMonitorRest', interrupted: true })
+    await delay(10_020)
+    const judgment = (await monitorStep({ type: 'refresh' })).view
+    expect(judgment.phase).toBe('mathMonitorJudgment')
+    expect(JSON.stringify(judgment)).not.toMatch(/"(answer_key|rule_text|input|choices)"/)
+    const firstMonitor = monitorSource.test_items[0]
+    expect((await monitorCommit({ kind: 'judge', itemId: firstMonitor.item_id, value: 75 })).view)
+      .toMatchObject({ phase: 'mathMonitorAnswer', item: { itemId: firstMonitor.item_id } })
+    await monitorCommit({ kind: 'answer', itemId: firstMonitor.item_id, optionKey: firstMonitor.answer_key })
+    expect((await monitorCommit({ kind: 'stop' })).status).toBe('LOCKED')
+    expectOk(await request(primary, monitorRuntime + '/whole/submit', {
+      attemptEpoch: 1, submissionId: randomUUID(), publicationHash: monitorPage.publicationHash, slotSetHash: monitorPage.slotSetHash, units: {},
+    }))
+    const monitorReport = expectOk(await request(primary, monitorPath + '/report?audience=STUDENT')).report
+    expect(monitorReport.cards).toEqual(expect.arrayContaining([
+      expect.objectContaining({ text: '新规则应用题有效作答 1 道，答对 1 道。', metric: { value: 1, quality: 'limited', unit: 'ratio', validN: 1, plannedN: 8 } }),
+      expect.objectContaining({ text: '本次学习卡未完整呈现。第 1 题，答题前估计 75%，实际答对。' }),
+    ]))
   }, 60_000)
 
 })
