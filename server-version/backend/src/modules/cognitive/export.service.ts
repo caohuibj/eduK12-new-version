@@ -81,7 +81,7 @@ interface CognitiveExportSession {
   metricsEncrypted: string | null
   qualityFlagsEncrypted: string | null
   resultSnapshotEncrypted: string | null
-  runtimeGeneration: 'UNIFIED_V1' | null
+  runtimeGeneration: 'UNIFIED_V1' | 'LEGACY' | null
   user: {
     id: string
     nickname: string | null
@@ -350,7 +350,7 @@ const getSessions = async (
   return sessions as unknown as CognitiveExportSession[]
 }
 
-const decodeSessionTrials = (session: CognitiveExportSession): Array<{ trialIndex: number; payload: unknown }> => {
+export const decodeSessionTrials = (session: Pick<CognitiveExportSession, 'id' | 'runtimeGeneration' | 'attemptNo' | 'rawSubmissions' | 'trials'>): Array<{ trialIndex: number; payload: unknown }> => {
   if (session.runtimeGeneration === 'UNIFIED_V1') {
     // Summary exports intentionally omit the raw submission relation; they
     // only need the completed result snapshot and must not decrypt trial data.

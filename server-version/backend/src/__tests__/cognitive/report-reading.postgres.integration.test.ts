@@ -56,6 +56,46 @@ suite('report reading on real final submission and persisted results', () => {
     if (teacherId) await db.user.delete({ where: { id: teacherId } })
     await db.$disconnect()
   })
+  it('saves an authorized examiner supplement without changing the submitted responses or report', async () => {
+    const { fluencyReview } = await import('../../modules/cognitive/fluency-review.service')
+    const { listProfessionalReports } = await import('../../modules/cognitive/professional-report.service')
+    const { buildSemanticfluencyRounds } = await import('../../modules/cognitive/tasks/semanticfluency/prng')
+    const seed = cognitiveSeeds.find(s => s.testType === 'semanticfluency' && s.engineVersion === '1.1.0')!
+    const inserted = await db.cognitiveTestConfig.createMany({skipDuplicates:true, data:[{
+      testType:seed.testType, configVersion:seed.configVersion, engineVersion:seed.engineVersion, scoringVersion:seed.scoringVersion,
+      name:seed.name, config:seed.config as Prisma.InputJsonValue, status:'PUBLISHED',
+    }]})
+    const config = await db.cognitiveTestConfig.findUniqueOrThrow({where:{testType_configVersion:{testType:seed.testType, configVersion:seed.configVersion}}})
+    if(inserted.count) insertedConfigs.push(config.id)
+    const entry = requireCognitiveRegistryEntry(seed.testType, seed.engineVersion, seed.scoringVersion)
+    const {resolvedConfig: _cfg, ...freeze} = freezeAssignmentProfile({entry, baseConfig:config.config, profile:'experience'})
+    const assignment = await db.cognitiveAssignment.create({data:{courseId, createdBy:teacherId, configId:config.id, title:seed.name, status:'PUBLISHED',publishedAt:new Date(),...freeze}})
+    assignments.push(assignment.id)
+    const runner = await createSession(userId, assignment.id)
+    const session = await db.cognitiveSession.findUniqueOrThrow({where:{id:runner.sessionId}})
+    const snapshot = readConfig(session.configSnapshotEncrypted).snapshot!
+    const trials = buildSemanticfluencyRounds(session.randomSeed,2).map(({category},n) => createTrialEnvelope({
+      trialIndex:n, phase:'test', startedAtPerfMs:n*45000, endedAtPerfMs:(n+1)*45000,
+      payload:{category, responses:category==='animals'?['水獭','水豚','海马','蚯蚓']:[], interrupted:false,responseDurationMs:45000},
+    }))
+    const submitInput = {sessionId:session.id,submissionId:randomUUID(),attemptEpoch:1,definitionHash:snapshot.configHash,contextSnapshotHash:null,trials}
+    await submit(userId,submitInput)
+    const teacher={userId:teacherId,role:UserRole.TEACHER}
+    const page=await listProfessionalReports({...teacher, assignmentId:assignment.id,offset:0})
+    const locator={record:page.records[0].reportId,finishedAt:page.records[0].finishedAt!}
+    const read=()=>fluencyReview(teacher,assignment.id,locator)
+    expect(await read()).toMatchObject({revision:0,confirmed:3,pending:1})
+    await expect(fluencyReview({userId,role:UserRole.TEACHER},assignment.id,locator)).rejects.toMatchObject({statusCode:403})
+    await expect(fluencyReview(teacher,assignment.id,{...locator,record:'CR-000000000000000000000000'})).rejects.toMatchObject({statusCode:403})
+    const input={...locator,revision:0,decisions:[{category:'animals' as const,word:'水豚',verdict:'included' as const}]}
+    const parallelWrites = await Promise.all([fluencyReview(teacher,assignment.id,locator,input), fluencyReview(teacher,assignment.id,locator,input)])
+    for (const result of parallelWrites) expect(result).toMatchObject({revision:1,confirmed:4,pending:0})
+    expect(await fluencyReview(teacher,assignment.id,locator,input)).toMatchObject({revision:1,confirmed:4})
+    await expect(fluencyReview(teacher,assignment.id,locator,{...input,decisions:[]})).rejects.toMatchObject({statusCode:409})
+    expect((await submit(userId,submitInput)).replayed).toBe(true)
+    expect((await listProfessionalReports({...teacher,assignmentId:assignment.id,offset:0})).records[0].report).toEqual(page.records[0].report)
+    expect(await read()).toMatchObject({revision:1,confirmed:4,pending:0})
+  })
   it.each([18, 5])('freezes the %i/20 response report, replays it and enforces ownership', async valid => {
     const config = await db.cognitiveTestConfig.findFirstOrThrow({ where: { testType: 'reaction', configVersion: '1.1.0' } })
     const entry = requireCognitiveRegistryEntry('reaction', '1.0.0', '1.1.0')

@@ -36,3 +36,10 @@ export const executionSemantics: CognitiveExecutionSemanticsV1[] = [
     "legacyStatus": "PUBLISHED"
   }
 ]
+executionSemantics.push({
+  ...executionSemantics[0],
+  protocol: { ...executionSemantics[0].protocol, key: 'semanticfluency/1.1.0/1.1.0', version: '1.1.0' },
+  legacyStatus: 'DRAFT',
+  metricCategories: { matched: 'verbal_fluency', pending: 'verbal_fluency', duplicates: 'verbal_fluency', validRounds: 'verbal_fluency' },
+  qualityEffects: { noValid: 'invalid', pendingReview: 'limited', interrupted: 'limited' },
+})

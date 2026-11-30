@@ -41,3 +41,16 @@ it('preserves the other sensory channel and reports null for an unavailable chan
  row.entries=row.entries.map(e=>e.id.startsWith('气味')?{...e,status:'unavailable',values:[]}:e)
  expect(fieldScore(key,data).metrics).toMatchObject({odorN:0,odorAccuracy:null,tasteN:4,tasteAccuracy:1})
 })
+
+it('retains the validated prefix before a stop without estimating an incomplete threshold', () => {
+  const data = golden('gratingorientation')
+  const row = data.trials[0].payload
+  row.status = 'interrupted'
+  row.stopReason = 'student'
+  row.entries = row.entries.slice(0, 10)
+  expect(fieldScore('gratingorientation', data).metrics).toMatchObject({
+    validItems: 10, lowerMm: null, upperMm: null, interrupted: 1,
+  })
+  row.entries.reverse()
+  expect(() => fieldScore('gratingorientation', data)).toThrow('次序')
+})

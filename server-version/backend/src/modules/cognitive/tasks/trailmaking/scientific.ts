@@ -16,3 +16,5 @@ export const scientificGovernance: CognitiveGovernanceV1[] = [
     "evidence": []
   }
 ]
+scientificGovernance.push({ ...scientificGovernance[0], engineVersion: '1.1.0', scoringVersion: '1.1.0',
+  knownLimitations: ['仅在自主搜索条件下解释 A/B 差异，设备和输入方式影响用时。'] })

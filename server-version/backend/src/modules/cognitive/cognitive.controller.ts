@@ -352,6 +352,21 @@ export const cognitiveController = {
     } catch (err) { return handleError(res, err) }
   },
 
+  async readFluencyReview(req: Request, res: Response) {
+    try {
+      if (!req.user) return unauthorized(res)
+      const { fluencyReview, reviewRecord } = await import('./fluency-review.service')
+      return success(res, await fluencyReview(req.user, req.params.id, reviewRecord.parse(req.query)))
+    } catch (err) { return handleError(res, err) }
+  },
+  async saveFluencyReview(req: Request, res: Response) {
+    try {
+      if (!req.user) return unauthorized(res)
+      const { fluencyReview, fluencyReviewInput } = await import('./fluency-review.service')
+      const input = fluencyReviewInput.parse(req.body)
+      return success(res, await fluencyReview(req.user, req.params.id, input, input))
+    } catch (err) { return handleError(res, err) }
+  },
   async professionalReports(req: Request, res: Response) {
     try {
       if (!req.user) return unauthorized(res)

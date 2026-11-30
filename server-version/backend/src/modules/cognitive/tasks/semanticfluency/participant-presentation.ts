@@ -1,3 +1,4 @@
+import { reviewedPresentation } from './reviewed-presentation'
 import type { CognitiveParticipantPresentationV1 } from '../../participant-presentation.types'
 
 // Original declarations stay first; only explicit reportVersion 3.0.0 selects this revision.
@@ -423,3 +424,5 @@ export const participantPresentations: CognitiveParticipantPresentationV1[] = [
     }
   }
 ]
+
+participantPresentations.push(reviewedPresentation)

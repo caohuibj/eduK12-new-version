@@ -220,12 +220,15 @@ describe('PR12 cognitive task contracts', () => {
   })
 
   it('keeps PR12 tasks standalone while exposing qualified release identities', () => {
-    for (const testType of ['trailmaking', 'reversallearning']) {
-      const engineVersion = testType === 'reversallearning' ? '1.1.0' : '1.0.0'
-      const entry = getCognitiveRegistryEntry(testType, engineVersion, '1.0.0')
+    for (const [testType, engineVersion, scoringVersion] of [
+      ['trailmaking', '1.1.0', '1.1.0'],
+      ['reversallearning', '1.1.0', '1.0.0'],
+    ]) {
+      const entry = getCognitiveRegistryEntry(testType, engineVersion, scoringVersion)
       expect(entry?.recommendedForCreate).toBe(true)
-      expect(listCognitiveTestsCatalog(testType).list.find(candidate => candidate.engineVersion === engineVersion && candidate.scoringVersion === '1.0.0')?.recommendedForCreate).toBe(true)
+      expect(listCognitiveTestsCatalog(testType).list.find(candidate => candidate.engineVersion === engineVersion && candidate.scoringVersion === scoringVersion)?.recommendedForCreate).toBe(true)
     }
+    expect(getCognitiveRegistryEntry('trailmaking', '1.0.0', '1.0.0')?.recommendedForCreate).toBe(false)
     expect(getCognitiveRegistryEntry('reversallearning', '1.0.0', '1.0.0')?.recommendedForCreate).toBe(false)
     expect(getCognitiveRegistryEntry('bart', '1.0.0', '1.0.0')?.recommendedForCreate).toBe(false)
     expect(getCognitiveRegistryEntry('bart', '1.0.0', '1.1.0')?.recommendedForCreate).toBe(true)

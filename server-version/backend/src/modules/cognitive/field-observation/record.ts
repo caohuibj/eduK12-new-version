@@ -17,6 +17,7 @@ export const observationSchema = z
   .object({
     item: z.number().int().min(1).max(3),
     status: z.enum(['observed', 'interrupted']),
+    stopReason: z.enum(['student', 'equipment', 'examiner']).optional(),
     setup: z
       .object({
         kit: code,
@@ -105,11 +106,14 @@ export function validated(
     }
     const plan = items(key, seed, row.item, setup.hand)
     if (row.status === 'interrupted') {
-      if (row.entries.length) reject('中断材料不能提交完整观察')
+      // Older interrupted blocks contain no entries or reason.
+      if (row.entries.length >= plan.length || (row.entries.length && !row.stopReason))
+        reject('中断记录须包含已确认的开头项目及中止原因')
       interrupted++
-      return
+    } else {
+      if (plan.length !== row.entries.length) reject('缺少或多出逐项观察')
+      if (row.stopReason) reject('完整材料不能带有中止原因')
     }
-    if (plan.length !== row.entries.length) reject('缺少或多出逐项观察')
     row.entries.forEach((entry, j) => {
       const item = plan[j],
         v = entry.values

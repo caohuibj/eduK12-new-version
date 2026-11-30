@@ -7,9 +7,9 @@ const mean = (values: number[]): number | null => values.length === 0 ? null : M
 
 export const scoreTrailmakingV1 = (input: {
   config: TrailmakingConfig
-  trials: ScoringTrial<TrailmakingTrial>[]
+  trials: ScoringTrial<TrailmakingTrial & { timedOut?: boolean }>[]
   randomSeed?: string
-}): CognitiveScoreResult => {
+}, unguided = false): CognitiveScoreResult => {
   if (!input.randomSeed) throw new CognitiveScoringInputError('trailmaking v1 requires randomSeed')
   const expected = trailmakingSequence(input.randomSeed, input.config.form, input.config.partAItemCount, input.config.partBItemCount)
   const trials = [...input.trials].sort((left, right) => left.trialIndex - right.trialIndex)
@@ -33,6 +33,13 @@ export const scoreTrailmakingV1 = (input: {
     if (trial.trialIndex !== index) throw new CognitiveScoringInputError('trailmaking v1 requires contiguous trialIndex values')
     const spec = expected[index]
     const attempts = trial.payload.attempts
+    if (unguided) {
+      const last = attempts[attempts.length - 1]
+      const completed = last?.targetId === spec.targetId && last.atMs <= input.config.stepTimeoutMs
+      if (trial.payload.timedOut !== !completed || attempts.some(attempt =>
+        !attempt.targetId.startsWith(spec.part + '-') || attempt.atMs > input.config.stepTimeoutMs))
+        throw new CognitiveScoringInputError('连线步骤与计时记录不一致')
+    }
     deviceClasses.add(trial.payload.deviceClass)
     attempts.forEach((attempt) => {
       attemptCount += 1
@@ -56,6 +63,7 @@ export const scoreTrailmakingV1 = (input: {
       omissionCount += 1
       return
     }
+    if (unguided && trial.payload.interrupted) return
     const stepTime = correctAt
     partStepTimes[spec.part].push(stepTime)
     completionTimeMs = (completionTimeMs ?? 0) + stepTime
@@ -68,11 +76,13 @@ export const scoreTrailmakingV1 = (input: {
   const errorRate = attemptCount === 0 ? 0 : errorCount / attemptCount
   const insufficientCompletedSteps = completedStepCount < Math.ceil(expected.length * 0.8)
   const excessiveErrors = errorRate >= 0.3
-  const timeLimitReached = omissionCount > 0 || trials.some((trial) => trial.payload.interrupted)
+  const timeLimitReached = unguided ? trials.some(trial => trial.payload.timedOut) : omissionCount > 0 || trials.some(trial => trial.payload.interrupted)
   const deviceInfoIncomplete = deviceClasses.has('unknown') || pointerTypes.size === 0 || pointerTypes.has('unknown')
   const mixedPointerType = pointerTypes.size > 1
   const interrupted = trials.some((trial) => trial.payload.interrupted)
-  const setShiftCostMs = input.config.form === 'AB' && partStepTimes.A.length > 0 && partStepTimes.B.length > 0
+  const requiredA = unguided ? Math.ceil(input.config.partAItemCount * 0.8) : 1
+  const requiredB = unguided ? Math.ceil(input.config.partBItemCount * 0.8) : 1
+  const setShiftCostMs = input.config.form === 'AB' && partStepTimes.A.length >= requiredA && partStepTimes.B.length >= requiredB
     ? (mean(partStepTimes.B) as number) - (mean(partStepTimes.A) as number)
     : null
   const timeScore = completionTimeMs == null ? 0 : Math.max(0, 100 - Math.round(completionTimeMs / 1000))

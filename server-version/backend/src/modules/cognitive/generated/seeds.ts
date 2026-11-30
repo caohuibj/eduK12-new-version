@@ -324,6 +324,7 @@ export const cognitiveSeeds = [
   task104[0],
   task105[0],
   task106[0],
+  task40[2],
   task107[0],
   task107[1],
   task107[2],
@@ -335,5 +336,6 @@ export const cognitiveSeeds = [
   task111[2],
   task112[0],
   task113[0],
+  task19[2],
   task114[0],
 ]

@@ -1,6 +1,6 @@
 # 原生认知测量逐版本分类清单
 
-分类字典 1.0.0。产品源目录包含 114 种任务，合计 138 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
+分类字典 1.0.0。产品源目录包含 114 种任务，合计 140 个已登记的引擎与计分版本组合。表中包含历史版本。管理员在各入口看到的工具取决于当前版本准入和许可状态。
 
 本清单由任务包声明生成。在 `server-version/backend` 执行 `node --import tsx src/scripts/export-cognitive-taxonomy.ts` 可导出当前快照。修订主类、依据或指标时编辑任务的 `governance.ts`。
 
@@ -38,6 +38,7 @@
 | 持续注意 | [渐变持续操作](../../server-version/backend/src/modules/cognitive/tasks/gradcpt/governance.ts) · `gradcpt` | 1.0.0 / 1.0.0 | — | `omissionRate`、`falseAlarmRate`、`medianRtMs`、`rtSdMs` | 需在不间断的城市与山景渐变中维持既定按键规则，分别观察漏答、误按及个体内正确反应用时波动。 |
 | 选择性注意与搜索 | [视觉划消](../../server-version/backend/src/modules/cognitive/tasks/cancellation/governance.ts) · `cancellation` | 1.0.1 / 1.0.0 | — | `hitRate`、`falseAlarmRate` | 在符号阵列中寻找并标记目标，以命中和误选比例描述搜索表现。 |
 | 选择性注意与搜索 | [顺序连线](../../server-version/backend/src/modules/cognitive/tasks/trailmaking/governance.ts) · `trailmaking` | 1.0.0 / 1.0.0 | — | `completionTimeMs`、`errorCount` | 按顺序寻找并连接目标，以正确步骤累计用时和错误数描述搜索。含 B 部分的配置还要求交替切换规则。 |
+| 选择性注意与搜索 | [顺序连线](../../server-version/backend/src/modules/cognitive/tasks/trailmaking/governance.ts) · `trailmaking` | 1.1.0 / 1.1.0 | — | `completionTimeMs`、`errorCount` | 按顺序寻找并连接目标，以正确步骤累计用时和错误数描述搜索。含 B 部分的配置还要求交替切换规则。 |
 | 注意定向与脱离 | [注意网络测验（箭头版）](../../server-version/backend/src/modules/cognitive/tasks/ant/governance.ts) · `ant` | 2.0.0 / 2.0.0 | 警觉与注意准备、干扰控制 | `orientingMeanRtDifferenceMs`、`alertingMeanRtDifferenceMs`、`conflictMeanRtDifferenceMs` | 中央提示与有效空间提示下正确反应的平均用时差反映定向收益。无提示与双提示、侧翼反向与同向的比较分别提供预警和干扰指标。 |
 | 分配性注意 | [多目标追踪](../../server-version/backend/src/modules/cognitive/tasks/mot/governance.ts) · `mot` | 2.0.0 / 2.0.0 | — | `trackedRate`、`load2Rate`、`load3Rate`、`load5Rate` | 学生在移动干扰物中同时跟踪多个已标记目标，通过相同运动速度的2、3、5目标条件估计分配注意表现。 |
 | 分配性注意 | [中央与周边分配性注意](../../server-version/backend/src/modules/cognitive/tasks/ufov/governance.ts) · `ufov` | 1.0.1 / 1.0.0 | — | `dualCorrectRate`、`centralAccuracy` | 同时辨认中央目标和定位周边目标，以两项均正确的比例描述注意分配。 |
@@ -132,6 +133,7 @@
 | 词义与概念知识 | [词义理解](../../server-version/backend/src/modules/cognitive/tasks/wordmeaning/governance.ts) · `wordmeaning` | 1.0.0 / 1.0.0 | — | `accuracy` | 选择与目标词或语境对应的释义，以释义选择正确率描述词义掌握。 |
 | 词义与概念知识 | [词义理解](../../server-version/backend/src/modules/cognitive/tasks/wordmeaning/governance.ts) · `wordmeaning` | 1.1.0 / 1.1.0 | — | `accuracy` | 选择与目标词或语境对应的释义，以释义选择正确率描述词义掌握。 |
 | 词语提取与言语流畅性 | [类别语义流畅性](../../server-version/backend/src/modules/cognitive/tasks/semanticfluency/governance.ts) · `semanticfluency` | 1.0.1 / 1.0.0 | 语义记忆与知识提取 | `uniqueValidPerTrial`、`intrusionRate` | 限时输入指定类别的词，用词库内有效不重复产词数及侵入率描述提取流畅性。 |
+| 词语提取与言语流畅性 | [类别语义流畅性](../../server-version/backend/src/modules/cognitive/tasks/semanticfluency/governance.ts) · `semanticfluency` | 1.1.0 / 1.1.0 | 语义记忆与知识提取 | `matched`、`pending`、`validRounds` | 限时独立产词。冻结词库未收录的有效输入单列待核，允许主试核定类别归属。 |
 | 句法与句子理解 | [句图核对](../../server-version/backend/src/modules/cognitive/tasks/sentencecheck/governance.ts) · `sentencecheck` | 1.0.1 / 1.0.0 | — | `accuracy` | 理解句子的含义并与图像事实核对，以匹配判断正确率描述句子理解。 |
 | 句法与句子理解 | [句图核对](../../server-version/backend/src/modules/cognitive/tasks/sentencecheck/governance.ts) · `sentencecheck` | 1.1.0 / 1.1.0 | — | `accuracy` | 理解句子的含义并与图像事实核对，以匹配判断正确率描述句子理解。 |
 | 话语与叙事理解 | [普通话口头故事理解](../../server-version/backend/src/modules/cognitive/tasks/mandarinstory/governance.ts) · `mandarinstory` | 1.0.0 / 1.0.0 | — | `factCorrect`、`goalCorrect`、`causeCorrect` | 在普通话口头叙事中提取明示信息、理解人物目标并作因果推断。 |
@@ -228,7 +230,9 @@
 
 | 测验 | 引擎 / 计分 | 配置 | 模式 | 主构念 | 相关构念 | 依据 |
 | --- | --- | --- | --- | --- | --- | --- |
-| trailmaking | 1.0.0 / 1.0.0 | 1.0.0 | 标准 | 选择性注意与搜索 | 任务切换与认知灵活性 | 依次查找目标，并在 B 部分交替连接数字与字母。结合正确步骤累计用时、错误数和 B 相对 A 的切换代价描述表现。 |
-| trailmaking | 1.0.0 / 1.0.0 | 1.0.0 | 科研 | 选择性注意与搜索 | 任务切换与认知灵活性 | 依次查找目标，并在 B 部分交替连接数字与字母。结合正确步骤累计用时、错误数和 B 相对 A 的切换代价描述表现。 |
-| trailmaking | 1.0.0 / 1.0.0 | 1.0.0-report3 | 标准 | 选择性注意与搜索 | 任务切换与认知灵活性 | 依次查找目标，并在 B 部分交替连接数字与字母。结合正确步骤累计用时、错误数和 B 相对 A 的切换代价描述表现。 |
-| trailmaking | 1.0.0 / 1.0.0 | 1.0.0-report3 | 科研 | 选择性注意与搜索 | 任务切换与认知灵活性 | 依次查找目标，并在 B 部分交替连接数字与字母。结合正确步骤累计用时、错误数和 B 相对 A 的切换代价描述表现。 |
+| trailmaking | 1.1.0 / 1.1.0 | 1.1.0 | 标准 | 选择性注意与搜索 | 任务切换与认知灵活性 | 自行维持数字与字母的交替顺序，按时限内有效步骤比较 B 与 A 的平均用时。 |
+| trailmaking | 1.1.0 / 1.1.0 | 1.1.0 | 科研 | 选择性注意与搜索 | 任务切换与认知灵活性 | 自行维持数字与字母的交替顺序，按时限内有效步骤比较 B 与 A 的平均用时。 |
+| trailmaking | 1.0.0 / 1.0.0 | 1.0.0 | 标准 | 选择性注意与搜索 | 任务切换与认知灵活性 | 旧版逐步提示下一目标。B 段交替连接数字与字母，B 与 A 的用时差仅描述有提示条件下的表现。 |
+| trailmaking | 1.0.0 / 1.0.0 | 1.0.0 | 科研 | 选择性注意与搜索 | 任务切换与认知灵活性 | 旧版逐步提示下一目标。B 段交替连接数字与字母，B 与 A 的用时差仅描述有提示条件下的表现。 |
+| trailmaking | 1.0.0 / 1.0.0 | 1.0.0-report3 | 标准 | 选择性注意与搜索 | 任务切换与认知灵活性 | 旧版逐步提示下一目标。B 段交替连接数字与字母，B 与 A 的用时差仅描述有提示条件下的表现。 |
+| trailmaking | 1.0.0 / 1.0.0 | 1.0.0-report3 | 科研 | 选择性注意与搜索 | 任务切换与认知灵活性 | 旧版逐步提示下一目标。B 段交替连接数字与字母，B 与 A 的用时差仅描述有提示条件下的表现。 |

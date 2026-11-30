@@ -37,3 +37,10 @@ export const bankMeta = {
   license: 'internal-generated',
   itemSetRole: 'form',
 } as const
+
+export const reviewedBankMeta = {
+  ...bankMeta,
+  stimulusSetVersion: 'semanticfluency-reviewed-v1',
+} as const
+
+export const reviewedAnimalAdditions = ['水獭', '海马', '蚯蚓'] as const

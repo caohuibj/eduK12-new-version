@@ -36,6 +36,7 @@ interface Row {
   status: 'observed' | 'interrupted'
   setup: Setup
   entries: Entry[]
+  stopReason?: 'student' | 'equipment' | 'examiner'
 }
 const code = /^[A-Za-z0-9][A-Za-z0-9._/-]{0,47}$/
 function SetupForm({ kind, onReady }: { kind: FieldKey; onReady: (s: Setup) => void }) {
@@ -175,7 +176,8 @@ function ObservationRound({
     [rows, save] = useState<Entry[]>([]),
     [values, setValues] = useState<string[]>([]),
     [second, setSecond] = useState(false),
-    [warning, warn] = useState('')
+    [warning, warn] = useState(''),
+    [stopReason, setStopReason] = useState<NonNullable<Row['stopReason']> | ''>('')
   const plan = items(kind, seed, block, setup.hand),
     item = plan[rows.length],
     ref = practice ? '2026-04-06' : localDate(stamp.current, setup.zone)
@@ -184,6 +186,7 @@ function ObservationRound({
       {
         item: block,
         entries,
+        ...(interrupted && stopReason ? { stopReason } : {}),
         status: interrupted ? 'interrupted' : 'observed',
         setup: { ...setup, observedAt: stamp.current },
       },
@@ -309,7 +312,16 @@ function ObservationRound({
           本项无法观察
         </button>
       )}
-      <button type="button" onClick={() => finish([], true)}>
+      {!practice && <label>
+        中止原因
+        <select value={stopReason} onChange={event => setStopReason(event.target.value as typeof stopReason)}>
+          <option value="">如需中止，请选择</option>
+          <option value="student">学生要求停止或无法继续</option>
+          <option value="equipment">器材或环境中断</option>
+          <option value="examiner">主试决定停止</option>
+        </select>
+      </label>}
+      <button type="button" disabled={!practice && !stopReason} onClick={() => finish(rows, true)}>
         中止本份施测
       </button>
     </section>
