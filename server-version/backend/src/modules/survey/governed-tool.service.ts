@@ -47,9 +47,9 @@ export function governedView(row:GovernedRow){return {id:row.id,family:row.famil
 async function audit(tx:Prisma.TransactionClient,actor:string,action:string,metadata:object){await tx.surveyEvent.create({data:{id:randomUUID(),actorUserId:actor,action,metadata:metadata as Prisma.InputJsonValue}})}
 export async function assertGovernedOnline(db:Db,id:string,hash?:string){
  const row=await governedRow(db,id)
+ if(row.state!=='ONLINE'||hash&&hash!==row.snapshot_hash)governedFail(409,'该精确工具版本未上线或已停止新增使用')
  if((row.snapshot.reference.metadata.annotations as Record<string,unknown>|undefined)?.teachingEvaluationRole!==undefined)
   governedFail(403,'此评教表单只可从学校获授权的 Teacher 评教入口引用')
- if(row.state!=='ONLINE'||hash&&hash!==row.snapshot_hash)governedFail(409,'该精确工具版本未上线或已停止新增使用')
  if(row.snapshot.unit){
   const u=snapshotUnit(row.snapshot.unit)
   const p=u.sourceProvenance??{},identity=row.family==='COGNITIVE'?{family:'COGNITIVE' as const,key:String(p.testType??'gonogo'),version:String(p.engineVersion??'1.0.0'),scoringVersion:String(p.scoringVersion??'1.0.0')}:row.family==='SJT'?{family:'SITUATIONAL' as const,key:String(p.instrumentKey??row.snapshot.unit.ref.sourceId.replace(/^registry:/,'')),version:row.snapshot.unit.ref.sourceVersion}:null
