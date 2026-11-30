@@ -24,13 +24,14 @@ const practiceSchema=z.object({action:z.enum(['CONFIRM_PAGE','REPEAT_PRACTICE'])
 const checkpointSchema=z.object({revision,currentModuleId:text,currentNodeKey:text,nativeDraftRevision:z.number().int().nonnegative()}).strict()
 const conflict=(code:string,message:string):never=>{throw new StudyCommandError(409,code,message)}
 
-export async function loadAttempt(tx:Tx,request:ParticipantRequest) {
+export async function loadAttempt(tx:Tx,request:ActorProof & {attemptId:string;moduleId?:string},mode:'OPEN'|'INCLUDE_SUBMITTED'='OPEN') {
   const ref=await tx.teacherAttempt.findUnique({where:{id:request.attemptId},select:{enrollmentId:true}})
   if (!ref) return denyAttempt()
   const access=await participantAttemptAccess(tx,ref.enrollmentId,request)
   const attempt=await tx.teacherAttempt.findUniqueOrThrow({where:{id:request.attemptId}})
   await allowTeacherResume(tx,access,attempt)
-  if (attempt.submittedAt || !['CREATED','IN_PROGRESS'].includes(attempt.state)) return conflict('STAGE_LOCKED','本次作答当前不可继续')
+  const sealed=mode==='INCLUDE_SUBMITTED' && attempt.submittedAt && ['SUBMITTED','SCORING_PENDING','REPORT_READY'].includes(attempt.state)
+  if (!sealed && (attempt.submittedAt || !['CREATED','IN_PROGRESS'].includes(attempt.state))) return conflict('STAGE_LOCKED','本次作答当前不可继续')
   const manifest=attemptManifest.parse(access.manifest.payload)
   if (manifest.manifestId!==attempt.manifestId) return conflict('MANIFEST_CONFLICT','作答与冻结清单不一致')
   return {access,attempt,manifest}

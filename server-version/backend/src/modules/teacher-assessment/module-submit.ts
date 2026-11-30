@@ -29,7 +29,7 @@ async function submit(db:PrismaClient,request:Request,body:unknown,provider:Deli
   const input=moduleSubmitInput.parse(body),key=z.uuid().parse(request.key).toLowerCase()
   const requestHash=()=>teacherNativeDigest(canonicalHash({operation:'submitModule',attemptId:request.attemptId,moduleId:request.moduleId,input,match:request.matchRevision??null}))
   async function admit(tx:Prisma.TransactionClient) {
-    const ctx=await loadAttempt(tx,request)
+    const ctx=await loadAttempt(tx,request,'INCLUDE_SUBMITTED')
     const {attempt,manifest,access}=ctx,{enrollment,actorId}=access
     await assertTeacherEnrollmentNotErased(tx,enrollment.projectId,enrollment.studyId,enrollment.existingIdentityRef,key)
     const binding=manifest.moduleBindings.find(b=>b.moduleId===request.moduleId)
@@ -38,6 +38,7 @@ async function submit(db:PrismaClient,request:Request,body:unknown,provider:Deli
     const hash=requestHash()
     if (command && command.requestHash!==hash) return conflict('IDEMPOTENCY_CONFLICT','请求键已用于另一操作')
     const receipts=await acceptedModuleReceipts(tx,attempt), receipt=receipts.get(request.moduleId)
+    if (attempt.submittedAt && !receipt) return conflict('STAGE_LOCKED','本访次已结束')
     if (command && !receipt) return conflict('NATIVE_RECEIPT_CONFLICT','原生回执不可用')
     if (!receipt && currentOnlineModule(manifest,attempt.moduleOrder,receipts)!==request.moduleId) return conflict('MODULE_LOCKED','此模块尚未开放')
     const child=await tx.situationalAttempt.findUnique({where:{teacherAttemptId_teacherModuleId_attemptEpoch:{teacherAttemptId:attempt.id,

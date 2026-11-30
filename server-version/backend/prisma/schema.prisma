@@ -3273,8 +3273,22 @@ model TeacherAttempt {
   manifest        TeacherManifest @relation(fields:[studyId,manifestId],references:[studyId,id],onDelete:Restrict,onUpdate:Restrict)
   nativeChildren  SituationalAttempt[]
   moduleReceipts  TeacherModuleReceipt[]
+  reportJob       TeacherReportJob?
   @@unique([enrollmentId,wave,attemptEpoch])
   @@map("teacher_attempts")
+}
+
+model TeacherReportJob {
+  id                  String   @id @db.Uuid
+  teacherAttemptId    String   @unique @map("teacher_attempt_id") @db.Uuid
+  submittedRevision   Int      @map("submitted_revision")
+  finalizeRequestHash String   @map("finalize_request_hash")
+  snapshot            Json
+  snapshotHash        String   @map("snapshot_hash")
+  status              String   @default("PENDING")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  attempt             TeacherAttempt @relation(fields:[teacherAttemptId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  @@map("teacher_report_jobs")
 }
 
 model TeacherModuleReceipt {

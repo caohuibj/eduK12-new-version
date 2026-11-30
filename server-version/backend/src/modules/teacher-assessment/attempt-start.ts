@@ -100,7 +100,7 @@ export async function startTeacherAttempt(db:PrismaClient,request:ActorProof & {
     }
     if (access.study.status==='CLOSED') await allowTeacherResume(tx,access,attempt)
     await verifyAttemptExpiry(tx,access)
-    if (!previous) return result
+    if (!previous || attempt.submittedAt) return result
     const stored=z.object({protectedResult:z.string()}).safeParse(previous.result)
     return stored.success?decryptField<typeof result>(stored.data.protectedResult):previous.result as typeof result
   })

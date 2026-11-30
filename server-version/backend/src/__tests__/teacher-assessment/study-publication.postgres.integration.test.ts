@@ -389,6 +389,39 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     expect(await db.teacherAttempt.findUnique({where:{id:first.attemptId}})).toBeNull()
     expect(await db.teacherStartCounter.findUnique({where:{studyId}})).toMatchObject({starts:2})
   })
+  it('seals an explicitly incomplete unstarted visit once and removes its report input on erasure', async () => {
+    const { path } = await activeTeacherStudy(), actor = await enrollVisit(path), other = await enrollVisit(path)
+    const opened = await post('/enrollments/' + actor.id + '/attempts', { wave: 'SINGLE', resume: true }, randomUUID(), actor.headers)
+    const {attemptId} = opened.data, final = '/attempts/' + attemptId + '/finalize', key = randomUUID()
+    const input = { receiptRefs: [], finalizeIncomplete: true, expectedRevision: opened.revision }
+    expect((await post(final, input)).status).toBe(403)
+    expect((await post(final, input, key, other.headers)).status).toBe(403)
+    expect((await post(final, input, key, {...actor.headers,'X-CSRF-Token':'incorrect'})).status).toBe(403)
+    expect((await post(final, input, key, {...actor.headers,'If-Match':'9999'})).error.code).toBe('REVISION_CONFLICT')
+    expect((await post(final, {...input, expectedRevision: opened.revision + 1}, key, actor.headers)).error.code).toBe('REVISION_CONFLICT')
+    expect((await post(final, {...input, finalizeIncomplete:false}, key, actor.headers)).error.code).toBe('MODULES_PENDING')
+    expect(await db.teacherReportJob.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+    const [one,two] = await Promise.all([post(final,input,key,actor.headers),post(final,input,key,actor.headers)])
+    expect(one.status).toBe(202)
+    expect(two.data).toEqual(one.data)
+    expect(one.revision).toBe(opened.revision+1)
+    const job = await db.teacherReportJob.findUniqueOrThrow({where:{teacherAttemptId:attemptId}})
+    expect(job.id).toBe(one.data.reportJobId)
+    expect(job.snapshot).toMatchObject({attemptId,incomplete:true,modules:expect.arrayContaining([
+      expect.objectContaining({kind:'PARTICIPANT_RUNTIME',state:'NOT_REACHED',receipt:null,nativeAttemptId:null}),
+      expect.objectContaining({kind:'HUMAN_EVIDENCE',state:'HUMAN_PENDING',receipt:null,nativeAttemptId:null})])})
+    expect(await db.situationalAttempt.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+    await expect(db.teacherReportJob.update({where:{id:job.id},data:{snapshot:{}}})).rejects.toThrow()
+    await expect(db.teacherAttempt.update({where:{id:attemptId},data:{state:'IN_PROGRESS',submittedAt:null}})).rejects.toThrow()
+    expect((await post(final,{...input,finalizeIncomplete:false},key,actor.headers)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+    expect((await post(final,input,randomUUID(),actor.headers)).data).toEqual(one.data)
+    expect((await statusOf(attemptId,actor.headers)).data).toMatchObject({state:'SUBMITTED',reportState:'PENDING'})
+    await post('/enrollments/'+actor.id+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),actor.headers)
+    expect((await post(final,input,key,actor.headers)).error.code).toBe('WITHDRAWN')
+    await post('/enrollments/'+actor.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),actor.headers)
+    expect(await db.teacherReportJob.findUnique({where:{id:job.id}})).toBeNull()
+  })
+
   it('keeps real enrollment and attempts closed even for a previously published study with valid adult credentials',async()=>{
     const actor=await issuedParticipant()
     await db.teacherParticipantEligibility.create({data:{id:randomUUID(),projectId,participantId:actor.person.id,evidenceRef:'synthetic test of verified eligibility',
@@ -683,6 +716,16 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       await db.teacherAttempt.update({where:{id},data:{state:'PAUSED'}})
       expect((await read('/attempts/'+id)).data.modules[0]).toMatchObject({state:'IN_PROGRESS',nativeAttemptId:childId,launchContextToken:null,expiresAt:null})
       expect((await read(native+'/draft',headers)).error.code).toBe('STAGE_LOCKED')
+      const reopened=await post(visit,startBody,randomUUID(),actor.headers)
+      const sealed=await post('/attempts/'+id+'/finalize',{expectedRevision:reopened.revision,receiptRefs:[],finalizeIncomplete:true},randomUUID(),actor.headers)
+      expect(sealed.status).toBe(202)
+      const reportJob=await db.teacherReportJob.findUniqueOrThrow({where:{id:sealed.data.reportJobId}})
+      expect(reportJob.snapshot).toMatchObject({incomplete:true,modules:expect.arrayContaining([
+        expect.objectContaining({moduleId,state:'IN_PROGRESS',nativeAttemptId:childId,receipt:null})])})
+      expect((await post(visit,startBody,resumeKey,actor.headers)).data.modules[0]).toMatchObject({nativeAttemptId:childId,launchContextToken:null,expiresAt:null})
+      expect((await read(native+'/draft',resumedHeaders)).error.code).toBe('STAGE_LOCKED')
+      await expect(db.situationalAttempt.update({where:{id:childId},data:{teacherDraftRevision:{increment:1}}})).rejects.toThrow()
+      expect(await db.situationalRawSubmission.count({where:{attemptId:childId}})).toBe(0)
       await post('/enrollments/'+actor.id+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),actor.headers)
       expect((await read(native+'/draft',headers)).error.code).toBe('WITHDRAWN')
       expect((await save(val,saveKey)).error.code).toBe('WITHDRAWN')
@@ -772,6 +815,10 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect((await get('/attempts/'+attemptId)).data.modules[0]).toMatchObject({state:'SUBMITTED',nativeAttemptId:child,launchContextToken:null})
       expect((await get(slot+'/delivery')).error.code).toBe('MODULE_LOCKED')
       expect((await get(prefix+modules[1].moduleId+'/delivery')).status).toBe(200)
+      const sealed=await post('/attempts/'+attemptId+'/finalize',{receiptRefs:[receipt],finalizeIncomplete:true,expectedRevision:one.revision},randomUUID(),actor.headers)
+      expect(sealed.status).toBe(202)
+      expect((await post(slot+'/submit',body,key,actor.headers)).data).toEqual(one.data)
+      expect((await get(prefix+modules[1].moduleId+'/delivery')).error.code).toBe('STAGE_LOCKED')
       await post('/enrollments/'+actor.id+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),actor.headers)
       expect((await post(slot+'/submit',body,key,actor.headers)).error.code).toBe('WITHDRAWN')
       await post('/enrollments/'+actor.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),actor.headers)
@@ -996,11 +1043,11 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     } finally {release=undefined}
   },90000)
 
-  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('seals three revisable B choice modules after an observation receipt', async () => {
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each([false,true])('seals three revisable B choice modules, then finalizes with an optional module pending=%s', async optionalModule => {
     const root = process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
     try {
       release = { publication: loadPublicationCatalog(root, 'B'), delivery: loadPracticeCatalog(root, 'B') }
-      const { path } = await activeTeacherStudy({ ...draft, scenario: 'B', selectedModules: [...release.publication.required, 'B-DYN'] })
+      const { path } = await activeTeacherStudy({ ...draft, scenario: 'B', selectedModules: [...release.publication.required, ...(optionalModule ? ['B-DYN'] : [])] })
       const actor = await enrollVisit(path), other = await enrollVisit(path)
       const visit = '/enrollments/' + actor.id + '/attempts'
       const { attemptId, attemptEpoch, modules } = (await post(visit, { wave: 'SINGLE', resume: true }, randomUUID(), actor.headers)).data
@@ -1012,6 +1059,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       }
       expect(modules[0].moduleId).toBe('B-OBS')
       expect(modules.slice(1, 4).map((m: {moduleId: string}) => m.moduleId).sort()).toEqual(['B-EVID', 'B-GPK', 'B-SJT'])
+      const receipts: { protocol: string; attemptId: string; submissionId: string; payloadHash: string }[] = []
       for (const { moduleId } of modules.slice(0, 4)) {
         const slot = prefix + moduleId
         let page = await read(slot + '/delivery')
@@ -1076,6 +1124,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         const submitted = await post(slot + '/submit', body, key, actor.headers)
         expect(submitted.status).toBe(200)
         expect((await post(slot + '/submit', body, key, actor.headers)).data).toEqual(submitted.data)
+        receipts.push(submitted.data.receipt)
         if (!fixed) continue
         const raw = await db.situationalRawSubmission.findUniqueOrThrow({ where: { attemptId: child } })
         expect(raw.payloadHash).toBe(submitted.data.receipt.payloadHash)
@@ -1111,7 +1160,25 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
           expect(() => validateSituationalResearchCapture({ ...evidence, capture: { ...capture, events } }, 'TEACHER_B_FIXED_V1')).toThrow()
         }
       }
-      expect((await read(prefix + 'B-DYN/delivery')).data.items).toHaveLength(1)
+      if (optionalModule) expect((await read(prefix + 'B-DYN/delivery')).data.items).toHaveLength(1)
+      const parent = '/attempts/' + attemptId, expectedRevision = (await read(parent)).revision, key = randomUUID()
+      const input = { receiptRefs: [...receipts].reverse(), expectedRevision, finalizeIncomplete: false }
+      const finalize = (body: unknown) => post(parent + '/finalize', body, key, actor.headers)
+      for (const invalid of [[...receipts,receipts[0]], receipts.slice(1), receipts.map((r,i) => i ? r : {...r,submissionId:randomUUID()}),
+        receipts.map((r,i)=>({...r,attemptId:receipts[(i+1)%receipts.length].attemptId}))]) {
+        expect((await finalize({...input,receiptRefs:invalid})).error.code).toBe('NATIVE_RECEIPT_CONFLICT')
+      }
+      if (optionalModule) expect((await finalize(input)).error.code).toBe('MODULES_PENDING')
+      const body = {...input,finalizeIncomplete:optionalModule}
+      const pending = await finalize(body)
+      expect(pending.status).toBe(202)
+      expect((await finalize({...body,receiptRefs:receipts})).data).toEqual(pending.data)
+      const {snapshot,snapshotHash} = await db.teacherReportJob.findUniqueOrThrow({where:{id:pending.data.reportJobId}})
+      expect((await db.teacherAttempt.findUniqueOrThrow({where:{id:attemptId}})).snapshotHash).toBe(snapshotHash)
+      expect(snapshot).toMatchObject({incomplete:optionalModule,modules:expect.arrayContaining(receipts.map(r=>expect.objectContaining({
+        state:'SUBMITTED',receipt:expect.objectContaining({...r,canonicalResultHash:expect.stringMatching(/^[a-f0-9]{64}$/)})})))})
+      if (optionalModule) expect(snapshot).toMatchObject({modules:expect.arrayContaining([expect.objectContaining({moduleId:'B-DYN',state:'NOT_REACHED',receipt:null})])})
+      expect((await fetch(origin+prefix+(optionalModule?'B-DYN':'B-OBS')+'/delivery',{headers:actor.headers})).status).toBe(409)
     } finally { release = undefined }
   }, 90000)
 
