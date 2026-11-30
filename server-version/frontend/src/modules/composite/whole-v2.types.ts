@@ -159,6 +159,7 @@ export interface WholeV2Template {
   description?: string | null
   instruction?: string | null
   flowDefinition?: unknown | null
+  studentDevelopmentContact?: true
   units: WholeV2TemplateUnit[]
 }
 
@@ -224,7 +225,18 @@ export interface WholeV2Receipt {
   replayed: boolean
 }
 
+export interface StudentDevelopmentContactReceipt {
+  delivered: boolean
+  withdrawalRequested: boolean
+  canWithdraw: boolean
+  contactChannel: string
+  emergencyChannel: string
+}
+
 export interface WholeV2Client {
+  readDevelopmentContact?: (attemptId: string) => Promise<StudentDevelopmentContactReceipt>
+  sendDevelopmentContact?: (attemptId: string, requestId: string) => Promise<StudentDevelopmentContactReceipt>
+  withdrawDevelopmentContact?: (attemptId: string, requestId: string) => Promise<StudentDevelopmentContactReceipt>
   advanceLearningStep?: (slotKey: string, request: LearningStepRequest) => Promise<LearningStepResponse>
   loadMeta: () => Promise<ApiResponse<WholeV2Meta>>
   loadTemplate: (templateHash: string) => Promise<ApiResponse<WholeV2Template>>

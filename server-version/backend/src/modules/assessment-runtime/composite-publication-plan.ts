@@ -105,6 +105,15 @@ export type CompositePublicationSlotV1 =
   | CompositePublicationSituationalSlot
   | CompositePublicationCognitiveSlot
 
+export type StudentDevelopmentPublication = {
+  planKey: string
+  version: string
+  band: string
+  subject: string
+  role: string
+  declarationHash: string
+}
+
 export interface CompositePublicationPlanV1 {
   schemaVersion: 1
   compositeId: string
@@ -114,6 +123,7 @@ export interface CompositePublicationPlanV1 {
   slotSetHash: string
   publicationHash: string
   flowDefinition?: unknown | null
+  studentDevelopment?: StudentDevelopmentPublication
   slots: CompositePublicationSlotV1[]
 }
 
@@ -126,6 +136,7 @@ export interface WholeV2TemplatePayload {
   description?: string | null
   instruction?: string | null
   flowDefinition?: unknown | null
+  studentDevelopmentContact?: true
   units: Array<
     | {
         slotKey: string
@@ -219,6 +230,7 @@ export function buildCompositePublicationPlan(input: {
   description?: string | null
   instruction?: string | null
   flowDefinition?: unknown | null
+  studentDevelopment?: StudentDevelopmentPublication
   slots: CompositePublicationSlotV1[]
 }): CompositePublicationPlanV1 {
   const ordered = [...input.slots].sort((a, b) => a.position - b.position)
@@ -236,6 +248,7 @@ export function buildCompositePublicationPlan(input: {
     ...(input.instruction !== undefined ? { instruction: input.instruction } : {}),
     slotSetHash,
     ...(input.flowDefinition !== undefined ? { flowDefinition: input.flowDefinition } : {}),
+    ...(input.studentDevelopment ? { studentDevelopment: input.studentDevelopment } : {}),
     slots: ordered,
   }
   const publicationHash = publicTemplateHash('COMPOSITE_PUBLICATION_PLAN', unsigned)
@@ -302,6 +315,7 @@ export function projectWholeV2Template(plan: CompositePublicationPlanV1): WholeV
     description: plan.description ?? null,
     instruction: plan.instruction ?? null,
     flowDefinition: plan.flowDefinition ?? null,
+    ...(plan.studentDevelopment?.planKey === 'H_A' ? { studentDevelopmentContact: true as const } : {}),
     units: plan.slots.map(slot => {
       if (slot.unitType === 'SCALE') {
         return {

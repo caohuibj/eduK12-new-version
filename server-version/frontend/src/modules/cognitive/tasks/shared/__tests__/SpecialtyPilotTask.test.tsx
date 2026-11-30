@@ -51,4 +51,17 @@ describe('School specialty measurement flow', () => {
     expect(advance).toHaveBeenLastCalledWith({ type: 'commit', command: { kind: 'submitWork',
       itemId: 'synthetic-artifact', response: { text: '这是合成验证文本。' } } }, 1)
   })
+  it('records H01 uncertainty as a skip in an independent education screen', async () => {
+    const advance = vi.fn().mockResolvedValueOnce(active({ kind: 'emotionItem', index: 1, total: 12,
+      timeLeftMs: 60_000, practice: false, item: { id: 'synthetic-emotion', question: '本次能根据什么判断？',
+        scene: '一段合成校园文字。', options: [{ id: 'A', value: '文字线索' }, { id: 'B', value: '还需要信息' }] } }))
+      .mockResolvedValueOnce(locked)
+    render(<SpecialtyPilotTask task="H01" initialRevision={0} advance={advance} onLocked={async () => {}} />)
+    fireEvent.click(screen.getByRole('button', { name: '查看本次环节' }))
+    expect(await screen.findByText('一段合成校园文字。')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '情境不清楚，跳过' }))
+    await waitFor(() => expect(advance).toHaveBeenCalledTimes(2))
+    expect(advance).toHaveBeenLastCalledWith({ type: 'commit', command: { kind: 'ambiguous' } }, 1)
+    expect(screen.queryByRole('button', { name: /发送联系请求/ })).toBeNull()
+  })
 })

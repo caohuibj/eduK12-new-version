@@ -1,3 +1,4 @@
+import type { StudentDevelopmentContactReceipt } from './whole-v2.types'
 import type { LearningStepResponse } from '../cognitive/tasks/shared/LearningExperimentTask'
 import apiClient, { sessionFetch } from '../../api/client'
 import type { ApiResponse } from '../../types'
@@ -91,6 +92,13 @@ export function createEducationWholeV2Client(
 ): WholeV2Client {
   return {
     ...(options?.schoolLearningSteps === true ? {
+      readDevelopmentContact: (attemptId: string) =>
+        api<StudentDevelopmentContactReceipt>('/student-development/support/contact/' + encodeURIComponent(attemptId)),
+      sendDevelopmentContact: (attemptId: string, requestId: string) =>
+        api<StudentDevelopmentContactReceipt>('/student-development/support/contact', 'POST',
+          { attemptId, requestId, contactPreference: '希望学校心理老师联系我' }),
+      withdrawDevelopmentContact: (attemptId: string, requestId: string) =>
+        api<StudentDevelopmentContactReceipt>('/student-development/support/contact/withdrawal', 'POST', { attemptId, requestId }),
       advanceLearningStep: (slotKey: string, request: Parameters<NonNullable<WholeV2Client['advanceLearningStep']>>[1]) =>
         api<LearningStepResponse>(`${attemptBasePath}/v2/learning/${encodeURIComponent(slotKey)}`, 'POST', request),
     } : {}),

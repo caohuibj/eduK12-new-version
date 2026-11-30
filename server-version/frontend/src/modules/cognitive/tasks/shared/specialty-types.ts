@@ -1,4 +1,5 @@
 const taskKeys = {
+  stu_emotion_context: 'H01',
   stu_gifted_dynamic: 'G04', stu_math_structure: 'G05', stu_science_evidence: 'G06', stu_creative_problem: 'G07',
 } as const
 export type SpecialtyTask = typeof taskKeys[keyof typeof taskKeys]
@@ -20,6 +21,8 @@ type WorkItem =
   | (Prompt & { task: 'G07'; stage: 'DIVERGE'; stimulus: { timeSec: number; maxIdeas: number; maxCharsPerIdea: number } })
   | (Prompt & { task: 'G05' | 'G07'; stage: 'FORMAL' | 'REVISE' | 'DESIGN'; stimulus: { maxChars: number } })
 export type SpecialtyView =
+  | { kind: 'emotionControl'; phase: 'feedback' | 'retry' | 'ready' | 'paused'; correct: boolean | null }
+  | (Traversal & { kind: 'emotionItem'; practice: boolean; item: { id: string; question: string; scene: string; options: Choice<string>[] } })
   | { kind: 'dynamicControl'; screen: 'practice' | 'practiceReview' | 'transition'; stage: Stage; domain: Domain }
   | (DynamicTrial & { kind: 'dynamicObjective' })
   | (DynamicTrial & { kind: 'dynamicDemo'; solution: RuleValue; instruction: string; notBeforeMs: number })
@@ -34,7 +37,7 @@ export type SpecialtyView =
 export type SpecialtyAction = { kind: 'answer'; itemId: string; choice: SpecialtyChoice }
   | { kind: 'practice'; option: Exclude<SpecialtyChoice, 'D'> }
   | { kind: 'submitWork'; itemId: string; response: WorkResponse }
-  | { kind: 'next' | 'stop' | 'skip' | 'timeout' | 'focusLoss' | 'pause' | 'practiceDone' | 'hint' | 'confirmUnderstanding' }
+  | { kind: 'next' | 'stop' | 'skip' | 'timeout' | 'focusLoss' | 'pause' | 'ambiguous' | 'practiceDone' | 'hint' | 'confirmUnderstanding' }
 
 export function specialtyTaskForUnit(unit: { testType: string; engineVersion: string; scoringVersion: string }): SpecialtyTask | undefined {
   if (unit.engineVersion !== '1.0.0' || unit.scoringVersion !== '1.0.0'
