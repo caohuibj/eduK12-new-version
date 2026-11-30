@@ -218,7 +218,11 @@ describe('catalog single-source-of-truth boundaries', () => {
         return false
       }
       const content = fs.readFileSync(file, 'utf8')
-      return /from\s+['"][^'"]*cognitive\/library/.test(content)
+      // The catalog shape is a type-only contract, erased before execution or hashing.
+      const runtimeSource = content.replace(
+        /^import type \{ CognitiveLibraryCatalogEntry \} from ['"][^'"\n]*cognitive\/library\/catalog-contract['"];?$/gm, '',
+      )
+      return /from\s+['"][^'"]*cognitive\/library/.test(runtimeSource)
     })
     expect(offenders).toEqual([])
   })
