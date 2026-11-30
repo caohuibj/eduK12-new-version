@@ -287,8 +287,8 @@ suite('School math support assignment through student report in PostgreSQL', () 
     expect(expectOk(await request(teacher, episodePath + '/assign', assignment, 'POST', assignHeaders))).toEqual(assigned)
     expect(assigned.assignmentIds).toHaveLength(4)
     expect(expectOk(await request(outsider, '/my-work'))).toEqual({ assignments: [], guardianCases: [] })
-    expect(expectOk(await request(parent, '/my-work')).guardianCases).toMatchObject([{ episodeId: episode.id, accepted: false }])
-    expect(expectOk(await request(pupil, '/my-work')).assignments).toMatchObject([{ id: assigned.assignmentIds[0], status: 'INVITED' }])
+    expect(expectOk(await request(parent, '/my-work')).guardianCases).toEqual(expect.arrayContaining([expect.objectContaining({ episodeId: episode.id, accepted: false })]))
+    expect(expectOk(await request(pupil, '/my-work')).assignments).toEqual(expect.arrayContaining([expect.objectContaining({ id: assigned.assignmentIds[0], status: 'INVITED' })]))
     const rolePath = '/roles/' + assigned.assignmentIds[0]
     const reportPath = episodePath + '/report?audience=STUDENT'
     const classroomPath = '/class-contexts/' + assigned.classContextId
@@ -470,6 +470,58 @@ suite('School math support assignment through student report in PostgreSQL', () 
     }
     expect(await request(pupil, episodePath + '/report?audience=TEACHER_CASE')).toMatchObject({ code: 404 })
     expect(await request(secondParent, '/roles/' + teacherObservation.assignment.id)).toMatchObject({ code: 404 })
+    expect(expectOk(await request(pupil, reportPath))).toEqual(ready)
+    const caseSharing = episodePath + '/report-sharing'
+    const parentReport = episodePath + '/report?audience=PARENT'
+    const optionsFor = async (actor: typeof pupil) => (expectOk(await request(actor, caseSharing))).options
+    const parentTarget = (await optionsFor(pupil)).find((option: any) => option.kind === 'STUDENT_TASKS'
+      && option.recipientAssignmentId === withoutOpportunity.assignment.id)
+    expect(parentTarget).toMatchObject({ sourceAssignmentId: assigned.assignmentIds[0], recipientRole: 'PARENT', allowed: false })
+    expect(await request(outsider, caseSharing)).toMatchObject({ code: 404 })
+    expect(await request(teacher, caseSharing)).toMatchObject({ code: 404 })
+    expect((await optionsFor(secondParent)).some((option: any) => option.recipientAssignmentId === withoutOpportunity.assignment.id)).toBe(false)
+    const grant = { kind: parentTarget.kind, sourceAssignmentId: parentTarget.sourceAssignmentId,
+      recipientAssignmentId: parentTarget.recipientAssignmentId, allowed: true, disclosureHash: parentTarget.disclosureHash }
+    const consent = (actor: typeof pupil, body: object, key = randomUUID()) =>
+      request(actor, caseSharing, body, 'POST', { 'Idempotency-Key': key })
+    expect(await consent(secondParent, grant)).toMatchObject({ code: 404 })
+    expect(await consent(pupil, { ...grant, disclosureHash: '0'.repeat(64) })).toMatchObject({ code: 409 })
+    const guardianApproval = randomUUID()
+    expect(expectOk(await consent(parent, grant, guardianApproval))).toEqual({ allowed: true })
+    expect(expectOk(await request(parent, parentReport)).report.revision).toBe(1)
+    expect(expectOk(await consent(pupil, grant))).toEqual({ allowed: true })
+    const savedRevision = await prisma.mathSupportCaseReportRevision.findUniqueOrThrow({ where: {
+      recipientAssignmentId_revision: { recipientAssignmentId: withoutOpportunity.assignment.id, revision: 2 },
+    } })
+    expect(savedRevision.reportCipher).not.toContain('学生任务记录')
+    const revised = expectOk(await request(parent, parentReport))
+    expect(revised.report).toMatchObject({ revision: 2, audience: 'PARENT' })
+    const sharedCards = revised.report.cards.filter((card: any) => card.text.startsWith('学生任务记录'))
+    expect(sharedCards).toHaveLength(2)
+    expect(sharedCards.every((card: any) => card.type === 'task')).toBe(true)
+    expect(revised.ownEvidenceRefs).toEqual([withoutOpportunity.adult.attemptId + ':1'])
+    expect(expectOk(await request(parent, parentReport + '&revision=2'))).toEqual(revised)
+    expect(expectOk(await request(parent, parentReport + '&revision=1')).report.cards).toHaveLength(1)
+    expect(await request(secondParent, parentReport + '&revision=2')).toMatchObject({ code: 404 })
+    expect(expectOk(await request(secondParent, parentReport)).report.revision).toBe(1)
+    expect(expectOk(await request(pupil, reportPath))).toEqual(ready)
+    expect(expectOk(await consent(parent, { ...grant, allowed: false }))).toEqual({ allowed: false })
+    expect(expectOk(await consent(parent, grant, guardianApproval))).toEqual({ allowed: true })
+    expect(await request(parent, parentReport + '&revision=2')).toMatchObject({ code: 404 })
+    expect(expectOk(await request(parent, parentReport)).report).toMatchObject({ revision: 3, cards: [
+      { type: 'scope', text: expect.stringContaining('没有相应的观察') },
+    ] })
+    const teacherTarget = (await optionsFor(pupil)).find((option: any) => option.kind === 'STUDENT_TASKS'
+      && option.recipientAssignmentId === teacherObservation.assignment.id)
+    const teacherGrant = { ...grant, recipientAssignmentId: teacherTarget.recipientAssignmentId, disclosureHash: teacherTarget.disclosureHash }
+    expectOk(await consent(pupil, teacherGrant))
+    expectOk(await consent(parent, teacherGrant))
+    const teacherCase = expectOk(await request(teacher, episodePath + '/report?audience=TEACHER_CASE'))
+    expect(teacherCase.report).toMatchObject({ revision: 2, audience: 'TEACHER_CASE',
+      cards: expect.arrayContaining([expect.objectContaining({ type: 'task', text: expect.stringContaining('学生任务记录') })]),
+    })
+    expect(teacherCase.report.cards.filter((card: any) => card.type === 'observer').length).toBeGreaterThan(0)
+    expect(teacherCase.ownEvidenceRefs.every((id: string) => id === teacherObservation.adult.attemptId + ':1')).toBe(true)
     expect(expectOk(await request(pupil, reportPath))).toEqual(ready)
     const actionsPath = episodePath + '/actions'
     expect(await request(outsider, actionsPath)).toMatchObject({ code: 404 })

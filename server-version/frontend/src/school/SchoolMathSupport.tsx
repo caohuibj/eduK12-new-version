@@ -5,6 +5,7 @@ import { createEducationWholeV2Client } from '../modules/composite/whole-v2.clie
 import { SchoolMathSupportClassReport, SchoolMathSupportClassSharing } from './SchoolMathSupportClassReport'
 import { SchoolMathSupportRetest } from './SchoolMathSupportRetest'
 import { SchoolMathSupportImplementation } from './SchoolMathSupportImplementation'
+import { SchoolMathSupportCaseSharing } from './SchoolMathSupportCaseSharing'
 import { SchoolMathSupportActions, type MathSupportActionCard } from './SchoolMathSupportActions'
 import type { SchoolApi } from './SchoolRecovery'
 import './school-math-support.css'
@@ -20,7 +21,7 @@ type GuardianCase = { episodeId: string; studentName: string; band: string; acce
 type Notice = { title: string; detail: string; sourceAccess: string; retentionNotice: string; retentionDays: number; disclosureHash: string }
 type Detail = TaskScope & { status: TaskStatus; attemptId: string | null; notice: Notice;
   retestUse?: 'MEASUREMENT' | 'PRACTICE'; episodeStatus?: string; waitingForGuardian: boolean; consentAccepted: boolean; canViewImplementation?: boolean; classId?: string; band?: string; period?: { from: string; to: string } }
-type Report = { status: 'PENDING' } | { status: 'READY'; actionCards?: MathSupportActionCard[]; report: {
+type Report = { status: 'PENDING' } | { status: 'READY'; actionCards?: MathSupportActionCard[]; ownEvidenceRefs?: string[]; report: {
   title: string; revision: number
   sourceRefs?: Array<{ finalId: string }>
   cards: Array<{ type: 'task' | 'self' | 'observer' | 'action' | 'scope' | 'source_status'; text: string }>
@@ -49,6 +50,7 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
   const [guardian, setGuardian] = useState<{ episodeId: string; name: string; notice: Notice }>()
   const [report, setReport] = useState<Report>()
   const [shareEpisodeId, setShareEpisodeId] = useState<string>()
+  const [caseSharingEpisodeId, setCaseSharingEpisodeId] = useState<string>()
   const [showClassReport, setShowClassReport] = useState(false)
   const [showImplementation, setShowImplementation] = useState(false)
   const [showRetest, setShowRetest] = useState(false)
@@ -92,10 +94,16 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
     setDetail(next)
     return next
   }, [api])
-  const loadReport = useCallback(async (role: Detail) => {
+  const loadReport = useCallback(async (role: Detail, revision?: number) => {
     const path = role.role === 'TEACHER_CLASS' ? taskPath(role) + '/report'
       : '/episodes/' + encodeURIComponent(role.episodeId) + '/report?audience=' + audiences[role.role]
-    setReport(await api<Report>(apiPath + path))
+    const exact = revision ? (path.includes('?') ? '&' : '?') + 'revision=' + revision : ''
+    try {
+      setReport(await api<Report>(apiPath + path + exact))
+    } catch (cause) {
+      setReport(undefined)
+      throw cause
+    }
   }, [api])
   const close = async () => {
     setDetail(undefined)
@@ -105,6 +113,7 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
     setShowImplementation(false)
     setShowRetest(false)
     setShareEpisodeId(undefined)
+    setCaseSharingEpisodeId(undefined)
     setAttemptId(undefined)
     setWork(await load())
   }
@@ -125,10 +134,10 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
   }
 
   return <section className="hs-panel hs-math-support" aria-label="数学学习支持">
-    {(detail || guardian || report || shareEpisodeId) && <button type="button" className="hs-math-back" onClick={() => void act(close)} disabled={busy}>
+    {(detail || guardian || report || shareEpisodeId || caseSharingEpisodeId) && <button type="button" className="hs-math-back" onClick={() => void act(close)} disabled={busy}>
       <ArrowLeft size={17} aria-hidden="true" /> 返回任务列表
     </button>}
-    <h2>{shareEpisodeId ? '班级汇总授权' : showClassReport ? '班级汇总' : showImplementation ? '档案进度' : report?.status === 'READY' ? report.report.title : guardian ? '监护人确认' : detail ? taskNames[detail.role] : '数学学习支持'}</h2>
+    <h2>{caseSharingEpisodeId ? '报告分享授权' : shareEpisodeId ? '班级汇总授权' : showClassReport ? '班级汇总' : showImplementation ? '档案进度' : report?.status === 'READY' ? report.report.title : guardian ? '监护人确认' : detail ? taskNames[detail.role] : '数学学习支持'}</h2>
     {error && <p role="alert">{error}</p>}
     {busy && <p role="status">正在处理…</p>}
 
@@ -137,22 +146,33 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
       <button type="button" onClick={() => setShowClassReport(true)}>查看班级汇总</button>}
     {detail?.role === 'TEACHER_OBSERVER' && detail.canViewImplementation && !showImplementation &&
       <button type="button" onClick={() => setShowImplementation(true)}>查看档案进度</button>}
-    {shareEpisodeId ? <SchoolMathSupportClassSharing api={api} episodeId={shareEpisodeId} /> :
+    {caseSharingEpisodeId ? <SchoolMathSupportCaseSharing api={api} episodeId={caseSharingEpisodeId} /> :
+      shareEpisodeId ? <SchoolMathSupportClassSharing api={api} episodeId={shareEpisodeId} /> :
       showImplementation && detail?.role === 'TEACHER_OBSERVER' ? <SchoolMathSupportImplementation api={api} episodeId={detail.episodeId} /> :
       showClassReport && detail?.classId && detail.band && detail.period ? <SchoolMathSupportClassReport
         api={api} classId={detail.classId} band={detail.band} period={detail.period} bandNames={bandNames} /> :
       report?.status === 'READY' ? <div className="hs-math-report">
+      {detail && (detail.role === 'PARENT' || detail.role === 'TEACHER_OBSERVER') && report.report.revision > 1 &&
+        <div className="hs-math-action-buttons">
+          <p>报告修订 {report.report.revision}</p>
+          <button type="button" onClick={() => void act(() => loadReport(detail, 1))}>查看本人原始版</button>
+          <button type="button" onClick={() => void act(() => loadReport(detail))}>查看最新修订</button>
+        </div>}
+      {detail && (detail.role === 'PARENT' || detail.role === 'TEACHER_OBSERVER') && report.report.revision === 1 &&
+        <button type="button" onClick={() => void act(() => loadReport(detail))}>刷新报告</button>}
       {report.report.cards.map((card, index) => <article key={index} className={'hs-math-report-' + card.type}><p>{card.text}</p></article>)}
       {detail && detail.role !== 'TEACHER_CLASS' && report.actionCards && <SchoolMathSupportActions
         key={detail.episodeId + ':' + detail.role} api={api} episodeId={detail.episodeId}
         ownerRole={detail.role === 'TEACHER_OBSERVER' ? 'TEACHER' : detail.role} suggestions={report.actionCards}
-        evidenceRefs={[...new Set(report.report.sourceRefs?.map(ref => ref.finalId) ?? [])]} />}
+        evidenceRefs={[...new Set(report.ownEvidenceRefs ?? report.report.sourceRefs?.map(ref => ref.finalId) ?? [])]} />}
       {detail?.role === 'STUDENT' && detail.retestUse && <>
         <button type="button" aria-expanded={showRetest} onClick={() => setShowRetest(value => !value)}>
           {showRetest ? '收起两次记录' : '查看两次施测记录'}
         </button>
         {showRetest && <SchoolMathSupportRetest api={api} episodeId={detail.episodeId} />}
       </>}
+      {detail && (detail.role === 'STUDENT' || detail.role === 'PARENT') && detail.episodeStatus !== 'CANCELLED' &&
+        <button type="button" onClick={() => setCaseSharingEpisodeId(detail.episodeId)}>管理报告分享授权</button>}
       {detail?.role === 'STUDENT' && detail.episodeStatus !== 'CANCELLED' && detail.retestUse !== 'PRACTICE' && Boolean(report.actionCards) &&
         <button type="button" onClick={() => setShareEpisodeId(detail.episodeId)}>管理班级汇总授权</button>}
     </div> : guardian ? <div>
@@ -201,7 +221,10 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
             const notice = await api<Notice>(apiPath + '/episodes/' + encodeURIComponent(item.episodeId) + '/guardian-notice')
             setGuardian({ episodeId: item.episodeId, name: item.studentName, notice })
           })}>阅读说明</button>}
-          {item.accepted && <button type="button" disabled={busy} onClick={() => setShareEpisodeId(item.episodeId)}>管理班级汇总授权</button>}
+          {item.accepted && <div className="hs-math-action-buttons">
+            <button type="button" disabled={busy} onClick={() => setCaseSharingEpisodeId(item.episodeId)}>管理报告分享授权</button>
+            <button type="button" disabled={busy} onClick={() => setShareEpisodeId(item.episodeId)}>管理班级汇总授权</button>
+          </div>}
         </article>)}
       </div>
     </> : !error && <p role="status">正在读取任务…</p>}

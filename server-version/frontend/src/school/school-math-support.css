@@ -90,3 +90,14 @@
 @media (max-width: 640px) {
   .hs-math-planner-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.hs-math-case-sharing { display: grid; gap: 0.75rem; }
+.hs-math-case-sharing article {
+  border: 1px solid var(--school-border, #dce6e7);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+.hs-math-case-sharing h4 { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .hs-math-list .hs-math-action-buttons { grid-column: 2; }
+}

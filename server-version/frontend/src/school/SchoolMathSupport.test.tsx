@@ -53,6 +53,30 @@ describe('School math support workspace', () => {
     expect(api).toHaveBeenCalledWith('/math-support/episodes/episode/report?audience=STUDENT')
   })
 
+  it('lets a guardian authorize and withdraw a single report sharing scope from their task list', async () => {
+    const option = { kind: 'STUDENT_TASKS', recipientRole: 'PARENT', recipientLabel: '合成照料者',
+      sourceAssignmentId: 'student-task', recipientAssignmentId: 'parent-task',
+      disclosureHash: notice.disclosureHash, text: '仅分享这次数学任务的记录。', allowed: false, approvalNeeded: true }
+    const api = vi.fn(async (path: string, method?: string, body?: unknown) => {
+      if (path.endsWith('/my-work')) return { assignments: [], guardianCases: [
+        { episodeId: 'episode', studentName: '合成学生', band: 'K', accepted: true },
+      ] }
+      if (method === 'POST') return { allowed: (body as { allowed: boolean }).allowed }
+      return { options: [option] }
+    })
+    render(<SchoolMathSupport api={api as unknown as SchoolApi} />)
+    fireEvent.click(await screen.findByRole('button', { name: '管理报告分享授权' }))
+    expect(await screen.findByText('学生和具有当前关系的监护人分别同意后生效。')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '同意这项分享' }))
+    expect(await screen.findByRole('button', { name: '撤回我的同意' })).toBeVisible()
+    expect(api).toHaveBeenCalledWith('/math-support/episodes/episode/report-sharing', 'POST',
+      { kind: 'STUDENT_TASKS', sourceAssignmentId: 'student-task', recipientAssignmentId: 'parent-task',
+        disclosureHash: notice.disclosureHash, allowed: true },
+      { headers: { 'Idempotency-Key': expect.any(String) } })
+    fireEvent.click(screen.getByRole('button', { name: '撤回我的同意' }))
+    expect(await screen.findByRole('button', { name: '同意这项分享' })).toBeVisible()
+  })
+
   it('opens classroom self-assessment through its own assignment and report', async () => {
     const assignments = [
       { id: 'classroom', classContextId: 'classroom', role: 'TEACHER_CLASS', status: 'FINAL', band: 'K', subjectLabel: '向日葵班' },

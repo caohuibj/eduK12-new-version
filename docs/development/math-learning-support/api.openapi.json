@@ -312,9 +312,109 @@
         }
       }
     },
+    "/episodes/{episodeId}/report-sharing": {
+      "get": {
+        "summary": "List the actor’s current case-report sharing choices",
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recipient-specific notices and the actor’s own decisions"
+          },
+          "404": {
+            "description": "No current participating scope"
+          }
+        }
+      },
+      "post": {
+        "summary": "Approve or withdraw one case-report sharing choice",
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "sourceAssignmentId",
+                  "recipientAssignmentId",
+                  "disclosureHash",
+                  "allowed"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "STUDENT_TASKS",
+                      "STUDENT_EXPERIENCE",
+                      "PARENT_OBSERVATION"
+                    ]
+                  },
+                  "sourceAssignmentId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "recipientAssignmentId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "disclosureHash": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "allowed": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Decision recorded for the authenticated actor"
+          },
+          "404": {
+            "description": "Target outside the actor’s current sharing scope"
+          },
+          "409": {
+            "description": "Notice changed or command key conflicts"
+          }
+        }
+      }
+    },
     "/episodes/{episodeId}/report": {
       "get": {
         "operationId": "get_episodes_episodeId_report",
+        "description": "Student initial feedback is independent. Parent and teacher-case revisions are recipient-scoped and recheck each source’s current permission, retention, and consent.",
         "summary": "Read one audience projection",
         "description": "The implemented respondent projections are STUDENT, PARENT and TEACHER_CASE. Each requires the actor's own final and current participation permission. ADMIN_STATUS contains only current implementation and assignment status for a school administrator or the responsible teacher.",
         "security": [

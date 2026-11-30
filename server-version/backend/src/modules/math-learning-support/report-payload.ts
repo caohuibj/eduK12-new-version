@@ -17,6 +17,7 @@ export type MathSupportCard = {
   text: string
   sourceRefIndices: number[]
   metric?: MathSupportMetric
+  observationDimension?: string
 }
 export type MathSupportSource = { finalId: string; toolIdentity: object; sourceHash: string }
 

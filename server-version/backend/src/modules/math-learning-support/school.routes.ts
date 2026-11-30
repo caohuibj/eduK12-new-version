@@ -6,7 +6,8 @@ import { createMathSupportActionSchema, mathSupportFollowupSchema, updateMathSup
 import { readOwnMathSupportClassReport } from './class-report.service'
 import { acceptMathSupportClassroomConsent, readMathSupportClassroom, startMathSupportClassroom } from './class-context.service'
 import { readOwnMathSupportRetest } from './retest-report.service'
-import { readOwnMathSupportEpisodeReport } from './student-report.service'
+import { readMathSupportReport } from './case-report-revisions'
+import { listMathSupportCaseSharing, mathSupportReportSharingSchema, updateMathSupportCaseSharing } from './report-sharing'
 import { success } from '../../utils/response'
 import { readMathSupportExportJob, requestMathSupportExport, resolveMathSupportExportDownload } from './export-delivery.service'
 import { mathSupportExportRequestSchema } from './export-contract'
@@ -154,7 +155,7 @@ mountCompositeWholeV2Routes(mathSupportSchoolRouter, { prefix: '/composite-attem
 mathSupportSchoolRouter.get('/episodes/:episodeId/report', authenticateSchool, handle(req => {
   const { audience, revision } = episodeReportQuerySchema.parse(req.query)
   if (audience === 'ADMIN_STATUS') return readMathSupportAdminStatus(req.user!, path.parse(req.params).episodeId, revision)
-  return readOwnMathSupportEpisodeReport({ actor: req.user!, ...path.parse(req.params), audience, revision })
+  return readMathSupportReport({ actor: req.user!, ...path.parse(req.params), audience, revision })
 }))
 
 mathSupportSchoolRouter.get('/episodes/:episodeId/retest', authenticateSchool, handle(req =>
@@ -177,6 +178,12 @@ mathSupportSchoolRouter.patch('/actions/:id', authenticateSchool, handle(req => 
 mathSupportSchoolRouter.post('/actions/:id/followups', authenticateSchool, handle(req =>
   recordMathSupportFollowup({ actor: req.user!, ...actionPath.parse(req.params), request: mathSupportFollowupSchema.parse(req.body),
     revision: episodeRevisionSchema.parse(req.get('If-Match')), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) }), 201))
+
+mathSupportSchoolRouter.get('/episodes/:episodeId/report-sharing', authenticateSchool, handle(req =>
+  listMathSupportCaseSharing(req.user!, path.parse(req.params).episodeId)))
+mathSupportSchoolRouter.post('/episodes/:episodeId/report-sharing', authenticateSchool, handle(req =>
+  updateMathSupportCaseSharing({ actor: req.user!, ...path.parse(req.params), request: mathSupportReportSharingSchema.parse(req.body),
+    commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) })))
 
 mathSupportSchoolRouter.get('/episodes/:episodeId/class-sharing', authenticateSchool, handle(req =>
   readMathSupportClassSharing(req.user!, path.parse(req.params).episodeId)))

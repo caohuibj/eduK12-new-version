@@ -4881,9 +4881,29 @@ model MathSupportRoleLink {
   createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   episode           MathSupportEpisode @relation(fields: [episodeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
+  reportRevisions   MathSupportCaseReportRevision[]
+
   @@unique([episodeId, role, respondentId], map: "math_support_role_links_scope_key")
   @@index([respondentId, status], map: "math_support_role_links_respondent_status_idx")
   @@map("math_support_role_links")
+}
+
+model MathSupportCaseReportRevision {
+  id                    String @id
+  recipientAssignmentId String @map("recipient_assignment_id")
+  audience              String
+  revision              Int
+  sourceSetHash         String @map("source_set_hash")
+  bodyHash              String @map("body_hash")
+  sourceBindings        Json @map("source_bindings")
+  reportCipher          String @map("report_cipher")
+  generatedAt           DateTime @map("generated_at") @db.Timestamptz(6)
+  expiresAt             DateTime @map("expires_at") @db.Timestamptz(6)
+  recipient             MathSupportRoleLink @relation(fields: [recipientAssignmentId], references: [id], onDelete: Cascade)
+
+  @@unique([recipientAssignmentId, revision], map: "math_support_case_report_revision_key")
+  @@index([expiresAt], map: "math_support_case_report_expiry_idx")
+  @@map("math_support_case_report_revisions")
 }
 
 model MathSupportClassContext {

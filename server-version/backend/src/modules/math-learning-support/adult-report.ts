@@ -84,6 +84,7 @@ export function buildPrivateAdultReport(input: {
       const branch = value === null ? 3 : value < 1 ? 0 : value < 2 ? 1 : 2
       const valueText = value === null ? '' : '均值 ' + value.toFixed(2) + '/3。'
       cards.push({ type: isObserver ? 'observer' : 'self', metric, sourceRefIndices: [ref, contextRef],
+        ...(isObserver ? { observationDimension: dimension.id } : {}),
         text: section + ' · ' + dimension.label + '。有效作答 ' + validN + '/' + plannedN + ' 题。' + valueText + dimension.feedback[branch] })
       if (role === 'PARENT' && !isObserver && dimension.id === 'takeover_pressure' && value !== null && value >= 2) takeover = ref
     }

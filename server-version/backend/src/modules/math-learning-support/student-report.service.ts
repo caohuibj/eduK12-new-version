@@ -1,6 +1,6 @@
 import type { AuthenticatedPrincipal } from '../../types'
 import { prisma } from '../../config/database'
-import type { MathSupportEpisode } from '@prisma/client'
+import type { MathSupportEpisode, Prisma } from '@prisma/client'
 import type { AudienceDisclosurePolicyV1 } from '../scale/policy/types'
 import { resolveAudienceDisclosure } from '../scale/policy/disclosure'
 import { calculateScoreRanges } from '../scale/scale-scoring'
@@ -25,15 +25,15 @@ function count(value: unknown) {
 }
 
 export async function readOwnMathSupportEpisodeReport(input: {
-  actor: AuthenticatedPrincipal; episodeId: string; audience: 'STUDENT' | 'PARENT' | 'TEACHER_CASE'; revision?: number
-}) {
+  actor: Pick<AuthenticatedPrincipal, 'userId' | 'accountDomain' | 'platformRole' | 'role'>; episodeId: string; audience: 'STUDENT' | 'PARENT' | 'TEACHER_CASE'; revision?: number
+}, db: Prisma.TransactionClient = prisma) {
   const { episodeId, actor, revision, audience } = input
   const role = { STUDENT: 'STUDENT', PARENT: 'PARENT', TEACHER_CASE: 'TEACHER_OBSERVER' }[audience]
-  const id = await prisma.mathSupportRoleLink.findFirst({
+  const id = await db.mathSupportRoleLink.findFirst({
     where: { episodeId, respondentId: actor.userId, role }, select: { id: true },
   })
   if (!id) throw unavailable()
-  const { episode, link, snapshot } = await loadMathSupportRole(prisma, { id: id.id, actor })
+  const { episode, link, snapshot } = await loadMathSupportRole(db, { id: id.id, actor })
   if (link.status !== 'FINAL') {
     if (revision) throw unavailable()
     return { status: 'PENDING' as const }
@@ -41,10 +41,10 @@ export async function readOwnMathSupportEpisodeReport(input: {
   if ((revision !== undefined && revision !== 1) || !link.attemptId || !link.sourceFinalEpoch || !link.sourceHash) throw unavailable()
 
   const [attempt, final] = await Promise.all([
-    prisma.compositeAssessmentAttempt.findUnique({ where: { id: link.attemptId }, select: {
+    db.compositeAssessmentAttempt.findUnique({ where: { id: link.attemptId }, select: {
       status: true, consentId: true, attemptEpoch: true, publicationHash: true, compositeAssessmentId: true, userId: true, subjectUserId: true,
     } }),
-    prisma.compositeAttemptFinal.findUnique({ where: { attemptId_attemptEpoch: {
+    db.compositeAttemptFinal.findUnique({ where: { attemptId_attemptEpoch: {
       attemptId: link.attemptId, attemptEpoch: link.sourceFinalEpoch,
     } }, select: { organizationId: true, feedbackCipher: true, factsHash: true, completedAt: true } }),
   ])
@@ -56,7 +56,7 @@ export async function readOwnMathSupportEpisodeReport(input: {
     throw unavailable()
   }
   try {
-    await verifyMathSupportRoleConsent(prisma, episode, link, attempt.consentId)
+    await verifyMathSupportRoleConsent(db, episode, link, attempt.consentId)
   } catch (error) {
     if (error instanceof MathSupportEpisodeError) throw unavailable()
     throw error

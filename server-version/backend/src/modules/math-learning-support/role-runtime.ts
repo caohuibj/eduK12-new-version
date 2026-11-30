@@ -58,6 +58,8 @@ export async function authorizeMathSupportWholeV2(req: Request): Promise<Authori
           WHERE id = ${episode.id} AND status IN ('ASSIGNED', 'IN_PROGRESS')
         `
       }
+      const { refreshMathSupportCaseReportsAfterFinal } = await import('./case-report-revisions')
+      await refreshMathSupportCaseReportsAfterFinal(tx as Prisma.TransactionClient, episode, link)
     },
   }
 }
