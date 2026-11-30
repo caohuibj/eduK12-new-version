@@ -1223,6 +1223,12 @@ declarePrivateTaskContracts({
   ecab_setrelations: ['集合关系判断及所选答案', '前提推理得分与有效题数'],
 }, '绑定的私有材料、固定表单题序、题目及计分键或量规')
 
+declarePrivateTaskContracts({
+  ecab_matrix: ['选项标识、作答状态与反应时', '正式题正确数、有效题数与反应时分位数'],
+  enmr_choice: ['选择项、作答状态与反应时', '矩阵正确数、有效分母及未呈现数'],
+  enmr_construction: ['确认提交的部件集合、位置和方向与用时', '构造完成正确数、有效分母与反应时分位数'],
+}, '固定卷哈希、矩阵规则、选项顺序或目标部件及呈现顺序')
+
 const validateDualContractDeclarations = (): void => {
   const catalogTestTypes = listCatalogTestTypes()
   if (SCORING_DECLARATIONS.fake || RESEARCH_CAPTURE_DECLARATIONS.fake) {
