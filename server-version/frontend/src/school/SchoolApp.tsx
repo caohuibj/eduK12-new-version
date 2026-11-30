@@ -77,6 +77,7 @@ const SchoolIndividualLongitudinalStudio=deferredPage(async()=>({default:(await 
 const SchoolGroupLongitudinal=deferredPage(async()=>({default:(await import('./SchoolGroupLongitudinal')).SchoolGroupLongitudinal}))
 const SchoolParentRegistration=deferredPage(async()=>({default:(await import('./SchoolParentPortal')).SchoolParentRegistration}))
 const SchoolParentLinks=deferredPage(async()=>({default:(await import('./SchoolParentPortal')).SchoolParentLinks}))
+const SchoolMathSupport=deferredPage(()=>import('./SchoolMathSupport'))
 const SchoolParentTasks=deferredPage(async()=>({default:(await import('./SchoolParentTasks')).SchoolParentTasks}))
 const SchoolPeerConsent=deferredPage(async()=>({default:(await import('./SchoolPeerConsent')).SchoolPeerConsent}))
 const SchoolStudentFeedback=deferredPage(async()=>({default:(await import('./SchoolReports')).SchoolStudentFeedback}))
@@ -108,9 +109,9 @@ const schoolFetch=async(url:string,options:RequestInit)=>{
     throw cause
   }
 }
-async function api<T>(path:string,method='GET',payload?:unknown,options?:{responseType?:'blob'}):Promise<T>{
+async function api<T>(path:string,method='GET',payload?:unknown,options?:{responseType?:'blob';headers?:Record<string,string>}):Promise<T>{
   const executeOnce=async():Promise<T>=>{
-    const headers:Record<string,string>={'Content-Type':'application/json'}
+    const headers:Record<string,string>={'Content-Type':'application/json',...options?.headers}
     if(method!=='GET'){
       let csrf=cookie('huischool_csrf')
       if(!csrf){
@@ -609,6 +610,7 @@ function SchoolApplication(){
           </div>
         </section>}
         {page==='account'&&schoolAdmin&&schoolId&&<SchoolMfaReset api={api} organizationId={schoolId}/>}
+        {page==='math-support'&&(user.role==='PARENT'||user.role==='STUDENT'&&studentStatus==='APPROVED')&&<SchoolMathSupport key={user.id} api={api}/>}
         {user.role==='STUDENT'?
           studentStatus==='APPROVED'?<>
             {page==='tasks'&&<SchoolStudentTasks key={user.id} api={api} activityId={activityId} onNavigate={(id,activity)=>navigateWorkspace(id,undefined,activity)}/>}

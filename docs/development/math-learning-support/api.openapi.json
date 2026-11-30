@@ -827,6 +827,286 @@
           }
         }
       }
+    },
+    "/my-work": {
+      "get": {
+        "operationId": "get_math_support_own_work",
+        "summary": "Read own assignments and currently linked guardian participation notices",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized School result"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Current role or relationship unavailable"
+          },
+          "409": {
+            "description": "Current admission, state, or consent prevents the operation"
+          }
+        }
+      }
+    },
+    "/roles/{roleId}": {
+      "get": {
+        "operationId": "get_math_support_role",
+        "summary": "Read own frozen role and participation notice",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized School result"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Current role or relationship unavailable"
+          },
+          "409": {
+            "description": "Current admission, state, or consent prevents the operation"
+          }
+        },
+        "parameters": [
+          {
+            "name": "roleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/roles/{roleId}/consent": {
+      "post": {
+        "operationId": "accept_math_support_role_consent",
+        "summary": "Accept this role’s frozen participation notice",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized School result"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Current role or relationship unavailable"
+          },
+          "409": {
+            "description": "Current admission, state, or consent prevents the operation"
+          }
+        },
+        "parameters": [
+          {
+            "name": "roleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "disclosureHash",
+                  "accepted"
+                ],
+                "properties": {
+                  "disclosureHash": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "accepted": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/roles/{roleId}/start": {
+      "post": {
+        "operationId": "start_math_support_role",
+        "summary": "Start or resume the assigned canonical WHOLE_V2 attempt",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized School result"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Current role or relationship unavailable"
+          },
+          "409": {
+            "description": "Current admission, state, or consent prevents the operation"
+          }
+        },
+        "parameters": [
+          {
+            "name": "roleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ]
+      }
+    },
+    "/episodes/{episodeId}/guardian-notice": {
+      "get": {
+        "operationId": "get_math_support_guardian_notice",
+        "summary": "Read the participation notice as an active linked guardian",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized School result"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Current role or relationship unavailable"
+          },
+          "409": {
+            "description": "Current admission, state, or consent prevents the operation"
+          }
+        },
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/episodes/{episodeId}/guardian-consent": {
+      "post": {
+        "operationId": "accept_math_support_guardian_consent",
+        "summary": "Accept the minor’s participation as an active linked guardian",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized School result"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Current role or relationship unavailable"
+          },
+          "409": {
+            "description": "Current admission, state, or consent prevents the operation"
+          }
+        },
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "disclosureHash",
+                  "accepted"
+                ],
+                "properties": {
+                  "disclosureHash": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "accepted": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -989,6 +1269,12 @@
           "includeTeacherSituations": {
             "type": "boolean",
             "default": false
+          },
+          "ageMonths": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1440,
+            "description": "Verified age in months. The preschool pilot requires 48 months or older before assignment."
           }
         },
         "additionalProperties": false
@@ -996,8 +1282,7 @@
       "AssignEpisode": {
         "type": "object",
         "required": [
-          "snapshotHash",
-          "permittedRespondents"
+          "snapshotHash"
         ],
         "properties": {
           "snapshotHash": {
@@ -1005,35 +1290,22 @@
             "pattern": "^[0-9a-f]{64}$"
           },
           "permittedRespondents": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "object",
-              "required": [
-                "respondentId",
-                "purpose",
-                "relationshipId"
-              ],
-              "properties": {
-                "respondentId": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "parentIds": {
+                "type": "array",
+                "maxItems": 2,
+                "uniqueItems": true,
+                "items": {
                   "type": "string",
-                  "minLength": 1
-                },
-                "purpose": {
-                  "enum": [
-                    "STUDENT_SELF",
-                    "PARENT_SELF",
-                    "PARENT_OBSERVER",
-                    "TEACHER_CLASS_SELF",
-                    "TEACHER_OBSERVER"
-                  ]
-                },
-                "relationshipId": {
-                  "type": "string",
-                  "minLength": 1
+                  "format": "uuid"
                 }
               },
-              "additionalProperties": false
+              "teacherObserverId": {
+                "type": "string",
+                "format": "uuid"
+              }
             }
           }
         },

@@ -1,0 +1,19 @@
+.hs-math-support { max-width: 56rem; }
+.hs-math-support .hs-math-back { display: inline-flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+.hs-math-list, .hs-math-report { display: grid; gap: 0.75rem; }
+.hs-math-list article, .hs-math-report article, .hs-math-notice, .hs-math-wait {
+  padding: 1rem;
+  border: 1px solid var(--hs-border, #d8e4e4);
+  border-radius: 0.75rem;
+}
+.hs-math-list article { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; }
+.hs-math-list article h3, .hs-math-list article p, .hs-math-report article p { margin: 0; }
+.hs-math-list article h3 { font-size: 1rem; }
+.hs-math-list article p { margin-top: 0.35rem; }
+.hs-math-notice, .hs-math-wait { margin: 0.75rem 0; }
+.hs-math-report .hs-math-report-action { background: #eef8f5; }
+.hs-math-support button { min-height: 44px; }
+@media (max-width: 480px) {
+  .hs-math-list article { grid-template-columns: auto minmax(0, 1fr); }
+  .hs-math-list article button { justify-self: start; grid-column: 2; }
+}

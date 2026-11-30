@@ -28,12 +28,14 @@ export function schoolNavigation(role:string,status:string,access:SchoolAccess|n
  const denied=(names:string[])=>!!access?.explicitDenies.some(x=>names.includes(x))
  if(role==='STUDENT'&&status==='APPROVED'){
   add('tasks','我的校园任务','活动与反馈','查看学校安排的活动，按自己的节奏参与。',CalendarDays)
+  add('math-support','数学学习支持','活动与反馈','参加数学学习活动，查看自己的学习记录。',ClipboardList)
   add('feedback','我的反馈','活动与反馈','查看向你开放的校园反馈。',BookOpen)
   add('family','亲子关联','关系与授权','确认家长关联，了解每一份授权。',HeartHandshake)
   add('peer','同伴授权','关系与授权','管理同伴观察的参与授权。',Users)
   if(parentReports)add('sharing','家长报告授权','关系与授权','独立管理向家长分享报告的授权。',ShieldCheck)
  }else if(role==='PARENT'){
   add('tasks','我的观察任务','家校陪伴','完成学校安排的家长观察任务。',ClipboardList)
+  add('math-support','数学学习支持','家校陪伴','确认孩子的参与说明，查看自己的任务。',ClipboardList)
   add('family','亲子关联','家校陪伴','建立并查看经过孩子确认的亲子关系。',HeartHandshake)
   add('peer','参与授权','家校陪伴','查看和管理家校观察的参与授权。',Users)
   if(parentReports)add('parent-reports','家长报告','家校陪伴','查看经过独立批准并向你披露的报告。',BookOpen)

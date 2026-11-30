@@ -246,6 +246,7 @@
     "training_attempt_checkpoints": "RUNTIME_RW",
     "content_capability_grants": "RUNTIME_RW",
     "math_support_episodes": "RUNTIME_RW",
+    "math_support_role_links": "RUNTIME_RW",
     "math_support_periods": "RUNTIME_RW",
     "math_support_retention_policies": "RUNTIME_RW",
     "measurement_content_release_events": "RUNTIME_RW",

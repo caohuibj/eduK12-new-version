@@ -87,7 +87,7 @@ export function createTrainingWholeV2Client(
 export function createEducationWholeV2Client(
   api: EducationRawApi,
   attemptBasePath: string,
-  options?: { schoolLearningSteps?: boolean },
+  options?: { schoolLearningSteps?: boolean; cacheTemplate?: boolean },
 ): WholeV2Client {
   return {
     ...(options?.schoolLearningSteps === true ? {
@@ -96,12 +96,12 @@ export function createEducationWholeV2Client(
     } : {}),
     loadMeta: async () => wrapped(await api<WholeV2Meta>(`${attemptBasePath}/v2/whole`)),
     loadTemplate: async (templateHash: string) => {
-      const cached = templateCache.get(templateHash)
+      const cached = options?.cacheTemplate !== false ? templateCache.get(templateHash) : undefined
       if (cached) return wrapped(cached)
       const data = await api<WholeV2Template>(
         `${attemptBasePath}/v2/whole/template/${encodeURIComponent(templateHash)}`,
       )
-      cacheTemplate(templateHash, data)
+      if (options?.cacheTemplate !== false) cacheTemplate(templateHash, data)
       return wrapped(data)
     },
     readCheckpoint: async () => wrapped(await api<WholeV2CheckpointSnapshot>(`${attemptBasePath}/v2/checkpoint`)),

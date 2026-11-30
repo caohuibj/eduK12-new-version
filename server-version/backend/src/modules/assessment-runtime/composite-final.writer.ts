@@ -173,11 +173,17 @@ export interface CommitCompositeWholeFinalInput {
       verifiedPayloads: Array<{ header: { slotKey: string }; envelope?: CanonicalUnitResultEnvelopeV1 }>
     },
   ) => Promise<CompositeWholeFinalGovernanceResult | void>
+  /** Records an entry-specific delivery reference in the same transaction as the canonical FINAL. */
+  recordDeliveryFinalInTx?: (tx: CompositeFinalWriterDb, reference: {
+    attemptId: string; attemptEpoch: number; publicationHash: string; factsHash: string; completedAt: Date
+  }) => Promise<void>
   /** Set false only in isolated unit tests without parent table rows. Default true. */
   verifyParentAttemptRow?: boolean
   /** When explicitly false and plan has no lockable Cogn/SJT units, final submit skips
    * clearing composite_attempt_checkpoints (none could have been written). */
   draftCheckpointEnabled?: boolean
+  /** Prepares the owning delivery's encrypted feedback. The generic receipt stays receipt-only. */
+  buildPrivateDeliveryFeedback?: (facts: CompositeFinalFactsV1, factsHash: string) => unknown
   /** Optional in-memory feedback pre-materializer (zero extra DB queries). */
   buildFeedback?: (
     facts: CompositeFinalFactsV1,
@@ -562,7 +568,9 @@ export async function commitCompositeWholeFinal(
     : undefined) ?? undefined
 
   let feedbackCipher: string | null = preparedValue?.feedbackCipher ?? null
-  if (!preparedValue && !attempt.receiptOnly && input.buildFeedback) {
+  if (!preparedValue && input.buildPrivateDeliveryFeedback) {
+    feedbackCipher = encryptCompactField(input.buildPrivateDeliveryFeedback(finalFacts, encodedFacts.hash))
+  } else if (!preparedValue && !attempt.receiptOnly && input.buildFeedback) {
     const scaleResults = new Map(scaleBuildInputs.map((b, i) => [scaleSlotKeys[i], b.result]))
     const envelopesBySlotKey = new Map<string, CanonicalUnitResultEnvelopeV1>()
     for (const payload of verifiedPayloads) {
@@ -648,6 +656,13 @@ export async function commitCompositeWholeFinal(
     if (updatedAssign !== 1) {
       throw new InstrumentFinalSubmitError('STALE_ATTEMPT', '测评分配状态已撤销或失效，请刷新任务列表', 409)
     }
+  }
+
+  if (input.recordDeliveryFinalInTx) {
+    await input.recordDeliveryFinalInTx(tx, {
+      attemptId: attempt.id, attemptEpoch: attempt.attemptEpoch, publicationHash: plan.publicationHash,
+      factsHash: encodedFacts.hash, completedAt: now,
+    })
   }
 
   if (hasLockableUnits || input.draftCheckpointEnabled !== false) {
@@ -1204,6 +1219,9 @@ function mergeLockedCompositeUnits(plan: CompositePublicationPlanV1, submit: Who
 }
 async function encodePreparedFeedback(input: CommitCompositeWholeFinalInput, computed: ComputedFinal,
   governance?: CompositeWholeFinalGovernanceResult): Promise<string | null> {
+  if (input.buildPrivateDeliveryFeedback) {
+    return encryptCompactField(input.buildPrivateDeliveryFeedback(computed.finalFacts, computed.encodedFacts.hash))
+  }
   if (input.attempt.receiptOnly || !input.buildFeedback) return null
   const scaleResults = new Map(computed.scaleBuildInputs.map((b, i) => [computed.scaleSlotKeys[i], b.result]))
   const envelopesBySlotKey = new Map<string, CanonicalUnitResultEnvelopeV1>()

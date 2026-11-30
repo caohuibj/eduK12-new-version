@@ -17,6 +17,7 @@ export const curriculumConfirmationSchema = z.object({
 export const compileRequestSchema = z.object({
   protocolKey: key,
   form: formSchema,
+  ageMonths: z.number().int().min(0).max(1440).optional(),
   knowledgeStates: knowledgeStatesSchema,
   accommodations: z.object({
     neutralReadAloud: z.boolean(),

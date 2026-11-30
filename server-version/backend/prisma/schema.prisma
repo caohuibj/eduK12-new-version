@@ -4847,7 +4847,30 @@ model MathSupportEpisode {
   period             MathSupportPeriod @relation(fields: [schoolId, periodId], references: [schoolId, id], onDelete: Restrict, onUpdate: Cascade)
   retentionPolicy    MathSupportRetentionPolicy @relation(fields: [schoolId, retentionPolicyId], references: [schoolId, id], onDelete: Restrict, onUpdate: Cascade)
 
+  roleLinks          MathSupportRoleLink[]
+
   @@index([schoolId, classId, status])
   @@index([subjectStudentId, status])
   @@map("math_support_episodes")
+}
+
+model MathSupportRoleLink {
+  id                String @id
+  episodeId         String @map("episode_id")
+  role              String
+  respondentId      String @map("respondent_id")
+  relationshipId    String? @map("relationship_id")
+  compositeId       String @map("composite_id")
+  publicationHash   String @map("publication_hash")
+  attemptId         String? @unique @map("attempt_id")
+  sourceFinalEpoch  Int? @map("source_final_epoch")
+  sourceHash        String? @map("source_hash")
+  coverage          Json
+  status            String @default("INVITED")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  episode           MathSupportEpisode @relation(fields: [episodeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([episodeId, role, respondentId], map: "math_support_role_links_scope_key")
+  @@index([respondentId, status], map: "math_support_role_links_respondent_status_idx")
+  @@map("math_support_role_links")
 }

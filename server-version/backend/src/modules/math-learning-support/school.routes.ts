@@ -1,28 +1,48 @@
 import { Router, type Request, type Response, type NextFunction } from 'express'
 import { z } from 'zod'
 import { authenticateSchool } from '../../middleware/auth'
+import { readMathSupportStudentReport } from './student-report.service'
 import { success } from '../../utils/response'
 import { requireRecentSchoolMfa } from '../campus/mfa.middleware'
 import { OrganizationDomainError } from '../organization/types'
+import { mountCompositeWholeV2Routes } from '../composite/whole-v2.routes'
+import { StudentDevelopmentProtocolError } from '../student-development/private-bank'
+import { authorizeMathSupportWholeV2 } from './role-runtime'
+import {
+  acceptMathSupportConsent, assignMathSupportEpisode, assignmentRequestSchema, consentRequestSchema,
+  listOwnMathSupportWork, readMathSupportGuardianNotice, readMathSupportRole, startMathSupportRole,
+} from './role-assignment.service'
 import { MathSupportPlanError } from './compile'
-import { compileRequestSchema } from './contracts'
+import { compileRequestSchema, episodeReportQuerySchema } from './contracts'
 import {
   commandKeySchema, compileMathSupportEpisode, createEpisodeSchema, createMathSupportEpisode,
   episodeRevisionSchema, MathSupportEpisodeError, readMathSupportEpisode,
 } from './episode.service'
 
 export const mathSupportSchoolRouter = Router()
+mathSupportSchoolRouter.use((_req, res, next) => {
+  res.setHeader('Cache-Control', 'private, no-store')
+  next()
+})
+const taskMessages: Record<string, string> = {
+  MATH_SUPPORT_GUARDIAN_CONSENT_REQUIRED: '请先由监护人阅读并确认参与说明。',
+  MATH_SUPPORT_CONSENT_REQUIRED: '请先阅读并确认本人的参与说明。',
+  MATH_SUPPORT_PERIOD_CLOSED: '本次活动的作答时间已经结束。',
+  MATH_SUPPORT_PILOT_ADMISSION_REQUIRED: '该学校暂未获准使用这个试测版本。',
+  MATH_SUPPORT_PRESCHOOL_AGE_NOT_ELIGIBLE: '开卷前请核实学前学生的月龄，满 48 个月方可参加。',
+}
 const path = z.object({ episodeId: z.string().guid() }).strict()
 const handle = (operation: (req: Request) => Promise<unknown>, status = 200) =>
   (req: Request, res: Response, next: NextFunction) => {
     res.setHeader('Cache-Control', 'no-store')
     void Promise.resolve().then(() => operation(req)).then(data => {
-      res.status(status)
+      res.status(status === 200 && data && typeof data === 'object' && 'status' in data && data.status === 'PENDING' ? 202 : status)
       return success(res, data)
     }).catch(cause => {
-      if (cause instanceof MathSupportEpisodeError) return res.status(cause.statusCode).json({ code: cause.code, message: '当前档案不可操作' })
+      if (cause instanceof MathSupportEpisodeError) return res.status(cause.statusCode).json({ code: cause.code, message: taskMessages[cause.code] ?? '当前档案不可操作' })
       if (cause instanceof OrganizationDomainError) return res.status(cause.statusCode).json({ code: cause.code, message: cause.message })
       if (cause instanceof MathSupportPlanError) return res.status(422).json({ code: cause.code, message: '数学学习支持配置不适用' })
+      if (cause instanceof StudentDevelopmentProtocolError) return res.status(409).json({ code: cause.code, message: '试测材料暂不可用' })
       if (cause instanceof z.ZodError) return res.status(422).json({ code: 'MATH_SUPPORT_INPUT_INVALID', message: '档案参数不正确' })
       return next(cause)
     })
@@ -36,3 +56,33 @@ mathSupportSchoolRouter.post('/episodes/:episodeId/compile', authenticateSchool,
     actor: req.user!, ...path.parse(req.params), revision: episodeRevisionSchema.parse(req.get('If-Match')),
     commandKey: commandKeySchema.parse(req.get('Idempotency-Key')), selection: compileRequestSchema.parse(req.body),
   })))
+
+mathSupportSchoolRouter.post('/episodes/:episodeId/assign', authenticateSchool, requireRecentSchoolMfa, handle(req =>
+  assignMathSupportEpisode({ actor: req.user!, ...path.parse(req.params), request: assignmentRequestSchema.parse(req.body),
+    revision: episodeRevisionSchema.parse(req.get('If-Match')), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) })))
+
+mathSupportSchoolRouter.get('/my-work', authenticateSchool, handle(req => listOwnMathSupportWork(req.user!)))
+
+const rolePath = z.object({ roleId: z.string().guid() }).strict()
+mathSupportSchoolRouter.get('/roles/:roleId', authenticateSchool, handle(req =>
+  readMathSupportRole(req.user!, rolePath.parse(req.params).roleId)))
+mathSupportSchoolRouter.post('/roles/:roleId/consent', authenticateSchool, handle(req =>
+  acceptMathSupportConsent({ actor: req.user!, kind: 'ROLE', id: rolePath.parse(req.params).roleId,
+    request: consentRequestSchema.parse(req.body), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) })))
+mathSupportSchoolRouter.post('/roles/:roleId/start', authenticateSchool, handle(req =>
+  startMathSupportRole(req.user!, rolePath.parse(req.params).roleId, commandKeySchema.parse(req.get('Idempotency-Key')))))
+
+mathSupportSchoolRouter.get('/episodes/:episodeId/guardian-notice', authenticateSchool, handle(req =>
+  readMathSupportGuardianNotice(req.user!, path.parse(req.params).episodeId)))
+mathSupportSchoolRouter.post('/episodes/:episodeId/guardian-consent', authenticateSchool, handle(req =>
+  acceptMathSupportConsent({ actor: req.user!, kind: 'GUARDIAN', id: path.parse(req.params).episodeId,
+    request: consentRequestSchema.parse(req.body), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) })))
+
+mountCompositeWholeV2Routes(mathSupportSchoolRouter, { prefix: '/composite-attempts', middleware: [authenticateSchool],
+  authorizeAttempt: authorizeMathSupportWholeV2, schoolLearningSteps: true })
+
+mathSupportSchoolRouter.get('/episodes/:episodeId/report', authenticateSchool, handle(req => {
+  const { audience, revision } = episodeReportQuerySchema.parse(req.query)
+  if (audience !== 'STUDENT') throw new MathSupportEpisodeError(404, 'MATH_SUPPORT_REPORT_UNAVAILABLE')
+  return readMathSupportStudentReport({ actor: req.user!, ...path.parse(req.params), revision })
+}))

@@ -89,6 +89,7 @@ export interface AuthorizedWholeV2Attempt {
   plan: CompositePublicationPlanV1
   audience: AssessmentMediaCapabilityAudience
   educationRun?: CommitCompositeWholeFinalInput['educationRun']
+  schoolMathSupport?: boolean
   activeSlotKeys?: ReadonlySet<string>
   timingEnabled?: boolean
   persistencePolicy?: WholeV2PersistencePolicyView
@@ -97,6 +98,8 @@ export interface AuthorizedWholeV2Attempt {
   verifyAuthorityInTx?: CommitCompositeWholeFinalInput['verifyAuthorityInTx']
   finalizeGovernanceInTx?: CommitCompositeWholeFinalInput['finalizeGovernanceInTx']
   buildFeedback?: CommitCompositeWholeFinalInput['buildFeedback']
+  recordDeliveryFinalInTx?: CommitCompositeWholeFinalInput['recordDeliveryFinalInTx']
+  buildPrivateDeliveryFeedback?: CommitCompositeWholeFinalInput['buildPrivateDeliveryFeedback']
 }
 
 export interface WholeV2RouteAdapter {
@@ -270,7 +273,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
     try {
       const ctx = await adapter.authorizeAttempt(req, res)
       if (req.user?.accountDomain !== 'SCHOOL' || req.user.role !== 'STUDENT'
-        || ctx.attempt.userId !== req.user.userId || !ctx.verifyAuthorityInTx || !ctx.educationRun) {
+        || ctx.attempt.userId !== req.user.userId || !ctx.verifyAuthorityInTx || (!ctx.educationRun && !ctx.schoolMathSupport)) {
         return instrumentError(res, 'STALE_ATTEMPT', '此试测仅适用于本人的学校任务分配', 403)
       }
       const { attemptEpoch, expectedRevision, action } = learningStepSchema.parse(req.body)
@@ -284,6 +287,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       const learningTask = learningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
       const reasoningTask = reasoningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
       const mathTask = getMathCoreType(slot.testType, engineVersion, scoringVersion)
+      if (ctx.schoolMathSupport && !mathTask) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
       const seeds = ctx.attempt.unitSeedsEncrypted ? decodeCompositeUnitSeeds(ctx.attempt.unitSeedsEncrypted) : null
       const seed = seeds?.seeds[slot.slotKey]
       if ((!learningTask && !reasoningTask && !mathTask) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch
@@ -418,7 +422,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       if (plan.publicationHash !== ctx.plan.publicationHash) {
         return error(res, '模板摘要与当前作答冻结版本不一致', -1, 409)
       }
-      res.setHeader('Cache-Control', 'private, max-age=3600, immutable')
+      res.setHeader('Cache-Control', ctx.schoolMathSupport ? 'private, no-store' : 'private, max-age=3600, immutable')
       return success(res, projectWholeV2Template(plan))
     } catch (err) {
       return respondError(res, err, '获取整卷模板失败')
@@ -477,19 +481,22 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
         : ctx.checkpointExpiresAt && ctx.persistencePolicy?.draftCheckpointEnabled
           ? ctx.checkpointExpiresAt(now)
           : new Date(now.getTime() + ttlHours * 3_600_000)
-      const snapshot = await prisma.$transaction(tx => saveCompositeCheckpoint(tx, {
-        attemptId: ctx.attempt.id,
-        attemptEpoch: ctx.attempt.attemptEpoch,
-        publicationHash: ctx.plan.publicationHash,
-        expectedRevision: parsed.expectedRevision,
-        drafts: ctx.persistencePolicy && !ctx.persistencePolicy.draftCheckpointEnabled ? {} : parsed.drafts,
-        itemTimings: ctx.timingEnabled === true ? parsed.itemTimings : undefined,
-        lockUnit: parsed.lockUnit,
-        serverOwnedDraftSlots: serverOwnedSlots,
-        allowedSlotKeys,
-        expiresAt,
-        verifyAttemptActive: true,
-      }))
+      const snapshot = await prisma.$transaction(async tx => {
+        if (ctx.schoolMathSupport) await ctx.verifyAuthorityInTx!(tx)
+        return saveCompositeCheckpoint(tx, {
+          attemptId: ctx.attempt.id,
+          attemptEpoch: ctx.attempt.attemptEpoch,
+          publicationHash: ctx.plan.publicationHash,
+          expectedRevision: parsed.expectedRevision,
+          drafts: ctx.persistencePolicy && !ctx.persistencePolicy.draftCheckpointEnabled ? {} : parsed.drafts,
+          itemTimings: ctx.timingEnabled === true ? parsed.itemTimings : undefined,
+          lockUnit: parsed.lockUnit,
+          serverOwnedDraftSlots: serverOwnedSlots,
+          allowedSlotKeys,
+          expiresAt,
+          verifyAttemptActive: true,
+        })
+      })
       return success(res, projectCheckpoint(ctx, snapshot))
     } catch (err) {
       return respondError(res, err, '保存草稿失败')
@@ -504,13 +511,16 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       }
       const rawRev = req.query.expectedRevision
       const expectedRevision = typeof rawRev === 'string' && /^\d+$/.test(rawRev) ? Number(rawRev) : undefined
-      const result = await prisma.$transaction(tx => deleteUnlockedCompositeCheckpoint(tx, {
-        attemptId: ctx.attempt.id,
-        attemptEpoch: ctx.attempt.attemptEpoch,
-        publicationHash: ctx.plan.publicationHash,
-        ...(expectedRevision !== undefined ? { expectedRevision } : {}),
-        verifyAttemptActive: true,
-      }))
+      const result = await prisma.$transaction(async tx => {
+        if (ctx.schoolMathSupport) await ctx.verifyAuthorityInTx!(tx)
+        return deleteUnlockedCompositeCheckpoint(tx, {
+          attemptId: ctx.attempt.id,
+          attemptEpoch: ctx.attempt.attemptEpoch,
+          publicationHash: ctx.plan.publicationHash,
+          ...(expectedRevision !== undefined ? { expectedRevision } : {}),
+          verifyAttemptActive: true,
+        })
+      })
       return success(res, result)
     } catch (err) {
       return respondError(res, err, '清空草稿失败')
@@ -561,6 +571,8 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
             verifyAuthorityInTx: ctx.verifyAuthorityInTx,
             finalizeGovernanceInTx: ctx.finalizeGovernanceInTx,
             buildFeedback: ctx.buildFeedback,
+            recordDeliveryFinalInTx: ctx.recordDeliveryFinalInTx,
+            buildPrivateDeliveryFeedback: ctx.buildPrivateDeliveryFeedback,
             draftCheckpointEnabled: ctx.persistencePolicy?.draftCheckpointEnabled,
           }
           const prepared = await traceAssessmentPhase('whole.v2.prepare', () => prepareCompositeWholeFinal(input))

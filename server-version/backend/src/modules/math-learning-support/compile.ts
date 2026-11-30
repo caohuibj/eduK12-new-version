@@ -131,6 +131,7 @@ export function freezeMathSupportSelection(input: {
     schemaVersion: 2 as const, kitVersion, mathSupportManifestHash, reportIdentity,
     schoolId: input.schoolId, episodeId: input.episodeId, confirmedBy: input.confirmedBy, frozenAt,
     period, retentionPolicy, definition, materialBindings, curriculumConfirmation,
+    ...(input.selection.ageMonths !== undefined ? { ageMonths: input.selection.ageMonths } : {}),
   }
   return retainImmutableCanonicalValue({ ...structuredClone(payload), snapshotHash: canonicalHash(payload) })
 }

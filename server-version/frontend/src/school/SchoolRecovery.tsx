@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import {SchoolTaskHelp} from './SchoolTaskHelp'
 
-export type SchoolApi = <T>(path: string, method?: string, payload?: unknown, options?: { responseType?: 'blob' }) => Promise<T>
+export type SchoolApi = <T>(path: string, method?: string, payload?: unknown, options?: { responseType?: 'blob'; headers?: Record<string, string> }) => Promise<T>
 
 type RecoveryReceipt = { username: string; recoveryCode: string; expiresAt: string }
 type Incident = { id: string; reason: string; createdAt: string }
