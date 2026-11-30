@@ -139,7 +139,7 @@ export function buildControlledMatrixPresentation(task: ControlledMatrixTask): C
         boundary, metricHelp: measureLabels,
       },
       professional: {
-        construct: claim, procedure: '使用与施测模式和设备绑定的固定表单。',
+        construct: claim, procedure: '核对施测模式、设备及固定表单版本，独立完成练习后再按冻结题序施测。',
         interpretation: '有效比例低于 80% 时仅提供本次任务描述。', confounders: [caveat, boundary],
         configFields: [{ key: 'plannedCount', label: '正式题数' }],
         metricNotes: Object.fromEntries(measures.map(({ key, label }) => [key, { definition: label, readingHint: caveat }])),

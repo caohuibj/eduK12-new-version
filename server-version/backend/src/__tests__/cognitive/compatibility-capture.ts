@@ -1,4 +1,3 @@
-import { COGNITIVE_SEEDS } from '../../../prisma/seeds/cognitive'
 import { listCognitiveRegistryEntries } from '../../modules/cognitive/cognitive.registry'
 import { buildCognitiveV2TaskDefinition } from '../../modules/cognitive/v2/registry'
 import { compileCognitiveRuntime } from '../../modules/assessment-runtime/compiler'
@@ -7,14 +6,12 @@ import { hashResolvedConfig, mergeProfileConfig } from '../../modules/cognitive/
 import { evaluateCognitiveProductReadiness } from '../../modules/cognitive/library/product-readiness'
 import { buildQualityAssessment } from '../../modules/cognitive/v2/quality'
 
-import { createSyntheticCognitiveAbilityFixture } from '../../modules/cognitive/onboarding/synthetic-ability-fixtures'
+import { exactConfigFixture } from './exact-config-fixture'
 
 export const captureCompatibility = () => listCognitiveRegistryEntries().map(entry => {
   const definition = buildCognitiveV2TaskDefinition(entry)
   const runtime = compileCognitiveRuntime({ definition })
-  const seed = COGNITIVE_SEEDS.find(s => s.testType === entry.testType && s.engineVersion === entry.engineVersion && s.scoringVersion === entry.scoringVersion)
-  const sourceConfig = seed?.config ?? createSyntheticCognitiveAbilityFixture(entry)?.config
-  if (!sourceConfig) throw new Error(`Missing compatibility fixture: ${entry.testType}/${entry.engineVersion}/${entry.scoringVersion}`)
+  const { config: sourceConfig } = exactConfigFixture(entry)
   return {
     identity: `${entry.testType}/${entry.engineVersion}/${entry.scoringVersion}`,
     runtime,
