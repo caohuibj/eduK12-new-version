@@ -1,3 +1,4 @@
+import {teachingEvaluationAdmission} from '../form/teaching-evaluation'
 import { isExaminerTask } from '../cognitive/school-performance/config'
 import { reviewedOralIdentity } from '../cognitive/tasks/hanziwordreading/administration'
 import {validateContextFormItems} from '../assessment-context/context'
@@ -110,7 +111,8 @@ export async function compilePrivateComposition(tx:Prisma.TransactionClient,c:Pr
  const formSources=publicSources.filter(source=>source.provider==='PUBLIC_FORM')
  const publicIds=[...new Set(formSources.map(source=>source.versionId))]
  const publicRows=publicIds.length?await tx.$queryRaw<Array<{id:string;title:string;snapshot_hash:string;snapshot:GovernedArtifact}>>(Prisma.sql`
-  SELECT id,title,snapshot_hash,snapshot FROM survey_governed_tools WHERE id IN (${Prisma.join(publicIds)}) AND family='FORM' AND state='ONLINE' ORDER BY id FOR SHARE`):[]
+  SELECT id,title,snapshot_hash,snapshot FROM survey_governed_tools t WHERE id IN (${Prisma.join(publicIds)}) AND family='FORM' AND state='ONLINE' AND ${teachingEvaluationAdmission(c.entry,true)} ORDER BY id FOR SHARE`):[]
+ let peerFormCount=0
  const publicMedia:Array<{id:string;refs:ReturnType<typeof governedMediaRefs>}>=[]
  for(const source of formSources){
   const key=compositionLeafKey(source)
@@ -119,6 +121,13 @@ export async function compilePrivateComposition(tx:Prisma.TransactionClient,c:Pr
    ||!row.snapshot.unit||row.snapshot.unit.ref.kind!=='FORM')privateToolFail('PUBLIC_FORM_SOURCE_UNAVAILABLE',404)
   if(leaves.has(key))continue
   const annotations=row.snapshot.reference.metadata.annotations as Record<string,unknown>|undefined
+  if(annotations?.teachingEvaluationRole==='PEER'){
+   if(annotations.fieldObserverRole!=='PEER'||!row.snapshot.unit.provenance.formRelease)
+    privateToolFail('PUBLIC_FORM_PEER_RELEASE_REQUIRED',400)
+   if(definition.administration.responseMode!=='EXPERT_REPORT'||definition.administration.targetKind!=='PERSON')
+    privateToolFail('PUBLIC_FORM_PEER_TEACHER_REQUIRED',400)
+   peerFormCount++
+  }
   if(definition.administration.responseMode==='EXPERT_REPORT'){
    if(!supportsExpertSource(annotations?.educationExpertApplicability,definition.administration))privateToolFail('PUBLIC_FORM_EXPERT_DECLARATION_REQUIRED',400)
   }else{
@@ -134,6 +143,8 @@ export async function compilePrivateComposition(tx:Prisma.TransactionClient,c:Pr
   leaves.set(key,{provider:'PUBLIC_FORM',kind:'FORM',version:{id:row.id,toolId:row.id,title:row.title,contentHash:row.snapshot_hash},
    ...(unit.instruction?{sourceInstruction:unit.instruction}:{}),form:compilePrivateFormRuntime(unit.displayDefinition)})
  }
+ if(peerFormCount>0&&(peerFormCount!==publicIds.length||definition.blocks.some(block=>block.source.provider!=='PUBLIC_FORM')))
+  privateToolFail('PUBLIC_FORM_PEER_COMPOSITION_REQUIRES_PEER_FORMS',400)
  if(publicMedia.length){
   const refs=[...new Map(publicMedia.flatMap(row=>row.refs).map(ref=>[ref.assetId,ref])).values()]
   const pins=await tx.assetReference.findMany({where:{entityType:'SurveyGovernedTool',entityId:{in:publicMedia.map(row=>row.id)},field:'media',assetId:{in:refs.map(ref=>ref.assetId)}},select:{entityId:true,assetId:true}})

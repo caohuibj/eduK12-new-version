@@ -1,3 +1,4 @@
+import {teachingEvaluationAdmission} from '../form/teaching-evaluation'
 import {Prisma} from '@prisma/client'
 import type {ToolLicenseProduct} from './contracts'
 import {eligibleStandards} from '../measurement-content/eligible-standard'
@@ -68,10 +69,12 @@ export function eligibleLicenseSourcesSql(product:ToolLicenseProduct){
  if(education)sources.push(Prisma.sql`
   SELECT ${prefixed(Prisma.sql`'FORM'`,Prisma.sql`t.tool_key`)} AS key,t.title AS name,'FORM'::text AS family,NULL::jsonb AS binding,t.tool_version AS version
   FROM survey_governed_tools t WHERE t.family='FORM' AND t.state='ONLINE'
-   AND EXISTS(SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(t.snapshot#>'{reference,metadata,annotations,educationApplicability,administrations}')='array'
+   AND ${teachingEvaluationAdmission(product as 'SCHOOL'|'TEACHER')} AND (EXISTS(SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(t.snapshot#>'{reference,metadata,annotations,educationApplicability,administrations}')='array'
     THEN t.snapshot#>'{reference,metadata,annotations,educationApplicability,administrations}' ELSE '[]'::jsonb END) administration
     WHERE administration->>'population'=${product==='SCHOOL'?'STUDENT':'TEACHER'}
-     AND administration->>'responseMode' IN (${Prisma.join(product==='SCHOOL'?['SELF','PARENT_REPORT','TEACHER_REPORT']:['SELF','STUDENT_REPORT'])}))`)
+     AND administration->>'responseMode' IN (${Prisma.join(product==='SCHOOL'?['SELF','PARENT_REPORT','TEACHER_REPORT']:['SELF','STUDENT_REPORT'])}))
+    OR (${product}='TEACHER' AND t.reference#>>'{metadata,annotations,teachingEvaluationRole}' IN ('PEER','EXPERT')
+      AND t.snapshot#>'{reference,metadata,annotations,educationExpertApplicability,administrations}' @> '[{"population":"TEACHER","responseMode":"EXPERT_REPORT","targetKind":"PERSON"}]'::jsonb))`)
 
  // Public native SJT sources retain their real publication/measurement policy;
  // private authors' versions are deliberately absent from a system-wide picker.

@@ -7,7 +7,8 @@ import {freezeSurveyNativeSource,assertSurveyNativeAdmission} from '../bundle-pr
 import type {SurveyNativeSource} from '../bundle-product/survey-native'
 import {catalogDiscoveryRecords,standardDiscoveryMetadataJoin,discoveryPageSql,jsonTagIds,sjtMetadataTagIds,discoveryJoin,governedDiscoveryIdentity} from './catalog-discovery'
 import {catalogTagFacets,type CatalogClassificationTag,type CatalogDiscoveryFilters} from '../scale/library/catalog-discovery'
-import {approveToolEntryPolicies,assertToolEntryPolicy,exactToolEntryProducts,readApprovedToolEntryProducts} from '../assessment-governance/tool-entry-policy'
+import {teachingEvaluationRole} from '../form/teaching-evaluation'
+import {approveTeacherFormEntryPolicy,approveToolEntryPolicies,assertToolEntryPolicy,exactToolEntryProducts,readApprovedToolEntryProducts} from '../assessment-governance/tool-entry-policy'
 import {inspectTrainingGovernedDefinition} from '../questionnaire-product/training-governed-definition'
 import {assertSjtAuthorMedia} from '../situational/authoring/media'
 import {governedSjtWorkbookMeasurementInput,prepareGovernedSjtWorkbook} from '../situational/authoring/governed-workbook'
@@ -18,6 +19,7 @@ import {prisma} from '../../config/database'
 import {canonicalHash} from '../assessment-runtime/canonical'
 import {AdminPermissionError} from '../admin-permissions/service'
 import type {AdminSessionProof} from '../admin-permissions/proof'
+import {GIT_RELEASE_ACTOR_ID} from '../../utils/gitReleaseIdentity'
 import {assertGitScalePublisher} from '../scale/onboarding/git-release-actor'
 import {assertStandardSystem} from './standard-triplet.service'
 import {assertSurveyLibraryManager} from './admin-role'
@@ -45,6 +47,8 @@ export function governedView(row:GovernedRow){return {id:row.id,family:row.famil
 async function audit(tx:Prisma.TransactionClient,actor:string,action:string,metadata:object){await tx.surveyEvent.create({data:{id:randomUUID(),actorUserId:actor,action,metadata:metadata as Prisma.InputJsonValue}})}
 export async function assertGovernedOnline(db:Db,id:string,hash?:string){
  const row=await governedRow(db,id)
+ if((row.snapshot.reference.metadata.annotations as Record<string,unknown>|undefined)?.teachingEvaluationRole!==undefined)
+  governedFail(403,'此评教表单只可从学校获授权的 Teacher 评教入口引用')
  if(row.state!=='ONLINE'||hash&&hash!==row.snapshot_hash)governedFail(409,'该精确工具版本未上线或已停止新增使用')
  if(row.snapshot.unit){
   const u=snapshotUnit(row.snapshot.unit)
@@ -78,6 +82,25 @@ async function insertSubmission(tx:Prisma.TransactionClient,actor:string,id:stri
  if(!blockers.length)await retainGovernedMedia(tx,id,a.unit)
  await audit(tx,actor,'GOVERNED_TOOL_SUBMITTED',{id,family:a.family,hash,researcherGrantsCreated:0})
  return governedView(row)
+}
+// Registration never approves or replaces a version. The shared series lock also
+// serializes a concurrent Git issuance before either path inserts the first row.
+export async function registerTeachingEvaluationCandidate(tx:Prisma.TransactionClient,artifact:GovernedArtifact){
+ const actor=GIT_RELEASE_ACTOR_ID
+ await assertGitScalePublisher(tx,actor)
+ governedEntryProducts(artifact,['TEACHER'])
+ const blockers=artifactBlockers(artifact)
+ if(blockers.length)governedFail(409,blockers.join('；'))
+ await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${'git-governed-release:'+canonicalHash([artifact.family,artifact.toolKey,artifact.version])}))`
+ const [existing]=await tx.$queryRaw<GovernedRow[]>`SELECT * FROM survey_governed_tools
+   WHERE family=${artifact.family} AND tool_key=${artifact.toolKey} AND tool_version=${artifact.version} FOR SHARE`
+ if(existing){
+  if(existing.snapshot_hash!==canonicalHash(artifact))governedFail(409,'同名固定版本内容不同，保留原版并使用新版号')
+  return {id:existing.id,state:existing.state,created:false}
+ }
+ const row=await insertSubmission(tx,actor,randomUUID(),artifact)
+ await audit(tx,actor,'TEACHING_EVALUATION_REGISTERED_FOR_REVIEW',{id:row.id,hash:row.hash})
+ return {id:row.id,state:row.state,created:true}
 }
 async function selectedParameters(db:Db,id:string|undefined|null):Promise<GovernedParameter|null>{
  if(!id)return null
@@ -127,7 +150,7 @@ export async function governedSources(actor:string,kind:'SCALE'|'COGNITIVE'|'SJT
 export async function governedCatalog(actor:string,input:{family?:GovernedFamily;page:number;query?:string}&CatalogDiscoveryFilters,system=true){
  if(system)await assertStandardSystem(prisma,actor);else await prisma.$transaction(tx=>assertSurveyLibraryManager(tx,actor))
  const records=catalogDiscoveryRecords(),filters={...input,keyword:input.keyword||input.query}
- const [catalog]=await prisma.$queryRaw<Array<{list:Array<GovernedSummaryRow&{classification_tags:CatalogClassificationTag[]}>;facetTags:CatalogClassificationTag[]}>>(discoveryPageSql({source:Prisma.sql`SELECT discovery.ids,discovery.terms,${governedSummaryColumns},COALESCE(discovery.tags,'[]'::jsonb) AS classification_tags FROM survey_governed_tools t ${standardDiscoveryMetadataJoin(governedDiscoveryIdentity.key,governedDiscoveryIdentity.version,governedDiscoveryIdentity.kind)} ${discoveryJoin(records,{...governedDiscoveryIdentity,metadata:Prisma.sql`imported_discovery_source.metadata`,locale:Prisma.sql`imported_discovery_source.locale`},Prisma.sql`${jsonTagIds(Prisma.sql`t.reference#>'{metadata,tags}'`)} || CASE WHEN t.family='FORM' THEN COALESCE((SELECT jsonb_agg(tag->>'id') FROM jsonb_array_elements(${jsonTagIds(Prisma.sql`t.reference#>'{metadata,classificationTags}'`)}) tag WHERE jsonb_typeof(tag->'id')='string'),'[]'::jsonb) ELSE '[]'::jsonb END || CASE WHEN t.family='SJT' THEN ${sjtMetadataTagIds(Prisma.sql`t.snapshot#>'{unit,compiledDefinition}'`)} ELSE '[]'::jsonb END`)} WHERE (${input.family??null}::text IS NULL OR t.family=${input.family??null}) ${system?Prisma.empty:Prisma.sql`AND t.state IN ('ONLINE','WITHDRAWN')`}`,filters,text:[Prisma.sql`v.title`,Prisma.sql`v.tool_key`,Prisma.sql`v.snapshot_hash`],order:Prisma.sql`v.submitted_at DESC,v.id`,limit:26,offset:(input.page-1)*25,tagColumn:Prisma.sql`v.classification_tags`}))
+ const [catalog]=await prisma.$queryRaw<Array<{list:Array<GovernedSummaryRow&{classification_tags:CatalogClassificationTag[]}>;facetTags:CatalogClassificationTag[]}>>(discoveryPageSql({source:Prisma.sql`SELECT discovery.ids,discovery.terms,${governedSummaryColumns},COALESCE(discovery.tags,'[]'::jsonb) AS classification_tags FROM survey_governed_tools t ${standardDiscoveryMetadataJoin(governedDiscoveryIdentity.key,governedDiscoveryIdentity.version,governedDiscoveryIdentity.kind)} ${discoveryJoin(records,{...governedDiscoveryIdentity,metadata:Prisma.sql`imported_discovery_source.metadata`,locale:Prisma.sql`imported_discovery_source.locale`},Prisma.sql`${jsonTagIds(Prisma.sql`t.reference#>'{metadata,tags}'`)} || CASE WHEN t.family='FORM' THEN COALESCE((SELECT jsonb_agg(tag->>'id') FROM jsonb_array_elements(${jsonTagIds(Prisma.sql`t.reference#>'{metadata,classificationTags}'`)}) tag WHERE jsonb_typeof(tag->'id')='string'),'[]'::jsonb) ELSE '[]'::jsonb END || CASE WHEN t.family='SJT' THEN ${sjtMetadataTagIds(Prisma.sql`t.snapshot#>'{unit,compiledDefinition}'`)} ELSE '[]'::jsonb END`)} WHERE (${input.family??null}::text IS NULL OR t.family=${input.family??null}) ${system?Prisma.empty:Prisma.sql`AND t.state IN ('ONLINE','WITHDRAWN') AND NOT COALESCE(t.reference->'metadata'->'annotations' ? 'teachingEvaluationRole',false)`}`,filters,text:[Prisma.sql`v.title`,Prisma.sql`v.tool_key`,Prisma.sql`v.snapshot_hash`],order:Prisma.sql`v.submitted_at DESC,v.id`,limit:26,offset:(input.page-1)*25,tagColumn:Prisma.sql`v.classification_tags`}))
  const rows=catalog.list
  const selected=rows.slice(0,25),policies=await readToolPolicies(prisma,selected.map(governedPolicyIdentity)),list=[]
  for(const r of selected){
@@ -142,7 +165,7 @@ export async function governedComponentOptions(actor:string,page=1,query=''){
  await assertStandardSystem(prisma,actor)
  const pattern='%'+query.trim().replace(/[\\%_]/g,'\\$&')+'%'
  const selected=await prisma.$queryRaw<Array<{type:'GOVERNED'|'STANDARD';id:string;hash:string}>>(Prisma.sql`SELECT type,id,hash FROM (
-  SELECT 0 AS rank,'GOVERNED' AS type,id,snapshot_hash AS hash,title AS sort_key FROM survey_governed_tools WHERE state='ONLINE' AND family NOT IN ('COMBINATION','BUNDLE') AND (${query}='' OR title ILIKE ${pattern} OR snapshot_hash ILIKE ${pattern})
+  SELECT 0 AS rank,'GOVERNED' AS type,id,snapshot_hash AS hash,title AS sort_key FROM survey_governed_tools WHERE state='ONLINE' AND NOT COALESCE(reference->'metadata'->'annotations' ? 'teachingEvaluationRole',false) AND family NOT IN ('COMBINATION','BUNDLE') AND (${query}='' OR title ILIKE ${pattern} OR snapshot_hash ILIKE ${pattern})
   UNION ALL SELECT 1 AS rank,'STANDARD' AS type,id,combination_hash AS hash,tool_key AS sort_key FROM survey_standard_releases WHERE state='ONLINE' AND (${query}='' OR snapshot->>'title' ILIKE ${pattern} OR tool_key ILIKE ${pattern} OR combination_hash ILIKE ${pattern})
  ) options ORDER BY rank,sort_key,id LIMIT 26 OFFSET ${(page-1)*25}`)
  const list=[]
@@ -159,8 +182,15 @@ export async function governedComponentOptions(actor:string,page=1,query=''){
  }
  return {list,page,hasMore:selected.length>25}
 }
+function governedEntryProducts(artifact:GovernedArtifact,allowed:unknown):Array<'TEACHER'|'TRAINING'|'SURVEY'>{
+ const role=(artifact.reference.metadata.annotations as Record<string,unknown>|undefined)?.teachingEvaluationRole
+ if(role===undefined)return exactToolEntryProducts(allowed)
+ if(artifact.family!=='FORM'||!artifact.unit?.provenance.formRelease||!teachingEvaluationRole.safeParse(role).success
+    ||!Array.isArray(allowed)||allowed.length!==1||allowed[0]!=='TEACHER')governedFail(400,'评教表单必须绑定 Teacher 入口和固定报告版本')
+ return ['TEACHER']
+}
 async function approveGovernedArtifact(tx:Prisma.TransactionClient,row:GovernedRow,allowedProducts:unknown,actor:string,reason:string,preservePause=false){
- const products=exactToolEntryProducts(allowedProducts)
+ const products=governedEntryProducts(row.snapshot,allowedProducts)
  if(products.includes('TRAINING')){
   const adapter=inspectTrainingGovernedDefinition(row.snapshot)
   if(!adapter.available)governedFail(409,'不能批准 Training 投放：'+adapter.reason)
@@ -170,7 +200,8 @@ async function approveGovernedArtifact(tx:Prisma.TransactionClient,row:GovernedR
  await assertGovernedDependencies(tx,row.snapshot)
  if(products.includes('TRAINING'))for(const component of [...row.snapshot.components].sort((a,b)=>a.source.id.localeCompare(b.source.id)))
   await assertToolEntryPolicy(tx,{resourceKey:'governed-release:'+component.source.id,fingerprint:component.source.hash},'TRAINING')
- await approveToolEntryPolicies(tx,governedPolicyIdentity(row),products,actor,reason,{preservePause})
+ if(products.includes('TEACHER'))await approveTeacherFormEntryPolicy(tx,governedPolicyIdentity(row),actor,reason,preservePause)
+ else await approveToolEntryPolicies(tx,governedPolicyIdentity(row),products,actor,reason,{preservePause})
 }
 function governedTrialCases(row:GovernedRow){
  return [0,1,2].map(index=>computeGovernedTrial(row.snapshot,row.id,index))
@@ -219,7 +250,7 @@ type GitGovernedSyncReceipt={version:number;state:'ONLINE'|'WITHDRAWN';allowedPr
 export async function reconcileGitGovernedArtifact(tx:Prisma.TransactionClient,actor:string,artifact:GovernedArtifact,options:GitGovernedSyncOptions){
  await assertGitScalePublisher(tx,actor)
  if(!/^[0-9a-f]{40}$/.test(options.gitCommitSha))governedFail(400,'Git 发布提交无效')
- const products=exactToolEntryProducts(options.allowedProducts),reason='Git main '+options.gitCommitSha
+ const products=governedEntryProducts(artifact,options.allowedProducts),reason='Git main '+options.gitCommitSha
  const identityKey=canonicalHash([artifact.family,artifact.toolKey,artifact.version])
  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${'git-governed-release:'+identityKey}))`
  const [existing]=await tx.$queryRaw<GovernedRow[]>`SELECT * FROM survey_governed_tools
@@ -230,6 +261,14 @@ export async function reconcileGitGovernedArtifact(tx:Prisma.TransactionClient,a
   return {...governedView(row),action}
  }
  if(existing){
+  if(existing.submitted_by===actor&&(artifact.reference.metadata.annotations as Record<string,unknown>|undefined)?.teachingEvaluationRole){
+   const [registration]=await tx.$queryRaw<Array<{id:string}>>`SELECT id FROM survey_events WHERE actor_user_id=${actor}
+     AND action='TEACHING_EVALUATION_REGISTERED_FOR_REVIEW' AND metadata->>'id'=${existing.id} LIMIT 1`
+   if(registration){
+    if(existing.snapshot_hash!==canonicalHash(artifact))governedFail(409,'该评教版本已登记，请为修改使用新版本')
+    return {...governedView(existing),action:'ADMIN_REVIEW_MANAGED'}
+   }
+  }
   if(existing.submitted_by!==actor||existing.approved_by!==actor)governedFail(409,'该工具版本由人工管理，不能通过 Git 覆盖')
   if(existing.snapshot_hash!==canonicalHash(artifact)||canonicalHash(existing.snapshot)!==existing.snapshot_hash
       ||options.measurement&&canonicalHash(existing.measurement_release)!==canonicalHash(options.measurement))
@@ -272,6 +311,9 @@ export async function approveGovernedTool(actor:string,id:string,input:{expected
  const row=await prisma.$transaction(async tx=>{
   await assertStandardSystem(tx,actor,proof);const r=await governedRow(tx,id,true)
   if(r.version!==input.expectedVersion||r.snapshot_hash!==input.hash||r.state!=='SUBMITTED')governedFail(409,'审批内容或状态已变化，请刷新')
+  if(input.decision==='APPROVE'&&r.submitted_by!==GIT_RELEASE_ACTOR_ID
+     &&(r.reference.metadata.annotations as Record<string,unknown>|undefined)?.teachingEvaluationRole!==undefined)
+   governedFail(400,'评教候选表单须通过已核验的固定声明发布')
   if(input.decision==='APPROVE')await approveGovernedArtifact(tx,r,input.allowedProducts,actor,input.reason)
   await tx.$executeRaw`UPDATE survey_governed_tools SET state=${input.decision==='APPROVE'?'APPROVED':'RETURNED'},version=version+1,approved_by=${input.decision==='APPROVE'?actor:null},approved_at=${input.decision==='APPROVE'?new Date():null},approval_reason=${input.decision==='APPROVE'?input.reason:null},reason=${input.reason} WHERE id=${id}`
   await audit(tx,actor,'GOVERNED_TOOL_'+input.decision,{id,hash:r.snapshot_hash,reason:input.reason,allowedProducts:input.allowedProducts??[],researcherGrantsCreated:0})

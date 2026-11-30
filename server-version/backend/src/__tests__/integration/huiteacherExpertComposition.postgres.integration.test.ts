@@ -1,4 +1,9 @@
 import {randomUUID} from 'node:crypto'
+import {cpSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {syncFormGitReleases} from '../../modules/form/git-release'
+import {ensureGitScalePublisher} from '../../modules/scale/onboarding/git-release-actor'
 import express from 'express'
 import type {Server} from 'node:http'
 import {afterAll,beforeAll,describe,expect,it,vi} from 'vitest'
@@ -28,7 +33,7 @@ import {listEducationPublicSources} from '../../modules/education-tools/public-s
 import {listEducationLibrarySources} from '../../modules/education-tools/library-source.catalog'
 import {readEducationPublicFormPreview} from '../../modules/education-tools/public-source.preview'
 import {readEducationLibraryScalePreview} from '../../modules/education-tools/library-source.preview'
-import {setupEducationLibraryRuntimeFixture} from './educationLibraryRuntimeFixture'
+import {setupEducationRuntimeActors,setupEducationLibraryRuntimeFixture} from './educationLibraryRuntimeFixture'
 const url=integrationDatabaseUrl('RELEASE_INTEGRATION_DATABASE_URL'),suite=url?describe:describe.skip
 // Runs on an explicitly selected migrated disposable real PG. No production access,
 // fake relational assignment or test-only execution protocol is introduced.
@@ -178,6 +183,64 @@ suite('Teacher explicit expert Scale/Form field questionnaire (real PostgreSQL)'
   expect(JSON.stringify(feedback)).toContain('Explicitly released professional opinion')
   expect(JSON.stringify(feedback)).not.toMatch(/EXPERT professional evidence|PRIVATE expert reflection|metrics|answersCipher|respondentUserId/)
   expect((await request(manager.id,evidencePath.replace(note.id,privateNote.id))).status).toBe(404)
+ },90000)
+ it('binds an explicit peer Form to an in-school colleague and rejects external peers and expert grants',async()=>{
+  const f=await setupEducationRuntimeActors(db,'TEACHER'),organizationId=f.organizationId,manager=f.manager.userId
+  const system=await db.user.create({data:{username:'sys_'+randomUUID(),passwordHash:'synthetic-only',accountDomain:'TRAINING',role:'ADMIN',platformRole:'SYSTEM_ADMIN'}})
+  const proof={tokenVersion:system.tokenVersion,adminVerifiedAt:Math.floor(Date.now()/1000),adminSessionId:'synthetic-peer'}
+  const publisher=await ensureGitScalePublisher(db),toolKey='ctqi_p_g05_mat_full'
+  const root=mkdtempSync(join(tmpdir(),'frozen-peer-test-')),directory=join(root,toolKey)
+  try{
+   cpSync(join(__dirname,'../../modules/form/templates',toolKey),directory,{recursive:true})
+   const indexPath=join(directory,'releases.json'),index=JSON.parse(readFileSync(indexPath,'utf8'))
+   index.releases[0].state='ONLINE';writeFileSync(indexPath,JSON.stringify(index))
+   await db.$transaction(tx=>syncFormGitReleases(root,tx,publisher,'a'.repeat(40)),{timeout:30000})
+  }finally{rmSync(root,{recursive:true,force:true})}
+  const [form]=await db.$queryRaw<Array<{id:string;hash:string}>>`SELECT id,snapshot_hash AS hash FROM survey_governed_tools
+   WHERE tool_key=${'FORM:original:'+toolKey} AND tool_version='0.2.0' AND state='ONLINE'`
+  await issueAdminContentRoot(system.id,proof,{requestId:randomUUID(),expectedVersion:0,reason:'Use the exact teacher peer form',grant:{
+   subjectId:manager,scope:{product:'TEACHER',scopeKind:'ORGANIZATION',scopeId:organizationId,resourceKind:'material',resourceKeys:[educationPublicSourceKey({kind:'FORM',id:form.id,hash:form.hash})]},
+   capabilities:['material.use'],delegableCapabilities:[],remainingDelegationDepth:0,validFrom:new Date(Date.now()-60000).toISOString(),expiresAt:new Date(Date.now()+3600000).toISOString(),
+  }})
+  const context={entry:'TEACHER' as const,organizationId,principal:{userId:manager,accountDomain:'SCHOOL' as const}}
+  const draft=await tools.createPrivateTool(context,{kind:'COMPOSITION',title:'Peer observation'})
+  const saved=await tools.updatePrivateTool(context,draft.id,{expectedRevision:draft.revision,title:draft.title,definition:{schemaVersion:2,adapterVersion:'2.0.0',administration:{population:'TEACHER',responseMode:'EXPERT_REPORT',targetKind:'PERSON'},instruction:'',blocks:[{blockId:randomUUID(),instruction:'',source:{provider:'PUBLIC_FORM',kind:'FORM',versionId:form.id,contentHash:form.hash}}]}})
+  const fixed=await tools.freezePrivateTool(context,draft.id,{expectedRevision:saved.revision,expectedContentHash:saved.contentHash})
+  const target=await createHuiteacherTarget({organizationId,actorUserId:manager,kind:'PERSON',name:'同校教师',subjectUserId:f.participantUserId})
+  const event=await createHuiteacherEvent({organizationId,actorUserId:manager,targetId:target.id,kind:'CLASSROOM',title:'同行评教'})
+  const scope={organizationId,eventId:event.id,actorUserId:manager}
+  const binding=await bindFieldComposition({...scope,privateComposition:{versionId:fixed.id,contentHash:fixed.contentHash}})
+  expect(binding.assessmentRef.observerRole).toBe('PEER')
+  const user=()=>db.user.create({data:{username:'peer_'+randomUUID(),passwordHash:'synthetic-only',accountDomain:'SCHOOL',role:'TEACHER',teacherApproved:true}})
+  const [peer,expert,external]=await Promise.all([user(),user(),user()])
+  const member=await db.organizationMembership.create({data:{id:randomUUID(),organizationId,userId:peer.id}})
+  const persona=await db.organizationPersonaGrant.create({data:{id:randomUUID(),organizationId,membershipId:member.id,persona:'TEACHER',grantedByUserId:manager}})
+  const invite=async(id:string,role:'PEER'|'EXPERT')=>{
+   const grant=await inviteHuiteacherObserver({...scope,observerUserId:id,role,expiresAt:new Date(Date.now()+3600000)})
+   await acceptHuiteacherObserver({userId:id,invitationId:grant.id})
+   return '/field-assessments/invitations/'+grant.id+'/start'
+  }
+  const peerPath=await invite(peer.id,'PEER'),expertPath=await invite(expert.id,'EXPERT'),externalPath=await invite(external.id,'PEER')
+  await transitionHuiteacherEvent({...scope,action:'OPEN',expectedVersion:event.version})
+  expect((await request(expert.id,expertPath,{})).status).toBe(403)
+  expect((await request(external.id,externalPath,{})).status).toBe(403)
+  const start=await request(peer.id,peerPath,{})
+  expect(start.status,JSON.stringify(start.value)).toBe(200)
+  const path='/field-assessments/assessment-composite-attempts/'+start.data.attemptId
+  expect((await request(peer.id,path)).status).toBe(200)
+  const note=await createHuiteacherObservation({...scope,actorUserId:peer.id,kind:'FORMAL_FEEDBACK',content:'本节课的观察证据。'})
+  const content=JSON.parse(readFileSync(join(__dirname,'../../modules/form/templates',toolKey,'0.2.0.json'),'utf8'))
+  for(const page of content.definition.pages){
+   const state=(await request(peer.id,path+'?view=current-unit')).data,unit=state.currentItem
+   const answers=unit.answers.map((q:{formItemId:string},i:number)=>({formItemId:q.formItemId,value:page.questions[i].options[0]?.optionKey??'本节课的证据'}))
+   const receipt=await request(peer.id,path+'/form-sections/'+unit.formSectionId+'/submit',{submissionId:randomUUID(),attemptEpoch:state.attemptEpoch,definitionHash:unit.definitionHash,contextSnapshotHash:state.contextSnapshotHash,answers})
+   expect(receipt.status,JSON.stringify(receipt.value)).toBe(200)
+  }
+  const final=await request(peer.id,'/field-notes/'+note.id+'/submit',{expectedRevision:1,assessmentAttemptId:start.data.attemptId})
+  expect(final.status,JSON.stringify(final.value)).toBe(200)
+  expect(await db.huiteacherFieldFormEvidence.count({where:{recordId:note.id}})).toBe(1)
+  await db.organizationPersonaGrant.update({where:{id:persona.id},data:{revokedAt:new Date()}})
+  expect((await request(peer.id,path)).status).toBe(403)
  },90000)
  it('non-person expert observation uses only Form, preserves a null person subject and commits actual canonical evidence',async()=>{
   const f=await setupEducationLibraryRuntimeFixture({db,product:'TEACHER',trackCount:0,publish:false})

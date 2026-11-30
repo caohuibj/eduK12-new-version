@@ -242,7 +242,7 @@ async function issueContentRoot(actorId:string,proof:AdminSessionProof,input:z.o
         WHERE id IN (${Prisma.join(scope.resourceKeys)}) AND deleted_at IS NULL AND size_bytes>0 ORDER BY id FOR SHARE`)
       educationResources=[...composites,...releases,...assets]
     }
-    const publicHeaders=isEducationUse?await readEducationPublicSourceHeaders(tx,scope.resourceKeys.flatMap(key=>{const source=parseEducationPublicSourceKey(key);return source?[source]:[]}),true):null
+    const publicHeaders=isEducationUse?await readEducationPublicSourceHeaders(tx,scope.resourceKeys.flatMap(key=>{const source=parseEducationPublicSourceKey(key);return source?[source]:[]}),true,scope.product as 'SCHOOL'|'TEACHER'):null
     const packageHeaders=isEducationUse?await readEducationPackageHeaders(tx,scope.resourceKeys.flatMap(key=>{const source=parseEducationPackageKey(key);return source?[source]:[]}),true):null
     const resources=exactStandard?null:isEducationUse?[...publicHeaders!.keys(),...packageHeaders!.keys()].map(id=>({id})):isEducationDistribution?educationResources:isSjtDistribution?distributionResources:isScalePublic?await tx.$queryRaw<Array<{id:string}>>(Prisma.sql`SELECT id FROM scales WHERE id IN (${Prisma.join(scope.resourceKeys)}) AND instrument_class='CUSTOM_DESCRIPTIVE' ORDER BY id FOR SHARE`)
       :isLibrary?await tx.$queryRaw<Array<{id:string}>>(Prisma.sql`SELECT id FROM measurement_content_releases WHERE id IN (${Prisma.join(scope.resourceKeys)}) AND family='SCALE' AND layer='MEASUREMENT' AND status='PUBLISHED' ORDER BY id FOR SHARE`)

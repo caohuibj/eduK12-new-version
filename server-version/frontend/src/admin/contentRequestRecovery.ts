@@ -2,6 +2,11 @@ import type {ApiClientError} from '../api/client'
 import type {AdminContentGrant, AdminContentGrantMetadata, AdminContentRootRequest, StaticSjtMapping, StaticSjtPublishRequest, StaticSjtPublishResult, StaticSjtSource} from '../api/adminContent'
 
 export const contentUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+export function isEducationFormKey(value:unknown):value is string {
+  if(typeof value!=='string')return false
+  const parts=value.split(':')
+  return parts.length===4&&parts[0]==='education-source'&&parts[1]==='FORM'&&contentUuid.test(parts[2])&&/^[a-f0-9]{64}$/.test(parts[3])
+}
 const record = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value))
 const text = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0 && value.length <= 240
 const uuid = (value: unknown): value is string => typeof value === 'string' && contentUuid.test(value)
@@ -11,7 +16,7 @@ export function isContentGrant(value: unknown): value is AdminContentGrant {
   const scope = value.scope
   if (!uuid(value.subjectId) || !['SURVEY', 'TRAINING', 'SCHOOL', 'TEACHER'].includes(String(scope.product))
     || !['PROJECT', 'COURSE', 'PLATFORM', 'ORGANIZATION'].includes(String(scope.scopeKind)) || !text(scope.scopeId)
-    || !strings(scope.resourceKeys) || !scope.resourceKeys.length || scope.resourceKeys.length > 128 || !scope.resourceKeys.every(uuid)
+    || !strings(scope.resourceKeys) || !scope.resourceKeys.length || scope.resourceKeys.length > 128
     || new Set(scope.resourceKeys).size !== scope.resourceKeys.length || !strings(value.capabilities) || !value.capabilities.length
     || new Set(value.capabilities).size !== value.capabilities.length || !strings(value.delegableCapabilities)
     || new Set(value.delegableCapabilities).size !== value.delegableCapabilities.length
@@ -20,9 +25,12 @@ export function isContentGrant(value: unknown): value is AdminContentGrant {
     || !value.delegableCapabilities.every(capability => (value.capabilities as string[]).includes(capability))
     || typeof value.validFrom !== 'string' || !Number.isFinite(Date.parse(value.validFrom))
     || typeof value.expiresAt !== 'string' || !Number.isFinite(Date.parse(value.expiresAt)) || Date.parse(value.expiresAt) <= Date.parse(value.validFrom)) return false
+  const formUse=scope.product==='TEACHER'&&scope.scopeKind==='ORGANIZATION'&&scope.resourceKind==='material'
+    &&value.capabilities.length===1&&value.capabilities[0]==='material.use'
+  if(!scope.resourceKeys.every(formUse?isEducationFormKey:uuid))return false
   let allowed: string[] = []
   if (['SCHOOL','TEACHER'].includes(String(scope.product)) && scope.scopeKind === 'ORGANIZATION' && uuid(scope.scopeId)
-    && scope.resourceKind === 'material' && value.remainingDelegationDepth === 0 && value.delegableCapabilities.length === 0) allowed=['material.distribute']
+    && scope.resourceKind === 'material' && value.remainingDelegationDepth === 0 && value.delegableCapabilities.length === 0) allowed=formUse?['material.use']:['material.distribute']
   if (scope.product === 'SURVEY' && scope.scopeKind === 'PROJECT' && uuid(scope.scopeId)) {
     if (scope.resourceKind === 'reference') allowed = ['reference.analyze', 'reference.review', 'reference.publish']
     if (scope.resourceKind === 'data') allowed = ['data.reinterpret']

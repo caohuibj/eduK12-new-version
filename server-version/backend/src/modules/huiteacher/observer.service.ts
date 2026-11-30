@@ -221,11 +221,16 @@ export async function myHuiteacherFieldAssignments(userId:string){
     await validEducationActor(tx,userId)
     const rows=await tx.$queryRaw<Array<{
       organizationId:string;eventId:string;title:string;kind:string;
-      role:string;expiresAt:Date;invitationId:string;status:string;eventStatus:string
+      role:string;expiresAt:Date;invitationId:string;status:string;eventStatus:string;peerQuestionnaire:boolean
     }>>`
       SELECT grant_row."organization_id" AS "organizationId",
         grant_row."event_id" AS "eventId",
         event."title",event."kind",event."status" AS "eventStatus",grant_row."role",
+        (grant_row.role='PEER' AND grant_row.status='ACCEPTED' AND event.status='OPEN'
+         AND EXISTS(SELECT 1 FROM huiteacher_field_event_forms binding
+          WHERE binding.organization_id=event.organization_id AND binding.event_id=event.id
+           AND binding.assessment_ref->>'observerRole'='PEER')
+         AND huiteacher_current_peer_teacher(event.organization_id,grant_row.observer_user_id)) AS "peerQuestionnaire",
         grant_row."expires_at" AS "expiresAt",
         grant_row."id" AS "invitationId",grant_row."status"
       FROM "huiteacher_observer_grants" grant_row
