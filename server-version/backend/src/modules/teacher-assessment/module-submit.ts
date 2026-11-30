@@ -10,6 +10,7 @@ import { withUnitSubmitAdmission } from '../../services/unitSubmitAdmission'
 import { verifyAttemptExpiry, type ActorProof } from './attempt-access'
 import { loadAttempt, type DeliveryProvider } from './attempt-delivery'
 import { allowTeacherResume } from './attempt-start'
+import { readWrittenDraft, writtenFinal } from './written-draft'
 import { reflectionEvidence, readReflectionDraft } from './reflection-draft'
 import { learningFinal, readLearningDraft } from './learning-draft'
 import { dynamicFinal, readDynamicDraft } from './dynamic-draft'
@@ -61,7 +62,7 @@ async function submit(db:PrismaClient,request:Request,body:unknown,provider:Deli
   const snapshot=decryptFrozenSituationalRuntimeSnapshot(child.runtimeSnapshotEncrypted)
   assertRowMatchesSnapshot(child,snapshot)
   const choiceFinal=slot.fixed?.source.scenario==='B'?revisableChoiceFormFinal:lockedChoiceFormFinal
-  const final=slot.reflection?reconcileTeacherFinal(input.nativeFinal,reflectionEvidence(slot.reflection,readReflectionDraft(child),input.nativeFinal)):slot.learning?learningFinal(slot.learning,readLearningDraft(child),input.nativeFinal):slot.dynamic?dynamicFinal(slot.dynamic,readDynamicDraft(child),input.nativeFinal):slot.storyboard?storyboardFinal(slot.storyboard,readStoryboardDraft(child),snapshot,input.nativeFinal):
+  const final=slot.written?writtenFinal(slot.written,readWrittenDraft(child),input.nativeFinal):slot.reflection?reconcileTeacherFinal(input.nativeFinal,reflectionEvidence(slot.reflection,readReflectionDraft(child),input.nativeFinal)):slot.learning?learningFinal(slot.learning,readLearningDraft(child),input.nativeFinal):slot.dynamic?dynamicFinal(slot.dynamic,readDynamicDraft(child),input.nativeFinal):slot.storyboard?storyboardFinal(slot.storyboard,readStoryboardDraft(child),snapshot,input.nativeFinal):
     slot.fixed?choiceFinal(slot.fixed.source,readFixedDraft(child),snapshot,input.nativeFinal):conflict('NATIVE_SUBMISSION_PENDING','本模块尚未接入原生交卷')
   const dto={...final,attemptId:child.id}
   const prepared=prepareSituationalFinalSubmission(dto,{row:child,snapshot})

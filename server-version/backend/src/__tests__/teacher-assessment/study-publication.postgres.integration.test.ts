@@ -17,6 +17,7 @@ import { createLinkedResearchIdentity, hashResearchCredential } from '../../modu
 import { generateToken } from '../../utils/jwt'
 import { deriveSituationalAssignment } from '../../modules/situational/situation-assignment'
 import { validateSituationalResearchCapture } from '../../modules/situational/situation-research-capture'
+import { readWrittenDraft } from '../../modules/teacher-assessment/written-draft'
 import { advanceReflectionDraft, readReflectionDraft, reflectionEvidence, reflectionFacts } from '../../modules/teacher-assessment/reflection-draft'
 import { compileStoryboardAssets } from '../../modules/teacher-assessment/storyboard-asset'
 import type { StoryboardDraft } from '../../modules/teacher-assessment/storyboard-native'
@@ -1295,7 +1296,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     const root = process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
     try {
       release = { publication: loadPublicationCatalog(root, 'B'), delivery: loadPracticeCatalog(root, 'B') }
-      const { path } = await activeTeacherStudy({ ...draft, scenario: 'B', selectedModules: [...release.publication.required, ...(optionalModule ? ['B-DYN'] : [])] })
+      const { path } = await activeTeacherStudy({ ...draft, scenario: 'B', selectedModules: [...release.publication.required, ...(optionalModule ? ['B-DYN'] : []), ...(mode==='dynamic'?['B-CREATE','B-EXP']:[])] })
       const actor = await enrollVisit(path), other = await enrollVisit(path)
       const visit = '/enrollments/' + actor.id + '/attempts'
       const { attemptId, attemptEpoch, modules } = (await post(visit, { wave: 'SINGLE', resume: true }, randomUUID(), actor.headers)).data
@@ -1505,6 +1506,111 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         expect(payload.researchCapture?.events.filter(e=>e.type==='NODE_EXPOSED').map(e=>e.nodeKey)).toEqual(recovered.confirmedResponses.map((r:{sceneKey:string})=>r.sceneKey))
         receipts.push(done.data.receipt)
       }
+      if (mode==='dynamic') {
+        type Field={id:string;prompt?:string;maxLength:number}
+        type WorkItem={moduleId:string;itemId:string;stem:string;stimulus:string|{audience:string;material:string;optionalDrawing:string;responseMode:string};
+          responseFields?:Field[];stages?:{stageId:string;text?:string;fields?:Field[]}[];rubric:{anchors:Record<string,string>}[]}
+        const bank=JSON.parse(readFileSync(join(root,'seeds/B_bank.json'),'utf8')) as {items:WorkItem[];modules:{moduleId:string;targetMinutes:number}[]}
+        for (const moduleId of ['B-CREATE','B-EXP']) {
+          const slot=prefix+moduleId,items=bank.items.filter(i=>i.moduleId===moduleId)
+          const entry=await read(slot+'/delivery')
+          expect(entry.data.items[0]).toMatchObject({type:'MODULE_INSTRUCTION',stimulusText:expect.stringContaining(String(bank.modules.find(m=>m.moduleId===moduleId)!.targetMinutes))})
+          const launch=await post(slot+'/native/start',{revision:entry.revision,pageId:moduleId+'-ENTRY',instructionConfirm:'ACKNOWLEDGED'},randomUUID(),actor.headers)
+          expect(launch.status).toBe(200)
+          const proof={...actor.headers,'X-Teacher-Launch-Context':launch.data.launchContextToken}
+          const recover=async()=>{
+            const response=await fetch(origin+slot+'/native/draft',{headers:proof})
+            expect(response.status).toBe(200)
+            return (await response.json()).data
+          }
+          const responses=[{sceneKey:moduleId+'-ENTRY',channelKey:'instruction_confirm',responseValue:'ACKNOWLEDGED'}]
+          let revision=1
+          const save=async(action:string,nodeKey:string,extra:Record<string,unknown>={},status=200)=>{
+            const result=await post(slot+'/native/draft',{action,nodeKey,revision,...extra},randomUUID(),proof,'PATCH')
+            expect(result.status).toBe(status)
+            if (status===200) {
+              expect(result.data.draftHash).toEqual(expect.any(String))
+              revision=result.data.nativeDraftRevision
+            }
+            return result.data
+          }
+          for (const [index,item] of items.entries()) {
+            const stages=item.stages??[{stageId:'RESPONSE',fields:item.responseFields!}]
+            const feedback=stages.find(s=>s.stageId==='FEEDBACK')?.text
+            let original=''
+            for (const stage of stages) {
+              const screen=(await read(slot+'/delivery')).data.items[0],node=item.itemId+'-'+stage.stageId
+              expect(screen).toMatchObject({itemId:node,currentStage:stage.stageId,options:[]})
+              expect(JSON.stringify(screen)).not.toContain(item.rubric[0].anchors['3'])
+              if (stage.stageId==='FEEDBACK') {
+                expect(screen.unlockedTeachingText).toBe(feedback)
+                await save('READ_FEEDBACK',node,{},409)
+                await save('REPORT_DISPLAY_FAILURE',node)
+                expect(await recover()).toMatchObject({needsRedisplay:true,presented:false})
+                await save('READ_FEEDBACK',node,{},409)
+                const resumed=await post(visit,{wave:'SINGLE',resume:true},randomUUID(),actor.headers)
+                proof['X-Teacher-Launch-Context']=resumed.data.modules.find((m:{moduleId:string})=>m.moduleId===moduleId).launchContextToken
+                expect((await read(slot+'/delivery')).data.items[0].unlockedTeachingText).toBe(feedback)
+                await save('PRESENTED',node)
+                await save('READ_FEEDBACK',node)
+                responses.push({sceneKey:node,channelKey:'feedback_confirm',responseValue:'ACKNOWLEDGED'})
+                continue
+              }
+              if (stage.stageId==='INITIAL') {
+                expect(JSON.stringify(screen)).not.toContain(feedback)
+                await save('READ_FEEDBACK',item.itemId+'-FEEDBACK',{},409)
+              }
+              if (stage.stageId==='REVISION') {
+                expect(screen.unlockedTeachingText).toBe(feedback)
+                if (original) expect(screen.stimulusText).toContain(original)
+                await save('WRITE_FIELD',item.itemId+'-INITIAL',{fieldId:'alternatives',text:'覆写初稿'},409)
+              }
+              if (typeof item.stimulus==='object') {
+                expect(item.stimulus.responseMode).toBe('TYPED_TEXT')
+                for (const material of [item.stimulus.audience,item.stimulus.material,item.stimulus.optionalDrawing])
+                  expect(screen.stimulusText.includes(material)).toBe(true)
+              }
+              expect(screen.responseFields.map((f:{fieldId:string;maxUtf16Length:number})=>[f.fieldId,f.maxUtf16Length])).toEqual(stage.fields!.map(f=>[f.id,f.maxLength]))
+              await save('PRESENTED',node)
+              await save('CONFIRM_WORK',node,{},409)
+              const field=stage.fields![0],text='🙂'.repeat(field.maxLength/2)
+              const ack=await save('WRITE_FIELD',node,{fieldId:field.id,text})
+              await save('WRITE_FIELD',node,{fieldId:field.id,text:text+'x'},422)
+              expect(await recover()).toMatchObject({fields:{[field.id]:text},draftHash:ack.draftHash,nativeDraftRevision:revision})
+              if (index===1) {await save('SKIP',node);continue}
+              const value=stage.stageId==='REVISION'?'  合成修订原文  ':text
+              if (stage.stageId==='INITIAL') original=value
+              if (value!==text) await save('WRITE_FIELD',node,{fieldId:field.id,text:value})
+              await save('CONFIRM_WORK',node,{skippedFieldIds:stage.fields!.slice(1).map(f=>f.id)})
+              responses.push({sceneKey:node,channelKey:field.id,responseValue:value})
+            }
+          }
+          expect((await fetch(origin+slot+'/native/draft',{headers:{...other.headers,'X-Teacher-Launch-Context':proof['X-Teacher-Launch-Context']}})).status).toBe(403)
+          expect((await fetch(origin+slot+'/native/draft',{headers:{Cookie:cookie}})).status).toBe(403)
+          const end=await recover()
+          expect(end).toMatchObject({currentStage:'END',confirmedResponses:responses})
+          const body={expectedModuleRevision:revision,nativeFinal:{attemptEpoch,definitionHash:entry.data.definitionHash,submissionId:randomUUID(),responses:end.confirmedResponses}}
+          const key=randomUUID(),result=await post(slot+'/submit',body,key,actor.headers)
+          expect(result.status).toBe(200)
+          expect((await post(slot+'/submit',body,key,actor.headers)).data).toEqual(result.data)
+          const raw=await db.situationalRawSubmission.findUniqueOrThrow({where:{attemptId:launch.data.nativeAttemptId}})
+          const payload=decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(raw.payloadEncrypted)
+          expect(payload.responses.map(({sceneKey,channelKey,responseValue})=>({sceneKey,channelKey,responseValue}))).toEqual(responses)
+          expect(payload.researchCapture!.unansweredReasons).toHaveLength(moduleId==='B-CREATE'?6:5)
+          const row=await db.situationalAttempt.findUniqueOrThrow({where:{id:launch.data.nativeAttemptId}})
+          expect(decryptUnifiedRuntimePayload<{metrics:unknown[]}>(row.resultEncrypted!).metrics).toEqual([])
+          if (moduleId==='B-CREATE') {
+            const process=readWrittenDraft(row)
+            for (const item of items) {
+              const feedback=process.steps.find(s=>s.nodeKey===item.itemId+'-FEEDBACK')!,revision=process.steps.find(s=>s.nodeKey===item.itemId+'-REVISION')!
+              expect(feedback.feedbackHash).toBe(createHash('sha256').update(item.stages![1].text!).digest('hex'))
+              expect(feedback.displayFailure?.count).toBe(1)
+              expect(feedback.presentedAt<revision.presentedAt).toBe(true)
+            }
+          }
+          receipts.push(result.data.receipt)
+        }
+      }
       const parent = '/attempts/' + attemptId, expectedRevision = (await read(parent)).revision, key = randomUUID()
       receipts.length=0
       expect((await fetch(origin+parent+'/receipts',{headers:other.headers})).status).toBe(403)
@@ -1512,7 +1618,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       const restoredReceipts=await read(parent+'/receipts')
       expect(restoredReceipts.revision).toBe(expectedRevision)
       receipts.push(...restoredReceipts.data.receiptRefs)
-      expect(receipts).toHaveLength(mode==='dynamic'?5:4)
+      expect(receipts).toHaveLength(mode==='dynamic'?7:4)
       const input = { receiptRefs: [...receipts].reverse(), expectedRevision, finalizeIncomplete: false }
       const finalize = (body: unknown) => post(parent + '/finalize', body, key, actor.headers)
       for (const invalid of [[...receipts,receipts[0]], receipts.slice(1), receipts.map((r,i) => i ? r : {...r,submissionId:randomUUID()}),

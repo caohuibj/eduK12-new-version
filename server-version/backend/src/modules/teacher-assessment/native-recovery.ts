@@ -1,5 +1,8 @@
 import type { SituationalResponse } from '../situational/situation-scoring'
 import type { deliveryFor } from './attempt-delivery'
+import { canonicalHash } from '../assessment-runtime/canonical'
+import { teacherNativeDigest } from './native-host'
+import { writtenProgress } from './written-draft'
 import { reflectionEvidence } from './reflection-draft'
 import { learningProgress } from './learning-draft'
 import { dynamicProgress } from './dynamic-draft'
@@ -12,8 +15,14 @@ const values = (rows: SituationalResponse[]) => rows.map(({sceneKey,channelKey,r
 
 // The authenticated participant can finish after losing browser state. Only confirmed raw responses are recoverable.
 export function teacherDraftForRecovery(current:Awaited<ReturnType<typeof deliveryFor>>,child:TeacherNativeChild) {
-  const {draft,boardDraft,pathDraft,lessonDraft,reflectionDraft,item,currentNodeKey,slot}=current
+  const {draft,boardDraft,pathDraft,lessonDraft,reflectionDraft,writtenDraft,item,currentNodeKey,slot}=current
   const base={nativeAttemptId:child.id,nativeDraftRevision:child.teacherDraftRevision,currentNodeKey,currentStage:item.currentStage}
+  if (writtenDraft && slot.written) {
+    const p=writtenDraft.pending
+    return {...base,presented:Boolean(p?.presentedAt && !p.needsRedisplay),fields:p?.fields??{},needsRedisplay:p?.needsRedisplay??false,
+      draftHash:teacherNativeDigest(canonicalHash(writtenDraft)),
+      ...(item.currentStage==='END'?{confirmedResponses:values(writtenProgress(slot.written,writtenDraft).evidence.responses)}:{})}
+  }
   if (reflectionDraft && slot.reflection) {
     const saved=reflectionDraft.items[item.itemId]
     const ended=item.currentStage==='END'
