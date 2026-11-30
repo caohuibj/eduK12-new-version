@@ -84,6 +84,10 @@ describe('frozen manual rating evidence',()=>{
       evidenceSummary:'合成作品证据摘要供本回归验证评阅使用。',responseSnapshotHash:frozen.responseSnapshotHash})
     expect(resolveTeacherRatings(a,[independent(a,'FIRST'),independent(a,'SECOND')])).toMatchObject({
       state:'ADJUDICATION_PENDING',reason:'MISSING_DIMENSION_REVIEW',final:null})
+    const allMissing=(role:'FIRST'|'SECOND'|'ADJUDICATOR')=>({...seat(role,[null,null,null,null]),responseSnapshotHash:a.responseSnapshotHash,
+      evidenceSummary:'合成作品证据摘要供本回归验证评阅使用。'})
+    expect(resolveTeacherRatings(a,[allMissing('FIRST'),allMissing('SECOND'),allMissing('ADJUDICATOR')])).toMatchObject({
+      state:'RATING_PENDING',reason:'INSUFFICIENT_RATING',final:null,observedMax:null,adjudicated:true})
     const blank=makeWork([{...source,fields:{observation:' '}}],'A')
     const noResponse=(role:'FIRST'|'SECOND')=>({...independent(blank,role),dimensions:Object.fromEntries(ids.map(id=>[id,unavailable]))})
     expect(resolveTeacherRatings(blank,[noResponse('FIRST'),noResponse('SECOND')])).toMatchObject({reason:'INSUFFICIENT_RATING',final:null})

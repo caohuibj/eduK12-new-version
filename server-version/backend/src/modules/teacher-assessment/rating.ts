@@ -188,10 +188,11 @@ export function resolveTeacherRatings(frozen: Work, values: readonly unknown[]) 
   })
   const final = finalDecisions.map(d => d.score)
   const observed = final.filter((score): score is number => score !== null)
+  if (!observed.length) return { ...measured, reason: 'INSUFFICIENT_RATING', adjudicated: Boolean(third) }
   return {
     ...measured, state: 'FINAL' as const, final, finalDecisions,
-    earned: observed.length ? observed.reduce((sum, n) => sum + n, 0) : null,
-    observedMax: observed.length ? 3 * observed.length : null,
+    earned: observed.reduce((sum, n) => sum + n, 0),
+    observedMax: 3 * observed.length,
     ratedDimensions: observed.length, assignedDimensions: ids.length,
     complete: observed.length === ids.length, adjudicated: Boolean(third),
   }
