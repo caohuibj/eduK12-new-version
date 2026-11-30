@@ -3,6 +3,7 @@ import { z } from 'zod'
 import type { PrismaClient } from '@prisma/client'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { hashResearchCredential } from '../survey/identity.service'
+import { assignTeacherForms } from './cohort-allocation'
 import { assertTeacherEnrollmentNotErased } from './withdrawal-index'
 import { StudyCommandError } from './study-service'
 
@@ -49,8 +50,8 @@ export async function enrollTeacherParticipant(db:PrismaClient, request:z.infer<
   const credentialHash = hashResearchCredential(proof.data.accessCredential)
   return db.$transaction(async tx => {
     // Enrollment checks the published project and current participant identity. License resolution belongs to publication.
-    const [scope] = await tx.$queryRaw<{projectId:string;identityId:string;terms:unknown}[]>`
-      SELECT st.project_id AS "projectId", identity.id AS "identityId", m.publication_terms AS terms
+    const [scope] = await tx.$queryRaw<{projectId:string;identityId:string;terms:unknown;allocationKeyCipher:string|null}[]>`
+      SELECT st.project_id AS "projectId", identity.id AS "identityId", m.publication_terms AS terms, st.allocation_key_cipher AS "allocationKeyCipher"
       FROM teacher_studies st JOIN teacher_manifests m ON m.study_id=st.id AND m.id=st.reserved_manifest_id
       JOIN teacher_project_scopes s ON s.project_id=st.project_id AND s.organization_id=st.organization_id
       JOIN organizations o ON o.id=s.organization_id JOIN survey_projects p ON p.id=s.project_id
@@ -71,16 +72,20 @@ export async function enrollTeacherParticipant(db:PrismaClient, request:z.infer<
     const requestHash=canonicalHash({operation:'enroll',studyId,payload})
     const receipt=await tx.teacherStudyCommand.findUnique({where:{actorId_idempotencyKey:{actorId,idempotencyKey:key}}})
     if (receipt && requestHash !== receipt.requestHash) throw new StudyCommandError(409,'IDEMPOTENCY_CONFLICT','请求键已用于其他入组请求')
-    const [profile] = await tx.$queryRaw<(TeacherEligibilityProfile & {id:string;evidenceRef:string})[]>`
+    const [profile] = await tx.$queryRaw<(TeacherEligibilityProfile & {id:string;evidenceRef:string;cohortCode:string|null})[]>`
       SELECT id,evidence_ref AS "evidenceRef",synthetic,adult_status AS "adultStatus",teaching_status AS "teachingStatus",
         reads_chinese AS "readsChinese",ordinary_k12 AS "ordinaryK12",currently_teaching AS "currentlyTeaching",
-        taught_in_last_year AS "taughtInLastYear",teaching_months AS "teachingMonths"
+        taught_in_last_year AS "taughtInLastYear",teaching_months AS "teachingMonths",cohort_code AS "cohortCode"
       FROM teacher_participant_eligibility WHERE participant_id=${scope.identityId} AND project_id=${scope.projectId}
         AND revoked_at IS NULL AND (synthetic OR valid_until IS NOT NULL) AND verified_at<=clock_timestamp() AND (valid_until IS NULL OR valid_until>clock_timestamp()) FOR SHARE`
     const facts=resolveTeacherEligibility(payload,terms,profile)
     const row=existing ?? await tx.teacherEnrollment.create({data:{id:randomUUID(),studyId,projectId:scope.projectId,
       existingIdentityRef:scope.identityId,participantPseudonym:randomUUID(),...facts,eligibilityDigest:canonicalHash(profile),
       consentVersion:terms.draft.consentVersion,consentAt:new Date()}})
+    if (terms.draft.scenario === 'C') {
+      if (scope.allocationKeyCipher) await assignTeacherForms(tx,row,profile.cohortCode,scope.terms,scope.allocationKeyCipher)
+      else if (!existing) throw new StudyCommandError(409,'COHORT_PLAN_REQUIRED','此研究发布时未冻结培训队列，请联系研究负责人')
+    }
     const result:EnrollResult={data:{enrollmentId:row.id,adultEvidence:row.adultEvidence,allowedWaves:terms.draft.scenario==='C'?['T0','T1','T2','T3']:['SINGLE']},revision:row.revision}
     if (!receipt) await tx.teacherStudyCommand.create({data:{id:randomUUID(),actorId,idempotencyKey:key,studyId,requestHash,result}})
     const [valid]=await tx.$queryRaw<{ok:boolean}[]>`SELECT (s.valid_until IS NULL OR s.valid_until>clock_timestamp()) AND

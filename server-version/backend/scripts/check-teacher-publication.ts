@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import { z } from 'zod'
+import { teacherGroupSchedule } from '../src/modules/teacher-assessment/cohort-allocation'
+import { pinnedTeacherText } from '../src/modules/teacher-assessment/release.manifest'
 import { loadPublicationCatalog, previewStudyPublication } from '../src/modules/teacher-assessment/study-publication'
 
 const root = process.argv[2]
@@ -6,6 +9,7 @@ if (!root) throw new Error('Pass the extracted frozen teacher development kit di
 for (const scenario of ['A','B','C'] as const) {
   const catalog = loadPublicationCatalog(root,scenario)
   const scope = {manifestId:'a5d336a8-0459-45d5-8de7-bf51e300d44c',organizationId:'synthetic',
+    cohortPlan:[{cohortCode:'synthetic',plannedStart:'2030-03-01T00:00:00Z',plannedEnd:'2030-03-02T00:00:00Z',actualStart:null,actualEnd:null}],
     wavePlanRef:'synthetic-wave-plan',audiencePolicyHash:'a'.repeat(64),scaleReceipts:[]}
   const draft = {scenario,mode:'DEMO',purpose:'RESEARCH_AND_DEVELOPMENT',timezone:'Asia/Shanghai',
     consentVersion:'1.0.0',retentionDays:365,selectedModules:catalog.required,optionalScaleBindings:[]}
@@ -13,6 +17,12 @@ for (const scenario of ['A','B','C'] as const) {
   assert.deepEqual(result.blockingErrors,[])
   assert.equal(catalog.external.length,6)
   if (catalog.wavePlan.scenario === 'C') {
+    const cases = JSON.parse(pinnedTeacherText(root,'fixtures/C_scoring_examples.json','6bcd401903aedde828ba608e3f79acaad6a55eb5bbaace861f0431f98b6f0c8e')).cases
+    const example = z.object({input:z.object({groupIndex:z.number().int().min(0).max(3)}),expected:z.record(z.string(),z.unknown())})
+      .parse(cases.find((c:{fixtureId:string}) => c.fixtureId === 'C-FX-21'))
+    const assignment = teacherGroupSchedule(catalog.wavePlan.rules,example.input.groupIndex)
+    const {SELF,ASSIGNED,order:caseOrder} = assignment.learningCondition
+    assert.deepEqual({...assignment.formsByWave,SELF,ASSIGNED,caseOrder},example.expected)
     for (const group of catalog.wavePlan.waves) {
       assert.equal(new Set(group.map(w => w.requiredOnline[0])).size,4)
       for (const wave of group) {

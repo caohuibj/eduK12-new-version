@@ -9,7 +9,7 @@ import { createWave } from '../../modules/survey/waves.service'
 import { prepareWave, openWave } from '../../modules/survey/waves.publish'
 import { createLinkedResearchIdentity, hashResearchCredential } from '../../modules/survey/identity.service'
 import { generateToken } from '../../utils/jwt'
-import { catalog, draft, digest } from './publication-fixture'
+import { catalog, cohortCatalog, schedule, draft, digest } from './publication-fixture'
 
 const url = process.env.TEACHER_STUDY_TEST_DATABASE_URL
 describe.skipIf(!url)('teacher study publication through Survey HTTP and PostgreSQL',() => {
@@ -38,7 +38,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     app.use(teacherApiPath,teacherRequest)
     app.use(express.json({limit:'2mb'}))
     app.use('/api',csrfProtection)
-    app.use(teacherApiPath,teacherStudyRoutes(() => catalog))
+    app.use(teacherApiPath,teacherStudyRoutes(scenario => scenario === 'C' ? cohortCatalog : catalog))
     server = createServer(app)
     await new Promise<void>(resolve => server.listen(0,'127.0.0.1',resolve))
     origin = 'http://127.0.0.1:'+(server.address() as {port:number}).port+teacherApiPath
@@ -53,8 +53,8 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       'X-CSRF-Token':csrf,'Idempotency-Key':key,'X-Survey-Project-Id':projectId,...headers},body:JSON.stringify(body)})
     return {status:result.status,...await result.json()}
   }
-  async function activeTeacherStudy() {
-    const {studyId}=(await post('/studies',draft)).data
+  async function activeTeacherStudy(studyDraft = draft) {
+    const {studyId}=(await post('/studies',studyDraft)).data
     const path='/studies/'+studyId
     const hash=(await post(path+'/validate',{})).data.manifestHash
     await db.teacherProjectScope.update({where:{projectId},data:{canPublish:true}})
@@ -250,6 +250,61 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     expect(await db.teacherEnrollment.count({where:{studyId}})).toBe(0)
     expect(await db.teacherWithdrawalReceipt.count({where:{studyId}})).toBe(1)
     expect((await post(path+'/enroll',body,randomUUID(),headers)).error.code).toBe('WITHDRAWN')
+  })
+  it('allocates once in each frozen C cohort and retains counts after erasing a participant',async() => {
+    const cohorts = [schedule,{...schedule,cohortCode:'west'}]
+    const cDraft = {...draft,scenario:'C' as const}
+    const unconfigured = await post('/studies',cDraft)
+    expect(unconfigured.data.preflight.blockingErrors.map((e:{code:string}) => e.code)).toContain('COHORT_PLAN_REQUIRED')
+    await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:cohorts}})
+    const {path,studyId} = await activeTeacherStudy(cDraft)
+    const current = await db.teacherManifest.findUniqueOrThrow({where:{studyId}})
+    expect(current.publicationTerms).toMatchObject({wavePlan:{cohortPlan:cohorts}})
+    await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[{...schedule,cohortCode:'changed'}]}})
+    const people:Awaited<ReturnType<typeof issuedParticipant>>[]=[]
+    for (const cohortCode of [null,'east','east','east','east','west']) {
+      const actor=await issuedParticipant()
+      people.push(actor)
+      await db.teacherParticipantEligibility.create({data:{id:randomUUID(),projectId,participantId:actor.person.id,cohortCode,
+        evidenceRef:'synthetic-roster',synthetic:true,adultStatus:'ADULT',teachingStatus:'IN_SERVICE',
+        readsChinese:true,ordinaryK12:true,currentlyTeaching:true,taughtInLastYear:true,verifiedAt:new Date()}})
+    }
+    const body={consentAccepted:true,consentVersion:'1.0.0',eligibilityDeclarations:{adult:true,teachingStatus:'IN_SERVICE'}}
+    const enroll=(index:number,key=randomUUID()) => post(path+'/enroll',body,key,people[index].headers)
+    expect((await enroll(0)).error.code).toBe('COHORT_REQUIRED')
+    expect(await db.teacherEnrollment.count({where:{studyId}})).toBe(0)
+    const key=randomUUID()
+    const accepted=await Promise.all([enroll(1,key),enroll(2),enroll(3),enroll(4),enroll(5),enroll(1,key)])
+    expect(accepted.map(r=>r.status)).toEqual([201,201,201,201,201,201])
+    expect(accepted[0].data).toEqual(accepted[5].data)
+    expect(accepted[0].data).toEqual({enrollmentId:expect.any(String),adultEvidence:'VERIFIED',allowedWaves:['T0','T1','T2','T3']})
+    const id=accepted[0].data.enrollmentId
+    const counters=() => db.teacherAllocationCohort.findMany({where:{studyId},orderBy:{cohortCode:'asc'},select:{groupCounts:true}})
+    const totals=await counters()
+    expect(totals[0].groupCounts).toEqual([1,1,1,1])
+    expect([...totals[1].groupCounts].sort()).toEqual([0,0,0,1])
+    const allocations=await db.teacherFormAssignment.findMany({where:{studyId}})
+    expect(allocations).toHaveLength(5)
+    expect(new Set(allocations.map(a=>a.seedDigest)).size).toBe(5)
+    for (const a of allocations) {
+      const forms=['A','B','C','D']
+      const row=[...forms.slice(a.groupIndex),...forms.slice(0,a.groupIndex)]
+      expect(a.formsByWave).toEqual({T0:row[0],T1:row[1],T2:row[2],T3:row[3]})
+      expect(a.learningCondition).toEqual({order:['C-L02','C-L01'],SELF:'C-L02',ASSIGNED:'C-L01'})
+      expect(a.allocationVersion).toBe('1.0.0')
+    }
+    await expect(db.teacherFormAssignment.update({where:{enrollmentId:id},data:{groupIndex:0}})).rejects.toThrow()
+    await db.teacherParticipantEligibility.update({where:{participantId_projectId:{projectId,participantId:people[1].person.id}},data:{cohortCode:'west'}})
+    expect((await enroll(1)).data).toEqual(accepted[0].data)
+    expect(await db.teacherFormAssignment.findUnique({where:{enrollmentId:id}})).toMatchObject({cohortCode:'east'})
+    const withdraw='/enrollments/'+id+'/withdraw'
+    expect((await post(withdraw,{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),people[1].headers)).status).toBe(202)
+    expect(await counters()).toEqual(totals)
+    expect(await db.teacherFormAssignment.findUnique({where:{enrollmentId:id}})).toBeTruthy()
+    expect((await post(withdraw,{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),people[1].headers)).status).toBe(202)
+    expect(await db.teacherFormAssignment.findUnique({where:{enrollmentId:id}})).toBeNull()
+    expect((await enroll(1)).error.code).toBe('WITHDRAWN')
+    expect(await counters()).toEqual(totals)
   })
   it('rolls activation back when its project scope expires while waiting for approval',async() => {
     const created = await post('/studies',draft)

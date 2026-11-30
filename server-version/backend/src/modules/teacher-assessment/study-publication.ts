@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { canonicalHash, retainImmutableCanonicalValue } from '../assessment-runtime/canonical'
-import { teacherWavePlan, frozenWavePlan } from './wave-plan'
+import { teacherWavePlan, frozenWavePlan, cohortPlanSchema } from './wave-plan'
 import { compileFixedChoiceModule } from './bank.compiler'
 import { loadTeacherBank, pinnedTeacherText, type TeacherScenario } from './release.manifest'
 
@@ -32,6 +32,7 @@ const feedbackDigest = '9a9f057b05d6b069d30f3e314a0883b52639b62c1d7a4383657c2fbf
 // Produced by the server's project-governance adapter. Caller-supplied grants and runtime hashes are never draft fields.
 const authoritySchema = z.object({
   manifestId: z.uuid(), organizationId: text, audiencePolicyHash: sha, wavePlanRef: text,
+  cohortPlan: cohortPlanSchema.optional(),
   scaleReceipts: z.array(z.object({ binding: exactScale, bindingId: text, organizationId: text, effectivePolicyHash: sha }).strict()),
 }).strict()
 export type TeacherPublicationAuthority = z.infer<typeof authoritySchema>
@@ -61,6 +62,7 @@ export function previewStudyPublication(rawDraft: unknown, catalog: PublicationC
   if (draft.scenario !== catalog.scenario) throw new Error('Wrong publication catalog for study')
   const blockingErrors: Issue[] = []
   const issue = (code: string, path: string, message: string) => blockingErrors.push({ code, path, message })
+  if (draft.scenario === 'C' && !authority.cohortPlan) issue('COHORT_PLAN_REQUIRED','wavePlanRef','请核验培训队列和时间安排')
   const selected = new Set(draft.selectedModules)
   for (const id of catalog.required) if (!selected.has(id)) issue('REQUIRED_MODULE_MISSING', 'selectedModules', id)
   for (const id of selected) if (!catalog.bindings.some(b => b.moduleId === id)) issue('UNKNOWN_MODULE', 'selectedModules', id)
@@ -89,7 +91,7 @@ export function previewStudyPublication(rawDraft: unknown, catalog: PublicationC
   receipts.sort((a,b) => a.bindingId < b.bindingId ? -1 : a.bindingId > b.bindingId ? 1 : 0)
   const frozenManifestPreview = retainImmutableCanonicalValue({ manifestId: authority.manifestId, scenario: draft.scenario,
     bankId: catalog.bankId, bankHash: catalog.bankHash, sourceCommit: catalog.sourceCommit, contentVersion: catalog.versions.content,
-    teacherScoringVersion: catalog.versions.scoring, reportVersion: catalog.versions.report, moduleBindings, wavePlanRef: frozenWavePlan(authority.wavePlanRef,catalog.wavePlan).ref,
+    teacherScoringVersion: catalog.versions.scoring, reportVersion: catalog.versions.report, moduleBindings, wavePlanRef: frozenWavePlan(authority.wavePlanRef,catalog.wavePlan,authority.cohortPlan).ref,
     feedbackPolicy: catalog.feedbackPolicy, audiencePolicyHash: canonicalHash({ organizationId: authority.organizationId, policy: authority.audiencePolicyHash, specVersion:catalog.specVersion, purpose: draft.purpose, mode: draft.mode, consentVersion: draft.consentVersion, retentionDays: draft.retentionDays, timezone: draft.timezone, receipts }),
     optionalScaleBindingIds: receipts.map(r => r.bindingId) })
   return { blockingErrors, warnings: [] as Issue[], frozenManifestPreview, manifestHash: canonicalHash(frozenManifestPreview) }

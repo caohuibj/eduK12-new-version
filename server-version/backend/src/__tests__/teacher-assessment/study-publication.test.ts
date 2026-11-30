@@ -1,8 +1,26 @@
 import { describe, expect, it } from 'vitest'
 import { previewStudyPublication, studyCreateSchema } from '../../modules/teacher-assessment/study-publication'
-import { authority, catalog, digest, draft } from './publication-fixture'
+import { allocateTeacherGroup } from '../../modules/teacher-assessment/cohort-allocation'
+import { cohortPlanSchema } from '../../modules/teacher-assessment/wave-plan'
+import { authority, catalog, cohortCatalog, digest, draft, schedule } from './publication-fixture'
 
 describe('teacher study publication contract',() => {
+  it('binds C cohort dates to the approved manifest and rejects duplicate or reversed schedules',() => {
+    const preview = (cohortPlan?:typeof schedule[]) =>
+      previewStudyPublication({...draft,scenario:'C'},cohortCatalog,{...authority,cohortPlan})
+    expect(preview().blockingErrors.map(x => x.code)).toContain('COHORT_PLAN_REQUIRED')
+    expect(preview([schedule]).blockingErrors).toEqual([])
+    expect(preview([schedule]).manifestHash).not.toBe(preview([{...schedule,plannedEnd:'2030-01-03T00:00:00Z'}]).manifestHash)
+    for (const rows of [[schedule,schedule],[{...schedule,plannedEnd:'2029-12-01T00:00:00Z'}],[{...schedule,actualEnd:schedule.plannedEnd}]])
+      expect(cohortPlanSchema.safeParse(rows).success).toBe(false)
+  })
+  it('breaks ties among only the least populated groups with the first HMAC byte',() => {
+    const secret=Buffer.from(Array.from({length:32},(_,n) => n))
+    const draw=(counts:number[]) => allocateTeacherGroup(counts,secret,'6555ba15-6236-4f88-8eee-dca82c859e04')
+    expect(draw([0,0,0,0])).toEqual({groupIndex:2,seedDigest:'321391dc71eeb1cf7aec2b7400352eff1e02162900e25224dce5b02fbe223928'})
+    expect(draw([3,0,0,0]).groupIndex).toBe(3)
+    expect(draw([0,2,2,2]).groupIndex).toBe(0)
+  })
   it('rejects unknown authoring fields, duplicate modules and invalid IANA zones',() => {
     for (const change of [{score:0},{ownerId:'other'},{selectedModules:['same','same']},{timezone:'test/not-a-zone'},{retentionDays:366}])
       expect(studyCreateSchema.safeParse({...draft,...change}).success).toBe(false)

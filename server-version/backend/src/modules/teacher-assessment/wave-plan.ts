@@ -1,18 +1,28 @@
 import { z } from 'zod'
 import { canonicalHash } from '../assessment-runtime/canonical'
 
+export const cohortCode = z.string().trim().min(1).max(80)
+const instant = z.iso.datetime()
+const cohortSchedule = z.object({
+  cohortCode, plannedStart:instant, plannedEnd:instant, actualStart:instant.nullable(), actualEnd:instant.nullable(),
+}).strict().refine(s => Date.parse(s.plannedEnd) >= Date.parse(s.plannedStart) &&
+  (s.actualEnd === null || (s.actualStart !== null && Date.parse(s.actualEnd) >= Date.parse(s.actualStart))))
+export const cohortPlanSchema = z.array(cohortSchedule).min(1)
+  .refine(rows => new Set(rows.map(row => row.cohortCode)).size === rows.length)
+export type CohortPlan = z.infer<typeof cohortPlanSchema>
+
 const wave = z.enum(['T0','T1','T2','T3'])
 const form = z.enum(['A','B','C','D'])
 const lesson = z.enum(['C-L01','C-L02'])
 const window = z.object({ anchor:z.enum(['trainingStartedAt','trainingCompletedAt']),startHours:z.number().int(),endHours:z.number().int() })
 const treatment = z.object({ order:z.array(lesson).length(2),SELF:lesson,ASSIGNED:lesson })
-const policy = z.object({ windows:z.record(wave,window),latinSquare:z.array(z.array(form).length(4)).length(4),
+export const longitudinalPolicy = z.object({ windows:z.record(wave,window),latinSquare:z.array(z.array(form).length(4)).length(4),
   learningConditions:z.record(z.enum(['G0','G1','G2','G3']),treatment), storageTimezone:z.literal('UTC'), boundaryRule:z.string().min(1),
   allocation:z.string().min(1),primaryAttempt:z.string().min(1),comparisonDefault:z.literal('UNEQUATED_DESCRIPTIVE_ONLY') })
 const activities = {T0:['C-RESOURCES'],T1:['C-REVISION'],T2:['C-RESOURCES'],T3:['C-RESOURCES']}
 export function teacherWavePlan(scenario:'A'|'B'|'C', required:string[], longitudinal?:unknown) {
   if (scenario !== 'C') return {scenario, waves:{CORE:[...required]}} as const
-  const rules = policy.parse(longitudinal)
+  const rules = longitudinalPolicy.parse(longitudinal)
   const waves = rules.latinSquare.map((row,g) => {
     if (new Set(row).size !== 4 || new Set(rules.latinSquare.map(r => r[g])).size !== 4) throw new Error('Invalid frozen form rotation')
     return wave.options.map((name,i) => ({wave:name,requiredOnline:['C-FORM-'+row[i],...activities[name]],
@@ -20,7 +30,7 @@ export function teacherWavePlan(scenario:'A'|'B'|'C', required:string[], longitu
   })
   return {scenario,waves, rules, formsDeliveredPerWave:1} as const
 }
-export function frozenWavePlan(scopeRef:string,rules:ReturnType<typeof teacherWavePlan>) {
-  const payload = {scopeRef,rules}
+export function frozenWavePlan(scopeRef:string,rules:ReturnType<typeof teacherWavePlan>,cohortPlan?:CohortPlan) {
+  const payload = {scopeRef,rules,...(rules.scenario === 'C' && cohortPlan ? {cohortPlan} : {})}
   return {ref:'sha256:'+canonicalHash(payload),payload}
 }

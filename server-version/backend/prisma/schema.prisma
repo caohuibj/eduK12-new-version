@@ -3125,6 +3125,7 @@ model TeacherProjectScope {
   canPublish        Boolean @default(false) @map("can_publish")
   audiencePolicyHash String @map("audience_policy_hash")
   wavePlanRef       String @map("wave_plan_ref")
+  cohortPlan        Json? @map("cohort_plan")
   authorityRef      String @map("authority_ref")
   revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(6)
   validUntil        DateTime? @map("valid_until") @db.Timestamptz(6)
@@ -3157,6 +3158,8 @@ model TeacherStudy {
   scope             TeacherProjectScope @relation(fields: [projectId, organizationId], references: [projectId, organizationId], onDelete: Restrict, onUpdate: Restrict)
   owner             User @relation(fields: [ownerId], references: [id], onDelete: Restrict)
   manifest          TeacherManifest?
+  allocationKeyCipher String? @map("allocation_key_cipher")
+  cohorts           TeacherAllocationCohort[]
   approvals         TeacherStudyApproval[]
   withdrawalReceipts TeacherWithdrawalReceipt[]
   commands          TeacherStudyCommand[]
@@ -3180,6 +3183,7 @@ model TeacherParticipantEligibility {
   currentlyTeaching  Boolean @map("currently_teaching")
   taughtInLastYear   Boolean @map("taught_in_last_year")
   teachingMonths     Int? @map("teaching_months")
+  cohortCode         String? @map("cohort_code")
   verifiedAt         DateTime @map("verified_at") @db.Timestamptz(6)
   validUntil         DateTime? @map("valid_until") @db.Timestamptz(6)
   revokedAt          DateTime? @map("revoked_at") @db.Timestamptz(6)
@@ -3208,8 +3212,36 @@ model TeacherEnrollment {
   updatedAt            DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
   study                TeacherStudy @relation(fields:[studyId,projectId],references:[id,projectId],onDelete:Restrict,onUpdate:Restrict)
   identity             SurveyParticipant @relation(fields:[existingIdentityRef,projectId],references:[id,projectId],onDelete:Restrict,onUpdate:Restrict)
+  assignment           TeacherFormAssignment?
+  @@unique([id,studyId])
   @@unique([studyId,existingIdentityRef])
   @@map("teacher_enrollments")
+}
+
+model TeacherAllocationCohort {
+  studyId     String @map("study_id") @db.Uuid
+  cohortCode  String @map("cohort_code")
+  groupCounts Int[] @default([0, 0, 0, 0]) @map("group_counts")
+  study       TeacherStudy @relation(fields:[studyId],references:[id],onDelete:Restrict,onUpdate:Restrict)
+  assignments TeacherFormAssignment[]
+  @@id([studyId,cohortCode])
+  @@map("teacher_allocation_cohorts")
+}
+
+model TeacherFormAssignment {
+  enrollmentId      String @id @map("enrollment_id") @db.Uuid
+  studyId           String @map("study_id") @db.Uuid
+  cohortCode        String @map("cohort_code")
+  allocationVersion String @map("allocation_version")
+  groupIndex        Int @map("group_index")
+  formsByWave       Json @map("forms_by_wave")
+  learningCondition Json @map("learning_condition")
+  seedDigest        String @map("seed_digest")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  enrollment        TeacherEnrollment @relation(fields:[enrollmentId,studyId],references:[id,studyId],onDelete:Cascade,onUpdate:Restrict)
+  cohort            TeacherAllocationCohort @relation(fields:[studyId,cohortCode],references:[studyId,cohortCode],onDelete:Restrict,onUpdate:Restrict)
+  @@unique([enrollmentId,studyId])
+  @@map("teacher_form_assignments")
 }
 
 // A wrapped project HMAC key with study-specific subject digests keeps withdrawal checks stable across Survey credential resets.
