@@ -4,7 +4,9 @@ import type { ReasoningItemView, ReasoningObservation } from './types'
 
 export type ReasoningAction = { type: 'start' } | { type: 'refresh' } | {
   type: 'commit'
-  command: { type: 'observe'; observation: ReasoningObservation; demonstratedUnderstanding?: boolean } | { type: 'withdraw' }
+  command: { type: 'observe'; observation: ReasoningObservation; demonstratedUnderstanding?: boolean }
+    | { type: 'withdraw' }
+    | { type: 'audio-start' | 'audio-end'; itemId: string }
 }
 type ReasoningView = {
   kind: 'cognitiveAbilityReasoning'
@@ -70,7 +72,9 @@ export function ReasoningControlledTask({ initialRevision, advance, onLocked }: 
     {view?.item && <>
       <p>{view.phase === 'practice' ? '练习' : '正式作答'} {view.position + 1} / {view.count}</p>
       <ReasoningItemStage item={view.item} assessorMode={view.assessorMode} practice={view.phase === 'practice'}
-        resolveAsset={assetId => view.assets[assetId]} onObserve={(observation, demonstratedUnderstanding) =>
+        resolveAsset={assetId => view.assets[assetId]}
+        onAudioEvent={(type, itemId) => request({ type: 'commit', command: { type, itemId } })}
+        onObserve={(observation, demonstratedUnderstanding) =>
           request({ type: 'commit', command: {
             type: 'observe', observation, ...(demonstratedUnderstanding !== undefined && { demonstratedUnderstanding }),
           } })} />
