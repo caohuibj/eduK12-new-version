@@ -47,6 +47,22 @@ export interface CognitiveResearchCaptureDeclaration {
 }
 
 const SCORING_DECLARATIONS: Record<string, CognitiveScoringContractDeclaration> = {
+  stu_gifted_dynamic: {
+    testType: 'stu_gifted_dynamic', clientObservedFacts: ['确认选项、跳过、逐级提示、每次无提示或有提示的尝试'],
+    runtimeReconstructableFacts: ['冻卷、规则域和阶段、已提交首访的哈希及精确回访条件'], serverDerivedFacts: ['阶段正确率、有效分母、阶段差与提示统计'],
+  },
+  stu_math_structure: {
+    testType: 'stu_math_structure', clientObservedFacts: ['有序作品、跳过与中断'],
+    runtimeReconstructableFacts: ['冻卷题号和四项评分规则'], serverDerivedFacts: ['有效作品、独立人工判点及复核状态'],
+  },
+  stu_science_evidence: {
+    testType: 'stu_science_evidence', clientObservedFacts: ['确认选项、跳过、失焦'],
+    runtimeReconstructableFacts: ['年段、卷型、双域交错题单'], serverDerivedFacts: ['控制变量与证据结论分域指标'],
+  },
+  stu_creative_problem: {
+    testType: 'stu_creative_problem', clientObservedFacts: ['分题作品、顺序及中断'],
+    runtimeReconstructableFacts: ['冻卷及两域作答模式'], serverDerivedFacts: ['有效作品、独立人工评分与待裁决状态'],
+  },
   stu_matrix_hc: {
     testType: 'stu_matrix_hc', clientObservedFacts: ['确认的选项、跳过及失焦'],
     runtimeReconstructableFacts: ['冻结题本、同案前次计划、正式题序和设计复杂度'],
@@ -626,6 +642,22 @@ const COMMON_CURRENT_CAPTURE = [
 ]
 
 const RESEARCH_CAPTURE_DECLARATIONS: Record<string, CognitiveResearchCaptureDeclaration> = {
+  stu_gifted_dynamic: {
+    testType: 'stu_gifted_dynamic', currentlyAvailableFacts: ['确认选项、跳过、逐级提示、每次无提示或有提示的尝试', '冻卷、规则域和阶段、已提交首访的哈希及精确回访条件'],
+    futureCaptureFacts: ['经批准的输入方式（input modality）与适龄性证据'],
+  },
+  stu_math_structure: {
+    testType: 'stu_math_structure', currentlyAvailableFacts: ['有序作品、跳过与中断', '冻卷题号和四项评分规则'],
+    futureCaptureFacts: ['经批准的输入方式（input modality）与适龄性证据'],
+  },
+  stu_science_evidence: {
+    testType: 'stu_science_evidence', currentlyAvailableFacts: ['确认选项、跳过、失焦', '年段、卷型、双域交错题单'],
+    futureCaptureFacts: ['经批准的输入方式（input modality）与适龄性证据'],
+  },
+  stu_creative_problem: {
+    testType: 'stu_creative_problem', currentlyAvailableFacts: ['分题作品、顺序及中断', '冻卷及两域作答模式'],
+    futureCaptureFacts: ['经批准的输入方式（input modality）与适龄性证据'],
+  },
   stu_matrix_hc: {
     testType: 'stu_matrix_hc', currentlyAvailableFacts: ['冻结题本、正式题选项与遗漏原因、任务时限'],
     futureCaptureFacts: ['经独立批准的实际输入方式（input modality）与设备可区分性'],

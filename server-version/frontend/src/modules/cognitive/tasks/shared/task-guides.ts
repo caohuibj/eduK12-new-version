@@ -3,6 +3,10 @@ export type TaskGuide = { steps: [string, string, string]; result: string }
 const guide = (see: string, decide: string, act: string, result: string): TaskGuide => ({ steps: [see, decide, act], result })
 
 export const cognitiveTaskGuides: Record<string, TaskGuide> = {
+  stu_gifted_dynamic: guide('先尝试推断', '观看讲解和引导', '分别完成单步、双步和按时回访', '各阶段分别记录有效分母。'),
+  stu_math_structure: guide('理解反例与证明', '写出结论和推理过程', '确认提交作品', '由指定评分员依四个评分点独立复核。'),
+  stu_science_evidence: guide('核对两组条件', '只根据本次数据判断', '选择并确认选项', '分别记录控制变量和证据判断。'),
+  stu_creative_problem: guide('分别生成、修订和设计', '逐条表达想法', '确认提交作品', '作品依冻结规则独立双评。'),
   stu_matrix_hc: guide('观察矩阵的横行和竖列', '比较形状、数量、位置与标记', '选择并确认问号位置的图形', '先完成独立练习，再开始正式作答。'),
   stu_logic_hc: guide('读完本题的所有条件', '逐条核对角色从左到右的排列', '选择并确认完整排列', '可在草稿区调整角色的位置。'),
   stu_rotation_hc: guide('看指定旋转轴和方向', '想象立方体组旋转后的形状', '比较固定方向的选项并确认', '开始前可观看 X、Y、Z 三轴示范。'),

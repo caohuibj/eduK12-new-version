@@ -1,3 +1,10 @@
+import { advanceDynamicCheckpoint } from '../student-development/specialty/dynamic-checkpoint'
+import { bindSchoolDynamic } from '../student-development/specialty/dynamic-school-binding'
+import { assertSpecialtySlot, specialtyConfigSchema, specialtyTaskFromIdentity } from '../student-development/specialty/identity'
+import { boundSpecialtyBank } from '../student-development/specialty/materials'
+import { advanceScienceCheckpoint } from '../student-development/specialty/science-checkpoint'
+import { advanceWorkCheckpoint } from '../student-development/specialty/work-checkpoint'
+import { assertSchoolWorkProctor } from '../student-development/school-case'
 import { advanceReasoningCheckpoint } from '../student-development/reasoning/checkpoint'
 import { assertReasoningConfig, boundReasoningMaterials } from '../student-development/reasoning/binding'
 import { reasoningConfigSchema, reasoningTaskFromIdentity } from '../student-development/reasoning/identity'
@@ -267,7 +274,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
     res.setHeader('Cache-Control', 'private, no-store')
     try {
       const ctx = await adapter.authorizeAttempt(req, res)
-      if (req.user?.accountDomain !== 'SCHOOL' || req.user.role !== 'STUDENT'
+      if (req.user?.accountDomain !== 'SCHOOL'
         || ctx.attempt.userId !== req.user.userId || !ctx.verifyAuthorityInTx || !ctx.educationRun) {
         return instrumentError(res, 'STALE_ATTEMPT', '此试测仅适用于本人的学校任务分配', 403)
       }
@@ -281,9 +288,14 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       const { engineVersion, scoringVersion, configVersion } = slot.sessionSnapshot
       const learningTask = learningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
       const reasoningTask = reasoningTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
+      const specialtyTask = specialtyTaskFromIdentity(slot.testType, engineVersion, scoringVersion)
+      const proctorWork = specialtyTask === 'G05' || specialtyTask === 'G07'
+      if (req.user.role !== (proctorWork ? 'TEACHER' : 'STUDENT')) {
+        return instrumentError(res, 'STALE_ATTEMPT', '当前账号不是此环节的指定作答角色', 403)
+      }
       const seeds = ctx.attempt.unitSeedsEncrypted ? decodeCompositeUnitSeeds(ctx.attempt.unitSeedsEncrypted) : null
       const seed = seeds?.seeds[slot.slotKey]
-      if ((!learningTask && !reasoningTask) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch
+      if ((!learningTask && !reasoningTask && !specialtyTask) || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch
         || (slot.profile !== 'standard' && slot.profile !== 'research')) throw new LearningProtocolError('REFERENCE_MISMATCH')
       const now = new Date()
       const expiresAt = ctx.checkpointExpiresAt?.(now) ?? new Date(ctx.attempt.startedAt.getTime() + 86_400_000)
@@ -297,6 +309,25 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
           const materials = boundLearningMaterials()
           const plan = boundLearningPlan(learningTask, config, seed, materials)
           return advanceLearningCheckpoint(tx, { binding, plan, materials, action, expectedRevision, now })
+        }
+        if (specialtyTask) {
+          const config = specialtyConfigSchema.parse(slot.sessionSnapshot.config)
+          assertSpecialtySlot(config, { task: specialtyTask, configVersion, profile: slot.profile })
+          const { organizationId, userId, subjectUserId } = ctx.attempt
+          if (!organizationId || !userId || !subjectUserId) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+          const schoolCase = { attemptId: ctx.attempt.id, ...ctx.educationRun!, actorId: userId, organizationId }
+          const bank = boundSpecialtyBank()
+          const common = { binding, seed, bank, action, expectedRevision, now }
+          if (config.task === 'G04') {
+            const linked = await bindSchoolDynamic(tx, schoolCase, config, bank)
+            return advanceDynamicCheckpoint(tx, { ...common, ...linked, config })
+          }
+          if (config.task === 'G06') {
+            if (userId !== subjectUserId) throw new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
+            return advanceScienceCheckpoint(tx, { ...common, config })
+          }
+          await assertSchoolWorkProctor(tx, schoolCase, subjectUserId)
+          return advanceWorkCheckpoint(tx, { ...common, config, confirmedSchoolProctor: true })
         }
         const { organizationId, userId } = ctx.attempt
         if (!reasoningTask || !organizationId || !userId || userId !== ctx.attempt.subjectUserId)

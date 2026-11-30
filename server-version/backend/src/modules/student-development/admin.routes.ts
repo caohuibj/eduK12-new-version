@@ -1,3 +1,5 @@
+import { specialtyIdentities, specialtyConfigVersion, specialtyReportVersion, specialtyVersion, type SpecialtyTask } from './specialty/identity'
+import { plannedSpecialtyConfig } from './specialty/slot'
 import { reasoningConfig } from './reasoning/binding'
 import { reasoningConfigVersion, reasoningIdentities, reasoningReportVersion, reasoningVersion, type ReasoningPhase } from './reasoning/identity'
 import { frozenReasoningVisits } from './reasoning/schedule'
@@ -37,7 +39,8 @@ studentDevelopmentAdminRouter.get('/preview', (req, res, next) => {
       ...(visits ? { visits } : {}),
       selection: selection.data, maturity: plan.maturity, purpose: plan.purpose,
       blockers: plan.blocked ?? ['PILOT_ONLY'],
-      slots: slots.map(({ slotKey, logicalTool, family, phase, requiredForReport }) => {
+      slots: slots.map(slot => {
+        const { slotKey, logicalTool, family, phase, requiredForReport } = slot
         const base = { slotKey, logicalTool, family, phase, requiredForReport }
         if (family === 'SCALE') {
           const { identity, releaseState, content } = studentDevelopmentScaleDraft(logicalTool, selection.data)
@@ -46,6 +49,17 @@ studentDevelopmentAdminRouter.get('/preview', (req, res, next) => {
         if (family === 'FORM_SECTION') {
           const { identity, releaseState, fields } = studentDevelopmentFormDraft(logicalTool, selection.data)
           return { ...base, material: { identity, releaseState, itemCount: fields.length } }
+        }
+        if (family === 'COGNITIVE' && Object.prototype.hasOwnProperty.call(specialtyIdentities, logicalTool)) {
+          const { testType } = specialtyIdentities[logicalTool as SpecialtyTask]
+          const versions = { engineVersion: specialtyVersion, scoringVersion: specialtyVersion, reportVersion: specialtyReportVersion }
+          return { ...base, material: {
+            identity: { testType, ...versions }, releaseState: 'DRAFT_PILOT',
+            configurations: (['A', 'B'] as const).flatMap(form => {
+              const config = plannedSpecialtyConfig(slot, selection.data.band, form)
+              return config ? [{ form, configVersion: specialtyConfigVersion(config), digest: canonicalHash(config) }] : []
+            }),
+          } }
         }
         if (family === 'COGNITIVE' && Object.prototype.hasOwnProperty.call(reasoningIdentities, logicalTool)) {
           const { testType } = reasoningIdentities[logicalTool as keyof typeof reasoningIdentities]

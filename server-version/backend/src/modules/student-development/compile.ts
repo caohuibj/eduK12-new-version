@@ -1,3 +1,5 @@
+import { specialtyConfigSchema, specialtyConfigVersion, specialtyReportVersion, specialtyTaskFromIdentity } from './specialty/identity'
+import { plannedSpecialtyConfig } from './specialty/slot'
 import { frozenReasoningVisits } from './reasoning/schedule'
 import { PRIVATE_STUDENT_BANK_SHA256 } from './private-bank'
 import { reasoningConfigSchema, reasoningConfigVersion, reasoningReportVersion, reasoningTaskFromIdentity } from './reasoning/identity'
@@ -35,7 +37,7 @@ const digest = /^[a-f0-9]{64}$/
 const exactIdentity = (expected: ContentIdentity | ReportIdentity, actual: ContentIdentity | ReportIdentity) =>
   digest.test(expected.digest) && canonicalHash(expected) === canonicalHash(actual)
 
-function slotMatches(identity: ContentIdentity, declaration: StudentDevelopmentSlot, slot: CompositePublicationSlotV1, band: string, form: 'fixed' | 'A' | 'B') {
+function slotMatches(identity: ContentIdentity, declaration: StudentDevelopmentSlot, slot: CompositePublicationSlotV1, band: StudentDevelopmentSelection['band'], form: 'fixed' | 'A' | 'B') {
   switch (identity.family) {
     case 'COGNITIVE': {
       if (slot.unitType !== identity.family || slot.testType !== identity.testType
@@ -44,6 +46,14 @@ function slotMatches(identity: ContentIdentity, declaration: StudentDevelopmentS
         || slot.sessionSnapshot.scoringVersion !== identity.scoringVersion
         || slot.sessionSnapshot.configVersion !== identity.configVersion
         || slot.profile !== declaration.mode || slot.profile !== identity.profile) return false
+      const specialty = specialtyTaskFromIdentity(identity.testType, identity.engineVersion, identity.scoringVersion)
+      const expectedSpecialty = form !== 'fixed' ? plannedSpecialtyConfig(declaration, band, form) : undefined
+      if (specialty || expectedSpecialty) {
+        const config = specialtyConfigSchema.safeParse(slot.sessionSnapshot.config)
+        return Boolean(config.success && expectedSpecialty && specialty === declaration.logicalTool
+          && canonicalHash(config.data) === canonicalHash(expectedSpecialty)
+          && identity.reportVersion === specialtyReportVersion && identity.configVersion === specialtyConfigVersion(config.data))
+      }
       const reasoningTask = reasoningTaskFromIdentity(identity.testType, identity.engineVersion, identity.scoringVersion)
       const frozenReasoningExpected = ['G01', 'G02', 'G03'].includes(declaration.logicalTool)
       if (!reasoningTask && !frozenReasoningExpected) return true

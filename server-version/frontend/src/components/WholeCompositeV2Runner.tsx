@@ -15,6 +15,7 @@ import { formOptionVideoPresentations, scaleItemVideoPresentation } from '../mod
 import type { PublicMaterial } from '../modules/assessment-media/material'
 import { learningTaskForUnit } from '../modules/cognitive/tasks/shared/learning-slot'
 import { reasoningTaskForUnit } from '../modules/cognitive/tasks/shared/reasoning-types'
+import { specialtyTaskForUnit } from '../modules/cognitive/tasks/shared/specialty-types'
 import { createWholeCognitiveSessionApi } from '../modules/composite/whole-cognitive-adapter'
 import { createWholeSituationalRunnerClient } from '../modules/composite/whole-situational-adapter'
 import type { CognitiveSessionApi } from '../modules/cognitive/api'
@@ -41,6 +42,9 @@ import {
 } from '../modules/scale/item-timing'
 import { TrainingTimingBoundary } from '../modules/scale/TrainingTimingBoundary'
 
+const LazySpecialtyPilotTask = deferredPage(async () => ({
+  default: (await import('../modules/cognitive/tasks/shared/SpecialtyPilotTask')).SpecialtyPilotTask,
+}))
 const LazyReasoningPilotTask = deferredPage(async () => ({
   default: (await import('../modules/cognitive/tasks/shared/ReasoningPilotTask')).ReasoningPilotTask,
 }))
@@ -995,7 +999,7 @@ export function WholeCompositeV2Runner({
             }
             continue
           }
-          if (learningTaskForUnit(unit) || reasoningTaskForUnit(unit)) continue
+          if (learningTaskForUnit(unit) || reasoningTaskForUnit(unit) || specialtyTaskForUnit(unit)) continue
           unitsPayload[unit.slotKey] = {
             unitType: 'COGNITIVE',
             definitionHash: unit.definitionHash,
@@ -1094,11 +1098,12 @@ export function WholeCompositeV2Runner({
   }, [client])
 
   const current = steps[index]
+  const specialtyTask = current?.kind === 'COGNITIVE_UNIT' ? specialtyTaskForUnit(current.unit) : undefined
   const reasoningTask = current?.kind === 'COGNITIVE_UNIT' ? reasoningTaskForUnit(current.unit) : undefined
   const learningTask = current?.kind === 'COGNITIVE_UNIT' ? learningTaskForUnit(current.unit) : undefined
 
   const activeCognitiveApi = useMemo<CognitiveSessionApi | null>(() => {
-    if (!meta || current?.kind !== 'COGNITIVE_UNIT' || learningTaskForUnit(current.unit) || reasoningTaskForUnit(current.unit)) return null
+    if (!meta || current?.kind !== 'COGNITIVE_UNIT' || learningTaskForUnit(current.unit) || reasoningTaskForUnit(current.unit) || specialtyTaskForUnit(current.unit)) return null
     const seed = meta.unitSeeds?.[current.slotKey]
     if (!seed) return null
     return createWholeCognitiveSessionApi({
@@ -1465,7 +1470,7 @@ export function WholeCompositeV2Runner({
                 )}
               </div>
             </div>
-          ) : (learningTask || reasoningTask) && client.advanceLearningStep ? (
+          ) : (learningTask || reasoningTask || specialtyTask) && client.advanceLearningStep ? (
             (() => {
               const props = {
                 initialRevision: revision,
@@ -1482,6 +1487,7 @@ export function WholeCompositeV2Runner({
                   advanceAfterUnitComplete()
                 },
               }
+              if (specialtyTask) return <LazySpecialtyPilotTask key={current.slotKey} task={specialtyTask} {...props} />
               return reasoningTask
                 ? <LazyReasoningPilotTask key={current.slotKey} task={reasoningTask} {...props} />
                 : <LazyLearningExperimentTask key={current.slotKey} task={learningTask!} {...props} />

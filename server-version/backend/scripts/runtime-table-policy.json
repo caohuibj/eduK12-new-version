@@ -264,6 +264,8 @@
     "scale_library_media": "RUNTIME_RW",
     "survey_tool_templates": "RUNTIME_RW",
     "survey_tool_selections": "RUNTIME_RW",
+    "student_development_work_ratings": "RUNTIME_RW",
+    "student_development_work_reviews": "RUNTIME_RW",
     "survey_participant_codes": "RUNTIME_RW",
     "survey_standard_versions": "RUNTIME_RW",
     "survey_standard_releases": "RUNTIME_RW",
