@@ -1,3 +1,6 @@
+import { learningConfig } from './learning/binding'
+import { learningConfigVersion, learningIdentities, learningReportVersion, learningVersion } from './learning/identity'
+import { canonicalHash } from '../assessment-runtime/canonical'
 import { studentDevelopmentFormDraft } from './form-materials'
 import { studentDevelopmentScaleDraft } from './scale-materials'
 import { Router } from 'express'
@@ -38,6 +41,18 @@ studentDevelopmentAdminRouter.get('/preview', (req, res, next) => {
         if (family === 'FORM_SECTION') {
           const { identity, releaseState, fields } = studentDevelopmentFormDraft(logicalTool, selection.data)
           return { ...base, material: { identity, releaseState, itemCount: fields.length } }
+        }
+        if (family === 'COGNITIVE' && Object.prototype.hasOwnProperty.call(learningIdentities, logicalTool)) {
+          const task = logicalTool as keyof typeof learningIdentities
+          const { testType } = learningIdentities[task]
+          const versions = { engineVersion: learningVersion, scoringVersion: learningVersion, reportVersion: learningReportVersion }
+          return { ...base, material: {
+            identity: { testType, ...versions }, releaseState: 'DRAFT_PILOT',
+            configurations: (['A', 'B'] as const).map(form => {
+              const config = learningConfig(task, selection.data.band, form)
+              return { form, configVersion: learningConfigVersion(config.band, form), digest: canonicalHash(config) }
+            }),
+          } }
         }
         return base
       }),

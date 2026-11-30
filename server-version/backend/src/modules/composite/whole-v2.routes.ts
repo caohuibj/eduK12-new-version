@@ -1,3 +1,7 @@
+import { advanceLearningCheckpoint } from '../student-development/learning/checkpoint'
+import { learningConfigSchema, learningConfigVersion, learningTaskFromIdentity } from '../student-development/learning/identity'
+import { boundLearningMaterials, boundLearningPlan } from '../student-development/learning/binding'
+import { LearningProtocolError } from '../student-development/learning/materials'
 import type { Request, Response, Router, RequestHandler } from 'express'
 import { Prisma } from '@prisma/client'
 import { traceAssessmentPhase, tracePrismaInteractiveTransaction, assessmentTimelineSpan, withQueryRawLabel } from '../../services/runtimeObservability'
@@ -88,6 +92,7 @@ export interface AuthorizedWholeV2Attempt {
 }
 
 export interface WholeV2RouteAdapter {
+  schoolLearningSteps?: boolean
   /** Entry-specific auth middleware(s) (e.g. authenticateSchool, authenticateTeacher, etc.). */
   middleware: RequestHandler[]
   /** Optional extra middleware(s) applied specifically to POST /v2/whole/submit (e.g. submit priority). */
@@ -107,6 +112,15 @@ function respondError(res: Response, err: unknown, fallbackMessage: string) {
   }
   if (err instanceof z.ZodError) {
     return error(res, err.issues[0]?.message || '请求参数格式无效', -1, 400)
+  }
+  if (err instanceof LearningProtocolError) {
+    const messages = {
+      PROTOCOL_DEVIATION: '当前任务步骤或选项不可用',
+      RESTART_REQUIRED: '任务中断，须锁定已完成的记录',
+      MATERIAL_UNAVAILABLE: '私有试测题库不可用',
+      REFERENCE_MISMATCH: '试测版本、题库或冻结配置不匹配',
+    }
+    return instrumentError(res, err.code, messages[err.code], 409)
   }
   if (err instanceof CompositeCheckpointError) {
     return instrumentError(res, err.code, err.message, err.statusCode)
@@ -211,9 +225,79 @@ export async function startCompositeWholeV2Attempt(
 
 /** Mounts the unified Phase 2 V2 whole-submit, checkpoint, and slot-media routes
  * onto any entry router (Training authenticated/public, School, Teacher). */
+function controlledLearningSlots(ctx: AuthorizedWholeV2Attempt): ReadonlySet<string> {
+  return new Set(ctx.plan.slots.filter(slot => slot.unitType === 'COGNITIVE' && learningTaskFromIdentity(
+    slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion,
+  )).map(slot => slot.slotKey))
+}
+
+function projectCheckpoint(ctx: AuthorizedWholeV2Attempt, snapshot: Awaited<ReturnType<typeof readCompositeCheckpoint>>) {
+  const ownedSlots = controlledLearningSlots(ctx)
+  if (!snapshot.envelope || !ownedSlots.size) return snapshot
+  return { ...snapshot, envelope: {
+    ...snapshot.envelope,
+    drafts: Object.fromEntries(Object.entries(snapshot.envelope.drafts).filter(([key]) => !ownedSlots.has(key))),
+    lockedUnits: Object.fromEntries(Object.entries(snapshot.envelope.lockedUnits).map(([key, unit]) =>
+      [key, ownedSlots.has(key) && unit.unitType === 'COGNITIVE' ? { ...unit, trials: [] } : unit])),
+  } }
+}
+
+const learningStepSchema = z.object({
+  attemptEpoch: z.number().int().positive(),
+  expectedRevision: z.number().int().nonnegative(),
+  action: z.discriminatedUnion('type', [
+    z.object({ type: z.literal('start') }).strict(),
+    z.object({ type: z.literal('present') }).strict(),
+    z.object({ type: z.literal('commit'), command: z.record(z.string(), z.unknown()) }).strict(),
+    z.object({ type: z.literal('refresh') }).strict(),
+  ]),
+}).strict()
+
 export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2RouteAdapter): void {
   const base = `${adapter.prefix ?? ''}/:attemptId`
   const mw = adapter.middleware
+
+  if (adapter.schoolLearningSteps) router.post(`${base}/v2/learning/:slotKey`, ...mw, async (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'private, no-store')
+    try {
+      const ctx = await adapter.authorizeAttempt(req, res)
+      if (req.user?.accountDomain !== 'SCHOOL' || req.user.role !== 'STUDENT'
+        || ctx.attempt.userId !== req.user.userId || !ctx.verifyAuthorityInTx || !ctx.educationRun) {
+        return instrumentError(res, 'STALE_ATTEMPT', '此试测仅适用于本人的学校任务分配', 403)
+      }
+      const { attemptEpoch, expectedRevision, action } = learningStepSchema.parse(req.body)
+      if (attemptEpoch !== ctx.attempt.attemptEpoch || ctx.attempt.status !== 'IN_PROGRESS') {
+        return instrumentError(res, 'STALE_ATTEMPT', '作答已结束或版本已变更', 409)
+      }
+      const allowedSlotKeys = ctx.activeSlotKeys ?? new Set(ctx.plan.slots.map(slot => slot.slotKey))
+      const slot = ctx.plan.slots.find(slot => slot.slotKey === req.params.slotKey && allowedSlotKeys.has(slot.slotKey))
+      if (slot?.unitType !== 'COGNITIVE') throw new LearningProtocolError('REFERENCE_MISMATCH')
+      const task = learningTaskFromIdentity(slot.testType, slot.sessionSnapshot.engineVersion, slot.sessionSnapshot.scoringVersion)
+      const seeds = ctx.attempt.unitSeedsEncrypted ? decodeCompositeUnitSeeds(ctx.attempt.unitSeedsEncrypted) : null
+      const seed = seeds?.seeds[slot.slotKey]
+      if (!task || !seed || seeds?.attemptId !== ctx.attempt.id || seeds.attemptEpoch !== attemptEpoch) {
+        throw new LearningProtocolError('REFERENCE_MISMATCH')
+      }
+      const config = learningConfigSchema.parse(slot.sessionSnapshot.config)
+      if (slot.sessionSnapshot.configVersion !== learningConfigVersion(config.band, config.form)
+        || (slot.profile !== 'standard' && slot.profile !== 'research')) throw new LearningProtocolError('REFERENCE_MISMATCH')
+      const material = boundLearningMaterials()
+      const plan = boundLearningPlan(task, config, seed, material)
+      const now = new Date()
+      const expiresAt = ctx.checkpointExpiresAt?.(now) ?? new Date(ctx.attempt.startedAt.getTime() + 86_400_000)
+      const result = await prisma.$transaction(async tx => {
+        await ctx.verifyAuthorityInTx!(tx)
+        return advanceLearningCheckpoint(tx, {
+          binding: { attemptId: ctx.attempt.id, attemptEpoch, publicationHash: ctx.plan.publicationHash,
+            allowedSlotKeys, slotKey: slot.slotKey, itemId: slot.itemId, expiresAt },
+          plan, materials: material, action, expectedRevision, now,
+        })
+      })
+      return success(res, result)
+    } catch (err) {
+      return respondError(res, err, '学校试测步骤暂不可用')
+    }
+  })
 
   router.get(`${base}/v2/whole`, ...mw, async (req: Request, res: Response) => {
     try {
@@ -294,7 +378,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
         timingEnabled: ctx.timingEnabled === true,
         ...(ctx.persistencePolicy ? { persistencePolicy: ctx.persistencePolicy } : {}),
         unitSeeds,
-        checkpoint,
+        checkpoint: projectCheckpoint(ctx, checkpoint),
         ...(existingReceipt ? { existingReceipt } : {}),
       })
     } catch (err) {
@@ -326,7 +410,7 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
         attemptEpoch: ctx.attempt.attemptEpoch,
         publicationHash: ctx.plan.publicationHash,
       })
-      return success(res, snapshot)
+      return success(res, projectCheckpoint(ctx, snapshot))
     } catch (err) {
       return respondError(res, err, '读取草稿失败')
     }
@@ -340,6 +424,11 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
         return instrumentError(res, 'STALE_ATTEMPT', '作答版本已变更', 409)
       }
       const allowedSlotKeys = ctx.activeSlotKeys ?? new Set(ctx.plan.slots.map(s => s.slotKey))
+      const serverOwnedSlots = controlledLearningSlots(ctx)
+      if (Object.keys(parsed.drafts).some(key => serverOwnedSlots.has(key))
+        || (parsed.lockUnit && serverOwnedSlots.has(parsed.lockUnit.slotKey))) {
+        return instrumentError(res, 'DEFINITION_MISMATCH', '学校试测仅接受服务端步骤记录', 409)
+      }
       // Cognitive/SJT monotonic lockUnit is mandatory anti-tamper measurement evidence
       // and is always permitted; optional plain draft autosaves obey persistencePolicy.
       if (!parsed.lockUnit && ctx.persistencePolicy && !ctx.persistencePolicy.draftCheckpointEnabled) {
@@ -373,11 +462,12 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
         drafts: ctx.persistencePolicy && !ctx.persistencePolicy.draftCheckpointEnabled ? {} : parsed.drafts,
         itemTimings: ctx.timingEnabled === true ? parsed.itemTimings : undefined,
         lockUnit: parsed.lockUnit,
+        serverOwnedDraftSlots: serverOwnedSlots,
         allowedSlotKeys,
         expiresAt,
         verifyAttemptActive: true,
       }))
-      return success(res, snapshot)
+      return success(res, projectCheckpoint(ctx, snapshot))
     } catch (err) {
       return respondError(res, err, '保存草稿失败')
     }
@@ -386,6 +476,9 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
   router.delete(`${base}/v2/checkpoint`, ...mw, async (req: Request, res: Response) => {
     try {
       const ctx = await adapter.authorizeAttempt(req, res)
+      if (controlledLearningSlots(ctx).size) {
+        return instrumentError(res, 'CHECKPOINT_LOCKED_UNIT_IMMUTABLE', '学校试测记录由服务端锁定保存', 409)
+      }
       const rawRev = req.query.expectedRevision
       const expectedRevision = typeof rawRev === 'string' && /^\d+$/.test(rawRev) ? Number(rawRev) : undefined
       const result = await prisma.$transaction(tx => deleteUnlockedCompositeCheckpoint(tx, {

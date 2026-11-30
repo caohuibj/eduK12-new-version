@@ -68,6 +68,8 @@ export interface SaveCompositeCheckpointInput {
   }
   /** Optional allowlist of slotKeys valid in this frozen publication. */
   allowedSlotKeys?: ReadonlySet<string>
+  /** Client checkpoint saves preserve drafts owned by server-controlled slots. */
+  serverOwnedDraftSlots?: ReadonlySet<string>
   /** When true, locks the parent composite_assessment_attempts row FOR UPDATE and enforces
    * status === 'IN_PROGRESS', matching epoch, and matching publicationHash to serialize with
    * concurrent FINAL commits and checkpoint deletes. */
@@ -309,9 +311,8 @@ export async function saveCompositeCheckpoint(
     )
   }
 
-  const mergedLocked: Record<string, LockedCheckpointUnitV1> = existing
-    ? { ...decodeStoredEnvelope(existing).lockedUnits }
-    : {}
+  const stored = existing ? decodeStoredEnvelope(existing) : null
+  const mergedLocked: Record<string, LockedCheckpointUnitV1> = { ...stored?.lockedUnits }
 
   if (input.lockUnit) {
     const { slotKey, unit } = input.lockUnit
@@ -338,7 +339,11 @@ export async function saveCompositeCheckpoint(
   // Strip draft entries for already-locked slots so drafts only retain in-progress answers
   const cleanDrafts: Record<string, Record<string, unknown>> = {}
   for (const [slotKey, draft] of Object.entries(input.drafts)) {
-    if (!mergedLocked[slotKey]) cleanDrafts[slotKey] = draft
+    if (!mergedLocked[slotKey] && !input.serverOwnedDraftSlots?.has(slotKey)) cleanDrafts[slotKey] = draft
+  }
+  for (const slotKey of input.serverOwnedDraftSlots ?? []) {
+    const draft = stored?.drafts[slotKey]
+    if (draft && !mergedLocked[slotKey]) cleanDrafts[slotKey] = draft
   }
 
   const nextEnvelope: CompositeAttemptCheckpointEnvelopeV1 = {

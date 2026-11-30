@@ -3,6 +3,10 @@ export type TaskGuide = { steps: [string, string, string]; result: string }
 const guide = (see: string, decide: string, act: string, result: string): TaskGuide => ({ steps: [see, decide, act], result })
 
 export const cognitiveTaskGuides: Record<string, TaskGuide> = {
+  stu_challenge_choice: guide('比较本轮两档难度和点数', '选择自己愿意做的一档', '完成两道算式', '答对会获得所选档显示的虚拟点数。'),
+  stu_motive_reengage: guide('先完成一道算式', '查看真实作答反馈', '根据反馈选择下一步', '答错后可以重试、看提示、换同档题或结束。'),
+  stu_learning_judgment: guide('学习配对', '凭代码判断答对的可能', '完成判断后选择配对词', '概率表示答对的可能，识别答案与判断分别确认。'),
+  stu_study_allocation: guide('完成前测并查看反馈', '自选或按系统指定重学', '完成后测', '两种条件都可按需查看前测反馈。开始重学后关闭反馈。'),
   fragmentedobjects: guide('看局部线条', '尝试说出或输入物体名称', '看下一层补出的线条', '逐层补全。认出后填写名称，整图题另行记录。'),
   pitchdiscrimination: guide('先试听', '依次听两个音', '选择较高的那个', '声音播放结束后作答，分别比较每档频率差。'),
   tonedelaymatch: guide('听第一个音', '度过静默间隔', '判断第二个音与第一个是否相同', '先用很短的间隔建立即时辨听基线。'),
