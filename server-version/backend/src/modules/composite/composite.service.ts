@@ -1,4 +1,4 @@
-import { assertStudentDevelopmentSupportStart } from '../student-development/support/admission.service'
+import { assertStudentDevelopmentStart } from '../student-development/support/admission.service'
 import { StudentDevelopmentError } from '../student-development/plans'
 import { isExaminerTask } from '../cognitive/school-performance/config'
 import { examinerAdministration, isAssignedOralExaminer } from '../cognitive/tasks/hanziwordreading/administration'
@@ -4123,7 +4123,7 @@ const createAttempt = async (
   if (wholeV2Plan) {
     const plan = wholeV2Plan
     try {
-      await assertStudentDevelopmentSupportStart(db as Prisma.TransactionClient, { plan, episodeId: relationalIdentity?.episodeId,
+      await assertStudentDevelopmentStart(db as Prisma.TransactionClient, { plan, episodeId: relationalIdentity?.episodeId,
         subjectId: relationalIdentity?.subjectUserId, entry: educationProduct === 'SCHOOL' ? 'SCHOOL' : undefined })
     } catch (cause) {
       if (cause instanceof StudentDevelopmentError)

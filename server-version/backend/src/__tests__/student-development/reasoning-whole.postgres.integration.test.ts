@@ -100,6 +100,7 @@ suite('S3 School reasoning WHOLE_V2 in isolated PostgreSQL', () => {
 
   beforeAll(async () => {
     requireIsolatedReleaseDatabase(url!)
+    vi.stubEnv('STUDENT_DEVELOPMENT_SUPPORT_REHEARSAL', 'true')
     await prisma.$transaction(async tx => {
       await tx.user.create({ data: { id: actor, username: 's3-' + actor, passwordHash: 'synthetic', role: 'STUDENT', accountDomain: 'SCHOOL' } })
       await tx.organization.create({ data: { id: org, name: 'S3 synthetic School', productDomain: 'SCHOOL', createdByUserId: actor } })
@@ -134,6 +135,7 @@ suite('S3 School reasoning WHOLE_V2 in isolated PostgreSQL', () => {
     base = 'http://127.0.0.1:' + (server.address() as AddressInfo).port
   }, 15_000)
   afterAll(async () => {
+    vi.unstubAllEnvs()
     if (server) await new Promise<void>(resolve => server.close(() => resolve()))
   })
 
