@@ -17,7 +17,7 @@ const revisionConflict = (currentRevision:number):never => {
 }
 
 // Use the same proof and lock order as withdrawal. The teacher can narrow a prior grant after collection closes.
-async function consentOwner(tx:Tx,attemptId:string,proof:ActorProof) {
+async function consentOwner(tx:Tx,attemptId:string,proof:ActorProof,mayWithdraw:boolean) {
   if (!actorProof.safeParse(proof).success) return denyAttempt()
   const ref = await tx.teacherAttempt.findUnique({where:{id:attemptId},select:{enrollment:{select:{projectId:true}}}})
   if (!ref) return denyAttempt()
@@ -25,7 +25,7 @@ async function consentOwner(tx:Tx,attemptId:string,proof:ActorProof) {
   await tx.$queryRaw`SELECT id FROM survey_projects WHERE id=${projectId} FOR SHARE`
   const [identity] = await tx.$queryRaw<{id:string}[]>`SELECT id FROM survey_participants WHERE project_id=${projectId}
     AND research_code=${proof.researchCode} AND credential_hash=${hashResearchCredential(proof.accessCredential)}
-    AND status IN ('ACTIVE','REVOKED','WITHDRAWN') FOR UPDATE`
+    AND ${mayWithdraw ? Prisma.sql`status IN ('ACTIVE','REVOKED','WITHDRAWN')` : Prisma.sql`status='ACTIVE' AND credential_revoked_at IS NULL`} FOR UPDATE`
   if (!identity) return denyAttempt()
   const attempt = await tx.teacherAttempt.findFirst({where:{id:attemptId,sessionKey:'CORE',wave:{in:['T2','T3']},
     enrollment:{projectId,existingIdentityRef:identity.id}},select:{studyId:true}})
@@ -56,7 +56,7 @@ export async function listMentorRequests(db:PrismaClient,attemptId:string,proof:
     collectionEnabled:boolean,rawCursor:unknown) {
   const cursor = z.uuid().optional().parse(rawCursor)?.toLowerCase()
   return db.$transaction(async tx=>{
-    const owner = await consentOwner(tx,attemptId,proof)
+    const owner = await consentOwner(tx,attemptId,proof,false)
     let material:Awaited<ReturnType<typeof mentorMaterial>>|undefined
     if (collectionEnabled) {
       try {
@@ -87,7 +87,7 @@ export async function decideMentorObservation(db:PrismaClient,attemptId:string,a
   const input = decisionInput.parse(raw)
   const key = z.uuid().parse(commandKey).toLowerCase()
   return db.$transaction(async tx=>{
-    const owner = await consentOwner(tx,attemptId,proof)
+    const owner = await consentOwner(tx,attemptId,proof,!input.allowObservation)
     const assignment = await tx.teacherEvidenceAuthorAssignment.findFirst({
       where:{id:assignmentId,teacherAttemptId:attemptId,seat:'COACH'},select:{id:true},
     })

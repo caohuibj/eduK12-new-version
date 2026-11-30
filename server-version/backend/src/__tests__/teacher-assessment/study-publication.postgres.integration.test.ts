@@ -1182,8 +1182,13 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       process.env.SURVEY_PUBLICATION_ENABLED='false'
       expect((await get(list,teacher.headers)).data.items[0]).toMatchObject({allowed:true,canAllow:false,revision:4})
       expect((await decide(true,4)).status).toBe(404)
+      // A revoked Survey credential retains withdrawal authority, but no access to mentor names or past decisions.
+      await db.surveyParticipant.update({where:{id:teacher.person.id},data:{credentialRevokedAt:new Date()}})
+      expect((await get(list,teacher.headers)).status).toBe(403)
+      await db.surveyParticipant.update({where:{id:teacher.person.id},data:{status:'REVOKED'}})
+      expect((await get(list,teacher.headers)).status).toBe(403)
       expect((await decide(false,4)).revision).toBe(5)
-      expect((await get(list,teacher.headers)).data.items[0]).toMatchObject({allowed:false,canAllow:false})
+      expect((await get(list,teacher.headers)).status).toBe(403)
       expect((await post('/enrollments/'+teacher.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),teacher.headers)).status).toBe(202)
       expect(await db.teacherMentorObservationDecision.count({where:{assignmentId:id}})).toBe(0)
       expect(await db.teacherEvidenceArtifact.count({where:{teacherAttemptId:attemptId}})).toBe(0)
