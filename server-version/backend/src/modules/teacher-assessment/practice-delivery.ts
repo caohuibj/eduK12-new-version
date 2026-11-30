@@ -6,7 +6,7 @@ import { loadTeacherBank, type FixedChoiceModule, type TeacherScenario } from '.
 import type { compilePractice, PracticeInteraction } from './practice'
 import type { AttemptManifest } from './attempt-plan'
 import { StudyCommandError } from './study-service'
-import type { NativeReflection } from './reflection'
+import type { NativeSelfReport } from './self-report'
 import type { NativeWrittenWork } from './written-draft'
 import type { NativeLearning } from './learning-draft'
 import type { NativeDynamic } from './dynamic-draft'
@@ -14,7 +14,7 @@ import type { NativeStoryboard } from './storyboard-native'
 
 type Practice = ReturnType<typeof compilePractice>
 type Page = NonNullable<ReturnType<Practice['currentPage']>>
-type Slot = {instrumentKey:string;instrumentVersion:string;definitionHash:string;compiledRuntimeHash:string;interactions:PracticeInteraction[];dynamic?:NativeDynamic;learning?:NativeLearning;reflection?:NativeReflection;written?:NativeWrittenWork;fixed?:{source:FixedChoiceModule;definition:SituationRuntimeDefinition};storyboard?:NativeStoryboard & {definition:SituationRuntimeDefinition}}
+type Slot = {instrumentKey:string;instrumentVersion:string;definitionHash:string;compiledRuntimeHash:string;interactions:PracticeInteraction[];dynamic?:NativeDynamic;learning?:NativeLearning;selfReport?:NativeSelfReport;written?:NativeWrittenWork;fixed?:{source:FixedChoiceModule;definition:SituationRuntimeDefinition};storyboard?:NativeStoryboard & {definition:SituationRuntimeDefinition}}
 export type PracticeCatalog = {bankHash:string;bankId:string;scenario:TeacherScenario;practice:Practice;slots:ReadonlyMap<string,Slot>}
 const tasks:Record<string,PracticeInteraction[]> = {
   'A-LEARNING':['SINGLE_CHOICE','STAGED_CONFIRMATION','FREE_TEXT'],'A-REFLECTION':['SINGLE_CHOICE'],
@@ -35,7 +35,7 @@ export function loadPracticeCatalog(root:string,scenario:TeacherScenario):Practi
     slots.set(moduleId,{instrumentKey:runtime.instrumentKey,instrumentVersion:runtime.instrumentVersion,
       definitionHash:runtime.sourceDefinitionHash,compiledRuntimeHash:runtime.compiledRuntimeHash,interactions:[...interactions],...(fixed?{fixed:{source:fixed,definition}}:{}),
       written:bank.writtenWorks.find(work=>work.moduleId===moduleId),
-      ...(moduleId==='A-REFLECTION' && bank.reflectionModule?{reflection:bank.reflectionModule}:{}),
+      selfReport:moduleId==='A-REFLECTION'?bank.reflectionModule??undefined:moduleId==='C-RESOURCES'?bank.resourceModule??undefined:undefined,
       ...(moduleId==='A-LEARNING' && bank.newTeacherLearning?{learning:bank.newTeacherLearning}:{}),
       ...(moduleId==='B-DYN' && bank.dynamicModule?{dynamic:bank.dynamicModule}:{}),
       ...(moduleId==='B-OBS' && bank.storyboardAssets?{storyboard:{boards:bank.storyboards,assets:bank.storyboardAssets,definition}}:{})})

@@ -18,7 +18,7 @@ import { generateToken } from '../../utils/jwt'
 import { deriveSituationalAssignment } from '../../modules/situational/situation-assignment'
 import { validateSituationalResearchCapture } from '../../modules/situational/situation-research-capture'
 import { readWrittenDraft } from '../../modules/teacher-assessment/written-draft'
-import { advanceReflectionDraft, readReflectionDraft, reflectionEvidence, reflectionFacts } from '../../modules/teacher-assessment/reflection-draft'
+import { advanceSelfReportDraft, readSelfReportDraft, selfReportEvidence, reflectionFacts, resourceFacts } from '../../modules/teacher-assessment/self-report-draft'
 import { compileStoryboardAssets } from '../../modules/teacher-assessment/storyboard-asset'
 import type { StoryboardDraft } from '../../modules/teacher-assessment/storyboard-native'
 import { loadTeacherBank } from '../../modules/teacher-assessment/release.manifest'
@@ -947,6 +947,107 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     } finally {release=undefined}
   },90000)
 
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each(['T0','T2','T3'] as const)('seals twelve private resource responses at %s without scoring or choosing a goal',async wave=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'C'),delivery:loadPracticeCatalog(root,'C')}
+      const days=wave==='T0'?-1:wave==='T2'?21:70
+      const date=(offset:number)=>new Date(Date.now()-offset*86400000).toISOString()
+      const plan=wave==='T0'?{...schedule,plannedStart:date(-1),plannedEnd:date(-2)}:
+        {...schedule,plannedStart:date(days+1),plannedEnd:date(days),actualStart:date(days+1),actualEnd:date(days)}
+      await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[plan]}})
+      const {path}=await activeTeacherStudy({...draft,scenario:'C',selectedModules:[...release.publication.required]})
+      const actor=await enrollVisit(path,'east'),other=await enrollVisit(path,'east')
+      const visit='/enrollments/'+actor.id+'/attempts'
+      const open=()=>post(visit,{wave,resume:true},randomUUID(),actor.headers)
+      const start=await open()
+      expect(start.status).toBe(200)
+      const {attemptId,attemptEpoch,formId}=start.data,main='/attempts/'+attemptId,prefix=main+'/modules/'
+      const get=async(url:string,headers:Record<string,string>=actor.headers)=>{
+        const r=await fetch(origin+url,{headers})
+        expect(r.status).toBe(200)
+        return r.json()
+      }
+      const moduleIds=['C-FORM-'+formId,'C-RESOURCES']
+      expect(start.data.modules.filter((m:{kind:string})=>m.kind==='PARTICIPANT_RUNTIME').map((m:{moduleId:string})=>m.moduleId)).toEqual(moduleIds)
+      expect((await fetch(origin+prefix+'C-RESOURCES/delivery',{headers:actor.headers})).status).toBe(409)
+      const kit=JSON.parse(readFileSync(join(root,'fixtures/C_scoring_examples.json'),'utf8'))
+      const fixture=kit.fixtures.find((example:{fixtureId:string})=>example.fixtureId==='C-FX-19')
+      const source=release.delivery.slots.get('C-RESOURCES')!.selfReport!
+      if (source.moduleId!=='C-RESOURCES') throw new Error('Missing C resource source')
+      let childId=''
+      const expected=new Map<string,string|null>()
+      for (const moduleId of moduleIds) {
+        const resource=moduleId==='C-RESOURCES',slot=prefix+moduleId
+        let page=await get(slot+'/delivery')
+        for (let n=0;n<28 && page.data.items[0].type!=='MODULE_INSTRUCTION';n++) {
+          expect((await post(slot+'/practice',{revision:page.revision,pageId:page.data.items[0].itemId,action:'CONFIRM_PAGE'},randomUUID(),actor.headers)).status).toBe(200)
+          page=await get(slot+'/delivery')
+        }
+        const launched=await post(slot+'/native/start',{revision:page.revision,pageId:moduleId+'-ENTRY',instructionConfirm:'ACKNOWLEDGED'},randomUUID(),actor.headers)
+        expect(launched.status).toBe(200)
+        const proof={...actor.headers,'X-Teacher-Launch-Context':launched.data.launchContextToken}
+        const save=async(action:string,nodeKey:string,extra:Record<string,unknown>={})=>{
+          const res=await post(slot+'/native/draft',{action,nodeKey,revision,...extra},randomUUID(),proof,'PATCH')
+          expect(res.status).toBe(200)
+          revision=res.data.nativeDraftRevision
+        }
+        let revision=1
+        for (let index=0;index<12;index++) {
+          const screen=(await get(slot+'/delivery')).data.items[0],node=screen.itemId
+          if (resource) {
+            const item=source.items[index]
+            expect(screen).toMatchObject({type:'SELF_REPORT_ORDINAL',itemId:item.itemId,confidenceOptions:[]})
+            expect(screen.options).toHaveLength(7)
+            expect(screen.options.every((o:object)=>Object.keys(o).sort().join(',')==='optionId,text')).toBe(true)
+          }
+          await save('PRESENTED',node)
+          if (!resource) {await save('SKIP',node);continue}
+          const item=source.items[index],fixtureValue=fixture.input.resources[item.construct]
+          const option=wave==='T3'?null:fixtureValue?item.options.find(o=>o.rawValue===fixtureValue)!.optionId:
+            index%3===0?'NOT_APPLICABLE':index%3===1?'PREFER_NOT_TO_SAY':null
+          expected.set(node,option)
+          if (!option) {await save('SKIP',node);continue}
+          await save('SELECT',node,{optionId:option})
+          if (index===1) {
+            const resumed=await open()
+            proof['X-Teacher-Launch-Context']=resumed.data.modules.find((m:{moduleId:string})=>m.moduleId===moduleId).launchContextToken
+            expect((await get(slot+'/native/draft',proof)).data.optionId).toBe(option)
+          }
+          await save('CONTINUE',node)
+        }
+        const end=(await get(slot+'/native/draft',proof)).data
+        expect(end.currentStage).toBe('END')
+        if (resource) {
+          expect(end).not.toHaveProperty('selectedTopics')
+          childId=launched.data.nativeAttemptId
+          expect((await fetch(origin+slot+'/native/draft',{headers:{...other.headers,'X-Teacher-Launch-Context':proof['X-Teacher-Launch-Context']}})).status).toBe(403)
+          expect((await fetch(origin+slot+'/native/draft',{headers:{Cookie:cookie}})).status).toBe(403)
+        }
+        const done=await post(slot+'/submit',{expectedModuleRevision:revision,nativeFinal:{attemptEpoch,definitionHash:page.data.definitionHash,
+          submissionId:randomUUID(),responses:end.confirmedResponses}},randomUUID(),actor.headers)
+        expect(done.status).toBe(200)
+      }
+      const row=await db.situationalAttempt.findUniqueOrThrow({where:{id:childId}})
+      const facts=resourceFacts(source,row)
+      expect(facts.resourceTotal).toEqual(fixture.expected.resourceTotal)
+      expect(decryptUnifiedRuntimePayload<{metrics:unknown[]}>(row.resultEncrypted!).metrics).toEqual([])
+      const raw=await db.situationalRawSubmission.findUniqueOrThrow({where:{attemptId:childId}})
+      const payload=decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(raw.payloadEncrypted)
+      expect(payload.researchCapture!.unansweredReasons!.length).toBe([...expected.values()].filter(v=>v===null).length)
+      for (const fact of facts.items) {
+        const chosen=expected.get(fact.itemId)
+        expect(fact.optionId).toBe(chosen)
+        const value=wave==='T3'?undefined:fixture.input.resources[fact.construct]
+        expect(fact).toMatchObject({rawValue:value??null,status:value?'ANSWERED':'SKIPPED',missingReason:value?null:chosen??'PARTICIPANT_SKIPPED'})
+        expect(payload.responses.find(r=>r.sceneKey===fact.itemId+'-RESPONSE')?.responseValue??null).toBe(chosen)
+      }
+      const refs=await get(main+'/receipts')
+      expect(refs.data.receiptRefs).toHaveLength(2)
+      expect((await post(main+'/finalize',{expectedRevision:refs.revision,receiptRefs:refs.data.receiptRefs,finalizeIncomplete:false},randomUUID(),actor.headers)).status).toBe(202)
+    } finally {release=undefined}
+  },90000)
+
   it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each(['mixed','allSkipped'] as const)('seals both A fixed modules, both staged learning cases and self-selected reflection with %s evidence',async mode=>{
     const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
     try {
@@ -1165,7 +1266,8 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(decryptUnifiedRuntimePayload<{metrics:unknown[]}>(row.resultEncrypted!).metrics).toEqual([])
       const ref=await read('/attempts/'+attemptId+'/receipts')
       expect(ref.data.receiptRefs).toContainEqual(done.data.receipt)
-      const reflectionSlot=prefix+'A-REFLECTION', reflection=release.delivery.slots.get('A-REFLECTION')!.reflection!
+      const reflectionSlot=prefix+'A-REFLECTION', reflection=release.delivery.slots.get('A-REFLECTION')!.selfReport!
+      if (reflection.moduleId!=='A-REFLECTION') throw new Error('Missing frozen A reflection module')
       const source=JSON.parse(readFileSync(join(root,'fixtures/A_scoring_examples.json'),'utf8')).cases as {
         caseId:string;input:{values:Record<string,number>;selectedTopics:string[]};expected:{total:null;displayedTopics:string[]}
       }[]
@@ -1215,9 +1317,10 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       const duplicate=await post(reflectionSlot+'/native/draft',{action:'SAVE_TOPICS',nodeKey:topics.itemId,revision:rev,selectedTopics:[ids[0],ids[0]]},randomUUID(),proof,'PATCH')
       expect(duplicate.status).toBe(422)
       const draftRow=await db.situationalAttempt.findUniqueOrThrow({where:{id:target}})
-      const empty=readReflectionDraft(draftRow)
-      advanceReflectionDraft(reflection,empty,{action:'CONFIRM_TOPICS',revision:rev,nodeKey:topics.itemId},new Date().toISOString())
-      expect(reflectionEvidence(reflection,empty,{definitionHash:draftRow.definitionHash,attemptEpoch}).responses.length).toBe(mixed?9:1)
+      const empty=readSelfReportDraft(draftRow)
+      if (empty.version!==5) throw new Error('Expected an A reflection draft')
+      advanceSelfReportDraft(reflection,empty,{action:'CONFIRM_TOPICS',revision:rev,nodeKey:topics.itemId},new Date().toISOString())
+      expect(selfReportEvidence(reflection,empty,{definitionHash:draftRow.definitionHash,attemptEpoch}).responses.length).toBe(mixed?9:1)
       expect(empty.selectedTopics).toEqual([])
       await act('SAVE_TOPICS',topics.itemId,{selectedTopics:ids})
       const resume=await open()

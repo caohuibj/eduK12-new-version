@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { bindTeacherModules, verifyAuthoredScoringMaterial } from './release-bindings'
-import { compileReflection } from './reflection'
+import { compileReflection, compileResources } from './self-report'
 import { compilePractice } from './practice'
 import { compileHumanMaterial } from './human-material'
 import { compileEvidenceModule, evidenceModuleIds } from './evidence-module'
@@ -73,6 +73,8 @@ export function loadTeacherBank(root: string, scenario: TeacherScenario) {
   const reflection = evidenceModules.find(m=>m.moduleId==='A-REFLECTION')
   const reflectionModule = reflection ? compileReflection(reflection, bank.modules.find(m=>m.moduleId===reflection.moduleId)!.itemIds.map(id=>items.get(id)),
     pinnedTeacherText(root,'docs/02_A_new_teacher.md','ab6697dc8e7203856dfe6f8049521ac3b082c59384d0c67c63eb521845cc6079')) : null
+  const resources=evidenceModules.find(m=>m.moduleId==='C-RESOURCES')
+  const resourceModule=resources?compileResources(resources,bank.modules.find(m=>m.moduleId===resources.moduleId)!.itemIds.map(id=>items.get(id))):null
   const learning = bank.modules.find(m => m.moduleId === 'A-LEARNING')
   const newTeacherLearning = scenario === 'A' && learning ? compileNewTeacherLearning(source,
     { ...learning, items: learning.itemIds.map(id => items.get(id)) }, release.sha256) : null
@@ -90,6 +92,6 @@ export function loadTeacherBank(root: string, scenario: TeacherScenario) {
   participant.push(...developmentLessons.map(l => l.caseId))
   const bindings = bindTeacherModules(bank, release.sha256, participant, humanMaterials.map(m => m.moduleId))
   const longitudinal = scenario === 'C' ? (source as {longitudinal:unknown}).longitudinal : null
-  return { longitudinal, writtenWorks, reflectionModule, bindings, storyboardAssets, dynamicModule, practice, humanMaterials, developmentLessons, newTeacherLearning, evidenceModules, storyboards, dynamicCases, bankId: bank.bankId, bankHash: release.sha256, studyEnabled: bank.studyEnabled, itemCount: items.size, fixedModules }
+  return { longitudinal, writtenWorks, reflectionModule, resourceModule, bindings, storyboardAssets, dynamicModule, practice, humanMaterials, developmentLessons, newTeacherLearning, evidenceModules, storyboards, dynamicCases, bankId: bank.bankId, bankHash: release.sha256, studyEnabled: bank.studyEnabled, itemCount: items.size, fixedModules }
 }
 export type FixedChoiceModule = ReturnType<typeof loadTeacherBank>['fixedModules'][number]

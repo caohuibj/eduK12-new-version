@@ -10,7 +10,7 @@ import { allowTeacherResume } from './attempt-start'
 import { verifyAttemptExpiry, type ActorProof } from './attempt-access'
 import { teacherDraftForRecovery } from './native-recovery'
 import { advanceWrittenDraft, writtenInput, writtenItem, type WrittenDraft } from './written-draft'
-import { advanceReflectionDraft, reflectionInput, reflectionItem, type ReflectionDraft } from './reflection-draft'
+import { advanceSelfReportDraft, selfReportInput, selfReportItem, type SelfReportDraft } from './self-report-draft'
 import { advanceLearningDraft, learningInput, learningItem, type LearningDraft } from './learning-draft'
 import { advanceDynamicDraft, dynamicInput, dynamicItem, type DynamicDraft } from './dynamic-draft'
 import { advanceFixedDraft, assertRevisableDraftCapacity, fixedDraftInput, fixedFormalItem } from './native-fixed-draft'
@@ -38,18 +38,18 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
     const {attempt,access}=ctx,{enrollment,actorId}=access
     await assertTeacherEnrollmentNotErased(tx,enrollment.projectId,enrollment.studyId,enrollment.existingIdentityRef,key)
     const current=await deliveryFor(tx,ctx,request.moduleId,provider)
-    const {fixed,storyboard,dynamic,learning,reflection,written}=current.slot
-    const definition=fixed?.definition??storyboard?.definition??dynamic?.definition??learning?.definition??reflection?.definition??written?.definition
+    const {fixed,storyboard,dynamic,learning,selfReport,written}=current.slot
+    const definition=fixed?.definition??storyboard?.definition??dynamic?.definition??learning?.definition??selfReport?.definition??written?.definition
     if (!definition) return conflict('NATIVE_DELIVERY_PENDING','此模块的正式投放尚未接通')
     if (op==='save') {
       if (!current.child) return conflict('NATIVE_NOT_STARTED','请先完成模块的开始确认')
       verifyLaunchContext(current.child,request.token)
     }
-    if (op==='save' && (fixed?.source.scenario==='A' || learning || reflection) && z.object({status:z.literal('TIMEOUT')}).safeParse(body).success)
+    if (op==='save' && (fixed?.source.scenario==='A' || learning || selfReport?.moduleId==='A-REFLECTION') && z.object({status:z.literal('TIMEOUT')}).safeParse(body).success)
       throw new StudyCommandError(422,'ONLINE_TIMEOUT_NOT_SUPPORTED','在线作答可暂停恢复，不能写入超时答案')
     const command=op==='start'?{kind:'start' as const,input:ackInput.parse(body)}:written?
-      {kind:'written' as const,input:writtenInput.parse(body)}:reflection?
-      {kind:'reflection' as const,input:reflectionInput.parse(body)}:learning?
+      {kind:'written' as const,input:writtenInput.parse(body)}:selfReport?
+      {kind:'selfReport' as const,input:selfReportInput.parse(body)}:learning?
       {kind:'learning' as const,input:learningInput.parse(body)}:dynamic?
       {kind:'dynamic' as const,input:dynamicInput.parse(body)}:storyboard?
       {kind:'storyboard' as const,input:storyboardInput.parse(body)}:{kind:'fixed' as const,input:fixedDraftInput.parse(body)}
@@ -84,9 +84,10 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
         const id=randomUUID()
         const identity={childId:id,definitionHash:s.definitionHash,epoch:attempt.attemptEpoch,acknowledgedAt:at,entryResponse:'ACKNOWLEDGED' as const}
         const initial={...identity,index:0,items:{}}
-        const draft:TeacherNativeDraft|StoryboardDraft|DynamicDraft|LearningDraft|ReflectionDraft|WrittenDraft=written?
-          {...identity,version:6,moduleId:written.moduleId,steps:[],pending:null}:reflection?
-          {...initial,version:5,moduleId:'A-REFLECTION',selectedTopics:[],topicsPresentedAt:null,topicsConfirmedAt:null}:learning?{...identity,version:4,moduleId:'A-LEARNING',steps:[],pending:null}:
+        const draft:TeacherNativeDraft|StoryboardDraft|DynamicDraft|LearningDraft|SelfReportDraft|WrittenDraft=written?
+          {...identity,version:6,moduleId:written.moduleId,steps:[],pending:null}:selfReport?
+          (selfReport.moduleId==='C-RESOURCES'?{...initial,version:7,moduleId:'C-RESOURCES'}:
+            {...initial,version:5,moduleId:'A-REFLECTION',selectedTopics:[],topicsPresentedAt:null,topicsConfirmedAt:null}):learning?{...identity,version:4,moduleId:'A-LEARNING',steps:[],pending:null}:
           dynamic?{...identity,version:3,moduleId:'B-DYN',steps:[],pending:null}:storyboard?{...initial,version:2,moduleId:'B-OBS'}:{...initial,version:1,moduleId:request.moduleId,history:[]}
         child=await tx.situationalAttempt.create({data:{id,teacherAttemptId:attempt.id,teacherModuleId:request.moduleId,teacherDraftRevision:1,
           teacherDraftCipher:encryptUnifiedRuntimePayload(draft),participantKey:teacherNativeSubject(enrollment.participantPseudonym),attemptNo:1,
@@ -110,9 +111,9 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
       if (command.kind==='written' && written && draft.version===6) {
         advanceWrittenDraft(written,draft,command.input,savedAt)
         nextNode=writtenItem(written,draft).itemId
-      } else if (command.kind==='reflection' && reflection && draft.version===5) {
-        advanceReflectionDraft(reflection,draft,command.input,savedAt)
-        nextNode=reflectionItem(reflection,draft).itemId
+      } else if (command.kind==='selfReport' && selfReport && (draft.version===5 || draft.version===7)) {
+        advanceSelfReportDraft(selfReport,draft,command.input,savedAt)
+        nextNode=selfReportItem(selfReport,draft).itemId
       } else if (command.kind==='learning' && learning && draft.version===4) {
         advanceLearningDraft(learning,draft,command.input,savedAt)
         nextNode=learningItem(learning,draft).itemId
