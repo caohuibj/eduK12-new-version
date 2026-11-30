@@ -112,6 +112,7 @@ export function StudentDevelopmentReport({ initial, reauthorizePrint, withdrawCo
         <p>{new Date(report.header.date).toLocaleDateString('zh-CN')} · 方案 {report.header.version} · 报告 {report.header.templateVersion}</p>
         <p>{report.boundary}</p>
       </header>
+      {report.status === 'PENDING_REVIEW' && <p role="status">作品已提交，待人工复核。</p>}
       {report.notes.map(note => <p key={note}>{note}</p>)}
       {report.contact && <section className="development-report-card" aria-label="学校支持">
         <h4>学校支持</h4>

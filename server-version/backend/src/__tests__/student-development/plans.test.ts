@@ -1,11 +1,19 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { canonicalHash } from '../../modules/assessment-runtime/canonical'
 import { compositeFormSectionDefinitionHash, type CompositeSection } from '../../modules/assessment-runtime/form-section-definition'
-import { projectWholeV2Template, type CompositePublicationFormSectionSlot } from '../../modules/assessment-runtime/composite-publication-plan'
+import { projectWholeV2Template, type CompositePublicationFormSectionSlot, type CompositePublicationCognitiveSlot } from '../../modules/assessment-runtime/composite-publication-plan'
 import { compileStudentDevelopmentDraft, seedStudentDevelopmentForm } from '../../modules/student-development/compile'
+import { compileCognitiveRuntime } from '../../modules/assessment-runtime/compiler'
+import { getCognitiveRegistryEntry } from '../../modules/cognitive/cognitive.registry'
+import { freezeAssignmentProfile, readFrozenReport } from '../../modules/cognitive/profile-freeze'
+import { getCognitiveV2TaskDefinition } from '../../modules/cognitive/v2/registry'
+import { createSessionConfigSnapshot } from '../../modules/cognitive/v2/session-snapshot'
+import { learningConfig } from '../../modules/student-development/learning/binding'
+import { learningConfigVersion, learningIdentities, learningReportVersion, learningVersion, type LearningConfig } from '../../modules/student-development/learning/identity'
+import type { LearningTask } from '../../modules/student-development/learning/materials'
 import { assertDevelopmentPilotUse } from '../../modules/student-development/admission'
 import { listStudentDevelopmentPlans, selectStudentDevelopmentPlan, studentDevelopmentSelection,
   type StudentDevelopmentSelection } from '../../modules/student-development/plans'
@@ -101,5 +109,77 @@ describe('compile exact draft', () => {
   it('follows the frozen unsigned SHA-256 counterbalance split', () => {
     expect(seedStudentDevelopmentForm({ assignmentOpaqueId: 'opaque-123', planKey: 'G_A', version: '1.0.0', counterbalanceSalt: 'synthetic' }))
       .toEqual({ form: 'A', methodOrder: 0 })
+  })
+})
+
+
+function learningSource(task: LearningTask, config: LearningConfig) {
+  const { testType, name } = learningIdentities[task]
+  const version = learningConfigVersion(config.band, config.form)
+  const definition = getCognitiveV2TaskDefinition(testType, learningVersion, learningVersion)!
+  const runtime = compileCognitiveRuntime({ definition, instrumentVersion: learningVersion })
+  const sessionSnapshot = createSessionConfigSnapshot({ definition, config, configVersion: version,
+    runtime: { runtimeGeneration: 'UNIFIED_V1', compiledRuntime: runtime } })
+  const assignment = freezeAssignmentProfile({ entry: getCognitiveRegistryEntry(testType, learningVersion, learningVersion)!,
+    baseConfig: config, profile: 'standard' })
+  const slot: CompositePublicationCognitiveSlot = {
+    slotKey: 'slot_2', position: 1, required: true, unitType: 'COGNITIVE', title: name, itemId: testType,
+    testType, sessionSnapshot, profile: 'standard', resolvedConfigHash: assignment.resolvedConfigHash,
+    compiledRuntime: runtime, definitionHash: canonicalHash(sessionSnapshot),
+    frozenReport: readFrozenReport(assignment.resolvedReportSnapshotEncrypted),
+  }
+  const binding = { family: 'COGNITIVE' as const, testType, configVersion: version, engineVersion: learningVersion,
+    scoringVersion: learningVersion, profile: 'standard' as const, reportVersion: learningReportVersion, digest: slot.definitionHash }
+  return { identity: binding, slot, entry: 'SCHOOL' as const }
+}
+
+function compileLearning(task: LearningTask, form: 'A' | 'B', source: ReturnType<typeof learningSource>) {
+  const context = { ...identity, toolKey: 'stu_context_v1' }
+  return compileStudentDevelopmentDraft({
+    selection: { ...scope, planKey: 'M_C_' + task, band: 'G79' }, compositeId: 'synthetic-learning', form,
+    catalog: { report, slots: {
+      slot_1: { logicalTool: context.toolKey, identity: context },
+      slot_2: { logicalTool: task, identity: source.identity },
+    } },
+    sources: { resolveReport: async () => report, resolveSlot: async binding => binding.logicalTool === context.toolKey
+      ? { identity: context, slot: existingSlot, entry: 'SCHOOL' } : source },
+  })
+}
+
+describe('freeze exact learning task assignments', () => {
+  beforeAll(() => vi.stubEnv('DATA_ENCRYPTION_KEY', '83'.repeat(32)))
+  afterAll(() => vi.unstubAllEnvs())
+
+  const tasks = ['M01', 'M02', 'M03', 'M04'] as const
+  it.each(tasks)('%s accepts the assigned form and rejects the other form, band or task', async task => {
+    for (const form of ['A', 'B'] as const) {
+      const source = learningSource(task, learningConfig(task, 'G79', form))
+      const result = await compileLearning(task, form, source)
+      expect(result.snapshot?.bindings[1]).toMatchObject({ logicalTool: task, form })
+      expect(result.publication?.slots[1]).toMatchObject({ sessionSnapshot: { config: { band: 'G79', form } } })
+      await expect(compileLearning(task, form === 'A' ? 'B' : 'A', source)).rejects.toThrow('REFERENCE_MISMATCH')
+    }
+    const otherTask = tasks[(tasks.indexOf(task) + 1) % tasks.length]
+    await expect(compileLearning(task, 'A', learningSource(otherTask, learningConfig(otherTask, 'G79', 'A'))))
+      .rejects.toThrow('REFERENCE_MISMATCH')
+    await expect(compileLearning(task, 'A', learningSource(task, learningConfig(task, 'G46', 'A'))))
+      .rejects.toThrow('REFERENCE_MISMATCH')
+  })
+
+  it('rejects changed material, M04 feedback policy, parameter version, profile and frozen report', async () => {
+    const config = learningConfig('M04', 'G79', 'A')
+    const current = learningSource('M04', config)
+    const version = '1.0.1-g79.a'
+    const invalid = [
+      learningSource('M04', { ...config, materialDigest: '1'.repeat(64) }),
+      learningSource('M04', { ...config, feedbackPolicyHash: '2'.repeat(64) }),
+      { ...current, identity: { ...current.identity, configVersion: version },
+        slot: { ...current.slot, sessionSnapshot: { ...current.slot.sessionSnapshot, configVersion: version } } },
+      { ...current, slot: { ...current.slot, profile: 'research' as const } },
+      { ...current, slot: { ...current.slot, frozenReport: null } },
+      { ...current, slot: { ...current.slot, frozenReport: { ...current.slot.frozenReport!, reportDefinitionVersion: '3.1.0' } } },
+      { ...current, slot: { ...current.slot, frozenReport: learningSource('M03', learningConfig('M03', 'G79', 'A')).slot.frozenReport } },
+    ]
+    for (const source of invalid) await expect(compileLearning('M04', 'A', source)).rejects.toThrow('REFERENCE_MISMATCH')
   })
 })
