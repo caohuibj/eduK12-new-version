@@ -20,10 +20,18 @@ export async function assertDevelopmentEpisode(tx: Tx, scope: PilotScope) {
     where: { id: scope.episodeId },
     select: { subjectUserId: true, courseId: true },
   })
-  const course = episode?.courseId
+  const linked = episode && !episode.courseId ? await tx.$queryRaw<{ courseId: string }[]>`
+    SELECT ar.course_id AS "courseId"
+    FROM organization_episode_allocations allocation
+    JOIN campus_activity_runs ar ON ar.run_id = allocation.run_id AND ar.organization_id = allocation.organization_id
+    WHERE allocation.assessment_episode_id = ${scope.episodeId} AND allocation.organization_id = ${scope.organizationId}
+    LIMIT 2
+  ` : []
+  const courseId = episode?.courseId ?? (linked.length === 1 ? linked[0].courseId : null)
+  const course = courseId
     ? await tx.course.findFirst({
       where: {
-        id: episode.courseId, courseType: 'CAMPUS_ACTIVITY', organizationId: scope.organizationId,
+        id: courseId, courseType: 'CAMPUS_ACTIVITY', organizationId: scope.organizationId,
         organization: { status: 'ACTIVE', productDomain: 'SCHOOL' },
       },
       select: { id: true },
