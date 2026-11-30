@@ -983,13 +983,30 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
             await save('READ',screen.itemId,{},409)
             if (n===1 && !caseIndex) {
               await save('REPORT_DISPLAY_FAILURE',screen.itemId)
-              expect(await recover()).toMatchObject({currentNodeKey:screen.itemId,needsRedisplay:true,presented:false})
+              const issue=await recover()
+              expect(issue).toMatchObject({currentNodeKey:screen.itemId,needsRedisplay:true,presented:false,displayFailureRef:expect.any(String)})
+              await save('CONTINUE_AFTER_FAILURE',screen.itemId,{eventRef:randomUUID()},409)
               await save('READ',screen.itemId,{},409)
               const resumed=await open()
               headers['X-Teacher-Launch-Context']=resumed.data.modules.find((v:{moduleId:string})=>v.moduleId==='A-LEARNING').launchContextToken
               expect((await page()).unlockedTeachingText).toBe(material)
+              if (mixed) {
+                expect((await recover()).displayFailureRef).toBe(issue.displayFailureRef)
+                await save('CONTINUE_AFTER_FAILURE',screen.itemId,{eventRef:issue.displayFailureRef})
+                continue
+              }
+              await save('PRESENTED',screen.itemId)
+              await save('CONTINUE_AFTER_FAILURE',screen.itemId,{eventRef:issue.displayFailureRef},409)
             }
             await save('PRESENTED',screen.itemId)
+            if (mixed && n===3 && caseIndex===1) {
+              await save('CONTINUE_AFTER_FAILURE',screen.itemId,{eventRef:randomUUID()},409)
+              await save('REPORT_DISPLAY_FAILURE',screen.itemId)
+              const {displayFailureRef}=await recover()
+              await save('READ',screen.itemId,{},409)
+              await save('PRESENTED',screen.itemId)
+              await save('CONTINUE_AFTER_FAILURE',screen.itemId,{eventRef:displayFailureRef},409)
+            }
             await save(mixed && (n===3 || caseIndex===1)?'READ':'SKIP',screen.itemId)
           } else {
             const fieldId=screen.responseFields[0].fieldId
@@ -1020,12 +1037,16 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(facts.items).toHaveLength(18)
       expect(facts.baseline.validCount).toBe(mixed?4:0)
       expect(facts.caseEvidence.map(e=>e.learningInterpretationAllowed)).toEqual([false,mixed])
-      expect(facts.caseEvidence[0]).toMatchObject({flags:['MATERIAL_NOT_VIEWED'],near:{earned:mixed?3:null,validMax:mixed?3:null},far:{earned:mixed?3:null,validMax:mixed?3:null}})
+      expect(facts.caseEvidence[0]).toMatchObject({materialStatus:mixed?'TECHNICAL_INVALID':'SKIPPED',flags:['MATERIAL_NOT_VIEWED'],near:{earned:mixed?3:null,validMax:mixed?3:null},far:{earned:mixed?3:null,validMax:mixed?3:null}})
       expect(payload.researchCapture?.events.filter(e=>e.type==='NODE_CONFIRMED')).toHaveLength(13)
       expect(payload.responses.filter(r=>r.responseValue===text)).toHaveLength(mixed?1:0)
+      const technical=payload.researchCapture?.unansweredReasons?.filter(r=>r.reason==='TECHNICAL_FAILURE')
+      expect(technical).toEqual(mixed?[{nodeKey:bank.dynamicCases[0].sequence[1].stepId,channelKey:'disposition',reason:'TECHNICAL_FAILURE'}]:[])
       const row=await db.situationalAttempt.findUniqueOrThrow({where:{id:child}})
       const saved=decryptUnifiedRuntimePayload<{steps:{displayFailure?:{source:string;count:number}}[]}>(row.teacherDraftCipher!)
-      expect(saved.steps.filter(s=>s.displayFailure).map(s=>s.displayFailure)).toEqual([expect.objectContaining({source:'PARTICIPANT_DISPLAY',count:1})])
+      const failures=saved.steps.flatMap(s=>s.displayFailure?[s.displayFailure]:[])
+      expect(failures).toHaveLength(mixed?2:1)
+      for (const failure of failures) expect(failure).toMatchObject({source:'PARTICIPANT_DISPLAY',count:1})
       expect(decryptUnifiedRuntimePayload<{metrics:unknown[]}>(row.resultEncrypted!).metrics).toEqual([])
       const ref=await read('/attempts/'+attemptId+'/receipts')
       expect(ref.data.receiptRefs).toContainEqual(done.data.receipt)

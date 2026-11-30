@@ -14,7 +14,8 @@ const displayFailure=z.object({eventRef:z.uuid(),source:z.literal('PARTICIPANT_D
 const pending=z.object({nodeKey:key,cursor:z.number().int().min(0).max(3),fields:z.record(key,field),
   reviewPresentedAt:time.nullable(),displayFailure:displayFailure.optional(),needsRedisplay:z.boolean()}).strict()
 const step=z.object({nodeKey:key,presentedAt:time,confirmedAt:time,reviewPresentedAt:time.nullable(),displayFailure:displayFailure.optional(),
-  fields:z.array(z.object({fieldId:key,presentedAt:time,value:z.string().max(2000).nullable()}).strict()).min(1).max(3)}).strict()
+  exposureKind:z.enum(['CONTENT','ERROR_SCREEN']).optional(),
+  fields:z.array(z.object({fieldId:key,presentedAt:time,value:z.string().max(2000).nullable(),missingReason:z.literal('TECHNICAL_FAILURE').optional()}).strict()).min(1).max(3)}).strict()
 const schema=z.object({version:z.literal(4),moduleId:z.literal('A-LEARNING'),childId:z.uuid(),definitionHash:z.string().regex(/^[a-f0-9]{64}$/),
   epoch:z.number().int().positive(),acknowledgedAt:time,entryResponse:z.literal('ACKNOWLEDGED'),steps:z.array(step).max(12),pending:pending.nullable()}).strict()
 export type LearningDraft=z.infer<typeof schema>
@@ -23,6 +24,7 @@ export const learningInput=z.discriminatedUnion('action',[
   base.extend({action:z.literal('PRESENTED')}).strict(),base.extend({action:z.literal('SELECT'),optionId:key}).strict(),
   base.extend({action:z.literal('WRITE_FIELD'),fieldId:key,text:z.string().max(2000)}).strict(),
   base.extend({action:z.literal('BACK')}).strict(),base.extend({action:z.literal('CONTINUE')}).strict(),base.extend({action:z.literal('SKIP')}).strict(),
+  base.extend({action:z.literal('CONTINUE_AFTER_FAILURE'),eventRef:z.uuid()}).strict(),
   base.extend({action:z.literal('READ')}).strict(),base.extend({action:z.literal('CONFIRM_STAGE')}).strict(),base.extend({action:z.literal('REPORT_DISPLAY_FAILURE')}).strict(),
 ])
 const conflict=(code:string,message:string):never=>{throw new StudyCommandError(409,code,message)}
@@ -74,8 +76,19 @@ export function advanceLearningDraft(source:NativeLearning,draft:LearningDraft,i
   if (input.action==='REPORT_DISPLAY_FAILURE') {
     if (!reading) return conflict('STAGE_LOCKED','当前页面没有学习材料或反馈')
     const prior=state.displayFailure
-    state.displayFailure=prior?{...prior,lastAt:at,count:prior.count+1}:{eventRef:randomUUID(),source:'PARTICIPANT_DISPLAY',firstAt:at,lastAt:at,count:1}
+    state.displayFailure=prior?{...prior,eventRef:state.needsRedisplay?prior.eventRef:randomUUID(),lastAt:at,count:prior.count+1}:{eventRef:randomUUID(),source:'PARTICIPANT_DISPLAY',firstAt:at,lastAt:at,count:1}
     state.needsRedisplay=true
+    return
+  }
+  if (input.action==='CONTINUE_AFTER_FAILURE') {
+    const failure=state.displayFailure
+    if (!reading || field?.fieldId!=='disposition' || !state.needsRedisplay || !failure || failure.eventRef!==input.eventRef)
+      return conflict('TECHNICAL_EVIDENCE_REQUIRED','请核对当前材料或反馈页的显示故障记录')
+    // The error screen establishes a reached opportunity. No successful material presentation or reading is inferred.
+    const content=state.fields[field.fieldId],presentedAt=content?.presentedAt??failure.firstAt
+    draft.steps.push({nodeKey:stage.nodeKey,presentedAt,confirmedAt:at,reviewPresentedAt:null,displayFailure:failure,
+      exposureKind:content?'CONTENT':'ERROR_SCREEN',fields:[{fieldId:field.fieldId,presentedAt,value:null,missingReason:'TECHNICAL_FAILURE'}]})
+    draft.pending=null
     return
   }
   if (input.action==='PRESENTED') {

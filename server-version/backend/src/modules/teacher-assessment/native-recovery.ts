@@ -17,7 +17,8 @@ export function teacherDraftForRecovery(current:Awaited<ReturnType<typeof delive
     const {stage,evidence,review,field}=learningProgress(slot.learning,lessonDraft)
     const pending=lessonDraft.pending, saved=field?pending?.fields[field.fieldId]:undefined
     return {...base,presented:!pending?.needsRedisplay && (review?Boolean(pending?.reviewPresentedAt):Boolean(saved)),value:saved?.value??null,
-      skipped:saved?.skipped??false,needsRedisplay:pending?.needsRedisplay??false,...(stage?{}:{confirmedResponses:values(evidence.responses)})}
+      skipped:saved?.skipped??false,needsRedisplay:pending?.needsRedisplay??false,
+      displayFailureRef:pending?.needsRedisplay?pending.displayFailure?.eventRef??null:null,...(stage?{}:{confirmedResponses:values(evidence.responses)})}
   }
   if (pathDraft && slot.dynamic) return {...base,presented:Boolean(pathDraft.pending),optionId:pathDraft.pending?.optionId??null,
     confirmedResponses:values(dynamicProgress(slot.dynamic,pathDraft).evidence.responses)}

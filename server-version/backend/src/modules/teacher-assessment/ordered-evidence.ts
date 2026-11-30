@@ -2,9 +2,9 @@ import type { compileCaptureStages } from './evidence-module'
 import { beginTeacherCapture } from './module-native-evidence'
 
 type OrderedSource = Pick<ReturnType<typeof compileCaptureStages>, 'moduleId' | 'runtime' | 'definition' | 'currentStage'>
-export type ConfirmedStage = {nodeKey:string; presentedAt:string; confirmedAt:string; fields:{fieldId:string;value:string|null}[]}
+export type ConfirmedStage = {nodeKey:string; presentedAt:string; confirmedAt:string; fields:{fieldId:string;value:string|null;missingReason?:'TECHNICAL_FAILURE'}[]}
 
-// Only confirmed, server-held steps advance a frozen path. Null is an explicitly skipped administered field.
+// Only confirmed, server-held steps advance a frozen path. A null field carries the recorded disposition for that administered opportunity.
 export function orderedEvidence(source: OrderedSource, draft: Parameters<typeof beginTeacherCapture>[1], steps: ConfirmedStage[]) {
   const identity = { definition:source.definition, definitionHash:source.runtime.sourceDefinitionHash }
   const choices = steps.flatMap(step=>step.fields.flatMap(field=>field.value===null?[]:[
@@ -16,7 +16,7 @@ export function orderedEvidence(source: OrderedSource, draft: Parameters<typeof 
   for (const step of steps) {
     evidence.expose(step.nodeKey,step.presentedAt)
     for (const field of step.fields) {
-      if (field.value===null) evidence.capture.unansweredReasons!.push({nodeKey:step.nodeKey,channelKey:field.fieldId,reason:'PARTICIPANT_SKIPPED'})
+      if (field.value===null) evidence.capture.unansweredReasons!.push({nodeKey:step.nodeKey,channelKey:field.fieldId,reason:field.missingReason??'PARTICIPANT_SKIPPED'})
       else evidence.commit(step.nodeKey,field.fieldId,field.value,step.confirmedAt)
     }
     confirm(step.nodeKey,step.confirmedAt)
