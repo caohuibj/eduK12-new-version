@@ -9,7 +9,8 @@ import { deliveryFor, loadAttempt, type DeliveryProvider } from './attempt-deliv
 import { allowTeacherResume } from './attempt-start'
 import { verifyAttemptExpiry, type ActorProof } from './attempt-access'
 import { advanceFixedDraft, fixedDraftInput, fixedFormalItem } from './native-fixed-draft'
-import { advanceStoryboardDraft, storyboardInput, storyboardItem, type StoryboardDraft } from './storyboard-native'
+import { FrozenFrameReadError } from './storyboard-asset'
+import { advanceStoryboardDraft, storyboardInput, storyboardItem, type NativeStoryboard, type StoryboardDraft, type VerifiedAssetFailure } from './storyboard-native'
 import { nativeIdentitySelect, teacherNativeDigest, teacherNativeLaunch, teacherNativeSubject, verifyLaunchContext, type TeacherNativeDraft } from './native-host'
 import { assertTeacherEnrollmentNotErased } from './withdrawal-index'
 import { StudyCommandError } from './study-service'
@@ -95,7 +96,18 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
       if (draft.version===1 && draft.history.length>=4096) return conflict('NATIVE_EVENT_LIMIT','本次原生作答已达到事件记录上限')
       let nextNode:string
       if (command.kind==='storyboard' && storyboard && draft.version===2) {
-        advanceStoryboardDraft(storyboard,draft,command.input,savedAt)
+        let failure:VerifiedAssetFailure|undefined
+        if (command.input.action==='CONFIRM_ASSET_FAILURE') {
+          const {nodeKey,frameId}=command.input
+          if (draft.items[nodeKey]?.renderMode!=='STORYBOARD_SVG') return conflict('TECHNICAL_EVIDENCE_REQUIRED','请先记录当前课堂图稿的呈现方式')
+          try {currentFrameBytes(ctx,storyboard,draft,child.compiledRuntimeHash,nodeKey,frameId)}
+          catch (error) {
+            if (!(error instanceof FrozenFrameReadError)) throw error
+            failure={eventRef:randomUUID(),source:'SERVER_ASSET_CHECK',causeCode:error.causeCode,frameId,at:savedAt}
+          }
+          if (!failure) return conflict('FRAME_AVAILABLE','当前冻结图稿可读取，可重试或切换文本模式')
+        }
+        advanceStoryboardDraft(storyboard,draft,command.input,savedAt,failure)
         nextNode=storyboardItem(storyboard,draft,attempt.id).itemId
       } else if (command.kind==='fixed' && fixed && draft.version===1) {
         const input=command.input
@@ -118,21 +130,29 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
   })
 }
 
+function currentFrameBytes(ctx:Awaited<ReturnType<typeof loadAttempt>>,source:NativeStoryboard,draft:StoryboardDraft,compiledRuntimeHash:string,itemId:string,frameId:string) {
+  const board=source.boards[draft.index]
+  if (!board || board.itemId!==itemId || !board.stimulus.frames.some(f=>f.frameId===frameId))
+    throw new StudyCommandError(404,'FRAME_UNAVAILABLE','当前没有此图稿')
+  const {attempt,access}=ctx
+  const identity={studyId:attempt.studyId,attemptId:attempt.id,attemptEpoch:attempt.attemptEpoch,moduleId:'B-OBS' as const,
+    compiledRuntimeHash,itemId:board.itemId}
+  const actor=access.enrollment.existingIdentityRef
+  return source.assets.readFrame(actor,{...identity,subjectUserId:actor},identity,frameId)
+}
+
 export async function readTeacherStoryboardFrame(db:PrismaClient,request:Target & {token?:string;itemId:string;frameId:string},provider:DeliveryProvider) {
   return db.$transaction(async tx=>{
     const ctx=await loadAttempt(tx,request)
     const {child,boardDraft,slot}=await deliveryFor(tx,ctx,request.moduleId,provider)
     if (!child || !boardDraft || !slot.storyboard) throw new StudyCommandError(404,'FRAME_UNAVAILABLE','当前没有此图稿')
     verifyLaunchContext(child,request.token)
-    const board=slot.storyboard.boards[boardDraft.index]
-    if (!board || board.itemId!==request.itemId || !board.stimulus.frames.some(f=>f.frameId===request.frameId))
-      throw new StudyCommandError(404,'FRAME_UNAVAILABLE','当前没有此图稿')
-    const identity={studyId:ctx.attempt.studyId,attemptId:ctx.attempt.id,attemptEpoch:ctx.attempt.attemptEpoch,
-      moduleId:'B-OBS' as const,compiledRuntimeHash:slot.compiledRuntimeHash,itemId:board.itemId}
-    const actor=ctx.access.enrollment.existingIdentityRef
     let frame
-    try {frame=slot.storyboard.assets.readFrame(actor,{...identity,subjectUserId:actor},identity,request.frameId)}
-    catch {throw new StudyCommandError(503,'FROZEN_ASSET_UNAVAILABLE','冻结图稿暂不可用')}
+    try {frame=currentFrameBytes(ctx,slot.storyboard,boardDraft,child.compiledRuntimeHash,request.itemId,request.frameId)}
+    catch (error) {
+      if (error instanceof FrozenFrameReadError) throw new StudyCommandError(503,'FROZEN_ASSET_UNAVAILABLE','冻结图稿暂不可用')
+      throw error
+    }
     if (ctx.access.study.status==='CLOSED') await allowTeacherResume(tx,ctx.access,ctx.attempt)
     await verifyAttemptExpiry(tx,ctx.access)
     return frame

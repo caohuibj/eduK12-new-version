@@ -12,9 +12,10 @@ export function storyboardFinal(source:NativeStoryboard,draft:StoryboardDraft,sn
     evidence.expose(node,saved.presentedAt)
     for (const field of board.responseFields) {
       const value=saved.fields[field.id]
-      if (saved.skippedFields.includes(field.id)) {
-        if (value?.trim()) return inconsistentFinal()
-        evidence.capture.unansweredReasons!.push({nodeKey:node,channelKey:field.id,reason:'PARTICIPANT_SKIPPED'})
+      const invalid=saved.technicalFields?.includes(field.id)
+      if (invalid || saved.skippedFields.includes(field.id)) {
+        if (value?.trim() || (invalid && (!saved.assetFailure || saved.skippedFields.includes(field.id)))) return inconsistentFinal()
+        evidence.capture.unansweredReasons!.push({nodeKey:node,channelKey:field.id,reason:invalid?'TECHNICAL_FAILURE':'PARTICIPANT_SKIPPED'})
       } else {
         if (!value?.trim() || value.length>field.maxLength) return inconsistentFinal()
         evidence.commit(node,field.id,value,saved.confirmedAt)

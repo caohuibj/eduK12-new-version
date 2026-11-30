@@ -9,6 +9,10 @@ const identity = z.object({ studyId: z.string().min(1), attemptId: z.string().mi
   moduleId: z.literal('B-OBS'), compiledRuntimeHash: z.string().regex(/^[a-f0-9]{64}$/), itemId: z.string().min(1) }).strict()
 const sha = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex')
 
+export class FrozenFrameReadError extends Error {
+  constructor(readonly causeCode:'READ_ERROR'|'DIGEST_MISMATCH') {super('Frozen frame unavailable')}
+}
+
 export function compileStoryboardAssets(root: string, boards: ReturnType<typeof projectStoryboard>[], runtimeHash: string) {
   const bytes = readFileSync(join(root, 'manifest.json'))
   if (sha(bytes) !== '7561ed4ccea5b8dfe01276bb07f8735663932a6b5125cd4ee7fd6755274879f0') throw new Error('Teacher asset manifest mismatch')
@@ -25,8 +29,9 @@ export function compileStoryboardAssets(root: string, boards: ReturnType<typeof 
     const frame = frames.get(frameId)
     if (!subjectUserId || actorId !== subjectUserId || slot.compiledRuntimeHash !== runtimeHash || !frame ||
         frame.itemId !== slot.itemId || (Object.keys(slot) as (keyof typeof slot)[]).some(k => slot[k] !== request[k])) throw new Error('Frame unavailable')
-    const data = readFileSync(join(root, frame.path))
-    if (sha(data) !== frame.digest) throw new Error('Frozen frame digest mismatch')
+    let data:Buffer
+    try {data=readFileSync(join(root,frame.path))} catch {throw new FrozenFrameReadError('READ_ERROR')}
+    if (sha(data)!==frame.digest) throw new FrozenFrameReadError('DIGEST_MISMATCH')
     return { contentType: 'image/svg+xml' as const, sha256: frame.digest, data }
   }
   return { readFrame }

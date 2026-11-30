@@ -9,10 +9,12 @@ type Bank=ReturnType<typeof loadTeacherBank>
 export type NativeStoryboard={boards:Bank['storyboards'];assets:NonNullable<Bank['storyboardAssets']>}
 const mode=z.enum(['STORYBOARD_SVG','ACCESSIBLE_TEXT'])
 const nodeKey=z.string().min(1).max(128),at=z.iso.datetime()
+const assetFailure=z.object({eventRef:z.uuid(),source:z.literal('SERVER_ASSET_CHECK'),causeCode:z.enum(['READ_ERROR','DIGEST_MISMATCH']),frameId:nodeKey,at}).strict()
+export type VerifiedAssetFailure=z.infer<typeof assetFailure>
 const fields=z.record(z.string(),z.string().max(2000))
 const boardDraftSchema=z.object({version:z.literal(2),moduleId:z.literal('B-OBS'),childId:z.uuid(),definitionHash:z.string().regex(/^[0-9a-f]{64}$/),
   epoch:z.number().int().positive(),acknowledgedAt:at,entryResponse:z.literal('ACKNOWLEDGED'),index:z.number().int().min(0).max(6),
-  items:z.record(nodeKey,z.object({presentedAt:at,renderMode:mode,fields,confirmedAt:at.optional(),skippedFields:z.array(nodeKey).max(4),
+  items:z.record(nodeKey,z.object({presentedAt:at,renderMode:mode,fields,confirmedAt:at.optional(),skippedFields:z.array(nodeKey).max(4),technicalFields:z.array(nodeKey).max(4).optional(),assetFailure:assetFailure.optional(),
     views:z.array(z.object({frameId:nodeKey.nullable(),renderMode:mode,firstAt:at,lastAt:at,count:z.number().int().positive()}).strict()).max(10)}).strict())}).strict()
 export type StoryboardDraft=z.infer<typeof boardDraftSchema>
 const base=z.object({revision:z.number().int().positive(),nodeKey})
@@ -22,6 +24,7 @@ export const storyboardInput=z.discriminatedUnion('action',[
   base.extend({action:z.literal('WRITE_FIELD'),fieldId:nodeKey,text:z.string().max(2000)}).strict(),
   base.extend({action:z.literal('CONTINUE'),skippedFieldIds:z.array(nodeKey).max(4).default([])}).strict(),
   base.extend({action:z.literal('SKIP')}).strict(),
+  base.extend({action:z.literal('CONFIRM_ASSET_FAILURE'),frameId:nodeKey}).strict(),
 ])
 const conflict=(code:string,message:string):never=>{throw new StudyCommandError(409,code,message)}
 export function readStoryboardDraft(child:TeacherNativeChild & {teacherDraftCipher:string|null}) {
@@ -50,7 +53,7 @@ function recordView(item:StoryboardDraft['items'][string],frameId:string|null,ti
   if (seen) {seen.count++;seen.lastAt=time}
   else item.views.push({frameId,renderMode:item.renderMode,firstAt:time,lastAt:time,count:1})
 }
-export function advanceStoryboardDraft(source:NativeStoryboard,draft:StoryboardDraft,input:z.infer<typeof storyboardInput>,time:string) {
+export function advanceStoryboardDraft(source:NativeStoryboard,draft:StoryboardDraft,input:z.infer<typeof storyboardInput>,time:string,verifiedFailure?:VerifiedAssetFailure) {
   const board=source.boards[draft.index]
   if (!board || input.nodeKey!==board.itemId) return conflict('STAGE_LOCKED','只可操作当前观察案例')
   const saved=draft.items[board.itemId]
@@ -69,7 +72,12 @@ export function advanceStoryboardDraft(source:NativeStoryboard,draft:StoryboardD
       saved.fields[field.id]=input.text
     } else {
       const missing=board.responseFields.filter(f=>!saved.fields[f.id]?.trim()).map(f=>f.id)
-      if (input.action==='SKIP') {saved.fields={};saved.skippedFields=board.responseFields.map(f=>f.id)}
+      if (input.action==='CONFIRM_ASSET_FAILURE') {
+        if (!verifiedFailure || saved.renderMode!=='STORYBOARD_SVG' || verifiedFailure.frameId!==input.frameId || verifiedFailure.at!==time)
+          return conflict('TECHNICAL_EVIDENCE_REQUIRED','需要当前图稿的服务端故障记录')
+        saved.assetFailure=verifiedFailure
+        saved.technicalFields=missing
+      } else if (input.action==='SKIP') {saved.fields={};saved.skippedFields=board.responseFields.map(f=>f.id)}
       else {
         if (missing.length!==input.skippedFieldIds.length || missing.some(id=>!input.skippedFieldIds.includes(id)))
           return conflict('BLANK_FIELDS_UNCONFIRMED','请确认要跳过的空白字段')

@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer, type Server } from 'node:http'
@@ -15,6 +16,7 @@ import { createLinkedResearchIdentity, hashResearchCredential } from '../../modu
 import { generateToken } from '../../utils/jwt'
 import { deriveSituationalAssignment } from '../../modules/situational/situation-assignment'
 import { validateSituationalResearchCapture } from '../../modules/situational/situation-research-capture'
+import { compileStoryboardAssets } from '../../modules/teacher-assessment/storyboard-asset'
 import type { StoryboardDraft } from '../../modules/teacher-assessment/storyboard-native'
 import { factsFromNativeChoices } from '../../modules/teacher-assessment/native-choice-facts'
 import { compilePractice } from '../../modules/teacher-assessment/practice'
@@ -928,6 +930,26 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
           await save('VIEW_FRAME',node,{frameId:frame.frameId})
         }
         previousUrl=assetBase+first.assetUrl
+        if (i===source.boards.length-1) {
+          const failed={frameId:first.frameId}, original=source.assets
+          const wrongMode=await save('CONFIRM_ASSET_FAILURE',node,failed,409)
+          expect(wrongMode.error.code).toBe('TECHNICAL_EVIDENCE_REQUIRED')
+          await save('PRESENTED',node,{renderMode:'STORYBOARD_SVG'})
+          await save('WRITE_FIELD',node,{fieldId:field.fieldId,text})
+          expect((await save('CONFIRM_ASSET_FAILURE',node,failed,409)).error.code).toBe('FRAME_AVAILABLE')
+          const temporary=mkdtempSync(join(tmpdir(),'teacher-frame-failure-'))
+          try {
+            copyFileSync(join(root,'manifest.json'),join(temporary,'manifest.json'))
+            mkdirSync(join(temporary,'assets'))
+            source.assets=compileStoryboardAssets(temporary,source.boards,page.data.compiledRuntimeHash)
+            expect((await fetch(previousUrl,{headers})).status).toBe(503)
+            writeFileSync(join(temporary,board.stimulus.frames[0].asset),'<svg/>')
+            expect((await fetch(previousUrl,{headers})).status).toBe(503)
+            await save('CONFIRM_ASSET_FAILURE',node,failed)
+          } finally {source.assets=original;rmSync(temporary,{recursive:true,force:true})}
+          responses.push({sceneKey:node+'-RESPONSE',channelKey:field.fieldId,responseValue:text})
+          continue
+        }
         if (i) {await save('SKIP',node);continue}
         await save('VIEW_FRAME',node,{frameId:first.frameId})
         await save('PRESENTED',node,{renderMode:'ACCESSIBLE_TEXT'})
@@ -950,9 +972,14 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(raw.payloadHash).toBe(submitted.data.receipt.payloadHash)
       const payload=decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(raw.payloadEncrypted)
       expect(payload.responses.map(({sceneKey,channelKey,responseValue})=>({sceneKey,channelKey,responseValue}))).toEqual(responses)
-      expect(payload.researchCapture?.unansweredReasons).toHaveLength(23)
+      expect(payload.researchCapture?.unansweredReasons?.filter(r=>r.reason==='PARTICIPANT_SKIPPED')).toHaveLength(19)
+      expect(payload.researchCapture?.unansweredReasons?.filter(r=>r.reason==='TECHNICAL_FAILURE')).toEqual(source.boards[5].responseFields.slice(1).map(f=>({
+        nodeKey:source.boards[5].itemId+'-RESPONSE',channelKey:f.id,reason:'TECHNICAL_FAILURE'})))
       const row=await db.situationalAttempt.findUniqueOrThrow({where:{id:child}})
       const observation=decryptUnifiedRuntimePayload<StoryboardDraft>(row.teacherDraftCipher!)
+      const affected=observation.items[source.boards[5].itemId]
+      expect(affected.assetFailure).toMatchObject({source:'SERVER_ASSET_CHECK',causeCode:'DIGEST_MISMATCH',eventRef:expect.stringMatching(/^[0-9a-f-]{36}$/),frameId:source.boards[5].stimulus.frames[0].frameId})
+      expect(affected.skippedFields).toEqual([])
       expect(observation.items[source.boards[0].itemId].views).toEqual(expect.arrayContaining([
         expect.objectContaining({renderMode:'STORYBOARD_SVG',frameId:source.boards[0].stimulus.frames[0].frameId,count:2}),
         expect.objectContaining({renderMode:'ACCESSIBLE_TEXT',frameId:source.boards[0].stimulus.frames[0].frameId,count:1})]))
