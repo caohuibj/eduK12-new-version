@@ -25,12 +25,16 @@ type Code = 'PILOT_ONLY' | 'REPORT_RESTRICTED' | 'NO_SUPPORT_OWNER' | 'REFERENCE
 const harmPlans = new Set(['stu_school_wellbeing_v1', 'stu_school_context_v1', 'stu_support_function_t_v1', 'stu_support_function_p_v1'])
 export const stopSupport = (code: Code): never => { throw new StudentDevelopmentError(code) }
 
-export function assertSupportRehearsal() {
+export function studentDevelopmentRehearsalAvailable() {
   let url: URL
-  try { url = new URL(process.env.DATABASE_URL ?? '') } catch { return stopSupport('PILOT_ONLY') }
+  try { url = new URL(process.env.DATABASE_URL ?? '') } catch { return false }
   const named = /(?:test|ci)/i.test(url.pathname) || (process.env.CI === 'true' && url.pathname === '/ptool')
-  if (process.env.NODE_ENV !== 'test' || process.env.STUDENT_DEVELOPMENT_SUPPORT_REHEARSAL !== 'true'
-    || !['127.0.0.1', 'localhost'].includes(url.hostname) || !named) return stopSupport('PILOT_ONLY')
+  return process.env.NODE_ENV === 'test' && process.env.STUDENT_DEVELOPMENT_SUPPORT_REHEARSAL === 'true'
+    && ['127.0.0.1', 'localhost'].includes(url.hostname) && named
+}
+
+export function assertSupportRehearsal() {
+  if (!studentDevelopmentRehearsalAvailable()) return stopSupport('PILOT_ONLY')
 }
 
 function supportDeclaration(publication: CompositePublicationPlanV1) {

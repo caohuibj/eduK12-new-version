@@ -6,11 +6,11 @@ import { PRIVATE_STUDENT_BANK_SHA256 } from './private-bank'
 import { reasoningConfigSchema, reasoningConfigVersion, reasoningReportVersion, reasoningTaskFromIdentity } from './reasoning/identity'
 import { createHash } from 'node:crypto'
 import { canonicalHash, retainImmutableCanonicalValue } from '../assessment-runtime/canonical'
-import { buildCompositePublicationPlan, type CompositePublicationSlotV1 } from '../assessment-runtime/composite-publication-plan'
+import { buildCompositePublicationPlan, type CompositePublicationSlotV1, type StudentDevelopmentReportIdentity } from '../assessment-runtime/composite-publication-plan'
 import { selectStudentDevelopmentPlan, StudentDevelopmentError, studentDevelopmentManifestHash,
   type StudentDevelopmentSelection, type StudentDevelopmentSlot } from './plans'
 
-type ReportIdentity = { key: string; version: string; digest: string }
+type ReportIdentity = StudentDevelopmentReportIdentity
 type ContentIdentity =
   | { family: 'SCALE'; toolKey: string; contentVersion: string; parameterVersion: string; reportVersion: string; digest: string }
   | { family: 'FORM_SECTION'; toolKey: string; contentVersion: string; reportVersion: string; digest: string }
@@ -135,6 +135,7 @@ export async function compileStudentDevelopmentDraft(input: {
   const publication = buildCompositePublicationPlan({
     compositeId: input.compositeId, title: plan.title, slots: structuredClone(compositeSlots),
     studentDevelopment: { ...input.selection, declarationHash: studentDevelopmentManifestHash },
+    studentDevelopmentReport: structuredClone(report),
     ...(plan.planKey === 'H_A' ? { instruction: '这些问题帮助我们了解在学校学习和生活的体验，不是考试，也不会影响你的成绩或参加活动的机会。你可以不回答、随时停止。如果你希望获得帮助，可以告诉学校负责支持的老师。我们会尽量保护你的信息，但如果有紧急安全需要，工作人员可能按规定联系能够提供帮助的人。' } : {}),
     ...(visits ? { instruction: plan.planKey === 'G_A'
       ? '安排两次作答。第一次完成背景、图形矩阵和条件推理后，保存退出。第二次完成空间旋转、兴趣和机会问项。每次安排在 30 分钟内。'
