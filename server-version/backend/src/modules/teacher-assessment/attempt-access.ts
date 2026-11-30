@@ -36,7 +36,8 @@ export async function participantAttemptAccess(tx:Prisma.TransactionClient,enrol
       AND p.owner_user_id=st.owner_id AND s.authorized_owner_id=st.owner_id AND s.revoked_at IS NULL
       AND (s.valid_until IS NULL OR s.valid_until>clock_timestamp()) AND e.revoked_at IS NULL
       AND (e.synthetic OR e.valid_until IS NOT NULL) AND e.verified_at<=clock_timestamp()
-      AND (e.valid_until IS NULL OR e.valid_until>clock_timestamp()) FOR SHARE OF st,s,o,p,e,n`
+      AND (e.valid_until IS NULL OR e.valid_until>clock_timestamp()) AND public.teacher_lock_authority_row(s.tableoid,s.ctid,s.xmin) AND public.teacher_lock_authority_row(e.tableoid,e.ctid,e.xmin)
+      FOR SHARE OF st,o,p,n`
   if (!locked) return denyAttempt()
   const study=await tx.teacherStudy.findUniqueOrThrow({where:{id:enrollment.studyId},select:{id:true,status:true,ownerId:true,reservedManifestId:true,manifest:true}})
   const manifest=study.manifest

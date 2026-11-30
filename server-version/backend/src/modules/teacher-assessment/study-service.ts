@@ -34,7 +34,8 @@ export async function studyProjectScope(tx: Tx, actor: string, operation: Operat
     WHERE p.owner_user_id=${actor} AND s.authorized_owner_id=${actor} AND o.status='ACTIVE'
       AND s.revoked_at IS NULL AND (s.valid_until IS NULL OR s.valid_until>clock_timestamp()) AND ${permission}
       ${projectId ? Prisma.sql`AND p.id=${projectId}` : Prisma.empty}
-    ORDER BY s.project_id LIMIT 2 FOR SHARE OF s,p,o`
+    AND public.teacher_lock_authority_row(s.tableoid,s.ctid,s.xmin)
+    ORDER BY s.project_id LIMIT 2 FOR SHARE OF p,o`
   if (!rows.length) return deny()
   if (rows.length > 1) fail(409,'PROJECT_CONTEXT_REQUIRED','请选择当前 Survey 项目')
   try { await authorizedProject(tx, actor, rows[0].projectId, true) }
@@ -98,9 +99,10 @@ export async function runStudyCommand(db: PrismaClient, rawContext: Command, bod
       if (preview.blockingErrors.length) throw new StudyCommandError(422,'PUBLICATION_NOT_READY','当前项目未通过发布预检',preview.blockingErrors)
       if (payload.expectedManifestHash !== preview.manifestHash) fail(409,'MANIFEST_CONFLICT','清单已变化，请重新预检')
       const approval = await tx.$queryRaw<{id:string}[]>`
-        SELECT id FROM teacher_study_approvals WHERE study_id=${studyId}::uuid AND record_ref=${payload.approvalRecordRef}
+        SELECT id FROM teacher_study_approvals a WHERE study_id=${studyId}::uuid AND record_ref=${payload.approvalRecordRef}
           AND contact_ref=${payload.participantContactRef} AND manifest_hash=${preview.manifestHash}
-          AND revoked_at IS NULL AND (valid_until IS NULL OR valid_until>clock_timestamp()) FOR SHARE`
+          AND revoked_at IS NULL AND (valid_until IS NULL OR valid_until>clock_timestamp())
+          AND public.teacher_lock_authority_row(a.tableoid,a.ctid,a.xmin)`
       if (!approval.length) throw new StudyCommandError(422,'PUBLICATION_NOT_READY','批准记录或参与者联系入口不适用于本次发布',[{code:'APPROVAL_UNAVAILABLE',path:'approvalRecordRef',message:'需要与本次清单、联系入口匹配的有效批准记录'}])
       approvalId = approval[0].id
       await tx.teacherManifest.create({data:{id:manifestId,studyId,manifestHash:preview.manifestHash,payload:json(preview.frozenManifestPreview),publicationTerms:json({specVersion:catalog.specVersion,draft,organizationId:scope.organizationId,ownerId:cmd.actorId,audiencePolicyHash:scope.audiencePolicyHash,authorityRef:scope.authorityRef,allowsDeclaredAdult:scope.allowsDeclaredAdult,wavePlan:frozenWavePlan(scope.wavePlanRef,catalog.wavePlan,schedules,catalog.practiceHash).payload}),createdBy:cmd.actorId}})

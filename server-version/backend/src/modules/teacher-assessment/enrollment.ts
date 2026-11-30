@@ -62,7 +62,8 @@ export async function enrollTeacherParticipant(db:PrismaClient, request:z.infer<
         AND s.revoked_at IS NULL AND (s.valid_until IS NULL OR s.valid_until>clock_timestamp())
         AND identity.research_code=${proof.data.researchCode} AND identity.credential_hash=${credentialHash}
         AND identity.status='ACTIVE' AND identity.credential_revoked_at IS NULL
-      FOR SHARE OF st,s,o,p FOR UPDATE OF identity`
+      AND public.teacher_lock_authority_row(s.tableoid,s.ctid,s.xmin)
+      FOR SHARE OF st,o,p FOR UPDATE OF identity`
     if (!scope) return denied()
     const terms = teacherConsentTerms.parse(scope.terms)
     await assertTeacherEnrollmentNotErased(tx,scope.projectId,studyId,scope.identityId,key)
@@ -79,8 +80,9 @@ export async function enrollTeacherParticipant(db:PrismaClient, request:z.infer<
       SELECT id,evidence_ref AS "evidenceRef",synthetic,adult_status AS "adultStatus",teaching_status AS "teachingStatus",
         reads_chinese AS "readsChinese",ordinary_k12 AS "ordinaryK12",currently_teaching AS "currentlyTeaching",
         taught_in_last_year AS "taughtInLastYear",teaching_months AS "teachingMonths",cohort_code AS "cohortCode"
-      FROM teacher_participant_eligibility WHERE participant_id=${scope.identityId} AND project_id=${scope.projectId}
-        AND revoked_at IS NULL AND (synthetic OR valid_until IS NOT NULL) AND verified_at<=clock_timestamp() AND (valid_until IS NULL OR valid_until>clock_timestamp()) FOR SHARE`
+      FROM teacher_participant_eligibility e WHERE participant_id=${scope.identityId} AND project_id=${scope.projectId}
+        AND revoked_at IS NULL AND (synthetic OR valid_until IS NOT NULL) AND verified_at<=clock_timestamp() AND (valid_until IS NULL OR valid_until>clock_timestamp())
+        AND public.teacher_lock_authority_row(e.tableoid,e.ctid,e.xmin)`
     const facts=resolveTeacherEligibility(payload,terms,profile)
     const row=existing ?? await tx.teacherEnrollment.create({data:{id:randomUUID(),studyId,projectId:scope.projectId,
       existingIdentityRef:scope.identityId,participantPseudonym:randomUUID(),...facts,eligibilityDigest:canonicalHash(profile),

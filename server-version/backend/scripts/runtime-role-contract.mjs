@@ -42,6 +42,10 @@ export async function verifyRuntimePrivileges(db) {
     LEFT JOIN pg_depend d ON d.classid='pg_class'::regclass AND d.refclassid='pg_class'::regclass AND d.objid=c.oid AND d.deptype IN ('a','i')
     LEFT JOIN pg_class owning ON owning.oid=d.refobjid
     WHERE n.nspname='public' AND c.relkind='S'`)
+  if (tables.some(row => row.name === 'teacher_project_scopes')) {
+    const [authority] = await db.$queryRawUnsafe("SELECT has_function_privilege(current_user,to_regprocedure('public.teacher_lock_authority_row(regclass,tid,xid)'),'EXECUTE') AS can_lock")
+    if (!authority?.can_lock) throw new Error('TEACHER_AUTHORITY_LOCK_UNAVAILABLE')
+  }
   const validTable = row => {
     const category = runtimeTablePolicy.tables[row.name]
     if (category === 'OPERATOR_ONLY') return !row.readable && row.read_only

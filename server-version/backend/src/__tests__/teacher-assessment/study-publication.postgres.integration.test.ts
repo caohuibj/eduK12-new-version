@@ -5,7 +5,8 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer, type Server } from 'node:http'
 import express from 'express'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import { prisma as db } from '../../config/database'
+import { PrismaClient } from '@prisma/client'
+import { prisma as runtime } from '../../config/database'
 import { decryptUnifiedRuntimePayload } from '../../modules/assessment-runtime/security'
 import type { SituationalRawSubmissionPayloadV1 } from '../../modules/situational/situational-raw-submission'
 import { csrfProtection } from '../../middleware/csrf'
@@ -27,6 +28,9 @@ import { practiceSeeds, localPractice } from './practice-fixture'
 import { catalog, cohortCatalog, cohortDraft, schedule, draft, digest } from './publication-fixture'
 
 const url = process.env.TEACHER_STUDY_TEST_DATABASE_URL
+const fixtureOwner = process.env.TEACHER_STUDY_FIXTURE_OWNER_URL
+// Operators seed independent approvals. Every HTTP route still uses the configured application role.
+const db = url && fixtureOwner ? new PrismaClient({datasources:{db:{url:fixtureOwner}}}) : runtime
 describe.skipIf(!url)('teacher study publication through Survey HTTP and PostgreSQL',() => {
   let server: Server, origin: string, ownerId: string, projectId: string, organizationId: string, cookie: string
   const csrf = randomUUID()
@@ -35,6 +39,11 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
   let release:{publication:PublicationCatalog;delivery:PracticeCatalog}|undefined
   beforeAll(async() => {
     if (url !== process.env.DATABASE_URL) throw new Error('Explicit teacher integration database must match the application database')
+    if (fixtureOwner) {
+      const owner = new URL(fixtureOwner), app = new URL(url!)
+      if (owner.host!==app.host || owner.pathname!==app.pathname || owner.username===app.username)
+        throw new Error('Fixture owner and restricted application must use distinct roles on the same test database')
+    }
     vi.stubEnv('SURVEY_WORKSPACE_ENABLED','true')
     vi.stubEnv('SURVEY_PUBLICATION_ENABLED','true')
     vi.stubEnv('DATA_ENCRYPTION_KEY','34'.repeat(32))
@@ -64,8 +73,30 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
   })
   afterAll(async() => {
     if (server) await new Promise<void>(resolve => server.close(() => resolve()))
-    await db.$disconnect()
+    if (db!==runtime) await db.$disconnect()
+    await runtime.$disconnect()
     vi.unstubAllEnvs()
+  })
+  it.skipIf(!fixtureOwner)('locks the observed authority version while the runtime cannot provision or rewrite grants',async()=>{
+    for (const table of ['teacher_project_scopes','teacher_study_approvals','teacher_participant_eligibility','teacher_early_wave_approvals']) {
+      const [row]=await runtime.$queryRaw<{readable:boolean;writable:boolean}[]>`SELECT has_table_privilege(${table},'SELECT') AS readable,
+        (has_any_column_privilege(${table},'UPDATE') OR has_any_column_privilege(${table},'INSERT')
+         OR has_table_privilege(${table},'DELETE,TRUNCATE,TRIGGER')) AS writable`
+      expect(row).toEqual({readable:true,writable:false})
+    }
+    const [previous]=await db.$queryRaw<{tid:string;version:string}[]>`SELECT ctid::text AS tid,xmin::text AS version FROM teacher_project_scopes WHERE project_id=${projectId}`
+    await runtime.$transaction(async tx=>{
+      const [locked]=await tx.$queryRaw<{ok:boolean}[]>`SELECT public.teacher_lock_authority_row(tableoid,ctid,xmin) AS ok
+        FROM teacher_project_scopes WHERE project_id=${projectId}`
+      expect(locked.ok).toBe(true)
+      await expect(db.$transaction(async owner=>{
+        await owner.$executeRaw`SET LOCAL lock_timeout='150ms'`
+        await owner.$executeRaw`UPDATE teacher_project_scopes SET can_publish=can_publish WHERE project_id=${projectId}`
+      })).rejects.toMatchObject({meta:{code:'55P03'}})
+    })
+    await db.$executeRaw`UPDATE teacher_project_scopes SET can_publish=can_publish WHERE project_id=${projectId}`
+    const [stale]=await runtime.$queryRaw<{ok:boolean}[]>`SELECT public.teacher_lock_authority_row('public.teacher_project_scopes',${previous.tid}::tid,${previous.version}::xid) AS ok`
+    expect(stale.ok).toBe(false)
   })
   async function post(path:string,body:unknown,key:string=randomUUID(),headers:Record<string,string>={},method='POST') {
     const result = await fetch(origin+path,{method,headers:{'Content-Type':'application/json',Cookie:cookie,

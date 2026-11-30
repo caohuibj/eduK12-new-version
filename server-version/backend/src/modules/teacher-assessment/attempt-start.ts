@@ -35,9 +35,9 @@ async function createAttempt(tx:Prisma.TransactionClient,access:Access,wave:Wave
     layout=singleVisitPlan(frozen,counter.starts)
   } else {
     const assignment=await tx.teacherFormAssignment.findUnique({where:{enrollmentId:enrollment.id}})
-    const [approval]=await tx.$queryRaw<{reason:string}[]>`SELECT reason FROM teacher_early_wave_approvals
+    const [approval]=await tx.$queryRaw<{reason:string}[]>`SELECT reason FROM teacher_early_wave_approvals a
       WHERE enrollment_id=${enrollment.id}::uuid AND wave=${wave} AND owner_id=${study.ownerId} AND revoked_at IS NULL
-      AND approved_at<=clock_timestamp() AND valid_until>clock_timestamp() FOR SHARE`
+      AND approved_at<=clock_timestamp() AND valid_until>clock_timestamp() AND public.teacher_lock_authority_row(a.tableoid,a.ctid,a.xmin)`
     startedAt=await databaseTime(tx)
     layout=longitudinalVisitPlan(frozen,manifest.publicationTerms,assignment,wave,startedAt,access.firstExposureAt)
     if (compareTeacherInstants(startedAt,layout.windowSnapshot.windowStart)<0) {
