@@ -28,15 +28,23 @@ export function situationalResponseHistoryIdentities(definition: SituationRuntim
 export function validateSituationalResearchCapture(input: {
   definition: SituationRuntimeDefinition; definitionHash: string; assignment: SituationalAssignmentManifest;
   responses: SituationalResponse[]; capture?: SituationalResearchCapture;
-},host:'STANDARD'|'TEACHER'='STANDARD'): SituationalResearchCapture | undefined {
+},host:'STANDARD'|'TEACHER'|'TEACHER_A_REASONING_V1'='STANDARD'): SituationalResearchCapture | undefined {
   const { definition, responses } = input
   const staged = definition.schemaVersion === 2 && definition.flow.nodes.some(n => n.nodeType === 'SCENE' && n.responseStages)
   const sequential = definition.schemaVersion === 2 && Boolean(definition.flow.confirmationOrder)
   if (!input.capture) { if (sequential || staged || definition.schemaVersion === 2 && definition.researchAssignment) throw new Error('Frozen research design requires capture evidence'); return undefined }
-  const capture = (host==='TEACHER'?teacherResearchCaptureSchema:researchCaptureSchema).parse(input.capture)
+  const capture = (host==='STANDARD'?researchCaptureSchema:teacherResearchCaptureSchema).parse(input.capture)
   if (capture.definitionHash !== input.definitionHash || capture.assignmentIdentity !== input.assignment.assignmentIdentity) throw new Error('Research capture frozen identity mismatch')
   if (definition.schemaVersion !== 2) throw new Error('Research capture requires V2')
   if (sequential && currentOrderedNode(definition, capture.events, capture.unansweredReasons) !== null) throw new Error('Final submission has unconfirmed stages')
+  // The A v1 reasoning form administers its optional confidence probe only after a substantive answer.
+  const omittedConfidence=new Set<string>()
+  if (host==='TEACHER_A_REASONING_V1') {
+    for (const response of responses) if (response.channelKey==='answer' && response.responseValue==='DONT_KNOW') omittedConfidence.add(response.sceneKey)
+    for (const reason of capture.unansweredReasons??[]) if (reason.channelKey==='answer' && reason.reason==='PARTICIPANT_SKIPPED') omittedConfidence.add(reason.nodeKey)
+  }
+  const omitted=(nodeKey:string,stage:{stageKey:string;kind:string;channelKeys:string[]})=>omittedConfidence.has(nodeKey) &&
+    stage.stageKey==='confidence' && stage.kind==='POST_CHOICE_PROBE' && stage.channelKeys.length===1 && stage.channelKeys[0]==='confidence'
   const validator = createSituationalResponseValidator(asLinearSituationDefinition(definition))
   const current = new Map<string, SituationalResponse>(), first = new Set<string>(), exposures = new Set<string>(), confirmed = new Set<string>(), probeExposed = new Set<string>()
   let lastTime = -1
@@ -50,6 +58,7 @@ export function validateSituationalResearchCapture(input: {
     const expected = currentHistories.get(node.sceneKey)
     const identity = `${node.nodeKey}:${event.historyIdentity}`
     const pair = `${node.sceneKey}:${event.channelKey ?? ''}`
+    if (omittedConfidence.has(node.nodeKey) && (event.stageKey==='confidence' || event.channelKey==='confidence')) throw new Error('Evidence for an unadministered confidence probe')
     if (event.type !== 'RESPONSE_INVALIDATED' && expected !== event.historyIdentity) throw new Error('Research event belongs to unreachable or stale measurement history')
     if (event.type === 'NODE_EXPOSED') { exposures.add(identity); continue }
     if (!exposures.has(identity)) throw new Error('Response/probe event requires prior node exposure')
@@ -63,6 +72,7 @@ export function validateSituationalResearchCapture(input: {
     }
     if (event.type === 'STAGE_CONFIRMED') {
       if (!stage) throw new Error('Unknown confirmed stage')
+      if (host==='TEACHER_A_REASONING_V1' && stage.kind==='POST_CHOICE_PROBE' && !probeExposed.has(stageIdentity)) throw new Error('Cannot confirm an unexposed teacher probe')
       const scene = definition.scenes.find(s => s.sceneKey === node.sceneKey)!
       if (stage.channelKeys.some(k => node.channelPolicies?.find(p => p.channelKey === k)?.required !== false && !current.has(`${scene.sceneKey}:${k}`))) throw new Error('Confirmed stage lacks required response')
       confirmed.add(stageIdentity); continue
@@ -70,7 +80,7 @@ export function validateSituationalResearchCapture(input: {
     if (event.type === 'NODE_CONFIRMED') {
       const scene = definition.scenes.find(s => s.sceneKey === node.sceneKey)!
       if (scene.channels.some(c => node.channelPolicies?.find(p => p.channelKey === c.channelKey)?.required !== false && !current.has(`${scene.sceneKey}:${c.channelKey}`))) throw new Error('Confirmed node lacks required response')
-      if (node.responseStages?.some(s => !confirmed.has(`${identity}:${s.stageKey}`))) throw new Error('Confirmed node lacks stage confirmation')
+      if (node.responseStages?.some(s => !omitted(node.nodeKey,s) && !confirmed.has(`${identity}:${s.stageKey}`))) throw new Error('Confirmed node lacks stage confirmation')
       continue
     }
     if (!event.channelKey) throw new Error('Response event requires channel identity')
@@ -105,6 +115,7 @@ export function validateSituationalResearchCapture(input: {
   for (const reason of capture.unansweredReasons ?? []) {
     const node = definition.flow.nodes.find(n => n.nodeKey === reason.nodeKey)
     if (node?.nodeType !== 'SCENE' || !histories.has(node.sceneKey) || !definition.scenes.find(s => s.sceneKey === node.sceneKey)?.channels.some(c => c.channelKey === reason.channelKey) || node.channelPolicies?.find(p => p.channelKey === reason.channelKey)?.required !== false) throw new Error('Missingness reason requires an administered optional opportunity')
+    if (reason.channelKey==='confidence' && omittedConfidence.has(node.nodeKey)) throw new Error('Missingness reason for an unadministered probe')
     const pair = `${node.sceneKey}:${reason.channelKey}`
     if (reasons.has(pair) || responses.some(r => `${r.sceneKey}:${r.channelKey}` === pair)) throw new Error('Duplicate/answered missingness reason')
     reasons.add(pair)
@@ -116,7 +127,7 @@ export function validateSituationalResearchCapture(input: {
   if (current.size !== responses.length) throw new Error('Capture contains unsubmitted current responses')
   for (const node of definition.flow.nodes) if (node.nodeType === 'SCENE' && histories.has(node.sceneKey)) {
     const identity = `${node.nodeKey}:${histories.get(node.sceneKey)}`
-    if (!exposures.has(identity) || node.responseStages?.some(s => !confirmed.has(`${identity}:${s.stageKey}`))) throw new Error('Final path has unexposed or unconfirmed stages')
+    if (!exposures.has(identity) || node.responseStages?.some(s => !omitted(node.nodeKey,s) && !confirmed.has(`${identity}:${s.stageKey}`))) throw new Error('Final path has unexposed or unconfirmed stages')
   }
   return capture
 }

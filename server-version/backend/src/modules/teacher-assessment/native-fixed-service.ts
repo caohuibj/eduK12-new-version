@@ -25,7 +25,6 @@ type Progress={revision:number;data:{nativeAttemptId:string;nativeDraftRevision:
 const startReceipt=z.object({childId:z.uuid(),expires:z.number().int().positive(),revision:z.number().int().positive()})
 
 export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'start'|'save',body:unknown,provider:DeliveryProvider) {
-  const input=op==='start'?ackInput.parse(body):fixedDraftInput.parse(body)
   const key=z.uuid().parse(request.key).toLowerCase()
   return db.$transaction(async tx=>{
     const ctx=await loadAttempt(tx,request)
@@ -38,6 +37,9 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
       if (!current.child) return conflict('NATIVE_NOT_STARTED','请先完成模块的开始确认')
       verifyLaunchContext(current.child,request.token)
     }
+    if (op==='save' && fixed.source.scenario==='A' && z.object({status:z.literal('TIMEOUT')}).safeParse(body).success)
+      throw new StudyCommandError(422,'ONLINE_TIMEOUT_NOT_SUPPORTED','在线作答可暂停恢复，不能写入超时答案')
+    const input=op==='start'?ackInput.parse(body):fixedDraftInput.parse(body)
     const requestHash=teacherNativeDigest(canonicalHash({op:'teacher-native-'+op,attempt:attempt.id,moduleId:request.moduleId,input,match:request.matchRevision??null}))
     const prior=await tx.teacherStudyCommand.findUnique({where:{actorId_idempotencyKey:{actorId,idempotencyKey:key}}})
     if (prior) {

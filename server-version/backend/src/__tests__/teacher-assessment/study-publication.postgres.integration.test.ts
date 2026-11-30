@@ -11,6 +11,9 @@ import { createWave } from '../../modules/survey/waves.service'
 import { prepareWave, openWave } from '../../modules/survey/waves.publish'
 import { createLinkedResearchIdentity, hashResearchCredential } from '../../modules/survey/identity.service'
 import { generateToken } from '../../utils/jwt'
+import { deriveSituationalAssignment } from '../../modules/situational/situation-assignment'
+import { validateSituationalResearchCapture } from '../../modules/situational/situation-research-capture'
+import { factsFromNativeChoices } from '../../modules/teacher-assessment/native-choice-facts'
 import { compilePractice } from '../../modules/teacher-assessment/practice'
 import { loadPracticeCatalog, type PracticeCatalog } from '../../modules/teacher-assessment/practice-delivery'
 import { loadPublicationCatalog, type PublicationCatalog } from '../../modules/teacher-assessment/study-publication'
@@ -769,6 +772,97 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       await post('/enrollments/'+actor.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),actor.headers)
       expect(await db.teacherModuleReceipt.findUnique({where:{id:saved.id}})).toBeNull()
       expect(await db.situationalRawSubmission.findUnique({where:{attemptId:child}})).toBeNull()
+    } finally {release=undefined}
+  },90000)
+
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each(['mixed','allSkipped'] as const)('seals both A fixed modules with %s evidence and unlocks learning',async mode=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release={publication:loadPublicationCatalog(root,'A'),delivery:loadPracticeCatalog(root,'A')}
+      const {path}=await activeTeacherStudy({...draft,selectedModules:[...release.publication.required]})
+      const actor=await enrollVisit(path),visit='/enrollments/'+actor.id+'/attempts'
+      const open=()=>post(visit,{wave:'SINGLE',resume:true},randomUUID(),actor.headers)
+      const {attemptId,attemptEpoch,modules}=(await open()).data
+      const prefix='/attempts/'+attemptId+'/modules/'
+      const read=async(path:string)=>{const res=await fetch(origin+path,{headers:actor.headers});expect(res.status).toBe(200);return res.json()}
+      expect(modules.slice(0,2).map((m:{moduleId:string})=>m.moduleId)).toEqual(['A-REASONING','A-SJT'])
+      for (const {moduleId} of modules.slice(0,2)) {
+        const reasoning=moduleId==='A-REASONING',slot=prefix+moduleId
+        let page=await read(slot+'/delivery')
+        for (let i=0;i<32 && page.data.items[0].type!=='MODULE_INSTRUCTION';i++) {
+          expect((await post(slot+'/practice',{revision:page.revision,pageId:page.data.items[0].itemId,action:'CONFIRM_PAGE'},randomUUID(),actor.headers)).status).toBe(200)
+          page=await read(slot+'/delivery')
+        }
+        const {definitionHash}=page.data
+        const started=await post(slot+'/native/start',{revision:page.revision,pageId:page.data.items[0].itemId,instructionConfirm:'ACKNOWLEDGED'},randomUUID(),actor.headers)
+        expect(started.status).toBe(200)
+        const child=started.data.nativeAttemptId, headers={...actor.headers,'X-Teacher-Launch-Context':started.data.launchContextToken}
+        let revision=1
+        const responses=[{sceneKey:moduleId+'-ENTRY',channelKey:'instruction_confirm',responseValue:'ACKNOWLEDGED'}]
+        const save=async(action:string,nodeKey:string,more:Record<string,unknown>={})=>{
+          const result=await post(slot+'/native/draft',{action,nodeKey,revision,...more},randomUUID(),headers,'PATCH')
+          expect(result.status).toBe(200)
+          revision=result.data.nativeDraftRevision
+        }
+        const hidden:string[]=[]
+        for (let i=0;i<12;i++) {
+          const screen=(await read(slot+'/delivery')).data.items[0],node=screen.itemId
+          expect(screen.currentStage).toBe('RESPONSE')
+          await save('PRESENTED',node)
+          if (i===0 && reasoning) {
+            const timeout=await post(slot+'/native/draft',{origin:'ONLINE',itemId:node,status:'TIMEOUT'},randomUUID(),headers,'PATCH')
+            expect(timeout).toMatchObject({status:422,error:{code:'ONLINE_TIMEOUT_NOT_SUPPORTED'}})
+          }
+          if (mode==='allSkipped' || i%4===0) {await save('SKIP',node);hidden.push(node);continue}
+          const nonanswer=i%4===1
+          const option=nonanswer?(reasoning?'DONT_KNOW':'UNABLE_TO_JUDGE'):screen.options[0].optionId
+          await save('SELECT',node,{optionId:option})
+          await save('CONTINUE',node)
+          responses.push({sceneKey:node,channelKey:'answer',responseValue:option})
+          if (!reasoning || nonanswer) {hidden.push(node);continue}
+          if (i===2) {
+            const resumed=await open()
+            const module=resumed.data.modules.find((m:{moduleId:string})=>m.moduleId===moduleId)
+            expect(module.nativeAttemptId).toBe(child)
+            headers['X-Teacher-Launch-Context']=module.launchContextToken
+          }
+          expect((await read(slot+'/delivery')).data.items[0].currentStage).toBe('CONFIDENCE')
+          await save('PRESENTED',node)
+          if (i%4===3) {await save('SKIP',node);continue}
+          await save('CONFIDENCE',node,{value:75})
+          await save('CONTINUE',node)
+          responses.push({sceneKey:node,channelKey:'confidence',responseValue:'c75'})
+        }
+        const key=randomUUID(),body={expectedModuleRevision:revision,nativeFinal:{submissionId:randomUUID(),definitionHash,attemptEpoch,responses}}
+        const done=await post(slot+'/submit',body,key,actor.headers)
+        expect(done.status).toBe(200)
+        expect((await post(slot+'/submit',body,key,actor.headers)).data).toEqual(done.data)
+        const raw=await db.situationalRawSubmission.findUniqueOrThrow({where:{attemptId:child}})
+        expect(raw.payloadHash).toBe(done.data.receipt.payloadHash)
+        const payload=decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(raw.payloadEncrypted)
+        const cap=payload.researchCapture!
+        expect(payload.responses.map(({sceneKey,channelKey,responseValue})=>({sceneKey,channelKey,responseValue}))).toEqual(responses)
+        expect(cap.events.filter(e=>e.type==='NODE_EXPOSED')).toHaveLength(13)
+        expect(cap.events.filter(e=>e.type==='PROBE_EXPOSED')).toHaveLength(reasoning && mode==='mixed'?6:0)
+        expect(cap.events.filter(e=>e.stageKey==='confidence' && hidden.includes(e.nodeKey))).toEqual([])
+        expect(cap.unansweredReasons?.filter(r=>r.channelKey==='answer')).toHaveLength(mode==='allSkipped'?12:3)
+        expect(cap.unansweredReasons?.filter(r=>r.channelKey==='confidence')).toHaveLength(reasoning && mode==='mixed'?3:0)
+        const {source,definition}=release.delivery.slots.get(moduleId)!.fixed!
+        const group=factsFromNativeChoices(source,payload).groups[0]
+        expect(group.validCount).toBe(mode==='allSkipped'?0:reasoning?9:6)
+        if (mode==='allSkipped') expect(group).toMatchObject({earned:null,validMax:null,coverage:0})
+        if (reasoning && mode==='mixed') {
+          const evidence={definition,definitionHash,assignment:deriveSituationalAssignment(definition,child,definitionHash),responses:payload.responses,capture:cap}
+          expect(()=>validateSituationalResearchCapture(evidence)).toThrow('unexposed or unconfirmed')
+          const anchor=cap.events.find(e=>e.type==='STAGE_CONFIRMED' && e.nodeKey===hidden[0])!
+          const fake=[...cap.events]
+          fake.splice(fake.indexOf(anchor)+1,0,{...anchor,type:'PROBE_EXPOSED',stageKey:'confidence'})
+          expect(()=>validateSituationalResearchCapture({...evidence,capture:{...cap,events:fake}},'TEACHER_A_REASONING_V1')).toThrow('unadministered')
+          const missing={nodeKey:hidden[0],channelKey:'confidence',reason:'PARTICIPANT_SKIPPED' as const}
+          expect(()=>validateSituationalResearchCapture({...evidence,capture:{...cap,unansweredReasons:[...cap.unansweredReasons!,missing]}},'TEACHER_A_REASONING_V1')).toThrow('unadministered')
+        }
+      }
+      expect((await read(prefix+'A-LEARNING/delivery')).data.items).toHaveLength(1)
     } finally {release=undefined}
   },90000)
 

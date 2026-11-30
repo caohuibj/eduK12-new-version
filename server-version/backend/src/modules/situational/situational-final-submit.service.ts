@@ -263,7 +263,8 @@ export function prepareSituationalFinalSubmission(input: SituationalFinalSubmitS
   }
   const normalized = normalizeSituationalSubmission(assignedDefinition, onlineNormalized?.responses ?? (legacyInput?.success ? legacyInput.data.responses : []), { requiredValidated: Boolean(onlineNormalized) })
   let researchCapture: typeof input.researchCapture
-  try { researchCapture = validateSituationalResearchCapture({ definition: assignedDefinition, definitionHash: snapshot.definitionHash, assignment, responses: normalized.responses, capture: input.researchCapture },row.teacherAttemptId!=null?'TEACHER':'STANDARD') }
+  try { researchCapture = validateSituationalResearchCapture({ definition: assignedDefinition, definitionHash: snapshot.definitionHash, assignment, responses: normalized.responses, capture: input.researchCapture },row.teacherAttemptId==null?'STANDARD':
+    row.teacherModuleId==='A-REASONING' && snapshot.instrumentKey==='A-REASONING' && snapshot.instrumentVersion==='1.0.0'?'TEACHER_A_REASONING_V1':'TEACHER') }
   catch (error) { throw new InstrumentFinalSubmitError('SUBMISSION_PAYLOAD_CONFLICT', String(error), 400) }
   const responses = normalized.responses
   const canonical = prepareCanonicalSubmission({ responses, ...(onlineNormalized ? { responseProtocol: 'sjt-online-response-v1', rawResponses: onlineNormalized.rawResponses } : {}), ...(researchCapture ? { researchCapture } : {}) })

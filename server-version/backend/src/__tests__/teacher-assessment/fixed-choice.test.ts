@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { randomBytes, randomUUID } from 'node:crypto'
-import { longitudinalFormFinal } from '../../modules/teacher-assessment/fixed-form-final'
+import { lockedChoiceFormFinal } from '../../modules/teacher-assessment/fixed-form-final'
 import { deriveSituationalFinalFacts, prepareSituationalFinalSubmission } from '../../modules/situational/situational-final-submit.service'
 import { situationalLegacyFinalSubmitSchema } from '../../modules/situational/situational-final-submit.schema'
 import { teacherSituationalRawSubmissionPayloadSchema } from '../../modules/situational/situational-raw-submission'
@@ -78,7 +78,7 @@ describe('teacher fixed choices', () => {
       const draft:TeacherNativeDraft={version:1,childId:id,moduleId:fixed.moduleId,definitionHash:snapshot.definitionHash,epoch:1,
         acknowledgedAt:ackAt,entryResponse:'ACKNOWLEDGED',index:1,history:[],items:{[item.itemId]:{presentedAt:at,updatedAt:at,
           answerConfirmedAt:at,optionId:null,confidence:null,skipped:true}}}
-      const native=longitudinalFormFinal(fixed,draft,snapshot,{submissionId:randomUUID(),attemptEpoch:1,definitionHash:snapshot.definitionHash,
+      const native=lockedChoiceFormFinal(fixed,draft,snapshot,{submissionId:randomUUID(),attemptEpoch:1,definitionHash:snapshot.definitionHash,
         responses:[{sceneKey:fixed.moduleId+'-ENTRY',channelKey:'instruction_confirm',responseValue:'ACKNOWLEDGED'}]})
       expect(situationalLegacyFinalSubmitSchema.safeParse(native).success).toBe(false)
       const row={id,teacherAttemptId:randomUUID(),status:'IN_PROGRESS',deliveryMode:'FINAL_ONLY',attemptEpoch:1,startedAt:start,
