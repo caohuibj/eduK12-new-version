@@ -953,8 +953,11 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     await db.surveyAccount.create({data:{userId:user.id,loginName:login,normalizedLogin:login}})
     await db.surveyResearcherGrant.create({data:{userId:user.id,status:'ACTIVE',grantedBy:ownerId}})
     await db.surveyMfaCredential.create({data:{userId:user.id,enabled:true,secretCipher:'synthetic-only'}})
-    const token=generateToken({userId:user.id,username:user.username,role:user.role,accountDomain:'SURVEY',tokenVersion:user.tokenVersion,mfaVerifiedAt:Math.floor(Date.now()/1000)})
-    return {id:user.id,headers:{Cookie:'huisurvey_research_session='+token+'; huisurvey_research_csrf='+csrf}}
+    function session(tokenVersion:number) {
+      const token=generateToken({userId:user.id,username:user.username,role:user.role,accountDomain:'SURVEY',tokenVersion,mfaVerifiedAt:Math.floor(Date.now()/1000)})
+      return {Cookie:'huisurvey_research_session='+token+'; huisurvey_research_csrf='+csrf}
+    }
+    return {id:user.id,headers:session(user.tokenVersion),session}
   }
 
   it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT || !fixtureOwner).each(['A','C'] as const)(
@@ -975,6 +978,14 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       const get=async(url:string,headers:Record<string,string>)=>{
         const result=await fetch(origin+url,{headers})
         return {status:result.status,...await result.json()}
+      }
+      async function waitForWaiter(tx:import('@prisma/client').Prisma.TransactionClient,pid:number) {
+        for (let i=0;i<100;i++) {
+          const [state]=await tx.$queryRaw<{waiting:boolean}[]>`SELECT EXISTS(SELECT 1 FROM pg_stat_activity a WHERE ${pid}::int=ANY(pg_blocking_pids(a.pid))) AS waiting`
+          if (state.waiting) return
+          await new Promise(resolve=>setTimeout(resolve,10))
+        }
+        throw new Error('Synthetic staff request did not reach the expected database lock')
       }
       for (const itemId of host?['A-I01','A-T01']:['C-PRACTICE-OBSERVER']) {
         const material=release.delivery.humanMaterials!.find(m=>m.itemId===itemId)!
@@ -1009,6 +1020,22 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         const [first,retry]=await Promise.all([post(endpoint,body,key,author.headers),post(endpoint,body,key,author.headers)])
         expect(first.status,first.error?.code).toBe(201)
         expect(first.data).toEqual(retry.data)
+        if (itemId==='A-I01') {
+          const coordinatorSeat={...assignment,id:randomUUID(),actorUserId:ownerId,observationUnitId:randomUUID()}
+          await db.teacherEvidenceAuthorAssignment.create({data:coordinatorSeat})
+          const existing=await db.teacherStudyCommand.findFirstOrThrow({where:{actorId:ownerId,studyId}})
+          const {canonicalHash}=await import('../../modules/assessment-runtime/canonical')
+          let command:ReturnType<typeof post>|undefined
+          try {
+            await db.$transaction(async tx=>{
+              const digest=canonicalHash([ownerId,existing.idempotencyKey])
+              const [blocker]=await tx.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid FROM pg_advisory_xact_lock(hashtextextended(${digest},0))`
+              command=post(endpoint,{...body,observationUnitId:coordinatorSeat.observationUnitId},existing.idempotencyKey)
+              await waitForWaiter(tx,blocker.pid)
+              await tx.$queryRaw`SELECT id FROM teacher_studies WHERE id=${studyId}::uuid FOR UPDATE NOWAIT`
+            })
+          } finally { if (command) expect((await command).error.code).toBe('IDEMPOTENCY_CONFLICT') }
+        }
         const record='/evidence-artifacts/'+first.data.artifactId
         expect((await get(record,person.headers)).status).toBe(403)
         expect((await get(record,{Cookie:cookie})).status).toBe(403)
@@ -1032,6 +1059,20 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         expect(stored.authorAssignmentId).toBe(assignment.id)
         expect(stored.payloadCipher).not.toContain('Synthetic')
         expect(await db.teacherStudyCommand.count({where:{evidenceArtifactId:stored.id}})).toBe(2)
+        if (itemId==='C-PRACTICE-OBSERVER') {
+          let oldSession:ReturnType<typeof get>|undefined
+          try {
+            await db.$transaction(async tx=>{
+              const [blocker]=await tx.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid FROM survey_participants WHERE id=${person.person.id} FOR UPDATE`
+              oldSession=get(record,author.headers)
+              await waitForWaiter(tx,blocker.pid)
+              const rotated=await tx.user.update({where:{id:author.id},data:{tokenVersion:{increment:1}}})
+              author.headers=author.session(rotated.tokenVersion)
+            })
+          } finally { if(oldSession) expect((await oldSession).status).toBe(403) }
+          // A genuinely renewed session can access its record until the underlying assignment is revoked.
+          expect((await get(record,author.headers)).status).toBe(200)
+        }
         await db.teacherEvidenceAuthorAssignment.update({where:{id:assignment.id},data:{revokedAt:new Date()}})
         expect((await get(record,author.headers)).status).toBe(403)
         expect((await post(endpoint,body,key,author.headers)).status).toBe(403)

@@ -15,7 +15,7 @@ import { withdrawalKey, fingerprint } from './withdrawal-index'
 type Tx = Prisma.TransactionClient
 type Action = { operation:'form'; assignmentId:string } | { operation:'read'|'seal'; artifactId:string } |
   { operation:'create'; attemptId:string }
-type Account = { userId:string; projectId?:string }
+type Account = { userId:string; tokenVersion:number; projectId?:string }
 const currentAuthor = (userId:string) => 'survey-user:' + userId
 
 async function loadAuthorSlot(tx:Tx, account:Account, action:Action, input:z.infer<typeof evidenceCreate>|undefined, provider:DeliveryProvider) {
@@ -47,7 +47,7 @@ async function loadAuthorSlot(tx:Tx, account:Account, action:Action, input:z.inf
     JOIN survey_researcher_grants r ON r.user_id=u.id JOIN survey_mfa_credentials m ON m.user_id=u.id
     WHERE g.id=${grant.id}::uuid AND g.actor_user_id=${account.userId} AND g.revoked_at IS NULL
       AND g.valid_from<=clock_timestamp() AND g.valid_until>clock_timestamp()
-      AND u.account_domain='SURVEY' AND u.is_active AND NOT u.is_frozen AND (u.expires_at IS NULL OR u.expires_at>clock_timestamp())
+      AND u.token_version=${account.tokenVersion} AND u.account_domain='SURVEY' AND u.is_active AND NOT u.is_frozen AND (u.expires_at IS NULL OR u.expires_at>clock_timestamp())
       AND r.status='ACTIVE' AND m.enabled AND public.teacher_lock_authority_row(g.tableoid,g.ctid,g.xmin)
     FOR SHARE OF u,a,r,m`
   if (!authorized) return denyAttempt()
@@ -112,11 +112,12 @@ export async function assignedEvidenceCommand(db:PrismaClient,account:Account,ac
   const writing = !!(input || seal)
   const commandKey = writing ? z.uuid().parse(key).toLowerCase() : undefined
   return db.$transaction(async tx=>{
-    const {grant,access,attempt,slot,projection,observationRubric,actor} = await loadAuthorSlot(tx,account,action,input,provider)
+    // Study administration uses the same actor/key ledger. Lock the command before either route can lock the study.
     if (writing) {
       const lock = canonicalHash([account.userId,commandKey])
       await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtextextended(${lock},0))`
     }
+    const {grant,access,attempt,slot,projection,observationRubric,actor} = await loadAuthorSlot(tx,account,action,input,provider)
     const row = await tx.teacherEvidenceArtifact.findUnique({where:{teacherAttemptId_itemId_observationUnitId_authorRef:{
       teacherAttemptId:attempt.id,itemId:slot.itemId,observationUnitId:slot.observationUnitId,authorRef:actor}}})
     if ((row && (row.authorAssignmentId !== grant.id || row.contentHash !== slot.contentHash || row.sourceType !== slot.sourceType)) ||

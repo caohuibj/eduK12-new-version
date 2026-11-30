@@ -230,7 +230,7 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
     if (req.get('Authorization') !== undefined || req.get('X-Survey-Research-Code') !== undefined) {
       throw new StudyCommandError(403,'SCOPE_DENIED','当前身份不能访问此任务')
     }
-    return {userId:req.user!.userId,projectId:req.get('X-Survey-Project-Id')}
+    return {userId:req.user!.userId,tokenVersion:req.user!.tokenVersion,projectId:req.get('X-Survey-Project-Id')}
   }
   teacherStudyRouter.get('/evidence-assignments',publicSurveyFeatureGuard,async(req,res,next)=>{
     try {
