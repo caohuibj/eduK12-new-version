@@ -1,12 +1,13 @@
-import { createHash, generateKeyPairSync, sign } from 'node:crypto'
+import { createHash, generateKeyPairSync, randomBytes, randomUUID, sign } from 'node:crypto'
 import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Prisma } from '@prisma/client'
+import { PrismaClient, type Prisma } from '@prisma/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { buildCognitiveProfileArtifact, cognitiveProfileArtifactHash } from '../../modules/assessment-authorization/cognitive-profile-artifact'
 import { sealSelectedConfigurationBinding } from '../../modules/assessment-authorization/selected-configuration'
 import { canonicalHash } from '../../modules/assessment-runtime/canonical'
+import { decryptUnifiedRuntimePayload } from '../../modules/assessment-runtime/security'
 import { compileMatrixFixedForms } from '../../modules/cognitive-ability/matrix/forms'
 import { generateMatrixCandidateBanks } from '../../modules/cognitive-ability/matrix/generator'
 import { requireCognitiveRegistryEntry } from '../../modules/cognitive/cognitive.registry'
@@ -17,8 +18,14 @@ import {
   surveyMatrixConsentTemplateHash, surveyMatrixReviewSigningBytes, verifySurveyMatrixReview,
 } from '../../modules/survey/cognitive-matrix-release'
 import { parseFrozenSurveyCognitiveProfile } from '../../modules/survey/cognitive-profile.definition'
-import type { SurveyFlowDraft } from '../../modules/survey/flow.definition'
-import type { ResearchFrozenUnit } from '../../modules/survey/publication.service'
+import { compileSurveyFlow, type SurveyFlowDraft } from '../../modules/survey/flow.definition'
+import type { ResearchFrozenPublication, ResearchFrozenUnit } from '../../modules/survey/publication.service'
+import { advanceSurveyControlledMatrix, startSurveyCognitive } from '../../modules/survey/cognitive.service'
+import type { SurveyCognitiveStoredResult } from '../../modules/survey/cognitive.results'
+import { hashResearchCredential } from '../../modules/survey/identity.service'
+import type { MatrixStepCommand } from '../../modules/cognitive-ability/runtime/matrix-checkpoint'
+import { loadControlledMatrixMaterial } from '../../modules/cognitive-ability/runtime/matrix-material'
+import { requireIsolatedReleaseDatabase } from '../integration/integration-env'
 
 const mocks = vi.hoisted(() => ({ grant: vi.fn(), measurement: vi.fn() }))
 vi.mock('../../modules/cognitive-ability/runtime/entry-admission-grants', () => ({
@@ -30,6 +37,7 @@ vi.mock('../../modules/measurement-content/repository', async importActual => ({
 }))
 
 const id = (part: number) => '00000000-0000-4000-8000-' + String(part).padStart(12, '0')
+const databaseUrl = process.env.SURVEY_COGNITIVE_TEST_DATABASE_URL
 const scope = { projectId: id(1), waveId: id(2), draftId: id(3) }
 const waveRevision = 5
 const consent = { version: 3, text: '成年研究参与者自愿同意并可以随时退出本项研究。', linkageNoticeConfirmed: false }
@@ -229,4 +237,100 @@ describe('Survey R01 reviewed source publishing', () => {
     writeReview({ ...fixture.payload, researchExport: { allowedItemIds: [fixture.form.practiceItemIds[0]], responseItemIds: [] } })
     await expect(freezeSurveyMatrixCatalogUnit(tx, input)).rejects.toMatchObject({ statusCode: 409 })
   })
+  it.skipIf(!databaseUrl)('persists one native FINAL through the public controlled matrix service', async () => {
+    requireIsolatedReleaseDatabase(databaseUrl!)
+    const db = new PrismaClient({ datasources: { db: { url: databaseUrl } } })
+    vi.stubEnv('SURVEY_WORKSPACE_ENABLED', 'true')
+    vi.stubEnv('SURVEY_PUBLICATION_ENABLED', 'true')
+    vi.stubEnv('DATA_ENCRYPTION_KEY', 'ab'.repeat(32))
+    const clock = Date.now(), opensAt = new Date(clock - 60_000), closesAt = new Date(clock + 3_600_000)
+    const validity = { validFrom: opensAt.toISOString(), validUntil: closesAt.toISOString() }
+    const [answered, , unreached] = fixture.form.orderedItemIds
+    const runtimeScope = { ...scope, projectId: randomUUID(), waveId: randomUUID() }
+    path = join(directory, 'survey-' + runtimeScope.waveId + '-' + runtimeScope.draftId + '.json')
+    const reviewed = {
+      ...fixture.payload, ...runtimeScope, ...validity, rightsApproval: { ...fixture.payload.rightsApproval, ...validity },
+      researchExport: { allowedItemIds: [answered, unreached], responseItemIds: [answered] },
+    }
+    writeReview(reviewed)
+    try {
+      const frozen = await freezeSurveyMatrixCatalogUnit(db, { ...input, ...runtimeScope, now: new Date(clock) })
+      const owner = await db.user.create({ data: {
+        username: 'matrix-service-' + randomUUID(), passwordHash: 'test-fixture-only', role: 'STUDENT', accountDomain: 'SURVEY',
+      } })
+      const administrator = await db.user.create({ data: {
+        username: 'matrix-service-admin-' + randomUUID(), passwordHash: 'test-fixture-only', role: 'ADMIN',
+        platformRole: 'SYSTEM_ADMIN', accountDomain: 'LEGACY',
+      } })
+      const loginName = 'matrix_' + randomUUID().replace(/-/g, '').slice(0, 16)
+      await db.surveyAccount.create({ data: { userId: owner.id, loginName, normalizedLogin: loginName } })
+      await db.surveyResearcherGrant.create({ data: { userId: owner.id, status: 'ACTIVE', grantedBy: administrator.id } })
+      await db.surveyMfaCredential.create({ data: { userId: owner.id, enabled: true, secretCipher: 'test-fixture-only' } })
+      const [publicId, publicationId, attemptId] = [randomUUID(), randomUUID(), randomUUID()]
+      const proof = { publicId, attemptId, accessCredential: randomBytes(32).toString('base64url') }
+      const units = [eligibility, frozen]
+      const publication: ResearchFrozenPublication = {
+        schemaVersion: 1, purpose: 'RESEARCH_ONLY', projectId: runtimeScope.projectId, waveId: runtimeScope.waveId,
+        collectionMode: 'SINGLE_UNLINKED', consentVersion: consent.version, linkageNoticeConfirmed: false,
+        consentDigest: surveyMatrixConsentTemplateHash(consent), runtimeStatus: 'SURVEY_FINAL_V1', units,
+        flow: compileSurveyFlow(flow, units, 'SINGLE_UNLINKED'),
+      }
+      const definitionDigest = canonicalHash(publication)
+      await db.surveyProject.create({ data: { id: runtimeScope.projectId, publicId, ownerUserId: owner.id, title: 'Synthetic Matrix',
+        collectionMode: 'SINGLE_UNLINKED', status: 'ACTIVE' } })
+      await db.surveyPublication.create({ data: { id: publicationId, projectId: runtimeScope.projectId, definitionDigest,
+        consentVersion: consent.version, version: 1, compiledSnapshot: JSON.parse(JSON.stringify(publication)) } })
+      await db.surveyWave.create({ data: { id: runtimeScope.waveId, projectId: runtimeScope.projectId, publicationId,
+        status: 'OPEN', ordinal: 1, title: 'Synthetic matrix wave', consentVersion: consent.version,
+        consentText: consent.text, opensAt, closesAt } })
+      await db.surveyWaveAttempt.create({ data: { id: attemptId, projectId: runtimeScope.projectId, waveId: runtimeScope.waveId,
+        sessionHash: hashResearchCredential(proof.accessCredential) } })
+      await db.surveyConsent.create({ data: { id: randomUUID(), projectId: runtimeScope.projectId, waveId: runtimeScope.waveId, attemptId,
+        consentVersion: consent.version, accepted: true } })
+      const session = await startSurveyCognitive(proof, 'matrix', {
+        priorAnswers: { eligibility: { age_band: ageQuestion.optionKey } },
+        administrationProvenance: { schemaVersion: 1, deviceClass: 'DESKTOP_LAPTOP', administrationMode: 'KEYBOARD_MOUSE' },
+      })
+      expect(session).toMatchObject({ controlledMatrix: true, randomSeed: '', config: {} })
+      const step = (expectedRevision: number, action: MatrixStepCommand) => advanceSurveyControlledMatrix(
+        proof, 'matrix', session.sessionId, { expectedRevision, attemptEpoch: session.attemptEpoch, action },
+      )
+      let current = await step(0, { type: 'start' })
+      const material = loadControlledMatrixMaterial('R01', parseFrozenSurveyCognitiveProfile(frozen.compiledDefinition).sessionSnapshot.config)
+      for (const itemId of [...fixture.form.practiceItemIds, answered]) {
+        const item = material.items.get(itemId)
+        if (item?.mode !== 'choice') throw new Error('Expected a synthetic choice')
+        expect(current.view?.item?.itemId).toBe(itemId)
+        current = await step(current.revision, { type: 'commit', command: {
+          type: 'answer', answer: { itemId, optionId: item.key }, elapsedMs: 7,
+        } })
+      }
+      const final = await step(current.revision, { type: 'commit', command: { type: 'withdraw' } })
+      expect(final).toMatchObject({ status: 'LOCKED', view: null, resultReference: { slotKey: 'matrix', epoch: 1 } })
+      const retry = await step(0, { type: 'refresh' })
+      expect(retry.resultReference).toEqual(final.resultReference)
+      await expect(step(final.revision, { type: 'commit', command: { type: 'withdraw' } })).rejects.toMatchObject({ statusCode: 409 })
+      const result = await db.surveyCognitiveResult.findUniqueOrThrow({ where: { sessionId: session.sessionId } })
+      expect(result.resultHash).toBe(final.resultReference?.resultHash)
+      expect(result.trialCount).toBe(1)
+      const stored = decryptUnifiedRuntimePayload<SurveyCognitiveStoredResult>(result.resultCipher)
+      expect(canonicalHash(stored)).toBe(result.resultHash)
+      expect(stored).toMatchObject({ referenceMode: 'none', metrics: { correct: 1, valid: 1, presented: 2 },
+        cognitiveAbilityResearch: { trials: [
+          { itemId: answered, sequenceIndex: 0, itemStatus: 'VALID', rawPoints: 1, responseMs: 7 },
+          { itemId: unreached, sequenceIndex: 2, itemStatus: 'NOT_PRESENTED', rawPoints: null },
+        ] } })
+      const raw = decryptUnifiedRuntimePayload(result.rawCipher)
+      expect(canonicalHash(raw)).toBe(result.rawHash)
+      expect(raw).toMatchObject({ trials: [{ trialIndex: 0, phase: 'test',
+        payload: { kind: 'COGNITIVE_ABILITY_MATRIX_V1', state: { endReason: 'WITHDRAWN' } } }] })
+      const checkpoints = await db.$queryRaw<Array<{ count: number }>>`
+        SELECT COUNT(*)::integer AS count FROM survey_cognitive_ability_matrix_checkpoints WHERE session_id = ${session.sessionId}
+      `
+      expect(checkpoints[0].count).toBe(0)
+    } finally {
+      await db.$disconnect()
+    }
+  }, 25_000)
+
 })

@@ -50,7 +50,7 @@ describe('Survey embedded cognitive lifecycle (component contract only)',()=>{
     await screen.findByText('此任务已提交')
     expect(callbacks.onCommitted).toHaveBeenCalledOnce()
     expect(callbacks.onCommitted).toHaveBeenCalledWith(reference)
-    expect(request.mock.calls.map(([path])=>path.split('/').at(-1))).toEqual(['read','controlled','controlled','controlled','controlled'])
+    expect(request.mock.calls.map(([path])=>path.split('/').pop())).toEqual(['read','controlled','controlled','controlled','controlled'])
     expect(request.mock.calls.slice(1).map(([, , body])=>[body.action.type,body.expectedRevision])).toEqual([
       ['refresh',0],['start',0],['commit',1],['refresh',1],
     ])
