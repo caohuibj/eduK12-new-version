@@ -26,6 +26,8 @@ import {
   getSchoolMathLearningType, mathLearningBand, mathLearningConfigVersion, mathLearningMaterialSha256, mathLearningVersion, defaultMathSupportAdministrationTimeZone, type MathLearningConfig,
 } from './learning-identity'
 import { bindMathLearningMaterial } from './learning-materials'
+import type { EducationStandardLeaf } from '../education-tools/public-source.standard'
+import { buildMathSupportReusedScale, mathSupportReusePinSchema } from './reuse-measurements'
 import { MathSupportEpisodeError } from './episode.service'
 
 const digest = z.string().regex(/^[a-f0-9]{64}$/)
@@ -59,6 +61,8 @@ export function readMathSupportFrozenEpisode(row: MathSupportEpisode) {
     || snapshot.snapshotHash !== row.snapshotHash || !digest.safeParse(snapshot.snapshotHash).success) {
     throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
   }
+  if (snapshot.reuseScalePins && !z.record(z.string(), mathSupportReusePinSchema).safeParse(snapshot.reuseScalePins).success)
+    throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
   const { snapshotHash, ...body } = snapshot
   if (canonicalHash(body) !== snapshotHash) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FROZEN_PLAN_CHANGED')
   return snapshot
@@ -71,7 +75,8 @@ export function assertMathSupportIntakeOpen(snapshot: Pick<ReturnType<typeof rea
     throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_PERIOD_CLOSED')
 }
 
-export function prepareMathSupportRolePublication(row: MathSupportEpisode, role: MathSupportRole) {
+export function prepareMathSupportRolePublication(row: MathSupportEpisode, role: MathSupportRole,
+  reusedScales: ReadonlyMap<string, EducationStandardLeaf> = new Map()) {
   const snapshot = readMathSupportFrozenEpisode(row)
   const { definition, materialBindings } = snapshot
   if (snapshot.mathSupportManifestHash !== mathSupportManifestHash)
@@ -96,7 +101,11 @@ export function prepareMathSupportRolePublication(row: MathSupportEpisode, role:
       continue
     }
     if (tool.origin === 'REUSE') {
-      coverage.push({ ...metadata, status: 'SOURCE_ADMISSION_PENDING' })
+      const original = reusedScales.get(slotKey)
+      if (original && role === 'STUDENT' && tool.kind === 'SCALE') {
+        slots.push(buildMathSupportReusedScale(position, slotKey, original))
+        coverage.push({ ...metadata, status: 'READY' })
+      } else coverage.push({ ...metadata, status: 'SOURCE_ADMISSION_PENDING' })
       continue
     }
     if (tool.kind === 'FORM_SECTION') {

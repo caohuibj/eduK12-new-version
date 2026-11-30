@@ -52,7 +52,7 @@ type ReportOption = {
 type ReportFilters = { className: string; options: ReportOption[] }
 type Metric =
   { id: string; label: string; state: 'SUPPRESSED' } |
-  { id: string; label: string; state: 'READY'; mean: number; validNRange: [number, number] }
+  { id: string; label: string; state: 'READY'; mean: number; validNRange: [number, number]; practice?: { prompt: string; description?: string | null } }
 type Report =
   { status: 'SUPPRESSED'; message: string } |
   { status: 'READY'; message: string; metrics: Metric[] }
@@ -138,6 +138,11 @@ export function SchoolMathSupportClassReport({ api, classId, band, period, bandN
         <h4>{metric.label}</h4>
         <p>{percent.format(metric.mean)} · 有效人数 {metric.validNRange.join('–')}</p>
         <meter min={0} max={1} value={metric.mean} aria-label={metric.label} />
+        {metric.practice && <details>
+          <summary>查看同类练习</summary>
+          <p>{metric.practice.prompt}</p>
+          {metric.practice.description && <p>{metric.practice.description}</p>}
+        </details>}
       </div>)}
       <p>{report.message}</p>
     </div>}

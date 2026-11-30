@@ -79,6 +79,8 @@ const toolSchema = z.object({
   status: z.string(),
   scientificMaturity: z.string(),
   productionAdmission: z.string().optional(),
+  defaultDependency: z.boolean().optional(),
+  assignmentEnabled: z.boolean().optional(),
 })
 export type MathSupportTool = Readonly<z.infer<typeof toolSchema>>
 

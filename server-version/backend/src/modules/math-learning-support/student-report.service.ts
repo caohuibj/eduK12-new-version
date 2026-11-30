@@ -1,6 +1,7 @@
 import type { AuthenticatedPrincipal } from '../../types'
 import { prisma } from '../../config/database'
 import type { MathSupportEpisode } from '@prisma/client'
+import { calculateScoreRanges } from '../scale/scale-scoring'
 import type { CompositeFinalFactsV1 } from '../assessment-runtime/composite-final.contract'
 import type { CompositePublicationPlanV1 } from '../assessment-runtime/composite-publication-plan'
 import { canonicalHash } from '../assessment-runtime/canonical'
@@ -97,7 +98,9 @@ export function buildPrivateStudentReport(input: {
     if (!slot || !fact) continue
     const sourceRef = () => sourceRefs.push({
       finalId: [facts.attemptId, facts.attemptEpoch].join(':'),
-      toolIdentity: { ...binding, definitionHash: slot.definitionHash, sourceResultHash: fact.sourceResultHash },
+      toolIdentity: { ...binding, definitionHash: slot.definitionHash, sourceResultHash: fact.sourceResultHash,
+        ...(slot.unitType === 'SCALE' && slot.mathSupportReuse ? { sourceId: slot.mathSupportReuse.combinationId,
+          materialHash: slot.mathSupportReuse.combinationHash, parameterVersion: slot.mathSupportReuse.parameterVersion } : {}) },
       sourceHash: factsHash,
     }) - 1
 
@@ -119,6 +122,38 @@ export function buildPrivateStudentReport(input: {
           + (value === null ? '本次回答还不足。' : '均值 ' + value.toFixed(2) + '/3。' + range)
         cards.push({ type: 'self', text, sourceRefIndices: [index], metric })
       }
+      continue
+    }
+    if (fact.unitType === 'SCALE' && slot.unitType === 'SCALE' && slot.mathSupportReuse) {
+      const ref = sourceRef()
+      const definitions = slot.definition.scoring.scores
+      if (fact.scaleId !== slot.scaleId || fact.scores.length !== definitions.length)
+        throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+      if (!slot.mathSupportReuse.respondent.numericScores) {
+        cards.push({ type: 'scope', text: slot.title + '的作答已记录。', sourceRefIndices: [ref] })
+        continue
+      }
+      const ranges = calculateScoreRanges(slot.definition)
+      definitions.forEach((dimension, index) => {
+        const [value, status, , used] = fact.scores[index]
+        const range = ranges.get(dimension.key)
+        if (!range || dimension.source.type !== 'items' || dimension.source.aggregation !== 'mean'
+          || (value !== null && (value < range.min || value > range.max)))
+          throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+        const plannedN = dimension.source.items.length
+        const validN = used?.length ?? plannedN
+        if (validN > plannedN || (status === 'not_calculable') !== (value === null))
+          throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_FINAL_INTEGRITY')
+        hasUsableEvidence ||= value !== null
+        const unit = range.min + '–' + range.max
+        const measured = value === null ? '本次没有可报告的均值。' : '原量尺 ' + unit + '，本次均值 ' + value.toFixed(dimension.displayPrecision) + '。'
+        cards.push({ type: 'self', text: dimension.label + '。' + measured, sourceRefIndices: [ref],
+          ...(slot.mathSupportReuse!.respondent.resultQualityDetails ? {
+            metric: { value, unit, validN, plannedN,
+              quality: value === null ? 'unavailable' : status === 'limited' ? 'limited' : 'complete' },
+          } : {}),
+        })
+      })
       continue
     }
     if (fact.unitType !== 'COGNITIVE' || slot.unitType !== 'COGNITIVE') continue

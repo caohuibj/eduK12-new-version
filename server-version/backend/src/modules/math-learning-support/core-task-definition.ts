@@ -11,6 +11,7 @@ import { mathCoreConfigSchema, mathCoreConfigVersion, mathCoreMaterialSha256, ma
   type MathCoreConfig, type MathCoreTestType } from './core-identity'
 import { bindMathCoreTask, loadMathCoreBank } from './core-materials'
 import { scoreMathCore } from './core-scoring'
+import { coreFacetCorrectKey, coreFacetPositions, coreFacetValidKey } from './core-facets'
 import { mathCoreStateSchema } from './core-steps'
 
 const tasks = {
@@ -30,6 +31,10 @@ const metrics = [
   ['notTaught', '未学题数', 'count', '未确认学习条件而未施测的题数。'],
   ['medianCorrectMs', '正确作答时长中位数', 'ms', '仅用于描述有效的正确作答。'],
 ] as const
+const facetMetrics = coreFacetPositions.flatMap(index => [
+  [coreFacetValidKey(index), '知识维度有效题数', 'count', '当前材料知识维度的有效作答数。'],
+  [coreFacetCorrectKey(index), '知识维度答对题数', 'count', '当前材料知识维度的有效正确答案数。'],
+] as const)
 const primary = ['correct', 'valid', 'planned', 'accuracy']
 const secondary = metrics.map(row => row[0]).filter(key => !primary.includes(key))
 const schema = z.object({
@@ -46,7 +51,7 @@ export function buildMathCoreExecution(testType: MathCoreTestType): RegistryEntr
       protocol: { schemaVersion: 1, key: [testType, mathCoreVersion, mathCoreVersion].join('/'), version: mathCoreVersion,
         clock: 'performance', randomizationAlgorithmVersion: 'fixed-math-support-v1', trialEnvelopeVersion: 1,
         phases: [{ key: 'test', persists: true, required: true }], measurementCriticalConfigPaths: ['*'] },
-      metricCategories: Object.fromEntries(metrics.map(([key]) => [key, testType])),
+      metricCategories: Object.fromEntries([...metrics, ...facetMetrics].map(([key]) => [key, testType])),
       qualityEffects: { noObservation: 'invalid', limited: 'limited' }, legacyStatus: 'DRAFT',
     },
     finalSubmission: { maxTrials: () => 1 },
@@ -64,13 +69,18 @@ export function buildMathCoreExecution(testType: MathCoreTestType): RegistryEntr
         return scoreMathCore(bank.get(id)!, state.trials)
       })() : null
       return { score: 0, showProductIndex: false,
-        metrics: Object.fromEntries(metrics.map(([key]) => [key, scored ? scored[key]
-          : key === 'planned' ? getMathSupportTool(id).itemCount! : key === 'accuracy' || key === 'medianCorrectMs' ? null : 0])),
+        metrics: {
+          ...Object.fromEntries(metrics.map(([key]) => [key, scored ? scored[key]
+            : key === 'planned' ? getMathSupportTool(id).itemCount! : key === 'accuracy' || key === 'medianCorrectMs' ? null : 0])),
+          ...Object.fromEntries(scored?.facets.flatMap(({ valid, correct }, index) => [
+            [coreFacetValidKey(index), valid], [coreFacetCorrectKey(index), correct],
+          ]) ?? []),
+        },
         qualityFlags: { noObservation: !state || !state.trials.length, limited: scored?.quality !== 'complete' },
       }
     },
     metricDefinitionVersion: mathCoreVersion,
-    metricDefinitions: Object.fromEntries(metrics.map(([key, label, unit, description]) =>
+    metricDefinitions: Object.fromEntries([...metrics, ...facetMetrics].map(([key, label, unit, description]) =>
       [key, metric(key, label, taxonomy, unit, 'descriptive', primary.includes(key) ? 'primary' : 'secondary', {
         description, availableProfiles: [...profileNames],
       })])),

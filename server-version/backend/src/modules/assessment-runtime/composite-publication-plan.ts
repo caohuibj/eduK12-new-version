@@ -4,6 +4,7 @@ import { canonicalHash, retainImmutableCanonicalValue } from './canonical'
 import { publicTemplateHash, publicTemplates, type PublicTemplateStore } from './public-templates'
 import { encodeCompositeUnitSeeds } from './composite-final.codec'
 import { runnerDefinition, type ScaleDefinitionV2 } from '../scale/scale-definition'
+import type { DisclosureCapabilitiesV1 } from '../scale/policy/types'
 import type { CompiledScalePolicyV1 } from '../scale/policy/compile'
 import type { AssessmentReferenceSetDefinition } from '../assessment-reference/reference'
 import type { CompiledInstrumentRuntimeV1 } from './types'
@@ -57,6 +58,10 @@ export type CompositePublicationScaleSlot = CompositeSlotMediaManifest & {
   referenceSets: AssessmentReferenceSetDefinition[]
   referencePolicy?: unknown
   mathSupportScale?: MathSupportFrozenScale
+  mathSupportReuse?: {
+    combinationId: string; combinationHash: string; parameterVersion: string; reportVersion: string
+    respondent: DisclosureCapabilitiesV1; teacher: DisclosureCapabilitiesV1; research: DisclosureCapabilitiesV1
+  }
 }
 
 export type CompositePublicationFormSectionSlot = CompositeSlotMediaManifest & {

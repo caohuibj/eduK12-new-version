@@ -9,6 +9,8 @@ import { getMathSupportTool, bandSchema, listMathSupportProfiles, type MathSuppo
 import { hasMathSupportClassSharing } from './class-sharing.service'
 import { projectMathSupportClassMetrics, type ClassMetricInput } from './class-aggregate'
 import { classReportQuerySchema } from './contracts'
+import { describeMathCoreFacets, readMathCoreFacetCounts } from './core-facets'
+import { loadMathCoreBank, type MathCoreTask } from './core-materials'
 import { mathCoreMaterialSha256 } from './core-identity'
 import { classAuthority, gradeBandFromRosterLabel, MathSupportEpisodeError } from './episode.service'
 import { assertStudentEnrollment, verifyMathSupportRoleConsent } from './role-assignment.service'
@@ -72,7 +74,7 @@ export async function listMathSupportClassReportOptions(actor: AuthenticatedPrin
   })) }
 }
 
-async function reportFacts(scope: { schoolId: string; classId: string }, option: ClassOption, window: Query['dateWindow']) {
+async function reportFacts(scope: { schoolId: string; classId: string }, option: ClassOption, window: Query['dateWindow'], task: MathCoreTask) {
   const from = new Date(window.from + 'T00:00:00+08:00')
   const through = new Date(new Date(window.to + 'T00:00:00+08:00').getTime() + 86_400_000)
   const references = await prisma.$queryRaw<{ id: string }[]>`
@@ -86,7 +88,9 @@ async function reportFacts(scope: { schoolId: string; classId: string }, option:
       AND final.completed_at >= ${from} AND final.completed_at < ${through}
     ORDER BY final.completed_at DESC, link.id DESC
   `
-  const rows: ClassMetricInput['rows'][number][] = []
+  const rows: Record<string, ClassMetricInput['rows'][number][]> = {
+    [metricId]: [], ...Object.fromEntries(describeMathCoreFacets(task).map(facet => ['facet:' + facet.facet, []])),
+  }
   const observed = new Set<string>()
   for (const { id } of references) {
     const link = await prisma.mathSupportRoleLink.findUnique({ where: { id }, include: { episode: true } })
@@ -137,12 +141,17 @@ async function reportFacts(scope: { schoolId: string; classId: string }, option:
     if (accuracy === null) continue
     if (typeof valid !== 'number' || valid < 6 || valid > 8 || typeof correct !== 'number'
       || !Number.isInteger(valid) || !Number.isInteger(correct) || correct < 0 || correct > valid || accuracy !== correct / valid) throw invalid()
-    rows.push({ studentId: episode.subjectStudentId, sourceResultHash: metric.sourceResultHash, value: accuracy })
+    const observation = { studentId: episode.subjectStudentId, sourceResultHash: metric.sourceResultHash }
+    rows[metricId].push({ ...observation, value: accuracy })
+    for (const facet of readMathCoreFacetCounts(task, metric.metrics)) {
+      if (facet.valid > 0) rows['facet:' + facet.facet].push({ ...observation, value: facet.correct / facet.valid })
+    }
   }
   return rows
 }
 
-async function assertReportUnchanged(read: () => Promise<ClassMetricInput['rows']>, first: ClassMetricInput['rows']) {
+type ReportRows = Awaited<ReturnType<typeof reportFacts>>
+async function assertReportUnchanged(read: () => Promise<ReportRows>, first: ReportRows) {
   const current = await read()
   if (canonicalHash(current) !== canonicalHash(first)) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_CLASS_REPORT_CHANGED')
 }
@@ -151,28 +160,39 @@ export async function readMathSupportClassAggregate(actor: AuthenticatedPrincipa
   const scope = await readScope(actor, classId, query.band)
   const option = classOptions(query.band).find(item => item.toolIdentity === query.toolIdentity)
   if (!option) throw new MathSupportEpisodeError(422, 'MATH_SUPPORT_CLASS_REPORT_TOOL_UNAVAILABLE')
+  const task = loadMathCoreBank().get(option.toolId)
+  if (!task) throw invalid()
+  const facets = describeMathCoreFacets(task)
   return withCampusReportReleaseLock(scope.schoolId, async () => {
     await readScope(actor, classId, query.band)
-    const rows = await reportFacts(scope, option, query.dateWindow)
-    const input: ClassMetricInput = { id: metricId, label: '同一条件下的正确比例', unit: 'ratio', rows }
+    const rows = await reportFacts(scope, option, query.dateWindow, task)
+    const inputs: ClassMetricInput[] = [
+      { id: metricId, label: '同一条件下的正确比例', unit: 'ratio', rows: rows[metricId] },
+      ...facets.map(facet => ({ id: 'facet:' + facet.facet, label: facet.label, unit: 'ratio', rows: rows['facet:' + facet.facet] })),
+    ]
     const prior = await prisma.mathSupportClassPublication.findMany({
       where: { schoolId: scope.schoolId, toolIdentity: option.toolIdentity },
       select: { contributors: true },
     })
-    const { metrics, contributors } = projectMathSupportClassMetrics([input], prior.map(row => storedManifests.parse(row.contributors)))
+    const { metrics, contributors } = projectMathSupportClassMetrics(inputs, prior.map(row => storedManifests.parse(row.contributors)))
     const publicContext = { className: scope.className, band: query.band, tool: option,
       dateWindow: query.dateWindow, ruleVersion: 'class-privacy-v1' }
     if (!metrics.some(metric => metric.state === 'READY')) {
       return { status: 'SUPPRESSED' as const, ...publicContext, message: '当前条件下暂不展示班级汇总。' }
     }
-    await assertReportUnchanged(() => reportFacts(scope, option, query.dateWindow), rows)
+    await assertReportUnchanged(() => reportFacts(scope, option, query.dateWindow, task), rows)
     await readScope(actor, classId, query.band)
     const releaseHash = canonicalHash({ classId, toolIdentity: option.toolIdentity, contributors })
     const key = { schoolId: scope.schoolId, toolIdentity: option.toolIdentity, releaseHash }
     await prisma.mathSupportClassPublication.upsert({
       where: { schoolId_toolIdentity_releaseHash: key }, create: { ...key, classId, contributors }, update: {},
     })
-    return { status: 'READY' as const, ...publicContext, metrics, releaseHash,
+    const published = metrics.map(metric => {
+      if (metric.state !== 'READY' || metric.mean === 1) return metric
+      const practice = facets.find(facet => 'facet:' + facet.facet === metric.id)?.practice
+      return practice ? { ...metric, practice } : metric
+    })
+    return { status: 'READY' as const, ...publicContext, metrics: published, releaseHash,
       message: '汇总仅反映本次同类材料中的观察，可结合课堂例子安排复习。' }
   })
 }

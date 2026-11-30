@@ -4,6 +4,7 @@ import {
   getMathSupportExposure, getMathSupportProfile, getMathSupportTool, kitVersion, mathSupportManifestHash, reportIdentity,
   type MathSupportBand, type MathSupportRole, type MathSupportTool,
 } from './catalog'
+import type { MathSupportReusePin } from './reuse-measurements'
 import { bindPlannedMathSupportMaterial } from './material-bindings'
 import { compileRequestSchema, schoolPeriodSchema, schoolRetentionPolicySchema, type CompileRequest, curriculumConfirmationSchema } from './contracts'
 
@@ -112,6 +113,7 @@ export function freezeMathSupportSelection(input: {
   actualBand: MathSupportBand
   selection: CompileRequest
   curriculumConfirmation?: unknown
+  reuseScalePins?: Record<string, MathSupportReusePin>
 }) {
   const period = schoolPeriodSchema.parse(input.period)
   const retentionPolicy = schoolRetentionPolicySchema.parse(input.retentionPolicy)
@@ -131,6 +133,7 @@ export function freezeMathSupportSelection(input: {
     schemaVersion: 2 as const, kitVersion, mathSupportManifestHash, reportIdentity,
     schoolId: input.schoolId, episodeId: input.episodeId, confirmedBy: input.confirmedBy, frozenAt,
     period, retentionPolicy, definition, materialBindings, curriculumConfirmation,
+    ...(input.reuseScalePins && Object.keys(input.reuseScalePins).length ? { reuseScalePins: input.reuseScalePins } : {}),
     ...(input.selection.ageMonths !== undefined ? { ageMonths: input.selection.ageMonths } : {}),
   }
   return retainImmutableCanonicalValue({ ...structuredClone(payload), snapshotHash: canonicalHash(payload) })

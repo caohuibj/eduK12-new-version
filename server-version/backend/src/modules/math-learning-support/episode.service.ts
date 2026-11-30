@@ -7,9 +7,10 @@ import { resolveOrganizationAccessContext } from '../organization/access'
 import { currentClassDeliverySql } from '../organization/deliveryPolicy'
 import { appendAudit, executeCommand } from '../organization/service'
 import { bandSchema, kitVersion, mathSupportBandForGrade } from './catalog'
-import { assignMathSupportForm, freezeMathSupportSelection } from './compile'
+import { assignMathSupportForm, freezeMathSupportSelection, planMathSupportSlots } from './compile'
 import { compileRequestSchema, curriculumConfirmationSchema, purposeSchema } from './contracts'
 import { minimumMathSupportRetestDays, readMathSupportRetestOrigin } from './retest-origin'
+import { discoverMathSupportScalePins } from './reuse-measurements'
 import { resolveMathSupportSchoolSettings } from './school-settings'
 
 const id = z.string().guid()
@@ -183,9 +184,18 @@ export async function compileMathSupportEpisode(input: {
       if (row.form !== selection.form) throw new MathSupportEpisodeError(422, 'MATH_SUPPORT_FROZEN_FORM_MISMATCH')
       const curriculumConfirmation = await authorizeCurriculumConfirmation(tx, row, input.actor, selection.knowledgeStates)
       const settings = await resolveMathSupportSchoolSettings(tx, row.schoolId, row)
+      const { roles } = planMathSupportSlots(bandSchema.parse(row.band), selection)
+      const { pins: reuseScalePins, available: sourceChoices } = await discoverMathSupportScalePins(tx, {
+        schoolId: row.schoolId, holderId: row.responsibleActorId, slots: roles.STUDENT, choices: selection.reuseSourceChoices,
+      })
+      if (Object.entries(selection.reuseSourceChoices ?? {}).some(([slotKey, choice]) => reuseScalePins[slotKey]?.sourceKey !== choice))
+        throw new MathSupportEpisodeError(422, 'MATH_SUPPORT_EXACT_SCHOOL_SOURCE_CHOICE_INVALID')
+      const unresolved = roles.STUDENT.filter(slot => slot.state === 'READY_TO_RESOLVE' && slot.tool.origin === 'REUSE'
+        && slot.tool.kind === 'SCALE' && !reuseScalePins[slot.slotKey])
+      const unresolvedIds = new Set(unresolved.map(slot => slot.slotKey))
       const snapshot = freezeMathSupportSelection({
         schoolId: row.schoolId, episodeId: row.id, confirmedBy: input.actor.userId, frozenAt: new Date(),
-        ...settings, actualBand: bandSchema.parse(row.band), selection, curriculumConfirmation,
+        ...settings, actualBand: bandSchema.parse(row.band), selection, curriculumConfirmation, reuseScalePins,
       })
       const updated = await tx.mathSupportEpisode.updateMany({
         where: { id: row.id, revision: input.revision, status: 'DRAFT' },
@@ -195,9 +205,12 @@ export async function compileMathSupportEpisode(input: {
       await appendAudit(tx, { organizationId: row.schoolId, actorUserId: input.actor.userId, domainEventId,
         action: 'MATH_SUPPORT_PLAN_FROZEN', targetType: 'MATH_SUPPORT_EPISODE', targetId: row.id, payload: { snapshotHash: snapshot.snapshotHash } })
       return { ...metadata({ ...row, revision: row.revision + 1, snapshotHash: snapshot.snapshotHash }),
-        coverageIncomplete: snapshot.definition.coverageIncomplete,
+        coverageIncomplete: snapshot.definition.coverageIncomplete || unresolved.length > 0,
+        ...(Object.keys(sourceChoices).length ? { sourceChoices } : {}),
         roleSlots: Object.fromEntries(Object.entries(snapshot.definition.roles).map(([role, slots]) => [role, slots.map(slot => ({
-          id: slot.tool.id, state: slot.state, materialBand: slot.materialBand, ...(slot.reason ? { reason: slot.reason } : {}),
+          id: slot.tool.id, state: unresolvedIds.has(slot.slotKey) ? 'SOURCE_ADMISSION_PENDING' : slot.state, materialBand: slot.materialBand,
+          ...(unresolvedIds.has(slot.slotKey) ? { reason: 'EXACT_SCHOOL_SOURCE_REQUIRED' }
+            : slot.reason ? { reason: slot.reason } : {}),
         }))])),
       }
     },

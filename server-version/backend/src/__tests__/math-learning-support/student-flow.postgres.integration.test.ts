@@ -566,8 +566,12 @@ suite('School math support assignment through student report in PostgreSQL', () 
     }
     for (let batch = 0; batch < 3; batch++) await Promise.all(Array.from({ length: 3 }, () => addClassContributor()))
     const released = expectOk(await request(teacher, groupPath))
-    expect(released).toMatchObject({ status: 'READY', metrics: [{ state: 'READY', mean: 1, validNRange: [10, 14] }] })
-    expect(JSON.stringify(released)).not.toMatch(/studentId|sourceResultHash|facet|answer_key/)
+    expect(released).toMatchObject({ status: 'READY', metrics: expect.arrayContaining([
+      expect.objectContaining({ id: 'accuracy', state: 'READY', mean: 1, validNRange: [10, 14] }),
+      expect.objectContaining({ id: 'facet:quantity', label: '数量', state: 'READY', mean: 1, validNRange: [10, 14] }),
+      expect.objectContaining({ id: 'facet:relation', label: '数量关系', state: 'READY', mean: 1, validNRange: [10, 14] }),
+    ]) })
+    expect(JSON.stringify(released)).not.toMatch(/"(studentId|sourceResultHash|facet|answer_key)"/)
     expect(await prisma.mathSupportClassPublication.count({ where: { schoolId, classId } })).toBe(1)
     await addClassContributor()
     expect(expectOk(await request(teacher, groupPath))).toMatchObject({ status: 'SUPPRESSED' })

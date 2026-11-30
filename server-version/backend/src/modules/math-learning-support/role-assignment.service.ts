@@ -10,6 +10,7 @@ import { publicTemplatesForDatabase } from '../assessment-runtime/public-templat
 import { startCompositeWholeV2Attempt } from '../composite/whole-v2.routes'
 import { appendAudit, executeCommand } from '../organization/service'
 import { ensureMathSupportClassContext, listOwnMathSupportClassrooms } from './class-context.service'
+import { readMathSupportScalePins } from './reuse-measurements'
 import { assertEditor, classAuthority, MathSupportEpisodeError } from './episode.service'
 import {
   assertMathSupportIntakeOpen, assertMathSupportPilotAdmission, persistMathSupportRolePublication, prepareMathSupportRolePublication, readMathSupportFrozenEpisode,
@@ -142,6 +143,14 @@ export async function assignMathSupportEpisode(input: {
       assertMathSupportIntakeOpen(snapshot)
       if (episode.band === 'K' && (snapshot.ageMonths ?? 0) < 48)
         throw new MathSupportEpisodeError(422, 'MATH_SUPPORT_PRESCHOOL_AGE_NOT_ELIGIBLE')
+      const sourceSlots = snapshot.definition.roles.STUDENT
+      const pins = snapshot.reuseScalePins ?? {}
+      if (sourceSlots.some(slot => slot.state === 'READY_TO_RESOLVE' && slot.tool.kind === 'SCALE' && slot.tool.origin === 'REUSE'
+        && slot.tool.defaultDependency && !pins[slot.slotKey]))
+        throw new MathSupportEpisodeError(422, 'MATH_SUPPORT_EXACT_SCHOOL_SOURCE_REQUIRED')
+      const scaleSources = await readMathSupportScalePins(tx, { schoolId: episode.schoolId, holderId: episode.responsibleActorId,
+        pins, slots: sourceSlots }, { lock: true, withMaterials: true })
+      if (!scaleSources.valid) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_EXACT_SCHOOL_SOURCE_CHANGED')
       const selected: Array<{ role: IndependentRole; respondentId: string; relationshipId: string | null }> = [
         { role: 'STUDENT', respondentId: episode.subjectStudentId, relationshipId: null },
       ]
@@ -160,7 +169,7 @@ export async function assignMathSupportEpisode(input: {
       }) : null
       const assignmentIds: string[] = []
       for (const entry of selected) {
-        const { plan, coverage } = prepareMathSupportRolePublication(episode, entry.role)
+        const { plan, coverage } = prepareMathSupportRolePublication(episode, entry.role, scaleSources.materials)
         const publicationHash = await persistMathSupportRolePublication(tx, {
           plan, creatorId: input.actor.userId, scopeId: episode.id,
         })
@@ -353,6 +362,11 @@ export async function startMathSupportRole(actor: Person, id: string, commandKey
       assertMathSupportPilotAdmission(episode.schoolId, episode.band, snapshot.mathSupportManifestHash)
       assertMathSupportIntakeOpen(snapshot)
       const consent = await verifyMathSupportRoleConsent(tx, episode, link, undefined, true)
+      if (link.role === 'STUDENT') {
+        const current = await readMathSupportScalePins(tx, { schoolId: episode.schoolId, holderId: episode.responsibleActorId,
+          pins: snapshot.reuseScalePins ?? {}, slots: snapshot.definition.roles.STUDENT }, { lock: true, withMaterials: false })
+        if (!current.valid) throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_EXACT_SCHOOL_SOURCE_CHANGED')
+      }
       const plan = await loadCompositePublicationPlan(link.publicationHash, publicTemplatesForDatabase(tx))
       if (plan.compositeId !== link.compositeId) throw conflict()
       const attempt = await startCompositeWholeV2Attempt(tx, { id: randomUUID(), compositeAssessmentId: link.compositeId, plan,
