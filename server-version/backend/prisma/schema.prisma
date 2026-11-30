@@ -4948,3 +4948,15 @@ model MathSupportFollowUp {
   @@index([actionId, recordedAt], map: "math_support_followups_action_time_idx")
   @@map("math_support_followups")
 }
+
+model MathSupportClassPublication {
+  schoolId     String @map("school_id")
+  classId      String @map("class_id")
+  toolIdentity String @map("tool_identity")
+  releaseHash  String @map("release_hash")
+  contributors Json
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@id([schoolId, toolIdentity, releaseHash])
+  @@map("math_support_class_publications")
+}

@@ -61,7 +61,7 @@ async function parentRelationship(tx: Tx, studentId: string, parentId: string, r
   return relationship.id
 }
 
-async function assertStudentEnrollment(tx: Tx, episode: MathSupportEpisode, lock = false) {
+export async function assertStudentEnrollment(tx: Tx, episode: MathSupportEpisode, lock = false) {
   const now = new Date()
   const [row] = await tx.$queryRaw<{ id: string }[]>`
     SELECT student.id
@@ -208,11 +208,12 @@ async function readCurrentConsent(tx: Tx, episode: MathSupportEpisode, responden
   })
 }
 
-export async function verifyGuardianConsent(tx: Tx, episode: MathSupportEpisode, lock: boolean) {
+export async function verifyGuardianConsent(tx: Tx, episode: MathSupportEpisode, lock: boolean, allowedGuardianIds?: readonly string[]) {
   const notice = consentNotice(episode, 'GUARDIAN')
   const consents = await tx.assessmentAttemptConsent.findMany({
     where: { purpose: notice.purpose, visibilityScope: notice.visibilityScope, consentVersion,
       subjectUserId: episode.subjectStudentId, respondentType: 'PARENT',
+      ...(allowedGuardianIds ? { respondentUserId: { in: [...allowedGuardianIds] } } : {}),
       acceptedAt: { lte: new Date() }, revokedAt: null, supersedingConsent: null,
       OR: [{ priorConsentId: null }, { priorConsent: { revokedAt: null } }],
     }, distinct: ['respondentUserId'], select: { id: true, respondentUserId: true },
@@ -274,6 +275,13 @@ async function guardianScope(tx: Tx, actor: Person, episode: MathSupportEpisode)
   await assertStudentEnrollment(tx, episode)
   await parentRelationship(tx, episode.subjectStudentId, actor.userId)
   return consentNotice(episode, 'GUARDIAN')
+}
+
+export async function authorizeMathSupportGuardianSharing(tx: Tx, actor: Person, episode: MathSupportEpisode) {
+  const notice = await guardianScope(tx, actor, episode)
+  if (!await readCurrentConsent(tx, episode, actor.userId, notice)) {
+    throw new MathSupportEpisodeError(409, 'MATH_SUPPORT_GUARDIAN_CONSENT_REQUIRED')
+  }
 }
 
 export async function readMathSupportGuardianNotice(actor: Person, episodeId: string) {
@@ -381,7 +389,7 @@ export async function listOwnMathSupportWork(actor: Person) {
     const names = new Map(relationships.map(row => [row.studentUserId, row.student.username]))
     if (names.size) {
       const episodes = await prisma.mathSupportEpisode.findMany({
-        where: { subjectStudentId: { in: [...names.keys()] }, status: { in: ['ASSIGNED', 'IN_PROGRESS'] } },
+        where: { subjectStudentId: { in: [...names.keys()] }, status: { in: ['ASSIGNED', 'IN_PROGRESS', 'REPORT_READY', 'FOLLOW_UP'] } },
         orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: 30,
       })
       for (const episode of episodes) {

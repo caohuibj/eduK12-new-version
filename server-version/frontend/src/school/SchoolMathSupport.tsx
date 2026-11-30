@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, BookOpen, ClipboardList } from 'lucide-react'
 import { deferredPage } from '../components/page-loading/deferredPage'
 import { createEducationWholeV2Client } from '../modules/composite/whole-v2.client'
+import { SchoolMathSupportClassReport, SchoolMathSupportClassSharing } from './SchoolMathSupportClassReport'
 import { SchoolMathSupportActions, type MathSupportActionCard } from './SchoolMathSupportActions'
 import type { SchoolApi } from './SchoolRecovery'
 import './school-math-support.css'
@@ -16,7 +17,7 @@ type Assignment = TaskScope & { status: TaskStatus; band: string; assignedAt: st
 type GuardianCase = { episodeId: string; studentName: string; band: string; accepted: boolean }
 type Notice = { title: string; detail: string; sourceAccess: string; retentionNotice: string; retentionDays: number; disclosureHash: string }
 type Detail = TaskScope & { status: TaskStatus; attemptId: string | null; notice: Notice;
-  waitingForGuardian: boolean; consentAccepted: boolean }
+  waitingForGuardian: boolean; consentAccepted: boolean; classId?: string; band?: string; period?: { from: string; to: string } }
 type Report = { status: 'PENDING' } | { status: 'READY'; actionCards?: MathSupportActionCard[]; report: {
   title: string; revision: number
   sourceRefs?: Array<{ finalId: string }>
@@ -45,6 +46,8 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
   const [detail, setDetail] = useState<Detail>()
   const [guardian, setGuardian] = useState<{ episodeId: string; name: string; notice: Notice }>()
   const [report, setReport] = useState<Report>()
+  const [shareEpisodeId, setShareEpisodeId] = useState<string>()
+  const [showClassReport, setShowClassReport] = useState(false)
   const [attemptId, setAttemptId] = useState<string>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -94,6 +97,8 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
     setDetail(undefined)
     setGuardian(undefined)
     setReport(undefined)
+    setShowClassReport(false)
+    setShareEpisodeId(undefined)
     setAttemptId(undefined)
     setWork(await load())
   }
@@ -114,20 +119,27 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
   }
 
   return <section className="hs-panel hs-math-support" aria-label="数学学习支持">
-    {(detail || guardian || report) && <button type="button" className="hs-math-back" onClick={() => void act(close)} disabled={busy}>
+    {(detail || guardian || report || shareEpisodeId) && <button type="button" className="hs-math-back" onClick={() => void act(close)} disabled={busy}>
       <ArrowLeft size={17} aria-hidden="true" /> 返回任务列表
     </button>}
-    <h2>{report?.status === 'READY' ? report.report.title : guardian ? '监护人确认' : detail ? taskNames[detail.role] : '数学学习支持'}</h2>
+    <h2>{shareEpisodeId ? '班级汇总授权' : showClassReport ? '班级汇总' : report?.status === 'READY' ? report.report.title : guardian ? '监护人确认' : detail ? taskNames[detail.role] : '数学学习支持'}</h2>
     {error && <p role="alert">{error}</p>}
     {busy && <p role="status">正在处理…</p>}
 
-    {detail?.subjectLabel && !report && <p>{detail.subjectLabel}</p>}
-    {report?.status === 'READY' ? <div className="hs-math-report">
+    {detail?.subjectLabel && !report && !showClassReport && !shareEpisodeId && <p>{detail.subjectLabel}</p>}
+    {detail?.role === 'TEACHER_CLASS' && detail.classId && !showClassReport &&
+      <button type="button" onClick={() => setShowClassReport(true)}>查看班级汇总</button>}
+    {shareEpisodeId ? <SchoolMathSupportClassSharing api={api} episodeId={shareEpisodeId} /> :
+      showClassReport && detail?.classId && detail.band && detail.period ? <SchoolMathSupportClassReport
+        api={api} classId={detail.classId} band={detail.band} period={detail.period} bandNames={bandNames} /> :
+      report?.status === 'READY' ? <div className="hs-math-report">
       {report.report.cards.map((card, index) => <article key={index} className={'hs-math-report-' + card.type}><p>{card.text}</p></article>)}
       {detail && detail.role !== 'TEACHER_CLASS' && report.actionCards && <SchoolMathSupportActions
         key={detail.episodeId + ':' + detail.role} api={api} episodeId={detail.episodeId}
         ownerRole={detail.role === 'TEACHER_OBSERVER' ? 'TEACHER' : detail.role} suggestions={report.actionCards}
         evidenceRefs={[...new Set(report.report.sourceRefs?.map(ref => ref.finalId) ?? [])]} />}
+      {detail?.role === 'STUDENT' && Boolean(report.actionCards) &&
+        <button type="button" onClick={() => setShareEpisodeId(detail.episodeId)}>管理班级汇总授权</button>}
     </div> : guardian ? <div>
       <h3>{guardian.name}</h3>
       <ParticipationNotice notice={guardian.notice} />
@@ -174,6 +186,7 @@ export default function SchoolMathSupport({ api }: { api: SchoolApi }) {
             const notice = await api<Notice>(apiPath + '/episodes/' + encodeURIComponent(item.episodeId) + '/guardian-notice')
             setGuardian({ episodeId: item.episodeId, name: item.studentName, notice })
           })}>阅读说明</button>}
+          {item.accepted && <button type="button" disabled={busy} onClick={() => setShareEpisodeId(item.episodeId)}>管理班级汇总授权</button>}
         </article>)}
       </div>
     </> : !error && <p role="status">正在读取任务…</p>}

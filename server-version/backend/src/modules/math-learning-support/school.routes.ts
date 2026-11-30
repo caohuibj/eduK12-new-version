@@ -7,6 +7,11 @@ import { readOwnMathSupportClassReport } from './class-report.service'
 import { acceptMathSupportClassroomConsent, readMathSupportClassroom, startMathSupportClassroom } from './class-context.service'
 import { readOwnMathSupportEpisodeReport } from './student-report.service'
 import { success } from '../../utils/response'
+import { ReportingError } from '../reporting/types'
+import { readMathSupportClassSharing, updateMathSupportClassSharing, mathSupportClassSharingSchema } from './class-sharing.service'
+import { listMathSupportClassReportOptions, readMathSupportClassAggregate } from './class-aggregate.service'
+import { bandSchema } from './catalog'
+import { readMathSupportAdminStatus } from './admin-status.service'
 import { requireRecentSchoolMfa } from '../campus/mfa.middleware'
 import { OrganizationDomainError } from '../organization/types'
 import { mountCompositeWholeV2Routes } from '../composite/whole-v2.routes'
@@ -17,7 +22,7 @@ import {
   listOwnMathSupportWork, readMathSupportGuardianNotice, readMathSupportRole, startMathSupportRole,
 } from './role-assignment.service'
 import { MathSupportPlanError } from './compile'
-import { compileRequestSchema, episodeReportQuerySchema } from './contracts'
+import { classReportQuerySchema, compileRequestSchema, episodeReportQuerySchema } from './contracts'
 import {
   commandKeySchema, compileMathSupportEpisode, createEpisodeSchema, createMathSupportEpisode,
   episodeRevisionSchema, MathSupportEpisodeError, readMathSupportEpisode,
@@ -31,6 +36,8 @@ mathSupportSchoolRouter.use((_req, res, next) => {
 const taskMessages: Record<string, string> = {
   MATH_SUPPORT_GUARDIAN_CONSENT_REQUIRED: '请先由监护人阅读并确认参与说明。',
   MATH_SUPPORT_CONSENT_REQUIRED: '请先阅读并确认本人的参与说明。',
+  MATH_SUPPORT_CLASS_REPORT_CHANGED: '本班可用于汇总的记录已更新，请重新读取。',
+  MATH_SUPPORT_CLASS_REPORT_TOOL_UNAVAILABLE: '请选择与本班年段和施测条件相符的材料。',
   MATH_SUPPORT_ACTION_LIMIT: '当前档案已有两项待确认或进行中的行动，请先处理其中一项。',
   MATH_SUPPORT_ACTION_REVISION_CONFLICT: '行动已更新，请刷新后继续。',
   MATH_SUPPORT_ACTION_REVIEW_DATE_INVALID: '请选择保留期限内的回看日期。',
@@ -49,6 +56,7 @@ const handle = (operation: (req: Request) => Promise<unknown>, status = 200) =>
       return success(res, data)
     }).catch(cause => {
       if (cause instanceof MathSupportEpisodeError) return res.status(cause.statusCode).json({ code: cause.code, message: taskMessages[cause.code] ?? '当前档案不可操作' })
+      if (cause instanceof ReportingError) return res.status(cause.statusCode).json({ code: cause.code, message: '暂时无法生成班级汇总，请稍后重试。' })
       if (cause instanceof OrganizationDomainError) return res.status(cause.statusCode).json({ code: cause.code, message: cause.message })
       if (cause instanceof MathSupportPlanError) return res.status(422).json({ code: cause.code, message: '数学学习支持配置不适用' })
       if (cause instanceof StudentDevelopmentProtocolError) return res.status(409).json({ code: cause.code, message: '试测材料暂不可用' })
@@ -107,7 +115,7 @@ mountCompositeWholeV2Routes(mathSupportSchoolRouter, { prefix: '/composite-attem
 
 mathSupportSchoolRouter.get('/episodes/:episodeId/report', authenticateSchool, handle(req => {
   const { audience, revision } = episodeReportQuerySchema.parse(req.query)
-  if (audience === 'ADMIN_STATUS') throw new MathSupportEpisodeError(404, 'MATH_SUPPORT_REPORT_UNAVAILABLE')
+  if (audience === 'ADMIN_STATUS') return readMathSupportAdminStatus(req.user!, path.parse(req.params).episodeId, revision)
   return readOwnMathSupportEpisodeReport({ actor: req.user!, ...path.parse(req.params), audience, revision })
 }))
 
@@ -128,3 +136,16 @@ mathSupportSchoolRouter.patch('/actions/:id', authenticateSchool, handle(req => 
 mathSupportSchoolRouter.post('/actions/:id/followups', authenticateSchool, handle(req =>
   recordMathSupportFollowup({ actor: req.user!, ...actionPath.parse(req.params), request: mathSupportFollowupSchema.parse(req.body),
     revision: episodeRevisionSchema.parse(req.get('If-Match')), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) }), 201))
+
+mathSupportSchoolRouter.get('/episodes/:episodeId/class-sharing', authenticateSchool, handle(req =>
+  readMathSupportClassSharing(req.user!, path.parse(req.params).episodeId)))
+mathSupportSchoolRouter.post('/episodes/:episodeId/class-sharing', authenticateSchool, handle(req =>
+  updateMathSupportClassSharing({ actor: req.user!, id: path.parse(req.params).episodeId,
+    request: mathSupportClassSharingSchema.parse(req.body), commandKey: commandKeySchema.parse(req.get('Idempotency-Key')) })))
+
+const classPath = z.object({ classId: z.string().guid() }).strict()
+const classOptionsQuery = z.object({ band: bandSchema }).strict()
+mathSupportSchoolRouter.get('/classes/:classId/report-options', authenticateSchool, handle(req =>
+  listMathSupportClassReportOptions(req.user!, classPath.parse(req.params).classId, classOptionsQuery.parse(req.query).band)))
+mathSupportSchoolRouter.get('/classes/:classId/report', authenticateSchool, handle(req =>
+  readMathSupportClassAggregate(req.user!, classPath.parse(req.params).classId, classReportQuerySchema.parse(req.query))))

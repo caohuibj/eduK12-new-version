@@ -8,6 +8,7 @@ import { getMathSupportExposure, listMathSupportProfiles, mathSupportManifestHas
 import { decodeCompositeFinalFacts, decodeCompositeFinalRaw } from '../../modules/assessment-runtime/composite-final.codec'
 import { getMathSupportScaleDraft } from '../../modules/math-learning-support/scale-materials'
 import { mathSupportMissingResponseValue } from '../../modules/math-learning-support/scale-responses'
+import { hasMathSupportClassSharing } from '../../modules/math-learning-support/class-sharing.service'
 import { loadMathCoreBank } from '../../modules/math-learning-support/core-materials'
 import { generateToken } from '../../utils/jwt'
 import { SCHOOL_AUTH_COOKIE_NAME } from '../../utils/authCookies'
@@ -109,6 +110,35 @@ suite('School math support assignment through student report in PostgreSQL', () 
     return result.json.data
   }
 
+  async function completeCoreUnits(actor: typeof pupil, runtime: string, units: Array<{ slotKey: string; unitType: string }>) {
+    let revision = 0
+    const bank = loadMathCoreBank()
+    for (const slot of units.filter(entry => entry.unitType === 'COGNITIVE')) {
+      const items = bank.get(slot.slotKey)!
+      const step = async (command?: object) => {
+        const response = expectOk(await request(actor, runtime + '/learning/' + slot.slotKey, {
+          attemptEpoch: 1, expectedRevision: revision,
+          action: command ? { type: 'commit', command } : { type: 'start' },
+        }))
+        revision = response.revision
+        return response
+      }
+      await step()
+      await step({ kind: 'practice' })
+      for (const item of items.practice) {
+        await step({ kind: 'answer', itemId: item.item_id, choice: item.answer_key })
+        await step({ kind: 'next' })
+      }
+      let next = await step({ kind: 'beginFormal' })
+      for (const item of items.items) {
+        expect(next.view.item.itemId).toBe(item.item_id)
+        expect(next.view).not.toHaveProperty('feedback')
+        next = await step({ kind: 'answer', itemId: item.item_id, choice: item.answer_key })
+      }
+      expect(next.status).toBe('LOCKED')
+    }
+  }
+
   it('accepts a frozen school case, starts only with both consents, then materializes revision 1 from one FINAL', async () => {
     const episode = expectOk(await request(teacher, '/episodes', {
       subjectStudentId: pupil.id, classId, periodId, band: 'K', purpose: 'COMPREHENSIVE',
@@ -204,32 +234,7 @@ suite('School math support assignment through student report in PostgreSQL', () 
     const template = expectOk(await request(pupil, runtime + '/whole/template/' + page.templateHash))
     expect(template.units.map((entry: any) => entry.slotKey)).toEqual([profile.contextForm, ...profile.studentSegments.flat(), profile.endForm])
 
-    let revision = 0
-    const bank = loadMathCoreBank()
-    for (const slot of template.units.filter((entry: any) => entry.unitType === 'COGNITIVE')) {
-      const items = bank.get(slot.slotKey)!
-      const step = async (command?: object) => {
-        const response = expectOk(await request(pupil, runtime + '/learning/' + slot.slotKey, {
-          attemptEpoch: 1, expectedRevision: revision,
-          action: command ? { type: 'commit', command } : { type: 'start' },
-        }))
-        revision = response.revision
-        return response
-      }
-      await step()
-      await step({ kind: 'practice' })
-      for (const item of items.practice) {
-        await step({ kind: 'answer', itemId: item.item_id, choice: item.answer_key })
-        await step({ kind: 'next' })
-      }
-      let next = await step({ kind: 'beginFormal' })
-      for (const item of items.items) {
-        expect(next.view.item.itemId).toBe(item.item_id)
-        expect(next.view).not.toHaveProperty('feedback')
-        next = await step({ kind: 'answer', itemId: item.item_id, choice: item.answer_key })
-      }
-      expect(next.status).toBe('LOCKED')
-    }
+    await completeCoreUnits(pupil, runtime, template.units)
     const context = template.units[0]
     const goal = context.items.find((item: any) => item.id.endsWith(':learning_goal'))
     const submit = { attemptEpoch: started.attemptEpoch, submissionId: randomUUID(),
@@ -372,6 +377,97 @@ suite('School math support assignment through student report in PostgreSQL', () 
     expect(followupsAtRest).toHaveLength(1)
     expect(followupsAtRest[0].notesCipher).not.toContain(reviewBody.whatWasHard)
 
+    const admin = expectOk(await request(teacher, episodePath + '/report?audience=ADMIN_STATUS'))
+    expect(admin.report).toMatchObject({ audience: 'ADMIN_STATUS', delivery: {
+      episodeStatus: 'FOLLOW_UP', band: 'K', materialForm: episode.form,
+      assignments: expect.arrayContaining([{ role: 'TEACHER_CLASS', status: 'FINAL', coverage: expect.any(Array) }]),
+    } })
+    expect(JSON.stringify(admin)).not.toMatch(/factsHash|rawResponses|answer_key|typedValues|还未安排时间/)
+    expect(await request(parent, episodePath + '/report?audience=ADMIN_STATUS')).toMatchObject({ code: 404 })
+
+    const sharePath = episodePath + '/class-sharing'
+    const allowClassSharing = async (actor: typeof pupil, allowed: boolean) => {
+      const sharing = expectOk(await request(actor, sharePath))
+      return request(actor, sharePath, { disclosureHash: sharing.disclosureHash, allowed })
+    }
+    const currentEpisode = await prisma.mathSupportEpisode.findUniqueOrThrow({ where: { id: episode.id } })
+    expect(await request(teacher, sharePath)).toMatchObject({ code: 404 })
+    expectOk(await allowClassSharing(pupil, true))
+    expect(await hasMathSupportClassSharing(prisma, currentEpisode)).toBe(false)
+    expectOk(await allowClassSharing(parent, true))
+    expect(await hasMathSupportClassSharing(prisma, currentEpisode)).toBe(true)
+    expect((await request(secondParent, sharePath)).code).toBe(409)
+    const classOptionsPath = '/classes/' + classId + '/report-options?band=K'
+    expect(await request(pupil, classOptionsPath)).toMatchObject({ code: 404 })
+    const { options } = expectOk(await request(teacher, classOptionsPath))
+    const selectedOption = options.find((option: any) => option.form === episode.form && option.neutralReadAloud
+      && option.inputMode === 'SELF' && option.label === '数与关系')
+    expect(selectedOption).toBeTruthy()
+    const schoolDate = new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10)
+    const query = new URLSearchParams({ band: 'K', toolIdentity: selectedOption.toolIdentity, dateWindow: schoolDate + '/' + schoolDate })
+    const groupPath = '/classes/' + classId + '/report?' + query
+    const aggregate = expectOk(await request(teacher, groupPath))
+    expect(aggregate).toMatchObject({ status: 'SUPPRESSED', className: '合成学前班', band: 'K' })
+    expect(aggregate).not.toHaveProperty('metrics')
+    expect(aggregate).not.toHaveProperty('releaseHash')
+    expect(await prisma.mathSupportClassPublication.count({ where: { schoolId, classId } })).toBe(0)
+    async function addClassContributor() {
+      const member = { id: randomUUID(), role: UserRole.STUDENT }
+      await prisma.user.create({ data: {
+        id: member.id, username: name(member.id), role: member.role, passwordHash: 'synthetic',
+        accountDomain: 'SCHOOL', mustChangePassword: false, tokenVersion: 0,
+      } })
+      const eligible = await prisma.campusStudentEligibility.create({ data: {
+        id: randomUUID(), organizationId: schoolId, classUnitId: classId, studentNoDigest: randomUUID(), rosterVersion: 1, claimedUserId: member.id,
+      } })
+      await prisma.campusStudentEnrollment.create({ data: {
+        userId: member.id, organizationId: schoolId, classUnitId: classId, status: 'APPROVED', rosterVersion: 1, eligibilityId: eligible.id,
+      } })
+      await prisma.parentStudentRelationship.create({ data: { id: randomUUID(), parentUserId: parent.id, studentUserId: member.id,
+        status: 'ACTIVE', approvedAt: new Date(), approvedByUserId: teacher.id } })
+      const memberEpisode = await prisma.mathSupportEpisode.create({ data: {
+        id: randomUUID(), schoolId, subjectStudentId: member.id, classId, periodId, retentionPolicyId,
+        responsibleActorId: teacher.id, gradeLabel: currentEpisode.gradeLabel, band: 'K', form: currentEpisode.form,
+        formAlgorithm: currentEpisode.formAlgorithm, purpose: 'COMPREHENSIVE', kitVersion: currentEpisode.kitVersion,
+      } })
+      const memberPath = '/episodes/' + memberEpisode.id
+      const memberSelection = selectionFor(profile)
+      const required = getMathSupportExposure(profile.studentSegments[0][0])!.confirmationKey
+      const memberPlan = expectOk(await request(teacher, memberPath + '/compile', {
+        ...memberSelection, knowledgeStates: { [required]: 'TAUGHT' },
+      }, 'POST', { 'If-Match': '1' }))
+      const { assignmentIds: [memberId] } = expectOk(await request(teacher, memberPath + '/assign',
+        { snapshotHash: memberPlan.snapshotHash }, 'POST', { 'If-Match': '2' }))
+      const memberRolePath = '/roles/' + memberId
+      const memberGuardian = expectOk(await request(parent, memberPath + '/guardian-notice'))
+      expectOk(await request(parent, memberPath + '/guardian-consent', { disclosureHash: memberGuardian.disclosureHash, accepted: true }))
+      const memberRole = expectOk(await request(member, memberRolePath))
+      expectOk(await request(member, memberRolePath + '/consent', { disclosureHash: memberRole.notice.disclosureHash, accepted: true }))
+      const memberAttempt = expectOk(await request(member, memberRolePath + '/start', {}))
+      const memberRuntime = '/composite-attempts/' + memberAttempt.attemptId + '/v2'
+      const memberPage = expectOk(await request(member, memberRuntime + '/whole'))
+      const memberTemplate = expectOk(await request(member, memberRuntime + '/whole/template/' + memberPage.templateHash))
+      await completeCoreUnits(member, memberRuntime, memberTemplate.units)
+      expectOk(await request(member, memberRuntime + '/whole/submit', { attemptEpoch: memberAttempt.attemptEpoch,
+        submissionId: randomUUID(), publicationHash: memberPage.publicationHash, slotSetHash: memberPage.slotSetHash, units: {},
+      }))
+      for (const actor of [member, parent]) {
+        const sharing = expectOk(await request(actor, memberPath + '/class-sharing'))
+        expectOk(await request(actor, memberPath + '/class-sharing', { disclosureHash: sharing.disclosureHash, allowed: true }))
+      }
+    }
+    for (let batch = 0; batch < 3; batch++) await Promise.all(Array.from({ length: 3 }, () => addClassContributor()))
+    const released = expectOk(await request(teacher, groupPath))
+    expect(released).toMatchObject({ status: 'READY', metrics: [{ state: 'READY', mean: 1, validNRange: [10, 14] }] })
+    expect(JSON.stringify(released)).not.toMatch(/studentId|sourceResultHash|facet|answer_key/)
+    expect(await prisma.mathSupportClassPublication.count({ where: { schoolId, classId } })).toBe(1)
+    await addClassContributor()
+    expect(expectOk(await request(teacher, groupPath))).toMatchObject({ status: 'SUPPRESSED' })
+    expectOk(await allowClassSharing(parent, false))
+    expect(await hasMathSupportClassSharing(prisma, currentEpisode)).toBe(false)
+    expect(expectOk(await request(teacher, groupPath))).toMatchObject({ status: 'SUPPRESSED' })
+    expect(expectOk(await request(pupil, reportPath))).toEqual(ready)
+
     await prisma.parentStudentRelationship.update({ where: { id: relationshipId }, data: { status: 'REVOKED', revokedAt: new Date() } })
     expect(await request(pupil, reportPath)).toMatchObject({ code: 404 })
     expect(expectOk(await request(teacher, classroomReportPath))).toEqual(classroomReport)
@@ -381,7 +477,8 @@ suite('School math support assignment through student report in PostgreSQL', () 
     `
     expect(await request(teacher, classroomReportPath)).toMatchObject({ code: 404 })
     expect(await request(teacher, classroomRuntime + '/whole')).toMatchObject({ code: 404 })
-  }, 60_000)
+    expect(await request(teacher, groupPath)).toMatchObject({ code: 404 })
+  }, 120_000)
 
   it('carries a P1 refusal into the native FINAL without counting it as a zero or a valid response', async () => {
     const primary = { id: randomUUID(), role: UserRole.STUDENT }

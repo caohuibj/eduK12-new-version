@@ -316,7 +316,7 @@
       "get": {
         "operationId": "get_episodes_episodeId_report",
         "summary": "Read one audience projection",
-        "description": "The implemented respondent projections are STUDENT, PARENT and TEACHER_CASE. Each requires the actor's own final and current participation permission. ADMIN_STATUS is reserved for the administrator projection.",
+        "description": "The implemented respondent projections are STUDENT, PARENT and TEACHER_CASE. Each requires the actor's own final and current participation permission. ADMIN_STATUS contains only current implementation and assignment status for a school administrator or the responsible teacher.",
         "security": [
           {
             "platformSession": []
@@ -644,6 +644,7 @@
       "get": {
         "operationId": "get_classes_classId_report",
         "summary": "Read privacy-filtered class aggregation",
+        "description": "Aggregates authorized student performance tasks for a teacher currently teaching the class. Exact task version, material band, form and presentation condition are selected through report-options. A small or unsafe cohort returns a SUPPRESSED projection.",
         "security": [
           {
             "platformSession": []
@@ -853,6 +854,142 @@
                 "$ref": "#/components/schemas/CancelEpisode"
               }
             }
+          }
+        }
+      }
+    },
+    "/episodes/{episodeId}/class-sharing": {
+      "get": {
+        "operationId": "read_math_support_class_sharing",
+        "summary": "Read the participant’s classroom summary permission",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Own permission and exact disclosure"
+          },
+          "404": {
+            "description": "No current authority for this scope"
+          }
+        }
+      },
+      "post": {
+        "operationId": "update_math_support_class_sharing",
+        "summary": "Grant or withdraw classroom summary permission",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "allowed": {
+                    "type": "boolean"
+                  },
+                  "disclosureHash": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "allowed",
+                  "disclosureHash"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current permission"
+          },
+          "404": {
+            "description": "No current authority for this scope"
+          }
+        }
+      }
+    },
+    "/classes/{classId}/report-options": {
+      "get": {
+        "operationId": "list_math_support_class_report_options",
+        "summary": "List the authorized class and compatible task identities",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "classId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "band",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "K",
+                "P1",
+                "P2",
+                "P3",
+                "J",
+                "H"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Class label and available frozen tool conditions"
+          },
+          "404": {
+            "description": "No current authority for this scope"
           }
         }
       }

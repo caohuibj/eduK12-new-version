@@ -150,7 +150,8 @@ export async function readMathSupportClassroom(actor: Actor, id: string) {
   const notice = classroomNotice(context, snapshot)
   const consentAccepted = Boolean(await findClassroomConsent(prisma, actor.userId, notice))
   return {
-    id, classContextId: id, role: 'TEACHER_CLASS' as const, status: context.status, attemptId: context.attemptId,
+    id, classContextId: id, classId: context.classId, band: context.band, role: 'TEACHER_CLASS' as const,
+    status: context.status, attemptId: context.attemptId, period: { from: snapshot.period.startsOn, to: snapshot.period.endsOn },
     subjectLabel: await readRoomName(context), coverage: context.coverage, notice, consentAccepted, waitingForGuardian: false,
   }
 }
