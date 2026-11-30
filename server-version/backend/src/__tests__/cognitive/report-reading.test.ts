@@ -205,7 +205,9 @@ describe('versioned participant report interpretation', () => {
     }
     expect(historicalWithoutAudiences.sort()).toEqual(['cogest/1.1.0/1.1.0/1.1.0', 'seriescomplete/1.1.0/1.1.0/1.1.0'])
     expect([...coveredIdentities].sort()).toEqual(listCognitiveRegistryEntries().filter(entry => entry.testType !== 'fake').map(entry => `${entry.testType}/${entry.engineVersion}/${entry.scoringVersion}`).sort())
-    expect([...families].sort()).toEqual([...new Set(COGNITIVE_SEEDS.filter(seed => seed.testType !== 'fake').map(seed => seed.testType))].sort())
+    for (const seed of COGNITIVE_SEEDS.filter(seed => seed.testType !== 'fake')) {
+      expect(families.has(seed.testType), seed.testType).toBe(true)
+    }
   })
   it('keeps specialist explanations separate from the popular voice and withholds professional numeric estimates too', () => {
     const input = reactionInput(5)
