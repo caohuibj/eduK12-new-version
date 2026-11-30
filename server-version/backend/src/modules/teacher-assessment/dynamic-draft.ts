@@ -1,7 +1,8 @@
 import { z } from 'zod'
 import { decryptUnifiedRuntimePayload } from '../assessment-runtime/security'
 import type { compileDynamicModule } from './dynamic-native'
-import { beginTeacherCapture, inconsistentFinal, reconcileTeacherFinal, type NativeFinal } from './module-native-evidence'
+import { orderedEvidence } from './ordered-evidence'
+import { inconsistentFinal, reconcileTeacherFinal, type NativeFinal } from './module-native-evidence'
 import type { TeacherNativeChild } from './native-host'
 import { StudyCommandError } from './study-service'
 
@@ -30,19 +31,8 @@ export function readDynamicDraft(child: TeacherNativeChild & {teacherDraftCipher
 }
 
 export function dynamicProgress(source: NativeDynamic, draft: DynamicDraft) {
-  const identity = { definition: source.definition, definitionHash: source.runtime.sourceDefinitionHash }
-  const choices = draft.steps.map(s => ({sceneKey:s.nodeKey,channelKey:s.fieldId,responseValue:s.value,responseRevision:1}))
-  const evidence = beginTeacherCapture('B-DYN', draft, identity, {definitionHash:draft.definitionHash,attemptEpoch:draft.epoch}, choices)
-  function confirmNode(nodeKey:string, at:string) {
-    evidence.capture.events.push({type:'NODE_CONFIRMED',nodeKey,historyIdentity:evidence.history(nodeKey),relativeTimeMs:evidence.relative(at)})
-  }
-  confirmNode('B-DYN-ENTRY',draft.acknowledgedAt)
-  for (const step of draft.steps) {
-    evidence.expose(step.nodeKey,step.presentedAt)
-    evidence.commit(step.nodeKey,step.fieldId,step.value,step.confirmedAt)
-    confirmNode(step.nodeKey,step.confirmedAt)
-  }
-  const stage = source.currentStage(evidence.capture.events)
+  const steps=draft.steps.map(step=>({...step,fields:[{fieldId:step.fieldId,value:step.value}]}))
+  const {evidence,stage}=orderedEvidence(source,draft,steps)
   if (draft.pending && draft.pending.nodeKey !== stage?.nodeKey) return inconsistentFinal()
   return {evidence,stage}
 }

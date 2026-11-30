@@ -9,6 +9,7 @@ import { deliveryFor, loadAttempt, type DeliveryProvider } from './attempt-deliv
 import { allowTeacherResume } from './attempt-start'
 import { verifyAttemptExpiry, type ActorProof } from './attempt-access'
 import { teacherDraftForRecovery } from './native-recovery'
+import { advanceLearningDraft, learningInput, learningItem, type LearningDraft } from './learning-draft'
 import { advanceDynamicDraft, dynamicInput, dynamicItem, type DynamicDraft } from './dynamic-draft'
 import { advanceFixedDraft, assertRevisableDraftCapacity, fixedDraftInput, fixedFormalItem } from './native-fixed-draft'
 import { FrozenFrameReadError } from './storyboard-asset'
@@ -35,16 +36,17 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
     const {attempt,access}=ctx,{enrollment,actorId}=access
     await assertTeacherEnrollmentNotErased(tx,enrollment.projectId,enrollment.studyId,enrollment.existingIdentityRef,key)
     const current=await deliveryFor(tx,ctx,request.moduleId,provider)
-    const {fixed,storyboard,dynamic}=current.slot
-    const definition=fixed?.definition??storyboard?.definition??dynamic?.definition
+    const {fixed,storyboard,dynamic,learning}=current.slot
+    const definition=fixed?.definition??storyboard?.definition??dynamic?.definition??learning?.definition
     if (!definition) return conflict('NATIVE_DELIVERY_PENDING','此模块的正式投放尚未接通')
     if (op==='save') {
       if (!current.child) return conflict('NATIVE_NOT_STARTED','请先完成模块的开始确认')
       verifyLaunchContext(current.child,request.token)
     }
-    if (op==='save' && fixed?.source.scenario==='A' && z.object({status:z.literal('TIMEOUT')}).safeParse(body).success)
+    if (op==='save' && (fixed?.source.scenario==='A' || learning) && z.object({status:z.literal('TIMEOUT')}).safeParse(body).success)
       throw new StudyCommandError(422,'ONLINE_TIMEOUT_NOT_SUPPORTED','在线作答可暂停恢复，不能写入超时答案')
-    const command=op==='start'?{kind:'start' as const,input:ackInput.parse(body)}:dynamic?
+    const command=op==='start'?{kind:'start' as const,input:ackInput.parse(body)}:learning?
+      {kind:'learning' as const,input:learningInput.parse(body)}:dynamic?
       {kind:'dynamic' as const,input:dynamicInput.parse(body)}:storyboard?
       {kind:'storyboard' as const,input:storyboardInput.parse(body)}:{kind:'fixed' as const,input:fixedDraftInput.parse(body)}
     const {input}=command
@@ -76,10 +78,10 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
         if (snapshot.definitionHash!==s.definitionHash || snapshot.compiledRuntimeHash!==s.compiledRuntimeHash)
           return conflict('MANIFEST_CONFLICT','原生快照与发布清单不一致')
         const id=randomUUID()
-        const initial={childId:id,definitionHash:s.definitionHash,epoch:attempt.attemptEpoch,
-          acknowledgedAt:at,entryResponse:'ACKNOWLEDGED' as const,index:0,items:{}}
-        const draft:TeacherNativeDraft|StoryboardDraft|DynamicDraft=dynamic?{version:3,moduleId:'B-DYN',childId:id,definitionHash:s.definitionHash,
-          epoch:attempt.attemptEpoch,acknowledgedAt:at,entryResponse:'ACKNOWLEDGED',steps:[],pending:null}:storyboard?{...initial,version:2,moduleId:'B-OBS'}:{...initial,version:1,moduleId:request.moduleId,history:[]}
+        const identity={childId:id,definitionHash:s.definitionHash,epoch:attempt.attemptEpoch,acknowledgedAt:at,entryResponse:'ACKNOWLEDGED' as const}
+        const initial={...identity,index:0,items:{}}
+        const draft:TeacherNativeDraft|StoryboardDraft|DynamicDraft|LearningDraft=learning?{...identity,version:4,moduleId:'A-LEARNING',steps:[],pending:null}:
+          dynamic?{...identity,version:3,moduleId:'B-DYN',steps:[],pending:null}:storyboard?{...initial,version:2,moduleId:'B-OBS'}:{...initial,version:1,moduleId:request.moduleId,history:[]}
         child=await tx.situationalAttempt.create({data:{id,teacherAttemptId:attempt.id,teacherModuleId:request.moduleId,teacherDraftRevision:1,
           teacherDraftCipher:encryptUnifiedRuntimePayload(draft),participantKey:teacherNativeSubject(enrollment.participantPseudonym),attemptNo:1,
           attemptEpoch:attempt.attemptEpoch,deliveryMode:'FINAL_ONLY',runtimeGeneration:'UNIFIED_V1',status:'IN_PROGRESS',startedAt:clockAt,
@@ -92,14 +94,17 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
       receipt={childId:child.id,expires,revision:parentRevision}
       result={revision:parentRevision,data:teacherNativeLaunch(child,expires)}
     } else {
-      const {child}=current, draft=current.pathDraft??current.boardDraft??current.draft
+      const {child}=current, draft=current.lessonDraft??current.pathDraft??current.boardDraft??current.draft
       if (!child || !draft || child.status!=='IN_PROGRESS') return conflict('STAGE_LOCKED','本模块当前不接受草稿')
       checkRevision(input.revision,child.teacherDraftRevision!,request.matchRevision)
       const [clock]=await tx.$queryRaw<{at:Date}[]>`SELECT clock_timestamp() AS at`
       const savedAt=clock.at.toISOString()
       if (draft.version===1 && fixed?.source.scenario!=='B' && draft.history.length>=4096) return conflict('NATIVE_EVENT_LIMIT','本次原生作答已达到事件记录上限')
       let nextNode:string
-      if (command.kind==='dynamic' && dynamic && draft.version===3) {
+      if (command.kind==='learning' && learning && draft.version===4) {
+        advanceLearningDraft(learning,draft,command.input,savedAt)
+        nextNode=learningItem(learning,draft).itemId
+      } else if (command.kind==='dynamic' && dynamic && draft.version===3) {
         advanceDynamicDraft(dynamic,draft,command.input,savedAt)
         const item=dynamicItem(dynamic,draft)
         nextNode=item.currentStage==='END'?item.itemId:item.currentStage
@@ -173,7 +178,7 @@ export async function readTeacherNativeDraft(db:PrismaClient,request:Target & {t
     const ctx=await loadAttempt(tx,request)
     const current=await deliveryFor(tx,ctx,request.moduleId,provider)
     const {child}=current
-    if (!child || (!current.draft && !current.boardDraft && !current.pathDraft)) return conflict('NATIVE_NOT_STARTED','当前模块没有原生草稿')
+    if (!child || (!current.draft && !current.boardDraft && !current.pathDraft && !current.lessonDraft)) return conflict('NATIVE_NOT_STARTED','当前模块没有原生草稿')
     verifyLaunchContext(child,request.token)
     const data=teacherDraftForRecovery(current,child)
     if (ctx.access.study.status==='CLOSED') await allowTeacherResume(tx,ctx.access,ctx.attempt)

@@ -1,5 +1,6 @@
 import type { SituationalResponse } from '../situational/situation-scoring'
 import type { deliveryFor } from './attempt-delivery'
+import { learningProgress } from './learning-draft'
 import { dynamicProgress } from './dynamic-draft'
 import { lockedChoiceEvidence } from './fixed-form-final'
 import type { TeacherNativeChild } from './native-host'
@@ -10,8 +11,14 @@ const values = (rows: SituationalResponse[]) => rows.map(({sceneKey,channelKey,r
 
 // The authenticated participant can finish after losing browser state. Only confirmed raw responses are recoverable.
 export function teacherDraftForRecovery(current:Awaited<ReturnType<typeof deliveryFor>>,child:TeacherNativeChild) {
-  const {draft,boardDraft,pathDraft,item,currentNodeKey,slot}=current
+  const {draft,boardDraft,pathDraft,lessonDraft,item,currentNodeKey,slot}=current
   const base={nativeAttemptId:child.id,nativeDraftRevision:child.teacherDraftRevision,currentNodeKey,currentStage:item.currentStage}
+  if (lessonDraft && slot.learning) {
+    const {stage,evidence,review,field}=learningProgress(slot.learning,lessonDraft)
+    const pending=lessonDraft.pending, saved=field?pending?.fields[field.fieldId]:undefined
+    return {...base,presented:!pending?.needsRedisplay && (review?Boolean(pending?.reviewPresentedAt):Boolean(saved)),value:saved?.value??null,
+      skipped:saved?.skipped??false,needsRedisplay:pending?.needsRedisplay??false,...(stage?{}:{confirmedResponses:values(evidence.responses)})}
+  }
   if (pathDraft && slot.dynamic) return {...base,presented:Boolean(pathDraft.pending),optionId:pathDraft.pending?.optionId??null,
     confirmedResponses:values(dynamicProgress(slot.dynamic,pathDraft).evidence.responses)}
   const identity={definitionHash:child.definitionHash,attemptEpoch:child.attemptEpoch}

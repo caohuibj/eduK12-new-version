@@ -832,7 +832,7 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     } finally {release=undefined}
   },90000)
 
-  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each(['mixed','allSkipped'] as const)('seals both A fixed modules with %s evidence and unlocks learning',async mode=>{
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT).each(['mixed','allSkipped'] as const)('seals both A fixed modules and both staged learning cases with %s evidence',async mode=>{
     const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
     try {
       release={publication:loadPublicationCatalog(root,'A'),delivery:loadPracticeCatalog(root,'A')}
@@ -921,7 +921,115 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
           expect(()=>validateSituationalResearchCapture({...evidence,capture:{...cap,unansweredReasons:[...cap.unansweredReasons!,missing]}},'TEACHER_A_REASONING_V1')).toThrow('unadministered')
         }
       }
-      expect((await read(prefix+'A-LEARNING/delivery')).data.items).toHaveLength(1)
+      const slot=prefix+'A-LEARNING', compiled=release.delivery.slots.get('A-LEARNING')!.learning!
+      const bank=JSON.parse(readFileSync(join(root,'seeds/A_bank.json'),'utf8')) as {
+        dynamicCases:{caseId:string;materialId:string;feedbackText:string;sequence:{stepId:string;itemIds?:string[]}[]}[]
+        learningMaterials:{materialId:string;text:string}[];items:{itemId:string;key?:string}[]}
+      const page=async()=>(await read(slot+'/delivery')).data.items[0]
+      const instruction=await read(slot+'/delivery')
+      expect(instruction.data.items[0].type).toBe('MODULE_INSTRUCTION')
+      const entry=await post(slot+'/native/start',{revision:instruction.revision,pageId:'A-LEARNING-ENTRY',instructionConfirm:'ACKNOWLEDGED'},randomUUID(),actor.headers)
+      expect(entry.status).toBe(200)
+      const child=entry.data.nativeAttemptId,headers={...actor.headers,'X-Teacher-Launch-Context':entry.data.launchContextToken}
+      const recover=async()=>(await (await fetch(origin+slot+'/native/draft',{headers})).json()).data
+      let revision=1
+      const save=async(action:string,nodeKey:string,extra:Record<string,unknown>={},status=200)=>{
+        const result=await post(slot+'/native/draft',{revision,nodeKey,action,...extra},randomUUID(),headers,'PATCH')
+        expect(result.status).toBe(status)
+        if (status===200) revision=result.data.nativeDraftRevision
+        return result
+      }
+      const text='🙂'.repeat(1000), mixed=mode==='mixed'
+      for (const [caseIndex,c] of bank.dynamicCases.entries()) {
+        const material=bank.learningMaterials.find(x=>x.materialId===c.materialId)!.text
+        for (const [n,step] of c.sequence.entries()) {
+          const screen=await page()
+          expect(screen.currentStage).toBe(step.stepId)
+          if (n===0 || n===2 || n===4) {
+            expect(JSON.stringify(screen)).not.toContain(c.feedbackText)
+            expect(JSON.stringify(screen)).not.toContain(material)
+            await save('PRESENTED',c.sequence[n+1].stepId,{},409)
+            for (const [j,id] of step.itemIds!.entries()) {
+              const q=await page()
+              expect(q).toMatchObject({itemId:id,type:'SINGLE_CHOICE',unlockedTeachingText:''})
+              if (j===0) await save('CONFIRM_STAGE',id,{},409)
+              await save('PRESENTED',id)
+              if (!mixed || (n===0 && j===1)) {await save('SKIP',id);continue}
+              const option=bank.items.find(v=>v.itemId===id)!.key!
+              await save('SELECT',id,{optionId:option})
+              await save('CONTINUE',id)
+              if (n===0 && j===0) {
+                await save('BACK',step.itemIds![1])
+                expect((await recover()).value).toBe(option)
+                await save('SELECT',id,{optionId:'DONT_KNOW'})
+                await save('CONTINUE',id)
+              }
+            }
+            const summary=await page()
+            expect(summary).toMatchObject({type:'STAGE_REVIEW',currentStage:step.stepId})
+            if (!mixed || n===0) expect(summary.stimulusText).toContain('已跳过')
+            await save('CONFIRM_STAGE',summary.itemId,{},409)
+            await save('PRESENTED',summary.itemId)
+            await save('BACK',summary.itemId)
+            const previous=(await page()).itemId
+            await save('CONTINUE',previous)
+            await save('CONFIRM_STAGE',summary.itemId,{},409)
+            await save('PRESENTED',summary.itemId)
+            await save('CONFIRM_STAGE',summary.itemId)
+            await save('BACK',summary.itemId,{},409)
+          } else if (n===1 || n===3) {
+            expect(screen.unlockedTeachingText).toBe(n===1?material:c.feedbackText)
+            if (n===1) expect(JSON.stringify(screen)).not.toContain(c.feedbackText)
+            await save('READ',screen.itemId,{},409)
+            if (n===1 && !caseIndex) {
+              await save('REPORT_DISPLAY_FAILURE',screen.itemId)
+              expect(await recover()).toMatchObject({currentNodeKey:screen.itemId,needsRedisplay:true,presented:false})
+              await save('READ',screen.itemId,{},409)
+              const resumed=await open()
+              headers['X-Teacher-Launch-Context']=resumed.data.modules.find((v:{moduleId:string})=>v.moduleId==='A-LEARNING').launchContextToken
+              expect((await page()).unlockedTeachingText).toBe(material)
+            }
+            await save('PRESENTED',screen.itemId)
+            await save(mixed && (n===3 || caseIndex===1)?'READ':'SKIP',screen.itemId)
+          } else {
+            const fieldId=screen.responseFields[0].fieldId
+            expect(screen).toMatchObject({type:'OPEN_TEXT',responseFields:[{fieldId,maxUtf16Length:2000}]})
+            await save('PRESENTED',screen.itemId)
+            await save('CONFIRM_STAGE',screen.itemId,{},409)
+            if (mixed && !caseIndex) {
+              await save('WRITE_FIELD',screen.itemId,{fieldId,text})
+              await save('WRITE_FIELD',screen.itemId,{fieldId,text:text+'x'},422)
+              expect((await recover()).value).toBe(text)
+              await save('CONFIRM_STAGE',screen.itemId)
+            } else await save('SKIP',screen.itemId)
+          }
+        }
+      }
+      const fresh=await open()
+      headers['X-Teacher-Launch-Context']=fresh.data.modules.find((v:{moduleId:string})=>v.moduleId==='A-LEARNING').launchContextToken
+      const end=await read(slot+'/delivery'), restored=await recover()
+      expect(end.data.items[0].currentStage).toBe('END')
+      const body={expectedModuleRevision:restored.nativeDraftRevision,nativeFinal:{submissionId:randomUUID(),attemptEpoch:fresh.data.attemptEpoch,
+        definitionHash:end.data.definitionHash,responses:restored.confirmedResponses}}
+      const key=randomUUID(), done=await post(slot+'/submit',body,key,actor.headers)
+      expect(done.status).toBe(200)
+      expect((await post(slot+'/submit',body,key,actor.headers)).data).toEqual(done.data)
+      const raw=await db.situationalRawSubmission.findUniqueOrThrow({where:{attemptId:child}})
+      const payload=decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(raw.payloadEncrypted)
+      const facts=compiled.factsFromFinal({id:child,attemptEpoch},payload)
+      expect(facts.items).toHaveLength(18)
+      expect(facts.baseline.validCount).toBe(mixed?4:0)
+      expect(facts.caseEvidence.map(e=>e.learningInterpretationAllowed)).toEqual([false,mixed])
+      expect(facts.caseEvidence[0]).toMatchObject({flags:['MATERIAL_NOT_VIEWED'],near:{earned:mixed?3:null,validMax:mixed?3:null},far:{earned:mixed?3:null,validMax:mixed?3:null}})
+      expect(payload.researchCapture?.events.filter(e=>e.type==='NODE_CONFIRMED')).toHaveLength(13)
+      expect(payload.responses.filter(r=>r.responseValue===text)).toHaveLength(mixed?1:0)
+      const row=await db.situationalAttempt.findUniqueOrThrow({where:{id:child}})
+      const saved=decryptUnifiedRuntimePayload<{steps:{displayFailure?:{source:string;count:number}}[]}>(row.teacherDraftCipher!)
+      expect(saved.steps.filter(s=>s.displayFailure).map(s=>s.displayFailure)).toEqual([expect.objectContaining({source:'PARTICIPANT_DISPLAY',count:1})])
+      expect(decryptUnifiedRuntimePayload<{metrics:unknown[]}>(row.resultEncrypted!).metrics).toEqual([])
+      const ref=await read('/attempts/'+attemptId+'/receipts')
+      expect(ref.data.receiptRefs).toContainEqual(done.data.receipt)
+
     } finally {release=undefined}
   },90000)
 

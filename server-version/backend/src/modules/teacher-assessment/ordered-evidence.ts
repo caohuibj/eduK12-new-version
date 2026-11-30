@@ -1,0 +1,26 @@
+import type { compileCaptureStages } from './evidence-module'
+import { beginTeacherCapture } from './module-native-evidence'
+
+type OrderedSource = Pick<ReturnType<typeof compileCaptureStages>, 'moduleId' | 'runtime' | 'definition' | 'currentStage'>
+export type ConfirmedStage = {nodeKey:string; presentedAt:string; confirmedAt:string; fields:{fieldId:string;value:string|null}[]}
+
+// Only confirmed, server-held steps advance a frozen path. Null is an explicitly skipped administered field.
+export function orderedEvidence(source: OrderedSource, draft: Parameters<typeof beginTeacherCapture>[1], steps: ConfirmedStage[]) {
+  const identity = { definition:source.definition, definitionHash:source.runtime.sourceDefinitionHash }
+  const choices = steps.flatMap(step=>step.fields.flatMap(field=>field.value===null?[]:[
+    {sceneKey:step.nodeKey,channelKey:field.fieldId,responseValue:field.value,responseRevision:1}]))
+  const evidence = beginTeacherCapture(source.moduleId,draft,identity,{definitionHash:draft.definitionHash,attemptEpoch:draft.epoch},choices)
+  const confirm=(nodeKey:string,at:string)=>evidence.capture.events.push({type:'NODE_CONFIRMED',nodeKey,
+    historyIdentity:evidence.history(nodeKey),relativeTimeMs:evidence.relative(at)})
+  confirm(source.moduleId+'-ENTRY',draft.acknowledgedAt)
+  for (const step of steps) {
+    evidence.expose(step.nodeKey,step.presentedAt)
+    for (const field of step.fields) {
+      if (field.value===null) evidence.capture.unansweredReasons!.push({nodeKey:step.nodeKey,channelKey:field.fieldId,reason:'PARTICIPANT_SKIPPED'})
+      else evidence.commit(step.nodeKey,field.fieldId,field.value,step.confirmedAt)
+    }
+    confirm(step.nodeKey,step.confirmedAt)
+  }
+  const stage=source.currentStage(evidence.capture.events,evidence.capture.unansweredReasons)
+  return {evidence,stage}
+}
