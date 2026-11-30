@@ -73,6 +73,7 @@ const SchoolStudentTasks=deferredPage(async()=>({default:(await import('./School
 const SchoolTeacherTasks=deferredPage(async()=>({default:(await import('./SchoolTeacherTasks')).SchoolTeacherTasks}))
 const SchoolRelationships=deferredPage(async()=>({default:(await import('./SchoolRelationships')).SchoolRelationships}))
 const SchoolGroupReports=deferredPage(async()=>({default:(await import('./SchoolGroupReports')).SchoolGroupReports}))
+const StudentDevelopmentGroupReports=deferredPage(async()=>({default:(await import('./StudentDevelopmentGroupReports')).StudentDevelopmentGroupReports}))
 const SchoolProtectedReportStudio=deferredPage(async()=>({default:(await import('./SchoolProtectedReportStudio')).SchoolProtectedReportStudio}))
 const SchoolIndividualLongitudinalStudio=deferredPage(async()=>({default:(await import('./SchoolIndividualLongitudinalStudio')).SchoolIndividualLongitudinalStudio}))
 const SchoolGroupLongitudinal=deferredPage(async()=>({default:(await import('./SchoolGroupLongitudinal')).SchoolGroupLongitudinal}))
@@ -210,6 +211,7 @@ function SchoolApplication(){
   const [newInvite,setNewInvite]=useState('')
   const [studentStatus,setStudentStatus]=useState('')
   const [campusParentReportEnabled,setCampusParentReportEnabled]=useState(false)
+  const [studentDevelopmentReportsEnabled,setStudentDevelopmentReportsEnabled]=useState(false)
   const [working,setWorking]=useState(false)
 
   const recoverSession=(cause:unknown)=>{
@@ -253,11 +255,11 @@ function SchoolApplication(){
 
   useEffect(()=>{const previous=document.title;document.title='School';return()=>{document.title=previous}},[screen])
   useEffect(()=>{
-    if(!user||user.mustChangePassword){setCampusParentReportEnabled(false);return}
+    if(!user||user.mustChangePassword){setCampusParentReportEnabled(false);setStudentDevelopmentReportsEnabled(false);return}
     let live=true
-    void api<{parentReportsEnabled:boolean}>('/reports/availability')
-      .then(status=>{if(live)setCampusParentReportEnabled(status.parentReportsEnabled===true)})
-      .catch(cause=>{if(live){setCampusParentReportEnabled(false);recoverSession(cause)}})
+    void api<{parentReportsEnabled:boolean;studentDevelopmentReportsEnabled?:boolean}>('/reports/availability')
+      .then(status=>{if(live){setCampusParentReportEnabled(status.parentReportsEnabled===true);setStudentDevelopmentReportsEnabled(status.studentDevelopmentReportsEnabled===true)}})
+      .catch(cause=>{if(live){setCampusParentReportEnabled(false);setStudentDevelopmentReportsEnabled(false);recoverSession(cause)}})
     return ()=>{live=false}
   },[user])
   useEffect(()=>{
@@ -679,7 +681,9 @@ function SchoolApplication(){
             compact={ordinaryTeacher||groupedWorkspace} isAdmin={schoolAdmin} classes={units} canAuthorPrivateTools={canAuthorPrivateTools} actorKey={user?.id}/>}
           {page==='group-reports'&&(schoolAdmin||(psychologyStaff&&access?.capabilities.includes('PSYCHOLOGY_STAFF')))&&schoolId
             &&!access?.explicitDenies.some(x=>['*','REPORT_READ','ORG_GROUP_REPORT_V1'].includes(x))
-            &&<SchoolGroupReports compact={groupedWorkspace} key={'SchoolGroupReports:'+schoolId} api={api} organizationId={schoolId}/>}
+            &&<><SchoolGroupReports compact={groupedWorkspace} key={'SchoolGroupReports:'+schoolId} api={api} organizationId={schoolId}/>
+              {studentDevelopmentReportsEnabled&&<StudentDevelopmentGroupReports key={'StudentDevelopmentGroupReports:'+schoolId+':'+user.id} api={api} organizationId={schoolId}/>}
+            </>}
           {page==='group-trends'&&(schoolAdmin||(psychologyStaff&&access?.capabilities.includes('PSYCHOLOGY_STAFF')))&&schoolId
             &&!access?.explicitDenies.some(x=>['*','REPORT_READ','ORG_GROUP_REPORT_V1'].includes(x))
             &&<SchoolGroupLongitudinal compact={groupedWorkspace} key={'SchoolGroupLongitudinal:'+schoolId} api={api} organizationId={schoolId}/>}
@@ -690,7 +694,7 @@ function SchoolApplication(){
             &&!access?.explicitDenies.some(x=>['*','PSYCHOLOGY_STAFF','REPORT_READ','ORG_INDIVIDUAL_REPORT_V1'].includes(x))
             &&<SchoolIndividualLongitudinalStudio compact={professionalWorkspace} key={'SchoolIndividualLongitudinalStudio:'+schoolId} api={api} organizationId={schoolId}/>}
           {page==='professional-reports'&&psychologyStaff&&schoolId&&access?.capabilities.includes('PSYCHOLOGY_STAFF')
-            &&<SchoolSupportQueue key={'SchoolSupportQueue:'+schoolId} api={api} organizationId={schoolId}/>}
+            &&<SchoolSupportQueue key={'SchoolSupportQueue:'+schoolId+':'+user.id} api={api} organizationId={schoolId} reportEnabled={studentDevelopmentReportsEnabled}/>}
           {page==='professional-reports'&&psychologyStaff&&schoolId&&<SchoolProfessionalReports compact={professionalWorkspace} key={'SchoolProfessionalReports:'+schoolId} api={api} organizationId={schoolId}/>}
           {page==='report-review'&&campusParentReportEnabled&&psychologyStaff&&schoolId
             &&access?.capabilities.includes('PARENT_REPORT_DISCLOSURE')
