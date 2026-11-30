@@ -189,6 +189,9 @@ export function resolveTeacherRatings(frozen: Work, values: readonly unknown[]) 
   const final = finalDecisions.map(d => d.score)
   const observed = final.filter((score): score is number => score !== null)
   if (!observed.length) return { ...measured, reason: 'INSUFFICIENT_RATING', adjudicated: Boolean(third) }
+  if (third && frozen.scenario === 'A' && finalDecisions.some((d,i) => d.score === null && !frozen.dimensions[i].requiredNullReason)) {
+    throw new Error('Adjudicator must decide every available dimension in scenario A')
+  }
   return {
     ...measured, state: 'FINAL' as const, final, finalDecisions,
     earned: observed.reduce((sum, n) => sum + n, 0),
