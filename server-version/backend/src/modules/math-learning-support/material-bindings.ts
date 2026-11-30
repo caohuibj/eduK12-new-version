@@ -3,9 +3,9 @@ import type { MathSupportSlot } from './compile'
 import { mathCoreMaterialSha256 } from './core-identity'
 import { buildMathSupportFormSlot } from './form-materials'
 import { getMathSupportScaleDraft } from './scale-materials'
+import { describeMathSituationMaterial } from './situation-materials'
 
 export const learningBankSha256 = '77d170b05384163b397e0f9a6d995b39e6bafe84018fd71bff8a4a2982198e35'
-export const situationBankSha256 = '4d7d0243b8fbf6c65c0b126cda79161789201cfa923b708ae62812979de85cf7'
 
 /** Freezes immutable material requirements. The assignment transaction resolves current School admission separately. */
 export function bindPlannedMathSupportMaterial(slot: MathSupportSlot, position: number) {
@@ -25,9 +25,10 @@ export function bindPlannedMathSupportMaterial(slot: MathSupportSlot, position: 
     const { identity } = getMathSupportScaleDraft(tool.id, materialBand)
     materialHash = identity.materialHash
     definitionHash = identity.definitionHash
+  } else if (tool.kind === 'SITUATIONAL') {
+    materialHash = describeMathSituationMaterial(tool.id, materialBand).materialHash
   } else {
-    const externalBanks = { COGNITIVE: mathCoreMaterialSha256, COGNITIVE_LEARNING: learningBankSha256, SITUATIONAL: situationBankSha256 }
-    materialHash = externalBanks[tool.kind]
+    materialHash = tool.kind === 'COGNITIVE' ? mathCoreMaterialSha256 : learningBankSha256
   }
 
   return {
