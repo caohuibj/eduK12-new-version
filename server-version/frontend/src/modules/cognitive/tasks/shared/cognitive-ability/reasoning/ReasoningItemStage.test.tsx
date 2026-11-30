@@ -78,19 +78,21 @@ describe('ECAB reasoning item actions', () => {
   it('exposes oral arithmetic response only after playback and allows one examiner repeat', async () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
     const onObserve = vi.fn().mockResolvedValue(true)
+    const onAudioEvent = vi.fn().mockResolvedValue(true)
     try {
       const { container } = render(<ReasoningItemStage item={{
         itemId: 'arithmetic', taskId: 'T10', audioAssetId: 'numeric-audio', softTimeSeconds: 45,
-      }} assessorMode="EXAMINER" resolveAsset={asset} onObserve={onObserve} />)
+      }} assessorMode="EXAMINER" resolveAsset={asset} onAudioEvent={onAudioEvent} onObserve={onObserve} />)
       const sound = container.querySelector('audio')!
       expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
       fireEvent.click(screen.getByRole('button', { name: '播放听觉题' }))
       expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
       fireEvent.ended(sound)
-      expect(screen.getByRole('textbox', { name: '口头作答记录' })).toBeInTheDocument()
+      expect(await screen.findByRole('textbox', { name: '口头作答记录' })).toBeInTheDocument()
       fireEvent.click(screen.getByRole('button', { name: '完整复述一次' }))
       expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
       fireEvent.ended(sound)
+      await screen.findByRole('textbox', { name: '口头作答记录' })
       expect(screen.getByRole('button', { name: '完整复述一次' })).toBeDisabled()
       fireEvent.change(screen.getByRole('textbox'), { target: { value: '0.5 张' } })
       fireEvent.click(screen.getByRole('button', { name: '记录答案' }))
@@ -98,6 +100,10 @@ describe('ECAB reasoning item actions', () => {
         itemId: 'arithmetic', status: 'ANSWER', answer: '0.5 张', repeated: true,
       })))
       expect(play).toHaveBeenCalledTimes(2)
+      expect(onAudioEvent.mock.calls).toEqual([
+        ['audio-start', 'arithmetic'], ['audio-end', 'arithmetic'],
+        ['audio-start', 'arithmetic'], ['audio-end', 'arithmetic'],
+      ])
     } finally {
       play.mockRestore()
     }

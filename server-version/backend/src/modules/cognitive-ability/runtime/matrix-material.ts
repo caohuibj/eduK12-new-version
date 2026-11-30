@@ -7,6 +7,7 @@ import { canonicalHash } from '../../assessment-runtime/canonical'
 import { StudentDevelopmentProtocolError } from '../../student-development/private-bank'
 import { cognitiveAbilityVersionRefSchema, type CognitiveAbilityVersionRef, type FrozenCognitiveAbilityBinding } from '../contract/freeze'
 import { assertMatrixFormIntegrity, type MatrixFixedForm } from '../matrix/forms'
+import { validateMatrixCandidateGeometry } from '../matrix/runtime'
 import type { MatrixCandidate } from '../matrix/generator'
 
 export const matrixControlledIdentities = {
@@ -88,7 +89,12 @@ export function loadControlledMatrixMaterial(task: ControlledMatrixTask, rawConf
     || form.formHash !== config.originalFormHash || form.orderedItemIds.length !== config.plannedCount
     || (form.kind !== expectedKind && !(task === 'R01' && form.kind === 'ENMR_HIGH_RANGE'))
     || form.eligibility?.mode !== matrixControlledIdentities[task].mode || form.eligibility.use !== 'REVIEWED_PILOT') return mismatch()
-  try { assertMatrixFormIntegrity(form, items) } catch { return mismatch() }
+  try {
+    assertMatrixFormIntegrity(form, items)
+    for (const item of items) validateMatrixCandidateGeometry(item)
+  } catch {
+    return mismatch()
+  }
   const material = { form, bankVersion: bankVersion.data, items: new Map(items.map(item => [item.itemId, item])) }
   cache.set(cacheKey, material, bytes.length * 6)
   return material

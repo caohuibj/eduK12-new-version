@@ -47,6 +47,7 @@ const assetSchema = z.object({
   mimeType: z.enum(['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml', 'audio/wav', 'audio/mpeg', 'audio/ogg']),
   bytes: z.string().regex(/^[A-Za-z0-9+/]+={0,2}$/).max(Math.ceil(maxAssetBytes / 3) * 4),
   sha256: digest,
+  durationMs: z.number().int().min(1).max(120_000).optional(),
 }).strict()
 const archiveSchema = z.object({
   schemaVersion: z.literal(1),
@@ -62,7 +63,7 @@ export type ControlledReasoningMaterial = {
   bank: ReturnType<typeof compileReasoningBank>
   formalItemIds: readonly string[]
   practiceItemIds: readonly string[]
-  assets: Readonly<Record<string, { src: string }>>
+  assets: Readonly<Record<string, { src: string; durationMs?: number }>>
 }
 const cache = new BoundedArtifactCache<ControlledReasoningMaterial>(32, 48 * 1024 * 1024)
 const mismatch = () => new StudentDevelopmentProtocolError('REFERENCE_MISMATCH')
@@ -109,6 +110,33 @@ function assetIds(item: ReasoningItem): string[] {
   }
 }
 
+// Read the duration from the duration-bearing RIFF chunks, including padded and noncanonical layouts.
+function waveDurationMs(bytes: Buffer): number | undefined {
+  if (bytes.length < 44 || bytes.toString('ascii', 0, 4) !== 'RIFF'
+    || bytes.readUInt32LE(4) + 8 !== bytes.length || bytes.toString('ascii', 8, 12) !== 'WAVE') return undefined
+  let byteRate = 0
+  let dataLength = 0
+  for (let offset = 12; offset + 8 <= bytes.length;) {
+    const tag = bytes.toString('ascii', offset, offset + 4)
+    const length = bytes.readUInt32LE(offset + 4)
+    const start = offset + 8
+    if (start + length > bytes.length) return undefined
+    if (tag === 'fmt ' && length >= 16) {
+      const format = bytes.readUInt16LE(start)
+      const sampleRate = bytes.readUInt32LE(start + 4)
+      const blockAlign = bytes.readUInt16LE(start + 12)
+      const rate = bytes.readUInt32LE(start + 8)
+      if (byteRate || (format !== 1 && format !== 3) || !sampleRate || !blockAlign || rate !== sampleRate * blockAlign)
+        return undefined
+      byteRate = rate
+    }
+    if (tag === 'data') dataLength += length
+    offset = start + length + (length % 2)
+  }
+  const duration = Math.ceil(dataLength * 1000 / byteRate)
+  return duration > 0 && duration <= 120_000 ? duration : undefined
+}
+
 function indexAssets(archive: Archive, bank: ControlledReasoningMaterial['bank']) {
   const assets = new Map(archive.assets.map(asset => [asset.id, asset]))
   if (assets.size !== archive.assets.length) throw mismatch()
@@ -120,7 +148,13 @@ function indexAssets(archive: Archive, bank: ControlledReasoningMaterial['bank']
     const buffer = Buffer.from(asset.bytes, 'base64')
     if (!buffer.length || buffer.length > maxAssetBytes || buffer.toString('base64') !== asset.bytes || hash(buffer) !== asset.sha256)
       throw mismatch()
-    return [asset.id, { src: 'data:' + asset.mimeType + ';base64,' + asset.bytes }]
+    const durationMs = asset.mimeType === 'audio/wav' ? waveDurationMs(buffer) : asset.durationMs
+    if ((asset.durationMs !== undefined && !asset.mimeType.startsWith('audio/'))
+      || (asset.mimeType === 'audio/wav' && (durationMs === undefined
+        || (asset.durationMs !== undefined && asset.durationMs !== durationMs)))) throw mismatch()
+    return [asset.id, {
+      src: 'data:' + asset.mimeType + ';base64,' + asset.bytes, ...(durationMs !== undefined && { durationMs }),
+    }]
   }))
 }
 
@@ -157,7 +191,14 @@ export function controlledReasoningForm(task: ControlledReasoningTask, material:
   function activeAssets(itemId: string) {
     const item = items.get(itemId)
     if (!item) throw mismatch()
-    return Object.fromEntries([...new Set(assetIds(item))].map(id => [id, material.assets[id]]))
+    return Object.fromEntries([...new Set(assetIds(item))].map(id => [id, { src: material.assets[id].src }]))
   }
-  return { ...form, items, activeAssets }
+  function audioDuration(itemId: string) {
+    const item = items.get(itemId)
+    if (!item || item.taskId !== 'T10') throw mismatch()
+    const durationMs = material.assets[item.audioAssetId]?.durationMs
+    if (durationMs === undefined) throw unavailable()
+    return durationMs
+  }
+  return { ...form, items, activeAssets, audioDuration }
 }

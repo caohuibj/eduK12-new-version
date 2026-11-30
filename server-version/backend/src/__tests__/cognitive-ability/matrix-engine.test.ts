@@ -3,7 +3,7 @@ import { generateMatrixCandidateBanks } from '../../modules/cognitive-ability/ma
 import {
   matrixCellHash, matrixGridHash, type MatrixCell, type MatrixComponent,
 } from '../../modules/cognitive-ability/matrix/geometry'
-import { projectMatrixItem, scoreMatrixResponse, summarizeMatrixPilot } from '../../modules/cognitive-ability/matrix/runtime'
+import { projectMatrixItem, scoreMatrixResponse, summarizeMatrixPilot, validateMatrixCandidateGeometry } from '../../modules/cognitive-ability/matrix/runtime'
 import { matrixSolverVersion, solveMatrixGrid } from '../../modules/cognitive-ability/matrix/solver'
 
 const seed = 'eduK12-enmr-v1.0.0'
@@ -40,6 +40,11 @@ describe('original matrix candidates', () => {
       const [solution, ...other] = solveMatrixGrid(item.grid, item.gridSize)
       expect(other).toHaveLength(0)
       expect(solution.length).toBeGreaterThan(0)
+      const visible = item.grid.flatMap(cell => cell ?? [])
+      for (const component of solution) {
+        expect(visible.some(known => known.shapeId === component.shapeId)).toBe(true)
+        expect(visible.some(known => known.texture === component.texture)).toBe(true)
+      }
       expect(item.validationTrace).toEqual({
         solverVersion: matrixSolverVersion, solutionCount: 1, completionHash: matrixCellHash(solution),
       })
@@ -50,6 +55,34 @@ describe('original matrix candidates', () => {
         expect(item.options.find(option => option.optionId === item.key)?.cell).toEqual(solution)
       } else expect(item.target).toEqual(solution)
     }
+  })
+
+  it('does not treat the enum order of unfamiliar shapes as observable evidence', () => {
+    const circle = component('circle', 4)
+    const square = component('square', 4)
+    const triangle = component('triangle', 4)
+    const arrow = component('arrow', 4)
+    const solutions = solveMatrixGrid([
+      [circle], [square], [triangle],
+      [square], [triangle], [arrow],
+      [triangle], [arrow], null,
+    ], 3)
+    expect(solutions).toContainEqual([component('diamond', 4)])
+    expect(solutions).toContainEqual([component('cross', 4)])
+  })
+
+  it('rejects frozen candidate coordinates, duplicate visible options and a changed answer key', () => {
+    const item = banks.choice.items[0]
+    if (item.mode !== 'choice') throw new Error('Expected choice fixture')
+    expect(validateMatrixCandidateGeometry(item)).toEqual(item.options.find(option => option.optionId === item.key)?.cell)
+    expect(() => validateMatrixCandidateGeometry({ ...item, gridSize: item.gridSize === 2 ? 3 : 2 })).toThrow('INVALID_MATERIAL')
+    const options = item.options.map((option, index) => index === 1 ? { ...option, cell: item.options[0].cell } : option)
+    expect(() => validateMatrixCandidateGeometry({ ...item, options })).toThrow('INVALID_MATERIAL')
+    const otherKey = item.optionIds.find(optionId => optionId !== item.key)!
+    expect(() => validateMatrixCandidateGeometry({ ...item, key: otherKey })).toThrow('INVALID_MATERIAL')
+    expect(validateMatrixCandidateGeometry({ ...item,
+      validationTrace: { ...item.validationTrace, solverVersion: 'enmr-solver-1.0.0' },
+    })).toEqual(validateMatrixCandidateGeometry(item))
   })
 
   it('detects distinct legal interpretations before checking any choice options', () => {

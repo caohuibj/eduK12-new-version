@@ -103,6 +103,43 @@ function solveField<T>(visible: readonly (T | null)[], domain: readonly T[], siz
   return [...possibilities]
 }
 
+/**
+ * Shapes and textures have no intrinsic numeric ordering. Enumerate cyclic
+ * equality patterns with a bijection learned from the visible cells, rather
+ * than treating enum order as a relation the participant can observe.
+ */
+function solveCategoricalField<T extends string>(visible: readonly (T | null)[], domain: readonly T[], size: MatrixGridSize): T[] {
+  const blank = visible.indexOf(null)
+  const seen = new Set(visible.filter(value => value !== null))
+  const unseen = domain.filter(value => !seen.has(value))
+  const possibilities = new Set<T>()
+  for (let period = seen.size; period <= domain.length; period++) {
+    for (let rowStep = 0; rowStep < period; rowStep++) {
+      for (let columnStep = 0; columnStep < period; columnStep++) {
+        // The intercept can be zero because the inferred category mapping
+        // already allows every shift of the underlying cyclic labels.
+        const ordinal = (index: number) => (Math.floor(index / size) * rowStep + index % size * columnStep) % period
+        const byValue = new Map<T, number>()
+        const byOrdinal = new Map<number, T>()
+        const fits = visible.every((value, index) => {
+          if (value === null) return true
+          const label = ordinal(index)
+          if ((byValue.has(value) && byValue.get(value) !== label)
+            || (byOrdinal.has(label) && byOrdinal.get(label) !== value)) return false
+          byValue.set(value, label)
+          byOrdinal.set(label, value)
+          return true
+        })
+        if (!fits) continue
+        const predicted = ordinal(blank)
+        if (byOrdinal.has(predicted)) possibilities.add(byOrdinal.get(predicted)!)
+        else unseen.forEach(value => possibilities.add(value))
+      }
+    }
+  }
+  return [...possibilities]
+}
+
 function homogeneousFeature<T>(grid: MatrixGrid, read: (component: MatrixComponent) => T): (T | null)[] | null {
   const values: (T | null)[] = []
   for (const cell of grid) {
@@ -143,10 +180,10 @@ function solveScalarFeatures(grid: MatrixGrid, size: MatrixGridSize): MatrixCell
   }
 
   const solutions: MatrixCell[] = []
-  for (const shapeId of solveField(shapes, matrixShapes, size)) {
+  for (const shapeId of solveCategoricalField(shapes, matrixShapes, size)) {
     for (const orientation of solveField(angles, matrixAngles, size)) {
       for (const scale of solveField(sizes, matrixSizes, size)) {
-        for (const texture of solveField(textures, matrixTextures, size)) {
+        for (const texture of solveCategoricalField(textures, matrixTextures, size)) {
           for (const positions of positionSets) {
             solutions.push(normalizeMatrixCell(positions.map(position => ({ shapeId, orientation, size: scale, texture, position }))))
           }
@@ -166,7 +203,8 @@ function solveIntegrated(grid: MatrixGrid, size: MatrixGridSize): MatrixCell[] {
     group.length < 6 && mark.length === 1 && mark[0].position >= 6 ? [[...group, ...mark]] : []))
 }
 
-export const matrixSolverVersion = 'enmr-solver-1.0.0'
+export const matrixSolverVersion = 'enmr-solver-1.1.0'
+export const archivedMatrixSolverVersions = ['enmr-solver-1.0.0', matrixSolverVersion] as const
 
 const independentRules: readonly Solver[] = [
   solveRepetition, solveLatin, solveSetOperations, solveScalarFeatures, solveIntegrated,

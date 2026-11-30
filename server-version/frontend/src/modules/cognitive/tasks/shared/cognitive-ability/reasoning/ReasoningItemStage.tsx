@@ -46,13 +46,14 @@ type Props = {
   assessorMode: 'SELF' | 'EXAMINER' | 'DEMONSTRATION'
   resolveAsset: ReasoningAssetResolver
   practice?: boolean
+  onAudioEvent?: (type: 'audio-start' | 'audio-end', itemId: string) => Promise<boolean>
   onObserve: (observation: ReasoningObservation, demonstratedUnderstanding?: boolean) => Promise<boolean | void>
 }
 
 type Answer = Extract<ReasoningObservation, { status: 'ANSWER' }>['answer']
 type Omission = Extract<ReasoningObservation, { status: 'MISSING' }>['reason']
 
-function Item({ item, assessorMode, resolveAsset, practice, onObserve }: Props) {
+function Item({ item, assessorMode, resolveAsset, practice, onAudioEvent, onObserve }: Props) {
   const heading = useId()
   const responseInput = useId()
   const presentedAt = useRef(performance.now())
@@ -60,6 +61,8 @@ function Item({ item, assessorMode, resolveAsset, practice, onObserve }: Props) 
   const audio = useRef<HTMLAudioElement>(null)
   const played = useRef(0)
   const audioPlaying = useRef(false)
+  const pendingAudioStart = useRef<Promise<boolean>>(Promise.resolve(true))
+  const audioReceiptAt = useRef(0)
   const [response, setResponse] = useState('')
   const [chosen, setChosen] = useState<string[]>([])
   const [grid, setGrid] = useState<(AppliedTile | null)[]>(() =>
@@ -80,11 +83,15 @@ function Item({ item, assessorMode, resolveAsset, practice, onObserve }: Props) 
   useEffect(() => {
     function hide() {
       if (!document.hidden) return
+      audioPlaying.current = false
       audio.current?.pause()
       markInterrupted(true)
     }
     document.addEventListener('visibilitychange', hide)
-    return () => document.removeEventListener('visibilitychange', hide)
+    return () => {
+      audioPlaying.current = false
+      document.removeEventListener('visibilitychange', hide)
+    }
   }, [])
 
   const softTimeSeconds = item.taskId === 'T10' ? item.softTimeSeconds : null
@@ -93,6 +100,28 @@ function Item({ item, assessorMode, resolveAsset, practice, onObserve }: Props) 
     const timer = window.setTimeout(() => setSoftTimeReached(true), softTimeSeconds * 1000)
     return () => window.clearTimeout(timer)
   }, [softTimeSeconds, soundState, submitted, technical])
+
+  async function completeAudio() {
+    if (!audioPlaying.current) return
+    // Keep the controls disabled until the same item's playback ends in the checkpoint.
+    if (!await pendingAudioStart.current || !audioPlaying.current) return
+    if (onAudioEvent) {
+      const clipMs = Math.ceil((audio.current?.duration ?? 0) * 1000)
+      // Waiting from the start acknowledgement avoids rejecting a genuine ended event when network latency changes.
+      const wait = audioReceiptAt.current + clipMs - performance.now()
+      if (Number.isFinite(wait) && wait > 0) await new Promise<void>(resolve => window.setTimeout(resolve, Math.ceil(wait)))
+      if (!audioPlaying.current) return
+      if (!await onAudioEvent('audio-end', item.itemId)) {
+        audioPlaying.current = false
+        markInterrupted(true)
+        return
+      }
+    }
+    if (!audioPlaying.current) return
+    audioPlaying.current = false
+    presentedAt.current = performance.now()
+    setSoundState('played')
+  }
 
   async function play() {
     const player = audio.current
@@ -104,8 +133,15 @@ function Item({ item, assessorMode, resolveAsset, practice, onObserve }: Props) 
     setSoftTimeReached(false)
     try {
       player.currentTime = 0
-      await player.play()
+      // Start browser playback within the click gesture for Mobile Safari.
+      pendingAudioStart.current = onAudioEvent ? onAudioEvent('audio-start', item.itemId).then(accepted => {
+        audioReceiptAt.current = performance.now()
+        return accepted
+      }).catch(() => false) : Promise.resolve(true)
+      const [, accepted] = await Promise.all([player.play(), pendingAudioStart.current])
+      if (!accepted) throw new Error('启动播放未确认')
     } catch {
+      player.pause()
       audioPlaying.current = false
       markInterrupted(true)
     }
@@ -227,12 +263,10 @@ function Item({ item, assessorMode, resolveAsset, practice, onObserve }: Props) 
     case 'T10':
       content = <>
         <audio ref={audio} src={resolveAsset(item.audioAssetId)?.src} preload="auto" onError={assets.onUnavailable}
-          onEnded={() => {
-            if (!audioPlaying.current) return
+          onEnded={() => void completeAudio().catch(() => {
             audioPlaying.current = false
-            presentedAt.current = performance.now()
-            setSoundState('played')
-          }} />
+            markInterrupted(true)
+          })} />
         <button type="button" className="btn-secondary min-h-11" disabled={soundState === 'playing' || played.current >= 2 || (soundState === 'played' && !examiner)}
           onClick={() => void play()}>{soundState === 'ready' ? '播放听觉题' : soundState === 'playing' ? '播放中' : '完整复述一次'}</button>
         {soundState === 'played' && <>
