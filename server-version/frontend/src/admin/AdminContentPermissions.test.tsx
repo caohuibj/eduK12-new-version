@@ -338,3 +338,22 @@ describe('exact nondelegable Survey SJT distribution preset',()=>{
   expect(mocks.post).not.toHaveBeenCalled()
  })
 })
+
+it('recovers the exact Teacher form use grant after a lost response',async()=>{
+ const source='education-source:FORM:'+id(3)+':'+'a'.repeat(64)
+ mocks.post.mockRejectedValueOnce(new Error('Synthetic lost response'))
+ const first=render(<AdminContentPermissions actorId={id(9)} formKey={source}/>)
+ expect(screen.getByLabelText('精确表单版本标识（逗号或换行分隔）')).toHaveValue(source)
+ for(const [label,value] of [['本校问卷编制人员 UUID',id(1)],['学校组织 UUID',id(2)],['生效时间（本地时间）','2098-10-20T06:00'],['到期时间（本地时间）','2098-10-21T06:00'],['内容授权原因','课堂评教认知预试']])
+  fireEvent.change(screen.getByLabelText(label),{target:{value}})
+ fireEvent.click(screen.getByRole('button',{name:'确认签发内容授权'}))
+ await screen.findByRole('alert')
+ const request=mocks.post.mock.calls[0][1]
+ expect(request.grant).toMatchObject({scope:{product:'TEACHER',scopeKind:'ORGANIZATION',scopeId:id(2),resourceKeys:[source]},capabilities:['material.use'],remainingDelegationDepth:0})
+ expect(isContentGrant({...request.grant,scope:{...request.grant.scope,resourceKeys:[id(3)]}})).toBe(false)
+ expect(isContentGrant({...request.grant,capabilities:['material.distribute']})).toBe(false)
+ first.unmount();render(<AdminContentPermissions actorId={id(9)} formKey={source.replace('a'.repeat(64),'b'.repeat(64))}/>)
+ fireEvent.click(screen.getByRole('button',{name:'重试同一签发请求'}))
+ await waitFor(()=>expect(mocks.post).toHaveBeenCalledTimes(2))
+ expect(mocks.post.mock.calls[1][1]).toEqual(request)
+})

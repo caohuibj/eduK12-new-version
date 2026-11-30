@@ -134,6 +134,11 @@ export async function approveToolEntryPolicies(tx:Prisma.TransactionClient,ident
  const products=exactToolEntryProducts(rawProducts)
  return writeEntryPolicies(tx,identity,products,actorId,reason,options.preservePause??false)
 }
+export async function approveTeacherFormEntryPolicy(tx:Prisma.TransactionClient,identity:PolicyIdentity,actorId:string,reason:string,preservePause=false){
+ if(!/^governed-release:[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(identity.resourceKey)||!/^[a-f0-9]{64}$/.test(identity.fingerprint))
+  throw new AdminPermissionError(400,'评教表单必须绑定治理版本')
+ return writeEntryPolicies(tx,identity,['TEACHER'],actorId,reason,preservePause)
+}
 export async function approveStandardCombinationEntryPolicies(tx:Prisma.TransactionClient,identity:PolicyIdentity,rawProducts:unknown,actorId:string,reason:string,options:{preservePause?:boolean}={}){
  if(!/^standard-release:[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(identity.resourceKey)
   ||!/^[a-f0-9]{64}$/.test(identity.fingerprint))throw new AdminPermissionError(400,'教育入口批准必须指向精确标准组合')

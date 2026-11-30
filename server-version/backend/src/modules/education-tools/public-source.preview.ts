@@ -1,3 +1,4 @@
+import {teachingEvaluationAdmission} from '../form/teaching-evaluation'
 import {Prisma} from '@prisma/client'
 import {prisma} from '../../config/database'
 import {authorizePrivateTool} from './private-tool.access'
@@ -22,7 +23,7 @@ export async function readEducationPublicFormPreview(c:PrivateToolContext,versio
    SELECT title,snapshot#>'{unit,displayDefinition}' AS definition,snapshot#>>'{unit,instruction}' AS instruction,
     snapshot#>'{reference,metadata,annotations,educationApplicability}' AS applicability,
     snapshot#>'{reference,metadata,annotations,educationExpertApplicability}' AS "expertApplicability"
-   FROM survey_governed_tools WHERE id=${versionId} AND family='FORM' AND state='ONLINE' AND snapshot_hash=${contentHash}`)
+   FROM survey_governed_tools t WHERE id=${versionId} AND family='FORM' AND state='ONLINE' AND snapshot_hash=${contentHash} AND ${teachingEvaluationAdmission(c.entry)}`)
   if(!row)privateToolFail('PUBLIC_FORM_SOURCE_UNAVAILABLE',404)
   if(administration.responseMode==='EXPERT_REPORT'){
    if(!supportsExpertSource(row.expertApplicability,administration))privateToolFail('PUBLIC_FORM_EXPERT_DECLARATION_REQUIRED',400)
@@ -47,7 +48,7 @@ export async function readEducationPublicFormPreviewAsset(c:PrivateToolContext,v
   if(!(await readEducationPublicUse(tx,c,[key])).has(key))privateToolFail('PUBLIC_SOURCE_USE_REQUIRED',403)
   const [row]=await tx.$queryRaw<Array<{reference:unknown}>>(Prisma.sql`SELECT ref AS reference FROM survey_governed_tools t
    CROSS JOIN LATERAL jsonb_array_elements(t.snapshot#>'{unit,provenance,governedMedia,references}') ref
-   WHERE t.id=${versionId} AND t.family='FORM' AND t.state='ONLINE' AND t.snapshot_hash=${contentHash} AND ref->>'assetId'=${assetId}
+   WHERE t.id=${versionId} AND t.family='FORM' AND t.state='ONLINE' AND t.snapshot_hash=${contentHash} AND ref->>'assetId'=${assetId} AND ${teachingEvaluationAdmission(c.entry)}
     AND EXISTS(SELECT 1 FROM asset_references pin WHERE pin.entity_type='SurveyGovernedTool' AND pin.entity_id=t.id AND pin.field='media' AND pin.asset_id=${assetId}) LIMIT 1`)
   if(!row)privateToolFail('PUBLIC_FORM_ASSET_NOT_FOUND',404)
   return materialSchema.shape.asset.parse(row.reference)

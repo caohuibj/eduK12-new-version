@@ -13,7 +13,7 @@ export function EducationPublicFormChooser(props:Props){
  if(scope.current.responseMode!==props.responseMode||scope.current.targetKind!==props.targetKind||scope.current.catalog!==props.catalog||scope.current.kind!==props.kind||scope.current.api!==props.api||scope.current.entry!==props.entry||scope.current.organizationId!==props.organizationId||scope.current.actorId!==props.actorId)scope.current={...props,epoch:scope.current.epoch+1}
  return <ChooserSession key={scope.current.epoch} {...props}/>
 }
-function ChooserSession({api,organizationId,disabled,onChoose,kind='FORM',catalog='PUBLIC',responseMode='SELF',targetKind}:Props){
+function ChooserSession({api,entry,organizationId,disabled,onChoose,kind='FORM',catalog='PUBLIC',responseMode='SELF',targetKind}:Props){
  const label=catalog==='LIBRARY'?'共用量表':kind==='FORM'?'公共表单':kind==='COGNITIVE'?'认知任务':kind==='SJT'?'情境任务':'公共量表'
  const [profiles,setProfiles]=useState<Record<string,'experience'|'standard'|'research'>>({})
  const [filters,setFilters]=useState({...EMPTY_CATALOG_FILTERS}),[search,setSearch]=useState({...EMPTY_CATALOG_FILTERS}),[facets,setFacets]=useState(EMPTY_CATALOG_FACETS)
@@ -36,6 +36,10 @@ function ChooserSession({api,organizationId,disabled,onChoose,kind='FORM',catalo
  },[api,organizationId,search,cursor,kind,catalog,responseMode,targetKind])
  return <section aria-label={'获授权'+label}><h4>获授权{label}</h4><p>引用原有固定版本；公共原版保持只读。</p>
   {kind==='FORM'&&<p>保留原始页面与题目。同页条件已支持；跨页条件和表单全局素材暂未接入，固定时会明确拒绝，不会删减原版内容。</p>}
+  {entry==='TEACHER'&&catalog==='PUBLIC'&&kind==='FORM'&&<button type="button" disabled={busy||disabled} onClick={()=>{
+   const nextFilters={...EMPTY_CATALOG_FILTERS,keyword:'课堂评教'}
+   setFilters(nextFilters);apply(nextFilters)
+  }}>查找课堂评教题本</button>}
   <CatalogDiscoveryFilters label={'获授权'+label+'检索'} filters={filters} facets={facets} onChange={setFilters} onApply={apply} disabled={busy||disabled}/>
   {error&&<p role="alert">{error}</p>}{busy&&<p role="status">正在读取{label}…</p>}
   {!busy&&!rows.length&&!error&&<p>{catalogQuery(1,search)!=='page=1'?`没有匹配的${label}，可调整条件或清除筛选。`:`当前没有获授权的${label}。`}</p>}

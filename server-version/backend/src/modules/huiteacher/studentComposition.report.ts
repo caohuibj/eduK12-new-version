@@ -6,7 +6,8 @@ import {createStoredScaleFactsReader,loadStoredCanonicalUnitResults} from '../as
 import {readCompositeFinalUnitSnapshots,type CompositeFinalUnitSnapshotView} from '../assessment-runtime/composite-final.bridge'
 import {readFrozenCompositionIdentity} from '../assessment-run/educationCompositionExecution'
 import type {RunResourcePolicy} from '../assessment-run/resourceAuthority'
-import {formDraftSchema} from '../assessment-core/form/definition'
+import {isRefusal,type MissingItem} from '../assessment-core/form/answers'
+import {formDraftSchema,type FormQuestion} from '../assessment-core/form/definition'
 import {createProtectedFormItems,recordProtectedFormAnswers,discloseProtectedFormItems} from './groupReport.service'
 import {createStudentScaleMetrics,recordStudentScaleMetrics,discloseStudentScaleMetrics} from './studentComposition.reducer'
 import {studentCompositionRef,studentFormComparableKey} from './studentCompositionResource'
@@ -14,6 +15,51 @@ import type {PrivacyOptions} from '../report-privacy/schema'
 import {privateToolFail} from '../education-tools/private-tool.contracts'
 
 function fail():never{return privateToolFail('STUDENT_COMPOSITION_REPORT_SOURCE_INTEGRITY',409)}
+// A whole-v2 final stores the normalized wire values (including explicit refusal
+// markers). Rebuild the missing reasons used by the protected distribution reducer.
+function readV2FormAnswer(question: FormQuestion, value: unknown, answers: Record<string, unknown>, missing: MissingItem[]) {
+ const key = question.itemKey
+ if (value === undefined) fail()
+ const matrix = question.type === 'MATRIX' || question.type === 'MATRIX_MULTIPLE'
+ if (question.displayIf) {
+  const condition = question.displayIf
+  const prior = answers[condition.itemKey]
+  const shown = condition.operator === 'INCLUDES'
+   ? Array.isArray(prior) && prior.includes(condition.optionKey)
+   : prior === condition.optionKey
+  if (!shown) {
+   if (value !== null && !(matrix && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 0)) fail()
+   missing.push({itemKey:key, reason:'NOT_SHOWN'})
+   return
+  }
+ }
+ function answered(itemKey: string, entry: unknown) {
+  if (isRefusal(entry)) {
+   if (!question.allowRefusal) fail()
+   missing.push({itemKey, reason:'REFUSED'})
+   return false
+  }
+  if (entry == null) {
+   if (question.required) fail()
+   missing.push({itemKey, reason:'SHOWN_MISSING'})
+   return false
+  }
+  return true
+ }
+ if (!matrix || value === null) {
+  if (answered(key, value)) answers[key] = value
+  return
+ }
+ if (typeof value !== 'object' || Array.isArray(value) || isRefusal(value)) fail()
+ const rows = value as Record<string,unknown>
+ if (Object.keys(rows).some(id => !question.rows.some(row => row.rowKey === id))) fail()
+ const validRows: Record<string,unknown> = {}
+ for (const {rowKey} of question.rows) {
+  if (answered(key + ':' + rowKey, rows[rowKey])) validRows[rowKey] = rows[rowKey]
+ }
+ answers[key] = validRows
+}
+
 type Tx=Prisma.TransactionClient
 export async function collectStudentCompositionFinals(tx:Tx,input:{organizationId:string;runId:string;teacherUserId:string;
  versionId:string;contentHash:string;count:number;minimum:number;options?:PrivacyOptions}){
@@ -96,7 +142,7 @@ export async function collectStudentCompositionFinals(tx:Tx,input:{organizationI
     for (const source of blocks) {
      if (source.form) {
       const answers: Record<string, unknown> = {}
-      const missing: Array<{ itemKey: string; reason: string }> = []
+      const missing: MissingItem[] = []
       let offset = 0
       for (const [index, page] of source.form.pages.entries()) {
        const sectionId = source.block.sectionIds[index]
@@ -104,8 +150,7 @@ export async function collectStudentCompositionFinals(tx:Tx,input:{organizationI
        if (!unit || unit.unitFact.unitType !== 'FORM_SECTION') fail()
        for (const [position, question] of page.questions.entries()) {
         const val = unit.unitFact.typedValues[source.block.itemIds[offset + position]]
-        if (val === undefined || val === null) missing.push({ itemKey: question.itemKey, reason: 'BLANK' })
-        else answers[question.itemKey] = val
+        readV2FormAnswer(question, val, answers, missing)
        }
        offset += page.questions.length
       }
