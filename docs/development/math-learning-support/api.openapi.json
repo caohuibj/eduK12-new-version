@@ -1682,6 +1682,135 @@
           }
         }
       }
+    },
+    "/planning/schools/{schoolId}/classes": {
+      "get": {
+        "operationId": "get_planning_schools_schoolId_classes",
+        "summary": "List approved classes in the current planning scope",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "schoolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "School-scoped planning data"
+          },
+          "404": {
+            "description": "Scope is unavailable"
+          }
+        }
+      }
+    },
+    "/planning/classes/{classId}": {
+      "get": {
+        "operationId": "get_planning_classes_classId",
+        "summary": "Read planning choices for a current class",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "classId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "School-scoped planning data"
+          },
+          "404": {
+            "description": "Scope is unavailable"
+          }
+        }
+      }
+    },
+    "/planning/classes/{classId}/students/{studentId}": {
+      "get": {
+        "operationId": "get_planning_classes_classId_students_studentId",
+        "summary": "Read currently linked caregivers and episode history",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "classId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "School-scoped planning data"
+          },
+          "404": {
+            "description": "Scope is unavailable"
+          }
+        }
+      }
+    },
+    "/episodes/{episodeId}/planning-view": {
+      "get": {
+        "operationId": "get_episodes_episodeId_planning-view",
+        "summary": "Read frozen settings for a resumable draft",
+        "security": [
+          {
+            "platformSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "School-scoped planning data"
+          },
+          "404": {
+            "description": "Scope is unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1876,6 +2005,15 @@
             "minimum": 0,
             "maximum": 1440,
             "description": "Verified age in months. The preschool pilot requires 48 months or older before assignment."
+          },
+          "reuseSourceChoices": {
+            "type": "object",
+            "maxProperties": 8,
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "description": "Exact currently authorized source choices keyed by the frozen slot key."
           }
         },
         "additionalProperties": false

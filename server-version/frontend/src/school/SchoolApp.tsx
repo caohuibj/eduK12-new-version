@@ -77,6 +77,7 @@ const SchoolIndividualLongitudinalStudio=deferredPage(async()=>({default:(await 
 const SchoolGroupLongitudinal=deferredPage(async()=>({default:(await import('./SchoolGroupLongitudinal')).SchoolGroupLongitudinal}))
 const SchoolParentRegistration=deferredPage(async()=>({default:(await import('./SchoolParentPortal')).SchoolParentRegistration}))
 const SchoolParentLinks=deferredPage(async()=>({default:(await import('./SchoolParentPortal')).SchoolParentLinks}))
+const SchoolMathSupportPlanning=deferredPage(async()=>({default:(await import('./SchoolMathSupportPlanning')).SchoolMathSupportPlanning}))
 const SchoolMathSupport=deferredPage(()=>import('./SchoolMathSupport'))
 const SchoolParentTasks=deferredPage(async()=>({default:(await import('./SchoolParentTasks')).SchoolParentTasks}))
 const SchoolPeerConsent=deferredPage(async()=>({default:(await import('./SchoolPeerConsent')).SchoolPeerConsent}))
@@ -611,6 +612,9 @@ function SchoolApplication(){
           </div>
         </section>}
         {page==='account'&&schoolAdmin&&schoolId&&<SchoolMfaReset api={api} organizationId={schoolId}/>}
+        {page==='math-support-planning'&&schoolId&&['TEACHER','ADMIN'].includes(user.role)
+          &&(access?.orgRole==='ORG_ADMIN'||access?.personas.includes('TEACHER'))
+          &&<SchoolMathSupportPlanning key={user.id+':'+schoolId} api={api} actorId={user.id} schoolId={schoolId}/>}
         {page==='math-support'&&(user.role==='PARENT'||user.role==='STUDENT'&&studentStatus==='APPROVED'||(user.role==='TEACHER'||user.role==='ADMIN')&&access?.personas.includes('TEACHER'))&&<SchoolMathSupport key={user.id} api={api}/>}
         {user.role==='STUDENT'?
           studentStatus==='APPROVED'?<>

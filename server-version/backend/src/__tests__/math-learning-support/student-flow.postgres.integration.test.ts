@@ -192,6 +192,24 @@ suite('School math support assignment through student report in PostgreSQL', () 
     const frozen = expectOk(await request(teacher, episodePath + '/compile', selectionFor(profile), 'POST', { 'If-Match': '1' }))
     const assignment = { snapshotHash: frozen.snapshotHash, permittedRespondents: { parentIds: [parent.id, secondParent.id], teacherObserverId: teacher.id, teacherClassId: teacher.id } }
     const assignHeaders = { 'If-Match': '2', 'Idempotency-Key': randomUUID() }
+    const planningClasses = '/planning/schools/' + schoolId + '/classes'
+    expect((await request(parent, planningClasses)).code).toBe(404)
+    expect(expectOk(await request(teacher, planningClasses)).classes).toContainEqual({ id: classId, label: '学前班 · 合成学前班', band: 'K' })
+    const scopedPlanning = '/planning/classes/' + classId
+    const planning = expectOk(await request(teacher, scopedPlanning))
+    expect(planning).toMatchObject({ band: 'K',
+      students: expect.arrayContaining([expect.objectContaining({ id: pupil.id })]),
+      teachers: expect.arrayContaining([expect.objectContaining({ id: teacher.id })]),
+      periods: expect.arrayContaining([expect.objectContaining({ id: periodId })]),
+      policies: expect.arrayContaining([expect.objectContaining({ id: retentionPolicyId })]),
+    })
+    expect(planning.profiles.map((entry: { form: string }) => entry.form).sort()).toEqual(['A', 'B'])
+    const pupilPlanning = expectOk(await request(teacher, scopedPlanning + '/students/' + pupil.id))
+    expect(pupilPlanning.guardians.map((entry: { id: string }) => entry.id).sort()).toEqual([parent.id, secondParent.id].sort())
+    expect((await request(teacher, scopedPlanning + '/students/' + randomUUID())).code).toBe(404)
+    const archivedDraft = expectOk(await request(teacher, episodePath + '/planning-view'))
+    expect(archivedDraft).toMatchObject({ snapshotHash: frozen.snapshotHash,
+      configuration: { ageMonths: 60, knowledgeStates: expect.any(Object) } })
     const firstAssignment = await request(teacher, episodePath + '/assign', assignment, 'POST', assignHeaders)
     expect(firstAssignment.json.code).toBe('MATH_SUPPORT_PILOT_ADMISSION_REQUIRED')
     vi.stubEnv('MATH_SUPPORT_SCHOOL_PILOT_GRANTS', JSON.stringify([{

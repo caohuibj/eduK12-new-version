@@ -25,6 +25,7 @@ import {
   listOwnMathSupportWork, readMathSupportGuardianNotice, readMathSupportRole, startMathSupportRole,
 } from './role-assignment.service'
 import { cancelMathSupportSchema, finishMathSupportEpisode } from './episode-lifecycle.service'
+import { listMathSupportPlanningClasses, readMathSupportPlanningClass, readMathSupportPlanningDraft, readMathSupportPlanningStudent } from './planning.service'
 import { MathSupportPlanError } from './compile'
 import { classReportQuerySchema, compileRequestSchema, episodeReportQuerySchema } from './contracts'
 import {
@@ -77,6 +78,20 @@ const handle = (operation: (req: Request) => Promise<unknown>, status = 200) =>
       return next(cause)
     })
   }
+const planningSchoolPath = z.object({ schoolId: z.string().guid() }).strict()
+const planningClassPath = z.object({ classId: z.string().guid() }).strict()
+const planningStudentPath = planningClassPath.extend({ studentId: z.string().guid() })
+mathSupportSchoolRouter.get('/planning/schools/:schoolId/classes', authenticateSchool, handle(req =>
+  listMathSupportPlanningClasses(req.user!, planningSchoolPath.parse(req.params).schoolId)))
+mathSupportSchoolRouter.get('/planning/classes/:classId', authenticateSchool, handle(req =>
+  readMathSupportPlanningClass(req.user!, planningClassPath.parse(req.params).classId)))
+mathSupportSchoolRouter.get('/planning/classes/:classId/students/:studentId', authenticateSchool, handle(req => {
+  const { classId, studentId } = planningStudentPath.parse(req.params)
+  return readMathSupportPlanningStudent(req.user!, classId, studentId)
+}))
+mathSupportSchoolRouter.get('/episodes/:episodeId/planning-view', authenticateSchool, handle(req =>
+  readMathSupportPlanningDraft(req.user!, path.parse(req.params).episodeId)))
+
 mathSupportSchoolRouter.post('/episodes', authenticateSchool, requireRecentSchoolMfa, handle(req =>
   createMathSupportEpisode(req.user!, createEpisodeSchema.parse(req.body), commandKeySchema.parse(req.get('Idempotency-Key'))), 201))
 mathSupportSchoolRouter.get('/episodes/:episodeId', authenticateSchool, handle(req =>

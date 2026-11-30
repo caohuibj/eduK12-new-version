@@ -11,6 +11,7 @@ import { assignMathSupportForm, freezeMathSupportSelection, planMathSupportSlots
 import { compileRequestSchema, curriculumConfirmationSchema, purposeSchema } from './contracts'
 import { minimumMathSupportRetestDays, readMathSupportRetestOrigin } from './retest-origin'
 import { discoverMathSupportScalePins } from './reuse-measurements'
+import { mathSupportToolLabel } from './planning-materials'
 import { resolveMathSupportSchoolSettings } from './school-settings'
 
 const id = z.string().guid()
@@ -208,7 +209,7 @@ export async function compileMathSupportEpisode(input: {
         coverageIncomplete: snapshot.definition.coverageIncomplete || unresolved.length > 0,
         ...(Object.keys(sourceChoices).length ? { sourceChoices } : {}),
         roleSlots: Object.fromEntries(Object.entries(snapshot.definition.roles).map(([role, slots]) => [role, slots.map(slot => ({
-          id: slot.tool.id, state: unresolvedIds.has(slot.slotKey) ? 'SOURCE_ADMISSION_PENDING' : slot.state, materialBand: slot.materialBand,
+          id: slot.tool.id, label: mathSupportToolLabel(slot.tool, slot.materialBand), state: unresolvedIds.has(slot.slotKey) ? 'SOURCE_ADMISSION_PENDING' : slot.state, materialBand: slot.materialBand,
           ...(unresolvedIds.has(slot.slotKey) ? { reason: 'EXACT_SCHOOL_SOURCE_REQUIRED' }
             : slot.reason ? { reason: slot.reason } : {}),
         }))])),

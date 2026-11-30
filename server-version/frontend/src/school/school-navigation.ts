@@ -46,6 +46,8 @@ export function schoolNavigation(role:string,status:string,access:SchoolAccess|n
     add('tasks','学生观察任务','校园活动','查看你的教师观察任务。',ClipboardList)
     add('math-support','数学学习支持','校园活动','填写数学学习支持任务，查看自己的观察记录。',ClipboardList,'tasks')
    }
+   if ((admin || access.personas.includes('TEACHER')) && !denied(['*', 'EDUCATION_ACCESS', 'HUISCHOOL_ACCESS', 'ASSESSMENT_DELIVERY']))
+    add('math-support-planning','数学学习档案','校园活动','按学生建立档案，冻结方案并分配各角色任务。',ClipboardList,admin?undefined:'tasks')
    if(canManageSchoolActivities(access))add('activities','活动管理','校园活动','查看校园活动、任务与参与安排。',CalendarDays)
    if(canReadSchoolClasses(access))add('classes',admin?'年级与班级':'学校与班级','学校管理','查看学校和班级；管理员可维护年级与班级。',School)
    if(admin||psych){
