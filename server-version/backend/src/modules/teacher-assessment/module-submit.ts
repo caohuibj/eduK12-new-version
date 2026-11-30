@@ -10,6 +10,7 @@ import { withUnitSubmitAdmission } from '../../services/unitSubmitAdmission'
 import { verifyAttemptExpiry, type ActorProof } from './attempt-access'
 import { loadAttempt, type DeliveryProvider } from './attempt-delivery'
 import { allowTeacherResume } from './attempt-start'
+import { revisableChoiceFormFinal } from './revisable-choice-final'
 import { lockedChoiceFormFinal } from './fixed-form-final'
 import { moduleSubmitInput } from './module-native-evidence'
 import { readStoryboardDraft } from './storyboard-native'
@@ -55,8 +56,9 @@ async function submit(db:PrismaClient,request:Request,body:unknown,provider:Deli
       slot.compiledRuntimeHash!==child.compiledRuntimeHash || slot.definitionHash!==child.definitionHash) return conflict('MANIFEST_CONFLICT','原生答卷与发布清单不一致')
   const snapshot=decryptFrozenSituationalRuntimeSnapshot(child.runtimeSnapshotEncrypted)
   assertRowMatchesSnapshot(child,snapshot)
+  const choiceFinal=slot.fixed?.source.scenario==='B'?revisableChoiceFormFinal:lockedChoiceFormFinal
   const final=slot.storyboard?storyboardFinal(slot.storyboard,readStoryboardDraft(child),snapshot,input.nativeFinal):
-    slot.fixed?lockedChoiceFormFinal(slot.fixed.source,readFixedDraft(child),snapshot,input.nativeFinal):conflict('NATIVE_SUBMISSION_PENDING','本模块尚未接入原生交卷')
+    slot.fixed?choiceFinal(slot.fixed.source,readFixedDraft(child),snapshot,input.nativeFinal):conflict('NATIVE_SUBMISSION_PENDING','本模块尚未接入原生交卷')
   const dto={...final,attemptId:child.id}
   const prepared=prepareSituationalFinalSubmission(dto,{row:child,snapshot})
   const derived=initial.receipt?null:deriveSituationalFinalFacts(prepared,'SITUATIONAL_ATTEMPT')

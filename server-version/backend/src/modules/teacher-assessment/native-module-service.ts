@@ -8,7 +8,7 @@ import { getAssessmentOperationalHold } from '../assessment-governance/operation
 import { deliveryFor, loadAttempt, type DeliveryProvider } from './attempt-delivery'
 import { allowTeacherResume } from './attempt-start'
 import { verifyAttemptExpiry, type ActorProof } from './attempt-access'
-import { advanceFixedDraft, fixedDraftInput, fixedFormalItem } from './native-fixed-draft'
+import { advanceFixedDraft, assertRevisableDraftCapacity, fixedDraftInput, fixedFormalItem } from './native-fixed-draft'
 import { FrozenFrameReadError } from './storyboard-asset'
 import { advanceStoryboardDraft, storyboardInput, storyboardItem, type NativeStoryboard, type StoryboardDraft, type VerifiedAssetFailure } from './storyboard-native'
 import { nativeIdentitySelect, teacherNativeDigest, teacherNativeLaunch, teacherNativeSubject, verifyLaunchContext, type TeacherNativeDraft } from './native-host'
@@ -93,7 +93,7 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
       checkRevision(input.revision,child.teacherDraftRevision!,request.matchRevision)
       const [clock]=await tx.$queryRaw<{at:Date}[]>`SELECT clock_timestamp() AS at`
       const savedAt=clock.at.toISOString()
-      if (draft.version===1 && draft.history.length>=4096) return conflict('NATIVE_EVENT_LIMIT','本次原生作答已达到事件记录上限')
+      if (draft.version===1 && fixed?.source.scenario!=='B' && draft.history.length>=4096) return conflict('NATIVE_EVENT_LIMIT','本次原生作答已达到事件记录上限')
       let nextNode:string
       if (command.kind==='storyboard' && storyboard && draft.version===2) {
         let failure:VerifiedAssetFailure|undefined
@@ -111,6 +111,7 @@ export async function teacherNativeCommand(db:PrismaClient,request:Write,op:'sta
         nextNode=storyboardItem(storyboard,draft,attempt.id).itemId
       } else if (command.kind==='fixed' && fixed && draft.version===1) {
         const input=command.input
+        if (fixed.source.scenario==='B') assertRevisableDraftCapacity(fixed.source,draft,input.action)
         advanceFixedDraft(fixed.source,draft,input,savedAt)
         draft.history.push({at:savedAt,nodeKey:input.nodeKey,action:input.action,...('optionId' in input?{optionId:input.optionId}:{}),
           ...('value' in input?{value:input.value}:{})})

@@ -28,7 +28,7 @@ export function situationalResponseHistoryIdentities(definition: SituationRuntim
 export function validateSituationalResearchCapture(input: {
   definition: SituationRuntimeDefinition; definitionHash: string; assignment: SituationalAssignmentManifest;
   responses: SituationalResponse[]; capture?: SituationalResearchCapture;
-},host:'STANDARD'|'TEACHER'|'TEACHER_A_REASONING_V1'='STANDARD'): SituationalResearchCapture | undefined {
+},host:'STANDARD'|'TEACHER'|'TEACHER_A_REASONING_V1'|'TEACHER_B_FIXED_V1'='STANDARD'): SituationalResearchCapture | undefined {
   const { definition, responses } = input
   const staged = definition.schemaVersion === 2 && definition.flow.nodes.some(n => n.nodeType === 'SCENE' && n.responseStages)
   const sequential = definition.schemaVersion === 2 && Boolean(definition.flow.confirmationOrder)
@@ -47,6 +47,7 @@ export function validateSituationalResearchCapture(input: {
     stage.stageKey==='confidence' && stage.kind==='POST_CHOICE_PROBE' && stage.channelKeys.length===1 && stage.channelKeys[0]==='confidence'
   const validator = createSituationalResponseValidator(asLinearSituationDefinition(definition))
   const current = new Map<string, SituationalResponse>(), first = new Set<string>(), exposures = new Set<string>(), confirmed = new Set<string>(), probeExposed = new Set<string>()
+  const clearedRevisions = new Map<string, number>()
   let lastTime = -1
   let currentHistories = situationalResponseHistoryIdentities(definition, [])
   const nodes = new Map(definition.flow.nodes.map(n => [n.nodeKey, n]))
@@ -87,6 +88,7 @@ export function validateSituationalResearchCapture(input: {
     if (event.type === 'RESPONSE_INVALIDATED') {
       const old = current.get(pair)
       if (!old || old.historyIdentity !== event.historyIdentity) throw new Error('Invalidation must identify existing old evidence')
+      if (host === 'TEACHER_B_FIXED_V1') clearedRevisions.set(pair + ':' + event.historyIdentity, old.responseRevision!)
       current.delete(pair); currentHistories = situationalResponseHistoryIdentities(definition, [...current.values()]); continue
     }
     if (event.responseValue === undefined) throw new Error('Response event requires raw value')
@@ -95,14 +97,16 @@ export function validateSituationalResearchCapture(input: {
     if (stage && stage.kind !== 'CHOICE' && !probeExposed.has(stageIdentity)) throw new Error('Probe response requires prior probe exposure')
     const response = { sceneKey: node.sceneKey, channelKey: event.channelKey, responseValue: event.responseValue, historyIdentity: event.historyIdentity, responseRevision: event.responseRevision }
     validator(response)
-    if (event.responseRevision !== (current.get(pair)?.responseRevision ?? 0) + 1) throw new Error('Response revision must increment exactly once')
     const firstIdentity = `${pair}:${event.historyIdentity}`
+    const cleared = clearedRevisions.get(firstIdentity)
+    if (event.responseRevision !== (current.get(pair)?.responseRevision ?? cleared ?? 0) + 1) throw new Error('Response revision must increment exactly once')
     if (event.type === 'RESPONSE_FIRST_COMMITTED') {
       if (first.has(firstIdentity)) throw new Error('Duplicate first response for exposure history')
       first.add(firstIdentity)
     } else if (event.type === 'RESPONSE_CHANGED') {
-      if (!current.has(pair)) throw new Error('Response change requires existing response')
+      if (!current.has(pair) && cleared === undefined) throw new Error('Response change requires existing response')
     } else throw new Error('Unexpected research event')
+    clearedRevisions.delete(firstIdentity)
     current.set(pair, response)
     // Upstream decisions invalidate every descendant, including converged nodes.
     const updated = situationalResponseHistoryIdentities(definition, [...current.values()])

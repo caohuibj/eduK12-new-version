@@ -47,6 +47,25 @@ export const fixedDraftInput=z.discriminatedUnion('action',[
   base.extend({action:z.literal('CONTINUE')}).strict(),base.extend({action:z.literal('BACK')}).strict(),
   base.extend({action:z.literal('SKIP')}).strict(),
 ])
+// Keep a complete forward visit available even when repeated edits exhaust the draft journal.
+export function assertRevisableDraftCapacity(module: FixedChoiceModule, draft: TeacherNativeDraft, action: z.infer<typeof fixedDraftInput>['action']) {
+  const count = module.items.length
+  if (action === 'BACK') {
+    // Entry, one exposure per question, and at most two changes per forward confirmation.
+    const visits = count + draft.history.filter(event => event.action === 'BACK').length + 1
+    if (2 + count + 2 * visits > 4096) return conflict('NATIVE_EVENT_LIMIT', '已达到返回次数上限，可继续完成本模块')
+  }
+  if (draft.history.length < 4096 - 4 * count || action === 'CONTINUE' || action === 'SKIP') return
+  if (action !== 'BACK') {
+    for (let i = draft.history.length - 1; i >= 0; i--) {
+      const previous = draft.history[i].action
+      if (previous === 'BACK' || previous === 'CONTINUE' || previous === 'SKIP') break
+      if (previous === action) return conflict('NATIVE_EVENT_LIMIT', '已达到重复编辑上限，可继续完成本题或跳过')
+    }
+    return
+  }
+  return conflict('NATIVE_EVENT_LIMIT', '已达到返回次数上限，可继续完成本模块')
+}
 export function advanceFixedDraft(module:FixedChoiceModule,draft:TeacherNativeDraft,input:z.infer<typeof fixedDraftInput>,at:string) {
   const current=fixedFormalItem(module,draft)
   if (input.nodeKey!==current.itemId) return conflict('STAGE_LOCKED','只可操作当前题目')

@@ -6,8 +6,8 @@ import { situationalLegacyFinalSubmitSchema } from '../../modules/situational/si
 import { teacherSituationalRawSubmissionPayloadSchema } from '../../modules/situational/situational-raw-submission'
 import { decryptUnifiedRuntimePayload } from '../../modules/assessment-runtime/security'
 import { compileFixedChoiceModule, projectChoiceItem } from '../../modules/teacher-assessment/bank.compiler'
-import { advanceFixedDraft, fixedFormalItem } from '../../modules/teacher-assessment/native-fixed-draft'
-import type { TeacherNativeDraft } from '../../modules/teacher-assessment/native-host'
+import { advanceFixedDraft, assertRevisableDraftCapacity, fixedFormalItem } from '../../modules/teacher-assessment/native-fixed-draft'
+import { nativeDraftSchema, type TeacherNativeDraft } from '../../modules/teacher-assessment/native-host'
 import { parseChoiceItem } from '../../modules/teacher-assessment/bank.schema'
 import { aggregateGroup, deriveChoiceFacts } from '../../modules/teacher-assessment/derived-scoring'
 import { factsFromNativeChoices } from '../../modules/teacher-assessment/native-choice-facts'
@@ -51,6 +51,26 @@ describe('teacher fixed choices', () => {
     save({action:'SELECT',revision,nodeKey,optionId:'DONT_KNOW'})
     expect(draft.items[nodeKey].confidence).toBeNull()
     expect(fixedFormalItem(fixed,draft).confidenceOptions).toEqual([25,50,75,95])
+  })
+
+  it('reserves B journal capacity for completing every remaining question, including legacy full drafts', () => {
+    const at = '2026-01-01T00:00:00.000Z', nodeKey = item.itemId
+    const fixed = { ...module, scenario: 'B' as const, moduleId: 'B-EVID' }
+    const draft: TeacherNativeDraft = { version: 1, childId: randomUUID(), moduleId: fixed.moduleId, definitionHash: '0'.repeat(64),
+      epoch: 1, acknowledgedAt: at, entryResponse: 'ACKNOWLEDGED', index: 0, items: {}, history: [] }
+    const presented = { action: 'PRESENTED' as const, nodeKey, at }
+    advanceFixedDraft(fixed, draft, { action: 'PRESENTED', revision: 1, nodeKey }, at)
+    draft.history = Array(4096).fill(presented)
+    expect(() => assertRevisableDraftCapacity(fixed, draft, 'PRESENTED')).toThrow()
+    expect(() => assertRevisableDraftCapacity(fixed, draft, 'BACK')).toThrow()
+    for (const action of [{ action: 'SELECT', optionId: 'a' }, { action: 'CONFIDENCE', value: 75 }, { action: 'CONTINUE' }] as const) {
+      assertRevisableDraftCapacity(fixed, draft, action.action)
+      advanceFixedDraft(fixed, draft, { ...action, nodeKey, revision: 1 }, at)
+      draft.history.push({ ...action, at, nodeKey })
+    }
+    expect(draft.index).toBe(1)
+    expect(nativeDraftSchema.parse(draft).history).toHaveLength(4099)
+    expect(nativeDraftSchema.safeParse({ ...draft, moduleId: 'A-REASONING' }).success).toBe(false)
   })
 
   it('locks a confirmed A judgment and counts explicit uncertainty separately from substantive choices',()=>{

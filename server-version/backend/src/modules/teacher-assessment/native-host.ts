@@ -59,7 +59,7 @@ const confidence=z.union([z.literal(25),z.literal(50),z.literal(75),z.literal(95
 export const nativeDraftSchema=z.object({version:z.literal(1),childId:z.uuid(),moduleId:z.string().min(1),definitionHash:z.string().regex(/^[0-9a-f]{64}$/),
   epoch:z.number().int().positive(),acknowledgedAt:z.iso.datetime(),entryResponse:z.literal('ACKNOWLEDGED'),index:z.number().int().nonnegative(),
   history:z.array(z.object({at:z.iso.datetime(),nodeKey:z.string().min(1),action:z.enum(['PRESENTED','SELECT','CONFIDENCE','CONTINUE','BACK','SKIP']),
-    optionId:z.string().optional(),value:confidence.nullable().optional()}).strict()).max(4096),
+    optionId:z.string().optional(),value:confidence.nullable().optional()}).strict()).max(4096 + 4 * 24),
   items:z.record(z.string(),z.object({presentedAt:z.iso.datetime(),answerConfirmedAt:z.iso.datetime().optional(),confidencePresentedAt:z.iso.datetime().optional(),optionId:z.string().nullable(),confidence:confidence.nullable(),skipped:z.boolean(),
-    updatedAt:z.iso.datetime()}).strict())}).strict()
+    updatedAt:z.iso.datetime()}).strict())}).strict().refine(draft => draft.history.length <= 4096 || ['B-EVID','B-GPK','B-SJT'].includes(draft.moduleId), 'Fixed draft history exceeds its limit')
 export type TeacherNativeDraft=z.infer<typeof nativeDraftSchema>

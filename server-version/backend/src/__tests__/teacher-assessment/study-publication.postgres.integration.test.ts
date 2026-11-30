@@ -996,6 +996,118 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     } finally {release=undefined}
   },90000)
 
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('seals three revisable B choice modules after an observation receipt', async () => {
+    const root = process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    try {
+      release = { publication: loadPublicationCatalog(root, 'B'), delivery: loadPracticeCatalog(root, 'B') }
+      const { path } = await activeTeacherStudy({ ...draft, scenario: 'B', selectedModules: [...release.publication.required, 'B-DYN'] })
+      const actor = await enrollVisit(path), other = await enrollVisit(path)
+      const visit = '/enrollments/' + actor.id + '/attempts'
+      const { attemptId, attemptEpoch, modules } = (await post(visit, { wave: 'SINGLE', resume: true }, randomUUID(), actor.headers)).data
+      const prefix = '/attempts/' + attemptId + '/modules/'
+      const read = async (path: string) => {
+        const result = await fetch(origin + path, { headers: actor.headers })
+        expect(result.status).toBe(200)
+        return result.json()
+      }
+      expect(modules[0].moduleId).toBe('B-OBS')
+      expect(modules.slice(1, 4).map((m: {moduleId: string}) => m.moduleId).sort()).toEqual(['B-EVID', 'B-GPK', 'B-SJT'])
+      for (const { moduleId } of modules.slice(0, 4)) {
+        const slot = prefix + moduleId
+        let page = await read(slot + '/delivery')
+        for (let i = 0; i < 32 && page.data.items[0].type !== 'MODULE_INSTRUCTION'; i++) {
+          const confirmed = await post(slot + '/practice', { revision: page.revision, pageId: page.data.items[0].itemId, action: 'CONFIRM_PAGE' }, randomUUID(), actor.headers)
+          expect(confirmed.status).toBe(200)
+          page = await read(slot + '/delivery')
+        }
+        const { definitionHash } = page.data
+        const entry = await post(slot + '/native/start', { revision: page.revision, pageId: page.data.items[0].itemId, instructionConfirm: 'ACKNOWLEDGED' }, randomUUID(), actor.headers)
+        expect(entry.status).toBe(200)
+        const child = entry.data.nativeAttemptId, headers = { ...actor.headers, 'X-Teacher-Launch-Context': entry.data.launchContextToken }
+        const responses = [{ sceneKey: moduleId + '-ENTRY', channelKey: 'instruction_confirm', responseValue: 'ACKNOWLEDGED' }]
+        let revision = 1
+        const save = async (action: string, nodeKey: string, more: Record<string, unknown> = {}) => {
+          const result = await post(slot + '/native/draft', { action, nodeKey, revision, ...more }, randomUUID(), headers, 'PATCH')
+          expect(result.status).toBe(200)
+          revision = result.data.nativeDraftRevision
+        }
+        const fixed = release.delivery.slots.get(moduleId)!.fixed
+        const count = fixed?.source.items.length ?? 6
+        for (let i = 0; i < count; i++) {
+          const screen = (await read(slot + '/delivery')).data.items[0], node = screen.itemId
+          await save('PRESENTED', node, fixed ? {} : { renderMode: 'ACCESSIBLE_TEXT' })
+          if (!fixed || i > 0 || moduleId === 'B-GPK') { await save('SKIP', node); continue }
+          let answer = 'UNABLE_TO_JUDGE'
+          if (moduleId === 'B-EVID') {
+            const back = async () => save('BACK', fixed.source.items[1].itemId)
+            await save('SELECT', node, { optionId: screen.options[0].optionId })
+            await save('CONFIDENCE', node, { value: 75 })
+            await save('CONTINUE', node)
+            await back()
+            await save('PRESENTED', node)
+            await save('SELECT', node, { optionId: screen.options[1].optionId })
+            await save('CONTINUE', node)
+            await back()
+            await save('SKIP', node)
+            await back()
+            answer = 'DONT_KNOW'
+          }
+          await save('SELECT', node, { optionId: answer })
+          responses.push({ sceneKey: node, channelKey: 'answer', responseValue: answer })
+          if (moduleId === 'B-EVID') {
+            await save('CONFIDENCE', node, { value: 50 })
+            responses.push({ sceneKey: node, channelKey: 'confidence', responseValue: 'c50' })
+          }
+          await save('CONTINUE', node)
+        }
+        const key = randomUUID(), nativeFinal = { submissionId: randomUUID(), definitionHash, attemptEpoch, responses }
+        const body = { expectedModuleRevision: revision, nativeFinal }
+        if (moduleId === 'B-EVID') {
+          const stale = responses.map(row => row.channelKey === 'answer' ? { ...row, responseRevision: 1 } : row)
+          const bad = await post(slot + '/submit', { ...body, nativeFinal: { ...nativeFinal, responses: stale } }, randomUUID(), actor.headers)
+          expect(bad).toMatchObject({ status: 409, error: { code: 'NATIVE_FINAL_CONFLICT' } })
+          expect((await post(slot + '/submit', body, key, other.headers)).status).toBe(403)
+          expect(await db.situationalRawSubmission.findUnique({ where: { attemptId: child } })).toBeNull()
+        }
+        const submitted = await post(slot + '/submit', body, key, actor.headers)
+        expect(submitted.status).toBe(200)
+        expect((await post(slot + '/submit', body, key, actor.headers)).data).toEqual(submitted.data)
+        if (!fixed) continue
+        const raw = await db.situationalRawSubmission.findUniqueOrThrow({ where: { attemptId: child } })
+        expect(raw.payloadHash).toBe(submitted.data.receipt.payloadHash)
+        const payload = decryptUnifiedRuntimePayload<SituationalRawSubmissionPayloadV1>(raw.payloadEncrypted)
+        const capture = payload.researchCapture!, facts = factsFromNativeChoices(fixed.source, payload)
+        expect(capture.events.filter(e => e.type === 'NODE_EXPOSED')).toHaveLength(count + 1)
+        expect(capture.unansweredReasons).toHaveLength(moduleId === 'B-GPK' ? count : count - 1)
+        if (moduleId !== 'B-EVID') {
+          expect(facts.groups[0]).toMatchObject({ validCount: 0, earned: null, displayable: false })
+          if (moduleId === 'B-SJT') expect(facts.results[0]).toMatchObject({ status: 'DONT_KNOW', score: null })
+          continue
+        }
+        const node = fixed.source.items[0].itemId
+        expect(facts.groups[0]).toMatchObject({ validCount: 1, earned: 0, displayable: false })
+        expect(facts.confidence).toMatchObject({ pairedCount: 1, brier: 0.25 })
+        expect(payload.responses.filter(r => r.sceneKey === node)).toEqual([
+          expect.objectContaining({ channelKey: 'answer', responseRevision: 3, responseValue: 'DONT_KNOW' }),
+          expect.objectContaining({ channelKey: 'confidence', responseRevision: 2, responseValue: 'c50' }),
+        ])
+        const history = capture.events.filter(e => e.nodeKey === node && e.channelKey)
+        expect(history.map(e => [e.type, e.channelKey])).toEqual([
+          ['RESPONSE_FIRST_COMMITTED', 'answer'], ['RESPONSE_FIRST_COMMITTED', 'confidence'],
+          ['RESPONSE_CHANGED', 'answer'], ['RESPONSE_INVALIDATED', 'confidence'],
+          ['RESPONSE_INVALIDATED', 'answer'], ['RESPONSE_CHANGED', 'answer'], ['RESPONSE_CHANGED', 'confidence'],
+        ])
+        const evidence = { definition: fixed.definition, definitionHash, assignment: deriveSituationalAssignment(fixed.definition, child, definitionHash), responses: payload.responses, capture }
+        expect(() => validateSituationalResearchCapture(evidence)).toThrow()
+        for (const [target, patch] of [[history[0], { type: 'RESPONSE_CHANGED' }], [history[5], { responseRevision: 1 }]] as const) {
+          const events = capture.events.map(e => e === target ? { ...e, ...patch } : e)
+          expect(() => validateSituationalResearchCapture({ ...evidence, capture: { ...capture, events } }, 'TEACHER_B_FIXED_V1')).toThrow()
+        }
+      }
+      expect((await read(prefix + 'B-DYN/delivery')).data.items).toHaveLength(1)
+    } finally { release = undefined }
+  }, 90000)
+
   it('rolls activation back when its project scope expires while waiting for approval',async() => {
     const created = await post('/studies',draft)
     const id = created.data.studyId, path='/studies/'+id

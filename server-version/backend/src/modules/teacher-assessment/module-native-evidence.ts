@@ -44,7 +44,7 @@ export function beginTeacherCapture(moduleId:string,draft:DraftIdentity,snapshot
   }
   expose(entry,draft.acknowledgedAt)
   commit(entry,instructionChannel,draft.entryResponse,draft.acknowledgedAt)
-  return {capture,responses,expose,commit,stageEvent}
+  return {capture,responses,expose,commit,stageEvent,history,relative}
 }
 
 export function reconcileTeacherFinal(input:NativeFinal,{capture,responses}:ReturnType<typeof beginTeacherCapture>) {
