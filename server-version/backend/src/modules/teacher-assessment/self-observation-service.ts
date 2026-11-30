@@ -82,7 +82,7 @@ export async function selfObservationCommand(db: PrismaClient, target: Target, p
     await assertTeacherEnrollmentNotErased(tx, enrollment.projectId, enrollment.studyId, enrollment.existingIdentityRef, key!)
     const requestHash = fingerprint(secret, 'teacher-observation-command-v1', canonicalHash({operation, target, input: input ?? seal, ...(matchRevision === undefined ? {} : {matchRevision})}))
     const identity = {id:row?.id ?? randomUUID(),teacherAttemptId:attempt.id,itemId:material.itemId,sourceType:material.sourceType,
-      observationUnitId,authorRef:actorId,authorAssignmentId:null,contentHash:material.contentHash}
+      observationUnitId,authorRef:actorId,authorAssignmentId:null,mentorConsentId:null,contentHash:material.contentHash}
     const result = await writeTeacherEvidence(tx,{actorId,key:key!,studyId:attempt.studyId,requestHash,secret,identity,row,input,seal,matchRevision,
       validate:(payload,seal)=>validateObservationFields(payload,dimensionIds,seal)})
     await verifyAttemptExpiry(tx,access)

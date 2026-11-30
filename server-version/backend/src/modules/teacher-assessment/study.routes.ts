@@ -3,7 +3,7 @@ import express, { Router, type RequestHandler, type Request, type Response, type
 import { z } from 'zod'
 import { prisma } from '../../config/database'
 import { authenticateSurvey } from '../../middleware/auth'
-import { publicSurveyFeatureGuard } from '../survey/public-feature-guard'
+import { publicSurveyFeatureGuard, publicSurveyCollectionEnabled } from '../survey/public-feature-guard'
 import { surveyOriginGuard } from '../survey/originGuard'
 import { finalizeTeacherAttempt, readTeacherReceipts } from './attempt-finalize'
 import { submitTeacherModule } from './module-submit'
@@ -14,6 +14,7 @@ import { loadPublicationCatalog } from './study-publication'
 import { readTeacherAttemptStatus } from './attempt-status'
 import { lessonId, readDevelopmentSchedule } from './development-appointment'
 import { assignedEvidenceCommand, listEvidenceAssignments } from './assigned-evidence'
+import { decideMentorObservation, listMentorRequests } from './mentor-observation-consent'
 import { selfObservationCommand } from './self-observation-service'
 import { startTeacherAttempt } from './attempt-start'
 import { withdrawTeacherParticipant } from './withdrawal'
@@ -197,7 +198,26 @@ export function teacherStudyRoutes(provider: typeof catalogFor = catalogFor,deli
     }
   }
   teacherStudyRouter.get('/attempts/:attemptId/modules/C-PRACTICE/self-observation',publicSurveyFeatureGuard,observation('form'))
-  // Once a participant credential is presented, the request stays in that realm even if a staff cookie is also present.
+  const mentorRequests = '/attempts/:attemptId/mentor-observation-requests'
+  teacherStudyRouter.get(mentorRequests,async(req,res,next)=>{
+    try {
+      const result = await listMentorRequests(prisma,z.uuid().parse(req.params.attemptId).toLowerCase(),participantIdentity(req),
+        deliveryProvider,publicSurveyCollectionEnabled(),req.query.cursor)
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
+  })
+  teacherStudyRouter.put(mentorRequests+'/:assignmentId',(req,res,next)=>{
+    if (req.body?.allowObservation===true) {publicSurveyFeatureGuard(req,res,next);return}
+    next()
+  },async(req,res,next)=>{
+    try {
+      const result = await decideMentorObservation(prisma,z.uuid().parse(req.params.attemptId).toLowerCase(),
+        z.uuid().parse(req.params.assignmentId).toLowerCase(),participantIdentity(req),deliveryProvider,req.body,
+        req.get('Idempotency-Key'),publicSurveyCollectionEnabled(),ifMatch(req.get('If-Match')))
+      res.json({...result,requestId:res.locals.teacherRequestId})
+    } catch(error) {commandError(error,res,next)}
+  })
+  // Requests with a participant credential always use participant authorization.
   const participantEvidence:RequestHandler = (req,_res,next)=>{
     if (req.get('Authorization') !== undefined || req.get('X-Survey-Research-Code') !== undefined) next()
     else next('route')

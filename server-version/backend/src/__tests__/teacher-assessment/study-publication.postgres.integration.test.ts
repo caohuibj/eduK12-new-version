@@ -100,6 +100,14 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
     const [stale]=await runtime.$queryRaw<{ok:boolean}[]>`SELECT public.teacher_lock_authority_row('public.teacher_project_scopes',${previous.tid}::tid,${previous.version}::xid) AS ok`
     expect(stale.ok).toBe(false)
   })
+  async function waitForWaiter(tx:import('@prisma/client').Prisma.TransactionClient,pid:number) {
+    for (let i=0;i<100;i++) {
+      const [state]=await tx.$queryRaw<{waiting:boolean}[]>`SELECT EXISTS(SELECT 1 FROM pg_stat_activity a WHERE ${pid}::int=ANY(pg_blocking_pids(a.pid))) AS waiting`
+      if (state.waiting) return
+      await new Promise(resolve=>setTimeout(resolve,10))
+    }
+    throw new Error('Synthetic staff request did not reach the expected database lock')
+  }
   async function post(path:string,body:unknown,key:string=randomUUID(),headers:Record<string,string>={},method='POST') {
     const result = await fetch(origin+path,{method,headers:{'Content-Type':'application/json',Cookie:cookie,
       'X-CSRF-Token':csrf,'Idempotency-Key':key,'X-Survey-Project-Id':projectId,...headers},body:JSON.stringify(body)})
@@ -979,14 +987,6 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         const result=await fetch(origin+url,{headers})
         return {status:result.status,...await result.json()}
       }
-      async function waitForWaiter(tx:import('@prisma/client').Prisma.TransactionClient,pid:number) {
-        for (let i=0;i<100;i++) {
-          const [state]=await tx.$queryRaw<{waiting:boolean}[]>`SELECT EXISTS(SELECT 1 FROM pg_stat_activity a WHERE ${pid}::int=ANY(pg_blocking_pids(a.pid))) AS waiting`
-          if (state.waiting) return
-          await new Promise(resolve=>setTimeout(resolve,10))
-        }
-        throw new Error('Synthetic staff request did not reach the expected database lock')
-      }
       for (const itemId of host?['A-I01','A-T01']:['C-PRACTICE-OBSERVER']) {
         const material=release.delivery.humanMaterials!.find(m=>m.itemId===itemId)!
         const unit=randomUUID()
@@ -1086,6 +1086,114 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
       expect(await db.teacherEvidenceArtifact.count({where:{teacherAttemptId:attemptId}})).toBe(0)
       expect(await db.teacherStudyCommand.count({where:{studyId,actorId:{in:[author.id,peer.id]}}})).toBe(0)
     } finally { release=undefined }
+  },90000)
+
+  it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('requires the named teacher’s current per-observation mentor consent, including on retries',async()=>{
+    const root=process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT!
+    const enabled=process.env.SURVEY_PUBLICATION_ENABLED
+    try {
+      release={publication:loadPublicationCatalog(root,'C'),delivery:loadPracticeCatalog(root,'C')}
+      const date=(days:number)=>new Date(Date.now()-days*86400000).toISOString()
+      await db.teacherProjectScope.update({where:{projectId},data:{cohortPlan:[{...schedule,plannedStart:date(22),plannedEnd:date(21),actualStart:date(22),actualEnd:date(21)}]}})
+      const {path,studyId}=await activeTeacherStudy({...draft,scenario:'C',selectedModules:[...new Set([...release.publication.required,'C-PRACTICE'])]})
+      const teacher=await enrollVisit(path,'east'),other=await enrollVisit(path,'east')
+      const visit=await post('/enrollments/'+teacher.id+'/attempts',{wave:'T2',resume:true},randomUUID(),teacher.headers)
+      expect(visit.status).toBe(200)
+      const attemptId=visit.data.attemptId,base='/attempts/'+attemptId
+      const list=base+'/mentor-observation-requests',records=base+'/evidence-artifacts'
+      const mentor=await staffAuthor(),peer=await staffAuthor()
+      const itemId='C-PRACTICE-MENTOR',sourceType='PRACTICE_MENTOR'
+      const material=release.delivery.humanMaterials!.find(m=>m.itemId===itemId)!
+      const unit=randomUUID(),id=randomUUID()
+      const grant={id,teacherAttemptId:attemptId,actorUserId:mentor.id,observationUnitId:unit,itemId,sourceType,
+        seat:'COACH',mentorLabel:'合成导师甲',contentHash:material.contentHash,authorityRef:'synthetic assignment',validFrom:date(1),validUntil:date(-1)}
+      await db.teacherEvidenceAuthorAssignment.create({data:grant})
+      await expect(db.teacherEvidenceAuthorAssignment.update({where:{id},data:{mentorLabel:'Changed'}})).rejects.toThrow()
+      const get=async(url:string,headers:Record<string,string>)=>{
+        const result=await fetch(origin+url,{headers})
+        return {status:result.status,...await result.json()}
+      }
+      const decide=(allowObservation:boolean,expectedRevision:number,key=randomUUID(),headers:Record<string,string>=teacher.headers)=>
+        post(list+'/'+id,{allowObservation,expectedRevision},key,headers,'PUT')
+      const form='/evidence-assignments/'+id,scope='AUTHOR_MENTOR_OBSERVATION'
+      expect((await get(list,teacher.headers)).data).toEqual({scope,nextCursor:null,items:[
+        {assignmentId:id,observationUnitId:unit,mentorLabel:grant.mentorLabel,allowed:false,revision:0,canAllow:true}]})
+      expect((await get(list,other.headers)).status).toBe(403)
+      expect((await get(list,mentor.headers)).status).toBe(403)
+      expect((await decide(true,0,randomUUID(),other.headers)).status).toBe(403)
+      expect((await decide(true,0,randomUUID(),mentor.headers)).status).toBe(403)
+      expect((await post(list+'/'+id,{allowObservation:true,expectedRevision:0,shareReport:true},randomUUID(),teacher.headers,'PUT')).status).toBe(422)
+      const body={itemId,sourceType,observationUnitId:unit,observedAt:date(1),durationMinutes:20,expectedRevision:0,
+        fields:[{fieldId:'context',text:'Synthetic lesson observation'}]}
+      const staffKey=randomUUID()
+      expect((await get('/evidence-assignments',mentor.headers)).data.items).toEqual([])
+      expect((await get(form,mentor.headers)).status).toBe(403)
+      expect((await post(records,body,staffKey,mentor.headers)).status).toBe(403)
+      const refusal=await decide(false,0)
+      expect(refusal.data).toEqual({assignmentId:id,scope,allowed:false})
+      expect((await get(form,mentor.headers)).status).toBe(403)
+      const firstKey=randomUUID()
+      const both=await Promise.all([decide(true,1,firstKey),decide(true,1,firstKey)])
+      expect(both.map(r=>r.status)).toEqual([200,200])
+      expect(both[0].data).toEqual({assignmentId:id,scope,allowed:true})
+      expect(both[0].revision).toBe(2)
+      expect((await decide(false,2,firstKey)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+      expect((await decide(false,1)).error.code).toBe('REVISION_CONFLICT')
+      expect((await get(form,peer.headers)).status).toBe(403)
+      expect((await get(form,mentor.headers)).data.dimensions).toHaveLength(4)
+      const created=await post(records,body,staffKey,mentor.headers)
+      expect(created.status,created.error?.code).toBe(201)
+      const record='/evidence-artifacts/'+created.data.artifactId
+      expect((await get(record,teacher.headers)).status).toBe(403)
+      const artifact=await db.teacherEvidenceArtifact.findUniqueOrThrow({where:{id:created.data.artifactId}})
+      const decision=await db.teacherMentorObservationDecision.findUniqueOrThrow({where:{assignmentId_revision:{assignmentId:id,revision:2}}})
+      expect(artifact.mentorConsentId).toBe(decision.id)
+      // Hold the same subject lock used by both HTTP endpoints, enqueue the revocation, then request the old record.
+      let revoking:ReturnType<typeof decide>|undefined
+      let reading:ReturnType<typeof get>|undefined
+      try {
+        await db.$transaction(async tx=>{
+          const [blocker]=await tx.$queryRaw<{pid:number}[]>`SELECT pg_backend_pid() AS pid FROM survey_participants WHERE id=${teacher.person.id} FOR UPDATE`
+          revoking=decide(false,2)
+          await waitForWaiter(tx,blocker.pid)
+          reading=get(record,mentor.headers)
+        })
+      } finally {
+        if (revoking) expect((await revoking).data.allowed).toBe(false)
+        if (reading) expect((await reading).status).toBe(403)
+      }
+      expect((await decide(true,1,firstKey)).error.code).toBe('REVISION_CONFLICT')
+      expect((await get('/evidence-assignments',mentor.headers)).data.items).toEqual([])
+      expect((await get(record,mentor.headers)).status).toBe(403)
+      expect((await post(record+'/seal',{faithfulAndDeidentified:true,expectedRevision:1},randomUUID(),mentor.headers)).status).toBe(403)
+      expect((await post(records,body,staffKey,mentor.headers)).status).toBe(403)
+      expect((await decide(true,3)).revision).toBe(4)
+      expect((await get(record,mentor.headers)).data).toEqual(created.data)
+      expect((await post(records,body,staffKey,mentor.headers)).error.code).toBe('IDEMPOTENCY_CONFLICT')
+      const screen=await get(form,mentor.headers)
+      const fields=[...body.fields,{fieldId:'lessonPseudonym',text:'Synthetic lesson'},
+        ...screen.data.dimensions.map((d:{fields:{opportunityStatus:string}})=>({fieldId:d.fields.opportunityStatus,text:'NOT_OBSERVABLE'}))]
+      const updated=await post(records,{...body,expectedRevision:1,fields},randomUUID(),mentor.headers)
+      expect(updated.data.revision).toBe(2)
+      expect((await post(record+'/seal',{faithfulAndDeidentified:true,expectedRevision:2},randomUUID(),mentor.headers)).data.state).toBe('SEALED')
+      const stopped=await post('/enrollments/'+teacher.id+'/withdraw',{scope:'STOP_FUTURE',expectedRevision:1},randomUUID(),teacher.headers)
+      expect(stopped.status).toBe(202)
+      await db.teacherEvidenceAuthorAssignment.update({where:{id},data:{revokedAt:new Date()}})
+      process.env.SURVEY_PUBLICATION_ENABLED='false'
+      expect((await get(list,teacher.headers)).data.items[0]).toMatchObject({allowed:true,canAllow:false,revision:4})
+      expect((await decide(true,4)).status).toBe(404)
+      expect((await decide(false,4)).revision).toBe(5)
+      expect((await get(list,teacher.headers)).data.items[0]).toMatchObject({allowed:false,canAllow:false})
+      expect((await post('/enrollments/'+teacher.id+'/withdraw',{scope:'DELETE_IDENTIFIABLE',expectedRevision:2},randomUUID(),teacher.headers)).status).toBe(202)
+      expect(await db.teacherMentorObservationDecision.count({where:{assignmentId:id}})).toBe(0)
+      expect(await db.teacherEvidenceArtifact.count({where:{teacherAttemptId:attemptId}})).toBe(0)
+      expect(await db.teacherStudyCommand.count({where:{studyId,actorId:{in:[mentor.id,'survey-participant:'+teacher.person.id]}}})).toBe(0)
+      expect((await get(list,teacher.headers)).status).toBe(403)
+    } finally {
+      release=undefined
+      if (enabled===undefined) delete process.env.SURVEY_PUBLICATION_ENABLED
+      else process.env.SURVEY_PUBLICATION_ENABLED=enabled
+    }
   },90000)
 
   it.skipIf(!process.env.TEACHER_ASSESSMENT_DEVKIT_ROOT)('creates updates and seals only the participant’s own C self observation',async()=>{

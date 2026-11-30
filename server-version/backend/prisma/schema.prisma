@@ -3305,10 +3305,24 @@ model TeacherEvidenceAuthorAssignment {
   revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(6)
   attempt           TeacherAttempt @relation(fields:[teacherAttemptId],references:[id],onDelete:Cascade,onUpdate:Restrict)
   account           SurveyAccount @relation(fields:[actorUserId],references:[userId],onDelete:Restrict,onUpdate:Restrict)
+  mentorLabel       String? @map("mentor_label")
+  decisions         TeacherMentorObservationDecision[]
   artifacts         TeacherEvidenceArtifact[]
   @@unique([teacherAttemptId,itemId,observationUnitId,actorUserId],map:"teacher_evidence_assignment_author")
   @@index([actorUserId,id],map:"teacher_evidence_assignment_inbox")
   @@map("teacher_evidence_author_assignments")
+}
+
+model TeacherMentorObservationDecision {
+  id           String @id @db.Uuid
+  assignmentId String @map("assignment_id") @db.Uuid
+  revision     Int
+  allowed      Boolean
+  decidedAt    DateTime @default(dbgenerated("clock_timestamp()")) @map("decided_at") @db.Timestamptz(6)
+  assignment   TeacherEvidenceAuthorAssignment @relation(fields:[assignmentId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  artifacts    TeacherEvidenceArtifact[]
+  @@unique([assignmentId,revision],map:"teacher_mentor_decision_revision")
+  @@map("teacher_mentor_observation_decisions")
 }
 
 model TeacherEvidenceArtifact {
@@ -3323,6 +3337,8 @@ model TeacherEvidenceArtifact {
   payloadCipher     String @map("payload_cipher")
   authorAssignmentId String? @map("author_assignment_id") @db.Uuid
   authorAssignment  TeacherEvidenceAuthorAssignment? @relation(fields:[authorAssignmentId],references:[id],onDelete:Cascade,onUpdate:Restrict)
+  mentorConsentId   String? @map("mentor_consent_id") @db.Uuid
+  mentorConsent     TeacherMentorObservationDecision? @relation(fields:[mentorConsentId],references:[id],onDelete:NoAction,onUpdate:Restrict)
   commandReceipts   TeacherStudyCommand[]
   revision          Int
   state             String

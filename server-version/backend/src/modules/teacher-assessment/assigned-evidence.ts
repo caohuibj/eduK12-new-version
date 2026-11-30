@@ -59,22 +59,25 @@ async function loadAuthorSlot(tx:Tx, account:Account, action:Action, input:z.inf
   const manifest = attemptManifest.parse(access.manifest.payload)
   const host = grant.seat === 'HOST' && manifest.scenario === 'A' && attempt.wave === 'SINGLE'
   const observer = ['FIRST_OBSERVER','SECOND_OBSERVER'].includes(grant.seat) && manifest.scenario === 'C' && ['T2','T3'].includes(attempt.wave)
-  if ((!host && !observer) || manifest.manifestId !== attempt.manifestId) return denyAttempt()
+  const mentor = grant.seat === 'COACH' && manifest.scenario === 'C' && ['T2','T3'].includes(attempt.wave)
+  if ((!host && !observer && !mentor) || manifest.manifestId !== attempt.manifestId) return denyAttempt()
   const catalog = provider(manifest.scenario)
   const material = catalog.humanMaterials?.find(item=>item.itemId===grant.itemId && item.sourceType===grant.sourceType)
   if (!material || material.contentHash !== grant.contentHash || catalog.bankHash !== manifest.bankHash || catalog.bankId !== manifest.bankId) return denyAttempt()
   const published = z.object({moduleBindings:z.array(z.object({moduleId:z.string(),itemIds:z.array(z.string()),kind:z.string()}))}).parse(access.manifest.payload)
   if (!attempt.moduleOrder.includes(material.moduleId) || !published.moduleBindings.some(
     b=>b.kind==='HUMAN_EVIDENCE' && b.moduleId===material.moduleId && b.itemIds.includes(material.itemId))) return denyAttempt()
+  const consent = mentor ? await tx.teacherMentorObservationDecision.findFirst({where:{assignmentId:grant.id},orderBy:{revision:'desc'}}) : null
+  if (mentor && !consent?.allowed) return denyAttempt()
   const actor = currentAuthor(account.userId)
   const slot = {studyId:attempt.studyId,teacherAttemptId:attempt.id,attemptEpoch:attempt.attemptEpoch,
     subjectId:access.enrollment.participantPseudonym,subjectUserId:access.actorId,itemId:material.itemId,
     sourceType:material.sourceType,observationUnitId:grant.observationUnitId,contentHash:material.contentHash}
-  const projection = material.project(actor,slot,{...slot,actorId:actor,role:host?'INTERVIEW_HOST':'OBSERVATION_AUTHOR'})
+  const projection = material.project(actor,slot,{...slot,actorId:actor,role:host?'INTERVIEW_HOST':'OBSERVATION_AUTHOR',...(consent?{coachGrantId:consent.id}:{})})
   if (!('fields' in projection)) return denyAttempt()
-  const observationRubric = observer ? z.array(z.object({dimensionId:z.string(),label:z.string(),
+  const observationRubric = observer || mentor ? z.array(z.object({dimensionId:z.string(),label:z.string(),
     anchors:z.record(z.string(),z.string())})).length(4).parse('rubric' in projection ? projection.rubric : undefined) : null
-  return {grant,access,attempt,slot,projection,observationRubric,actor}
+  return {grant,access,attempt,slot,projection,observationRubric,actor,consent}
 }
 
 export async function listEvidenceAssignments(db:PrismaClient, account:Account, rawCursor:unknown, provider:DeliveryProvider) {
@@ -117,7 +120,7 @@ export async function assignedEvidenceCommand(db:PrismaClient,account:Account,ac
       const lock = canonicalHash([account.userId,commandKey])
       await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtextextended(${lock},0))`
     }
-    const {grant,access,attempt,slot,projection,observationRubric,actor} = await loadAuthorSlot(tx,account,action,input,provider)
+    const {grant,access,attempt,slot,projection,observationRubric,actor,consent} = await loadAuthorSlot(tx,account,action,input,provider)
     const row = await tx.teacherEvidenceArtifact.findUnique({where:{teacherAttemptId_itemId_observationUnitId_authorRef:{
       teacherAttemptId:attempt.id,itemId:slot.itemId,observationUnitId:slot.observationUnitId,authorRef:actor}}})
     if ((row && (row.authorAssignmentId !== grant.id || row.contentHash !== slot.contentHash || row.sourceType !== slot.sourceType)) ||
@@ -140,11 +143,11 @@ export async function assignedEvidenceCommand(db:PrismaClient,account:Account,ac
         observedAt:saved?.observedAt??null,durationMinutes:saved?.durationMinutes??null}}
     }
     const requestHash = fingerprint(secret,'teacher-assigned-evidence-command-v1',canonicalHash({
-      action,assignmentId:grant.id,input:input??seal,...(matchRevision===undefined?{}:{matchRevision}),
+      action,assignmentId:grant.id,...(consent?{mentorConsentId:consent.id}:{}),input:input??seal,...(matchRevision===undefined?{}:{matchRevision}),
     }))
     const result = await writeTeacherEvidence(tx,{actorId:account.userId,key:commandKey!,studyId:attempt.studyId,requestHash,secret,row,
       input,seal,matchRevision,identity:{id:row?.id??randomUUID(),teacherAttemptId:attempt.id,itemId:slot.itemId,
-        authorRef:actor,authorAssignmentId:grant.id,contentHash:slot.contentHash,sourceType:slot.sourceType,observationUnitId:slot.observationUnitId},
+        authorRef:actor,authorAssignmentId:grant.id,mentorConsentId:row?.mentorConsentId??consent?.id??null,contentHash:slot.contentHash,sourceType:slot.sourceType,observationUnitId:slot.observationUnitId},
       validate:(payload,sealing)=>{
         if (observationRubric) {
           validateObservationFields(payload,observationRubric.map(d=>d.dimensionId),sealing)

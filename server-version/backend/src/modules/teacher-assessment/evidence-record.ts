@@ -8,12 +8,12 @@ import { fingerprint } from './withdrawal-index'
 import { evidenceCreate, evidenceSeal, observationPayload, type ObservationPayload } from './observation-artifact'
 import { StudyCommandError } from './study-service'
 
-type EvidenceIdentity = Pick<TeacherEvidenceArtifact,'id'|'teacherAttemptId'|'itemId'|'sourceType'|'observationUnitId'|'authorRef'|'contentHash'|'authorAssignmentId'>
+type EvidenceIdentity = Pick<TeacherEvidenceArtifact,'id'|'teacherAttemptId'|'itemId'|'sourceType'|'observationUnitId'|'authorRef'|'contentHash'|'authorAssignmentId'|'mentorConsentId'>
 const conflict = (code:string, message:string):never => {throw new StudyCommandError(409,code,message)}
 
 function sourceHash(secret: Buffer, row: EvidenceIdentity, payload: ObservationPayload) {
   return fingerprint(secret, 'teacher-observation-source-v1', canonicalHash({ artifactId: row.id, attemptId: row.teacherAttemptId, itemId: row.itemId, sourceType: row.sourceType,
-    observationUnitId: row.observationUnitId, authorRef: row.authorRef, contentHash: row.contentHash, ...(row.authorAssignmentId ? { authorAssignmentId:row.authorAssignmentId } : {}), payload }))
+    observationUnitId: row.observationUnitId, authorRef: row.authorRef, contentHash: row.contentHash, ...(row.authorAssignmentId ? { authorAssignmentId:row.authorAssignmentId } : {}), ...(row.mentorConsentId ? {mentorConsentId:row.mentorConsentId} : {}), payload }))
 }
 
 export function evidenceResult(secret: Buffer, row: TeacherEvidenceArtifact, payload: ObservationPayload) {

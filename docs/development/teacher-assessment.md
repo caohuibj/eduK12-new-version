@@ -202,4 +202,6 @@ B 的首个模块按冻结顺序投放六个课堂案例。每次投放只含本
 
 工作人员以自己的 Survey MFA 会话通过 `GET /api/teacher-assessments/v1/evidence-assignments` 领取可见清单，通过 `GET /evidence-assignments/{assignmentId}` 打开原题材料和自己的记录。后续路径均使用同一版本化命名空间。创建或更新草稿使用 `POST /attempts/{attemptId}/evidence-artifacts`，读取使用 `GET /evidence-artifacts/{artifactId}`，确认忠实且已去标识后使用 `POST /evidence-artifacts/{artifactId}/seal`。个人作答凭据只进入本人自评流程。授权撤销或到期后，读取、写入和重放均重新检查权限；删除可识别资料会一并删除作者分配、加密记录及相应幂等回执。
 
-导师记录需要独立的教练授权。当前主持和独立观察授权只覆盖本表列明的题目与场次。研究者、教练报告和行动计划的披露分别遵循对应同意。
+导师使用 `COACH` 席位。发放方须固定导师的展示名称 `mentorLabel`、账号、题号和课堂单元。教师以本人的 Survey 参与者凭据通过 `GET /attempts/{attemptId}/mentor-observation-requests` 查看导师与场次，通过 `PUT /attempts/{attemptId}/mentor-observation-requests/{assignmentId}` 传入 `allowObservation`、`expectedRevision` 和幂等键。首次决策的预期版本为 0。接口返回的 `allowed` 表示教师的最近决定，`canAllow` 表示当前能否对该请求授权。
+
+教师同意后，该导师可撰写、读取并封存自己在该场的观察记录。撤回后，旧会话和此前成功的写入回执都无法再打开记录。教师再次同意同一导师观察同一场次时，导师可继续自己的原记录。首次同意凭据与原文摘要绑定，后续决定按版本留存。采集关闭、参加停止或作者席位失效后，教师仍可在 Survey 工作区内撤回既有许可。删除可识别资料会清除决定历史、观察原文和相应回执。报告分享和行动计划分享各自另行授权。
