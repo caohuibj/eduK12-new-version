@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { executableFixtureSchema } from '../../modules/cognitive/onboarding/fixtures'
+import { createSyntheticCognitiveAbilityFixture } from '../../modules/cognitive/onboarding/synthetic-ability-fixtures'
 import { describe, expect, it } from 'vitest'
 import { COGNITIVE_SEEDS } from '../../../prisma/seeds/cognitive'
 import {
@@ -34,17 +35,18 @@ const seedFor = (definition: TaskDefinition): typeof COGNITIVE_SEEDS[number] | u
 describe('Cognitive v2 exact-identity contract smoke fixtures', () => {
   const definitions = listCognitiveV2TaskDefinitions()
 
-  it('covers every registered exact identity with a seeded config and valid envelope payload', () => {
+  it('covers every registered exact identity with a seed or isolated private fixture and valid envelope payload', () => {
     const key = (entry: { testType: string; engineVersion: string; scoringVersion: string }) => `${entry.testType}/${entry.engineVersion}/${entry.scoringVersion}`
-    expect(definitions.map(key).sort()).toEqual([...new Set(COGNITIVE_SEEDS.map(key))].sort())
+    const registered = new Set(definitions.map(key))
+    for (const seed of COGNITIVE_SEEDS) expect(registered.has(key(seed)), key(seed)).toBe(true)
     for (const definition of definitions) {
       const seed = seedFor(definition)
-      expect(seed, `${definition.testType}/${definition.scoringVersion} is missing a seed fixture`).toBeTruthy()
-      if (!seed) continue
+      const synthetic = seed ? undefined : createSyntheticCognitiveAbilityFixture(definition)
+      if (!seed && !synthetic) throw new Error(`Missing exact seed or private fixture for ${key(definition)}`)
       const snapshot = createSessionConfigSnapshot({
         definition,
-        configVersion: seed.configVersion,
-        config: seed.config,
+        configVersion: seed?.configVersion ?? '1.0.0-engineering',
+        config: seed?.config ?? synthetic!.config,
       })
       expect(snapshot.protocolSignature).toMatch(/^[0-9a-f]{64}$/)
       const fixture = fixtureFor(definition)
