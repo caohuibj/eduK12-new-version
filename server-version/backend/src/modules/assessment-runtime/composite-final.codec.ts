@@ -1,3 +1,4 @@
+import { scaleQualityForScores } from '../scale/scale-definition'
 import { canonicalHash } from './canonical'
 import { COMPACT_FIELD_MAX_BYTES, decryptCompactField, encryptCompactField } from './compact-field-codec'
 import { publicTemplates, type PublicTemplateKind, type PublicTemplateStore } from './public-templates'
@@ -330,12 +331,7 @@ export async function hydrateScaleUnitFact(
     return { ...meta, value: row[0], status: row[1], prorated: row[2], answeredItems: answered, ...row[4] }
   })
 
-  const canonicalScores = scores.filter(score => score.canonical)
-  const expectedQuality = canonicalScores.some(s => s.status === 'not_calculable')
-    ? 'invalid'
-    : canonicalScores.some(s => s.status === 'limited')
-      ? 'limited'
-      : 'interpretable'
+  const expectedQuality = scaleQualityForScores(base.method.scoringVersion, scores)
   if (expectedQuality !== fact.quality.status) throw new Error('Composite scale quality mismatch')
   if (scores.some(s => (s.status === 'not_calculable') !== (s.value === null))) throw new Error('Composite scale score status mismatch')
 
