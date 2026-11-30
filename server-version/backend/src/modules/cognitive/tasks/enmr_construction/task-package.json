@@ -36,5 +36,10 @@
     "file": "seeds.ts",
     "export": "seeds",
     "orders": []
+  },
+  "acceptance": {
+    "frontendSuites": [
+      "src/modules/cognitive/tasks/shared/cognitive-ability/matrix/MatrixParticipantStep.test.tsx"
+    ]
   }
 }
