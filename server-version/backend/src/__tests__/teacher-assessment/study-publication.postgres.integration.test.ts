@@ -1046,6 +1046,10 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
             await back()
             await save('PRESENTED', node)
             await save('SELECT', node, { optionId: screen.options[1].optionId })
+            await save('CONFIDENCE', node, { value: 75 })
+            await save('CONTINUE', node)
+            await back()
+            await save('SELECT', node, { optionId: screen.options[0].optionId })
             await save('CONTINUE', node)
             await back()
             await save('SKIP', node)
@@ -1088,18 +1092,21 @@ describe.skipIf(!url)('teacher study publication through Survey HTTP and Postgre
         expect(facts.groups[0]).toMatchObject({ validCount: 1, earned: 0, displayable: false })
         expect(facts.confidence).toMatchObject({ pairedCount: 1, brier: 0.25 })
         expect(payload.responses.filter(r => r.sceneKey === node)).toEqual([
-          expect.objectContaining({ channelKey: 'answer', responseRevision: 3, responseValue: 'DONT_KNOW' }),
-          expect.objectContaining({ channelKey: 'confidence', responseRevision: 2, responseValue: 'c50' }),
+          expect.objectContaining({ channelKey: 'answer', responseRevision: 4, responseValue: 'DONT_KNOW' }),
+          expect.objectContaining({ channelKey: 'confidence', responseRevision: 3, responseValue: 'c50' }),
         ])
         const history = capture.events.filter(e => e.nodeKey === node && e.channelKey)
         expect(history.map(e => [e.type, e.channelKey])).toEqual([
           ['RESPONSE_FIRST_COMMITTED', 'answer'], ['RESPONSE_FIRST_COMMITTED', 'confidence'],
           ['RESPONSE_CHANGED', 'answer'], ['RESPONSE_INVALIDATED', 'confidence'],
+          ['RESPONSE_CHANGED', 'confidence'], ['RESPONSE_CHANGED', 'answer'], ['RESPONSE_INVALIDATED', 'confidence'],
           ['RESPONSE_INVALIDATED', 'answer'], ['RESPONSE_CHANGED', 'answer'], ['RESPONSE_CHANGED', 'confidence'],
         ])
+        expect(history[4]).toMatchObject({ responseValue: 'c75', responseRevision: 2 })
+        expect(history[4].relativeTimeMs).toBe(history[2].relativeTimeMs)
         const evidence = { definition: fixed.definition, definitionHash, assignment: deriveSituationalAssignment(fixed.definition, child, definitionHash), responses: payload.responses, capture }
         expect(() => validateSituationalResearchCapture(evidence)).toThrow()
-        for (const [target, patch] of [[history[0], { type: 'RESPONSE_CHANGED' }], [history[5], { responseRevision: 1 }]] as const) {
+        for (const [target, patch] of [[history[0], { type: 'RESPONSE_CHANGED' }], [history[8], { responseRevision: 1 }]] as const) {
           const events = capture.events.map(e => e === target ? { ...e, ...patch } : e)
           expect(() => validateSituationalResearchCapture({ ...evidence, capture: { ...capture, events } }, 'TEACHER_B_FIXED_V1')).toThrow()
         }

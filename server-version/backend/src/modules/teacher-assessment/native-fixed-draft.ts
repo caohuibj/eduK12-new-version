@@ -51,9 +51,9 @@ export const fixedDraftInput=z.discriminatedUnion('action',[
 export function assertRevisableDraftCapacity(module: FixedChoiceModule, draft: TeacherNativeDraft, action: z.infer<typeof fixedDraftInput>['action']) {
   const count = module.items.length
   if (action === 'BACK') {
-    // Entry, one exposure per question, and at most two changes per forward confirmation.
+    // Entry, one exposure per question, and at most three events per visit (answer, old confidence invalidation, new confidence).
     const visits = count + draft.history.filter(event => event.action === 'BACK').length + 1
-    if (2 + count + 2 * visits > 4096) return conflict('NATIVE_EVENT_LIMIT', '已达到返回次数上限，可继续完成本模块')
+    if (2 + count + 3 * visits > 4096) return conflict('NATIVE_EVENT_LIMIT', '已达到返回次数上限，可继续完成本模块')
   }
   if (draft.history.length < 4096 - 4 * count || action === 'CONTINUE' || action === 'SKIP') return
   if (action !== 'BACK') {

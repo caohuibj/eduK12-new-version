@@ -15,6 +15,7 @@ export function revisableChoiceFormFinal(module: FixedChoiceModule, draft: Teach
   const state: TeacherNativeDraft = { ...draft, items: {}, index: 0, history: [] }
   const current = new Map<string, SituationalResponse>()
   const revisions = new Map<string, number>()
+  const changedConfidencePairing = new Set<string>()
 
   function confirm(nodeKey: string, channelKey: string, value: string | null, at: string) {
     const pair = nodeKey + ':' + channelKey
@@ -37,11 +38,16 @@ export function revisableChoiceFormFinal(module: FixedChoiceModule, draft: Teach
 
   for (const { at, ...action } of draft.history) {
     const firstExposure = action.action === 'PRESENTED' && !state.items[action.nodeKey]
+    if (action.action === 'SELECT' && action.optionId !== state.items[action.nodeKey]?.optionId && current.has(action.nodeKey + ':confidence')) {
+      changedConfidencePairing.add(action.nodeKey)
+    }
     advanceFixedDraft(module, state, fixedDraftInput.parse({ ...action, revision: 1 }), at)
     if (firstExposure) evidence.expose(action.nodeKey, at)
     if (action.action === 'CONTINUE' || action.action === 'SKIP') {
       const item = state.items[action.nodeKey]
       confirm(action.nodeKey, 'answer', item.optionId, at)
+      // A confidence number reconfirmed for a different choice is new evidence even when numerically equal.
+      if (changedConfidencePairing.delete(action.nodeKey)) confirm(action.nodeKey, 'confidence', null, at)
       confirm(action.nodeKey, 'confidence', item.confidence === null ? null : 'c' + item.confidence, at)
     }
   }
