@@ -50,6 +50,13 @@ surveyExportsRouter.post('/:projectId/exports',
     return limiter(req,res,next)
   },
   wrap(req=>createSurveyExport(req,{projectId:pid.parse(req.params.projectId),...create.parse(req.body)})))
+surveyExportsRouter.post('/:projectId/exports/cognitive-ability-trials',
+  pageExportLimit,
+  wrap(async req=>{
+    const {waveId,finalId,offset}=z.object({waveId:pid,finalId:eid,offset:z.number().int().nonnegative().optional()}).strict().parse(req.body)
+    const {readCognitiveAbilitySurveyResearchPage}=await import('../cognitive-ability/report/survey-research')
+    return readCognitiveAbilitySurveyResearchPage(req,{projectId:pid.parse(req.params.projectId),waveId,finalId,offset})
+  }))
 surveyExportsRouter.get('/:projectId/exports/:exportId/download',
   downloadLimit,
   wrap(async req=>{

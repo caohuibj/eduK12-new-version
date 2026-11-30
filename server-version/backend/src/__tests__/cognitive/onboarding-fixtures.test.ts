@@ -1,7 +1,10 @@
 import fs from 'node:fs'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { cognitiveExecutionEntries } from '../../modules/cognitive/generated/execution'
 import { validateExecutableFixtures } from '../../modules/cognitive/onboarding/fixtures'
+import {
+  createSyntheticCognitiveAbilityFixture, withSyntheticCognitiveAbilityFixture,
+} from '../../modules/cognitive/onboarding/synthetic-ability-fixtures'
 const load = (e: (typeof cognitiveExecutionEntries)[number]) => {
   const file = `src/modules/cognitive/tasks/${e.testType}/fixtures/${e.engineVersion}-${e.scoringVersion}.json`
   return { file, fixture: JSON.parse(fs.readFileSync(file, 'utf8')) }
@@ -11,7 +14,9 @@ describe('task-owned executable onboarding evidence', () => {
     '$testType/$scoringVersion preserves golden, empty, insufficient and report behavior',
     (e) => {
       const { file, fixture } = load(e)
-      const diagnostics = validateExecutableFixtures(e, fixture, file)
+      const identity = { testType: e.testType, engineVersion: e.engineVersion, scoringVersion: e.scoringVersion }
+      const synthetic = createSyntheticCognitiveAbilityFixture(identity)
+      const diagnostics = withSyntheticCognitiveAbilityFixture(synthetic, fixture, () => validateExecutableFixtures(e, fixture, file))
       expect(diagnostics.filter((b) => b.severity === 'ERROR')).toEqual([])
       expect(
         diagnostics.filter((b) => b.severity === 'WARNING').map((b) => b.code),
@@ -22,6 +27,30 @@ describe('task-owned executable onboarding evidence', () => {
       )
     },
   )
+  it('uses synthetic material only during explicit validation and restores the prior runtime source', () => {
+    const entry = cognitiveExecutionEntries.find(candidate => candidate.testType === 'ecab_factrecall')!
+    const { file, fixture } = load(entry)
+    const synthetic = createSyntheticCognitiveAbilityFixture(fixture.identity)!
+    const source = process.env[synthetic.environmentKey]
+    try {
+      vi.stubEnv(synthetic.environmentKey, undefined)
+      expect(validateExecutableFixtures(entry, fixture, file).map(issue => issue.code)).toContain('COG_FIXTURE_EXECUTION_FAILED')
+      const folder = withSyntheticCognitiveAbilityFixture(synthetic, fixture, () => {
+        const directory = process.env[synthetic.environmentKey]!
+        expect(fs.existsSync(directory)).toBe(true)
+        expect(validateExecutableFixtures(entry, fixture, file)).toEqual([])
+        return directory
+      })
+      expect(fs.existsSync(folder)).toBe(false)
+      expect(process.env[synthetic.environmentKey]).toBeUndefined()
+      expect(() => withSyntheticCognitiveAbilityFixture(synthetic, { ...fixture, provenance: 'modified' }, () => []))
+        .toThrow('Synthetic onboarding archive does not match')
+      expect(process.env[synthetic.environmentKey]).toBeUndefined()
+    } finally {
+      vi.unstubAllEnvs()
+    }
+    expect(process.env[synthetic.environmentKey]).toBe(source)
+  })
   it.each([
     [
       'COG_FIXTURE_IDENTITY_MISMATCH',

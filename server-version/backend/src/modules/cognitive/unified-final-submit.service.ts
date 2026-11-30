@@ -1,3 +1,4 @@
+import { resolveControlledMemorySpeedTask } from '../cognitive-ability/memory-speed/native-material'
 import { isStudentDevelopmentStepIdentity } from '../student-development/step-identity'
 import { resolveControlledMatrixTask } from '../cognitive-ability/runtime/matrix-material'
 import { resolveControlledReasoningTask } from '../cognitive-ability/reasoning/material'
@@ -118,6 +119,7 @@ const assertFrozenAdmission = async (
 ): Promise<void> => {
   if (resolveControlledMatrixTask(session.testType, session.engineVersion, session.scoringVersion)
     || resolveControlledReasoningTask(session.testType, session.engineVersion, session.scoringVersion)
+    || resolveControlledMemorySpeedTask(session.testType, session.engineVersion, session.scoringVersion)
     || isStudentDevelopmentStepIdentity(session.testType, session.engineVersion, session.scoringVersion)) {
     throw new InstrumentFinalSubmitError('INSTRUMENT_NOT_AVAILABLE', '此试测须通过学校整卷统一提交', 409)
   }

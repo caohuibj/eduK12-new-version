@@ -2,6 +2,7 @@ import type { StudentDevelopmentContactReceipt } from './whole-v2.types'
 import type { LearningStepResponse } from '../cognitive/tasks/shared/LearningExperimentTask'
 import type { MatrixStepResponse } from '../cognitive/tasks/shared/cognitive-ability/matrix/MatrixControlledTask'
 import type { ReasoningStepResponse } from '../cognitive/tasks/shared/cognitive-ability/reasoning/ReasoningControlledTask'
+import type { MemorySpeedControlledResponse } from '../cognitive/tasks/shared/cognitive-ability/memory-speed/MemorySpeedControlledTask'
 import apiClient, { sessionFetch } from '../../api/client'
 import type { ApiResponse } from '../../types'
 import type { AssessmentVideoCapabilitySources } from '../assessment-media/types'
@@ -105,6 +106,9 @@ export function createEducationWholeV2Client(
         api<LearningStepResponse>(`${attemptBasePath}/v2/learning/${encodeURIComponent(slotKey)}`, 'POST', request),
     } : {}),
     advanceMatrixStep: (slotKey, request) => api<MatrixStepResponse>(
+      `${attemptBasePath}/v2/cognitive-ability/${encodeURIComponent(slotKey)}`, 'POST', request,
+    ),
+    advanceMemorySpeedStep: (slotKey, request) => api<MemorySpeedControlledResponse>(
       `${attemptBasePath}/v2/cognitive-ability/${encodeURIComponent(slotKey)}`, 'POST', request,
     ),
     advanceAbilityReasoningStep: (slotKey, request) => api<ReasoningStepResponse>(

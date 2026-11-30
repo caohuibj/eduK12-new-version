@@ -2,7 +2,7 @@ import type { CognitiveSessionApi } from '../modules/cognitive/api'
 import type { CognitiveSession } from '../modules/cognitive/types'
 import type { ApiResponse } from '../types'
 export type SurveyCognitiveReference={slotKey:string;epoch:number;resultId:string;resultHash:string;measurementDigest:string}
-export type SurveyCognitiveSession=CognitiveSession&{resultReference?:SurveyCognitiveReference;freshAdmission?:boolean;lockedPriorAnswers?:Record<string,Record<string,unknown>>}
+export type SurveyCognitiveSession=CognitiveSession&{resultReference?:SurveyCognitiveReference;controlledMatrix?:true;freshAdmission?:boolean;lockedPriorAnswers?:Record<string,Record<string,unknown>>}
 export type SurveyCognitiveSessionInfo={slotKey:string;sessionId:string;status:string;epoch:number;resultReference?:SurveyCognitiveReference}
 export type SurveyCredential={accessCredential:string;researchCode?:string}
 export type SurveyCognitiveRequest=<T>(path:string,method?:string,body?:unknown)=>Promise<T>

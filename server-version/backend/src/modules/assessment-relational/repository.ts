@@ -1,3 +1,7 @@
+import {
+  cognitiveAbilityTeacherConsentPolicy, cognitiveAbilityTeacherConsentPurpose,
+  cognitiveAbilityTeacherConsentVersion, isCognitiveAbilityTeacherConsentResource,
+} from '../cognitive-ability/contract/teacher-consent'
 import { relationalFail } from './errors'
 import type {
   RelationalActorRoleV1,
@@ -187,6 +191,11 @@ const expectedConsentRespondentType = (assignment: RelationalConsentAssignment):
 }
 
 const expectedConsentScope = (assignment: RelationalConsentAssignment): string | null => {
+  if (assignment.visibilityPolicyKey === cognitiveAbilityTeacherConsentPolicy) {
+    return assignment.policyDomain === 'ORGANIZATION_RUN' && assignment.relationshipKind === 'SELF'
+      && assignment.respondentRole === 'TEACHER' && assignment.subjectUserId === assignment.respondentUserId
+      && isCognitiveAbilityTeacherConsentResource(assignment) ? 'PRIVATE_RESPONDENT' : null
+  }
   if (assignment.visibilityPolicyKey === 'observer_private_respondent_v1') return 'PRIVATE_RESPONDENT'
   if (assignment.visibilityPolicyKey === 'observer_assigning_teacher_v1') return 'ASSIGNING_TEACHER'
   if (assignment.visibilityPolicyKey === 'observer_shared_course_lead_v1') return 'SHARED_COURSE_LEAD'
@@ -194,6 +203,7 @@ const expectedConsentScope = (assignment: RelationalConsentAssignment): string |
 }
 
 const expectedConsentPurpose = (assignment: RelationalConsentAssignment): string | null => {
+  if (assignment.visibilityPolicyKey === cognitiveAbilityTeacherConsentPolicy) return cognitiveAbilityTeacherConsentPurpose(assignment)
   if (assignment.policyDomain === 'ORGANIZATION_RUN') return `organization_run:${assignment.resourceKind}:${assignment.resourceKey}:${assignment.resourceVersion}`
   if (
     assignment.visibilityPolicyKey === 'observer_private_respondent_v1'
@@ -235,6 +245,8 @@ const assertConsentRootMatchesAssignment = (
     || consent.respondentType !== respondentType
     || consent.visibilityScope !== visibilityScope
     || consent.purpose !== purpose
+    || (assignment.visibilityPolicyKey === cognitiveAbilityTeacherConsentPolicy
+      && (consent.consentVersion !== cognitiveAbilityTeacherConsentVersion || stableJson(consent.shareTargetsJson) !== '[]'))
   ) {
     relationalFail('RELATIONAL_CONSENT_BINDING', 'consent identity/purpose/visibility does not match assignment')
   }

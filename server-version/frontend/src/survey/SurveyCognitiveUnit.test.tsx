@@ -29,6 +29,34 @@ describe('Survey embedded cognitive lifecycle (component contract only)',()=>{
     rerender(<SurveyCognitiveUnit {...props} existing={existing}/>);await waitFor(()=>expect(screen.getByTestId('shared-runner')).toBeInTheDocument())
     expect(screen.queryByText(/此前任务未确认完成/)).toBeNull();expect(request).toHaveBeenCalledTimes(1)
   })
+  it('refreshes a controlled matrix and accepts the native receipt after a lost response',async()=>{
+    const item={itemId:'practice-1',stage:'PRACTICE',mode:'choice',gridSize:2,cells:[null,null,null,null],
+      options:[{optionId:'one',label:'圆形',svg:'<svg/>'}]}
+    const matrixView={phase:'practice',position:0,count:2,item,endReason:null,practiceFeedback:null}
+    let submitted=false
+    const request=vi.fn(async(path:string,_method:string,body:any)=>{
+      if(path.endsWith('/read'))return {...current,controlledMatrix:true}
+      if(!path.endsWith('/controlled'))throw new Error('unexpected transport')
+      if(body.action.type==='commit'){submitted=true;throw new Error('响应丢失')}
+      if(submitted)return {revision:2,status:'LOCKED',view:null,resultReference:reference}
+      if(body.action.type==='start')return {revision:1,status:'ACTIVE',view:matrixView}
+      return {revision:0,status:'ACTIVE',view:null}
+    })
+    const {callbacks}=setup(request,existing)
+    fireEvent.click(await screen.findByRole('button',{name:'开始或继续作答'}))
+    fireEvent.click(await screen.findByRole('radio'))
+    fireEvent.click(screen.getByRole('button',{name:'确认选项'}))
+    fireEvent.click(await screen.findByRole('button',{name:'恢复作答'}))
+    await screen.findByText('此任务已提交')
+    expect(callbacks.onCommitted).toHaveBeenCalledOnce()
+    expect(callbacks.onCommitted).toHaveBeenCalledWith(reference)
+    expect(request.mock.calls.map(([path])=>path.split('/').at(-1))).toEqual(['read','controlled','controlled','controlled','controlled'])
+    expect(request.mock.calls.slice(1).map(([, , body])=>[body.action.type,body.expectedRevision])).toEqual([
+      ['refresh',0],['start',0],['commit',1],['refresh',1],
+    ])
+    expect(screen.queryByTestId('shared-runner')).toBeNull()
+    expect(finalDraftStore.get).not.toHaveBeenCalled()
+  })
   it('does not mount partially completed trials; reads before controlled epoch restart',async()=>{
     const request=vi.fn(async(path:string)=>path.endsWith('/restart')?{...current,sessionId:'s2',attemptEpoch:2}:current)
     const {callbacks,rerender,props}=setup(request,existing)

@@ -1026,10 +1026,20 @@ async function readSurveySourceMaterial(input: SurveySourceInput) {
           const groups=preparedFinals.map(parent=>({projectId:input.projectId,waveId:parent.wave.id,
             attemptId:parent.final.attempt.id,publicationId:parent.publication.id,
             references:parent.cognitiveUnits.map(unit=>unit.childReference!)}))
-          childGroups=await prisma.$transaction(async tx=>input.cognitiveTrials
-            ?[await loadSurveyCognitiveResults(tx,{...groups[0],includeRaw:true})]
-            :loadSurveyCognitiveResultGroups(tx,groups),
-          {isolationLevel:Prisma.TransactionIsolationLevel.RepeatableRead})
+          childGroups=await prisma.$transaction(async tx=>{
+            if(!input.cognitiveTrials)return loadSurveyCognitiveResultGroups(tx,groups)
+            // This single-parent stream is for legacy cognitive rows. Controlled
+            // matrix facts have their own item rights and never load raw here.
+            const group=groups[0],executedSlots=new Set(group.references.map(ref=>ref.slotKey))
+            const legacySlots=new Set(preparedFinals[0].snapshot.units
+              .filter(unit=>unit.kind==='COGNITIVE'&&executedSlots.has(unit.instrumentKey)&&cognitiveProjectionFor(unit).legacyTrialExport)
+              .map(unit=>unit.instrumentKey))
+            const raw=await loadSurveyCognitiveResults(tx,{...group,includeRaw:true,
+              references:group.references.filter(ref=>legacySlots.has(ref.slotKey))})
+            const metrics=await loadSurveyCognitiveResults(tx,{...group,
+              references:group.references.filter(ref=>!legacySlots.has(ref.slotKey))})
+            return [[...raw,...metrics]]
+          },{isolationLevel:Prisma.TransactionIsolationLevel.RepeatableRead})
         }catch(e){if(e instanceof SurveyCognitiveError)throw new SurveyAnalyticsError(e.statusCode,e.message);throw e}
       }
       for(let parentIndex=0;parentIndex<preparedFinals.length;parentIndex++){

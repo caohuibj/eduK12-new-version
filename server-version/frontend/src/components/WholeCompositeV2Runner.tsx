@@ -49,6 +49,9 @@ const LazySpecialtyPilotTask = deferredPage(async () => ({
 const LazyReasoningPilotTask = deferredPage(async () => ({
   default: (await import('../modules/cognitive/tasks/shared/ReasoningPilotTask')).ReasoningPilotTask,
 }))
+const LazyMemorySpeedControlledTask = deferredPage(async () => ({
+  default: (await import('../modules/cognitive/tasks/shared/cognitive-ability/memory-speed/MemorySpeedControlledTask')).MemorySpeedControlledTask,
+}))
 const LazyMatrixControlledTask = deferredPage(async () => ({
   default: (await import('../modules/cognitive/tasks/shared/cognitive-ability/matrix/MatrixControlledTask')).MatrixControlledTask,
 }))
@@ -1493,6 +1496,26 @@ export function WholeCompositeV2Runner({
                   expectedRevision = data.revision
                 }
                 const result = await client.advanceMatrixStep!(current.slotKey, { action, expectedRevision, attemptEpoch: meta.attemptEpoch })
+                setRevision(result.revision)
+                return result
+              }}
+              onLocked={async () => {
+                const { data } = await client.readCheckpoint()
+                if (!data?.envelope?.lockedUnits[current.slotKey]) throw new Error('服务端锁定记录暂未确认')
+                setLockedUnits(data.envelope.lockedUnits)
+                setRevision(data.revision)
+                advanceAfterUnitComplete()
+              }} />
+          ) : current.unit.cognitiveAbility && /^T(?:1[2-9]|2[0-4])$/.test(current.unit.cognitiveAbility.taskId) && client.advanceMemorySpeedStep ? (
+            <LazyMemorySpeedControlledTask key={current.slotKey} initialRevision={revision}
+              canRecordExaminer={current.unit.cognitiveAbility.assessorMode === 'EXAMINER'}
+              advance={async (action, expectedRevision) => {
+                if (action.type === 'refresh') {
+                  const { data } = await client.readCheckpoint()
+                  if (!data) throw new Error('无法读取作答进度')
+                  expectedRevision = data.revision
+                }
+                const result = await client.advanceMemorySpeedStep!(current.slotKey, { action, expectedRevision, attemptEpoch: meta.attemptEpoch })
                 setRevision(result.revision)
                 return result
               }}

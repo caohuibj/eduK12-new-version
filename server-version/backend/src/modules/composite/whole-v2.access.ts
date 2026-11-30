@@ -1529,6 +1529,7 @@ export async function authorizeEducationWholeV2(req: Request, res?: import('expr
     },
     ...(finalizeGovernanceInTx ? { finalizeGovernanceInTx } : {}),
     ...(buildFeedback ? { buildFeedback } : {}),
+    ...(compositionIdentity ? { verifiedCognitiveAbilityEntry: compositionIdentity.origin.entry } : {}),
   }
 }
 

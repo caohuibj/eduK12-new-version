@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router-dom'
 import FinalCompositeAssessment from '../components/FinalCompositeAssessment'
 import WholeCompositeQuestionnaire from '../components/WholeCompositeQuestionnaire'
 import { createEducationWholeV2Client } from '../modules/composite/whole-v2.client'
+import { CognitiveAbilityFinalReportPanel, type CognitiveAbilityReportData } from '../modules/reporting/CognitiveAbilityFinalReport'
 import { ReceiptOnlyConfirmation } from '../components/ReceiptOnlyConfirmation'
 import type { CompositeReportStatus, WholeQuestionnaireInput, WholeQuestionnaireReceipt, WholeQuestionnaireDefinition } from '../modules/composite/types'
 import type { WholeReceiptLookup } from '../modules/composite/receipt-recovery'
@@ -198,6 +199,13 @@ export function SchoolCompositeRunner({api,execution,onExit,onFinished,onParentC
   }
   const consentVisibility=observer&&execution.consentVisibility&&observerVisibility[execution.consentVisibility]
     ||execution.consentVisibility||'仅限经授权人员'
+  const reportAttemptId=state?.id
+  const readCognitiveAbilityReport=useCallback(()=>{
+    if(!reportAttemptId)throw new Error('测评记录尚未建立')
+    return api<CognitiveAbilityReportData>('/composite-attempts/'+encodeURIComponent(reportAttemptId)+'/v2/cognitive-ability/report')
+  },[api,reportAttemptId])
+  const completedCognitiveWhole=state?.status==='COMPLETED'&&state.executionMode==='WHOLE_V2'
+    && (state.items?.some(item=>item.type==='COGNITIVE')||state.units?.some(unit=>unit.type==='COGNITIVE'))
   const v2Client=useMemo(
     ()=>state?createEducationWholeV2Client(api,'/composite-attempts/'+encodeURIComponent(state.id), { schoolLearningSteps: true }):undefined,
     [api,state?.id],
@@ -283,6 +291,7 @@ export function SchoolCompositeRunner({api,execution,onExit,onFinished,onParentC
     {receiptAccepted?<ReceiptOnlyConfirmation acceptedAt={state?.wholeAcceptedAt??state?.completedAt} onExit={exitRunner}/>:done?<div role="status" className="hs-message">
       {observer?<><CircleCheck className="hs-observer-complete-icon" size={36} aria-hidden="true"/><h1>本次测评已完成</h1></>:<h3>本次测评已完成</h3>}
       <p>{observer?'作答已提交。报告会按学校的授权与隐私规则开放。':'已收到正式完成确认。报告是否可查看由独立披露政策决定。'}</p>
+      {!observer&&completedCognitiveWhole&&<CognitiveAbilityFinalReportPanel key={execution.executionId+':'+reportAttemptId} load={readCognitiveAbilityReport}/>}
       <button onClick={()=>{if(state?.status==='COMPLETED')onFinished();else onExit()}}>{observer?'返回任务列表':'返回我的校园活动'}</button>
     </div>:
     child?.type==='COGNITIVE'&&child.cognitiveSession?.sessionId&&state&&cognitiveClient?

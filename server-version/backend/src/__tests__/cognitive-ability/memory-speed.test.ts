@@ -1,3 +1,5 @@
+import { advanceNativeAssociationDelivery } from '../../modules/cognitive-ability/memory-speed/association-delivery'
+import type { ControlledMemorySpeedCommand } from '../../modules/cognitive-ability/memory-speed/checkpoint'
 import { describe, expect, it, vi } from 'vitest'
 import { advanceControlledMemorySpeedState, controlledMemorySpeedCommandSchema } from '../../modules/cognitive-ability/memory-speed/checkpoint'
 import { advanceControlledAssociationState, controlledAssociationTranscriptSchema } from '../../modules/cognitive-ability/memory-speed/association-checkpoint'
@@ -447,3 +449,57 @@ it('T24 resumes the same delay window from the existing authenticated encrypted 
     vi.unstubAllEnvs()
   }
 });
+
+describe('participant-controlled T24 association transport', () => {
+  it.each([
+    [25, 'VALID', 4],
+    [31, 'INVALID_PROTOCOL', null],
+  ] as const)('reopens the same attempt after %d minutes and scores only eligible delay', (delayMinutes, delayStatus, delayedCorrect) => {
+    const form = compile('T24', 'word-choice')
+    const attemptId = 'fixture-participant-t24'
+    let now = 100
+    let next = advanceNativeAssociationDelivery({ form, attemptId, action: { type: 'start' }, now })
+    let earlyReopenChecked = false
+    function send(action: ControlledMemorySpeedCommand, time: number) {
+      next = advanceNativeAssociationDelivery({ form, attemptId, previous: next.state, action, now: time })
+      now = time
+    }
+    for (let turn = 0; next.state.phase !== 'finished' && turn < 300; turn++) {
+      const { view, state } = next
+      const step = view.step
+      if (view.delayedWait && !earlyReopenChecked) {
+        expect(JSON.stringify(step)).not.toMatch(/sampleAsset|meaningId|responseId/)
+        expect(view.readyInMs).toBe(20 * 60_000)
+        expect(() => advanceNativeAssociationDelivery({ form, attemptId, previous: state, action: { type: 'present' },
+          now: now + 19 * 60_000 })).toThrow()
+        next = advanceNativeAssociationDelivery({ form, attemptId,
+          previous: JSON.parse(JSON.stringify(state)), action: { type: 'refresh' }, now: now + 10 * 60_000 })
+        expect(next.view.readyInMs).toBe(10 * 60_000)
+        send({ type: 'present' }, now + delayMinutes * 60_000)
+        earlyReopenChecked = true
+        continue
+      }
+      if (!step || step.stage === 'wait') send({ type: 'present' }, now + (view.readyInMs ?? 0))
+      else if (step.stage === 'present') send({
+        type: 'commit', command: { type: 'exposed', itemId: step.itemId, observedMs: 2000 },
+      }, now + 2000)
+      else {
+        const item = [...form.practice, ...form.items].find(item => item.itemId === step.itemId)
+        if (!item || item.kind !== 'association') throw new Error('fixture mismatch')
+        const correct = view.associationPhase === 'immediate' ? 6 : view.associationPhase === 'delayed' ? 4
+          : view.associationPhase === 'recognition' ? 7 : 8
+        const answer = state.position < correct ? item.meaningId : item.recognitionChoices[0].meaningId
+        send({ type: 'commit', command: { type: 'response', itemId: step.itemId,
+          response: { kind: 'association', responseId: answer } } }, now + 1)
+      }
+    }
+    expect(earlyReopenChecked).toBe(true)
+    expect(next.state.phase).toBe('finished')
+    const association = next.state.association
+    const report = scoreMemorySpeed({ form, observations: association.observations, association: { attemptId, state: association.schedule } })
+    expect(report.raw).toMatchObject({
+      immediate: { correct: 6, validTrials: 8 }, delayed: { status: delayStatus, correct: delayedCorrect },
+      recognition: { correct: 7, validTrials: 8 }, actualDelayMs: delayMinutes * 60_000,
+    })
+  })
+})

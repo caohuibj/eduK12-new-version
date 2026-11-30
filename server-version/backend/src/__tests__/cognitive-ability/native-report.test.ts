@@ -41,3 +41,72 @@ it('reads immutable scoped facts with a valid zero and an allowlisted participan
   expect(() => projectCognitiveAbilityNativeFinal({ ...input,
     authorization: { ...authorization, permittedSlotKeys: new Set() } })).toThrow('REPORT_NOT_FOUND')
 })
+
+
+it('keeps the combined digit protocol as separate forward and backward results from one FINAL', () => {
+  const slotKey = 'cognitive:digits'
+  const config = { ...identity, testType:'ecab_auditorydigitpair' }
+  const digitForm = { ...form, itemIds:['D1','D2','D3','D4'], permutation:[0,1,2,3] }
+  const snapshot = freezeCognitiveAbilityBinding({
+    ...digitForm, productId:'ECAB', taskId:'T12', batteryVersion:version, ageBand:'A3', ageMonths:null, entryType:'SCHOOL',
+    assignedConfigIdentity:config, formVersion: {...ref, sha256:cognitiveAbilityFormDigest(digitForm)},
+    protocolVersion:ref, rightsVersion:ref, rubricVersion:null, calibrationVersion:null, normVersion:null, compositeVersion:null,
+    reportVersion:ref, deviceMode:'DESKTOP', assessorMode:'EXAMINER', locale:'zh-CN', consentVersion:version, permissionHash:ref.sha256,
+  })
+  const plan = { compositeId:'C', slotSetHash:'s', publicationHash:'p', slots:[
+    { unitType:'COGNITIVE', itemId:'digits', slotKey, sessionSnapshot:{cognitiveAbilityBinding:snapshot} },
+  ] } as unknown as CompositePublicationPlanV1
+  const final = { meta:{attemptId:'A',attemptEpoch:1,organizationId:'O',compositeId:'C'},
+    facts:{publicationHash:'p',slotSetHash:'s',units:{[slotKey]:{unitType:'COGNITIVE',itemId:'digits',...config,
+      protocolSignature:ref.sha256,metrics:{forwardNumerator:0,forwardDenominator:2,forwardPlanned:2,
+        backwardNumerator:1,backwardDenominator:1,backwardPlanned:2,validItems:3,pendingItems:0},quality:{state:'interpretable'}}}},
+  } as unknown as LoadedCompositeFinalFacts
+  const authorization={attemptId:'A',attemptEpoch:1,organizationId:'O',audience:'participant' as const,
+    permittedSlotKeys:new Set([slotKey])}
+  const result = projectCognitiveAbilityNativeFinal({plan,final,authorization})
+  expect(result).toMatchObject({complete:false,tasks:[
+    {taskId:'T12',state:'descriptive',numerator:0,denominator:2,validTrials:2,plannedTrials:2,limited:false},
+    {taskId:'T13',state:'descriptive',numerator:1,denominator:1,validTrials:1,plannedTrials:2,limited:true},
+  ]})
+  const narrowed = projectCognitiveAbilityNativeFinal({plan,final,authorization:{
+    ...authorization,audience:'professional',permittedMetricsBySlot: new Map([[slotKey,new Set(['backwardNumerator','backwardDenominator'])]]),
+  }})
+  expect(narrowed.tasks).toMatchObject([
+    {taskId:'T12',state:'not_available',numerator:null,denominator:null,validTrials:null},
+    {taskId:'T13',state:'descriptive',numerator:1,denominator:1,validTrials:1},
+  ])
+})
+
+
+it('overlays a verified exact-version reasoning score only in a permitted professional projection', () => {
+  const slotKey = 'cognitive:language'
+  const config = { ...identity, testType:'ecab_conceptabstraction' }
+  const reviewedBinding = freezeCognitiveAbilityBinding({
+    batteryVersion: version, productId:'ECAB', taskId:'T01', ageBand:'A3', ageMonths:null, entryType:'SCHOOL',
+    assignedConfigIdentity:config, ...form, formVersion:{...ref,sha256:cognitiveAbilityFormDigest(form)},
+    protocolVersion:ref, rightsVersion:ref, rubricVersion:ref, calibrationVersion:null, normVersion:null,
+    compositeVersion:null, reportVersion:ref, deviceMode:'DESKTOP', assessorMode:'EXAMINER',
+    locale:'zh-CN',consentVersion:version,permissionHash:ref.sha256,
+  })
+  const plan = { compositeId:'C',slotSetHash:'s',publicationHash:'p',slots:[
+    {unitType:'COGNITIVE',itemId:'language',slotKey,sessionSnapshot:{cognitiveAbilityBinding:reviewedBinding}},
+  ] } as unknown as CompositePublicationPlanV1
+  const metrics={numerator:null,denominator:null,validItems:0,pendingItems:2}
+  const final = { meta:{attemptId:'A',attemptEpoch:1,organizationId:'O',compositeId:'C'},
+    facts:{publicationHash:'p',slotSetHash:'s',units:{[slotKey]:{unitType:'COGNITIVE',itemId:'language',...config,
+      protocolSignature:ref.sha256,metrics,quality:{state:'limited',flags:{pending:true,missing:false}}}}},
+  } as unknown as LoadedCompositeFinalFacts
+  const authorization={attemptId:'A',attemptEpoch:1,organizationId:'O',audience:'professional' as const,
+    permittedSlotKeys:new Set([slotKey]),permittedMetricsBySlot:new Map([[slotKey,new Set(['numerator','denominator','pendingItems','validItems'])]])}
+  const review={taskId:'T01',bindingHash:reviewedBinding.bindingHash,status:'VALID',pendingItems:0,validItems:2,numerator:0,denominator:4}
+  const input={plan,final,authorization}
+  expect(projectCognitiveAbilityNativeFinal(input).tasks[0]).toMatchObject({state:'pending_rating',numerator:null})
+  expect(projectCognitiveAbilityNativeFinal({...input,reviewedScores:new Map([[slotKey,review]])}).tasks[0]).toMatchObject({
+    state:'descriptive',numerator:0,denominator:4,limited:false,
+  })
+  expect(metrics).toEqual({numerator:null,denominator:null,validItems:0,pendingItems:2})
+  expect(()=>projectCognitiveAbilityNativeFinal({...input,reviewedScores:new Map([[slotKey,{...review,bindingHash:'other'}]])}))
+    .toThrow('REPORT_NOT_FOUND')
+  expect(()=>projectCognitiveAbilityNativeFinal({...input,authorization:{...authorization,audience:'participant'},
+    reviewedScores:new Map([[slotKey,review]])})).toThrow('REPORT_NOT_FOUND')
+})

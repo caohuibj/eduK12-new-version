@@ -2,6 +2,7 @@ import { holdSurveyCognitiveDraft } from './survey-cognitive-retention'
 import { useCallback,useEffect,useMemo,useRef,useState } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { CognitiveRunner } from '../modules/cognitive/pages/CognitiveRunner'
+import { MatrixControlledTask, type MatrixStepRequest, type MatrixStepResponse } from '../modules/cognitive/tasks/shared/cognitive-ability/matrix/MatrixControlledTask'
 import { finalDraftStore } from '../services/persistence/finalDraftStore'
 import { SurveyCognitiveDeviceGate,verifySurveyCognitiveStorage } from './SurveyCognitiveDeviceGate'
 import { clearSurveyCognitiveSession,rememberSurveyCognitiveSession } from './survey-cognitive-local'
@@ -23,6 +24,7 @@ export function SurveyCognitiveUnit({publicId,attemptId,instrumentKey,title,proo
   const [sessionId,setSessionId]=useState(''),[epoch,setEpoch]=useState(existing?.epoch??1)
   const [recovery,setRecovery]=useState(false),[checking,setChecking]=useState(!!existing)
   const [committed,setCommitted]=useState<SurveyCognitiveReference|null>(null)
+  const [controlledMatrix,setControlledMatrix]=useState(false)
   const [error,setError]=useState(''),[busy,setBusy]=useState(false),[reload,setReload]=useState(0)
   const enteredHere=useRef(false),restartPending=useRef(false),inFlight=useRef(false)
   const startPending=useRef<Record<string,unknown>|null>(null),activeSessionId=useRef(existing?.sessionId??'')
@@ -54,7 +56,8 @@ export function SurveyCognitiveUnit({publicId,attemptId,instrumentKey,title,proo
   const api=useMemo(()=>createSurveyCognitiveApi(request,path,proof,accept),[request,path,proof.accessCredential,proof.researchCode,accept])
   const recordSession=(session:SurveyCognitiveSession)=>{
     activeSessionId.current=session.sessionId
-    rememberSurveyCognitiveSession(publicId,attemptId,session.sessionId,proof.researchCode)
+    if(!session.controlledMatrix)rememberSurveyCognitiveSession(publicId,attemptId,session.sessionId,proof.researchCode)
+    setControlledMatrix(session.controlledMatrix===true)
     setSessionId(session.sessionId);setEpoch(session.attemptEpoch??session.attemptNo)
     callbacks.current.onStarted({slotKey:instrumentKey,sessionId:session.sessionId,status:session.status,
       epoch:session.attemptEpoch??session.attemptNo,resultReference:session.resultReference},session.lockedPriorAnswers)
@@ -67,7 +70,7 @@ export function SurveyCognitiveUnit({publicId,attemptId,instrumentKey,title,proo
     if(session.status==='COMPLETED'&&session.resultReference){accept(session.resultReference);return false}
     // Server allocation is the one-use fresh admission. Replayed starts and
     // restarts may only submit an exactly matching sealed FINAL, never rerun trials.
-    const runnable=(allowFresh&&session.freshAdmission===true)||await hasMatchingSealedFinal(session)
+    const runnable=session.controlledMatrix===true||(allowFresh&&session.freshAdmission===true)||await hasMatchingSealedFinal(session)
     if(!isCurrent(token))return false
     if(runnable){
       setRecovery(false);callbacks.current.onRunningChange(true);return true
@@ -160,6 +163,19 @@ export function SurveyCognitiveUnit({publicId,attemptId,instrumentKey,title,proo
       recovery?<div className="space-y-3"><p>此前任务未确认完成。不会混入旧试次或从中间续测；先查询已封存提交，再按冻结规则整单元重做。</p>
         <p className="text-sm">已用尝试：{epoch} / 2。之前的普通问卷答案保持锁定。</p>
         <button type="button" className="btn-secondary" disabled={busy} onClick={()=>void readThenRestart()}>{epoch>=2?'仅核对已封存提交':'核对提交并处理整单元重做'}</button></div>:
+      sessionId&&controlledMatrix?<MatrixControlledTask key={sessionId} initialRevision={0}
+        advance={async(action:MatrixStepRequest['action'],expectedRevision:number)=>{
+          const endpoint=path+'/'+encodeURIComponent(sessionId)+'/controlled'
+          type ControlledResult=MatrixStepResponse&{resultReference?:SurveyCognitiveReference|null}
+          const run=(next:MatrixStepRequest['action'],revision:number)=>request<ControlledResult>(endpoint,'POST',{
+            ...proof,attemptEpoch:epoch,action:next,expectedRevision:revision,
+          })
+          let result=await run(action,expectedRevision)
+          if(action.type==='refresh'&&result.status==='ACTIVE'&&!result.view&&result.revision===0)
+            result=await run({type:'start'},0)
+          if(result.resultReference)accept(result.resultReference)
+          return result
+        }} onLocked={async()=>{}}/>:
       sessionId?<MemoryRouter><CognitiveRunner key={sessionId} embedded={{sessionId,api,
         requiredInput:'KEYBOARD',failClosedOnTrialPersistence:true,submitLabel:'保存认知任务结果',completionTitle:'认知任务已保存',completionAction:'确认任务回执，继续研究',
         completionNotice:'单个任务已持久化；整轮研究尚需最终提交。',

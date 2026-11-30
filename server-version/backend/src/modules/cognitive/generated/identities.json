@@ -468,7 +468,32 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "ecab_auditorydigitpair",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_cancellation",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "ecab_conceptabstraction",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_digitbackward",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_digitforward",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_digitsequence",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -493,6 +518,11 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "ecab_letternumberreorder",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "ecab_matrix",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
@@ -513,12 +543,52 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "ecab_quantitynaming",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_rapidnaming",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_runningdigits",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "ecab_setrelations",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "ecab_spatialintegration",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_symbolcoding",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_symbolmeaninglink",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_symbolsearch",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "ecab_visualassembly",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_visualsequence",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -1199,7 +1269,27 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "ecab_auditorydigitpair",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_cancellation",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "ecab_conceptabstraction",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_digitbackward",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_digitforward",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_digitsequence",
       "engineVersion": "1.0.0"
     },
     {
@@ -1219,6 +1309,10 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "ecab_letternumberreorder",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "ecab_matrix",
       "engineVersion": "1.0.0"
     },
@@ -1235,11 +1329,43 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "ecab_quantitynaming",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_rapidnaming",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_runningdigits",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "ecab_setrelations",
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "ecab_spatialintegration",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_symbolcoding",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_symbolmeaninglink",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_symbolsearch",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "ecab_visualassembly",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "ecab_visualsequence",
       "engineVersion": "1.0.0"
     },
     {

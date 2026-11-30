@@ -88,7 +88,7 @@ function fixture(kind:'SJT'|'COGNITIVE'='COGNITIVE',answers:Record<string,unknow
       return query.includes('finalCipherBytes')?[{finalCipherBytes:0n,frozenBytes:0n}]:[{bytes:0n}]
     }),
     surveyWave:{count:vi.fn(async()=>1),findMany:vi.fn(async()=>[wave])},
-    surveyWaveFinal:{count:vi.fn(async()=>state.hasFinal?1:0),findMany:vi.fn(async(args:{select?:unknown})=>!state.hasFinal?[]:
+    surveyWaveFinal:{count:vi.fn(async():Promise<number>=>state.hasFinal?1:0),findMany:vi.fn(async(args:{select?:unknown})=>!state.hasFinal?[]:
       [selectSurveyFixtureRecord(final,args.select)])},
     surveyPublication:{findMany:vi.fn(async()=>[publication])},
     surveyCognitiveResult:{findMany:vi.fn(async()=>child?[{id:resultId,sessionId:child.sessionId,projectId,waveId,attemptId,publicationId,
@@ -100,7 +100,7 @@ function fixture(kind:'SJT'|'COGNITIVE'='COGNITIVE',answers:Record<string,unknow
   }
   vi.mocked(prisma.$transaction).mockImplementation((async(fn:(t:typeof tx)=>unknown)=>fn(tx)) as never)
   const refresh=()=>{final.resultsHash=canonicalHash(result);final.resultsCipher=encryptUnifiedRuntimePayload(result)}
-  return {unit,snapshot,result,child:child!,final,state,tx,refresh}
+  return {unit,snapshot,result,child:child!,final,publication,state,tx,refresh}
 }
 function batchFixture(count:number){
   const f=fixture()
@@ -187,6 +187,44 @@ describe('SJT v2 and authoritative cognitive measurement exports',()=>{
     expect(code).toHaveBeenCalledTimes(1)
     expect(cognitiveTrialLongExport(projectId,source,waveId)).toEqual(first)
     expect(code).toHaveBeenCalledTimes(2)
+  })
+  it('exports only legacy trial rows from a mixed FINAL without selecting the controlled matrix raw result',async()=>{
+    const f=fixture()
+    const matrixId='77777777-7777-4777-8777-777777777777'
+    const matrixDefinition={...parseFrozenSurveyCognitive(f.unit.compiledDefinition),schemaVersion:2 as const,
+      controlledMatrixScope:{schemaVersion:1},syntheticMatrix:true}
+    f.snapshot.units.push({...f.unit,instrumentKey:'matrix',compiledDefinition:matrixDefinition})
+    const matrixStored={...f.child.result,sessionId:'matrix-session',slotKey:'matrix',audit:{trialCount:1},
+      profileArtifactHash:canonicalHash('matrix test profile'),maxTrials:1}
+    const matrixRef={...f.child.reference,slotKey:'matrix',resultId:matrixId,resultHash:canonicalHash(matrixStored)}
+    f.result.units.push({...f.result.units[0],instrumentKey:'matrix',childReference:matrixRef})
+    f.publication.definitionDigest=canonicalHash(f.snapshot)
+    f.final.definitionDigest=f.result.definitionDigest=f.publication.definitionDigest
+    f.refresh()
+    const parse=cognitiveDefinition.parseFrozenSurveyCognitive
+    vi.spyOn(cognitiveDefinition,'parseFrozenSurveyCognitive').mockImplementation(value=>
+      (value as {syntheticMatrix?:boolean})?.syntheticMatrix
+        ?value as ReturnType<typeof parseFrozenSurveyCognitive>:parse(value))
+
+    const rawRow=(await f.tx.surveyCognitiveResult.findMany())[0]
+    f.tx.surveyCognitiveResult.findMany.mockClear()
+    const matrixRow={...rawRow,id:matrixId,slotKey:'matrix',sessionId:matrixStored.sessionId,resultHash:matrixRef.resultHash,
+      resultCipher:encryptUnifiedRuntimePayload(matrixStored),rawCipher:'must-not-be-read',trialCount:1}
+    const originalQuery=f.tx.$queryRaw.getMockImplementation()!
+    f.tx.$queryRaw.mockImplementation(async parts=>surveyFixtureSql(parts).includes('FROM survey_cognitive_results')
+      ?[resultId,matrixId].map(id=>({id,projectId,waveId,attemptId,publicationId,bytes:20000})):originalQuery(parts))
+    f.tx.surveyCognitiveResult.findMany.mockImplementation((async (args:{where:{id:{in:string[]}}})=>
+      [rawRow,matrixRow].filter(row=>args.where.id.in.includes(row.id))) as never)
+    const source=await loadSurveySource({...owner,includeWideSchema:true,pageMode:true,stableIdCursor:true,maxFinals:1,
+      selectRaw:false,cognitiveTrials:{offset:0}})
+    expect(source.cognitiveTrials).toHaveLength(120)
+    expect(new Set(source.cognitiveTrials?.map(trial=>trial.instrumentKey))).toEqual(new Set(['tool']))
+    expect(new Set(source.scores.map(score=>score.measurement.instrumentKey))).toEqual(new Set(['tool','matrix']))
+    const childReads=f.tx.surveyCognitiveResult.findMany.mock.calls as unknown as Array<[
+      {where:{id:{in:string[]}};select:Record<string,unknown>}]>
+    expect(childReads.map(([args])=>[args.where.id.in,args.select.rawCipher])).toEqual([
+      [[resultId],true],[[matrixId],undefined],
+    ])
   })
   it('exports grouped SJT raw option sets and stored scorer keys without scoring again',async()=>{
     fixture('SJT');const score=vi.spyOn(sjtKernel,'scoreSituationalModel').mockImplementation(()=>{throw new Error('rescore forbidden')})

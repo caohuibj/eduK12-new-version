@@ -10,11 +10,26 @@ type NativeReportAuthorization = {
   organizationId: string | null
   audience: 'participant' | 'parent' | 'professional'
   permittedSlotKeys: ReadonlySet<string>
+  permittedMetricsBySlot?: ReadonlyMap<string, ReadonlySet<string>>
+}
+
+type ReviewedTaskScore = {
+  taskId: string
+  bindingHash: string
+  status: string
+  pendingItems: number
+  validItems: number
+  numerator: number | null
+  denominator: number | null
 }
 
 function unavailable(): never {
   throw new Error('REPORT_NOT_FOUND')
 }
+
+type DescriptiveMeasure =
+  | { label: string; unit: 'items'; numerator: number; denominator: number }
+  | { label: string; unit: 'perSecond' | 'perMinute'; value: number }
 
 type NativeTaskProjection = {
   taskId: CognitiveAbilityTaskId
@@ -31,6 +46,7 @@ type NativeTaskProjection = {
   assessorMode?: string
   deviceMode?: string
   responseTimeMedianMs?: number | null
+  measures?: DescriptiveMeasure[]
 }
 
 function numberMetric(input: unknown): number | null {
@@ -39,10 +55,55 @@ function numberMetric(input: unknown): number | null {
   return input
 }
 
+const isAuditoryPair = (task: CognitiveAbilityTaskId, testType: string) => task === 'T12' && testType === 'ecab_auditorydigitpair'
+
+const describedMeasures: Partial<Record<CognitiveAbilityTaskId, readonly {
+  label: string; primary: string; denominator?: string; unit: DescriptiveMeasure['unit']
+}[]>> = {
+  T19: [{ label: '编码速度', primary: 'correctPerMinute', unit: 'perMinute' }],
+  T20: [{ label: '搜索速度', primary: 'correctPerMinute', unit: 'perMinute' }],
+  T21: [
+    { label: '规则图版命中', primary: 'regularHits', denominator: 'regularTargets', unit: 'items' },
+    { label: '随机图版命中', primary: 'randomHits', denominator: 'randomTargets', unit: 'items' },
+  ],
+  T22: [
+    { label: '第一图版命名速度', primary: 'firstNamingRate', unit: 'perSecond' },
+    { label: '第二图版命名速度', primary: 'secondNamingRate', unit: 'perSecond' },
+  ],
+  T23: [
+    { label: '第一图版命名速度', primary: 'firstNamingRate', unit: 'perSecond' },
+    { label: '第二图版命名速度', primary: 'secondNamingRate', unit: 'perSecond' },
+  ],
+  T24: [
+    { label: '延迟回忆', primary: 'delayedCorrect', denominator: 'delayedValid', unit: 'items' },
+    { label: '再认', primary: 'recognitionCorrect', denominator: 'recognitionValid', unit: 'items' },
+  ],
+}
+
+function scorePair(numerator: number | null, denominator: number | null): [number | null, number | null] {
+  if (numerator === null && denominator === null) return [null, null]
+  if (numerator === null || denominator === null || denominator <= 0 || numerator > denominator) return unavailable()
+  return [numerator, denominator]
+}
+
+function describeMeasures(
+  taskId: CognitiveAbilityTaskId, metrics: Record<string, unknown>, mayShow: (key: string) => boolean,
+): DescriptiveMeasure[] {
+  return (describedMeasures[taskId] ?? []).flatMap<DescriptiveMeasure>(basis => {
+    if (!mayShow(basis.primary)) return []
+    const value = numberMetric(metrics[basis.primary])
+    if (basis.unit !== 'items') return value === null ? [] : [{ label: basis.label, unit: basis.unit, value }]
+    if (!basis.denominator || !mayShow(basis.denominator)) return []
+    const [numerator, denominator] = scorePair(value, numberMetric(metrics[basis.denominator]))
+    return numerator === null || denominator === null ? [] : [{ label: basis.label, unit: 'items', numerator, denominator }]
+  })
+}
+
 export function projectCognitiveAbilityNativeFinal(input: {
   plan: CompositePublicationPlanV1
   final: LoadedCompositeFinalFacts
   authorization: NativeReportAuthorization
+  reviewedScores?: ReadonlyMap<string, ReviewedTaskScore>
 }) {
   const { plan, final, authorization } = input
   if (final.meta.attemptId !== authorization.attemptId || final.meta.attemptEpoch !== authorization.attemptEpoch
@@ -63,62 +124,133 @@ export function projectCognitiveAbilityNativeFinal(input: {
   const tasks = declared.flatMap<NativeTaskProjection>(({ slot, binding }) => {
     if (!authorization.permittedSlotKeys.has(slot.slotKey)) return []
     const taskId = binding.taskId
-    if (seen.has(taskId)) return unavailable()
-    seen.add(taskId)
+    const profile = binding.assignedConfigIdentity
+    const pair = isAuditoryPair(taskId, profile.testType)
+    const ids: CognitiveAbilityTaskId[] = pair ? ['T12', 'T13'] : [taskId]
+    if (ids.some(id => seen.has(id))) return unavailable()
+    ids.forEach(id => seen.add(id))
     const label = cognitiveAbilityTaskLabels[taskId]
     const fact = final.facts.units[slot.slotKey]
-    if (!fact) return [{ taskId, label, state: 'not_available' as const }]
-    const profile = binding.assignedConfigIdentity
+    if (!fact) return ids.map(id => ({ taskId: id, label: cognitiveAbilityTaskLabels[id], state: 'not_available' as const }))
     if (fact.unitType !== 'COGNITIVE' || fact.itemId !== slot.itemId || fact.testType !== profile.testType
       || fact.configVersion !== profile.configVersion || fact.engineVersion !== profile.engineVersion
       || fact.scoringVersion !== profile.scoringVersion || fact.profile !== profile.profile
       || fact.protocolSignature !== binding.protocolVersion.sha256) return unavailable()
-    const isMatrix = taskId === 'T07' || taskId === 'R01' || taskId === 'R02'
-    const valid = numberMetric(isMatrix ? fact.metrics.valid : fact.metrics.validItems)
-    const numerator = numberMetric(isMatrix ? fact.metrics.correct : fact.metrics.numerator)
-    const denominator = isMatrix && numerator !== null ? valid : numberMetric(fact.metrics.denominator)
-    const pending = numberMetric(fact.metrics.pendingItems) ?? 0
-    if ((numerator !== null && denominator === null) || (numerator === null && denominator !== null)
-      || (numerator !== null && (denominator! <= 0 || numerator > denominator!))
-      || (valid !== null && valid > binding.itemIds.length)) return unavailable()
     const isProfessional = authorization.audience === 'professional'
+    const scope = authorization.permittedMetricsBySlot
+    const mayShow = (key: string) => !scope || scope.get(slot.slotKey)?.has(key) === true
+    const context = isProfessional ? {
+      protocolVersion: binding.protocolVersion.version,
+      formVersion: binding.formVersion.version,
+      bankVersion: binding.bankVersion.version,
+      assessorMode: binding.assessorMode,
+      deviceMode: binding.deviceMode,
+    } : {}
+    const rawPending = numberMetric(fact.metrics.pendingItems) ?? 0
+    const reviewed = input.reviewedScores?.get(slot.slotKey)
+    if (reviewed && (rawPending === 0 || authorization.audience !== 'professional' || !mayShow('numerator') || !mayShow('denominator')
+      || reviewed.bindingHash !== binding.bindingHash || reviewed.taskId !== binding.taskId)) return unavailable()
+    const hasReviewedScore = reviewed?.status === 'VALID' && reviewed.pendingItems === 0
+    const metrics = hasReviewedScore ? { ...fact.metrics, pendingItems: 0,
+      validItems: reviewed.validItems, numerator: reviewed.numerator, denominator: reviewed.denominator } : fact.metrics
+    const pending = numberMetric(metrics.pendingItems) ?? 0
+    const shownPending = pending > 0 && mayShow('pendingItems')
+    if (pair) {
+      const sections = [
+        { id: 'T12' as const, keys: ['forwardNumerator', 'forwardDenominator', 'forwardPlanned'] },
+        { id: 'T13' as const, keys: ['backwardNumerator', 'backwardDenominator', 'backwardPlanned'] },
+      ]
+      const planned = sections.map(({ keys }) => numberMetric(metrics[keys[2]]))
+      if (planned.some(count => count === null || !Number.isSafeInteger(count) || count <= 0)
+        || planned.reduce<number>((total, count) => total + count!, 0) !== binding.itemIds.length) return unavailable()
+      return sections.map(({ id, keys: [numKey, denomKey] }, index) => {
+        const showScore = mayShow(numKey) && mayShow(denomKey)
+        const [numerator, denominator] = scorePair(numberMetric(metrics[numKey]), numberMetric(metrics[denomKey]))
+        const count = planned[index]!
+        if (denominator !== null && denominator > count) return unavailable()
+        return {
+          taskId: id, label: cognitiveAbilityTaskLabels[id], ...context,
+          state: shownPending ? 'pending_rating' as const : !showScore ? 'not_available' as const
+            : numerator === null ? 'incomplete' as const : 'descriptive' as const,
+          numerator: pending || !showScore ? null : numerator,
+          denominator: pending || !showScore ? null : denominator,
+          validTrials: mayShow(denomKey) ? denominator ?? 0 : null,
+          plannedTrials: count,
+          limited: !showScore || denominator === null || denominator / count < 0.8 || fact.quality.state !== 'interpretable',
+        }
+      })
+    }
+    const isMatrix = taskId === 'T07' || taskId === 'R01' || taskId === 'R02'
+    const validKey = isMatrix ? 'valid' : 'validItems'
+    const numeratorKey = isMatrix ? 'correct' : 'numerator'
+    const denominatorKey = isMatrix ? 'valid' : 'denominator'
+    const valid = numberMetric(metrics[validKey])
+    const raw = numberMetric(metrics[numeratorKey])
+    const [numerator, denominator] = scorePair(raw,
+      isMatrix && raw === null ? null : numberMetric(metrics[denominatorKey]))
+    if (valid !== null && valid > binding.itemIds.length) return unavailable()
+    const showScore = mayShow(numeratorKey) && mayShow(denominatorKey)
+    const measures = pending ? [] : describeMeasures(taskId, metrics, mayShow)
+    const showResults = (showScore && numerator !== null) || measures.length > 0
+    const timeKey = isMatrix ? 'medianRtMs' : 'medianMs'
+    const unreviewedLimit = fact.quality.state !== 'interpretable'
+      && (!hasReviewedScore || Object.entries(fact.quality.flags ?? {}).some(([key, flag]) => key !== 'pending' && flag === true))
     return [{
-      taskId, label,
-      state: pending > 0 ? 'pending_rating' as const : numerator === null ? 'incomplete' as const : 'descriptive' as const,
-      numerator: pending ? null : numerator,
-      denominator: pending ? null : denominator,
-      validTrials: valid,
+      taskId, label, ...context,
+      state: shownPending ? 'pending_rating' as const : pending ? 'not_available' as const
+        : showResults ? 'descriptive' as const : showScore ? 'incomplete' as const : 'not_available' as const,
+      numerator: pending || !showScore ? null : numerator,
+      denominator: pending || !showScore ? null : denominator,
+      validTrials: mayShow(validKey) ? valid : null,
       plannedTrials: binding.itemIds.length,
-      limited: valid === null || valid / binding.itemIds.length < 0.8 || fact.quality.state !== 'interpretable',
-      ...(isProfessional ? {
-        protocolVersion: binding.protocolVersion.version,
-        formVersion: binding.formVersion.version,
-        bankVersion: binding.bankVersion.version,
-        assessorMode: binding.assessorMode,
-        deviceMode: binding.deviceMode,
-        responseTimeMedianMs: numberMetric(isMatrix ? fact.metrics.medianRtMs : fact.metrics.medianMs),
-      } : {}),
+      limited: !showResults || valid === null || valid / binding.itemIds.length < 0.8 || unreviewedLimit,
+      ...(measures.length ? { measures } : {}),
+      ...(isProfessional ? { responseTimeMedianMs: mayShow(timeKey) ? numberMetric(metrics[timeKey]) : null } : {}),
     }]
   })
   if (!tasks.length) return unavailable()
+  const expectedTaskCount = declared.reduce((count, { binding }) => count
+    + (isAuditoryPair(binding.taskId, binding.assignedConfigIdentity.testType) ? 2 : 1), 0)
   return {
     schemaVersion: 1 as const,
     title: '本次认知任务表现',
     productId: identity.productId, batteryVersion: identity.batteryVersion, ageBand: identity.ageBand,
     audience: authorization.audience, referenceMode: 'none' as const, standardScore: null, percentile: null,
     abilityLevel: null, iq: null, composite: null, tasks,
-    complete: tasks.length === declared.length && tasks.every(task => task.state === 'descriptive' && !task.limited),
-    interpretation: '每项结果描述本次有效作答，缺失和无效作答不计入得分。',
+    complete: tasks.length === expectedTaskCount && tasks.every(task => task.state === 'descriptive' && !task.limited),
+    interpretation: identity.productId === 'ENMR'
+      ? '本报告描述本次图形推理任务中的有效表现。'
+      : '每项结果描述本次有效作答，缺失和无效作答不计入得分。',
+    activities: identity.productId === 'ENMR'
+      ? ['试着说出自己找到图形规律的步骤。', '用不同的纸面图案练习对比位置、数量和形状。']
+      : ['用自己的话解释两件物品的共同点。', '用拼图练习分解图形和检查组合结果。'],
   }
 }
 
-/** Use after the existing report access service resolves this viewer's attempt,
- * audience and visible slots. This read never touches the encrypted raw field. */
+/** The optional review callback belongs to an already-authorized professional
+ * reader. Reviews only supply verified derived facts and do not alter FINAL. */
 export async function readCognitiveAbilityNativeFinalReport(db: CompositeFinalDb, input: {
   plan: CompositePublicationPlanV1
   authorization: NativeReportAuthorization
+  deriveReview?: (slotKey: string) => Promise<ReviewedTaskScore | null>
 }) {
-  const final = await readCompositeFinalFacts(db, input.authorization)
+  const { plan, authorization, deriveReview } = input
+  const final = await readCompositeFinalFacts(db, authorization)
   if (!final) return unavailable()
-  return projectCognitiveAbilityNativeFinal({ ...input, final })
+  const report = projectCognitiveAbilityNativeFinal({ plan, authorization, final })
+  if (authorization.audience !== 'professional' || !deriveReview) return report
+
+  const reviewedScores = new Map<string, ReviewedTaskScore>()
+  for (const slot of plan.slots) {
+    const allowed = authorization.permittedMetricsBySlot?.get(slot.slotKey)
+    const fact = final.facts.units[slot.slotKey]
+    if (slot.unitType !== 'COGNITIVE' || !authorization.permittedSlotKeys.has(slot.slotKey)
+      || !allowed?.has('numerator') || !allowed.has('denominator') || fact?.unitType !== 'COGNITIVE'
+      || (numberMetric(fact.metrics.pendingItems) ?? 0) === 0) continue
+    const task = slot.sessionSnapshot.cognitiveAbilityBinding?.taskId
+    if (task !== 'T01' && task !== 'T02' && task !== 'T03' && task !== 'T04') continue
+    const reviewed = await deriveReview(slot.slotKey)
+    if (reviewed) reviewedScores.set(slot.slotKey, reviewed)
+  }
+  return reviewedScores.size ? projectCognitiveAbilityNativeFinal({ plan, authorization, final, reviewedScores }) : report
 }

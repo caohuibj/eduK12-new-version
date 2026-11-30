@@ -180,9 +180,10 @@ function Confirm({ children, onSubmit, disabled }: { children?: ReactNode; onSub
   return <button type="button" className="btn-primary" onClick={onSubmit} disabled={disabled}>{children ?? '确认'}</button>
 }
 
-function SequenceControls({ view, resolveAsset, submit, disabled }: {
+function SequenceControls({ view, resolveAsset, submit, skip, disabled }: {
   view: Extract<MemorySpeedStepView, { stage: 'respond' }> & { responseLimit: number };
-  resolveAsset: StepProps['resolveAsset']; submit: (value: MemorySpeedResponseValue) => void; disabled?: boolean
+  resolveAsset: StepProps['resolveAsset']; submit: (value: MemorySpeedResponseValue) => void;
+  skip: () => void; disabled?: boolean
 }) {
   const [values, setValues] = useState<(number | string)[]>([])
   const kind = view.kind
@@ -218,6 +219,7 @@ function SequenceControls({ view, resolveAsset, submit, disabled }: {
     <div className="memory-speed__options">
       <button type="button" onClick={back} disabled={!values.length}>退格</button>
       <Confirm onSubmit={finish}>提交答案</Confirm>
+      <button type="button" onClick={skip}>跳过</button>
     </div>
   </fieldset>
 }
@@ -297,6 +299,7 @@ function Response({ view, resolveAsset, busy, canRecordExaminer, remainingAtRend
   }, [fixedTimed, cancellation, remainingAtRenderMs])
   const disabled = Boolean(busy || locked)
   const submit = (response: MemorySpeedResponseValue) => emit({ type: 'response', itemId: id, response })
+  const skip = () => emit({ type: 'skip', itemId: id })
   const oral = (transcription: string) => emit({ type: 'oral-record', itemId: id, transcription })
   const toggle = (index: number) => setSelected(current => current.includes(index) ? current.filter(value => value !== index) : [...current, index])
   const oralRequired = view.mode === 'auditory-examiner' || (view.kind === 'association' && view.choices === null)
@@ -304,13 +307,14 @@ function Response({ view, resolveAsset, busy, canRecordExaminer, remainingAtRend
   switch (view.kind) {
     case 'digit-sequence':
     case 'letter-number-sequence':
-    case 'visual-sequence': return <SequenceControls view={view} resolveAsset={resolveAsset} disabled={disabled} submit={submit} />
+    case 'visual-sequence': return <SequenceControls view={view} resolveAsset={resolveAsset} disabled={disabled} submit={submit} skip={skip} />
     case 'spatial-grid': return <fieldset className="memory-speed__controls" disabled={disabled}>
       <legend>{ruleGuide[view.rule]}</legend>
       <Grid columns={view.gridSize} label="选择位置">{Array.from({ length: view.gridSize ** 2 }, (_, index) =>
         <button className="memory-speed__cell" type="button" key={index} aria-pressed={selected.includes(index)}
           aria-label='选择位置' onClick={() => toggle(index)} />)}</Grid>
       <Confirm onSubmit={() => submit({ kind: 'spatial-grid', positions: selected })} />
+      <button type="button" onClick={skip}>跳过</button>
     </fieldset>
     case 'coding': {
       const reversed = view.mode === 'symbol-to-digit'
@@ -337,7 +341,7 @@ function Response({ view, resolveAsset, busy, canRecordExaminer, remainingAtRend
       <div className="memory-speed__options">
         <button type="button" onClick={() => submit({ kind: 'search', present: true })}>有</button>
         <button type="button" onClick={() => submit({ kind: 'search', present: false })}>没有</button>
-        <button type="button" onClick={() => emit({ type: 'skip', itemId: id })}>跳过</button>
+        <button type="button" onClick={skip}>跳过</button>
       </div>
     </fieldset>
     case 'cancellation': return <fieldset className="memory-speed__controls" disabled={disabled}>
@@ -359,6 +363,7 @@ function Response({ view, resolveAsset, busy, canRecordExaminer, remainingAtRend
         aria-label={'候选 ' + (index + 1)} onClick={() => submit({ kind: 'association', responseId: choice.responseId })}>
         <Stimulus id={choice.assetId} resolve={resolveAsset} />
       </button>)}</div>
+      <button type="button" onClick={skip}>跳过</button>
     </fieldset>
   }
 }

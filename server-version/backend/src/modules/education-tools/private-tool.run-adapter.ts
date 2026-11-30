@@ -1,3 +1,5 @@
+import { cognitiveAbilityTeacherConsentPolicy } from '../cognitive-ability/contract/teacher-consent'
+import { readCognitiveAbilityTeacherSelfConsentVersions } from '../cognitive-ability/runtime/entry-admission-consent'
 import {privateFormDraftResourcePolicy} from './private-tool.form-draft-policy'
 import {Prisma} from '@prisma/client'
 import {prisma} from '../../config/database'
@@ -36,13 +38,16 @@ export async function addPrivateCompositionRunTrack(input:PrivateRunAttachmentCo
   const groupReporting=version.groupReporting==null?null:schoolPrivateGroupSelectionSchema.parse(version.groupReporting)
   if(groupReporting&&(variant.variantKey!==(product==='SCHOOL'?'STUDENT:SELF':'TEACHER:SELF')))privateToolFail('SCHOOL_PRIVATE_GROUP_SELECTION_INVALID')
   assertPrivateAdministrationSelection(variant.responseMode,selected)
+  const abilityOptIn = !groupReporting && product === 'TEACHER' && variant.variantKey === 'TEACHER:SELF'
+    && (await readCognitiveAbilityTeacherSelfConsentVersions(tx, [selected.privateComposition.versionId])).has(selected.privateComposition.versionId)
+  const selfVisibility = abilityOptIn ? cognitiveAbilityTeacherConsentPolicy : 'EDUCATION_PRIVATE_COMPOSITION_V1'
   return addAssessmentRunTrackDraft({...input,tx,expectedVersion:selected.expectedVersion,expectedRunId:input.runId,
    educationWorkflow:{product,id:input.parent.id},privateComposition:selected.privateComposition,
    resource:{family:'BUNDLE',key:`education-composition:${product}:${selected.privateComposition.versionId}:${variant.variantKey}:1.0.0`,version:'1.0.0'},
    subjectSelector:selected.subjectSelector,respondentSelector:selected.respondentSelector,
    requestedPolicy:{subjectRoles:[variant.subjectRole],respondentRoles:[variant.respondentRole],
     relationshipKinds:variant.relationshipKinds.filter(kind=>kind!=='COURSE_TEACHER_STUDENT'),perspectives:[variant.perspective],
-    analysisMode:groupReporting?'COHORT_AGGREGATE':'INDIVIDUAL_ONLY',visibilityPolicyKey:groupReporting?SELF_GROUP_POLICY_KEY:variant.responseMode==='SELF'?'EDUCATION_PRIVATE_COMPOSITION_V1':'observer_private_respondent_v1',
+    analysisMode:groupReporting?'COHORT_AGGREGATE':'INDIVIDUAL_ONLY',visibilityPolicyKey:groupReporting?SELF_GROUP_POLICY_KEY:variant.responseMode==='SELF'?selfVisibility:'observer_private_respondent_v1',
     minimumRespondents:groupReporting?groupReporting.minimumRespondents:null,...(selected.targetPolicy?{targetPolicy:selected.targetPolicy}:{})}})
  },{isolationLevel:Prisma.TransactionIsolationLevel.ReadCommitted})
 }

@@ -45,6 +45,7 @@ export function prepareCognitiveProjection(frozen:ResearchFrozenUnit){
   const definition=parseFrozenSurveyCognitive(structuredClone(frozen.compiledDefinition))
   const instrumentKey=frozen.instrumentKey,scoringDigest=frozen.scoringDigest
   const session=definition.sessionSnapshot
+  const legacyTrialExport=definition.schemaVersion!==2||!definition.controlledMatrixScope
   // parseFrozenSurveyCognitive already validates this runtime and its hash.
   if(!session.compiledRuntime||scoringDigest!==definition.measurementDigest)invalid('认知冻结计分定义不可核验')
   const columns:readonly SurveyMeasurementIdentity[]=Object.freeze(Object.values(session.compiledRuntime.metricDefinitions)
@@ -94,6 +95,7 @@ export function prepareCognitiveProjection(frozen:ResearchFrozenUnit){
   /** Iterate only the immutable child's raw trials; parent FINAL contains none. */
   function* trialRows(child:CognitiveExportChild,
     meta:CognitiveSourceMeta):Generator<CognitiveTrialObservation>{
+    if(!legacyTrialExport)return
     const result=child.result
     if(!child.raw||!child.randomSeed||child.raw.attemptEpoch!==child.reference.epoch
       ||child.raw.trials.length!==result.audit.trialCount)invalid('认知权威试次来源缺失或 epoch 不一致')
@@ -121,7 +123,7 @@ export function prepareCognitiveProjection(frozen:ResearchFrozenUnit){
         administrationProvenance:child.raw.administrationProvenance??result.administrationProvenance}
     }
   }
-  return Object.freeze({columns,scoresFromChild,trialRows})
+  return Object.freeze({columns,scoresFromChild,trialRows,legacyTrialExport})
 }
 export function cognitiveMeasurementColumns(frozen:ResearchFrozenUnit):SurveyMeasurementIdentity[]{
   return [...prepareCognitiveProjection(frozen).columns]

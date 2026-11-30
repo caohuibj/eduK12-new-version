@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "ecab_conceptabstraction",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic engineering fixture. Material is isolated for onboarding validation and grants no participant or publication access.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "materialSha256": "60eb88d9f209164623c3df016a3597bb4cac1ed10340d4102ad2db52df271244",
+          "formSha256": "e358ea1266b023c3266305d55a7bd77bbbc5c949d415e5664d527c4e01c0125c",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_REASONING_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "state": {
+                "formHash": "e358ea1266b023c3266305d55a7bd77bbbc5c949d415e5664d527c4e01c0125c",
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 2500,
+                "presentedAt": null,
+                "position": 2,
+                "practiceRound": 0,
+                "passed": 2,
+                "observations": [
+                  {
+                    "presentedAt": 0,
+                    "answeredAt": 1000,
+                    "observation": {
+                      "itemId": "fixture-t01-formal-1",
+                      "status": "ANSWER",
+                      "answer": "两种工具都可用来夹住物品。",
+                      "durationMs": 800,
+                      "repeated": false
+                    }
+                  },
+                  {
+                    "presentedAt": 1000,
+                    "answeredAt": 2000,
+                    "observation": {
+                      "itemId": "fixture-t01-formal-2",
+                      "status": "ANSWER",
+                      "answer": "两种工具都可用来夹住物品。",
+                      "durationMs": 800,
+                      "repeated": false
+                    }
+                  }
+                ],
+                "endReason": "COMPLETED"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": null,
+          "denominator": null,
+          "validItems": 0,
+          "pendingItems": 2,
+          "missingItems": 0,
+          "medianMs": null
+        },
+        "qualityFlags": {
+          "missing": false,
+          "pending": true
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "materialSha256": "60eb88d9f209164623c3df016a3597bb4cac1ed10340d4102ad2db52df271244",
+          "formSha256": "e358ea1266b023c3266305d55a7bd77bbbc5c949d415e5664d527c4e01c0125c",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": []
+      },
+      "expectedError": "PROTOCOL_DEVIATION"
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "materialSha256": "60eb88d9f209164623c3df016a3597bb4cac1ed10340d4102ad2db52df271244",
+          "formSha256": "e358ea1266b023c3266305d55a7bd77bbbc5c949d415e5664d527c4e01c0125c",
+          "plannedCount": 2,
+          "report": {
+            "reportVersion": "1.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic-cognitive-ability-onboarding-v1",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "COGNITIVE_ABILITY_REASONING_V1",
+              "bindingHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "state": {
+                "formHash": "e358ea1266b023c3266305d55a7bd77bbbc5c949d415e5664d527c4e01c0125c",
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 2500,
+                "presentedAt": null,
+                "position": 1,
+                "practiceRound": 0,
+                "passed": 2,
+                "observations": [
+                  {
+                    "presentedAt": 0,
+                    "answeredAt": 1000,
+                    "observation": {
+                      "itemId": "fixture-t01-formal-1",
+                      "status": "MISSING",
+                      "reason": "TECHNICAL_INTERRUPTION",
+                      "repeated": false
+                    }
+                  }
+                ],
+                "endReason": "WITHDRAWN"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "numerator": null,
+          "denominator": null,
+          "validItems": 0,
+          "pendingItems": 0,
+          "missingItems": 2,
+          "medianMs": null
+        },
+        "qualityFlags": {
+          "missing": true,
+          "pending": false
+        }
+      }
+    }
+  ]
+}

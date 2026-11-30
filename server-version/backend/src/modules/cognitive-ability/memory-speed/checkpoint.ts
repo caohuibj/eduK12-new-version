@@ -1,25 +1,20 @@
 import { z } from 'zod'
-import type { CompositeCheckpointDb } from '../../assessment-runtime/composite-checkpoint.service'
-import { canonicalHash } from '../../assessment-runtime/canonical'
-import { advanceControlledCheckpoint, type ControlledSlotBinding } from '../../student-development/controlled-checkpoint'
 import { StudentDevelopmentProtocolError } from '../../student-development/private-bank'
-import type { FrozenCognitiveAbilityBinding } from '../contract/freeze'
 import {
-  assertMemorySpeedEvidence, expectedSearchAnswer,
-  type MemorySpeedForm, type MemorySpeedMaterial, type VerifiedMemorySpeedEvidence,
+  expectedSearchAnswer, type MemorySpeedForm, type MemorySpeedMaterial,
 } from './materials'
 import {
   memorySpeedFormWindowId, memorySpeedObservationSchema, memorySpeedResponseSchema, memorySpeedTimingSchema,
   type ValidMemorySpeedObservation, type MemorySpeedResponse,
 } from './observations'
-import { assertMemorySpeedPreflight, memorySpeedHashSchema, memorySpeedIdSchema } from './protocol'
+import { memorySpeedHashSchema, memorySpeedIdSchema } from './protocol'
 import { projectMemorySpeedStep } from './administration'
 import { scoreMemorySpeed } from './index'
 
 const timestamp = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
 const index = z.number().int().min(0).max(500)
 const endReason = z.enum(['COMPLETED', 'WITHDRAWN', 'INSTRUCTION_NOT_MET', 'RESTART_REQUIRED'])
-const stateSchema = z.object({
+export const controlledMemorySpeedCheckpointStateSchema = z.object({
   phase: z.enum(['practice', 'formal', 'finished']),
   step: z.enum(['waiting', 'presenting', 'responding']),
   startsAt: timestamp,
@@ -38,13 +33,13 @@ const stateSchema = z.object({
   windows: z.array(memorySpeedTimingSchema.shape.windows.element).max(2),
   endReason: endReason.nullable(),
 }).strict()
-export type ControlledMemorySpeedState = z.infer<typeof stateSchema>
+export type ControlledMemorySpeedState = z.infer<typeof controlledMemorySpeedCheckpointStateSchema>
 
 export const controlledMemorySpeedTranscriptSchema = z.object({
   kind: z.literal('COGNITIVE_ABILITY_MEMORY_SPEED_V1'),
   bindingHash: memorySpeedHashSchema,
   formHash: memorySpeedHashSchema,
-  state: stateSchema,
+  state: controlledMemorySpeedCheckpointStateSchema,
 }).strict()
 export type ControlledMemorySpeedTranscript = z.infer<typeof controlledMemorySpeedTranscriptSchema>
 
@@ -298,48 +293,9 @@ export function advanceControlledMemorySpeedState(
       : state.step === 'presenting' ? { kind: 'present', index: state.presentationIndex } : { kind: 'respond' },
   } }) : null
   return { state, view: { step: projected, practiceFeedback, endReason: state.endReason,
+    stepKey: [state.phase, state.practiceRound, state.itemIndex, state.step, state.presentationIndex].join('/'),
     readyInMs: state.step === 'waiting' && state.phase !== 'finished' ? Math.max(0, state.readyAt - now) : null,
     remainingMs: liveDeadline === null ? null : Math.max(0, liveDeadline - now) } }
-}
-
-export function assertControlledMemorySpeedBinding(form: MemorySpeedForm, binding: FrozenCognitiveAbilityBinding) {
-  const orderedIds = binding.permutation.map(position => binding.itemIds[position])
-  if (binding.taskId !== form.protocol.taskId || binding.ageBand !== form.protocol.ageBand
-    || binding.bankVersion.key !== form.bankVersion || binding.formVersion.key !== form.formVersion
-    || binding.assignedConfigIdentity.engineVersion !== form.protocol.protocolVersion
-    || binding.assignedConfigIdentity.scoringVersion !== form.protocol.scoringVersion
-    || (form.protocol.runRequirements.supervised && binding.assessorMode !== 'EXAMINER')
-    || canonicalHash(orderedIds) !== canonicalHash(form.items.map(item => item.itemId))
-    || canonicalHash(binding.practiceItemIds) !== canonicalHash(form.practice.map(item => item.itemId))) throw mismatch()
-}
-
-export function advanceMemorySpeedCheckpoint(db: CompositeCheckpointDb, input: {
-  form: MemorySpeedForm
-  frozenBinding: FrozenCognitiveAbilityBinding
-  evidence: readonly VerifiedMemorySpeedEvidence[]
-  preflight: unknown
-  binding: ControlledSlotBinding
-  seed: string
-  action: ControlledMemorySpeedCommand
-  expectedRevision: number
-  now: Date
-}) {
-  const { form, frozenBinding } = input
-  const action = controlledMemorySpeedCommandSchema.parse(input.action)
-  assertControlledMemorySpeedBinding(form, frozenBinding)
-  return advanceControlledCheckpoint(db, {
-    ...input, action,
-    advance(stored, now) {
-      if (!stored) {
-        assertMemorySpeedEvidence(form, input.evidence)
-        assertMemorySpeedPreflight(form.protocol, input.preflight)
-      }
-      const transcript = stored ? controlledMemorySpeedTranscriptSchema.parse(stored) : undefined
-      if (transcript && (transcript.bindingHash !== frozenBinding.bindingHash || transcript.formHash !== form.formHash)) throw mismatch()
-      return advanceControlledMemorySpeedState(form, transcript?.state, action, now)
-    },
-    serialize: state => ({ kind: 'COGNITIVE_ABILITY_MEMORY_SPEED_V1', bindingHash: frozenBinding.bindingHash, formHash: form.formHash, state }),
-  })
 }
 
 export function scoreControlledMemorySpeedTranscript(form: MemorySpeedForm, raw: unknown) {

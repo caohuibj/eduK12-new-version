@@ -14,6 +14,7 @@ import { ReportingError } from '../reporting/types'
 import { readCampusStudentStatus } from './admission.service'
 import { requireRecentSchoolMfa } from './mfa.middleware'
 import { listCampusProfessionalReports, readCampusProfessionalReport } from './professional-reports'
+import { readCampusCognitiveAbilityProfessionalReport, readCampusCognitiveAbilityParentReport } from '../cognitive-ability/report/school-report'
 import { readCampusStudentFeedback } from './student-feedback'
 import { listCampusGroupReportCatalog, listCampusGroupReportSources, listCampusGroupReportTools, listCampusGroupReportHistory, generateCampusGroupReport, readCampusGroupReport, requireCampusGroupManager } from './group-reports'
 import {taskArtifactBefore} from '../reporting/task-artifact'
@@ -225,6 +226,11 @@ router.get('/reports/professional/organizations/:organizationId/artifacts', guar
 router.get('/reports/professional/organizations/:organizationId/artifacts/:artifactId', guarded(req =>
   readCampusProfessionalReport(req.user!, id.parse(req.params.organizationId), id.parse(req.params.artifactId))))
 
+router.get('/reports/professional/organizations/:organizationId/executions/:executionId/cognitive-ability', guarded(req =>
+  readCampusCognitiveAbilityProfessionalReport(req.user!, {
+    organizationId: id.parse(req.params.organizationId), executionId: id.parse(req.params.executionId),
+  })))
+
 // Do not imply a parent educational template has been approved simply because
 // a parent link exists. The existing explicit publication/consent/grant chain
 // and independent CAMPUS_PARENT_REPORT_ENABLED gate remain mandatory.
@@ -253,6 +259,11 @@ router.get('/reports/parent/children/:childId/reports', guarded(req => {
 }))
 router.get('/reports/parent/children/:childId/reports/:artifactId', guarded(req =>
   parentPortalService.readReport(req.user!, id.parse(req.params.childId), id.parse(req.params.artifactId))))
+
+router.get('/reports/parent/children/:childId/reports/:artifactId/cognitive-ability', guarded(req =>
+  readCampusCognitiveAbilityParentReport(req.user!, {
+    childId: id.parse(req.params.childId), artifactId: id.parse(req.params.artifactId),
+  })))
 
 router.get('/reports/relationships/:relationshipId/options', guarded(req =>
   parentPortalService.studentReportOptions(req.user!, id.parse(req.params.relationshipId))))
