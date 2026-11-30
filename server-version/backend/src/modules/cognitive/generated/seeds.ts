@@ -111,13 +111,16 @@ import { seeds as task108 } from '../tasks/smelltasteid/seeds'
 import { seeds as task109 } from '../tasks/soundflash/seeds'
 import { seeds as task110 } from '../tasks/stu_challenge_choice/seeds'
 import { seeds as task111 } from '../tasks/stu_learning_judgment/seeds'
-import { seeds as task112 } from '../tasks/stu_motive_reengage/seeds'
-import { seeds as task113 } from '../tasks/stu_study_allocation/seeds'
-import { seeds as task114 } from '../tasks/symbolquantity/seeds'
-import { seeds as task115 } from '../tasks/timedarithmetic/seeds'
-import { seeds as task116 } from '../tasks/timeorientation/seeds'
-import { seeds as task117 } from '../tasks/tonedelaymatch/seeds'
-import { seeds as task118 } from '../tasks/voiceemotion/seeds'
+import { seeds as task112 } from '../tasks/stu_logic_hc/seeds'
+import { seeds as task113 } from '../tasks/stu_matrix_hc/seeds'
+import { seeds as task114 } from '../tasks/stu_motive_reengage/seeds'
+import { seeds as task115 } from '../tasks/stu_rotation_hc/seeds'
+import { seeds as task116 } from '../tasks/stu_study_allocation/seeds'
+import { seeds as task117 } from '../tasks/symbolquantity/seeds'
+import { seeds as task118 } from '../tasks/timedarithmetic/seeds'
+import { seeds as task119 } from '../tasks/timeorientation/seeds'
+import { seeds as task120 } from '../tasks/tonedelaymatch/seeds'
+import { seeds as task121 } from '../tasks/voiceemotion/seeds'
 export const cognitiveSeeds = [
   task0[0],
   task1[0],
@@ -352,18 +355,90 @@ export const cognitiveSeeds = [
   task112[3],
   task112[4],
   task112[5],
+  task112[6],
+  task112[7],
+  task112[8],
+  task112[9],
+  task112[10],
+  task112[11],
+  task112[12],
+  task112[13],
+  task112[14],
+  task112[15],
+  task112[16],
+  task112[17],
+  task112[18],
+  task112[19],
+  task112[20],
+  task112[21],
+  task112[22],
+  task112[23],
   task113[0],
   task113[1],
   task113[2],
   task113[3],
   task113[4],
   task113[5],
+  task113[6],
+  task113[7],
+  task113[8],
+  task113[9],
+  task113[10],
+  task113[11],
+  task113[12],
+  task113[13],
+  task113[14],
+  task113[15],
+  task113[16],
+  task113[17],
+  task113[18],
+  task113[19],
+  task113[20],
+  task113[21],
+  task113[22],
+  task113[23],
   task114[0],
+  task114[1],
+  task114[2],
+  task114[3],
+  task114[4],
+  task114[5],
   task115[0],
   task115[1],
   task115[2],
+  task115[3],
+  task115[4],
+  task115[5],
+  task115[6],
+  task115[7],
+  task115[8],
+  task115[9],
+  task115[10],
+  task115[11],
+  task115[12],
+  task115[13],
+  task115[14],
+  task115[15],
+  task115[16],
+  task115[17],
+  task115[18],
+  task115[19],
+  task115[20],
+  task115[21],
+  task115[22],
+  task115[23],
   task116[0],
+  task116[1],
+  task116[2],
+  task116[3],
+  task116[4],
+  task116[5],
   task117[0],
-  task19[2],
   task118[0],
+  task118[1],
+  task118[2],
+  task119[0],
+  task120[0],
+  task19[2],
+  task121[0],
 ]

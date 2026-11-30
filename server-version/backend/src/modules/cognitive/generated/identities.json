@@ -688,7 +688,22 @@
       "scoringVersion": "1.0.0"
     },
     {
+      "testType": "stu_logic_hc",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "stu_matrix_hc",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
       "testType": "stu_motive_reengage",
+      "engineVersion": "1.0.0",
+      "scoringVersion": "1.0.0"
+    },
+    {
+      "testType": "stu_rotation_hc",
       "engineVersion": "1.0.0",
       "scoringVersion": "1.0.0"
     },
@@ -1266,7 +1281,19 @@
       "engineVersion": "1.0.0"
     },
     {
+      "testType": "stu_logic_hc",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "stu_matrix_hc",
+      "engineVersion": "1.0.0"
+    },
+    {
       "testType": "stu_motive_reengage",
+      "engineVersion": "1.0.0"
+    },
+    {
+      "testType": "stu_rotation_hc",
       "engineVersion": "1.0.0"
     },
     {

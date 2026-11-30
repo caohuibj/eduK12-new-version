@@ -1,3 +1,6 @@
+import { frozenReasoningVisits } from './reasoning/schedule'
+import { PRIVATE_STUDENT_BANK_SHA256 } from './private-bank'
+import { reasoningConfigSchema, reasoningConfigVersion, reasoningReportVersion, reasoningTaskFromIdentity } from './reasoning/identity'
 import { createHash } from 'node:crypto'
 import { canonicalHash, retainImmutableCanonicalValue } from '../assessment-runtime/canonical'
 import { buildCompositePublicationPlan, type CompositePublicationSlotV1 } from '../assessment-runtime/composite-publication-plan'
@@ -32,15 +35,25 @@ const digest = /^[a-f0-9]{64}$/
 const exactIdentity = (expected: ContentIdentity | ReportIdentity, actual: ContentIdentity | ReportIdentity) =>
   digest.test(expected.digest) && canonicalHash(expected) === canonicalHash(actual)
 
-function slotMatches(identity: ContentIdentity, declaration: StudentDevelopmentSlot, slot: CompositePublicationSlotV1) {
+function slotMatches(identity: ContentIdentity, declaration: StudentDevelopmentSlot, slot: CompositePublicationSlotV1, band: string, form: 'fixed' | 'A' | 'B') {
   switch (identity.family) {
-    case 'COGNITIVE':
-      return slot.unitType === identity.family && slot.testType === identity.testType
-        && slot.sessionSnapshot.testType === identity.testType
-        && slot.sessionSnapshot.engineVersion === identity.engineVersion
-        && slot.sessionSnapshot.scoringVersion === identity.scoringVersion
-        && slot.sessionSnapshot.configVersion === identity.configVersion
-        && slot.profile === declaration.mode && slot.profile === identity.profile
+    case 'COGNITIVE': {
+      if (slot.unitType !== identity.family || slot.testType !== identity.testType
+        || slot.sessionSnapshot.testType !== identity.testType
+        || slot.sessionSnapshot.engineVersion !== identity.engineVersion
+        || slot.sessionSnapshot.scoringVersion !== identity.scoringVersion
+        || slot.sessionSnapshot.configVersion !== identity.configVersion
+        || slot.profile !== declaration.mode || slot.profile !== identity.profile) return false
+      const reasoningTask = reasoningTaskFromIdentity(identity.testType, identity.engineVersion, identity.scoringVersion)
+      const frozenReasoningExpected = ['G01', 'G02', 'G03'].includes(declaration.logicalTool)
+      if (!reasoningTask && !frozenReasoningExpected) return true
+      const config = reasoningConfigSchema.safeParse(slot.sessionSnapshot.config)
+      if (!config.success || reasoningTask !== declaration.logicalTool
+        || config.data.band !== band || config.data.form !== form || config.data.materialDigest !== PRIVATE_STUDENT_BANK_SHA256
+        || identity.reportVersion !== reasoningReportVersion || identity.configVersion !== reasoningConfigVersion(config.data)) return false
+      return declaration.phase === 'screen' ? ['G_A', 'FULL_FIRST'].includes(config.data.phase)
+        : declaration.phase === 'deep' && ['G_B', 'FULL_SECOND'].includes(config.data.phase)
+    }
     case 'SCALE':
     case 'SITUATIONAL':
       return slot.unitType === identity.family && slot.instrumentKey === identity.toolKey
@@ -81,6 +94,7 @@ export async function compileStudentDevelopmentDraft(input: {
     blockers: ['PILOT_ONLY', ...(!report ? ['UNBOUND_REPORT'] : []), ...missing.map(tool => `UNBOUND_SLOT:${tool}`)],
   }
 
+  const visits = frozenReasoningVisits(plan.planKey, slots)
   const resolvedReport = await input.sources.resolveReport(report, input.selection)
   if (!resolvedReport || !exactIdentity(report, resolvedReport)) throw new StudentDevelopmentError('REFERENCE_MISMATCH')
   const bindings = []
@@ -92,7 +106,7 @@ export async function compileStudentDevelopmentDraft(input: {
     const form = slot.form === 'fixed' ? 'fixed' : input.form
     const source = await input.sources.resolveSlot(binding, input.selection, form)
     if (!source || source.entry !== plan.defaultEntry || !exactIdentity(binding.identity, source.identity)
-      || !digest.test(source.slot.definitionHash) || !slotMatches(binding.identity, slot, source.slot)) {
+      || !digest.test(source.slot.definitionHash) || !slotMatches(binding.identity, slot, source.slot, input.selection.band, form)) {
       throw new StudentDevelopmentError('REFERENCE_MISMATCH')
     }
     compositeSlots.push({ ...source.slot, slotKey: slot.slotKey, position: slot.position,
@@ -102,6 +116,9 @@ export async function compileStudentDevelopmentDraft(input: {
   }
   const publication = buildCompositePublicationPlan({
     compositeId: input.compositeId, title: plan.title, slots: structuredClone(compositeSlots),
+    ...(visits ? { instruction: plan.planKey === 'G_A'
+      ? '安排两次作答。第一次完成背景、图形矩阵和条件推理后，保存退出。第二次完成空间旋转、兴趣和机会问项。每次安排在 30 分钟内。'
+      : '安排三次作答，每次完成一项推理测验。完成一项后保存退出，由学校安排下一次。' } : {}),
   })
   const unsigned = {
     schemaVersion: 1,
@@ -110,6 +127,7 @@ export async function compileStudentDevelopmentDraft(input: {
     purpose: plan.purpose,
     report,
     bindings,
+    ...(visits ? { visits } : {}),
     publicationHash: publication.publicationHash,
     slotSetHash: publication.slotSetHash,
   }

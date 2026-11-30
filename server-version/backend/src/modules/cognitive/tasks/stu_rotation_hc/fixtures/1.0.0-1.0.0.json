@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "identity": {
+    "testType": "stu_rotation_hc",
+    "engineVersion": "1.0.0",
+    "scoringVersion": "1.0.0"
+  },
+  "provenance": "Synthetic before formal observation. Original private material is separately verified without being committed.",
+  "cases": [
+    {
+      "name": "golden",
+      "input": {
+        "config": {
+          "band": "G46",
+          "form": "A",
+          "phase": "G_A",
+          "materialDigest": "c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "STUDENT_DEVELOPMENT_REASONING_V1",
+              "task": "G03",
+              "caseBinding": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "prior": null,
+              "state": {
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 0,
+                "planHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "visibleAt": null,
+                "formalStartedAt": null,
+                "pausedAt": null,
+                "pausedMs": 0,
+                "endReason": "STOPPED",
+                "practiceRound": 1,
+                "practiceCount": 0,
+                "practiceCorrect": 0,
+                "practiceFeedback": null,
+                "observations": []
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "totalCorrect": 0,
+          "totalValid": 0,
+          "totalPresented": 0,
+          "totalPlanned": 12,
+          "totalAccuracy": null,
+          "level1Correct": 0,
+          "level1Valid": 0,
+          "level1Presented": 0,
+          "level1Planned": 4,
+          "level1Accuracy": null,
+          "level2Correct": 0,
+          "level2Valid": 0,
+          "level2Presented": 0,
+          "level2Planned": 4,
+          "level2Accuracy": null,
+          "level3Correct": 0,
+          "level3Valid": 0,
+          "level3Presented": 0,
+          "level3Planned": 4,
+          "level3Accuracy": null
+        },
+        "qualityFlags": {
+          "noObservation": false,
+          "limited": true,
+          "ceiling": false
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "input": {
+        "config": {
+          "band": "G46",
+          "form": "A",
+          "phase": "G_A",
+          "materialDigest": "c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic",
+        "trials": []
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "totalCorrect": null,
+          "totalValid": null,
+          "totalPresented": null,
+          "totalPlanned": null,
+          "totalAccuracy": null,
+          "level1Correct": null,
+          "level1Valid": null,
+          "level1Presented": null,
+          "level1Planned": null,
+          "level1Accuracy": null,
+          "level2Correct": null,
+          "level2Valid": null,
+          "level2Presented": null,
+          "level2Planned": null,
+          "level2Accuracy": null,
+          "level3Correct": null,
+          "level3Valid": null,
+          "level3Presented": null,
+          "level3Planned": null,
+          "level3Accuracy": null
+        },
+        "qualityFlags": {
+          "noObservation": true,
+          "limited": true,
+          "ceiling": false
+        }
+      }
+    },
+    {
+      "name": "insufficient",
+      "input": {
+        "config": {
+          "band": "G46",
+          "form": "A",
+          "phase": "G_A",
+          "materialDigest": "c490479448c685baef4ab055f8ac0e30891ab1d3c25bf6e4fb6791ce26ce8889",
+          "report": {
+            "reportVersion": "3.0.0",
+            "referenceMode": "none"
+          }
+        },
+        "randomSeed": "synthetic",
+        "trials": [
+          {
+            "trialIndex": 0,
+            "payload": {
+              "kind": "STUDENT_DEVELOPMENT_REASONING_V1",
+              "task": "G03",
+              "caseBinding": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "prior": null,
+              "state": {
+                "phase": "finished",
+                "startsAt": 0,
+                "lastAt": 0,
+                "planHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "visibleAt": null,
+                "formalStartedAt": null,
+                "pausedAt": null,
+                "pausedMs": 0,
+                "endReason": "PRACTICE_NOT_UNDERSTOOD",
+                "practiceRound": 2,
+                "practiceCount": 4,
+                "practiceCorrect": 0,
+                "practiceFeedback": null,
+                "observations": []
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "score": 0,
+        "showProductIndex": false,
+        "metrics": {
+          "totalCorrect": 0,
+          "totalValid": 0,
+          "totalPresented": 0,
+          "totalPlanned": 12,
+          "totalAccuracy": null,
+          "level1Correct": 0,
+          "level1Valid": 0,
+          "level1Presented": 0,
+          "level1Planned": 4,
+          "level1Accuracy": null,
+          "level2Correct": 0,
+          "level2Valid": 0,
+          "level2Presented": 0,
+          "level2Planned": 4,
+          "level2Accuracy": null,
+          "level3Correct": 0,
+          "level3Valid": 0,
+          "level3Presented": 0,
+          "level3Planned": 4,
+          "level3Accuracy": null
+        },
+        "qualityFlags": {
+          "noObservation": false,
+          "limited": true,
+          "ceiling": false
+        }
+      }
+    }
+  ]
+}
