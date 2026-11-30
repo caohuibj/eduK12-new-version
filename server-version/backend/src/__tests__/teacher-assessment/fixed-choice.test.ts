@@ -20,7 +20,8 @@ const module: FixedChoiceModule = { scenario: 'A', moduleId: 'A-REASONING', cont
   scoringVersion: '1.0.0', reportVersion: '1.0.0', title: 'Synthetic', items: [{ ...item, moduleId: 'A-REASONING' }] }
 const entry = { sceneKey: 'A-REASONING-ENTRY', channelKey: 'instruction_confirm', responseValue: 'ACKNOWLEDGED' }
 const answer = { sceneKey: item.itemId, channelKey: 'answer', responseValue: 'a' }
-const native = (responses: typeof entry[]) => factsFromNativeChoices(module, { schemaVersion: 1, attemptEpoch: 1, responses })
+const native = (responses: typeof entry[]) => factsFromNativeChoices(module, { schemaVersion: 1, attemptEpoch: 1, responses,
+  researchCapture: { captureVersion: 'situational-capture-v1', definitionHash: '0'.repeat(64), assignmentIdentity: '0'.repeat(64), events: [] } })
 
 describe('teacher fixed choices', () => {
   it('rejects inconsistent server keys and never projects author fields', () => {
@@ -36,6 +37,7 @@ describe('teacher fixed choices', () => {
   it('counts an actual acknowledgement separately and rejects a missing or declined one', () => {
     expect(native([entry]).groups[0]).toMatchObject({ assignedCount: 1, validCount: 0, earned: null })
     expect(native([entry, answer]).groups[0]).toMatchObject({ assignedCount: 1, earned: 1 })
+    expect(() => factsFromNativeChoices(module, { schemaVersion: 1, attemptEpoch: 1, responses: [entry] })).toThrow('MISSING_EXPOSURE_EVIDENCE')
     expect(() => native([answer])).toThrow('CONFIRMATION_REQUIRED')
     expect(() => native([{ ...entry, responseValue: 'DECLINED' }])).toThrow('INVALID_INSTRUCTION')
     expect(() => native([entry, answer, answer])).toThrow('INVALID_NATIVE_CHANNEL')

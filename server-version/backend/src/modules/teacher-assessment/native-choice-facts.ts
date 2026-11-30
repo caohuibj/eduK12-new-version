@@ -45,6 +45,7 @@ export function factsFromNativeChoices(module: FixedChoiceModule, raw: Situation
       if (optionId) return module.scenario === 'A'
         ? { itemId, status: 'SKIPPED', reason: 'UNCERTAIN' }
         : { itemId, status: 'DONT_KNOW' }
+      if (!raw.researchCapture) throw new Error('MISSING_EXPOSURE_EVIDENCE: ' + itemId)
       if (exposed.has(itemId) && !missing.has(itemId)) throw new Error('MISSING_ANSWER_REASON: ' + itemId)
       return { itemId, status: missing.get(itemId) ?? 'NOT_REACHED' }
     }
