@@ -76,7 +76,7 @@ suite('declared Bundle releases in an isolated PostgreSQL transaction', () => {
       action: 'GIT_BUNDLE_RELEASE_SYNCED', metadata: { path: ['releaseId'], equals: first.id },
     } })
     expect(receipts).toMatchObject([{ metadata: {
-      toolKey: key, releaseKey: '1.0.0', state: 'ONLINE', effectiveState: 'ONLINE', allowedEntries: ['SURVEY'],
+      toolKey: key, releaseKey: '1.0.0', state: 'ONLINE', effectiveState: 'ONLINE', allowedEntries: ['SCHOOL','SURVEY','TEACHER','TRAINING'],
     } }])
 
     const changedReview = declaration(original, 'ONLINE')
