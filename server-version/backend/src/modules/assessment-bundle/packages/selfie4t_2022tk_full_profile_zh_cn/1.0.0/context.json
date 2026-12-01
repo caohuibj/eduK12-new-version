@@ -4,9 +4,9 @@
   "contextDefinitionVersion": "1.0.0",
   "fields": [
     {
-      "contextKey": "subject_age_years",
-      "label": "你的周岁年龄",
-      "valueType": "number",
+      "contextKey": "birth_year_month",
+      "label": "出生年月",
+      "valueType": "string",
       "required": true
     },
     {

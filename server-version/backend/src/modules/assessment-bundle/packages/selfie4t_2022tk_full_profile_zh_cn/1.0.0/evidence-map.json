@@ -1,11 +1,11 @@
 [
   {
-    "evidenceKey": "subject_age_years",
+    "evidenceKey": "birth_year_month",
     "slotKey": "context",
-    "selector": "subject_age_years",
-    "valueType": "number",
+    "selector": "birth_year_month",
+    "valueType": "string",
     "unit": "context",
-    "construct": "context.subject_age_years",
+    "construct": "context.birth_year_month",
     "role": "CONTEXT",
     "direction": "neutral",
     "qualityPolicy": "interpretable_only"

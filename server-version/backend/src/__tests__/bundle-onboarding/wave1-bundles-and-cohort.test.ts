@@ -4,9 +4,26 @@ import { checkBundleGitRelease } from '../../modules/bundle-product/git-release'
 import { loadPackage } from '../../modules/assessment-bundle/onboarding/loader'
 import { dependencyBlockers } from '../../modules/assessment-bundle/onboarding/dependencies'
 import { verifyPackageFixtures } from '../../modules/assessment-bundle/onboarding/fixtures'
+import { packageEntry } from '../../modules/assessment-bundle/onboarding/catalog'
 import { summarizeBundleThemeCohort } from '../../modules/assessment-bundle/cohort-theme-summary'
+import { freezeBundleProductionDefinition } from '../../modules/bundle-product/definition-provider'
+import { prepareSurveyNativeAdmissions } from '../../modules/bundle-product/survey-native-admission'
+import type { FrozenGovernedPackage } from '../../modules/survey/publication.service'
 
 const PACKAGES_ROOT = path.resolve(__dirname, '../../modules/assessment-bundle/packages')
+const frozenAt = new Date('2026-12-01T00:00:00.000Z')
+
+function prepareAgeBoundStart(bundleKey: string, background: Record<string, unknown>) {
+  const pack = loadPackage(path.join(PACKAGES_ROOT, bundleKey, '1.0.0'))
+  const definition = freezeBundleProductionDefinition(packageEntry(pack), { frozenAt: frozenAt.toISOString(), sourceReference: 'test' })
+  const slots = pack.manifest.definition.slots.map(slot => ({ slotKey: slot.slotKey, kind: slot.unitType,
+    instrumentKey: slot.unitType === 'FORM' ? 'background' : slot.instrumentKey }))
+  const context = definition.contextDefinition!.fields.map(field => ({ contextKey: field.contextKey,
+    slotKey: 'context', itemKey: field.contextKey }))
+  const source = { importId: 'test-import', slots, nativeBundle: { definition,
+    source: { definitionHash: definition.contentHash, context } } } as FrozenGovernedPackage
+  return prepareSurveyNativeAdmissions([source], {background}, frozenAt, slots[1].instrumentKey)
+}
 
 describe('Wave-1 flagship popular-science DECL_v3 bundles', () => {
   it('validates learning_motivation_math_support@0.2.0 with Wave-1 1.1.0 scales and three entries', () => {
@@ -65,6 +82,16 @@ describe('Wave-1 flagship popular-science DECL_v3 bundles', () => {
       effectiveState: 'ONLINE',
       allowedEntries: ['SCHOOL', 'TEACHER', 'SURVEY'],
     })
+  })
+
+  it('checks the frozen birth month and required grade or teacher role before starting age-bounded tools', () => {
+    const habits = 'learning_habits_resilience_zh_cn', selfie = 'selfie4t_2022tk_full_profile_zh_cn'
+    expect(prepareAgeBoundStart(habits, { birth_year_month: '2012-10', grade_level: 8 })[0].demographic?.values.ageMonthsAtFreeze).toBe(170)
+    expect(() => prepareAgeBoundStart(habits, { birth_year_month: '2006-10', grade_level: 8 })).toThrow('SURVEY_NATIVE_AGE_OUTSIDE_POPULATION')
+    expect(() => prepareAgeBoundStart(habits, { birth_year_month: '2012-10', grade_level: 5 })).toThrow('SURVEY_NATIVE_ADMISSION_REQUIRED')
+    expect(prepareAgeBoundStart(selfie, { birth_year_month: '1998-08', teaches_k12: true, teaching_stage: '初中' })).toHaveLength(1)
+    expect(() => prepareAgeBoundStart(selfie, { birth_year_month: '2012-10', teaches_k12: true, teaching_stage: '初中' })).toThrow('SURVEY_NATIVE_AGE_OUTSIDE_POPULATION')
+    expect(() => prepareAgeBoundStart(selfie, { birth_year_month: '1998-08', teaches_k12: false, teaching_stage: '初中' })).toThrow('SURVEY_NATIVE_ADMISSION_REQUIRED')
   })
 })
 

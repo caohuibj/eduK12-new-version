@@ -1,19 +1,9 @@
 {
   "version": "1.0.0",
   "applicability": {
-    "op": "all",
-    "conditions": [
-      {
-        "op": "gte",
-        "evidenceKey": "subject_age_years",
-        "value": 18
-      },
-      {
-        "op": "eq",
-        "evidenceKey": "teaches_k12",
-        "value": true
-      }
-    ]
+    "op": "eq",
+    "evidenceKey": "teaches_k12",
+    "value": true
   },
   "items": [
     {

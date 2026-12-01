@@ -4,7 +4,7 @@
   "releases": [
     {
       "releaseKey": "1.0.0",
-      "contentHash": "0bf5e050f4563b628ae06df9c89f1bb0640e334aa3c1536c44ff9290dbd2e031",
+      "contentHash": "e3137c528f1b8c1f9506c07e644046b9f975a470312d1abee02d3eaa89610ab6",
       "state": "ONLINE",
       "allowedEntries": [
         "SCHOOL",
@@ -12,7 +12,7 @@
         "SURVEY"
       ],
       "review": {
-        "contentHash": "0bf5e050f4563b628ae06df9c89f1bb0640e334aa3c1536c44ff9290dbd2e031",
+        "contentHash": "e3137c528f1b8c1f9506c07e644046b9f975a470312d1abee02d3eaa89610ab6",
         "claims": [
           "independent_summary"
         ],

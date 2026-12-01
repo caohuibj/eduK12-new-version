@@ -38,7 +38,23 @@
         "standardCombinationHash": "42e42fb49a2d81456b3f8ddc4537c56cf3eb8cfb24ad782782d22c6e211e77d7",
         "valueSelectors": [
           "academic_self_concept"
-        ]
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        }
       },
       {
         "slotKey": "efficacy",
@@ -51,7 +67,23 @@
         "standardCombinationHash": "c48bf903d65cbaa99e5a3418ca94b80caf2c0d3efc8d55e778580307afa128dc",
         "valueSelectors": [
           "academic_self_efficacy"
-        ]
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        }
       },
       {
         "slotKey": "value_cost",
@@ -65,7 +97,23 @@
         "valueSelectors": [
           "value",
           "cost"
-        ]
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        }
       }
     ],
     "engine": {

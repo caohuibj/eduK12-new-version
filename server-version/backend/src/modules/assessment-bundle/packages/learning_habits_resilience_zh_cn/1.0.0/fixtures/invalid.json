@@ -4,9 +4,9 @@
       "state": "present",
       "value": 8
     },
-    "subject_age_years": {
+    "birth_year_month": {
       "state": "present",
-      "value": 14
+      "value": "2012-08"
     },
     "self_control": {
       "state": "present",

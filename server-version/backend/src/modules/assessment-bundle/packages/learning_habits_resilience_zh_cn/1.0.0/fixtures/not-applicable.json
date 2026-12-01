@@ -2,11 +2,11 @@
   "values": {
     "grade_level": {
       "state": "present",
-      "value": 8
+      "value": 6
     },
-    "subject_age_years": {
+    "birth_year_month": {
       "state": "present",
-      "value": 19
+      "value": "2012-08"
     },
     "self_control": {
       "state": "present",

@@ -4,7 +4,7 @@
   "releases": [
     {
       "releaseKey": "1.0.0",
-      "contentHash": "ca731342aa8153a08a770318d5a978c6c7ef15295bc1a6089847c2ef03f83a4d",
+      "contentHash": "e2cf8ad7d64d7cef41a1f93201b1e01cc7cbc9ecc3924f481f189164cbfd31ea",
       "state": "ONLINE",
       "allowedEntries": [
         "TRAINING",
@@ -12,7 +12,7 @@
         "SURVEY"
       ],
       "review": {
-        "contentHash": "ca731342aa8153a08a770318d5a978c6c7ef15295bc1a6089847c2ef03f83a4d",
+        "contentHash": "e2cf8ad7d64d7cef41a1f93201b1e01cc7cbc9ecc3924f481f189164cbfd31ea",
         "claims": [
           "cross_source_condition"
         ],

@@ -40,7 +40,27 @@
         "standardCombinationHash": "4dcc7aaf56c6abbf893a63e3c2b1eee1bfe8e824f14ec8bc7b1fe5642e64dafc",
         "valueSelectors": [
           "self_control"
-        ]
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
       },
       {
         "slotKey": "resilience",
@@ -53,7 +73,27 @@
         "standardCombinationHash": "4659fc12a3c871431a950caf712613a666615ee3f9a8c6ce1df182e3edfc64fc",
         "valueSelectors": [
           "resilience"
-        ]
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
       },
       {
         "slotKey": "mindset",
@@ -66,7 +106,27 @@
         "standardCombinationHash": "e670942795e05d54b3fff7e2d768dfea956223120f42a1b8ad9847947fab368e",
         "valueSelectors": [
           "general_fixed_mindset"
-        ]
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
       },
       {
         "slotKey": "wellbeing",
@@ -79,7 +139,27 @@
         "standardCombinationHash": "f4c5a2875822465d2d40ea760e82b90b854220d0627f4dea9c2b869d77bcc0e3",
         "valueSelectors": [
           "raw_total"
-        ]
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
       }
     ],
     "engine": {

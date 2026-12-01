@@ -1,8 +1,8 @@
 {
   "values": {
-    "subject_age_years": {
+    "birth_year_month": {
       "state": "present",
-      "value": 28
+      "value": "1998-08"
     },
     "teaches_k12": {
       "state": "present",

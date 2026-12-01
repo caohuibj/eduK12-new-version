@@ -13634,7 +13634,27 @@
             "standardCombinationHash": "4dcc7aaf56c6abbf893a63e3c2b1eee1bfe8e824f14ec8bc7b1fe5642e64dafc",
             "valueSelectors": [
               "self_control"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
           },
           {
             "slotKey": "resilience",
@@ -13647,7 +13667,27 @@
             "standardCombinationHash": "4659fc12a3c871431a950caf712613a666615ee3f9a8c6ce1df182e3edfc64fc",
             "valueSelectors": [
               "resilience"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
           },
           {
             "slotKey": "mindset",
@@ -13660,7 +13700,27 @@
             "standardCombinationHash": "e670942795e05d54b3fff7e2d768dfea956223120f42a1b8ad9847947fab368e",
             "valueSelectors": [
               "general_fixed_mindset"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
           },
           {
             "slotKey": "wellbeing",
@@ -13673,7 +13733,27 @@
             "standardCombinationHash": "f4c5a2875822465d2d40ea760e82b90b854220d0627f4dea9c2b869d77bcc0e3",
             "valueSelectors": [
               "raw_total"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
           }
         ],
         "engine": {
@@ -13724,12 +13804,12 @@
     },
     "evidence": [
       {
-        "evidenceKey": "subject_age_years",
+        "evidenceKey": "birth_year_month",
         "slotKey": "context",
-        "selector": "subject_age_years",
-        "valueType": "number",
+        "selector": "birth_year_month",
+        "valueType": "string",
         "unit": "context",
-        "construct": "context.subject_age_years",
+        "construct": "context.birth_year_month",
         "role": "CONTEXT",
         "direction": "neutral",
         "qualityPolicy": "interpretable_only"
@@ -13796,29 +13876,14 @@
         "op": "all",
         "conditions": [
           {
-            "op": "all",
-            "conditions": [
-              {
-                "op": "gte",
-                "evidenceKey": "grade_level",
-                "value": 7
-              },
-              {
-                "op": "lte",
-                "evidenceKey": "grade_level",
-                "value": 12
-              }
-            ]
-          },
-          {
             "op": "gte",
-            "evidenceKey": "subject_age_years",
-            "value": 12
+            "evidenceKey": "grade_level",
+            "value": 7
           },
           {
             "op": "lte",
-            "evidenceKey": "subject_age_years",
-            "value": 18
+            "evidenceKey": "grade_level",
+            "value": 12
           }
         ]
       },
@@ -14066,9 +14131,9 @@
             "state": "present",
             "value": 8
           },
-          "subject_age_years": {
+          "birth_year_month": {
             "state": "present",
-            "value": 14
+            "value": "2012-08"
           },
           "self_control": {
             "state": "present",
@@ -14104,9 +14169,9 @@
             "state": "present",
             "value": 8
           },
-          "subject_age_years": {
+          "birth_year_month": {
             "state": "present",
-            "value": 14
+            "value": "2012-08"
           },
           "self_control": {
             "state": "present",
@@ -14139,9 +14204,9 @@
             "state": "present",
             "value": 8
           },
-          "subject_age_years": {
+          "birth_year_month": {
             "state": "present",
-            "value": 14
+            "value": "2012-08"
           },
           "self_control": {
             "state": "present",
@@ -14172,11 +14237,11 @@
         "values": {
           "grade_level": {
             "state": "present",
-            "value": 8
+            "value": 6
           },
-          "subject_age_years": {
+          "birth_year_month": {
             "state": "present",
-            "value": 19
+            "value": "2012-08"
           },
           "self_control": {
             "state": "present",
@@ -14208,9 +14273,9 @@
       "contextDefinitionVersion": "1.0.0",
       "fields": [
         {
-          "contextKey": "subject_age_years",
-          "label": "你的周岁年龄",
-          "valueType": "number",
+          "contextKey": "birth_year_month",
+          "label": "出生年月",
+          "valueType": "string",
           "required": true
         },
         {
@@ -15869,7 +15934,23 @@
             "standardCombinationHash": "42e42fb49a2d81456b3f8ddc4537c56cf3eb8cfb24ad782782d22c6e211e77d7",
             "valueSelectors": [
               "academic_self_concept"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ]
+            }
           },
           {
             "slotKey": "efficacy",
@@ -15882,7 +15963,23 @@
             "standardCombinationHash": "c48bf903d65cbaa99e5a3418ca94b80caf2c0d3efc8d55e778580307afa128dc",
             "valueSelectors": [
               "academic_self_efficacy"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ]
+            }
           },
           {
             "slotKey": "value_cost",
@@ -15896,7 +15993,23 @@
             "valueSelectors": [
               "value",
               "cost"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ]
+            }
           }
         ],
         "engine": {
@@ -20767,7 +20880,22 @@
               "competence_1_7",
               "competence_1_8",
               "competence_1_9"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_ADULT_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "teaches_k12",
+                  "allowedValues": [
+                    true
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
           },
           {
             "slotKey": "digital_resources",
@@ -20784,7 +20912,22 @@
               "competence_2_3",
               "competence_2_4",
               "competence_2_5"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_ADULT_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "teaches_k12",
+                  "allowedValues": [
+                    true
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
           },
           {
             "slotKey": "teaching_learning",
@@ -20801,7 +20944,22 @@
               "competence_3_3",
               "competence_3_4",
               "competence_3_5"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_ADULT_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "teaches_k12",
+                  "allowedValues": [
+                    true
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
           },
           {
             "slotKey": "assessment",
@@ -20816,7 +20974,22 @@
               "competence_4_1",
               "competence_4_2",
               "competence_4_3"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_ADULT_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "teaches_k12",
+                  "allowedValues": [
+                    true
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
           },
           {
             "slotKey": "empowering_learners",
@@ -20832,7 +21005,22 @@
               "competence_5_2",
               "competence_5_3",
               "competence_5_4"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_ADULT_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "teaches_k12",
+                  "allowedValues": [
+                    true
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
           },
           {
             "slotKey": "learners_digital_competence",
@@ -20850,7 +21038,22 @@
               "competence_6_4",
               "competence_6_5",
               "competence_6_6"
-            ]
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_ADULT_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "teaches_k12",
+                  "allowedValues": [
+                    true
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
           }
         ],
         "engine": {
@@ -20903,12 +21106,12 @@
     },
     "evidence": [
       {
-        "evidenceKey": "subject_age_years",
+        "evidenceKey": "birth_year_month",
         "slotKey": "context",
-        "selector": "subject_age_years",
-        "valueType": "number",
+        "selector": "birth_year_month",
+        "valueType": "string",
         "unit": "context",
-        "construct": "context.subject_age_years",
+        "construct": "context.birth_year_month",
         "role": "CONTEXT",
         "direction": "neutral",
         "qualityPolicy": "interpretable_only"
@@ -21291,19 +21494,9 @@
     "rules": {
       "version": "1.0.0",
       "applicability": {
-        "op": "all",
-        "conditions": [
-          {
-            "op": "gte",
-            "evidenceKey": "subject_age_years",
-            "value": 18
-          },
-          {
-            "op": "eq",
-            "evidenceKey": "teaches_k12",
-            "value": true
-          }
-        ]
+        "op": "eq",
+        "evidenceKey": "teaches_k12",
+        "value": true
       },
       "items": [
         {
@@ -21968,9 +22161,9 @@
     "fixtures": {
       "valid": {
         "values": {
-          "subject_age_years": {
+          "birth_year_month": {
             "state": "present",
-            "value": 28
+            "value": "1998-08"
           },
           "teaches_k12": {
             "state": "present",
@@ -22117,9 +22310,9 @@
       },
       "missing": {
         "values": {
-          "subject_age_years": {
+          "birth_year_month": {
             "state": "present",
-            "value": 28
+            "value": "1998-08"
           },
           "teaches_k12": {
             "state": "present",
@@ -22264,9 +22457,9 @@
       },
       "invalid": {
         "values": {
-          "subject_age_years": {
+          "birth_year_month": {
             "state": "present",
-            "value": 28
+            "value": "1998-08"
           },
           "teaches_k12": {
             "state": "present",
@@ -22411,9 +22604,9 @@
       },
       "not-applicable": {
         "values": {
-          "subject_age_years": {
+          "birth_year_month": {
             "state": "present",
-            "value": 28
+            "value": "1998-08"
           },
           "teaches_k12": {
             "state": "present",
@@ -22565,9 +22758,9 @@
       "contextDefinitionVersion": "1.0.0",
       "fields": [
         {
-          "contextKey": "subject_age_years",
-          "label": "你的周岁年龄",
-          "valueType": "number",
+          "contextKey": "birth_year_month",
+          "label": "出生年月",
+          "valueType": "string",
           "required": true
         },
         {
