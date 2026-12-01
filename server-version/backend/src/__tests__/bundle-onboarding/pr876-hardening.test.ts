@@ -9,6 +9,9 @@ import { nativeProfilePackage, type SurveyNativeBundle } from '../../modules/bun
 import { canonicalHash } from '../../modules/assessment-runtime/canonical'
 import { createBundleProductService } from '../../modules/bundle-product/service'
 import * as packageRelease from '../../modules/bundle-product/package-release'
+import { checkOnlineGitScaleRelease } from '../../modules/bundle-product/git-release-dependencies'
+import * as contentRepository from '../../modules/measurement-content/repository'
+import * as toolEntryPolicy from '../../modules/assessment-governance/tool-entry-policy'
 import { runtimePackageFixture } from './runtime-packages.fixture'
 
 describe('PR 876 Bundle runtime hardening', () => {
@@ -128,6 +131,36 @@ describe('PR 876 Bundle runtime hardening', () => {
         reportAudiences: {},
       }
       expect(nativeProfilePackage(native).pack.schemaVersion).toBe(3)
+    }
+  })
+
+  it('allows Git-released Wave-1 scales with static DRAFT releaseStatus when ONLINE in survey_standard_releases', async () => {
+    const mockTx = {
+      $queryRaw: vi.fn().mockResolvedValue([{
+        id: '00000000-0000-4000-8000-000000000099',
+        combinationHash: 'b'.repeat(64),
+        releaseId: '00000000-0000-4000-8000-000000000100',
+        contentHash: 'c'.repeat(64),
+      }]),
+    } as any
+    const contentSpy = vi.spyOn(contentRepository, 'getContentRelease').mockResolvedValue({
+      layer: 'MEASUREMENT',
+      family: 'SCALE',
+      status: 'PUBLISHED',
+      contentHash: 'c'.repeat(64),
+      content: { instrumentVersion: '1.1.0' },
+    } as any)
+    const policySpy = vi.spyOn(toolEntryPolicy, 'readToolPolicy').mockResolvedValue({
+      decision: 'APPROVED',
+      paused: false,
+    } as any)
+    try {
+      const checked = await checkOnlineGitScaleRelease(mockTx, 'who5', '1.1.0', ['TRAINING', 'SCHOOL', 'TEACHER', 'SURVEY'])
+      expect(checked).toEqual({ online: true, missingEntries: [] })
+      expect(policySpy).toHaveBeenCalledTimes(4)
+    } finally {
+      contentSpy.mockRestore()
+      policySpy.mockRestore()
     }
   })
 })

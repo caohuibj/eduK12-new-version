@@ -39,6 +39,42 @@ async function hasGitCognitiveAdmission(tx: Prisma.TransactionClient, configId: 
   return Boolean(entries?.length)
 }
 
+export async function checkOnlineGitScaleRelease(
+  tx: Prisma.TransactionClient,
+  key: string,
+  version: string,
+  entries?: readonly StandardCombinationEntryProduct[],
+): Promise<{ online: boolean; missingEntries: StandardCombinationEntryProduct[] }> {
+  assertAssessmentOperationallyActive({ family: 'SCALE', key, version })
+  const source = getScaleInstrumentSource(key, version)
+  if (!source?.executable) {
+    return { online: false, missingEntries: [...(entries ?? [])] }
+  }
+  const contentHash = canonicalHash(scaleSourceAxisPayloads(source).content)
+  const rows = await tx.$queryRaw<Array<{ id: string; combinationHash: string; releaseId: string | null; contentHash: string | null }>>`
+    SELECT id, combination_hash AS "combinationHash", measurement_release->>'releaseId' AS "releaseId", measurement_release->>'contentHash' AS "contentHash"
+    FROM survey_standard_releases WHERE tool_key = ${key} AND state = 'ONLINE'
+      AND snapshot->>'instrumentVersion' = ${version}
+      AND snapshot #>> '{parts,CONTENT,hash}' = ${contentHash}
+    ORDER BY id FOR SHARE
+  `
+  let online = false
+  const pendingEntries = new Set(entries)
+  for (const row of rows) {
+    const release = row.releaseId && await getContentRelease(tx, row.releaseId, true)
+    if (release && release.layer === 'MEASUREMENT' && release.family === 'SCALE' &&
+      release.status === 'PUBLISHED' && release.contentHash === row.contentHash && release.content.instrumentVersion === version) {
+      online = true
+      for (const product of pendingEntries) {
+        const policy = await readToolPolicy(tx, { resourceKey: `standard-release:${row.id}`, fingerprint: row.combinationHash }, 'ADMISSION_READ', product)
+        if (policy.decision === 'APPROVED' && !policy.paused) pendingEntries.delete(product)
+      }
+      if (!pendingEntries.size) break
+    }
+  }
+  return { online, missingEntries: [...pendingEntries] }
+}
+
 /** Git publication requires actual released dependencies as well as the package
  * compiler's exact selectors. Form slots are immutable inline context in Bundle. */
 export async function assertGitBundleDependencies(tx: Prisma.TransactionClient, pack: DeclarativePackage, entries?: readonly StandardCombinationEntryProduct[]) {
@@ -48,35 +84,9 @@ export async function assertGitBundleDependencies(tx: Prisma.TransactionClient, 
   for (const slot of slots) {
     const { instrumentKey: key, instrumentVersion: version } = slot
     if (slot.unitType === 'SCALE') {
-      assertAssessmentOperationallyActive({ family: 'SCALE', key, version })
-      const source = getScaleInstrumentSource(key, version)
-      if (!source?.executable || source.executable.releaseStatus !== 'PUBLISHED') {
-        throw new Error('BUNDLE_GIT_SCALE_NOT_ONLINE:' + slot.slotKey)
-      }
-      const contentHash = canonicalHash(scaleSourceAxisPayloads(source).content)
-      const rows = await tx.$queryRaw<Array<{ id: string; combinationHash: string; releaseId: string | null; contentHash: string | null }>>`
-        SELECT id, combination_hash AS "combinationHash", measurement_release->>'releaseId' AS "releaseId", measurement_release->>'contentHash' AS "contentHash"
-        FROM survey_standard_releases WHERE tool_key = ${key} AND state = 'ONLINE'
-          AND snapshot->>'instrumentVersion' = ${version}
-          AND snapshot #>> '{parts,CONTENT,hash}' = ${contentHash}
-        ORDER BY id FOR SHARE
-      `
-      let online = false
-      const pendingEntries = new Set(entries)
-      for (const row of rows) {
-        const release = row.releaseId && await getContentRelease(tx, row.releaseId, true)
-        if (release && release.layer === 'MEASUREMENT' && release.family === 'SCALE' &&
-          release.status === 'PUBLISHED' && release.contentHash === row.contentHash && release.content.instrumentVersion === version) {
-          online = true
-          for (const product of pendingEntries) {
-            const policy = await readToolPolicy(tx, {resourceKey: `standard-release:${row.id}`, fingerprint: row.combinationHash}, 'ADMISSION_READ', product)
-            if (policy.decision === 'APPROVED' && !policy.paused) pendingEntries.delete(product)
-          }
-          if (!pendingEntries.size) break
-        }
-      }
-      if (!online) throw new Error('BUNDLE_GIT_SCALE_NOT_ONLINE:' + slot.slotKey)
-      if (pendingEntries.size) throw new Error('BUNDLE_GIT_SCALE_ENTRY_NOT_APPROVED:' + slot.slotKey + ':' + [...pendingEntries].join(','))
+      const checked = await checkOnlineGitScaleRelease(tx, key, version, entries)
+      if (!checked.online) throw new Error('BUNDLE_GIT_SCALE_NOT_ONLINE:' + slot.slotKey)
+      if (checked.missingEntries.length) throw new Error('BUNDLE_GIT_SCALE_ENTRY_NOT_APPROVED:' + slot.slotKey + ':' + checked.missingEntries.join(','))
     }
     if (slot.unitType === 'COGNITIVE') {
       const dependency = pack.manifest.cognitiveDependencies.find(value => value.slotKey === slot.slotKey)

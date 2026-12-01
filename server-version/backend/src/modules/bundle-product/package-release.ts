@@ -101,7 +101,16 @@ async function assertPublishedDependencies(db: Prisma.TransactionClient, p: Retu
         const cfg=await db.cognitiveTestConfig.findUnique({where:{testType_configVersion:{testType:slot.instrumentKey,configVersion:dep.configVersion}}})
         if(!cfg||cfg.status!=='PUBLISHED'||cfg.engineVersion!==dep.engineVersion||cfg.scoringVersion!==dep.scoringVersion)throw new Error('BUNDLE_COGNITIVE_DEPENDENCY_UNAVAILABLE')
       }
-      if(slot.unitType==='SCALE'){const {getExecutableScalePackage}=await import('../scale/onboarding/executable-registry');if(getExecutableScalePackage(slot.instrumentKey,slot.instrumentVersion)?.releaseStatus!=='PUBLISHED')throw new Error('BUNDLE_SCALE_DEPENDENCY_UNAVAILABLE')}
+      if(slot.unitType==='SCALE'){
+        const {getExecutableScalePackage}=await import('../scale/onboarding/executable-registry')
+        const pkg=getExecutableScalePackage(slot.instrumentKey,slot.instrumentVersion)
+        if(!pkg)throw new Error('BUNDLE_SCALE_DEPENDENCY_UNAVAILABLE')
+        if(pkg.releaseStatus!=='PUBLISHED'){
+          const {checkOnlineGitScaleRelease}=await import('./git-release-dependencies')
+          const checked=await checkOnlineGitScaleRelease(db,slot.instrumentKey,slot.instrumentVersion).catch(()=>({online:false,missingEntries:[]}))
+          if(!checked.online)throw new Error('BUNDLE_SCALE_DEPENDENCY_UNAVAILABLE')
+        }
+      }
       if(slot.unitType==='SITUATIONAL'){const {selectPublishedSituationPackage,listSituationPackages}=await import('../situational/situation-package.registry');if(!selectPublishedSituationPackage(listSituationPackages(),slot.instrumentKey,slot.instrumentVersion))throw new Error('BUNDLE_SJT_DEPENDENCY_UNAVAILABLE')}
     }
 }
