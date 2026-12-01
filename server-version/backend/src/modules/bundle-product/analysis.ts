@@ -5,7 +5,6 @@ import { projectDerivedBundleView, type DerivedBundleView } from '../assessment-
 import { projectProfileView,isAdultSelfBundleReport } from '../assessment-bundle/profile/report'
 import type { ProfileResult } from '../assessment-bundle/profile/match'
 import type { DisclosureCapabilitiesV1 } from '../scale/policy/types'
-import { loadFrozenScaleRuntimeSnapshot } from '../assessment-runtime/runtime-snapshot'
 import { preloadReportScaleRuntimes } from '../composite/composite-report-read-batch'
 import { BoundedArtifactCache } from '../assessment-runtime/bounded-artifact-cache'
 import { scaleProjectionPolicyFromCompiled, denyAllScaleProjectionPolicy } from '../scale/projection/policy-resolver'
@@ -205,9 +204,7 @@ export async function readReport(attemptId: string, audience: BundleReportAudien
       const admission = admissionsByItem.get(binding.itemId)
       // The policy frozen at actual admission takes precedence over creation-time compatibility.
       try {
-        const runtime = admission && (runtimeFor(admission) ?? (admission.runtimeSnapshotEncrypted
-          ? await loadFrozenScaleRuntimeSnapshot(admission.runtimeSnapshotEncrypted, db)
-          : undefined))
+        const runtime = admission && runtimeFor(admission)
         if (!runtime) { allScaleRuntimesLoaded = false; policy = denyAllScaleProjectionPolicy() }
         else {
           if (runtime.schemaVersion === 2) policy = scaleProjectionPolicyFromCompiled(runtime.compiledPolicy)
