@@ -240,7 +240,9 @@ export async function myHuiteacherFieldAssignments(userId:string){
         event."title",event."kind",event."status" AS "eventStatus",grant_row."role",
         (grant_row.role='PEER' AND grant_row.status='ACCEPTED' AND event.status='OPEN'
          AND EXISTS(SELECT 1 FROM huiteacher_field_event_forms binding
+          JOIN huiteacher_evaluation_targets target ON target.id=event.target_id AND target.organization_id=event.organization_id
           WHERE binding.organization_id=event.organization_id AND binding.event_id=event.id
+           AND target.kind='PERSON' AND target.status='ACTIVE' AND target.subject_user_id<>grant_row.observer_user_id
            AND binding.assessment_ref->>'observerRole'='PEER')
          AND huiteacher_has_current_peer_teacher(event.organization_id,grant_row.observer_user_id)) AS "peerQuestionnaire",
         grant_row."expires_at" AS "expiresAt",

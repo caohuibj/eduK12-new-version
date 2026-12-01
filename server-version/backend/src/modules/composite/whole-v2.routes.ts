@@ -493,13 +493,14 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
       const { educationRun, verifyAuthorityInTx, participantCognitiveAbilityMetrics } = ctx
       if (!educationRun || !verifyAuthorityInTx || !participantCognitiveAbilityMetrics)
         return instrumentError(res, 'REPORT_NOT_FOUND', '当前报告不可用', 404)
+      const productScope = adapter.cognitiveAbilityEntry === 'TEACHER' ? 'HUITEACHER_ONLY' : 'CAMPUS_ONLY'
       const report = await prisma.$transaction(async tx => {
         await verifyAuthorityInTx(tx)
         const [current] = await tx.$queryRaw<{ id: string }[]>`
           SELECT e.id FROM assessment_run_executions e
           WHERE e.id = ${educationRun.executionId} AND e.runtime_binding_kind = 'COMPOSITE'
             AND e.runtime_binding_ref = ${ctx.attempt.id} AND e.status = 'COMPLETED'
-            AND ${currentRunPopulationAuthoritySql(Prisma.sql`e.id`, 'REPORT_READ', 'CAMPUS_ONLY')}
+            AND ${currentRunPopulationAuthoritySql(Prisma.sql`e.id`, 'REPORT_READ', productScope)}
         `
         if (!current) throw new Error('REPORT_NOT_FOUND')
         const permittedMetricsBySlot = new Map([...participantCognitiveAbilityMetrics()]

@@ -1419,14 +1419,15 @@ export async function authorizeTrainingPublicWholeV2(req: Request): Promise<Auth
 function participantCognitiveAbilityMetrics(plan: CompositePublicationPlanV1, identity: FrozenCompositionIdentity, policy: RunResourcePolicy) {
   const audience = validateResultDisclosureContract(policy.resultDisclosure).audiences.RESPONDENT
   const permitted = new Map<string, ReadonlySet<string>>()
-  if (audience.mode !== 'INDIVIDUAL_SUMMARY' || identity.origin.variantKey !== 'STUDENT:SELF') return permitted
+  const expectedVariant = identity.origin.entry === 'TEACHER' ? 'TEACHER:SELF' : 'STUDENT:SELF'
+  if (audience.mode !== 'INDIVIDUAL_SUMMARY' || identity.origin.variantKey !== expectedVariant) return permitted
   const parentKeys = new Set(audience.metricKeys)
   for (const block of identity.manifest) {
     if (block.kind !== 'COGNITIVE' || block.itemIds.length !== 1) continue
     const slot = plan.slots.find(candidate => candidate.unitType === 'COGNITIVE' && candidate.itemId === block.itemIds[0])
     const rule = identity.binding.unitReports.find(unit => unit.blockId === block.blockId
       && unit.versionId === block.versionId && unit.contentHash === block.contentHash)
-    if (slot?.unitType !== 'COGNITIVE' || slot.sessionSnapshot.cognitiveAbilityBinding?.entryType !== 'SCHOOL'
+    if (slot?.unitType !== 'COGNITIVE' || slot.sessionSnapshot.cognitiveAbilityBinding?.entryType !== identity.origin.entry
       || rule?.respondent.mode !== 'INDIVIDUAL_SUMMARY') continue
     // Compositions without a parent metric namespace use the exact frozen leaf.
     // An explicit parent list can only narrow that ceiling.

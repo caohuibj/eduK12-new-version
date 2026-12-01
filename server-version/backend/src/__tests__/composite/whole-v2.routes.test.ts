@@ -24,6 +24,7 @@ vi.mock('../../modules/cognitive-ability/report/native-final', () => ({
   readCognitiveAbilityNativeFinalReport: readNativeReport,
 }))
 let reportPopulationCurrent = false
+const reportPopulationQueries: string[] = []
 
 const checkpoints = new Map<string, any>()
 const finals = new Map<string, any>()
@@ -69,6 +70,7 @@ vi.mock('../../config/database', () => {
         return values.map((h: string) => publicTemplateRows.get(h)).filter(Boolean)
       }
       if (text.includes('SELECT e.id FROM assessment_run_executions')) {
+        reportPopulationQueries.push((rest.at(-1) as { sql: string }).sql)
         return reportPopulationCurrent ? [{ id: values[0] }] : []
       }
       if (text.includes('FROM composite_assessment_attempts')) {
@@ -258,7 +260,7 @@ describe('whole-v2.routes HTTP contract', () => {
     } finally { rmSync(folder, { recursive: true, force: true }) }
   })
 
-  it('checks live participant authority and sends only frozen cognitive report metrics to the reader', async () => {
+  it.each(['SCHOOL', 'TEACHER'] as const)('checks %s participant authority and sends only frozen report metrics', async entry => {
     const fixture = buildFourFamilyTestSlots()
     const plan = buildCompositePublicationPlan({ compositeId: randomUUID(), title: '认知结果披露', slots: fixture.slots })
     const attemptId = randomUUID()
@@ -268,7 +270,7 @@ describe('whole-v2.routes HTTP contract', () => {
     const router = express.Router()
     readNativeReport.mockResolvedValue({ tasks: [] })
     mountCompositeWholeV2Routes(router, {
-      cognitiveAbilityEntry: 'SCHOOL',
+      cognitiveAbilityEntry: entry,
       middleware: [(req, _res, next) => {
         req.user = { userId: actorId, accountDomain: 'SCHOOL' } as NonNullable<typeof req.user>
         next()
@@ -277,7 +279,7 @@ describe('whole-v2.routes HTTP contract', () => {
         attempt: { id: attemptId, userId: actorId, subjectUserId: actorId, compositeAssessmentId: plan.compositeId,
           attemptEpoch: 1, publicationHash: plan.publicationHash, unitSeedsEncrypted: null,
           status: 'COMPLETED', receiptOnly: false, startedAt: new Date() },
-        plan, audience: 'authenticated', verifiedCognitiveAbilityEntry: 'SCHOOL',
+        plan, audience: 'authenticated', verifiedCognitiveAbilityEntry: entry,
         educationRun: { executionId: 'run-execution', assignmentId: 'assignment' },
         verifyAuthorityInTx, activeSlotKeys: new Set(['allowed']), participantCognitiveAbilityMetrics: () => permitted,
       }),
@@ -288,6 +290,9 @@ describe('whole-v2.routes HTTP contract', () => {
       reportPopulationCurrent = true
       expect((await fetch(url)).status).toBe(200)
       expect(verifyAuthorityInTx).toHaveBeenCalledTimes(1)
+      const [populationSql] = reportPopulationQueries
+      expect(populationSql.includes('campus_activity_runs school_excl')).toBe(entry === 'TEACHER')
+      if (entry === 'SCHOOL') expect(populationSql).toContain('campus_activity_runs ar')
       expect(readNativeReport).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({
         authorization: expect.objectContaining({ permittedSlotKeys: new Set(['allowed']),
           permittedMetricsBySlot: new Map([['allowed', new Set(['numerator', 'denominator'])]]) }),
@@ -297,6 +302,7 @@ describe('whole-v2.routes HTTP contract', () => {
       expect(readNativeReport).toHaveBeenCalledTimes(1)
     } finally {
       reportPopulationCurrent = false
+      reportPopulationQueries.length = 0
       readNativeReport.mockReset()
       await srv.close()
     }

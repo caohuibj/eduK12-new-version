@@ -83,7 +83,7 @@ async function persistApprovedCognitiveProfile(tx:Prisma.TransactionClient,actor
 }
 type GitProfileReceipt={artifactHash:string;allowedProducts:StandardCombinationEntryProduct[];everSurvey:boolean}
 export async function readGitCognitiveProfileSyncReceipt(
- tx:Prisma.TransactionClient,actorId:string,configId:string,selected:string,artifactHash?:string,
+ tx:Prisma.TransactionClient,actorId:string,configId:string,selected:string,
 ){
  const receiptScope={actorId,resourceId:configId,action:'COGNITIVE_GIT_PROFILE_SYNCED'}
  const orderBy=[{createdAt:'desc' as const},{id:'desc' as const}]
@@ -93,11 +93,11 @@ export async function readGitCognitiveProfileSyncReceipt(
  if(current)return current.metadata as GitProfileReceipt
  // Legacy sync receipts omitted the profile. Resolve the immutable hash from
  // the matching configuration approval before consulting those receipts.
- const approval=artifactHash?null:await tx.assessmentManagementEvent.findFirst({
+ const approval=await tx.assessmentManagementEvent.findFirst({
   where:{actorId,resourceId:configId,action:'COGNITIVE_PROFILE_APPROVED',metadata:{path:['configuration','profile'],equals:selected}},
   orderBy,select:{metadata:true},
  })
- const legacyHash=artifactHash??(approval?.metadata as {artifactHash?:string}|null|undefined)?.artifactHash
+ const legacyHash=(approval?.metadata as {artifactHash?:string}|null|undefined)?.artifactHash
  if(!legacyHash)return undefined
  const legacy=await tx.assessmentManagementEvent.findFirst({
   where:{...receiptScope,metadata:{path:['artifactHash'],equals:legacyHash}},orderBy,select:{metadata:true},
@@ -113,7 +113,7 @@ async function reconcileGitCognitiveProfile(tx:Prisma.TransactionClient,actorId:
  assertCognitiveProfileProductScope(source.config.testType,products)
  const identity=cognitiveProfilePolicyIdentity(configId,selected,source.artifactHash)
  await lockToolPolicyMutation(tx,[identity])
- const prior=await readGitCognitiveProfileSyncReceipt(tx,actorId,configId,selected,source.artifactHash)
+ const prior=await readGitCognitiveProfileSyncReceipt(tx,actorId,configId,selected)
  if(prior&&prior.artifactHash!==source.artifactHash)throw new Error('Installed Cognitive profile no longer matches its immutable Git approval')
  const current=await tx.$queryRaw<Array<{product:StandardCombinationEntryProduct;decision:string;reviewed_by:string;paused:boolean}>>`
   SELECT product,decision,reviewed_by,paused FROM survey_tool_policies WHERE resource_key=${identity.resourceKey} AND fingerprint=${identity.fingerprint}`
