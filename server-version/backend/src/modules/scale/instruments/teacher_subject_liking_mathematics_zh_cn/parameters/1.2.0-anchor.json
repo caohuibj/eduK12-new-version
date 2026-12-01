@@ -29,15 +29,7 @@
           "instrumentVersion": "1.1.0",
           "scoringVersion": "1.0.0",
           "population": {
-            "description": "数学｜初中（7–9年级）量尺锚点区间（非同龄人对比数据）",
-            "language": "zh-CN",
-            "match": {
-              "gradeLevels": [
-                "7",
-                "8",
-                "9"
-              ]
-            }
+            "description": "数学｜面向题本适用的 7–12 年级学生。分档依据题目可取分值。"
           },
           "source": {
             "citation": "平台第一波学生学习信念自编系列量尺锚点（2026 科普审校版）"
@@ -51,87 +43,9 @@
             "schemaVersion": 1,
             "kind": "THEORETICAL_RANGE",
             "subjectKey": "teacher_subject_liking_mathematics_zh_cn",
-            "schoolStage": "junior_secondary",
+            "schoolStage": "instrument_applicability",
             "locale": "zh-CN",
-            "populationKey": "teacher_subject_liking_mathematics_zh_cn-junior_secondary",
-            "effectiveFrom": "2026-12-01T00:00:00Z",
-            "scoreRange": {
-              "min": 1,
-              "max": 6
-            },
-            "bandSource": "THEORETICAL_SCORE_RANGE",
-            "bands": [
-              {
-                "key": "very_low",
-                "label": "低位锚点区间（1.0–2.0 分）",
-                "lower": 1,
-                "upper": 2
-              },
-              {
-                "key": "low",
-                "label": "偏低锚点区间（2.0–3.0 分）",
-                "lower": 2,
-                "upper": 3
-              },
-              {
-                "key": "middle",
-                "label": "中间锚点区间（3.0–4.0 分）",
-                "lower": 3,
-                "upper": 4
-              },
-              {
-                "key": "high",
-                "label": "偏高锚点区间（4.0–5.0 分）",
-                "lower": 4,
-                "upper": 5
-              },
-              {
-                "key": "very_high",
-                "label": "高位锚点区间（5.0–6.0 分）",
-                "lower": 5,
-                "upper": 6
-              }
-            ],
-            "sampleN": null,
-            "sourceDataset": "THEORETICAL_RANGE / 量尺选项锚点区间",
-            "sourceSnapshot": "teacher_subject_liking_mathematics_zh_cn@1.1.0/anchor-v1",
-            "crossStageReReferenceAllowed": false,
-            "measurementHash": "1d50173a91dc82d1bbc3aef199253247f6ac9c8dc850aaa787f69615f782681d"
-          }
-        },
-        {
-          "scoreKey": "teacher_subject_liking",
-          "referenceKind": "theoretical_range",
-          "evidenceLevel": "theoretical",
-          "provenanceType": "theoretical_score_range",
-          "instrumentVersion": "1.1.0",
-          "scoringVersion": "1.0.0",
-          "population": {
-            "description": "数学｜高中（10–12年级）量尺锚点区间（非同龄人对比数据）",
-            "language": "zh-CN",
-            "match": {
-              "gradeLevels": [
-                "10",
-                "11",
-                "12"
-              ]
-            }
-          },
-          "source": {
-            "citation": "平台第一波学生学习信念自编系列量尺锚点（2026 科普审校版）"
-          },
-          "statistics": {},
-          "limitations": [
-            "这是按题目选项分值范围切分的阅读参考区间，用来帮你直观读懂当前作答倾向，不代表全国或校际排名。"
-          ],
-          "disclaimer": "分数只记录你当下这一次的真实感受，不是能力鉴定，也不代表未来不会改变。",
-          "governance": {
-            "schemaVersion": 1,
-            "kind": "THEORETICAL_RANGE",
-            "subjectKey": "teacher_subject_liking_mathematics_zh_cn",
-            "schoolStage": "upper_secondary",
-            "locale": "zh-CN",
-            "populationKey": "teacher_subject_liking_mathematics_zh_cn-upper_secondary",
+            "populationKey": "teacher_subject_liking_mathematics_zh_cn-instrument-applicability",
             "effectiveFrom": "2026-12-01T00:00:00Z",
             "scoreRange": {
               "min": 1,

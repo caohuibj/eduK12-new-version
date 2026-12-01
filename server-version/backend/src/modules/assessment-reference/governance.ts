@@ -1,5 +1,7 @@
 import type { AssessmentReferenceEntry } from './reference'
 
+export const referenceSchoolStages = ['junior_secondary', 'upper_secondary', 'adult', 'instrument_applicability'] as const
+
 export function governanceBandFor<T extends {lower:number;upper:number}>(bands:readonly T[],value:number){
   return bands.find((band,index)=>(index===0?value>=band.lower:value>band.lower)&&value<=band.upper)
 }
@@ -9,7 +11,7 @@ export interface ReferenceGovernanceV1 {
   kind: 'THEORETICAL_RANGE' | 'LOCAL_PILOT' | 'LOCAL_REFERENCE' | 'MULTISITE_REFERENCE' | 'VALIDATED_NORM' | 'CRITERION'
   measurementHash: string
   subjectKey: string
-  schoolStage: 'junior_secondary' | 'upper_secondary' | 'adult'
+  schoolStage: typeof referenceSchoolStages[number]
   locale: string
   populationKey: string
   effectiveFrom: string
@@ -36,10 +38,15 @@ export function validateReferenceGovernance(entry: Partial<AssessmentReferenceEn
   if (g.schemaVersion !== 1 || !['THEORETICAL_RANGE','LOCAL_PILOT','LOCAL_REFERENCE','MULTISITE_REFERENCE','VALIDATED_NORM','CRITERION'].includes(g.kind)) errors.push('REFERENCE_KIND_INVALID')
   if (![g.subjectKey,g.locale,g.populationKey,g.sourceDataset,g.sourceSnapshot,g.effectiveFrom].every(text) || !Number.isFinite(Date.parse(g.effectiveFrom))) errors.push('REFERENCE_PROVENANCE_REQUIRED')
   if(typeof g.crossStageReReferenceAllowed!=='boolean') errors.push('REFERENCE_CROSS_STAGE_DECISION_REQUIRED')
-  // Adult references carry an explicit age-window population identity; they
-  // never borrow school grades, and cross-stage re-referencing stays a
-  // school-stage-only concept.
-  if (g.schoolStage === 'adult') {
+  if (g.schoolStage === 'instrument_applicability') {
+    // An instrument's score range applies across its admitted population.
+    // Its locale and measurement identity are bound to the form itself.
+    const p = entry.population
+    if (g.kind !== 'THEORETICAL_RANGE' || g.crossStageReReferenceAllowed !== false
+      || p?.match != null || p?.ageBand != null || p?.sexScope != null || p?.language != null || p?.countryOrRegion != null) {
+      errors.push('REFERENCE_POPULATION_IDENTITY_INVALID')
+    }
+  } else if (g.schoolStage === 'adult') {
     const match = entry.population?.match
     const min = match?.minAgeMonthsInclusive, max = match?.maxAgeMonthsExclusive
     if ((match?.gradeLevels?.length ?? 0) > 0

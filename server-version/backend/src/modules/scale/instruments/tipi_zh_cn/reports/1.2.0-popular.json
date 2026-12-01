@@ -10,12 +10,12 @@
     "audienceContract": {
       "schemaVersion": 1,
       "respondent": "ADULT_SELF",
-      "audience": "student",
+      "audience": "teacher",
       "locale": "zh-CN",
       "qcReview": {
         "reviewer": "第一波内容科普审校",
         "reviewedAt": "2026-12-01T00:00:00Z",
-        "basis": "统一人格受众契约为四入口通用自评(audience=student)；用五组“风格无好坏之分”的科普雷达视角改写，并强调 10 题极简版的宽泛特征。"
+        "basis": "适用于 18 岁及以上成人自评，支持教师本人查看报告。用五组“风格无好坏之分”的科普解读呈现 10 题简版所能描述的宽泛特征。"
       }
     },
     "primaryScoreKeys": [

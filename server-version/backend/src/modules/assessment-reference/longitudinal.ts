@@ -2,11 +2,12 @@ import {gradeLevelSchema,sexAtBirthSchema} from '../assessment-context/context'
 import { z } from 'zod'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { referenceSetHash } from '../assessment-runtime/reference-binding'
+import { referenceSchoolStages, type ReferenceGovernanceV1 } from './governance'
 import { matchReferencePopulation, resolveAssessmentReference, type AssessmentReferenceSetDefinition, type ReferenceContext, type ReferenceKind, type ResolvedScaleReference } from './reference'
 export type ReferenceResolutionMode = 'ORIGINAL' | 'TIME_MATCHED' | 'LATER_REFERENCE'
 export interface ScaleReferenceIdentityV1 {
  instrumentKey:string; instrumentVersion:string; scoringVersion:string; measurementHash:string
- subjectKey:string; locale:string; schoolStage:'junior_secondary'|'upper_secondary'|'adult'; scoreKey:string
+ subjectKey:string; locale:string; schoolStage:ReferenceGovernanceV1['schoolStage']; scoreKey:string
  direction:string; range:{min:number;max:number}; reportVersion:string
  frozenContext?:FrozenLongitudinalContext
  originalReferenceKind?:ReferenceKind
@@ -19,11 +20,23 @@ export interface LongitudinalReferenceSnapshotV1 {
  points:Array<{resultVersion:string;ordinal?:number;rawValue:number|null;reference:ResolvedScaleReference|null}>
  snapshotHash:string
 }
-const entryMatchesIdentity=(e:AssessmentReferenceSetDefinition['entries'][number],id:ScaleReferenceIdentityV1)=>e.scoreKey===id.scoreKey && e.instrumentVersion===id.instrumentVersion && e.scoringVersion===id.scoringVersion && e.governance?.measurementHash===id.measurementHash && e.governance.subjectKey===id.subjectKey && e.governance.locale===id.locale && (e.governance.schoolStage===id.schoolStage || e.governance.schoolStage!=='adult'&&id.schoolStage!=='adult'&&e.governance.crossStageReReferenceAllowed) && e.governance.scoreRange.min===id.range.min && e.governance.scoreRange.max===id.range.max
+const sameStageScope = (left: ReferenceGovernanceV1['schoolStage'], right: ReferenceGovernanceV1['schoolStage']) =>
+ left === right || (left === 'junior_secondary' && right === 'upper_secondary') || (left === 'upper_secondary' && right === 'junior_secondary')
+const entryMatchesIdentity = (entry: AssessmentReferenceSetDefinition['entries'][number], id: ScaleReferenceIdentityV1) => {
+ const g = entry.governance
+ return entry.scoreKey === id.scoreKey && entry.instrumentVersion === id.instrumentVersion
+  && entry.scoringVersion === id.scoringVersion && g?.measurementHash === id.measurementHash
+  && g.subjectKey === id.subjectKey && g.locale === id.locale
+  && (g.schoolStage === id.schoolStage || (g.crossStageReReferenceAllowed && sameStageScope(g.schoolStage, id.schoolStage)))
+  && g.scoreRange.min === id.range.min && g.scoreRange.max === id.range.max
+}
 const entriesFor=(set:AssessmentReferenceSetDefinition,id:ScaleReferenceIdentityV1)=>set.instrumentType==='scale'&&set.instrumentKey===id.instrumentKey?set.entries.filter(e=>entryMatchesIdentity(e,id)):[]
-// Adult and school points never form one later reference population. School-only
-// cross-stage permission remains subject to each entry governance predicate.
-const compatible=(a:ScaleReferenceIdentityV1,b:ScaleReferenceIdentityV1)=>a.instrumentKey===b.instrumentKey && a.instrumentVersion===b.instrumentVersion && a.scoringVersion===b.scoringVersion && a.measurementHash===b.measurementHash && a.subjectKey===b.subjectKey && a.locale===b.locale && (a.schoolStage==='adult')===(b.schoolStage==='adult') && a.scoreKey===b.scoreKey && a.direction===b.direction && a.range.min===b.range.min && a.range.max===b.range.max
+// Only the two school stages can share a reference population across stages.
+const compatible = (a: ScaleReferenceIdentityV1, b: ScaleReferenceIdentityV1) =>
+ a.instrumentKey === b.instrumentKey && a.instrumentVersion === b.instrumentVersion && a.scoringVersion === b.scoringVersion
+ && a.measurementHash === b.measurementHash && a.subjectKey === b.subjectKey && a.locale === b.locale
+ && sameStageScope(a.schoolStage, b.schoolStage) && a.scoreKey === b.scoreKey && a.direction === b.direction
+ && a.range.min === b.range.min && a.range.max === b.range.max
 export function buildLongitudinalReferenceSnapshot(input:{points:LongitudinalReferencePoint[];references:AssessmentReferenceSetDefinition[];mode?:ReferenceResolutionMode;explicitLatest?:boolean;generatedAt:string}):LongitudinalReferenceSnapshotV1 {
  if(input.points.length<2 || input.points.some(p=>!scaleReferenceIdentitySchema.safeParse(p.identity).success || !Number.isFinite(Date.parse(p.at)) || (p.value!==null && !Number.isFinite(p.value))) || new Set(input.points.map(p=>p.resultVersion)).size!==input.points.length || !Number.isFinite(Date.parse(input.generatedAt))) throw new Error('LONGITUDINAL_SOURCE_INVALID')
  const points=[...input.points].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)),mode=input.mode??'LATER_REFERENCE'
@@ -92,7 +105,7 @@ export function freezeLongitudinalContext(context:ReferenceContext):FrozenLongit
 }
 export const scaleReferenceIdentitySchema = z.object({
  instrumentKey:z.string().min(1),instrumentVersion:z.string().min(1),scoringVersion:z.string().min(1),measurementHash:z.string().regex(/^[a-f0-9]{64}$/),
- subjectKey:z.string().min(1),locale:z.string().min(1),schoolStage:z.enum(['junior_secondary','upper_secondary','adult']),scoreKey:z.string().min(1),direction:z.string().min(1),
+ subjectKey:z.string().min(1),locale:z.string().min(1),schoolStage:z.enum(referenceSchoolStages),scoreKey:z.string().min(1),direction:z.string().min(1),
  originalReferenceKind:z.enum(['normative_distribution','criterion_threshold','descriptive_sample','theoretical_range']).optional(),
  frozenContext:frozenLongitudinalContextSchema.optional(),
  range:z.object({min:z.number().finite(),max:z.number().finite()}).strict().refine(r=>r.min<r.max),reportVersion:z.string().min(1),originalReferenceVersion:z.string().min(1),originalReferenceHash:z.string().regex(/^[a-f0-9]{64}$/)
