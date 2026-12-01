@@ -1,5 +1,22 @@
 {
+  "schemaVersion": 1,
   "toolKey": "tipi_zh_cn",
-  "readiness": "NEEDS_LICENSE",
-  "releases": []
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "tipi-2026-12",
+      "contentVersion": "1.1.0",
+      "contentHash": "b5ba455c0a92f9b2cd340569137af4d24a8f48cefefcbd348261e386a42f0864",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波科普审校上线，修正 audienceContract 并以科普五维图文样式覆盖全四入口。"
+    }
+  ]
 }

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "cdrisc2_zh_cn",
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "cdrisc2-2026-12",
+      "contentVersion": "1.0.1",
+      "contentHash": "e8dc7007a8c81e2081a9baeaa34314c0ea6f1cb5749fb125fd92f82a5e210e78",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波科普审校上线，补全 releases.json、0-8 准则区间及通俗化解读。"
+    }
+  ]
+}

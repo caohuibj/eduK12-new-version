@@ -1,0 +1,145 @@
+{
+  "toolKey": "cross_domain_talent_beliefs_zh_cn",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "1.2.0-anchor",
+  "version": "1.2.0-popular",
+  "title": "偏科是因为天生“点错了技能树”吗？",
+  "report": {
+    "reportVersion": "1.2.0-popular",
+    "artworkKey": "cross_domain_talent_beliefs_zh_cn/1.0.1/1.0.1-guided",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "第一波内容科普审校",
+        "reviewedAt": "2026-12-01T00:00:00Z",
+        "basis": "围绕“偏科与各科起点差异”给出客观不神化天赋的科普拆解。"
+      }
+    },
+    "primaryScoreKeys": [
+      "cross_domain_talent_beliefs"
+    ],
+    "scoreOrder": [
+      "cross_domain_talent_beliefs"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "cross_domain_talent_beliefs",
+        "scoreLabel": "跨学科天赋差异信念均分",
+        "headline": "你的技能树是“一枝独秀型”，还是“各科都能点亮型”？",
+        "source": {
+          "type": "shared_theoretical_range"
+        },
+        "summary": "每个人进入不同学科的起跑线和早期兴趣确实会有高低，这很正常——就像有人语感天然灵敏、有人空间想象先开窍。但关键在于：你看待“学科起点高低不平”时，是拿它当作调整方法的线索，还是就此给弱科判了“天生没戏”的死刑？",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "不爱用“天赋分布不均”解释偏科",
+            "summary": "你基本不相信“天生有几科高、几科注定矮一头”。在你看来，哪科强哪科弱多半只是花的心思、入门老师和过往经验不同。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "把这股不轻言退缩的劲头用在当下最弱的一科上，顺便留意哪种学习步骤最省力。"
+              }
+            ]
+          },
+          {
+            "key": "low",
+            "label": "少归因于天生差异，看重后天投入分配",
+            "summary": "虽然偶尔觉得某科特好上手，但整体上你觉得大多数学科靠下功夫和换方法都能追平，不怎么给自己贴“天生偏科标签”。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "选两门反差最大的课对比：看看自己强科的好习惯有哪些能借用到弱科。"
+              }
+            ]
+          },
+          {
+            "key": "middle",
+            "label": "承认各科起跑有落差，也留着追赶余地",
+            "summary": "你的看法很平衡：既看到了人在文理不同领域里敏锐度有高有低，也不认为这种差异会锁死所有提升路径。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "用强科帮你撑住探索乐趣，给弱科定个“能达标、少内耗”的清爽小目标。"
+              }
+            ]
+          },
+          {
+            "key": "high",
+            "label": "比较相信人天生在不同学科会有强有弱",
+            "summary": "你很认同“每个人的天赋树长得参差不齐”。承认长处能让人自信发力，但小提醒一句：别因为自认某科“天分矮半截”就早早放弃——中学基础盘其实靠稳扎稳打都能撑起。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "试着找一位擅长这门弱科的同学聊聊他看题的第一感觉，往往差的只是几句“门道提醒”，不是脑子。"
+              }
+            ]
+          },
+          {
+            "key": "very_high",
+            "label": "强烈相信“各科天赋高低早就分好了”",
+            "summary": "分数很高表示你深信“每个人天生就注定哪科灵、哪科笨”。注意别让这份判断成了自我实现的预言：只要认定自己“不是那块料”，就会下意识缩减练习、更不敢多问一嘴，久而久之差异自然越拉越大。",
+            "guidance": [
+              {
+                "category": "support",
+                "text": "跟老师聊一次你觉得最难的一科，先弄清是概念断在哪儿了，而不是直接退回“没天赋”。"
+              }
+            ]
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "差异更像是地图上的起点分布，而不是无法翻越的天花板。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "结果只反映你对“人在不同学科上天分差异是否显著”这一看法的态度，与实际全科分值分布无直接换算关系。"
+    ],
+    "disclaimer": "仅供学习反思与科学科普参考，不做分科建议或能力鉴定。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-popular",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

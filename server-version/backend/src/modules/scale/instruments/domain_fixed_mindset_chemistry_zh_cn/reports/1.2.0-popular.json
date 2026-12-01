@@ -1,0 +1,145 @@
+{
+  "toolKey": "domain_fixed_mindset_chemistry_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "1.2.0-anchor",
+  "version": "1.2.0-popular",
+  "title": "化学“出厂设置”信念小测",
+  "report": {
+    "reportVersion": "1.2.0-popular",
+    "artworkKey": "domain_fixed_mindset_chemistry_zh_cn/1.1.0/1.0.0-research-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "第一波内容科普审校",
+        "reviewedAt": "2026-12-01T00:00:00Z",
+        "basis": "去除学术术语与开发占位词，采用量尺选项锚点五分档生成生活化、具行动启发的科普解读，严守非诊断与群体不泄露原则。"
+      }
+    },
+    "primaryScoreKeys": [
+      "domain_fixed_mindset"
+    ],
+    "scoreOrder": [
+      "domain_fixed_mindset"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "domain_fixed_mindset",
+        "scoreLabel": "化学天赋固定信念均分（越低越偏向成长思维）",
+        "headline": "你觉得化学学得好不好，是“出厂设置”还是可以“边用边升级”？",
+        "source": {
+          "type": "shared_theoretical_range"
+        },
+        "summary": "心理学把“能力是不是出厂写死、再练也改不了多少”的想法，叫做固定型思维（注意：这道小测分数越高，说明你越相信它是天生的）。就像手机用久了大家知道可以清理、优化甚至外接算力，大脑学化学其实也在每一次卡壳和复盘里悄然生长。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "坚定的“大脑进化派”",
+            "summary": "你不太相信“学不学得好全看天生那块料”。你更倾向于认为：哪怕一开始磕磕绊绊，只要摸对门道、练够火候，化学思维一样可以越练越灵光。这种信念会让你在掉坑里时更敢多试几遍。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "继续把每次卡壳当成“大脑在重装新路”的信号，而不是能力警报。"
+              }
+            ]
+          },
+          {
+            "key": "low",
+            "label": "大多相信能练出来，偶尔也会怀疑自己",
+            "summary": "理智上你知道努力和方法会让化学变好，只是连续几次受挫时，心底还是会闪过一秒“难道我确实缺这根弦？”。这太正常了——别顺着那一秒怀疑往下滑，找件具体小卡点修一修就好。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "把“我化学脑子不够用”这句话，替换成更具体的“我现在还没顺手这一类题的步骤”。"
+              }
+            ]
+          },
+          {
+            "key": "middle",
+            "label": "站在“天生”和“练出来”之间的十字路口",
+            "summary": "你似乎觉得努力有用，但好像又觉得天分划出了一个大框。好消息是，神经科学一再证明：中学阶段各学科的核心思维都远没到碰“天赋天花板”的时候，方法换得准，提升空间依然很大。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "挑一个自己三个月前还不会、现在已经觉得简单的知识点，看看变化是怎么发生的。"
+              }
+            ]
+          },
+          {
+            "key": "high",
+            "label": "小心“天生决定论”在悄悄踩刹车",
+            "summary": "分数偏高说明你目前比较认同“学化学行不行，很大程度是出厂配置决定的”。注意呀：当你越相信一件事靠天赋写死，遇到难题就越容易提前撤退——其实很多时候不是不能长进，而是误判了自己“没这根筋”。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "把最近学的一个反应当成“小故事”，只用一句话说清“谁和谁碰在一起、最后变出了什么新角色”，给自己一次用不同方法重新认识这科的机会。"
+              }
+            ]
+          },
+          {
+            "key": "very_high",
+            "label": "高度相信“出厂设置”已定型，急需给思维松松绑",
+            "summary": "你对“化学天赋基本固定不变”非常确信。如果觉得自己刚好“不在天选名单里”，这种想法很可能会让你把力气省在“证明我不行”上，错失本来练得会的突破。大脑不像出厂手机焊死了内存——每次多琢磨透一步，神经连接真的在扩容。",
+            "guidance": [
+              {
+                "category": "support",
+                "text": "和老师或拿手的同学聊一次“当初是怎么从不会到看懂的”，看看他们走过多少弯路。"
+              }
+            ]
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "把“我就不是这科的料”，改成“我只是还没找对学这科的节奏”。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "采用 1–6 分答题量尺切分，仅说明你在“化学能力能不能通过学习改变”这件事上的当下观念倾向（分高代表偏向固定论，分低代表偏向成长论），与实际成绩无直接绑定。"
+    ],
+    "disclaimer": "用来觉察自己的学习观念有没有无意中给自己设限，不做能力高下判断。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-popular",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

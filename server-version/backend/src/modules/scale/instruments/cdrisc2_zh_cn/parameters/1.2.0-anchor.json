@@ -1,0 +1,79 @@
+{
+  "toolKey": "cdrisc2_zh_cn",
+  "contentVersion": "1.0.1",
+  "scoringVersion": "1.0.0",
+  "version": "1.2.0-anchor",
+  "referencePolicy": {
+    "type": "declared",
+    "selections": [
+      {
+        "scoreKey": "resilience",
+        "referenceVersion": "cdrisc2_zh_cn-anchor-v1",
+        "referenceKind": "criterion_threshold"
+      }
+    ]
+  },
+  "references": [
+    {
+      "schemaVersion": 1,
+      "instrumentType": "scale",
+      "instrumentKey": "cdrisc2_zh_cn",
+      "referenceVersion": "cdrisc2_zh_cn-anchor-v1",
+      "status": "ACTIVE",
+      "entries": [
+        {
+          "scoreKey": "resilience",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "theoretical",
+          "provenanceType": "theoretical_score_range",
+          "instrumentVersion": "1.0.1",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "CD-RISC-2 简体中文两题（0–8 总分）题项作答倾向分档；不做医学或心理诊断。"
+          },
+          "source": {
+            "citation": "Connor & Davidson (CD-RISC-2)；平台第一波中文科普锚点区间"
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "band_0_1",
+                "label": "0–1 分｜能量偏低，先给自己一点缓一缓的空间",
+                "minInclusive": 0,
+                "maxInclusive": 1
+              },
+              {
+                "key": "band_2_3",
+                "label": "2–3 分｜正在摸索恢复节奏，需要一点外部支撑",
+                "minInclusive": 2,
+                "maxInclusive": 3
+              },
+              {
+                "key": "band_4_5",
+                "label": "4–5 分｜有基本的缓冲弹性，遇波动能慢慢站稳",
+                "minInclusive": 4,
+                "maxInclusive": 5
+              },
+              {
+                "key": "band_6",
+                "label": "6 分｜适应与回血感不错，挫折过后通常转得过来",
+                "minInclusive": 6,
+                "maxInclusive": 6
+              },
+              {
+                "key": "band_7_8",
+                "label": "7–8 分｜弹性弹簧饱满，变化和风浪里依然很稳",
+                "minInclusive": 7,
+                "maxInclusive": 8
+              }
+            ]
+          },
+          "limitations": [
+            "本分档仅对应这两道题（0–4分加总）的作答高低位置，用来做当下心境微快照，不能替代完整 25 题心理韧性量表或专业临床评定。"
+          ],
+          "disclaimer": "心理韧性像会随作息和支持资源起伏的弹簧，如果长期感到消耗难受，及时向信任的人或专业支持求助才是最聪明的回弹。"
+        }
+      ]
+    }
+  ]
+}

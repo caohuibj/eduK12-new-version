@@ -1,0 +1,145 @@
+{
+  "toolKey": "general_fixed_mindset_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "1.2.0-anchor",
+  "version": "1.2.0-popular",
+  "title": "聪明是出厂配置，还是可以升级的软件？",
+  "report": {
+    "reportVersion": "1.2.0-popular",
+    "artworkKey": "general_fixed_mindset_zh_cn/1.1.0/1.0.0-research-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "第一波内容科普审校",
+        "reviewedAt": "2026-12-01T00:00:00Z",
+        "basis": "明确说明高分偏向固定思维，以“出厂配置 vs 软件升级”科普隐喻重写五档解读。"
+      }
+    },
+    "primaryScoreKeys": [
+      "general_fixed_mindset"
+    ],
+    "scoreOrder": [
+      "general_fixed_mindset"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "general_fixed_mindset",
+        "scoreLabel": "固定思维倾向均分（分高更偏向“聪明天生写死”）",
+        "headline": "你的脑力更像不可拆机的主板，还是越折腾越灵的活系统？",
+        "source": {
+          "type": "shared_theoretical_range"
+        },
+        "summary": "这三道小问题测的是心理学最常聊的一个底层念头：我们遇到卡壳时，习惯归因于“还没学会新办法”，还是“脑子本来就够用了”？（注意：这道量表分数越高，说明越偏向后一种“出厂写死论”。）大脑一生都在靠试错重连新电路，把“不懂”当成施工牌，能帮你省下超多自我怀疑。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "越练越灵光的“升级系统派”",
+            "summary": "你不太吃“天生聪明天花板”这一套，相信学新东西的过程本来就是在重新搭脑回路。卡壳时你更可能先研究策略，而不是怀疑“我这人不行”。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "下次遇到高手，试着问“他用了一套什么可拆解的新做法”，而不是只感叹“他真聪明”。"
+              }
+            ]
+          },
+          {
+            "key": "low",
+            "label": "总体相信会成长，偶尔遇难也会晃一晃",
+            "summary": "大多数时候你相信能力靠打磨，只有在碰壁太急、或者和身边人狠狠一比时，心底才会小声怀疑“是不是有天分门槛”。这非常真实，正常给自己留一点试错预算就好。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "把“这题我怎么就是不会”改成“这步我换个切入点再推一遍”。"
+              }
+            ]
+          },
+          {
+            "key": "middle",
+            "label": "一边信努力，一边留几分天分猜想",
+            "summary": "你对“聪明能不能后天长出来”持观望态度：既承认练得多会有收获，也保留着“大概上限早就框住了”的直觉。好消息是，绝大多数普通人远没跑到要拼极限天赋的那一站，方法跟上来依然进步明显。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回忆一件你一年前完全摸不着头脑、现在已经游刃有余的事，那正是大脑扩容的证据。"
+              }
+            ]
+          },
+          {
+            "key": "high",
+            "label": "小心“天生写死论”在偷走尝试机会",
+            "summary": "你的作答比较认同“人的聪明上限大致就那样，顶多换点知识装进去”。这种观念最大的坑在于：一碰到新领域稍微慢人半拍，大脑就会劝你“别费劲了，不是那块料”，于是提前离场。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "找一件无关紧要的小事（比如学记扑克、换一手写字或拆个魔方公式），体验一周从零到有的纯过程。"
+              }
+            ]
+          },
+          {
+            "key": "very_high",
+            "label": "紧握“出厂配置论”的警惕信号",
+            "summary": "你很笃定“聪明程度很难真正改变”。如果生活里也用这把尺子量自己，一旦出错就更容易自责甚至退缩。别把“今天没想通”看成永久定型——神经连线不会因为一句直觉就停工，给新方法一个 10 分钟试跑吧。",
+            "guidance": [
+              {
+                "category": "support",
+                "text": "和聊得来的朋友复盘一次彼此怎么度过最初“一头雾水期”的故事，看看别人是如何练出来的。"
+              }
+            ]
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "记住一句话：学会知识是装 App，改变解题和思考习惯本身就在升级处理器。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本结果按 1–6 分题目位置划分描述区，仅呈现你此刻在“能力可变还是固定”上的主观直觉，非智商测量。"
+    ],
+    "disclaimer": "纯科普自我觉察参考，不做能力鉴定，也不构成任何评估决定。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-popular",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

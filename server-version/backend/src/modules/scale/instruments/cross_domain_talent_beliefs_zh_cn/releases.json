@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "cross_domain_talent_beliefs_zh_cn",
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "cross-domain-talent-beliefs-2026-12",
+      "contentVersion": "1.0.1",
+      "contentHash": "4b31e53dc1c870b0a921783d3d84615bbb5b08ec460927ab96fdceee100c2f95",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波科普审校上线，补全 releases.json、锚点阈值与科普文案。"
+    }
+  ]
+}

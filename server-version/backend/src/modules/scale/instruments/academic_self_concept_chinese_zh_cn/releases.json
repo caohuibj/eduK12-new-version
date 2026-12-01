@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 1,
   "toolKey": "academic_self_concept_chinese_zh_cn",
   "readiness": "READY",
   "releases": [
@@ -16,6 +17,22 @@
       "state": "ONLINE",
       "replaces": "1.0.0/default",
       "reviewNote": "https://docs.google.com/document/d/14LRA8kH9RZoLtVAyPgdtd_lw6IeP4bHQhjv1SxsyvXU"
+    },
+    {
+      "releaseKey": "asc-zh-2026-12",
+      "contentVersion": "1.1.0",
+      "contentHash": "c33be678b6c3db3960d9c85b390a37caf7b5e22247cc1a7b4939f46c2a5d6e9b",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.4.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "replaces": "asc-zh-2026-11",
+      "reviewNote": "第一波科普化审校升级：切至含中文作答指导语的 1.1.0 题本，补全成人及全学段量尺锚点，教师端严格收口为群体统计。"
     }
   ]
 }

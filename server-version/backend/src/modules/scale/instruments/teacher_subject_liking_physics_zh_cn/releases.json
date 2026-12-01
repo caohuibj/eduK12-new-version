@@ -1,5 +1,22 @@
 {
+  "schemaVersion": 1,
   "toolKey": "teacher_subject_liking_physics_zh_cn",
-  "readiness": "NEEDS_LICENSE",
-  "releases": []
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "teacher-subject-liking-physics-2026-12",
+      "contentVersion": "1.1.0",
+      "contentHash": "487a9cf45ebfae4f29be3b2510b22ff14e5494191dc0ef5c5a955e62a2f041c4",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波 S1 自编量表科普化审校上线：补全量尺锚点、去术语文案润色、全四入口开放（校园端教师仅看群体统计）。"
+    }
+  ]
 }

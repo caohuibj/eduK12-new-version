@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "selfie4t_2022tk_empowering_learners_zh_cn_teacher_self",
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "selfie4t-2022tk-empowering-learners-2026-12",
+      "contentVersion": "1.0.0",
+      "contentHash": "d055fb48e951e7334b1c018c4f01158925c8f076386939759268b6b12326ef03",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "SCHOOL",
+        "TEACHER",
+        "SURVEY"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波教师数字胜任力（CC BY 4.0 官方改编版）上线：补全 0–6 逐项里程碑参数与教师友好科普解读，开放 SCHOOL / TEACHER / SURVEY 三入口。"
+    }
+  ]
+}

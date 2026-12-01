@@ -1,5 +1,22 @@
 {
+  "schemaVersion": 1,
   "toolKey": "tutoring_necessity_chinese_zh_cn",
-  "readiness": "NEEDS_LICENSE",
-  "releases": []
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "tutoring-necessity-chinese-2026-12",
+      "contentVersion": "1.1.0",
+      "contentHash": "6edd534dccbba63b483365629f37d62a2e1aff7fb30cf8b93ea4f6aef3f3b162",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波 S1 自编量表科普化审校上线：补全量尺锚点、去术语文案润色、全四入口开放（校园端教师仅看群体统计）。"
+    }
+  ]
 }

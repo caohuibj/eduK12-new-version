@@ -1,0 +1,377 @@
+{
+  "toolKey": "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self",
+  "contentVersion": "1.0.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.2.0-anchor",
+  "referencePolicy": {
+    "type": "declared",
+    "selections": [
+      {
+        "scoreKey": "competence_3_1",
+        "referenceVersion": "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self-levels-v1",
+        "referenceKind": "criterion_threshold"
+      },
+      {
+        "scoreKey": "competence_3_2",
+        "referenceVersion": "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self-levels-v1",
+        "referenceKind": "criterion_threshold"
+      },
+      {
+        "scoreKey": "competence_3_3",
+        "referenceVersion": "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self-levels-v1",
+        "referenceKind": "criterion_threshold"
+      },
+      {
+        "scoreKey": "competence_3_4",
+        "referenceVersion": "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self-levels-v1",
+        "referenceKind": "criterion_threshold"
+      },
+      {
+        "scoreKey": "competence_3_5",
+        "referenceVersion": "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self-levels-v1",
+        "referenceKind": "criterion_threshold"
+      }
+    ]
+  },
+  "references": [
+    {
+      "schemaVersion": 1,
+      "instrumentType": "scale",
+      "instrumentKey": "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self",
+      "referenceVersion": "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self-levels-v1",
+      "status": "ACTIVE",
+      "entries": [
+        {
+          "scoreKey": "competence_3_1",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "欧盟 SELFIEforTEACHERS（2022 工具包 / JRC131282）逐能力 0–6 阶里程碑定位（未听说至 C2）；不汇总领域总分。"
+          },
+          "source": {
+            "citation": "European Union (2022/2023). SELFIEforTEACHERS Toolkit (JRC129699) & Scoring Guide (JRC131282), CC BY 4.0.",
+            "url": "https://education.ec.europa.eu/sites/default/files/2022-12/selfie-for-teachers-toolkit-dec-22_en.pdf",
+            "publicationYear": 2022
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "level_unaware",
+                "label": "未听说｜刚在视野里遇见的新方向",
+                "minInclusive": 0,
+                "maxInclusive": 0
+              },
+              {
+                "key": "level_a1",
+                "label": "A1 初识探索｜知道概念，准备找机会留意一下",
+                "minInclusive": 1,
+                "maxInclusive": 1
+              },
+              {
+                "key": "level_a2",
+                "label": "A2 尝试上手｜已经开始在局部课堂试试手感",
+                "minInclusive": 2,
+                "maxInclusive": 2
+              },
+              {
+                "key": "level_b1",
+                "label": "B1 熟练运用｜日常流程跑得顺，能挑顺手工具用起来",
+                "minInclusive": 3,
+                "maxInclusive": 3
+              },
+              {
+                "key": "level_b2",
+                "label": "B2 场景精选｜会按不同学情与环节精准搭配好工具",
+                "minInclusive": 4,
+                "maxInclusive": 4
+              },
+              {
+                "key": "level_c1",
+                "label": "C1 反思共建｜复盘优化并邀请学生或同事一起参与",
+                "minInclusive": 5,
+                "maxInclusive": 5
+              },
+              {
+                "key": "level_c2",
+                "label": "C2 示范推广｜不仅自己玩得通，还在校园里分享好做法",
+                "minInclusive": 6,
+                "maxInclusive": 6
+              }
+            ]
+          },
+          "limitations": [
+            "按官方框架严格只对已回答的具体能力项各自定位（0 = 未听说、1–6 = A1 至 C2），不加总领域分，也不作横向优劣排位。"
+          ],
+          "disclaimer": "本中文工具由欧盟委员会拥有版权的 SELFIEforTEACHERS（2022 工具包及 2023 计分报告，作者 Anastasia Economou）按知识共享署名 4.0（CC BY 4.0）改编翻译。平台自行撰写科普解读与插画，欧盟未对本中文适配版背书。"
+        },
+        {
+          "scoreKey": "competence_3_2",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "欧盟 SELFIEforTEACHERS（2022 工具包 / JRC131282）逐能力 0–6 阶里程碑定位（未听说至 C2）；不汇总领域总分。"
+          },
+          "source": {
+            "citation": "European Union (2022/2023). SELFIEforTEACHERS Toolkit (JRC129699) & Scoring Guide (JRC131282), CC BY 4.0.",
+            "url": "https://education.ec.europa.eu/sites/default/files/2022-12/selfie-for-teachers-toolkit-dec-22_en.pdf",
+            "publicationYear": 2022
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "level_unaware",
+                "label": "未听说｜刚在视野里遇见的新方向",
+                "minInclusive": 0,
+                "maxInclusive": 0
+              },
+              {
+                "key": "level_a1",
+                "label": "A1 初识探索｜知道概念，准备找机会留意一下",
+                "minInclusive": 1,
+                "maxInclusive": 1
+              },
+              {
+                "key": "level_a2",
+                "label": "A2 尝试上手｜已经开始在局部课堂试试手感",
+                "minInclusive": 2,
+                "maxInclusive": 2
+              },
+              {
+                "key": "level_b1",
+                "label": "B1 熟练运用｜日常流程跑得顺，能挑顺手工具用起来",
+                "minInclusive": 3,
+                "maxInclusive": 3
+              },
+              {
+                "key": "level_b2",
+                "label": "B2 场景精选｜会按不同学情与环节精准搭配好工具",
+                "minInclusive": 4,
+                "maxInclusive": 4
+              },
+              {
+                "key": "level_c1",
+                "label": "C1 反思共建｜复盘优化并邀请学生或同事一起参与",
+                "minInclusive": 5,
+                "maxInclusive": 5
+              },
+              {
+                "key": "level_c2",
+                "label": "C2 示范推广｜不仅自己玩得通，还在校园里分享好做法",
+                "minInclusive": 6,
+                "maxInclusive": 6
+              }
+            ]
+          },
+          "limitations": [
+            "按官方框架严格只对已回答的具体能力项各自定位（0 = 未听说、1–6 = A1 至 C2），不加总领域分，也不作横向优劣排位。"
+          ],
+          "disclaimer": "本中文工具由欧盟委员会拥有版权的 SELFIEforTEACHERS（2022 工具包及 2023 计分报告，作者 Anastasia Economou）按知识共享署名 4.0（CC BY 4.0）改编翻译。平台自行撰写科普解读与插画，欧盟未对本中文适配版背书。"
+        },
+        {
+          "scoreKey": "competence_3_3",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "欧盟 SELFIEforTEACHERS（2022 工具包 / JRC131282）逐能力 0–6 阶里程碑定位（未听说至 C2）；不汇总领域总分。"
+          },
+          "source": {
+            "citation": "European Union (2022/2023). SELFIEforTEACHERS Toolkit (JRC129699) & Scoring Guide (JRC131282), CC BY 4.0.",
+            "url": "https://education.ec.europa.eu/sites/default/files/2022-12/selfie-for-teachers-toolkit-dec-22_en.pdf",
+            "publicationYear": 2022
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "level_unaware",
+                "label": "未听说｜刚在视野里遇见的新方向",
+                "minInclusive": 0,
+                "maxInclusive": 0
+              },
+              {
+                "key": "level_a1",
+                "label": "A1 初识探索｜知道概念，准备找机会留意一下",
+                "minInclusive": 1,
+                "maxInclusive": 1
+              },
+              {
+                "key": "level_a2",
+                "label": "A2 尝试上手｜已经开始在局部课堂试试手感",
+                "minInclusive": 2,
+                "maxInclusive": 2
+              },
+              {
+                "key": "level_b1",
+                "label": "B1 熟练运用｜日常流程跑得顺，能挑顺手工具用起来",
+                "minInclusive": 3,
+                "maxInclusive": 3
+              },
+              {
+                "key": "level_b2",
+                "label": "B2 场景精选｜会按不同学情与环节精准搭配好工具",
+                "minInclusive": 4,
+                "maxInclusive": 4
+              },
+              {
+                "key": "level_c1",
+                "label": "C1 反思共建｜复盘优化并邀请学生或同事一起参与",
+                "minInclusive": 5,
+                "maxInclusive": 5
+              },
+              {
+                "key": "level_c2",
+                "label": "C2 示范推广｜不仅自己玩得通，还在校园里分享好做法",
+                "minInclusive": 6,
+                "maxInclusive": 6
+              }
+            ]
+          },
+          "limitations": [
+            "按官方框架严格只对已回答的具体能力项各自定位（0 = 未听说、1–6 = A1 至 C2），不加总领域分，也不作横向优劣排位。"
+          ],
+          "disclaimer": "本中文工具由欧盟委员会拥有版权的 SELFIEforTEACHERS（2022 工具包及 2023 计分报告，作者 Anastasia Economou）按知识共享署名 4.0（CC BY 4.0）改编翻译。平台自行撰写科普解读与插画，欧盟未对本中文适配版背书。"
+        },
+        {
+          "scoreKey": "competence_3_4",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "欧盟 SELFIEforTEACHERS（2022 工具包 / JRC131282）逐能力 0–6 阶里程碑定位（未听说至 C2）；不汇总领域总分。"
+          },
+          "source": {
+            "citation": "European Union (2022/2023). SELFIEforTEACHERS Toolkit (JRC129699) & Scoring Guide (JRC131282), CC BY 4.0.",
+            "url": "https://education.ec.europa.eu/sites/default/files/2022-12/selfie-for-teachers-toolkit-dec-22_en.pdf",
+            "publicationYear": 2022
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "level_unaware",
+                "label": "未听说｜刚在视野里遇见的新方向",
+                "minInclusive": 0,
+                "maxInclusive": 0
+              },
+              {
+                "key": "level_a1",
+                "label": "A1 初识探索｜知道概念，准备找机会留意一下",
+                "minInclusive": 1,
+                "maxInclusive": 1
+              },
+              {
+                "key": "level_a2",
+                "label": "A2 尝试上手｜已经开始在局部课堂试试手感",
+                "minInclusive": 2,
+                "maxInclusive": 2
+              },
+              {
+                "key": "level_b1",
+                "label": "B1 熟练运用｜日常流程跑得顺，能挑顺手工具用起来",
+                "minInclusive": 3,
+                "maxInclusive": 3
+              },
+              {
+                "key": "level_b2",
+                "label": "B2 场景精选｜会按不同学情与环节精准搭配好工具",
+                "minInclusive": 4,
+                "maxInclusive": 4
+              },
+              {
+                "key": "level_c1",
+                "label": "C1 反思共建｜复盘优化并邀请学生或同事一起参与",
+                "minInclusive": 5,
+                "maxInclusive": 5
+              },
+              {
+                "key": "level_c2",
+                "label": "C2 示范推广｜不仅自己玩得通，还在校园里分享好做法",
+                "minInclusive": 6,
+                "maxInclusive": 6
+              }
+            ]
+          },
+          "limitations": [
+            "按官方框架严格只对已回答的具体能力项各自定位（0 = 未听说、1–6 = A1 至 C2），不加总领域分，也不作横向优劣排位。"
+          ],
+          "disclaimer": "本中文工具由欧盟委员会拥有版权的 SELFIEforTEACHERS（2022 工具包及 2023 计分报告，作者 Anastasia Economou）按知识共享署名 4.0（CC BY 4.0）改编翻译。平台自行撰写科普解读与插画，欧盟未对本中文适配版背书。"
+        },
+        {
+          "scoreKey": "competence_3_5",
+          "referenceKind": "criterion_threshold",
+          "evidenceLevel": "literature_beta",
+          "provenanceType": "literature_reported",
+          "instrumentVersion": "1.0.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "欧盟 SELFIEforTEACHERS（2022 工具包 / JRC131282）逐能力 0–6 阶里程碑定位（未听说至 C2）；不汇总领域总分。"
+          },
+          "source": {
+            "citation": "European Union (2022/2023). SELFIEforTEACHERS Toolkit (JRC129699) & Scoring Guide (JRC131282), CC BY 4.0.",
+            "url": "https://education.ec.europa.eu/sites/default/files/2022-12/selfie-for-teachers-toolkit-dec-22_en.pdf",
+            "publicationYear": 2022
+          },
+          "statistics": {
+            "thresholds": [
+              {
+                "key": "level_unaware",
+                "label": "未听说｜刚在视野里遇见的新方向",
+                "minInclusive": 0,
+                "maxInclusive": 0
+              },
+              {
+                "key": "level_a1",
+                "label": "A1 初识探索｜知道概念，准备找机会留意一下",
+                "minInclusive": 1,
+                "maxInclusive": 1
+              },
+              {
+                "key": "level_a2",
+                "label": "A2 尝试上手｜已经开始在局部课堂试试手感",
+                "minInclusive": 2,
+                "maxInclusive": 2
+              },
+              {
+                "key": "level_b1",
+                "label": "B1 熟练运用｜日常流程跑得顺，能挑顺手工具用起来",
+                "minInclusive": 3,
+                "maxInclusive": 3
+              },
+              {
+                "key": "level_b2",
+                "label": "B2 场景精选｜会按不同学情与环节精准搭配好工具",
+                "minInclusive": 4,
+                "maxInclusive": 4
+              },
+              {
+                "key": "level_c1",
+                "label": "C1 反思共建｜复盘优化并邀请学生或同事一起参与",
+                "minInclusive": 5,
+                "maxInclusive": 5
+              },
+              {
+                "key": "level_c2",
+                "label": "C2 示范推广｜不仅自己玩得通，还在校园里分享好做法",
+                "minInclusive": 6,
+                "maxInclusive": 6
+              }
+            ]
+          },
+          "limitations": [
+            "按官方框架严格只对已回答的具体能力项各自定位（0 = 未听说、1–6 = A1 至 C2），不加总领域分，也不作横向优劣排位。"
+          ],
+          "disclaimer": "本中文工具由欧盟委员会拥有版权的 SELFIEforTEACHERS（2022 工具包及 2023 计分报告，作者 Anastasia Economou）按知识共享署名 4.0（CC BY 4.0）改编翻译。平台自行撰写科普解读与插画，欧盟未对本中文适配版背书。"
+        }
+      ]
+    }
+  ]
+}

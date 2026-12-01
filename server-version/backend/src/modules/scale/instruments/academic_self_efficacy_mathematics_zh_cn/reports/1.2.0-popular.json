@@ -1,0 +1,145 @@
+{
+  "toolKey": "academic_self_efficacy_mathematics_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "1.2.0-anchor",
+  "version": "1.2.0-popular",
+  "title": "数学遇难破局底气",
+  "report": {
+    "reportVersion": "1.2.0-popular",
+    "artworkKey": "academic_self_efficacy_mathematics_zh_cn/1.1.0/1.0.0-research-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "第一波内容科普审校",
+        "reviewedAt": "2026-12-01T00:00:00Z",
+        "basis": "去除学术术语与开发占位词，采用量尺选项锚点五分档生成生活化、具行动启发的科普解读，严守非诊断与群体不泄露原则。"
+      }
+    },
+    "primaryScoreKeys": [
+      "academic_self_efficacy"
+    ],
+    "scoreOrder": [
+      "academic_self_efficacy"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "academic_self_efficacy",
+        "scoreLabel": "数学破局把握均分",
+        "headline": "被数学难题拦住时，你相信自己能“拆开它”吗？",
+        "source": {
+          "type": "shared_theoretical_range"
+        },
+        "summary": "很多人分不清“自信”和“行动力把握”：前者是“我整体强不强”，而这里测的是——就算突然碰到没见过的综合压轴题和条件弯绕较多的证明题，你相不相信自己多试几招就能弄懂。这种“我办法总比困难多”的把握感，是学习遇到瓶颈时最宝贵的启动开关。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "遇到陌生的题，现在很容易先“卡在门口”",
+            "summary": "只要碰到没练过的题型，你可能下意识就会觉得“完了，这道肯定搞不定”。别硬扛着跟整道大题死磕，先把第一步拆成一个极小动作——哪怕只是读懂第一句话的条件、写出一个相关公式，都是在帮自己开锁。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "下次遇卡时先问自己：“我只看第一问的前两行，能不能翻译出一个已知条件？”"
+              }
+            ]
+          },
+          {
+            "key": "low",
+            "label": "常规题有底气，一变花样就有点心虚",
+            "summary": "按老师讲过的套路走你还能应付，但遇到稍微绕弯的新题，心里就会先打退堂鼓。破局的诀窍不在多背答案，而是给错题多标一句“为什么第一步没走出来”。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "对照答案时，重点看答案的第一步突破口是从题目哪个词读出来的。"
+              }
+            ]
+          },
+          {
+            "key": "middle",
+            "label": "守得住基本盘，偶尔敢碰难题的稳健派",
+            "summary": "面对数学里的中等任务你基本心里有谱，但碰到没见过的综合压轴题和条件弯绕较多的证明题时，把握感会跟着情绪起伏。多攒两次“卡了十分钟但最后想通了”的经历，你的抗卡壳底气会明显往上走。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "做练习时给自己留 5 分钟“慢思考保护期”，卡住后先换个视角画图或列条件，别急着翻答案。"
+              }
+            ]
+          },
+          {
+            "key": "high",
+            "label": "办法不少！难题面前很沉得住气",
+            "summary": "你对自己搞定数学任务很有把握——就算题目长得陌生，你也相信拆一拆、试一试总能找到线索。这种“我有办法”的心态，往往比已经背会几道题更抗打。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "找两道同类题对比它们的破题路径，把直觉提炼成一两条可复用的小口诀。"
+              }
+            ]
+          },
+          {
+            "key": "very_high",
+            "label": "越难越兴奋的“攻坚手心态”",
+            "summary": "从这次结果看，你在数学学习上有着非常高的攻关把握感，把生题、难题视作可以折腾解开的谜题，而不是威胁。保持这份从容，同时留意别因为求快忽略基础细节分。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "挑战高难度任务之余，回看一遍最近容易大意丢分的小概念，让攻坚和稳拿基础分一样厉害。"
+              }
+            ]
+          }
+        ],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "从最近错过的题里选一道，不看答案自己重走到“第一步卡住的地方”，把卡点用红笔圈成一句大白话提醒，亲手跑通一次“卡住 → 拆解 → 打通”的小循环。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "结果按 1–5 分答题区间切分，记录你当下面对数学学习任务时的主观把握度，不等同于实际分数或智商高低。"
+    ],
+    "disclaimer": "本报告用来帮你发现自己在数学上的卡壳反应与行动策略，不做能力定论或升学建议。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-popular",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}
