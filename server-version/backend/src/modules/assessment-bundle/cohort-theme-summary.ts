@@ -23,11 +23,11 @@ export type BundleThemeCohortSummary = {
 }
 
 const DEFAULT_MIN_COHORT_N = 3
-const THEME_STATE_LABELS = {
-  __mixed__: '同时符合多个主题',
-  __boundary__: '未匹配单一主题',
-  __insufficient__: '本次作答证据不足',
-}
+const THEME_STATE_LABELS = new Map([
+  ['__mixed__', '同时符合多个主题'],
+  ['__boundary__', '未匹配单一主题'],
+  ['__insufficient__', '本次作答证据不足'],
+])
 const PRIVACY_NOTICE = '仅展示匿名群体画像分布；单格人数低于最小保护阈值时自动合并隐藏，绝不回溯或披露学生个体报告。'
 
 /**
@@ -67,7 +67,7 @@ export function summarizeBundleThemeCohort(
     counts.set(key, (counts.get(key) ?? 0) + 1)
   }
 
-  const labels = options?.labelsByProfileId ?? {}
+  const labels = new Map(Object.entries(options?.labelsByProfileId ?? {}))
   const buckets: BundleCohortBucket[] = []
   let suppressedSmallCellCount = 0
 
@@ -78,7 +78,7 @@ export function summarizeBundleThemeCohort(
     }
     buckets.push({
       key,
-      label: THEME_STATE_LABELS[key as keyof typeof THEME_STATE_LABELS] ?? (Object.hasOwn(labels, key) ? labels[key] : key),
+      label: THEME_STATE_LABELS.get(key) ?? labels.get(key) ?? key,
       count,
       proportion: Math.round((count / respondentCount) * 1000) / 1000,
     })
