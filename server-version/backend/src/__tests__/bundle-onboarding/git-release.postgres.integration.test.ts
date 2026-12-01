@@ -180,7 +180,9 @@ suite('declared Bundle releases in an isolated PostgreSQL transaction', () => {
       }
       const teacher = await db.user.create({ data: { username: 'wave1-teacher-' + suffix, passwordHash: 'fixture-only',
         role: 'TEACHER', platformRole: 'STANDARD', teacherApproved: true, accountDomain: 'TRAINING' } })
-      await db.adminEntryGrant.create({ data: { id: randomUUID(), userId: teacher.id, entry: 'TRAINING', grantedBy: systemAdmin } })
+      const issuer = await db.user.create({ data: { username: 'wave1-issuer-' + suffix, passwordHash: 'fixture-only',
+        role: 'ADMIN', platformRole: 'SYSTEM_ADMIN', accountDomain: 'TRAINING' } })
+      await db.adminEntryGrant.create({ data: { id: randomUUID(), userId: teacher.id, entry: 'TRAINING', grantedBy: issuer.id } })
       const course = await db.course.create({ data: { creatorId: teacher.id, title: 'Synthetic class',
         courseCode: 'wave1-' + suffix, courseType: 'TRAINING_COURSE', status: 'PUBLISHED' } })
       const service = createBundleProductService(new BundleDefinitionProvider([packageEntry(math.pack)]))
