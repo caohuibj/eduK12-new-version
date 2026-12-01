@@ -14,6 +14,7 @@ import { prisma } from '../../config/database'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { encryptCognitivePayload } from '../cognitive/cognitive.security'
 import { assertValidItem, publishComposite } from '../composite/composite.service'
+import { prepareTrainingStandardItemSource } from '../composite/training-standard-combination'
 import {readTrainingTracking,copiedTrainingTracking,trainingTrackingPreviewChoices} from '../composite/personal-tracking'
 import { ensureCompositeFormSections } from '../composite/final-submit.service'
 import { compositeBadRequest, compositeConflict, compositeForbidden, compositeNotFound } from '../composite/composite.errors'
@@ -117,8 +118,8 @@ export function createBundleProductService(provider: BundleDefinitionProvider) {
         const boolean = field.valueType === 'boolean'
         const choices = boolean ? ['true', 'false'] : field.enumValues
         const form=birthForm ? { ...birthForm, formOptions: Prisma.JsonNull } : profileForm??{
-          formType: choices ? 'single_choice' : 'text_input', formLabel: field.contextKey === 'subject_age_years' ? '年龄（周岁）' : field.contextKey === 'subject_birth_year_month' ? '儿童出生年月（YYYY-MM）' : field.contextKey,
-          formOptions: choices ? choices.map(value => ({ label: value, value })) : Prisma.JsonNull,
+          formType: choices ? 'single_choice' : 'text_input', formLabel: field.label ?? (field.contextKey === 'subject_age_years' ? '年龄（周岁）' : field.contextKey === 'subject_birth_year_month' ? '儿童出生年月（YYYY-MM）' : field.contextKey),
+          formOptions: choices ? choices.map(value => ({ label: boolean && field.label ? (value === 'true' ? '是' : '否') : value, value })) : Prisma.JsonNull,
         }
         const item = await tx.compositeAssessmentItem.create({ data: {
           compositeAssessmentId: row.id, type: 'FORM', required: field.required, position: position++,
@@ -134,10 +135,26 @@ export function createBundleProductService(provider: BundleDefinitionProvider) {
         let scaleDisclosure: EffectiveScaleDisclosureSnapshot | undefined
         const data: any = { compositeAssessmentId: row.id, type: slot.unitType, required: true, position: position++ }
         if (slot.unitType === 'SCALE') {
-          const scale = await tx.scale.findUnique({ where: { id: binding.resourceId ?? '' } })
+          const scale = await tx.scale.findUnique({ where: binding.resourceId || !slot.standardCombinationHash
+            ? { id: binding.resourceId ?? '' } : { code: slot.instrumentKey } })
           if (!scale || scale.code !== slot.instrumentKey || scale.instrumentVersion !== slot.instrumentVersion) throw compositeBadRequest('量表精确版本不匹配')
-          await assertValidItem({ type: 'SCALE', required: true, scaleId: scale.id }, actor.userId, actor.role, row, tx)
-          scaleDisclosure = createScaleProjectionContext({instrumentKey:scale.code,instrumentVersion:scale.instrumentVersion,instrumentClass:scale.instrumentClass,audience:'subject',purpose:'report'}).frozenPolicy
+          if (slot.standardCombinationHash) {
+            const [release] = await tx.$queryRaw<Array<{ id: string }>>`
+              SELECT id FROM survey_standard_releases WHERE tool_key = ${slot.instrumentKey}
+                AND combination_hash = ${slot.standardCombinationHash} AND state = 'ONLINE'
+            `
+            if (!release) throw compositeConflict('量表精确组合已停止新增使用')
+            data.id = randomUUID()
+            const {reference, referenceHash, resolved} = await prepareTrainingStandardItemSource(tx, actor.userId, row,
+              {id: data.id, scaleId: scale.id}, {releaseId: release.id, combinationHash: slot.standardCombinationHash})
+            data.standardCombinationSource = {reference, referenceHash} as Prisma.InputJsonValue
+            if (resolved.row.snapshot.effectiveDisclosure) {
+              scaleDisclosure = { disposition: 'FROZEN_V2', disclosure: resolved.row.snapshot.effectiveDisclosure }
+            }
+          } else {
+            await assertValidItem({ type: 'SCALE', required: true, scaleId: scale.id }, actor.userId, actor.role, row, tx)
+          }
+          scaleDisclosure ??= createScaleProjectionContext({instrumentKey:scale.code,instrumentVersion:scale.instrumentVersion,instrumentClass:scale.instrumentClass,audience:'subject',purpose:'report'}).frozenPolicy
           data.scaleId = scale.id
         } else if (slot.unitType === 'COGNITIVE') {
           const source = await tx.cognitiveAssignment.findUnique({ where: { id: binding.resourceId ?? '' }, include: { config: true } })
@@ -201,7 +218,7 @@ export function createBundleProductService(provider: BundleDefinitionProvider) {
       if (current.contentHash !== frozen.contentHash) throw compositeConflict('同版本定义已变化，请重新创建')
       const items = await tx.compositeAssessmentItem.findMany({ where: { compositeAssessmentId: id }, include: { cognitiveAssignment: { include: { config: true } } } })
       for (const item of items) {
-        if (item.type === 'SCALE') await assertValidItem({ type: 'SCALE', required: true, scaleId: item.scaleId! }, actor.userId, actor.role, row, tx)
+        if (item.type === 'SCALE' && item.standardCombinationSource == null) await assertValidItem({ type: 'SCALE', required: true, scaleId: item.scaleId! }, actor.userId, actor.role, row, tx)
         if (item.type === 'COGNITIVE') {
           if (!item.cognitiveAssignment || !await canInstantiateConfig(actor.userId, actor.role, item.cognitiveAssignment.config)) throw compositeForbidden('认知配置授权已失效')
           // Creation already froze this owned copy's scientific configuration.

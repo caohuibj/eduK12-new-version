@@ -3,9 +3,11 @@ import { EducationScalePersonalReport, type EducationReportApi, type EducationSc
 import { EducationAssessmentReport } from './EducationAssessmentReport'
 import {EducationOrdinaryFeedback,type OrdinaryFeedbackData} from './EducationOrdinaryFeedback'
 import { StudentDevelopmentReport, type StudentDevelopmentReportView } from '../../school/StudentDevelopmentReport'
+import { usePendingBundleReport } from '../../modules/reporting/usePendingBundleReport'
 
 export type EducationFeedbackData = EducationScalePersonalReportData & OrdinaryFeedbackData & {
   releaseAt?:string|null; organizationId?:string; report?:StudentDevelopmentReportView
+  nativeBundle?:{schemaVersion:number;kind:string;status:string}
 }
 export type EducationTaskFeedbackProps = {
   entry:'SCHOOL'|'TEACHER';executionId:string;title:string;api:EducationReportApi
@@ -14,7 +16,7 @@ export type EducationTaskFeedbackProps = {
 }
 
 /** Read-only feedback lifecycle. A completed FINAL stays completed even if the
- * report is pending, withdrawn or unreachable. No polling or authority cache. */
+ * report is pending, withdrawn or unreachable. Pending Bundle reads reauthorize. */
 export function EducationTaskFeedback({entry,executionId,title,api,loadFeedback,onClose,renderLegacy}:EducationTaskFeedbackProps){
   const scope=useMemo(()=>({api,executionId,loadFeedback}),[api,executionId,loadFeedback])
   const current=useRef<typeof scope|null>(scope)
@@ -22,15 +24,15 @@ export function EducationTaskFeedback({entry,executionId,title,api,loadFeedback,
   const request=useRef<{scope:typeof scope;promise:Promise<EducationFeedbackData>}|null>(null)
   const [result,setResult]=useState<{scope:typeof scope;data?:EducationFeedbackData;error?:string;pending:boolean}|null>(null)
   const heading=useRef<HTMLHeadingElement>(null)
-  const read=useCallback((fresh=false)=>{
+  const read=useCallback((fresh=false, background=false)=>{
     if(fresh||request.current?.scope!==scope){
       // Schedule through a promise so a synchronous transport error has the same
       // completion semantics. StrictMode reattachment reuses this one request.
       request.current={scope,promise:Promise.resolve().then(loadFeedback)}
     }
     const pending=request.current!
-    setResult({scope,pending:true})
-    void pending.promise.then(data=>{
+    if(!background)setResult({scope,pending:true})
+    return pending.promise.then(data=>{
       if(current.current===scope&&request.current===pending)setResult({scope,data,pending:false})
     },()=>{
       if(current.current===scope&&request.current===pending)setResult({scope,error:'反馈暂时无法读取。作答已完成，请稍后重新读取。',pending:false})
@@ -44,6 +46,9 @@ export function EducationTaskFeedback({entry,executionId,title,api,loadFeedback,
   },[scope,read])
   const close=()=>{current.current=null;request.current=null;onClose()}
   const visible=result?.scope===scope?result:null,data=visible?.data
+  usePendingBundleReport(data?.kind==='EDUCATION_ASSESSMENT_PERSONAL_REPORT'
+    && data.nativeBundle?.kind==='NATIVE_BUNDLE_FEEDBACK'&&data.nativeBundle.status==='PENDING' ? entry+':'+executionId : undefined,
+    ()=>read(true,true))
   const ready=data?.state==='READY'
   const development = entry==='SCHOOL'&&data?.mode==='STUDENT_DEVELOPMENT'&&data.organizationId&&data.report
     ? { initial: data.report, path: '/reports/student-development/'+encodeURIComponent(data.organizationId)+'/executions/'+encodeURIComponent(executionId) }

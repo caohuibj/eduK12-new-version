@@ -4,158 +4,136 @@
   "locale": "zh-CN",
   "blocks": [
     {
-      "blockId": "core_theme",
+      "blockId": "next_step",
       "kind": "conclusions",
-      "title": "你的“刹车力 × 情绪电量”状态画像",
+      "title": "给这周留一个小调整",
       "audience": [
         "student"
       ],
       "ruleIds": [
-        "full_battery_steady",
-        "overdrive_burnout",
-        "relaxed_high_energy",
-        "low_battery_recharge",
-        "balanced_middle"
+        "make_room",
+        "restart_gently"
       ],
       "rowKeys": [
-        "control_position",
-        "energy_position"
+        "self_control_position",
+        "raw_total_position"
       ]
     },
     {
-      "blockId": "four_cards",
+      "blockId": "details",
       "kind": "evidence",
-      "title": "四项核心状态独立卡片",
+      "title": "分开看看四项回答",
       "audience": [
         "student"
       ],
-      "ruleIds": [
-        "high_resilience_note",
-        "growth_mindset_note",
-        "fixed_mindset_note"
-      ],
+      "ruleIds": [],
       "rowKeys": [
-        "self_control_mean",
-        "who5_percentage_score",
-        "resilience_sum",
-        "fixed_mindset_mean"
+        "self_control",
+        "resilience",
+        "general_fixed_mindset",
+        "raw_total"
       ]
-    },
-    {
-      "blockId": "scope_notes",
-      "kind": "limitations",
-      "title": "阅读边界与许可说明",
-      "audience": [
-        "student"
-      ],
-      "ruleIds": [
-        "reading_boundaries"
-      ],
-      "rowKeys": []
     }
   ],
   "states": {
-    "missing": "部分量表结果尚未齐全，暂不合成状态画像；其余已完成的卡片可正常查看。",
-    "limited": "部分结果仅支持有限参考，依赖它们的组合画像暂不展示。",
-    "unavailable": "当前信息不足以生成综合解读，这不代表个人自律或心理状态存在问题。"
+    "missing": "部分作答缺少结果，仍可查看其他可用的反馈。",
+    "limited": "请把结果当作本次作答的参考。",
+    "unavailable": "这次暂时无法给出相应提示。"
   },
   "narrativeContent": "BUNDLE_OWNED_SELF",
+  "notices": [
+    "仅限 12–18 岁且 7–12 年级学生本人非商业作答。",
+    "每项工具的时间范围不同。组合提示仅用于本人反思，不用于心理诊断，也不保证某项做法有效。",
+    "WHO-5 原作 © WHO 2024，CC BY-NC-SA 3.0 IGO。中文版使用 WHO 收录的 Chinese PR 译本。组合报告的提示为平台原创。"
+  ],
   "rows": [
     {
-      "rowKey": "control_position",
-      "valueRef": {
-        "kind": "derived",
-        "key": "control_position"
-      },
-      "label": "日常刹车力位置（自控习惯相对位置）",
-      "unit": "position",
-      "order": 0,
-      "range": {
-        "min": 0,
-        "max": 1
-      },
-      "itemCount": 13,
-      "timeframe": "平时的日常习惯与执行自控（相对位置，非排名）"
-    },
-    {
-      "rowKey": "energy_position",
-      "valueRef": {
-        "kind": "derived",
-        "key": "energy_position"
-      },
-      "label": "近两周情绪电量位置（WHO-5 相对位置）",
-      "unit": "position",
-      "order": 1,
-      "range": {
-        "min": 0,
-        "max": 1
-      },
-      "itemCount": 5,
-      "timeframe": "过去两周的身心活力与愉快感（相对位置，非诊断）"
-    },
-    {
-      "rowKey": "self_control_mean",
+      "rowKey": "self_control",
       "valueRef": {
         "kind": "evidence",
         "key": "self_control"
       },
-      "label": "日常自控力（BSCS-13）",
-      "unit": "mean",
-      "order": 2,
+      "label": "保持计划的习惯",
+      "unit": "score",
+      "order": 0,
       "range": {
         "min": 1,
         "max": 5
       },
-      "itemCount": 13,
-      "timeframe": "平时抵制干扰与坚持计划的习惯（1–5 题均分）"
+      "itemCount": 13
     },
     {
-      "rowKey": "who5_percentage_score",
-      "valueRef": {
-        "kind": "evidence",
-        "key": "who5_percentage"
-      },
-      "label": "近两周情绪电量（WHO-5 百分制）",
-      "unit": "score",
-      "order": 3,
-      "range": {
-        "min": 0,
-        "max": 100
-      },
-      "itemCount": 5,
-      "timeframe": "过去两周的主观活力指数（0–100，≤50 建议重点关照休息与支持）"
-    },
-    {
-      "rowKey": "resilience_sum",
+      "rowKey": "resilience",
       "valueRef": {
         "kind": "evidence",
         "key": "resilience"
       },
-      "label": "受挫回弹力（CD-RISC-2）",
-      "unit": "sum",
-      "order": 4,
+      "label": "遇到变化时重新调整",
+      "unit": "score",
+      "order": 1,
       "range": {
         "min": 0,
         "max": 8
       },
-      "itemCount": 2,
-      "timeframe": "面对变化与挫折时的适应弹性（0–8 总分）"
+      "itemCount": 2
     },
     {
-      "rowKey": "fixed_mindset_mean",
+      "rowKey": "general_fixed_mindset",
       "valueRef": {
         "kind": "evidence",
-        "key": "fixed_mindset"
+        "key": "general_fixed_mindset"
       },
-      "label": "能力定型感（越低越偏向成长思维）",
-      "unit": "mean",
-      "order": 5,
+      "label": "怎么看待能力的变化",
+      "unit": "score",
+      "order": 2,
       "range": {
         "min": 1,
         "max": 6
       },
-      "itemCount": 3,
-      "timeframe": "是否认为能力固定不变（1–6 题均分，越低越相信能力可练）"
+      "itemCount": 3
+    },
+    {
+      "rowKey": "raw_total",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "raw_total"
+      },
+      "label": "过去两周的身心状态",
+      "unit": "score",
+      "order": 3,
+      "range": {
+        "min": 0,
+        "max": 25
+      },
+      "itemCount": 5
+    },
+    {
+      "rowKey": "self_control_position",
+      "valueRef": {
+        "kind": "derived",
+        "key": "self_control_position"
+      },
+      "label": "保持计划的习惯 · 在本量表上的位置",
+      "unit": "position",
+      "order": 4,
+      "range": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    {
+      "rowKey": "raw_total_position",
+      "valueRef": {
+        "kind": "derived",
+        "key": "raw_total_position"
+      },
+      "label": "过去两周的身心状态 · 在本量表上的位置",
+      "unit": "position",
+      "order": 5,
+      "range": {
+        "min": 0,
+        "max": 1
+      }
     }
   ]
 }

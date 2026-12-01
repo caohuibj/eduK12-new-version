@@ -86,8 +86,9 @@ export async function assertCurrentTrainingContentOwner(tx:Prisma.TransactionCli
   const [principal]=await tx.$queryRaw<Array<{role:string;account_domain:string;teacher_approved:boolean;is_active:boolean;is_frozen:boolean;must_change_password:boolean;expires_at:Date|null}>>(Prisma.sql`
     SELECT role::text,account_domain,teacher_approved,is_active,is_frozen,must_change_password,expires_at
     FROM users WHERE id=${actor.userId} FOR SHARE`)
-  const courseIds:string[]=(row.questionnaireCourses??[]).map((entry:any)=>entry.courseId)
-  if(row.questionnaireType==='COURSE') {
+  const bundleCourseId = row.productKind === 'ASSESSMENT_BUNDLE' ? row.courseId : null
+  const courseIds:string[]=bundleCourseId ? [bundleCourseId] : (row.questionnaireCourses??[]).map((entry:any)=>entry.courseId)
+  if(row.questionnaireType==='COURSE'||bundleCourseId) {
     if(!courseIds.length)throw compositeForbidden('请先在「投放设置」中关联 Training 课程，再添加固定配置或报告内容。')
     const currentCourses=await tx.$queryRaw<Array<{id:string;creator_id:string;course_type:string;is_library:boolean}>>(Prisma.sql`
       SELECT id,creator_id,course_type,is_library FROM courses WHERE id IN (${Prisma.join(courseIds)}) ORDER BY id FOR SHARE`)

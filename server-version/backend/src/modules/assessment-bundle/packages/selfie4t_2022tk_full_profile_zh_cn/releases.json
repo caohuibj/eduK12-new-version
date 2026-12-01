@@ -4,20 +4,19 @@
   "releases": [
     {
       "releaseKey": "1.0.0",
+      "contentHash": "0bf5e050f4563b628ae06df9c89f1bb0640e334aa3c1536c44ff9290dbd2e031",
       "state": "ONLINE",
       "allowedEntries": [
         "SCHOOL",
         "TEACHER",
         "SURVEY"
       ],
-      "contentHash": "68baee01cbc41a9f00c1ccff348208c95624c09d1390bf1ade0131e1dd6a513e",
       "review": {
-        "contentHash": "68baee01cbc41a9f00c1ccff348208c95624c09d1390bf1ade0131e1dd6a513e",
+        "contentHash": "0bf5e050f4563b628ae06df9c89f1bb0640e334aa3c1536c44ff9290dbd2e031",
         "claims": [
-          "independent_summary",
-          "cross_source_condition"
+          "independent_summary"
         ],
-        "note": "第一波标杆科普 Bundle：教师数字胜任力 6 领域全景自检 1.0.0（严守 EU CC BY 4.0 署名与不计算总分原则），开放 SCHOOL/TEACHER/SURVEY 三入口。"
+        "note": "逐项里程碑，无领域或总体总分。建议为平台原创，保留欧盟许可署名。"
       }
     }
   ]

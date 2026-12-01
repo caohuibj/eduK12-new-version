@@ -4,21 +4,19 @@
   "releases": [
     {
       "releaseKey": "1.0.0",
+      "contentHash": "ca731342aa8153a08a770318d5a978c6c7ef15295bc1a6089847c2ef03f83a4d",
       "state": "ONLINE",
       "allowedEntries": [
         "TRAINING",
         "SCHOOL",
-        "TEACHER",
         "SURVEY"
       ],
-      "contentHash": "54c11ef519aa2cdc354d89297dacf5f4fbe510fd62c5bc24f79b86ef29045e4a",
       "review": {
-        "contentHash": "54c11ef519aa2cdc354d89297dacf5f4fbe510fd62c5bc24f79b86ef29045e4a",
+        "contentHash": "ca731342aa8153a08a770318d5a978c6c7ef15295bc1a6089847c2ef03f83a4d",
         "claims": [
-          "independent_summary",
           "cross_source_condition"
         ],
-        "note": "第一波标杆科普 Bundle：日常自控、抗压韧性与情绪电量体检 1.0.0（保留 WHO-5 CC BY-NC-SA 3.0 IGO 非商业许可），开放全四入口。"
+        "note": "组合限定学生自评及非商业用途。保持来源署名和原计分，不提供临床分类。"
       }
     }
   ]

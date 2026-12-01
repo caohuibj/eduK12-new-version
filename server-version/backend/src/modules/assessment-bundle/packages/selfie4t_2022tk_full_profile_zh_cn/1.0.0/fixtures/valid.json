@@ -1,8 +1,16 @@
 {
   "values": {
+    "subject_age_years": {
+      "state": "present",
+      "value": 28
+    },
+    "teaches_k12": {
+      "state": "present",
+      "value": true
+    },
     "teaching_stage": {
       "state": "present",
-      "value": "middle"
+      "value": "初中"
     },
     "competence_1_1": {
       "state": "present",
@@ -42,7 +50,7 @@
     },
     "competence_2_1": {
       "state": "present",
-      "value": 5
+      "value": 3
     },
     "competence_2_2": {
       "state": "present",
@@ -58,11 +66,11 @@
     },
     "competence_2_5": {
       "state": "present",
-      "value": 3
+      "value": 0
     },
     "competence_3_1": {
       "state": "present",
-      "value": 5
+      "value": 3
     },
     "competence_3_2": {
       "state": "present",
@@ -78,7 +86,7 @@
     },
     "competence_3_5": {
       "state": "present",
-      "value": 4
+      "value": 3
     },
     "competence_4_1": {
       "state": "present",
@@ -90,7 +98,7 @@
     },
     "competence_4_3": {
       "state": "present",
-      "value": 5
+      "value": 0
     },
     "competence_5_1": {
       "state": "present",
@@ -102,7 +110,7 @@
     },
     "competence_5_3": {
       "state": "present",
-      "value": 6
+      "value": 3
     },
     "competence_5_4": {
       "state": "present",
@@ -134,10 +142,8 @@
     }
   },
   "expectedRuleIds": [
-    "teaching_resource_highlight",
-    "feedback_empower_highlight",
-    "emerging_tech_note",
-    "reading_boundaries"
+    "try_shared_resource",
+    "try_feedback"
   ],
   "expectedKind": "COMPUTED"
 }

@@ -1,12 +1,11 @@
 {
   "maturity": "EXPERIMENTAL",
-  "scope": "欧盟 DigCompEdu / SELFIEforTEACHERS 6 领域 32 项教师自评全景汇总包，严格保留逐项原始进阶定位，绝不合成总分或用于考核排名。",
+  "scope": "冻结六份简体中文试用模块，以原始的逐项里程碑供成年教师本人反思，不转化为考核分数。",
   "references": [
     {
-      "id": "eu_selfie4t_2022",
-      "citation": "European Commission, Joint Research Centre (JRC), SELFIEforTEACHERS Toolkit (2022), CC BY 4.0. 本包保留全部 32 项逐项定位且不合成总分；独立中文科普说明不代表欧盟委员会官方背书。",
+      "id": "interpretation_scope",
+      "citation": "European Union, SELFIEforTEACHERS toolkit, 2022–2023. CC BY 4.0. 平台中文适配和建议无欧盟背书。",
       "allowedClaims": [
-        "cross_source_condition",
         "independent_summary"
       ]
     }

@@ -4,14 +4,26 @@
   "contextDefinitionVersion": "1.0.0",
   "fields": [
     {
+      "contextKey": "subject_age_years",
+      "label": "你的周岁年龄",
+      "valueType": "number",
+      "required": true
+    },
+    {
+      "contextKey": "teaches_k12",
+      "label": "你目前是否在中小学有实际教学职责？",
+      "valueType": "boolean",
+      "required": true
+    },
+    {
       "contextKey": "teaching_stage",
-      "required": true,
+      "label": "你目前主要任教的学段",
       "valueType": "enum",
+      "required": true,
       "enumValues": [
-        "primary",
-        "middle",
-        "high",
-        "other"
+        "小学",
+        "初中",
+        "高中"
       ]
     }
   ]

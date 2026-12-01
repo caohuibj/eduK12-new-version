@@ -1,161 +1,51 @@
 {
   "version": "1.0.0",
   "applicability": {
-    "op": "any",
+    "op": "all",
     "conditions": [
       {
-        "op": "eq",
-        "evidenceKey": "teaching_stage",
-        "value": "primary"
+        "op": "gte",
+        "evidenceKey": "subject_age_years",
+        "value": 18
       },
       {
         "op": "eq",
-        "evidenceKey": "teaching_stage",
-        "value": "middle"
-      },
-      {
-        "op": "eq",
-        "evidenceKey": "teaching_stage",
-        "value": "high"
-      },
-      {
-        "op": "eq",
-        "evidenceKey": "teaching_stage",
-        "value": "other"
+        "evidenceKey": "teaches_k12",
+        "value": true
       }
     ]
   },
   "items": [
     {
-      "ruleId": "teaching_resource_highlight",
+      "ruleId": "try_shared_resource",
       "when": {
-        "op": "all",
-        "conditions": [
-          {
-            "op": "gte",
-            "evidenceKey": "competence_2_1",
-            "value": 5
-          },
-          {
-            "op": "gte",
-            "evidenceKey": "competence_3_1",
-            "value": 5
-          }
-        ]
-      },
-      "kind": "cross_source_condition",
-      "text": "备授课数字融合亮点：你在“查找选择数字资源（2.1）”和“课堂教学应用（3.1）”上都已进入高阶领航状态，不妨把现成好用的模板在教研组内分享一次，帮同伴省时间也能沉淀自己的教学法。",
-      "evidenceKeys": [
-        "competence_2_1",
-        "competence_3_1"
-      ],
-      "supportRefs": [
-        "eu_selfie4t_2022"
-      ]
-    },
-    {
-      "ruleId": "feedback_empower_highlight",
-      "when": {
-        "op": "all",
-        "conditions": [
-          {
-            "op": "gte",
-            "evidenceKey": "competence_4_3",
-            "value": 5
-          },
-          {
-            "op": "gte",
-            "evidenceKey": "competence_5_3",
-            "value": 5
-          }
-        ]
-      },
-      "kind": "cross_source_condition",
-      "text": "精准反馈与学生参与亮点：你已能顺手用数字反馈反哺教学计划（4.3）并带动学生主动参与（5.3），这是最能真正提升课堂获得感的组合之一。",
-      "evidenceKeys": [
-        "competence_4_3",
-        "competence_5_3"
-      ],
-      "supportRefs": [
-        "eu_selfie4t_2022"
-      ]
-    },
-    {
-      "ruleId": "gentle_start_suggestion",
-      "when": {
-        "op": "all",
-        "conditions": [
-          {
-            "op": "lte",
-            "evidenceKey": "competence_2_1",
-            "value": 2
-          },
-          {
-            "op": "lte",
-            "evidenceKey": "competence_3_1",
-            "value": 2
-          }
-        ]
-      },
-      "kind": "cross_source_condition",
-      "text": "减负起步切入点：完全不必一次铺开所有数字工具。下周只需要挑 1 个能直接替你省掉重复劳动的小场景（例如收集一次随堂小测或复用一套现成课件模板），体验到“省力”就是最好的起点。",
-      "evidenceKeys": [
-        "competence_2_1",
-        "competence_3_1"
-      ],
-      "supportRefs": [
-        "eu_selfie4t_2022"
-      ]
-    },
-    {
-      "ruleId": "emerging_tech_note",
-      "when": {
-        "op": "gte",
-        "evidenceKey": "competence_3_5",
-        "value": 4
+        "op": "eq",
+        "evidenceKey": "competence_2_5",
+        "value": 0
       },
       "kind": "independent_summary",
-      "text": "前沿技术主动探索：你在“新兴技术（3.5）”上已有实践积累，尝试新工具时继续守住学生隐私与原创思考底线，就能发挥更大价值。",
+      "text": "想先从共享资源试起，可以请一位同事推荐一个允许共享的素材，再一起确认署名和学生能否打开。",
       "evidenceKeys": [
-        "competence_3_5"
+        "competence_2_5"
       ],
       "supportRefs": [
-        "eu_selfie4t_2022"
+        "interpretation_scope"
       ]
     },
     {
-      "ruleId": "reading_boundaries",
+      "ruleId": "try_feedback",
       "when": {
-        "op": "any",
-        "conditions": [
-          {
-            "op": "present",
-            "evidenceKey": "competence_2_1"
-          },
-          {
-            "op": "present",
-            "evidenceKey": "competence_3_1"
-          },
-          {
-            "op": "present",
-            "evidenceKey": "competence_4_3"
-          },
-          {
-            "op": "present",
-            "evidenceKey": "competence_5_3"
-          }
-        ]
+        "op": "eq",
+        "evidenceKey": "competence_4_3",
+        "value": 0
       },
-      "kind": "limitation",
-      "text": "版权与边界说明：改编自 European Commission (JRC) SELFIEforTEACHERS Toolkit (2022)，遵循 CC BY 4.0 署名许可（不构成欧盟官方背书）。本图严格保留 32 项原始定位、绝不计算总分或平均分，仅作教师本人专业成长参考。",
+      "kind": "independent_summary",
+      "text": "想试试数字反馈，可以在一次常规作业上选一个清楚的标准，只给一条学生能马上执行的建议。",
       "evidenceKeys": [
-        "competence_2_1",
-        "competence_3_1",
-        "competence_4_3",
-        "competence_5_3"
+        "competence_4_3"
       ],
       "supportRefs": [
-        "eu_selfie4t_2022"
+        "interpretation_scope"
       ]
     }
   ],

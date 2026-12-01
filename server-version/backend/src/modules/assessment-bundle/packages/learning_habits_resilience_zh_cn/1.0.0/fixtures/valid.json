@@ -1,45 +1,38 @@
 {
   "values": {
-    "current_role": {
+    "grade_level": {
       "state": "present",
-      "value": "student"
+      "value": 8
+    },
+    "subject_age_years": {
+      "state": "present",
+      "value": 14
     },
     "self_control": {
       "state": "present",
       "value": 4
     },
+    "raw_total": {
+      "state": "present",
+      "value": 8
+    },
     "resilience": {
       "state": "present",
-      "value": 7
+      "value": 4
     },
-    "fixed_mindset": {
+    "general_fixed_mindset": {
       "state": "present",
-      "value": 2
-    },
-    "who5_raw": {
-      "state": "present",
-      "value": 11
-    },
-    "who5_percentage": {
-      "state": "present",
-      "value": 44
+      "value": 3
     }
   },
   "expectedRuleIds": [
-    "overdrive_burnout",
-    "high_resilience_note",
-    "growth_mindset_note",
-    "reading_boundaries"
+    "make_room"
   ],
   "expectedKind": "COMPUTED",
   "expectedDerived": {
-    "scalars": {
-      "control_position": 0.75,
-      "energy_position": 0.44
-    },
     "theme": {
       "state": "MATCHED",
-      "profileId": "overdrive_burnout"
+      "profileId": "make_room"
     }
   }
 }

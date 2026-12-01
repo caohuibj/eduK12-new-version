@@ -130,6 +130,7 @@ const packageV3Schema=packageV1Schema.extend({
   }),
   report:packageV1Schema.shape.report.extend({
     narrativeContent:z.literal('BUNDLE_OWNED_SELF').optional(),
+    notices:z.array(text).min(1).max(12).optional(),
     rows:z.array(z.object({
       rowKey:key,valueRef:rowRef,label:text,unit:z.enum(['sum','mean','count','ratio','position','score']),
       order:z.number().int().nonnegative().max(127),

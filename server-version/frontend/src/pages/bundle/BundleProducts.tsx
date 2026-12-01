@@ -35,6 +35,8 @@ export function BundleProducts() {
   const [resources, setResources] = useState<any>({ scales: [], cognitive: [], courses: [] })
   const [selection, setSelection] = useState(''), [name, setName] = useState(''), [courseId, setCourse] = useState('')
   const [publicEnabled, setPublic] = useState(false), [expiresAt, setExpiry] = useState('')
+  const [checkpointEnabled, setCheckpointEnabled] = useState(false)
+  const [localCognitiveEnabled, setLocalCognitiveEnabled] = useState(false)
   const [bindings, setBindings] = useState<Record<string,string>>({}), [grant, setGrant] = useState<any>(null)
   const [error, setError] = useState(''), [busy, setBusy] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -43,6 +45,7 @@ export function BundleProducts() {
   const requestIdentity = useRef({payload:'',id:''})
   const loadEpoch = useRef(0)
   const chosen = catalog.find(v => v.bundleKey + '@' + v.bundleVersion === selection)
+  const hasCognitive = Boolean(chosen?.slots.some((slot:{unitType:string}) => slot.unitType === 'COGNITIVE'))
   const load = useCallback(async () => {
     const epoch = ++loadEpoch.current
     setLoading(true); setError('')
@@ -70,9 +73,14 @@ export function BundleProducts() {
     try {
       const expiry = expiresAt ? parseLocalDateTime(expiresAt) : null
       if (publicEnabled && !expiry) throw new Error('请填写有效截止时间，格式为年-月-日 时:分')
+      const persistence = training && courseId && (checkpointEnabled || hasCognitive && localCognitiveEnabled)
+        ? { schemaVersion: 1, checkpoint: checkpointEnabled ? { enabled: true, ttlHours: 24 } : null,
+            localCognitive: hasCognitive && localCognitiveEnabled ? { enabled: true, ttlHours: 24 } : null }
+        : undefined
       const payload = { name: name || chosen.name,
         bundleKey: chosen.bundleKey, bundleVersion: chosen.bundleVersion, courseId: courseId || null, publicEnabled,
         expiresAt: expiry?.toISOString() ?? null,
+        ...(persistence ? { trainingPersistencePolicy: persistence } : {}),
         bindings: chosen.slots.filter((slot:any)=>slot.unitType!=='FORM').map((slot:any)=>({slotKey:slot.slotKey,
           ...(bindings[slot.slotKey]?{resourceId:bindings[slot.slotKey]}:{})})) }
       const fingerprint=JSON.stringify(payload)
@@ -109,9 +117,14 @@ export function BundleProducts() {
         {resources.courses.map((v:any)=><option key={v.id} value={v.id}>{v.title}</option>)}</select></label>
       <label className="block space-y-1"><input type="checkbox" checked={publicEnabled} onChange={e=>setPublic(e.target.checked)} />允许匿名参与</label>
       {publicEnabled && <label className="block space-y-1">截止时间<LocalDateTimeInput value={expiresAt} onChange={e=>setExpiry(e.target.value)} /><span className="block text-sm text-gray-600">按浏览器时区 {Intl.DateTimeFormat().resolvedOptions().timeZone} 输入，保存时转换为 UTC。</span></label>}
+      {training && courseId && <fieldset className="space-y-2">
+        <legend className="font-medium">作答恢复</legend>
+        <label className="block"><input type="checkbox" checked={checkpointEnabled} onChange={e=>setCheckpointEnabled(e.target.checked)} /> 保存可恢复草稿，最长 24 小时</label>
+        {hasCognitive && <label className="block"><input type="checkbox" checked={localCognitiveEnabled} onChange={e=>setLocalCognitiveEnabled(e.target.checked)} /> 在本机缓冲认知作答，最长 24 小时</label>}
+      </fieldset>}
       {chosen.slots.filter((v:any)=>['SCALE','COGNITIVE'].includes(v.unitType)).map((slot:any)=><div className="block" key={slot.slotKey}>
         {slot.slotKey} · {slot.instrumentKey} {slot.instrumentVersion}
-        {training ? <AssessmentToolPicker label={`${slot.slotKey} · ${slot.unitType==='SCALE'?'量表':'认知测验'}`} value={bindings[slot.slotKey] || ''} onChange={resourceId=>setBindings({...bindings,[slot.slotKey]:resourceId})} disabled={busy || loading} options={(slot.unitType==='SCALE'?resources.scales:resources.cognitive).filter((v:any)=>slot.unitType==='SCALE' ? v.code===slot.instrumentKey && v.version===slot.instrumentVersion : v.testType===slot.instrumentKey && v.configVersion===slot.instrumentVersion)} /> : <select aria-label={slot.slotKey} className="input w-full" value={bindings[slot.slotKey] || ''} onChange={e=>setBindings({...bindings,[slot.slotKey]:e.target.value})}>
+        {slot.standardCombinationHash ? <p className="text-sm text-gray-600">使用固定的已审校版本</p> : training ? <AssessmentToolPicker label={`${slot.slotKey} · ${slot.unitType==='SCALE'?'量表':'认知测验'}`} value={bindings[slot.slotKey] || ''} onChange={resourceId=>setBindings({...bindings,[slot.slotKey]:resourceId})} disabled={busy || loading} options={(slot.unitType==='SCALE'?resources.scales:resources.cognitive).filter((v:any)=>slot.unitType==='SCALE' ? v.code===slot.instrumentKey && v.version===slot.instrumentVersion : v.testType===slot.instrumentKey && v.configVersion===slot.instrumentVersion)} /> : <select aria-label={slot.slotKey} className="input w-full" value={bindings[slot.slotKey] || ''} onChange={e=>setBindings({...bindings,[slot.slotKey]:e.target.value})}>
           <option value="">选择精确匹配的测评</option>
           {(slot.unitType==='SCALE'?resources.scales:resources.cognitive).filter((v:any)=>slot.unitType==='SCALE'
             ? v.code===slot.instrumentKey && v.version===slot.instrumentVersion

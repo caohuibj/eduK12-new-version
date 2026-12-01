@@ -56,6 +56,7 @@ const slotSchema = z.object({
   instrumentKey: nonEmpty,
   instrumentVersion: exactVersion,
   respondentType: z.enum(['SELF', 'PARENT', 'TEACHER']),
+  standardCombinationHash: hexHash.optional(),
   valueSelectors: z.array(nonEmpty).optional(),
   admissionContext: z.object({
     assessmentContext: nonEmpty,
@@ -66,6 +67,9 @@ const slotSchema = z.object({
     birthYearMonthContextKey: z.string().regex(/^[a-z][a-z0-9_]*$/).optional(),
   }).strict().optional(),
 }).strict().superRefine((slot, ctx) => {
+  if (slot.standardCombinationHash && slot.unitType !== 'SCALE') {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['standardCombinationHash'], message: 'Standard combinations require a SCALE slot' })
+  }
   if (!slot.admissionContext) return
   if (slot.unitType !== 'SCALE' || new Set(slot.admissionContext.requirements.map(r => r.contextKey)).size !== slot.admissionContext.requirements.length) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['admissionContext'], message: 'START context requires a SCALE slot and unique context references' })

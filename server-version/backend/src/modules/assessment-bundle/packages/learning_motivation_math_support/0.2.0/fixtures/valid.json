@@ -2,40 +2,33 @@
   "values": {
     "grade_level": {
       "state": "present",
-      "value": 9
+      "value": 8
     },
-    "math_concept": {
+    "academic_self_concept": {
       "state": "present",
       "value": 4
     },
-    "math_efficacy": {
+    "academic_self_efficacy": {
       "state": "present",
-      "value": 4.2
+      "value": 4
     },
-    "math_value": {
+    "value": {
       "state": "present",
-      "value": 5.2
+      "value": 5
     },
-    "math_cost": {
+    "cost": {
       "state": "present",
-      "value": 4.8
+      "value": 5
     }
   },
   "expectedRuleIds": [
-    "high_cost_warning",
-    "high_value_note",
-    "concept_boost_note",
-    "reading_boundaries"
+    "time_pressure"
   ],
   "expectedKind": "COMPUTED",
   "expectedDerived": {
-    "scalars": {
-      "efficacy_position": 0.8,
-      "cost_position": 0.76
-    },
     "theme": {
       "state": "MATCHED",
-      "profileId": "high_cost_warning"
+      "profileId": "time_pressure"
     }
   }
 }

@@ -5,72 +5,74 @@
     "bundleVersion": "0.2.0",
     "status": "DRAFT",
     "category": "scale_self",
-    "name": "数学学习动力与信念体检｜科普版",
-    "description": "把数学自我底气、解题动手信心、有用感与耗能感放在同一张地图里看，帮你分辨“想学但太累”和“还没上手”，不贴固定标签、不做诊断或排名。",
+    "name": "我的数学学习动力",
+    "description": "从信心、解题把握、学习价值和时间负担四个角度回顾数学学习，选一个下一步可以试的小动作。",
     "respondentTypes": [
       "SELF"
     ],
     "initiationModes": [
       "TEACHER_ASSIGNMENT",
-      "STUDENT_COURSE",
-      "ANONYMOUS_SELF"
+      "STUDENT_COURSE"
     ],
     "population": {
       "subjectPopulation": "youth"
     },
     "slots": [
       {
-        "slotKey": "asc",
-        "unitType": "SCALE",
+        "slotKey": "context",
+        "unitType": "FORM",
         "position": 0,
+        "required": true,
+        "instrumentKey": "learning_motivation_math_support_context",
+        "instrumentVersion": "0.2.0",
+        "respondentType": "SELF"
+      },
+      {
+        "slotKey": "confidence",
+        "unitType": "SCALE",
+        "position": 1,
         "required": true,
         "instrumentKey": "academic_self_concept_mathematics_zh_cn",
         "instrumentVersion": "1.1.0",
         "respondentType": "SELF",
+        "standardCombinationHash": "42e42fb49a2d81456b3f8ddc4537c56cf3eb8cfb24ad782782d22c6e211e77d7",
         "valueSelectors": [
           "academic_self_concept"
         ]
       },
       {
-        "slotKey": "ase",
+        "slotKey": "efficacy",
         "unitType": "SCALE",
-        "position": 1,
+        "position": 2,
         "required": true,
         "instrumentKey": "academic_self_efficacy_mathematics_zh_cn",
         "instrumentVersion": "1.1.0",
         "respondentType": "SELF",
+        "standardCombinationHash": "c48bf903d65cbaa99e5a3418ca94b80caf2c0d3efc8d55e778580307afa128dc",
         "valueSelectors": [
           "academic_self_efficacy"
         ]
       },
       {
-        "slotKey": "vc",
+        "slotKey": "value_cost",
         "unitType": "SCALE",
-        "position": 2,
+        "position": 3,
         "required": true,
         "instrumentKey": "value_cost_mathematics_zh_cn",
         "instrumentVersion": "1.1.0",
         "respondentType": "SELF",
+        "standardCombinationHash": "57a490af0e0ce7fe427cf0ac2b5ad1e5b08c3ba7ebe0ad1650b0f2ef4ee02545",
         "valueSelectors": [
           "value",
           "cost"
         ]
-      },
-      {
-        "slotKey": "context",
-        "unitType": "FORM",
-        "position": 3,
-        "required": true,
-        "instrumentKey": "learning_motivation_math_context",
-        "instrumentVersion": "0.2.0",
-        "respondentType": "SELF"
       }
     ],
     "engine": {
       "key": "declarative-evidence-v1",
       "version": "1.2.0"
     },
-    "contextDefinitionKey": "learning_motivation_math_context",
+    "contextDefinitionKey": "learning_motivation_math_support_context",
     "contextDefinitionVersion": "0.2.0",
     "reportDefinitionKey": "learning_motivation_math_support_report",
     "reportDefinitionVersion": "0.2.0",
@@ -95,10 +97,8 @@
       "productionTriggerEnabled": false
     },
     "limitations": [
-      "本综合体检面向 7–12 年级学生数学学习自述，反映近阶段的主观体验，不是能力定性、学业排名或临床诊断。",
-      "“有用感（价值）”与“耗能感（代价）”互相独立，绝不做相减抵消，也不拼成一个模糊的“总动力分”。",
-      "组合画像采用项目理论锚点用于日常沟通与自我觉察；落在中间区间时保留原本多维样貌，不强行贴标签。",
-      "单份报告仅面向本人（及获准授权范围），校园教师端严守仅看群体统计、不泄露个人画像的边界。"
+      "仅用于 7–12 年级学生本人回顾数学学习。",
+      "组合提示来自项目的量尺分段，不用于排名、分班或预测成绩。学习价值和时间代价分别阅读。"
     ]
   },
   "files": {

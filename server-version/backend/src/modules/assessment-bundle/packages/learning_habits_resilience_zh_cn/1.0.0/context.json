@@ -4,13 +4,16 @@
   "contextDefinitionVersion": "1.0.0",
   "fields": [
     {
-      "contextKey": "current_role",
-      "required": true,
-      "valueType": "enum",
-      "enumValues": [
-        "student",
-        "adult"
-      ]
+      "contextKey": "subject_age_years",
+      "label": "你的周岁年龄",
+      "valueType": "number",
+      "required": true
+    },
+    {
+      "contextKey": "grade_level",
+      "label": "你目前读几年级？",
+      "valueType": "number",
+      "required": true
     }
   ]
 }

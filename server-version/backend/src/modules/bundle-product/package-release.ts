@@ -94,7 +94,7 @@ export async function installPackage(db: PrismaClient, actorId: string, raw: unk
     return installPreparedPackage(tx, actorId, prepared)
   })
 }
-async function assertPublishedDependencies(db: Prisma.TransactionClient, p: ReturnType<typeof parseDeclarativePackage>) {
+async function assertPublishedDependencies(db: Prisma.TransactionClient, p: ReturnType<typeof parseDeclarativePackage>, product?: StandardCombinationEntryProduct) {
     for(const slot of p.manifest.definition.slots){
       if(slot.unitType==='COGNITIVE'){
         const dep=p.manifest.cognitiveDependencies.find(d=>d.slotKey===slot.slotKey)!
@@ -104,11 +104,12 @@ async function assertPublishedDependencies(db: Prisma.TransactionClient, p: Retu
       if(slot.unitType==='SCALE'){
         const {getExecutableScalePackage}=await import('../scale/onboarding/executable-registry')
         const pkg=getExecutableScalePackage(slot.instrumentKey,slot.instrumentVersion)
-        if(!pkg)throw new Error('BUNDLE_SCALE_DEPENDENCY_UNAVAILABLE')
-        if(pkg.releaseStatus!=='PUBLISHED'){
+        if(!pkg||pkg.releaseStatus==='RETIRED')throw new Error('BUNDLE_SCALE_DEPENDENCY_UNAVAILABLE')
+        if(slot.standardCombinationHash||pkg.releaseStatus!=='PUBLISHED'){
           const {checkOnlineGitScaleRelease}=await import('./git-release-dependencies')
-          const checked=await checkOnlineGitScaleRelease(db,slot.instrumentKey,slot.instrumentVersion).catch(()=>({online:false,missingEntries:[]}))
-          if(!checked.online)throw new Error('BUNDLE_SCALE_DEPENDENCY_UNAVAILABLE')
+          const entries=product&&slot.standardCombinationHash?[product]:undefined
+          const checked=await checkOnlineGitScaleRelease(db,slot.instrumentKey,slot.instrumentVersion,entries,slot.standardCombinationHash)
+          if(!checked.online||checked.missingEntries.length)throw new Error('BUNDLE_SCALE_DEPENDENCY_UNAVAILABLE')
         }
       }
       if(slot.unitType==='SITUATIONAL'){const {selectPublishedSituationPackage,listSituationPackages}=await import('../situational/situation-package.registry');if(!selectPublishedSituationPackage(listSituationPackages(),slot.instrumentKey,slot.instrumentVersion))throw new Error('BUNDLE_SJT_DEPENDENCY_UNAVAILABLE')}
@@ -292,12 +293,12 @@ export async function assertPackageAdmission(db:Prisma.TransactionClient,raw:unk
   const p=parseDeclarativePackage(raw),d=p.manifest.definition
   await db.$queryRaw`SELECT id FROM bundle_package_releases WHERE "bundleKey"=${d.bundleKey} AND "bundleVersion"=${d.bundleVersion} FOR SHARE`
   const row=await db.bundlePackageRelease.findUnique({where:{bundleKey_bundleVersion:{bundleKey:d.bundleKey,bundleVersion:d.bundleVersion}}})
-  const admitted = await validatePackageAdmission(db,p,row)
+  const admitted = await validatePackageAdmission(db,p,row,undefined,product)
   if (product) await assertPackageEntryPolicy(db, admitted, product)
   return admitted
 }
 async function validatePackageAdmission(
-  db: Prisma.TransactionClient, p: Package, row: BundlePackageRelease | null, preparedContentHash?: string,
+  db: Prisma.TransactionClient, p: Package, row: BundlePackageRelease | null, preparedContentHash?: string, product?: StandardCombinationEntryProduct,
 ) {
   if (!row || row.status !== 'PUBLISHED' || row.contentHash !== (preparedContentHash ?? hashDeclarativePackage(p))) {
     throw new Error('BUNDLE_PACKAGE_NOT_PUBLISHED')
@@ -308,7 +309,7 @@ async function validatePackageAdmission(
     const blockers = dependencyBlockers(p)
     if (blockers.length) throw new Error(blockers.join('; '))
   }
-  await assertPublishedDependencies(db, p)
+  await assertPublishedDependencies(db, p, product)
   return row
 }
 /** Exact public-directory consumption: one locked source read, with the SAME
@@ -318,7 +319,7 @@ export async function readPackageReleaseAdmission(db:Prisma.TransactionClient,ve
   if(!row)throw new Error('BUNDLE_PACKAGE_NOT_PUBLISHED')
   const p=parseDeclarativePackage(row.content),d=p.manifest.definition
   if(d.bundleKey!==row.bundleKey||d.bundleVersion!==row.bundleVersion)throw new Error('BUNDLE_CONTENT_HASH_MISMATCH')
-  const admitted = await validatePackageAdmission(db,p,row)
+  const admitted = await validatePackageAdmission(db,p,row,undefined,product)
   if (product) await assertPackageEntryPolicy(db, admitted, product)
   return admitted
 }

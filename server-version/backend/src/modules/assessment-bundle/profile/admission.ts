@@ -1,8 +1,20 @@
 import type { BundleContextFieldDefinitionV1 } from '../context'
 import type { DeclarativePackage } from '../onboarding/contract'
+import { getScaleInstrumentSource } from '../../scale/onboarding/instrument-registry'
 /** Collection metadata, never a grant, role assignment or participant-data read permission.
  * Only the original grade answer feeds the canonical unit grade eligibility context. */
 export function profileContextForm(pack:DeclarativePackage|undefined,field:BundleContextFieldDefinitionV1){
+  if(pack?.schemaVersion===3&&field.contextKey==='grade_level'&&field.valueType==='number'&&field.required){
+    const gradeScopes=pack.manifest.definition.slots.filter(slot=>slot.unitType==='SCALE')
+      .flatMap(slot=>{
+        const grades=getScaleInstrumentSource(slot.instrumentKey,slot.instrumentVersion)?.applicability?.subject?.grades
+        return grades?.length?[grades]:[]
+      })
+    const choices=Array.from({length:12},(_,index)=>String(index+1))
+      .filter(grade=>gradeScopes.every(scope=>scope.some(value=>value===grade)))
+    return {formType:'single_choice',formLabel:field.label??'年级',contextKey:'gradeLevel',
+      formOptions:choices.map(grade=>({value:grade,label:grade+' 年级'}))}
+  }
   if(pack?.schemaVersion!==2)return null
   const applicability=pack.profile.applicability
   if('kind' in applicability){

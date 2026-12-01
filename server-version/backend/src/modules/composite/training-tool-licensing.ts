@@ -64,8 +64,8 @@ export async function authorizeTrainingPublishKeys(tx: Prisma.TransactionClient,
 /** Use only inside the formal publication transaction. */
 export async function authorizeTrainingStandardPublication(tx: Prisma.TransactionClient, publication: Publication, frozenContent?: unknown) {
   if (!isToolLicensingEnabled('TRAINING')) return
-  if (publication.productKind !== 'QUESTIONNAIRE' || publication.status !== 'DRAFT'
-    || !['COURSE', 'GENERAL'].includes(publication.questionnaireType ?? '')) return
+  if (publication.status !== 'DRAFT' || (publication.productKind !== 'ASSESSMENT_BUNDLE'
+    && (publication.productKind !== 'QUESTIONNAIRE' || !['COURSE', 'GENERAL'].includes(publication.questionnaireType ?? '')))) return
   const keys = new Set<string>()
   for (const item of publication.items) {
     if (item.type !== 'SCALE' || item.standardCombinationSource == null) continue

@@ -1,12 +1,13 @@
 {
   "schemaVersion": 1,
-  "contextDefinitionKey": "learning_motivation_math_context",
+  "contextDefinitionKey": "learning_motivation_math_support_context",
   "contextDefinitionVersion": "0.2.0",
   "fields": [
     {
       "contextKey": "grade_level",
-      "required": true,
-      "valueType": "number"
+      "label": "你目前读几年级？",
+      "valueType": "number",
+      "required": true
     }
   ]
 }

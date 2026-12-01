@@ -29,10 +29,11 @@ describe('Wave-1 flagship popular-science DECL_v3 bundles', () => {
     })
   })
 
-  it('validates learning_habits_resilience_zh_cn@1.0.0 with WHO-5 non-commercial license and four entries', () => {
+  it('validates learning_habits_resilience_zh_cn@1.0.0 within the shared youth population and WHO-5 license', () => {
     const pack = loadPackage(path.join(PACKAGES_ROOT, 'learning_habits_resilience_zh_cn', '1.0.0'))
     expect(pack.schemaVersion).toBe(3)
     expect(pack.manifest.definition.publicationRequirements.nonCommercialOnly).toBe(true)
+    expect(pack.manifest.definition.population).toMatchObject({ subjectPopulation: 'youth', subjectMinAgeYears: 12, subjectMaxAgeYears: 18 })
     expect(pack.manifest.definition.limitations.join(' ')).toContain('CC BY-NC-SA 3.0 IGO')
     expect(dependencyBlockers(pack)).toEqual([])
     expect(verifyPackageFixtures(pack)).toHaveLength(4)
@@ -42,7 +43,7 @@ describe('Wave-1 flagship popular-science DECL_v3 bundles', () => {
       releaseKey: '1.0.0',
       state: 'ONLINE',
       effectiveState: 'ONLINE',
-      allowedEntries: ['TRAINING', 'SCHOOL', 'TEACHER', 'SURVEY'],
+      allowedEntries: ['TRAINING', 'SCHOOL', 'SURVEY'],
     })
   })
 
@@ -53,7 +54,7 @@ describe('Wave-1 flagship popular-science DECL_v3 bundles', () => {
     expect(pack.rules.theme).toBeUndefined()
     expect(pack.report.rows).toHaveLength(32)
     expect(pack.manifest.definition.limitations.join(' ')).toContain('CC BY 4.0')
-    expect(pack.manifest.definition.limitations.join(' ')).toContain('绝不合成任何领域总分')
+    expect(pack.manifest.definition.limitations.join(' ')).toContain('无领域均分及总体分数')
     expect(dependencyBlockers(pack)).toEqual([])
     expect(verifyPackageFixtures(pack)).toHaveLength(4)
 
@@ -75,7 +76,7 @@ describe('Bundle theme cohort summary (School teacher privacy boundary)', () => 
       { state: 'WITHHELD', profileId: null },
     ])
     expect(summary.status).toBe('SUPPRESSED_SMALL_COHORT')
-    expect(summary.respondentCount).toBe(2)
+    expect(summary.respondentCount).toBeNull()
     expect(summary.buckets).toEqual([])
   })
 

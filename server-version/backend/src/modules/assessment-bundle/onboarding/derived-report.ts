@@ -17,6 +17,7 @@ export interface DerivedBundleView {
   maxSets:Array<Omit<ExactMaximumSet,'state'|'inputKeys'>&{state:DerivedState|'redacted'}>
   theme:(Omit<DerivedTheme,'state'>&{state:DerivedTheme['state']|'WITHHELD'})|null
   conclusions:DerivedConclusion[]
+  notices?:string[]
   blocks:Array<{blockId:string;kind:'evidence'|'conclusions'|'limitations';title:string;rowKeys:string[];maxSetKeys:string[];ruleIds:string[]}>
 }
 const savedPayload=z.object({
@@ -84,6 +85,7 @@ export function projectDerivedBundleView(input:{
   }
   const conclusions=payload.conclusions.filter(c=>allowedRules.has(c.ruleId)&&narratable(c.evidenceKeys)&&(c.kind==='limitation'||c.evidenceKeys.every(k=>byKey.get(k)?.quality==='interpretable'&&byKey.get(k)?.value.state==='present')))
   return {schemaVersion:'bundle-derived-view-v1',rows,maxSets,theme,conclusions,
+    ...(blocks.length&&pack.report.notices?{notices:[...pack.report.notices]}:{}),
     blocks:blocks.map(b=>({blockId:b.blockId,kind:b.kind,title:b.title,rowKeys:b.rowKeys??[],maxSetKeys:b.maxSetKeys??[],ruleIds:conclusions.filter(c=>b.ruleIds.includes(c.ruleId)).map(c=>c.ruleId)})),
   }
 }

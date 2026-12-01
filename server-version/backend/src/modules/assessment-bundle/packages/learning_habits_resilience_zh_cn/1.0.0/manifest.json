@@ -5,40 +5,52 @@
     "bundleVersion": "1.0.0",
     "status": "DRAFT",
     "category": "scale_self",
-    "name": "日常自控、抗压韧性与情绪电量体检｜科普版",
-    "description": "把“刹车力（自控习惯）”“回弹力（韧性）”“近两周情绪电量（WHO-5）”与“成长升级信念”放在一起对照看，帮你区分“自律稳进”和“低电硬扛”。限非商业用途，非医学诊断。",
+    "name": "学习习惯与恢复状态",
+    "description": "看看平常怎样坚持和调整，也想一想最近两周的休息与精神状态。",
     "respondentTypes": [
       "SELF"
     ],
     "initiationModes": [
       "TEACHER_ASSIGNMENT",
-      "STUDENT_COURSE",
-      "ANONYMOUS_SELF"
+      "STUDENT_COURSE"
     ],
     "population": {
-      "subjectPopulation": "unspecified"
+      "subjectPopulation": "youth",
+      "subjectMinAgeYears": 12,
+      "subjectMaxAgeYears": 18
     },
     "slots": [
       {
-        "slotKey": "bscs",
-        "unitType": "SCALE",
+        "slotKey": "context",
+        "unitType": "FORM",
         "position": 0,
+        "required": true,
+        "instrumentKey": "learning_habits_resilience_zh_cn_context",
+        "instrumentVersion": "1.0.0",
+        "respondentType": "SELF"
+      },
+      {
+        "slotKey": "control",
+        "unitType": "SCALE",
+        "position": 1,
         "required": true,
         "instrumentKey": "bscs_zh_cn",
         "instrumentVersion": "1.1.0",
         "respondentType": "SELF",
+        "standardCombinationHash": "4dcc7aaf56c6abbf893a63e3c2b1eee1bfe8e824f14ec8bc7b1fe5642e64dafc",
         "valueSelectors": [
           "self_control"
         ]
       },
       {
-        "slotKey": "cdrisc",
+        "slotKey": "resilience",
         "unitType": "SCALE",
-        "position": 1,
+        "position": 2,
         "required": true,
         "instrumentKey": "cdrisc2_zh_cn",
         "instrumentVersion": "1.0.1",
         "respondentType": "SELF",
+        "standardCombinationHash": "4659fc12a3c871431a950caf712613a666615ee3f9a8c6ce1df182e3edfc64fc",
         "valueSelectors": [
           "resilience"
         ]
@@ -46,36 +58,28 @@
       {
         "slotKey": "mindset",
         "unitType": "SCALE",
-        "position": 2,
+        "position": 3,
         "required": true,
         "instrumentKey": "general_fixed_mindset_zh_cn",
         "instrumentVersion": "1.1.0",
         "respondentType": "SELF",
+        "standardCombinationHash": "e670942795e05d54b3fff7e2d768dfea956223120f42a1b8ad9847947fab368e",
         "valueSelectors": [
           "general_fixed_mindset"
         ]
       },
       {
-        "slotKey": "who5",
+        "slotKey": "wellbeing",
         "unitType": "SCALE",
-        "position": 3,
+        "position": 4,
         "required": true,
         "instrumentKey": "who5",
         "instrumentVersion": "1.1.0",
         "respondentType": "SELF",
+        "standardCombinationHash": "f4c5a2875822465d2d40ea760e82b90b854220d0627f4dea9c2b869d77bcc0e3",
         "valueSelectors": [
-          "raw_total",
-          "percentage"
+          "raw_total"
         ]
-      },
-      {
-        "slotKey": "context",
-        "unitType": "FORM",
-        "position": 4,
-        "required": true,
-        "instrumentKey": "learning_habits_resilience_zh_cn_context",
-        "instrumentVersion": "1.0.0",
-        "respondentType": "SELF"
       }
     ],
     "engine": {
@@ -108,9 +112,9 @@
       "productionTriggerEnabled": false
     },
     "limitations": [
-      "本综合包包含世界卫生组织 WHO-5 幸福感指数量表（World Health Organization, CC BY-NC-SA 3.0 IGO），仅限非商业教育与科研用途。",
-      "所有结果均反映近期主观自评状态，不构成抑郁/焦虑等医学筛查结论或人格定性；如持续感到精力低落，请及时向信赖的师长、亲友或专业心理支持机构寻求帮助。",
-      "自控习惯、韧性、心态信念与近两周情绪电量分别计分、绝不强行相加成综合总分。"
+      "仅限 12–18 岁且 7–12 年级学生本人非商业作答。",
+      "每项工具的时间范围不同。组合提示仅用于本人反思，不用于心理诊断，也不保证某项做法有效。",
+      "WHO-5 原作 © WHO 2024，CC BY-NC-SA 3.0 IGO。中文版使用 WHO 收录的 Chinese PR 译本。组合报告的提示为平台原创。"
     ]
   },
   "files": {

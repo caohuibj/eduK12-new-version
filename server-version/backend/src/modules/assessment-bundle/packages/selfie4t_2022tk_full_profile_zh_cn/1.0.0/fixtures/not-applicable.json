@@ -1,8 +1,16 @@
 {
   "values": {
+    "subject_age_years": {
+      "state": "present",
+      "value": 28
+    },
+    "teaches_k12": {
+      "state": "present",
+      "value": false
+    },
     "teaching_stage": {
       "state": "present",
-      "value": "unknown_stage"
+      "value": "初中"
     },
     "competence_1_1": {
       "state": "present",
@@ -58,7 +66,7 @@
     },
     "competence_2_5": {
       "state": "present",
-      "value": 3
+      "value": 0
     },
     "competence_3_1": {
       "state": "present",
@@ -90,7 +98,7 @@
     },
     "competence_4_3": {
       "state": "present",
-      "value": 3
+      "value": 0
     },
     "competence_5_1": {
       "state": "present",

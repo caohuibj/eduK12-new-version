@@ -3,12 +3,19 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { PrismaClient } from '@prisma/client'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { prisma } from '../../config/database'
 import { hashDeclarativePackage, type DeclarativePackage } from '../../modules/assessment-bundle/onboarding/contract'
+import { packageEntry } from '../../modules/assessment-bundle/onboarding/catalog'
 import { writePackage } from '../../modules/assessment-bundle/onboarding/loader'
 import { scaffoldPackage } from '../../modules/assessment-bundle/onboarding/template'
 import { applyBundleGitReleases, prepareBundleGitReleases } from '../../modules/bundle-product/git-release'
-import { changePackageStatus, installPackage, publishPackage } from '../../modules/bundle-product/package-release'
+import { assertPackageAdmission, changePackageStatus, installPackage, publishPackage } from '../../modules/bundle-product/package-release'
+import { BundleDefinitionProvider } from '../../modules/bundle-product/definition-provider'
+import { createBundleProductService } from '../../modules/bundle-product/service'
+import { grantTrainingStandardCombinationUse } from '../../modules/measurement-content/standard-combination-use'
+import { loadDeclaredScaleReleases } from '../../modules/scale/declarative/load'
+import { applyGitScaleReleases, lockGitReleaseSnapshot, prepareGitScaleReleases } from '../../modules/scale/onboarding/git-release-publication'
 import { ensureGitScalePublisher } from '../../modules/scale/onboarding/git-release-actor'
 import { publishStaticMeasurementFixture } from '../fixtures/published-measurement'
 import { integrationDatabaseUrl, requireIsolatedReleaseDatabase } from '../integration/integration-env'
@@ -145,4 +152,60 @@ suite('declared Bundle releases in an isolated PostgreSQL transaction', () => {
     await expect(sync()).rejects.toThrow('BUNDLE_GIT_MANUAL_RELEASE_CONFLICT')
     expect(await read(manual)).toEqual(first)
   })
+
+  it('publishes the exact Wave 1 dependencies and requires exact use to create a Training Bundle', async () => {
+    vi.stubEnv('BUNDLE_PRODUCTS_ENABLED', 'true')
+    vi.stubEnv('DATA_ENCRYPTION_KEY', process.env.DATA_ENCRYPTION_KEY || 'a'.repeat(64))
+    try {
+      const wave = await prepareBundleGitReleases(path.resolve('src/modules/assessment-bundle/packages'))
+      const plan = wave.filter(tool => ['learning_motivation_math_support', 'learning_habits_resilience_zh_cn',
+        'selfie4t_2022tk_full_profile_zh_cn'].includes(tool.key))
+      const releases = plan.flatMap(tool => tool.releases)
+      const math = releases.find(release => release.pack.manifest.definition.bundleKey === 'learning_motivation_math_support')!
+      const slots = math.pack.manifest.definition.slots.filter(slot => slot.unitType === 'SCALE')
+      const scaleKeys = [...new Set(releases.flatMap(release => release.pack.manifest.definition.slots
+        .filter(slot => slot.unitType === 'SCALE').map(slot => slot.instrumentKey)))].sort()
+      const scales = prepareGitScaleReleases(loadDeclaredScaleReleases(path.resolve('src/modules/scale/instruments'), scaleKeys))
+      await db.$transaction(async tx => {
+        await lockGitReleaseSnapshot(tx, actor)
+        await applyGitScaleReleases(scales, tx, actor, commit)
+        await applyBundleGitReleases(plan, tx, actor, commit)
+      }, { timeout: 90_000 })
+      for (const release of releases) {
+        for (const product of ['TRAINING', 'SCHOOL', 'TEACHER', 'SURVEY'] as const) {
+          const admit = db.$transaction(tx => assertPackageAdmission(tx, release.pack, product))
+          if (release.allowedEntries.includes(product)) await expect(admit).resolves.toMatchObject({ status: 'PUBLISHED' })
+          else await expect(admit).rejects.toThrow()
+        }
+      }
+      const teacher = await db.user.create({ data: { username: 'wave1-teacher-' + suffix, passwordHash: 'fixture-only',
+        role: 'TEACHER', platformRole: 'STANDARD', teacherApproved: true, accountDomain: 'TRAINING' } })
+      await db.adminEntryGrant.create({ data: { id: randomUUID(), userId: teacher.id, entry: 'TRAINING', grantedBy: systemAdmin } })
+      const course = await db.course.create({ data: { creatorId: teacher.id, title: 'Synthetic class',
+        courseCode: 'wave1-' + suffix, courseType: 'TRAINING_COURSE', status: 'PUBLISHED' } })
+      const service = createBundleProductService(new BundleDefinitionProvider([packageEntry(math.pack)]))
+      const teacherActor = { userId: teacher.id, role: 'ADMIN' as const }
+      const input = { requestId: randomUUID(), bundleKey: 'learning_motivation_math_support', bundleVersion: '0.2.0',
+        name: 'Synthetic Training delivery', courseId: course.id, bindings: slots.map(({slotKey}) => ({slotKey})) }
+      await expect(service.create(teacherActor, input)).rejects.toThrow('Training 使用授权不可用')
+      for (const slot of slots) {
+        const [row] = await db.$queryRaw<Array<{ id: string }>>`
+          SELECT id FROM survey_standard_releases WHERE combination_hash = ${slot.standardCombinationHash} AND state = 'ONLINE'
+        `
+        await grantTrainingStandardCombinationUse(teacher.id, row.id, { requestId: randomUUID(), userId: teacher.id,
+          combinationHash: slot.standardCombinationHash }, { tokenVersion: 0, adminSessionId: randomUUID(),
+          adminVerifiedAt: Math.floor(Date.now()/1000), adminAuthenticationMethod: 'TOTP' })
+      }
+      const created = await service.create(teacherActor, input)
+      const placed = await service.publish(teacherActor, created.id, created.revision)
+      expect(placed.status).toBe('PUBLISHED')
+      expect(placed.items.filter(item => item.type === 'SCALE').map(item => item.standardCombinationSource))
+        .toEqual(slots.map(slot => expect.objectContaining({ reference: expect.objectContaining({
+          combination: expect.objectContaining({ combinationHash: slot.standardCombinationHash }),
+        }) })))
+    } finally {
+      await prisma.$disconnect()
+      vi.unstubAllEnvs()
+    }
+  }, 90_000)
 })

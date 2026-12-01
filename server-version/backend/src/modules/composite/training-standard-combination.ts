@@ -42,8 +42,10 @@ export async function prepareTrainingStandardItemSource(tx:Prisma.TransactionCli
  item:{id:string;scaleId:string},selection:z.infer<typeof trainingStandardSelectionSchema>,purpose:Purpose='NEW_REFERENCE',useGrantId?:string,useGrantVersion?:number){
  const pointer=standardCombinationPointerSchema.parse({releaseId:selection.releaseId,combinationHash:selection.combinationHash})
  const expected=selection.selectedBinding===undefined?null:selectedConfigurationPointerSchema.parse(selection.selectedBinding)
- if(composite.productKind!=='QUESTIONNAIRE'||!['COURSE','GENERAL'].includes(composite.questionnaireType)
-  ||composite.questionnaireType==='GENERAL'&&(composite.courseId!=null||(composite.questionnaireCourses??[]).length>0)
+ const questionnaire=composite.productKind==='QUESTIONNAIRE'&&['COURSE','GENERAL'].includes(composite.questionnaireType)
+  &&(composite.questionnaireType!=='GENERAL'||composite.courseId==null&&(composite.questionnaireCourses??[]).length===0)
+ const bundle=composite.productKind==='ASSESSMENT_BUNDLE'&&(composite.courseId!=null||composite.publicEnabled===true)
+ if(!questionnaire&&!bundle
   ||purpose==='NEW_REFERENCE'&&!['DRAFT','PUBLISHED'].includes(composite.status))fail('COMPOSITE_UNAVAILABLE')
  const [header]=await tx.$queryRaw<Array<{tool_key:string;instrument_version:string;native_scale_id:string|null;measurement_release:{releaseId:string}|null}>>(Prisma.sql`
   SELECT tool_key,snapshot->>'instrumentVersion' AS instrument_version,snapshot#>>'{parts,CONTENT,reference,metadata,databaseSource,scaleId}' AS native_scale_id,measurement_release FROM survey_standard_releases WHERE id=${pointer.releaseId}`)

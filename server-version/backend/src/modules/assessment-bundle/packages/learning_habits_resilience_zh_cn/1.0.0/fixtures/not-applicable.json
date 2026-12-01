@@ -1,28 +1,28 @@
 {
   "values": {
-    "current_role": {
+    "grade_level": {
       "state": "present",
-      "value": "other"
+      "value": 8
+    },
+    "subject_age_years": {
+      "state": "present",
+      "value": 19
     },
     "self_control": {
       "state": "present",
-      "value": 3.5
+      "value": 4
+    },
+    "raw_total": {
+      "state": "present",
+      "value": 8
     },
     "resilience": {
       "state": "present",
-      "value": 5
+      "value": 4
     },
-    "fixed_mindset": {
+    "general_fixed_mindset": {
       "state": "present",
       "value": 3
-    },
-    "who5_raw": {
-      "state": "present",
-      "value": 15
-    },
-    "who5_percentage": {
-      "state": "present",
-      "value": 60
     }
   },
   "expectedRuleIds": [],

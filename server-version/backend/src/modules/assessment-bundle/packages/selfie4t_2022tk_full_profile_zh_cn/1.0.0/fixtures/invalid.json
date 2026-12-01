@@ -1,8 +1,16 @@
 {
   "values": {
+    "subject_age_years": {
+      "state": "present",
+      "value": 28
+    },
+    "teaches_k12": {
+      "state": "present",
+      "value": true
+    },
     "teaching_stage": {
       "state": "present",
-      "value": "middle"
+      "value": "初中"
     },
     "competence_1_1": {
       "state": "present",
@@ -41,7 +49,8 @@
       "value": 3
     },
     "competence_2_1": {
-      "state": "invalid"
+      "state": "present",
+      "value": 3
     },
     "competence_2_2": {
       "state": "present",
@@ -57,10 +66,11 @@
     },
     "competence_2_5": {
       "state": "present",
-      "value": 3
+      "value": 0
     },
     "competence_3_1": {
-      "state": "invalid"
+      "state": "present",
+      "value": 3
     },
     "competence_3_2": {
       "state": "present",
@@ -87,8 +97,7 @@
       "value": 3
     },
     "competence_4_3": {
-      "state": "present",
-      "value": 3
+      "state": "invalid"
     },
     "competence_5_1": {
       "state": "present",
@@ -132,7 +141,7 @@
     }
   },
   "expectedRuleIds": [
-    "reading_boundaries"
+    "try_shared_resource"
   ],
   "expectedKind": "COMPUTED"
 }

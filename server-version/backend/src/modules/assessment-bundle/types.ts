@@ -50,6 +50,8 @@ export interface BundleSlotDefinitionV1 {
   instrumentKey: string
   instrumentVersion: string
   respondentType: BundleRespondentTypeV1
+  /** Approved C/P/R combination for this exact SCALE slot. */
+  standardCombinationHash?: string
   /** SCALE score keys or COGNITIVE metric keys. FORM omits this. */
   valueSelectors?: string[]
   /** Optional source-owned START context; delivery mode remains independent. */

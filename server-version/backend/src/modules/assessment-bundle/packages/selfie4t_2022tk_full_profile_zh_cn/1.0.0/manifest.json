@@ -5,28 +5,37 @@
     "bundleVersion": "1.0.0",
     "status": "DRAFT",
     "category": "scale_self",
-    "name": "教师数字胜任力 6 领域全景自检（SELFIEforTEACHERS）｜科普版",
-    "description": "完整呈现欧盟 DigCompEdu / SELFIEforTEACHERS 全部 6 个领域 32 项能力进阶定位，严守不计算总分与不排名原则，帮助教师发现已有亮点并挑出下学期最省力的 1–2 个切入点。",
+    "name": "教师数字教学实践全景",
+    "description": "在六个领域逐项回顾自己的数字教学做法，选一两件下学期可以尝试的事。",
     "respondentTypes": [
       "SELF"
     ],
     "initiationModes": [
-      "TEACHER_ASSIGNMENT",
-      "STUDENT_COURSE",
-      "ANONYMOUS_SELF"
+      "TEACHER_ASSIGNMENT"
     ],
     "population": {
-      "subjectPopulation": "adult"
+      "subjectPopulation": "adult",
+      "subjectMinAgeYears": 18
     },
     "slots": [
       {
-        "slotKey": "area1_engagement",
-        "unitType": "SCALE",
+        "slotKey": "context",
+        "unitType": "FORM",
         "position": 0,
+        "required": true,
+        "instrumentKey": "selfie4t_2022tk_full_profile_zh_cn_context",
+        "instrumentVersion": "1.0.0",
+        "respondentType": "SELF"
+      },
+      {
+        "slotKey": "professional_engagement",
+        "unitType": "SCALE",
+        "position": 1,
         "required": true,
         "instrumentKey": "selfie4t_2022tk_professional_engagement_zh_cn_teacher_self",
         "instrumentVersion": "1.0.0",
         "respondentType": "SELF",
+        "standardCombinationHash": "80c495900f3dc98a15f2da277c4d499adea5ac6d3523ef43ca743924c34d05b2",
         "valueSelectors": [
           "competence_1_1",
           "competence_1_2",
@@ -40,13 +49,14 @@
         ]
       },
       {
-        "slotKey": "area2_resources",
+        "slotKey": "digital_resources",
         "unitType": "SCALE",
-        "position": 1,
+        "position": 2,
         "required": true,
         "instrumentKey": "selfie4t_2022tk_digital_resources_zh_cn_teacher_self",
         "instrumentVersion": "1.0.0",
         "respondentType": "SELF",
+        "standardCombinationHash": "421d5228bd91fc85ba027b1b6ff35c8e3330e755e1af51f60183413bdfa41a4d",
         "valueSelectors": [
           "competence_2_1",
           "competence_2_2",
@@ -56,13 +66,14 @@
         ]
       },
       {
-        "slotKey": "area3_teaching",
+        "slotKey": "teaching_learning",
         "unitType": "SCALE",
-        "position": 2,
+        "position": 3,
         "required": true,
         "instrumentKey": "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self",
         "instrumentVersion": "1.0.0",
         "respondentType": "SELF",
+        "standardCombinationHash": "5c4ce40e8883d5eb704789946192c7d0b67fd6625773f42ee4a31da6787a9d23",
         "valueSelectors": [
           "competence_3_1",
           "competence_3_2",
@@ -72,13 +83,14 @@
         ]
       },
       {
-        "slotKey": "area4_assessment",
+        "slotKey": "assessment",
         "unitType": "SCALE",
-        "position": 3,
+        "position": 4,
         "required": true,
         "instrumentKey": "selfie4t_2022tk_assessment_zh_cn_teacher_self",
         "instrumentVersion": "1.0.0",
         "respondentType": "SELF",
+        "standardCombinationHash": "d099908b3d514835243e3755614fcc3a49413b4c09055f5a6362f002b049c32c",
         "valueSelectors": [
           "competence_4_1",
           "competence_4_2",
@@ -86,13 +98,14 @@
         ]
       },
       {
-        "slotKey": "area5_empowering",
+        "slotKey": "empowering_learners",
         "unitType": "SCALE",
-        "position": 4,
+        "position": 5,
         "required": true,
         "instrumentKey": "selfie4t_2022tk_empowering_learners_zh_cn_teacher_self",
         "instrumentVersion": "1.0.0",
         "respondentType": "SELF",
+        "standardCombinationHash": "9e58e1cb1653c979997c4666b87aeaeb6e03271da494ab905c2bbc9e41e6e1b9",
         "valueSelectors": [
           "competence_5_1",
           "competence_5_2",
@@ -101,13 +114,14 @@
         ]
       },
       {
-        "slotKey": "area6_learners_dc",
+        "slotKey": "learners_digital_competence",
         "unitType": "SCALE",
-        "position": 5,
+        "position": 6,
         "required": true,
         "instrumentKey": "selfie4t_2022tk_learners_digital_competence_zh_cn_teacher_self",
         "instrumentVersion": "1.0.0",
         "respondentType": "SELF",
+        "standardCombinationHash": "4637b7d3d7fef735db5b21fc4b2019e46dbe09d9714e1dd3b1b5e6ec75a18b72",
         "valueSelectors": [
           "competence_6_1",
           "competence_6_2",
@@ -116,15 +130,6 @@
           "competence_6_5",
           "competence_6_6"
         ]
-      },
-      {
-        "slotKey": "context",
-        "unitType": "FORM",
-        "position": 6,
-        "required": true,
-        "instrumentKey": "selfie4t_2022tk_full_profile_zh_cn_context",
-        "instrumentVersion": "1.0.0",
-        "respondentType": "SELF"
       }
     ],
     "engine": {
@@ -141,7 +146,7 @@
       "languageGate": true,
       "reportGate": true,
       "safetyGate": false,
-      "nonCommercialOnly": false
+      "nonCommercialOnly": true
     },
     "rightsRequirements": {
       "required": true,
@@ -159,9 +164,9 @@
       "productionTriggerEnabled": false
     },
     "limitations": [
-      "本全景自检改编自欧盟委员会联合研究中心（European Commission, JRC）SELFIEforTEACHERS Toolkit (2022)，依据 CC BY 4.0 许可使用；本平台科普解读为独立编排，不代表欧盟委员会官方背书。",
-      "严格遵守原工具方法边界：32 项能力分别保留原始进阶定位，绝不合成任何领域总分、平均分或综合等级。",
-      "结果仅用于教师本人专业反思与减负增效，严禁用于绩效考核、职称评审或教师间排名。"
+      "仅限成年中小学教师非商业本人自评。里程碑是每一项的自述进度，无领域均分及总体分数。",
+      "逐项里程碑依次为 0 未听说、1 A1、2 A2、3 B1、4 B2、5 C1、6 C2。",
+      "© European Union 2022–2023。本材料基于欧盟拥有版权的 SELFIEforTEACHERS 原文按知识共享署名 4.0（CC BY 4.0）许可改编。含简体中文翻译、六领域独立施测及自编中文建议；不含欧盟标识、徽章及软件，欧盟未对本中文适配版背书。"
     ]
   },
   "files": {
