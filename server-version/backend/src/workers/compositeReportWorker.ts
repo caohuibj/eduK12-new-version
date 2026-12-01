@@ -46,7 +46,8 @@ export const processCompositeReportJob = async (job: CompositeReportJob): Promis
         ? context => { reportContext = context } : undefined))
     const committed = reportContext?.committed
     const committedParent = committed && committed.submissionId === job.wholeSubmissionId
-      && committed.leaseToken === job.leaseToken ? committed.parent : undefined
+      && committed.leaseToken === job.leaseToken && committed.parent.compositeAssessment.productKind !== 'ASSESSMENT_BUNDLE'
+      ? committed.parent : undefined
     const parent = committedParent ?? await prisma.compositeAssessmentAttempt.findUnique({ where: { id: job.attemptId }, select: { ...REPORT_PARENT_SELECT, startedAt: true, completedItems: true,
       frozenActiveSlotSetEncrypted: true, contextSnapshotEncrypted: true, compiledBundleRuntimeHash: true } })
     if (!parent || parent.status === 'ABANDONED') outcome = { kind: 'cancelled' }

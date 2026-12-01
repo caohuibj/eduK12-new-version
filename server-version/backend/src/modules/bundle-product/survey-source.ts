@@ -9,6 +9,8 @@ import type {GovernedArtifact} from '../survey/governed-tool.model'
 import {CatalogSourceError} from '../survey/catalog.sources'
 import {assertSurveyDraft,type FormDraft} from '../survey/builder.definition'
 import {readInstance} from './instance'
+import {getSituationPackage} from '../situational/situation-package.registry'
+import {compileSurveyNativeSituationalHeader, surveyNativeSituationalHeaderSchema} from '../survey/situational-native.definition'
 import {assertPackageAdmission} from './package-release'
 import {nativeProfilePackage,surveyNativeSourceReportAudience,type SurveyNativeBundle,type SurveyNativeSource} from './survey-native'
 
@@ -22,9 +24,9 @@ export async function freezeSurveyNativeSource(tx:Prisma.TransactionClient,actor
  if(instance.definitionHash!==source.definitionHash||instance.bindingsHash!==source.bindingsHash)fail('SURVEY_NATIVE_SOURCE_CHANGED')
  const native:SurveyNativeBundle={schemaVersion:1,source,ownerId:actor,definition:frozen,policies:{},reportAudiences:{}}
  const {pack}=nativeProfilePackage(native)
- await assertPackageAdmission(tx,pack)
+ await assertPackageAdmission(tx,pack,'SURVEY')
  const slots=frozen.bundleSnapshot.slotBindings
- if(components.length!==slots.length||new Set(components.map(c=>c.slotKey)).size!==slots.length||slots.some((s,i)=>components[i]?.slotKey!==s.slotKey||components[i]?.unit.ref.kind!==s.unitType))fail('SURVEY_NATIVE_WHOLE_PACKAGE_REQUIRED')
+ if(components.length!==slots.length||new Set(components.map(c=>c.slotKey)).size!==slots.length||slots.some((s,i)=>components[i]?.slotKey!==s.slotKey||components[i]?.unit.ref.kind!==(s.unitType==='SITUATIONAL'?'SJT':s.unitType)))fail('SURVEY_NATIVE_WHOLE_PACKAGE_REQUIRED')
  for(const binding of bindings.slots){
   const item=row!.items.find(i=>i.id===binding.itemId),slot=slots.find(s=>s.slotKey===binding.slotKey)!,component=components.find(c=>c.slotKey===binding.slotKey)!
   if(slot.unitType==='COGNITIVE'){
@@ -34,6 +36,14 @@ export async function freezeSurveyNativeSource(tx:Prisma.TransactionClient,actor
    const original=await hydrateSurveyCognitiveProfileSource(tx,await getCatalogSourceSnapshot({actorUserId:actor,ref:{kind:'COGNITIVE',sourceId:`cognitive-profile:${assignment!.configId}:${dependency!.profile}`,sourceVersion:exact.artifactHash}},tx))
    if(canonicalHash(original.compiledDefinition)!==canonicalHash(component.unit.compiledDefinition))fail('SURVEY_NATIVE_COGNITIVE_DEFINITION_CHANGED')
    native.cognitiveReports??={};native.cognitiveReports[slot.slotKey]={artifactHash:exact.artifactHash,selectors:[...(slot.valueSelectors??[])],reportEnabled:true}
+   continue
+  }
+  if(slot.unitType==='SITUATIONAL'){
+   const installed=getSituationPackage(slot.instrumentKey,slot.instrumentVersion)
+   const header=surveyNativeSituationalHeaderSchema.safeParse(component.unit.nativeSituational)
+   if(!installed||!header.success||item?.situationalInstrumentKey!==slot.instrumentKey||item.situationalInstrumentVersion!==slot.instrumentVersion)fail('SURVEY_NATIVE_SITUATIONAL_BINDING')
+   const original=compileSurveyNativeSituationalHeader(installed!,header.data!.scientificContext)
+   if(canonicalHash(original)!==canonicalHash(header.data)||canonicalHash(installed!.definition)!==canonicalHash(component.unit.compiledDefinition))fail('SURVEY_NATIVE_SITUATIONAL_DEFINITION_CHANGED')
    continue
   }
   if(!item?.scaleId||!binding.scaleDisclosure)fail('SURVEY_NATIVE_SCALE_BINDING_REQUIRED')
@@ -72,7 +82,7 @@ export async function freezeSurveyNativeSource(tx:Prisma.TransactionClient,actor
 export async function assertSurveyNativeAdmission(tx:Prisma.TransactionClient,native:SurveyNativeBundle){
  const row=await tx.bundleInstance.findUnique({where:{compositeId:native.source.compositeId},include:{composite:true}})
  if(!row||row.composite.status!=='PUBLISHED'||row.composite.createdBy!==native.ownerId||row.definitionHash!==native.source.definitionHash||row.bindingsHash!==native.source.bindingsHash)fail('SURVEY_NATIVE_SOURCE_CHANGED')
- const {pack}=nativeProfilePackage(native);readInstance(row!);await assertPackageAdmission(tx,pack)
+ const {pack}=nativeProfilePackage(native);readInstance(row!);await assertPackageAdmission(tx,pack,'SURVEY')
 }
 
 /** After the caller's existing data authority, inspect only this FINAL's frozen

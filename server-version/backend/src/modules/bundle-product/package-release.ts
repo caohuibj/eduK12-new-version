@@ -7,6 +7,8 @@ import { dependencyBlockers } from '../assessment-bundle/onboarding/dependencies
 import { isProvisionedGitScalePublisher } from '../scale/onboarding/git-release-actor'
 import { GIT_RELEASE_ACTOR_ID } from '../../utils/gitReleaseIdentity'
 import type { BundleDefinitionProvider } from './definition-provider'
+import { approveBundleEntryPolicies, assertToolEntryPolicy, exactStandardCombinationEntryProducts,
+  type StandardCombinationEntryProduct } from '../assessment-governance/tool-entry-policy'
 const claimsSchema = z.array(z.enum(['independent_summary', 'cross_source_condition', 'joint_conclusion'])).max(3)
 type Package = ReturnType<typeof parseDeclarativePackage>
 export const gitBundleReviewSchema = z.object({
@@ -99,7 +101,16 @@ async function assertPublishedDependencies(db: Prisma.TransactionClient, p: Retu
         const cfg=await db.cognitiveTestConfig.findUnique({where:{testType_configVersion:{testType:slot.instrumentKey,configVersion:dep.configVersion}}})
         if(!cfg||cfg.status!=='PUBLISHED'||cfg.engineVersion!==dep.engineVersion||cfg.scoringVersion!==dep.scoringVersion)throw new Error('BUNDLE_COGNITIVE_DEPENDENCY_UNAVAILABLE')
       }
-      if(slot.unitType==='SCALE'){const {getExecutableScalePackage}=await import('../scale/onboarding/executable-registry');if(getExecutableScalePackage(slot.instrumentKey,slot.instrumentVersion)?.releaseStatus!=='PUBLISHED')throw new Error('BUNDLE_SCALE_DEPENDENCY_UNAVAILABLE')}
+      if(slot.unitType==='SCALE'){
+        const {getExecutableScalePackage}=await import('../scale/onboarding/executable-registry')
+        const pkg=getExecutableScalePackage(slot.instrumentKey,slot.instrumentVersion)
+        if(!pkg)throw new Error('BUNDLE_SCALE_DEPENDENCY_UNAVAILABLE')
+        if(pkg.releaseStatus!=='PUBLISHED'){
+          const {checkOnlineGitScaleRelease}=await import('./git-release-dependencies')
+          const checked=await checkOnlineGitScaleRelease(db,slot.instrumentKey,slot.instrumentVersion).catch(()=>({online:false,missingEntries:[]}))
+          if(!checked.online)throw new Error('BUNDLE_SCALE_DEPENDENCY_UNAVAILABLE')
+        }
+      }
       if(slot.unitType==='SITUATIONAL'){const {selectPublishedSituationPackage,listSituationPackages}=await import('../situational/situation-package.registry');if(!selectPublishedSituationPackage(listSituationPackages(),slot.instrumentKey,slot.instrumentVersion))throw new Error('BUNDLE_SJT_DEPENDENCY_UNAVAILABLE')}
     }
 }
@@ -132,15 +143,15 @@ async function publishInstalledPackage(
 }
 async function publishPreparedPackage(
   tx: Prisma.TransactionClient, actorId: string, row: BundlePackageRelease, pack: Package,
-  review: ReturnType<typeof validateReview>, gitCommitSha?: string,
+  review: ReturnType<typeof validateReview>, gitCommitSha?: string, entries?: StandardCombinationEntryProduct[],
 ) {
   await assertPublishedDependencies(tx, pack)
   if (gitCommitSha) {
     const { assertGitBundleDependencies } = await import('./git-release-dependencies')
-    await assertGitBundleDependencies(tx, pack)
+    await assertGitBundleDependencies(tx, pack, entries)
   }
   const releaseMeta = gitCommitSha
-    ? { ...review, source: 'SYSTEM_GIT_RELEASE', gitCommitSha }
+    ? { ...review, source: 'SYSTEM_GIT_RELEASE', gitCommitSha, entries }
     : { ...review, reviewerId: actorId, reviewedAt: new Date().toISOString() }
   return tx.bundlePackageRelease.update({
     where: packageWhere(row.bundleKey, row.bundleVersion),
@@ -174,8 +185,17 @@ export async function changePackageStatus(db: PrismaClient, actorId: string, key
   })
 }
 
-export type GitBundleAction = 'PUBLISHED' | 'RESTORED' | 'UNCHANGED' | 'WITHDRAWN' | 'RETIRED' | 'ABSENT' | 'MANUAL' | 'MANUAL_HOLD' | 'MANUAL_OVERRIDE'
-type GitBundleReceipt = { rowStatus: string; rowUpdatedAt: string; contentHash: string }
+export type GitBundleAction = 'PUBLISHED' | 'RESTORED' | 'SCOPE_CHANGED' | 'UNCHANGED' | 'WITHDRAWN' | 'RETIRED' | 'ABSENT' | 'MANUAL' | 'MANUAL_HOLD' | 'MANUAL_OVERRIDE'
+type GitBundleReceipt = { rowStatus: string; rowUpdatedAt: string; contentHash: string; allowedEntries?: StandardCombinationEntryProduct[] }
+const entryIdentity = (row: Pick<BundlePackageRelease, 'id' | 'contentHash'>) => ({ resourceKey: `bundle-release:${row.id}`, fingerprint: row.contentHash })
+const gitEntries = (review: Prisma.JsonValue) => review && typeof review === 'object' && !Array.isArray(review)
+  && review.source === 'SYSTEM_GIT_RELEASE' ? review.entries : undefined
+
+export async function assertPackageEntryPolicy(db: Prisma.TransactionClient, row: Pick<BundlePackageRelease, 'id' | 'contentHash' | 'review'>,
+  product: StandardCombinationEntryProduct) {
+  if (gitEntries(row.review) === undefined) return // Historical/manual publications use their existing admission.
+  await assertToolEntryPolicy(db, entryIdentity(row), product)
+}
 export async function applyGitBundleRelease(tx: Prisma.TransactionClient, input: {
   actorId: string
   gitCommitSha: string
@@ -183,11 +203,12 @@ export async function applyGitBundleRelease(tx: Prisma.TransactionClient, input:
   contentHash: string
   state: 'ONLINE' | 'HOLD' | 'WITHDRAWN' | 'RETIRED'
   effectiveState: 'ONLINE' | 'WITHDRAWN' | 'RETIRED'
-  allowedEntries: ['SURVEY']
+  allowedEntries: StandardCombinationEntryProduct[]
   review?: GitBundleReview
   replaces?: string
 }): Promise<{ action: GitBundleAction; releaseId?: string }> {
-  const { actorId, gitCommitSha, pack, contentHash, state, effectiveState, allowedEntries, replaces } = input
+  const { actorId, gitCommitSha, pack, contentHash, state, effectiveState, replaces } = input
+  const allowedEntries = exactStandardCombinationEntryProducts(input.allowedEntries)
   const { bundleKey, bundleVersion } = pack.manifest.definition
   if (!/^[a-f0-9]{40}$/.test(gitCommitSha) || !await isProvisionedGitScalePublisher(tx, actorId)) {
     throw new Error('BUNDLE_GIT_AUTHORITY_REQUIRED')
@@ -204,7 +225,7 @@ export async function applyGitBundleRelease(tx: Prisma.TransactionClient, input:
     if (effectiveState === 'ONLINE' && prior.status === 'PUBLISHED') {
       await validatePackageAdmission(tx, pack, prior, contentHash)
       const { assertGitBundleDependencies } = await import('./git-release-dependencies')
-      await assertGitBundleDependencies(tx, pack)
+      await assertGitBundleDependencies(tx, pack, allowedEntries)
       return { action: 'MANUAL', releaseId: prior.id }
     }
     throw new Error('BUNDLE_GIT_MANUAL_RELEASE_CONFLICT')
@@ -233,16 +254,22 @@ export async function applyGitBundleRelease(tx: Prisma.TransactionClient, input:
     if (prior?.status === 'PUBLISHED') {
       await validatePackageAdmission(tx, pack, prior, contentHash)
       const { assertGitBundleDependencies } = await import('./git-release-dependencies')
-      await assertGitBundleDependencies(tx, pack)
-      return { action: 'UNCHANGED', releaseId: prior.id }
+      await assertGitBundleDependencies(tx, pack, allowedEntries)
+      if (gitEntries(prior.review) !== undefined && [...(receipt?.allowedEntries ?? [])].sort().join(',') === allowedEntries.join(',')) {
+        return { action: 'UNCHANGED', releaseId: prior.id }
+      }
+      row = await tx.bundlePackageRelease.update({ where: packageWhere(bundleKey, bundleVersion),
+        data: { review: { ...validateReview(prior.review, contentHash), source: 'SYSTEM_GIT_RELEASE', gitCommitSha, entries: allowedEntries } as Prisma.InputJsonValue } })
+      action = 'SCOPE_CHANGED'
+    } else {
+      if (!review) throw new Error('BUNDLE_GIT_REVIEW_HASH_REQUIRED')
+      if (prior?.status === 'RETIRED') throw new Error('BUNDLE_RETIRED')
+      const installed = prior ?? await installPreparedPackage(tx, actorId, { pack, contentHash })
+      if (!prior && hashDeclarativePackage(installed.content) !== contentHash) throw new Error('BUNDLE_CONTENT_HASH_MISMATCH')
+      row = await publishPreparedPackage(tx, actorId, installed, pack, review, gitCommitSha, allowedEntries)
+      action = prior ? 'RESTORED' : 'PUBLISHED'
     }
-    if (!review) throw new Error('BUNDLE_GIT_REVIEW_HASH_REQUIRED')
-    if (prior?.status === 'RETIRED') throw new Error('BUNDLE_RETIRED')
-    const installed = prior ?? await installPreparedPackage(tx, actorId, { pack, contentHash })
-    // A new insert must preserve the exact preflighted content across the JSONB round-trip.
-    if (!prior && hashDeclarativePackage(installed.content) !== contentHash) throw new Error('BUNDLE_CONTENT_HASH_MISMATCH')
-    row = await publishPreparedPackage(tx, actorId, installed, pack, review, gitCommitSha)
-    action = prior ? 'RESTORED' : 'PUBLISHED'
+    await approveBundleEntryPolicies(tx, entryIdentity(row), allowedEntries, actorId, 'Git Bundle publication')
   } else {
     if (!prior) return { action: 'ABSENT' }
     const nativeStatus = effectiveState === 'WITHDRAWN' ? 'HOLD' : 'RETIRED'
@@ -261,11 +288,13 @@ export async function applyGitBundleRelease(tx: Prisma.TransactionClient, input:
   } })
   return { action, releaseId: row.id }
 }
-export async function assertPackageAdmission(db:Prisma.TransactionClient,raw:unknown){
+export async function assertPackageAdmission(db:Prisma.TransactionClient,raw:unknown,product?:StandardCombinationEntryProduct){
   const p=parseDeclarativePackage(raw),d=p.manifest.definition
   await db.$queryRaw`SELECT id FROM bundle_package_releases WHERE "bundleKey"=${d.bundleKey} AND "bundleVersion"=${d.bundleVersion} FOR SHARE`
   const row=await db.bundlePackageRelease.findUnique({where:{bundleKey_bundleVersion:{bundleKey:d.bundleKey,bundleVersion:d.bundleVersion}}})
-  return validatePackageAdmission(db,p,row)
+  const admitted = await validatePackageAdmission(db,p,row)
+  if (product) await assertPackageEntryPolicy(db, admitted, product)
+  return admitted
 }
 async function validatePackageAdmission(
   db: Prisma.TransactionClient, p: Package, row: BundlePackageRelease | null, preparedContentHash?: string,
@@ -284,10 +313,12 @@ async function validatePackageAdmission(
 }
 /** Exact public-directory consumption: one locked source read, with the SAME
  * review/dependency admission as native Training. No duplicate body lookup. */
-export async function readPackageReleaseAdmission(db:Prisma.TransactionClient,versionId:string,contentHash:string){
+export async function readPackageReleaseAdmission(db:Prisma.TransactionClient,versionId:string,contentHash:string,product?:StandardCombinationEntryProduct){
   const [row]=await db.$queryRaw<BundlePackageRelease[]>`SELECT * FROM bundle_package_releases WHERE id=${versionId} AND "contentHash"=${contentHash} FOR SHARE`
   if(!row)throw new Error('BUNDLE_PACKAGE_NOT_PUBLISHED')
   const p=parseDeclarativePackage(row.content),d=p.manifest.definition
   if(d.bundleKey!==row.bundleKey||d.bundleVersion!==row.bundleVersion)throw new Error('BUNDLE_CONTENT_HASH_MISMATCH')
-  return validatePackageAdmission(db,p,row)
+  const admitted = await validatePackageAdmission(db,p,row)
+  if (product) await assertPackageEntryPolicy(db, admitted, product)
+  return admitted
 }

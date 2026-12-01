@@ -36,6 +36,36 @@ export function createReportReadTemplateStore(source: PublicTemplateStore = publ
   }
 }
 
+export async function preloadReportScaleRuntimes<T>(records: readonly T[], snapshotFor: (record: T) => unknown,
+  db: Prisma.TransactionClient, templates = createReportReadTemplateStore(publicTemplatesForDatabase(db))) {
+  const decoded = new Map<unknown, unknown>(), artifactHashes = new Set<string>()
+  for (const record of records) {
+    const carrier = snapshotFor(record)
+    if (carrier == null || decoded.has(carrier)) continue
+    try {
+      const value = typeof carrier === 'string' ? decryptUnifiedRuntimePayload(carrier) : carrier
+      decoded.set(carrier, value)
+      const artifactHash = isSharedScaleRuntimeReference(value) ? (value as {artifactHash?: unknown}).artifactHash : undefined
+      if (typeof artifactHash === 'string' && /^[a-f0-9]{64}$/.test(artifactHash)) artifactHashes.add(artifactHash)
+    } catch { decoded.set(carrier, undefined) }
+  }
+  const plans = await resolveSharedScaleRuntimeArtifactHashes(decoded.values(), templates)
+  for (const hash of plans.values()) artifactHashes.add(hash)
+  const artifacts = artifactHashes.size ? await db.$queryRaw<SharedScaleArtifactRecord[]>`
+    SELECT artifact_hash AS "artifactHash",format_version AS "formatVersion",plaintext_bytes AS "plaintextBytes",payload_encrypted AS "payloadEncrypted"
+    FROM assessment_runtime_artifacts WHERE artifact_hash IN (${Prisma.join([...artifactHashes])})` : []
+  const byHash = new Map(artifacts.map(row => [row.artifactHash, row]))
+  if (byHash.size !== artifacts.length || artifacts.some(row => !artifactHashes.has(row.artifactHash))) throw new Error('Report runtime artifact batch binding mismatch')
+  const store = createSharedScaleRuntimeStore({find: async hash => byHash.get(hash) ?? null,
+    insert: async () => { throw new Error('Report runtime batch is read only') }}, templates)
+  const runtimes = new Map<unknown, VersionedFrozenScaleRuntimeSnapshot | undefined>()
+  for (const [carrier, value] of decoded) {
+    try { runtimes.set(carrier, isSharedScaleRuntimeReference(value) ? await store.load(value) : parseVersionedFrozenScaleRuntimeSnapshot(value)) }
+    catch { runtimes.set(carrier, undefined) }
+  }
+  return (record: T) => runtimes.get(snapshotFor(record))
+}
+
 export type CompositeReportFacts = {
   scaleResults: Map<any, any>
   /** Original immutable-result digests for verified compact facts, keyed by the exact bound child. */
@@ -129,24 +159,11 @@ export async function preloadCompositeReportFacts(attempts: any[], db: Prisma.Tr
     const sections = sectionsByAttempt.get(attempt)!
     return sections.length ? [{compositeAttemptId: attempt.id, attemptEpoch: attempt.attemptEpoch, slotKey: {in: sections.map(section => formSectionSlotKey(section.id))}}] : []
   })
-  const runtimes=new Map<any,any>(),artifactHashes=new Set<string>()
-  for(const record of records) if(record.runtimeSnapshotEncrypted!=null){
-    try{const value=typeof record.runtimeSnapshotEncrypted==='string'?decryptUnifiedRuntimePayload<any>(record.runtimeSnapshotEncrypted):record.runtimeSnapshotEncrypted
-      runtimes.set(record,value)
-      if(isSharedScaleRuntimeReference(value)&&typeof value.artifactHash==='string'&&/^[a-f0-9]{64}$/.test(value.artifactHash))artifactHashes.add(value.artifactHash)
-    }catch{runtimes.set(record,undefined)}
-  }
-  const planArtifactHashes = await resolveSharedScaleRuntimeArtifactHashes(runtimes.values(), templates)
-  for (const artifactHash of planArtifactHashes.values()) artifactHashes.add(artifactHash)
-  const [scaleFacts, snapshots, artifacts] = await Promise.all([
+  const [scaleFacts, snapshots, runtimeFor] = await Promise.all([
     createStoredScaleFactsReader(records, db, true),
     snapshotWhere.length ? db.assessmentUnitSnapshot.findMany({where: {OR: snapshotWhere}}) : [],
-    artifactHashes.size?db.$queryRaw<SharedScaleArtifactRecord[]>`SELECT artifact_hash AS "artifactHash",format_version AS "formatVersion",plaintext_bytes AS "plaintextBytes",payload_encrypted AS "payloadEncrypted"
-      FROM assessment_runtime_artifacts WHERE artifact_hash IN (${Prisma.join([...artifactHashes])})`:[],
+    preloadReportScaleRuntimes(records, record => record.runtimeSnapshotEncrypted, db, templates),
   ])
-  const artifactRows=new Map(artifacts.map(row=>[row.artifactHash,row]))
-  if(artifactRows.size!==artifacts.length||artifacts.some(row=>!artifactHashes.has(row.artifactHash)))throw new Error('Report runtime artifact batch binding mismatch')
-  const runtimeStore=createSharedScaleRuntimeStore({find:async hash=>artifactRows.get(hash)??null,insert:async()=>{throw new Error('Report runtime batch is read only')}}, templates)
   const decoded = new Map<any, NonNullable<ReturnType<typeof decodeScaleFacts>>>()
   for (const record of records) {
     const {row,facts} = scaleFacts.read(record,db)
@@ -164,10 +181,7 @@ export async function preloadCompositeReportFacts(attempts: any[], db: Prisma.Tr
   for (const attempt of legacyAttempts) {
     const context = contexts.get(attempt)!.facts
     for (const record of attempt.scaleAssessments) {
-      if(runtimes.has(record)){
-        try{const value=runtimes.get(record);context.scaleRuntimes.set(record,isSharedScaleRuntimeReference(value)?await runtimeStore.load(value):parseVersionedFrozenScaleRuntimeSnapshot(value))}
-        catch{context.scaleRuntimes.set(record,undefined)} // Existing frozen-policy reader denies on unavailable/invalid runtime.
-      }
+      if(record.runtimeSnapshotEncrypted!=null)context.scaleRuntimes.set(record,runtimeFor(record))
       const facts = decoded.get(record)
       context.scaleResults.set(record, facts ? (await restoreCompactScaleFacts(facts, {canonical: false, ...(options?.numericOnly ? {reportOnly: true} : {})}, templates)).result : record.result)
       if (facts) context.scaleSourceResultHashes.set(record, facts.sourceResultHash)

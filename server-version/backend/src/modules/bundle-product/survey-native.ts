@@ -16,7 +16,11 @@ import {projectBundleReportFacts} from '../assessment-bundle/report-facts'
 import {createProductBundleAnalysisEngineRegistry} from '../assessment-bundle/bootstrap'
 import {projectProfileView,type ProfileView} from '../assessment-bundle/profile/report'
 import type {ProfileResult} from '../assessment-bundle/profile/match'
-import {resolveAudienceDisclosure} from '../scale/policy/disclosure'
+import {DISCLOSURE_PRESETS,resolveAudienceDisclosure} from '../scale/policy/disclosure'
+import {buildSituationalBundleBridge,projectSituationCanonicalUnitResult} from '../assessment-runtime/unit-result'
+import {frozenSurveyNativeSituationalRuntime} from '../survey/situational-native.definition'
+import {rawParticipantFeedback} from '../survey/participant-feedback'
+import type {SituationalResultV1} from '../situational/situation-scoring'
 import type {EffectiveScaleDisclosureSnapshot} from '../scale/projection/types'
 import {hashScaleDefinition,type ScaleDefinitionV2} from '../scale/scale-definition'
 import {readFrozenBundleProductionDefinition,type FrozenBundleProductionDefinitionV1} from './definition-provider'
@@ -38,7 +42,9 @@ export type SurveyNativeReport={importId:string;definitionHash:string;status:'RE
 export function nativeProfilePackage(native:SurveyNativeBundle){
  const frozen=readFrozenBundleProductionDefinition(native.definition),pack=frozen.declarativePackage
  if(frozen.contentHash!==native.source.definitionHash||(pack?.schemaVersion!==2&&pack?.schemaVersion!==3))throw new Error('SURVEY_NATIVE_PROFILE_IDENTITY')
- if(pack.schemaVersion===3&&frozen.bundleSnapshot.slotBindings.some(s=>!['SCALE','FORM'].includes(s.unitType)&&!(s.unitType==='COGNITIVE'&&['digitbackward','corsi'].includes(s.instrumentKey)&&pack.manifest.definition.respondentTypes.length===1&&pack.manifest.definition.respondentTypes[0]==='SELF'&&s.respondentType==='SELF'&&pack.report.narrativeContent==='BUNDLE_OWNED_SELF')))throw new Error('SURVEY_NATIVE_UNIT_UNSUPPORTED')
+ if(frozen.bundleSnapshot.slotBindings.some(s=>!['SCALE','FORM'].includes(s.unitType)&&!(pack.schemaVersion===3
+  &&(s.unitType==='COGNITIVE'||s.unitType==='SITUATIONAL')&&pack.manifest.definition.respondentTypes.length===1
+  &&pack.manifest.definition.respondentTypes[0]==='SELF'&&s.respondentType==='SELF'&&pack.report.narrativeContent==='BUNDLE_OWNED_SELF')))throw new Error('SURVEY_NATIVE_UNIT_UNSUPPORTED')
  return {frozen,pack}
 }
 /** Freeze an explicitly configured source report without requiring legacy R
@@ -80,7 +86,7 @@ export function computeSurveyNativeReports(snapshot:Pick<ResearchFrozenPublicati
  return (snapshot.governedPackages??[]).filter(p=>p.nativeBundle).map(p=>{
   const native=p.nativeBundle!,out:SurveyNativeReport={importId:p.importId,definitionHash:native.source.definitionHash,status:'FAILED',factsHash:null,views:{student:null,researcher:null},errorCode:null}
   try{
-   const {frozen,pack}=nativeProfilePackage(native),scales=[],cognitive=[],cognitivePolicies=new Map<string,import('./cognitive-disclosure').BundleCognitiveDisclosure>()
+   const {frozen,pack}=nativeProfilePackage(native),scales=[],cognitive=[],situational=[],nativePolicies=new Map<string,import('./cognitive-disclosure').BundleCognitiveDisclosure>()
    const admission=readSurveyNativeAdmission(p,calculated)
    if(requiresSurveyNativeAdmission(p)&&!admission){out.status='UNAVAILABLE';out.errorCode='SURVEY_NATIVE_ADMISSION_REQUIRED';return out}
    for(const slot of frozen.bundleSnapshot.slotBindings.filter(s=>s.unitType==='SCALE')){
@@ -97,7 +103,30 @@ export function computeSurveyNativeReports(snapshot:Pick<ResearchFrozenPublicati
     const report=readSurveyBundleCognitiveReport(unit,result)
     if(!report||unit.nativeBundleCognitiveReport?.definitionHash!==native.source.definitionHash)continue
     cognitive.push(projectBundleCognitiveSource({slotKey:slot.slotKey,expectedInstrumentKey:slot.instrumentKey,expectedInstrumentVersion:slot.instrumentVersion,result:report.result,sourceResultHash:canonicalHash(report.result)}))
-    cognitivePolicies.set(slot.slotKey,report.disclosure)
+    nativePolicies.set(slot.slotKey,report.disclosure)
+   }
+   for(const slot of frozen.bundleSnapshot.slotBindings.filter(s=>s.unitType==='SITUATIONAL')){
+    const binding=p.slots.find(s=>s.slotKey===slot.slotKey),unit=snapshot.units.find(u=>u.draftId===binding?.draftId&&u.instrumentKey===binding.instrumentKey),result=calculated.units.find(r=>r.instrumentKey===binding?.instrumentKey)
+    if(!unit||!result||result.notExecuted)continue
+    if(!result.nativeReference||result.kind!=='SJT'||result.sourceDigest!==unit.sourceDigest||result.scoringDigest!==unit.scoringDigest)throw new Error('SURVEY_NATIVE_SITUATIONAL_RESULT_IDENTITY')
+    const {header,snapshot:source}=frozenSurveyNativeSituationalRuntime(unit)
+    if(header.instrumentKey!==slot.instrumentKey||header.instrumentVersion!==slot.instrumentVersion||
+      result.measurement?.identity.protocolDigest!==header.compiledRuntimeHash)throw new Error('SURVEY_NATIVE_SITUATIONAL_RESULT_IDENTITY')
+    const scored=result.privateScoring as SituationalResultV1
+    const core=projectSituationCanonicalUnitResult({result:scored,runtime:source.compiledRuntime,contextHash:null})
+    situational.push({slotKey:slot.slotKey,instrumentKey:header.instrumentKey,instrumentVersion:header.instrumentVersion,
+      sourceResultHash:buildSituationalBundleBridge(scored).sourceResultHash,envelopeResultHash:canonicalHash(core),
+      metrics:Object.fromEntries(core.metrics.map(metric=>[metric.key,metric.value])),qualityState:core.quality.status})
+    // Saved participant views are intersected again with the current release
+    // and collection-close policy when they are returned to the respondent.
+    const participant=rawParticipantFeedback(unit,result,true)
+    if(participant&&!participant.pending){
+     const metricKeys=new Set(participant.metrics.map(metric=>metric.key))
+     const capabilities=DISCLOSURE_PRESETS.NONE()
+     capabilities.numericScores=metricKeys.size>0
+     capabilities.individualInterpretations=capabilities.numericScores&&core.quality.status==='interpretable'
+     nativePolicies.set(slot.slotKey,{metricKeys,capabilities})
+    }
    }
    const values:Record<string,unknown>={}
    for(const c of native.source.context){
@@ -108,8 +137,8 @@ export function computeSurveyNativeReports(snapshot:Pick<ResearchFrozenPublicati
    if(frozen.contextDefinition&&frozen.contextDefinition.fields.some(f=>(pack.schemaVersion===2||f.required)&&(values[f.contextKey]===undefined||values[f.contextKey]===null||values[f.contextKey]===''))){out.status='UNAVAILABLE';out.errorCode='SURVEY_NATIVE_CONTEXT_MISSING';return out}
    const contextFacts=admission?.facts??(frozen.contextDefinition?buildBundleContextFactsFromValues({definition:frozen.contextDefinition,values,frozenAt:frozen.frozenAt}):null)
    const compiledRuntime=compileBundleRuntimeFromFrozenRead({family:'ASSESSMENT_BUNDLE',snapshotVersion:3,snapshot:frozen.bundleSnapshot})
-   const aggregateInputHash=computeReanalysisAggregateInputHash({snapshotHash:frozen.bundleSnapshot.snapshotHash,compiledBundleRuntimeHash:compiledRuntime.compiledRuntimeHash,scaleSources:scales,cognitiveSources:cognitive,situationalSources:[],contextSnapshotHash:contextFacts?.contextSnapshotHash??null})
-   const facts=projectBundleReportFacts({registry:createProductBundleAnalysisEngineRegistry(),engineInput:{snapshot:frozen.bundleSnapshot,compiledRuntime,evidence:[],aggregateInputHash,contextFacts,scaleSources:scales,cognitiveSources:cognitive,declarativePackage:pack}})
+   const aggregateInputHash=computeReanalysisAggregateInputHash({snapshotHash:frozen.bundleSnapshot.snapshotHash,compiledBundleRuntimeHash:compiledRuntime.compiledRuntimeHash,scaleSources:scales,cognitiveSources:cognitive,situationalSources:situational,contextSnapshotHash:contextFacts?.contextSnapshotHash??null})
+   const facts=projectBundleReportFacts({registry:createProductBundleAnalysisEngineRegistry(),engineInput:{snapshot:frozen.bundleSnapshot,compiledRuntime,evidence:[],aggregateInputHash,contextFacts,scaleSources:scales,cognitiveSources:cognitive,situationalSources:situational,declarativePackage:pack}})
    out.factsHash=canonicalHash(facts)
    if(facts.enginePayload.kind==='UNAVAILABLE'){out.status='UNAVAILABLE';return out}
    const profile=pack.schemaVersion===2?(facts.enginePayload.payload as {profile:ProfileResult}).profile:null
@@ -123,10 +152,10 @@ export function computeSurveyNativeReports(snapshot:Pick<ResearchFrozenPublicati
      if(policy.disposition==='UNKNOWN'||selected!==audience)for(const key of Object.keys(capabilities) as Array<keyof typeof capabilities>)capabilities[key]=false
      return [slot,capabilities] as const
     }))
-    if(audience==='student')for(const [slot,disclosure]of cognitivePolicies)policies.set(slot,disclosure.capabilities)
+    if(audience==='student')for(const [slot,disclosure]of nativePolicies)policies.set(slot,disclosure.capabilities)
     if(pack.schemaVersion===2&&profile)out.views[audience]=projectProfileView(profile,pack,policies,audience==='researcher',audience==='student'?'student':'admin')
     else if(pack.schemaVersion===3)out.derivedViews![audience]=projectDerivedBundleView({pack,payload:facts.enginePayload.payload,evidence:facts.evidence,
-      policies,availableEvidenceKeys:new Set(pack.evidence.filter(e=>!pack.manifest.definition.slots.some(s=>s.slotKey===e.slotKey&&s.unitType==='COGNITIVE')||audience==='student'&&cognitivePolicies.get(e.slotKey)?.metricKeys.has(e.selector)).map(e=>e.evidenceKey)),audience:audience==='student'?'student':'admin'})
+      policies,availableEvidenceKeys:new Set(pack.evidence.filter(e=>!pack.manifest.definition.slots.some(s=>s.slotKey===e.slotKey&&['COGNITIVE','SITUATIONAL'].includes(s.unitType))||audience==='student'&&nativePolicies.get(e.slotKey)?.metricKeys.has(e.selector)).map(e=>e.evidenceKey)),audience:audience==='student'?'student':'admin'})
    }
    out.status=profile&&['INVALID','INSUFFICIENT','NOT_APPLICABLE'].includes(profile.state)?'UNAVAILABLE':'READY'
   }catch{out.errorCode='SURVEY_NATIVE_ANALYSIS_FAILED'}

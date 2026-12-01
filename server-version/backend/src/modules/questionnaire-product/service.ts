@@ -98,9 +98,11 @@ export async function validateTrainingPersistenceAuthoring(tx: Tx, row: any, raw
   const policy = parseTrainingPersistencePolicy(raw)
   if (!policy) return { trainingPersistencePolicy: Prisma.DbNull, trainingPersistencePolicyHash: null }
   if (policy.checkpoint || policy.localCognitive) {
-    if (row.productKind !== 'QUESTIONNAIRE' || row.questionnaireType !== 'COURSE' || row.deliveryMode === 'LEGACY' || row.reportPackageKey || row.analysisProtocolKey)
-      throw compositeBadRequest('草稿策略仅支持 Training 课程普通问卷')
-    const ids = (row.questionnaireCourses ?? []).map((entry: any) => entry.courseId)
+    const bundle = row.productKind === 'ASSESSMENT_BUNDLE'
+    const courseQuestionnaire = row.productKind === 'QUESTIONNAIRE' && row.questionnaireType === 'COURSE'
+    if (!(bundle || courseQuestionnaire) || row.deliveryMode === 'LEGACY' || row.reportPackageKey || row.analysisProtocolKey)
+      throw compositeBadRequest('草稿策略仅支持 Training 课程问卷和课程 Bundle')
+    const ids = bundle ? (row.courseId ? [row.courseId] : []) : (row.questionnaireCourses ?? []).map((entry: any) => entry.courseId)
     if (!ids.length || (row.publicEnabled && ids.length !== 1)) throw compositeBadRequest('公开草稿策略必须明确绑定唯一 Training 课程')
     const facts = await tx.course.findMany({ where: { id: { in: ids } }, select: { id: true, courseType: true, isLibrary: true, creatorId: true } })
     if (facts.length !== ids.length || facts.some(course => course.isLibrary || course.courseType !== 'TRAINING_COURSE')) throw compositeBadRequest('草稿策略的 Training 课程来源无效')

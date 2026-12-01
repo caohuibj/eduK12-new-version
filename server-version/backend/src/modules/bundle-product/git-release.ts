@@ -25,7 +25,6 @@ const releaseManifest = z.object({
     ...gitReleaseSelectionFields,
     releaseKey: versionSchema,
     state: z.enum(['ONLINE', 'HOLD', 'WITHDRAWN', 'RETIRED']),
-    allowedEntries: z.tuple([z.literal('SURVEY')]),
     contentHash: hashSchema,
     review: gitBundleReviewSchema.optional(),
     replaces: versionSchema.optional(),

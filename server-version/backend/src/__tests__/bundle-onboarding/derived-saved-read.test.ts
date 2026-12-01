@@ -1,6 +1,10 @@
 import {it,expect,vi,beforeAll,afterAll} from 'vitest'
 const runtime=vi.hoisted(()=>vi.fn())
-vi.mock('../../modules/assessment-runtime/runtime-snapshot',async original=>({...await original<any>(),loadFrozenScaleRuntimeSnapshot:runtime}))
+vi.mock('../../modules/composite/composite-report-read-batch',async original=>({...await original<any>(),
+ preloadReportScaleRuntimes:async (records:unknown[],snapshotFor:(record:unknown)=>string)=>{
+  const snapshots=new Map(await Promise.all(records.map(async record=>[record,await runtime(snapshotFor(record))] as const)))
+  return (record:unknown)=>snapshots.get(record)
+ }}))
 import {derivedAdapterFixture} from './derived-adapter.fixture'
 import {readReport} from '../../modules/bundle-product/analysis'
 import {readEducationNativeBundleFeedback} from '../../modules/bundle-product/education-adapter'
@@ -34,7 +38,7 @@ it('reads validated saved schema3 facts through the shared projector without rec
   expect(report.view?.derivedView?.conclusions[0].text).toBe('获准的独立说明')
   expect(JSON.stringify(report.view?.derivedView)).not.toContain('00123')
   expect(compute).not.toHaveBeenCalled()
-  expect(db.assessment.findMany).toHaveBeenCalledWith(expect.objectContaining({where:{compositeAttemptId:'attempt',compositeItemId:{in:expect.arrayContaining(['item-ase'])}}}))
+  expect(db.assessment.findMany).toHaveBeenCalledWith(expect.objectContaining({where:expect.objectContaining({compositeAttemptId:'attempt',attemptEpoch:1,compositeItemId:{in:expect.arrayContaining(['item-ase'])}})}))
  }finally{compute.mockRestore()}
 })
 it('intersects Education current item/metric availability before projecting, preserving independent rows',async()=>{

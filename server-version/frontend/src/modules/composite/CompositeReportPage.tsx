@@ -118,12 +118,12 @@ const CompositeReportContent: React.FC = () => {
     return response.blob()
   }, [attemptId, id, publicMode, recoveryToken, selectedSnapshotId, teacherMode, partial])
 
-  const load = useCallback(async (credential = recoveryToken, snapshotId = selectedSnapshotId, waitMs = 0) => {
+  const load = useCallback(async (credential = recoveryToken, snapshotId = selectedSnapshotId, waitMs = 0, background = false) => {
     if (!attemptId) return
     const current = ++epoch.current
     statusAbort.current?.abort()
     const abort = new AbortController(); statusAbort.current = abort
-    if (!waitMs) setLoading(true)
+    if (!waitMs && !background) setLoading(true)
     setError(null)
     if (teacherMode && !id) {
       setLoading(false)
@@ -177,6 +177,7 @@ const CompositeReportContent: React.FC = () => {
       setReport(response.data)
     } catch (err) {
       if (current !== epoch.current) return
+      if (background) return
       setError((err as { message?: string }).message || '加载报告失败')
       setGeneration(previous => previous && (previous.wholeSubmissionReceived || previous.hasAcceptedSubmission) && ['PENDING', 'PROCESSING'].includes(previous.reportStatus.state) ? { ...previous } : null)
       setReport(null)
@@ -413,7 +414,7 @@ const CompositeReportContent: React.FC = () => {
     >
       {snapshotControls}
       {!compactLearnerReport && personalChanges}
-      {report.bundleReport && attemptId && <BundleReport report={report.bundleReport} attemptId={attemptId} staff={staffMode} recoveryToken={publicMode ? recoveryToken : undefined} reload={()=>void load()} />}
+      {report.bundleReport && attemptId && <BundleReport report={report.bundleReport} attemptId={attemptId} staff={staffMode} recoveryToken={publicMode ? recoveryToken : undefined} reload={background => load(undefined, undefined, 0, background)} />}
       {report.packageReport && <CompositePackageReport report={report.packageReport} />}
       {report.reportState === 'PARTIAL' && !unitReports.length && <ReportSection title="暂无已完成单项">完成单项并正式提交后，可在此查看其冻结结果。</ReportSection>}
       {!compactLearnerReport && <ReportSection title="适用范围与解释边界" description="参考来源、适用人群与版本以各单项报告的已审批方案为准。">质量受限或没有可用参考依据时，保留相应说明；重复测验的差异不自动代表成长或能力改变。</ReportSection>}

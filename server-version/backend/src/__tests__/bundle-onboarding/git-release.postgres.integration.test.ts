@@ -58,7 +58,7 @@ suite('declared Bundle releases in an isolated PostgreSQL transaction', () => {
     const original = scaffoldPackage(key)
     writePackage(path.join(root, key, '1.0.0'), original)
     expect(await sync()).toEqual([])
-    manifest(key, [declaration(original, 'ONLINE')])
+    manifest(key, [{ ...declaration(original, 'ONLINE'), allowedEntries: ['TRAINING', 'SCHOOL', 'TEACHER', 'SURVEY'] }])
     await expect(sync(systemAdmin)).rejects.toThrow('BUNDLE_GIT_AUTHORITY_REQUIRED')
     const slot = original.manifest.definition.slots[0]
     await publishStaticMeasurementFixture(db, { instrumentKey: slot.instrumentKey, instrumentVersion: slot.instrumentVersion })
@@ -68,13 +68,15 @@ suite('declared Bundle releases in an isolated PostgreSQL transaction', () => {
       review: { source: 'SYSTEM_GIT_RELEASE', gitCommitSha: commit, claims: ['independent_summary'] } })
     expect(first.review).not.toHaveProperty('reviewerId')
     expect(first.review).not.toHaveProperty('signature')
+    expect((await db.surveyToolPolicy.findMany({where:{resourceKey:`bundle-release:${first.id}`,fingerprint:first.contentHash,decision:'APPROVED'},
+      orderBy:{product:'asc'},select:{product:true}})).map(row=>row.product)).toEqual(['SCHOOL','SURVEY','TEACHER','TRAINING'])
     expect(await sync()).toMatchObject([{ action: 'UNCHANGED', releaseId: first.id }])
     expect(await read(key)).toEqual(first)
     const receipts = await db.surveyEvent.findMany({ where: {
       action: 'GIT_BUNDLE_RELEASE_SYNCED', metadata: { path: ['releaseId'], equals: first.id },
     } })
     expect(receipts).toMatchObject([{ metadata: {
-      toolKey: key, releaseKey: '1.0.0', state: 'ONLINE', effectiveState: 'ONLINE', allowedEntries: ['SURVEY'],
+      toolKey: key, releaseKey: '1.0.0', state: 'ONLINE', effectiveState: 'ONLINE', allowedEntries: ['SCHOOL','SURVEY','TEACHER','TRAINING'],
     } }])
 
     const changedReview = declaration(original, 'ONLINE')

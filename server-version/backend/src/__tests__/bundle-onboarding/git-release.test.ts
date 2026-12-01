@@ -48,12 +48,15 @@ describe('Bundle Git release declarations', () => {
     expect(() => checkBundleGitRelease(root, key)).toThrow('BUNDLE_GIT_REPLACEMENT_NOT_FOUND')
   })
 
-  it('requires the matching tool key and the supported Survey entry', () => {
+  it('requires the matching tool key and accepts distinct entry products', () => {
     const release = online('1.0.0', hash)
     manifest([release], 'another_bundle')
     expect(() => checkBundleGitRelease(root, key)).toThrow('BUNDLE_GIT_TOOL_KEY_MISMATCH')
-    manifest([{ ...release, allowedEntries: ['TRAINING'] }])
-    expect(() => checkBundleGitRelease(root, key)).toThrow()
+    const entries = ['TRAINING', 'SURVEY', 'SCHOOL', 'TEACHER']
+    manifest([{ ...release, allowedEntries: entries }])
+    expect(checkBundleGitRelease(root, key).versions[0].allowedEntries).toEqual(entries)
+    manifest([{ ...release, allowedEntries: ['SURVEY', 'SURVEY'] }])
+    expect(() => checkBundleGitRelease(root, key)).toThrow('Duplicate entry')
   })
 
   it('resolves an ONLINE replacement without editing the predecessor selection', () => {

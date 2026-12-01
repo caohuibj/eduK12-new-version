@@ -30,7 +30,7 @@ export function matchesEducationWholePackage(instance:Parameters<typeof readInst
  * public package. The caller owns its current author and exact whole-package U.
  * No leaf grants, editable private version or source Composite are fabricated.
  */
-export async function readEducationWholePackageSource(tx:Prisma.TransactionClient,source:EducationPackageReference):Promise<EducationWholePackageSource>{
+export async function readEducationWholePackageSource(tx:Prisma.TransactionClient,source:EducationPackageReference,product:'SCHOOL'|'TEACHER'):Promise<EducationWholePackageSource>{
  if(source.provider==='GOVERNED_PACKAGE'){
   const row=await assertGovernedOnline(tx,source.versionId,source.contentHash)
   if(!['BUNDLE','COMBINATION'].includes(row.family))privateToolFail('EDUCATION_WHOLE_PACKAGE_REQUIRED',400)
@@ -44,7 +44,7 @@ export async function readEducationWholePackageSource(tx:Prisma.TransactionClien
   if(!entry)privateToolFail('EDUCATION_PACKAGE_SOURCE_UNAVAILABLE',409)
   return {kind:'NATIVE_BUNDLE',sourceRef:source,entry}
  }
- const row=await readPackageReleaseAdmission(tx,source.versionId,source.contentHash)
+ const row=await readPackageReleaseAdmission(tx,source.versionId,source.contentHash,product)
  if(row.id!==source.versionId||row.contentHash!==source.contentHash)privateToolFail('EDUCATION_PACKAGE_SOURCE_CHANGED',409)
  const original=packageEntry(row.content),entry={...original,definition:{...original.definition,status:'PUBLISHED' as const}}
  if(new BundleDefinitionProvider([entry]).publicationBlockers(entry.definition.bundleKey,entry.definition.bundleVersion).length)
@@ -59,7 +59,7 @@ export async function previewEducationWholePackage(c:PrivateToolContext,raw:unkn
   const header=(await readEducationPackageHeaders(tx,[sourceRef],true)).get(key)
   if(!header)privateToolFail('EDUCATION_PACKAGE_SOURCE_UNAVAILABLE',404)
   if(!packageHeaderSupportsEntry(header,c.entry))privateToolFail('EDUCATION_PACKAGE_ADMINISTRATION_UNSUPPORTED',400)
-  const source=await readEducationWholePackageSource(tx,sourceRef)
+  const source=await readEducationWholePackageSource(tx,sourceRef,c.entry)
   const view=educationPackageHeaderView(header,c.entry)
   if(source.kind==='NATIVE_BUNDLE')return {...view,readOnly:true,protocol:'NATIVE_BUNDLE_V3' as const,
    description:source.entry.definition.description,members:source.entry.definition.slots.map(slot=>({slotKey:slot.slotKey,kind:slot.unitType,

@@ -5,15 +5,17 @@ import { projectDerivedBundleView, type DerivedBundleView } from '../assessment-
 import { projectProfileView,isAdultSelfBundleReport } from '../assessment-bundle/profile/report'
 import type { ProfileResult } from '../assessment-bundle/profile/match'
 import type { DisclosureCapabilitiesV1 } from '../scale/policy/types'
-import { loadFrozenScaleRuntimeSnapshot } from '../assessment-runtime/runtime-snapshot'
+import { preloadReportScaleRuntimes } from '../composite/composite-report-read-batch'
+import { BoundedArtifactCache } from '../assessment-runtime/bounded-artifact-cache'
 import { scaleProjectionPolicyFromCompiled, denyAllScaleProjectionPolicy } from '../scale/projection/policy-resolver'
 import { resolveAudienceDisclosure } from '../scale/policy/disclosure'
 import { contextValues } from './context-submission'
 import { Prisma } from '@prisma/client'
 import { z } from 'zod'
 import { prisma } from '../../config/database'
+import { assessmentReportConfig } from '../../config/assessmentReports'
 import { logger } from '../../utils/logger'
-import { canonicalHash } from '../assessment-runtime/canonical'
+import { canonicalHash, retainImmutableCanonicalValue } from '../assessment-runtime/canonical'
 import { compositeItemSlotKey } from '../assessment-runtime/slot-set'
 import { encryptCognitivePayload, decryptCognitivePayload } from '../cognitive/cognitive.security'
 import { buildBundleContextFactsFromValues } from '../assessment-bundle/context'
@@ -27,8 +29,15 @@ import { computeReanalysisAggregateInputHash, runExplicitBundleReanalysis } from
 import { readFrozenBundleProductionDefinition, freezeBundleProductionDefinition, type BundleDefinitionProvider } from './definition-provider'
 import { readInstance, owner, type BundleActor } from './service'
 import { compositeBadRequest, compositeConflict, compositeNotFound, compositeForbidden } from '../composite/composite.errors'
+import { claimBundleAnalyses, maxBundleAnalysisAttempts, type ClaimedBundleAnalysis } from './analysis-lease'
+import { readBundleDefinition } from './instance'
 
 const terminal = (status: string) => status === 'READY' || status === 'UNAVAILABLE'
+type ReportView = ReturnType<typeof projectBundleAudienceView> & { derivedView?: DerivedBundleView | null }
+const verifiedFacts = new BoundedArtifactCache<{
+  ciphertext: string; facts: ReturnType<typeof validateBundleReportFacts>
+}>(128, 8 * 1024 * 1024)
+const reportViews = new BoundedArtifactCache<{ expiresAt: number; view: ReportView }>(128, 4 * 1024 * 1024)
 async function inputs(attemptId: string) {
   const { readCompletedCompositeBundleInputs } = await import('../assessment-runtime/unified-aggregate-finalizer.service')
   const input = await readCompletedCompositeBundleInputs(attemptId)
@@ -55,11 +64,22 @@ async function inputs(attemptId: string) {
 // Calculation can run more than once after a crash; the immutable output is committed once.
 // No transaction spans engine execution. There is no fire-and-forget scheduling.
 export async function processAnalysis(id: string) {
-  const row = await prisma.bundleAnalysis.findUnique({ where: { id } })
-  if (!row || terminal(row.status)) return row
-  const admitted = await prisma.bundleAnalysis.updateMany({ where: { id, status: { in: ['PENDING','FAILED'] }, retryCount: { lt: 5 } },
-    data: { status: 'PENDING', retryCount: { increment: 1 }, errorCode: null } })
-  if (!admitted.count) return row
+  const [row] = await claimBundleAnalyses(1, id)
+  if (row) await processClaimedBundleAnalysis(row)
+  return prisma.bundleAnalysis.findUnique({ where: { id } })
+}
+
+export async function processClaimedBundleAnalysis(row: ClaimedBundleAnalysis, allowRetry = false) {
+  const { id } = row
+  const lease = { id, status: 'PENDING', leaseToken: row.leaseToken, parentInputHash: row.parentInputHash }
+  const leaseMs = assessmentReportConfig().leaseMs
+  const heartbeat = setInterval(() => {
+    void prisma.bundleAnalysis.updateMany({ where: { ...lease, leaseUntil: { gt: new Date() } },
+      data: { leaseUntil: new Date(Date.now() + leaseMs) } }).catch(() => {
+      logger.warn('Bundle analysis lease renewal failed', { analysisId: id })
+    })
+  }, Math.max(10, Math.floor(leaseMs / 3)))
+  heartbeat.unref()
   let phase = 'SOURCE'
   try {
     const source = await inputs(row.attemptId)
@@ -94,22 +114,24 @@ export async function processAnalysis(id: string) {
       ? (facts.enginePayload.payload as {profile:ProfileResult}).profile:null
     const derived=target.declarativePackage?.schemaVersion===3
     const unavailable=profile?['INVALID','INSUFFICIENT','NOT_APPLICABLE'].includes(profile.state):facts.enginePayload.kind==='UNAVAILABLE' || !derived && ['invalid','unavailable'].includes(facts.quality.overall)
-    await prisma.$transaction(async tx => {
-      // Match FINAL's lock order: parent first; never acquire Unit locks from analysis.
-      await tx.$queryRaw`SELECT id FROM composite_assessment_attempts WHERE id = ${row.attemptId} FOR UPDATE`
-      const parent = await tx.compositeAssessmentAttempt.findUnique({ where: { id: row.attemptId } })
-      if (!parent || parent.status !== 'COMPLETED' || parent.attemptEpoch !== row.attemptEpoch || parent.aggregateInputHash !== row.parentInputHash) throw new Error('BUNDLE_STALE_SOURCE')
-      await tx.bundleAnalysis.updateMany({ where: { id, status: 'PENDING' }, data: {
-        status: unavailable ? 'UNAVAILABLE' : 'READY',
-        payloadEncrypted, factsHash, aggregateInputHash: facts.provenance.aggregateInputHash, errorCode: null,
-      } })
-    })
+    const written = await prisma.bundleAnalysis.updateMany({ where: { ...lease, leaseUntil: { gt: new Date() },
+      attempt: { status: 'COMPLETED', attemptEpoch: row.attemptEpoch, aggregateInputHash: row.parentInputHash } }, data: {
+      status: unavailable ? 'UNAVAILABLE' : 'READY', payloadEncrypted, factsHash,
+      aggregateInputHash: facts.provenance.aggregateInputHash, errorCode: null, leaseToken: null, leaseUntil: null,
+    } })
+    if (!written.count) throw new Error('BUNDLE_STALE_SOURCE')
   } catch (error) {
     // Error messages may contain evidence; persist a bounded category only.
-    await prisma.bundleAnalysis.updateMany({ where: { id, status: 'PENDING' }, data: { status: 'FAILED', errorCode: 'BUNDLE_ANALYSIS_' + phase + '_FAILED' } })
+    const retry = allowRetry && row.retryCount < maxBundleAnalysisAttempts && !(error instanceof Error && error.message === 'BUNDLE_STALE_SOURCE')
+    await prisma.bundleAnalysis.updateMany({ where: { ...lease, leaseUntil: { gt: new Date() } }, data: {
+      status: retry ? 'PENDING' : 'FAILED', errorCode: 'BUNDLE_ANALYSIS_' + phase + '_FAILED',
+      ...(retry ? { nextAttemptAt: new Date(Date.now() + 1_000 * 2 ** (row.retryCount - 1)) } : {}),
+      leaseToken: null, leaseUntil: null,
+    } })
     logger.warn('Bundle analysis requires recovery', { analysisId: id, phase })
+  } finally {
+    clearInterval(heartbeat)
   }
-  return prisma.bundleAnalysis.findUnique({ where: { id } })
 }
 
 export async function processInitial(attemptId: string) {
@@ -133,43 +155,66 @@ export async function readReport(attemptId: string, audience: BundleReportAudien
   const row = analysisId ? await db.bundleAnalysis.findFirst({ where: { id: analysisId, attemptId, attemptEpoch: parent.attemptEpoch } })
     : await db.bundleAnalysis.findUnique({ where: { attemptId_attemptEpoch_requestKey: { attemptId, attemptEpoch: parent.attemptEpoch, requestKey: 'INITIAL' } } })
   if (!row) throw compositeNotFound('分析记录不存在')
-  const target = readFrozenBundleProductionDefinition(decryptCognitivePayload(row.targetDefinitionEncrypted))
-  if (target.contentHash !== row.targetDefinitionHash) throw compositeConflict('报告定义校验失败')
+  const target = readBundleDefinition({ definitionEncrypted: row.targetDefinitionEncrypted, definitionHash: row.targetDefinitionHash })
   // A child cross-source reanalysis must check every observer's current consent
   // and frozen disclosure, which this single-attempt reader does not possess.
   if (target.crossMethodSources) throw compositeForbidden('请从所属儿童评估轮次读取跨报告者报告')
-  let view: (ReturnType<typeof projectBundleAudienceView> & {derivedView?:DerivedBundleView|null}) | null = null
+  const response = { schemaVersion: 1, snapshotFamily: 'ASSESSMENT_BUNDLE', analysisId: row.id, status: row.status, purpose: row.purpose,
+    factsHash: row.factsHash, definitionHash: row.targetDefinitionHash, retryCount: row.retryCount,
+    reportDefinition: target.reportDefinition, createdAt: row.createdAt }
+  let view: ReportView | null = null
   if (terminal(row.status)) {
-    const facts = validateBundleReportFacts(decryptCognitivePayload(row.payloadEncrypted!))
-    if (canonicalHash(facts) !== row.factsHash || facts.identity.snapshotHash !== target.bundleSnapshot.snapshotHash) throw compositeConflict('报告快照校验失败')
-    view = projectBundleAudienceView(facts, audience)
+    if (!row.payloadEncrypted || !row.factsHash) throw compositeConflict('报告快照校验失败')
+    const factsKey = `${row.id}:${row.factsHash}`
+    const known = verifiedFacts.get(factsKey)
+    const facts = known?.ciphertext === row.payloadEncrypted ? known.facts
+      : retainImmutableCanonicalValue(validateBundleReportFacts(decryptCognitivePayload(row.payloadEncrypted)))
+    if (facts.identity.snapshotHash !== target.bundleSnapshot.snapshotHash) throw compositeConflict('报告快照校验失败')
+    if (known?.ciphertext !== row.payloadEncrypted) {
+      if (canonicalHash(facts) !== row.factsHash) throw compositeConflict('报告快照校验失败')
+      verifiedFacts.set(factsKey, { ciphertext: row.payloadEncrypted, facts }, 4 * row.payloadEncrypted.length)
+    }
     const {bindings} = readInstance(instance)
     const scaleSlots = bindings.slots.filter(slot => slot.unitType === 'SCALE')
     const scaleAdmissions = scaleSlots.length ? await db.assessment.findMany({
-      where: { compositeAttemptId: attemptId, compositeItemId: { in: scaleSlots.map(slot => slot.itemId) } },
+      where: { compositeAttemptId: attemptId, attemptEpoch: parent.attemptEpoch, compositeItemId: { in: scaleSlots.map(slot => slot.itemId) } },
       select: { compositeItemId: true, runtimeSnapshotEncrypted: true, respondentType: true, subjectUserId: true, respondentUserId: true },
+      orderBy: { compositeItemId: 'asc' },
     }) : []
+    // Cognitive releases carry separate current disclosure checks. A mixed
+    // Bundle never serves a cached audience view ahead of those checks.
+    // Transaction-local or test DB clients never share the process-wide cache.
+    const viewKey = db === prisma && bindings.slots.every(slot => slot.unitType === 'SCALE' || slot.unitType === 'FORM')
+      ? canonicalHash([factsKey, row.targetDefinitionHash, instance.bindingsHash, audience, scaleAdmissions,
+        selection ? [...selection.availableEvidenceKeys].sort() : null]) : undefined
+    const cached = viewKey && reportViews.get(viewKey)
+    if (cached && cached.expiresAt > Date.now()) return { ...response, view: cached.view }
+    view = projectBundleAudienceView(facts, audience)
+    const runtimeFor = await preloadReportScaleRuntimes(scaleAdmissions, row => row.runtimeSnapshotEncrypted, db)
+      .catch(() => () => undefined)
+    const admissionsByItem = new Map(scaleAdmissions.map(admission => [admission.compositeItemId, admission]))
     let restrictSummary = false
     let restrictQuality = false
+    let allScaleRuntimesLoaded = true
     const profilePolicies=new Map<string,DisclosureCapabilitiesV1|null>()
     for (const binding of scaleSlots) {
       let policy = binding.scaleDisclosure
       let frozenReportAudience:string|undefined
       let adultSelfReport=false
-      const admission = scaleAdmissions.find(item => item.compositeItemId === binding.itemId)
+      const admission = admissionsByItem.get(binding.itemId)
       // The policy frozen at actual admission takes precedence over creation-time compatibility.
       try {
-        if (!admission?.runtimeSnapshotEncrypted) policy = denyAllScaleProjectionPolicy()
+        const runtime = admission && runtimeFor(admission)
+        if (!runtime) { allScaleRuntimesLoaded = false; policy = denyAllScaleProjectionPolicy() }
         else {
-          const runtime = (await loadFrozenScaleRuntimeSnapshot(admission.runtimeSnapshotEncrypted,db))
           if (runtime.schemaVersion === 2) policy = scaleProjectionPolicyFromCompiled(runtime.compiledPolicy)
           frozenReportAudience=runtime.definition.report.audienceContract?.audience
           const contract=runtime.definition.report.audienceContract
           adultSelfReport=isAdultSelfBundleReport(target.declarativePackage,contract,audience)
             || isFrozenAdultSelfReport({pack:target.declarativePackage,slotKey:binding.slotKey,audience,contract,
-              sourceRespondentType:runtime.definition.respondentType,relationship:admission})
+              sourceRespondentType:runtime.definition.respondentType,relationship:admission!})
         }
-      } catch { policy = denyAllScaleProjectionPolicy() }
+      } catch { allScaleRuntimesLoaded = false; policy = denyAllScaleProjectionPolicy() }
       const capabilities = policy && policy.disposition !== 'UNKNOWN'
         ? resolveAudienceDisclosure(policy.disclosure, audience === 'student' ? 'subject' : audience === 'parent' ? 'respondent' : audience === 'admin' ? 'researcher' : 'teacher') : null
       if(target.declarativePackage && target.declarativePackage.schemaVersion>=2 && capabilities && frozenReportAudience &&
@@ -236,10 +281,14 @@ export async function readReport(attemptId: string, audience: BundleReportAudien
       conclusions: audienceView.quality.overall === 'unavailable' ? [] : allowed.filter(c => block.ruleIds.includes(c.ruleId)),
     }))
   }
+    if (viewKey && allScaleRuntimesLoaded) {
+      const serialized = JSON.stringify(view)
+      const immutableView = retainImmutableCanonicalValue(JSON.parse(serialized) as ReportView)
+      reportViews.set(viewKey, { expiresAt: Date.now() + 15_000, view: immutableView },
+        Buffer.byteLength(serialized) * 4 + 512)
+    }
   }
-  return { schemaVersion: 1, snapshotFamily: 'ASSESSMENT_BUNDLE', analysisId: row.id, status: row.status, purpose: row.purpose,
-    factsHash: row.factsHash, definitionHash: row.targetDefinitionHash, retryCount: row.retryCount,
-    reportDefinition: target.reportDefinition, createdAt: row.createdAt, view }
+  return { ...response, view }
 }
 export async function authorizeStaff(actor: BundleActor, attemptId: string) {
   const parent = await prisma.compositeAssessmentAttempt.findUnique({ where: { id: attemptId }, include: { compositeAssessment: true } })

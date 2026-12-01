@@ -8,6 +8,7 @@ import { effectiveRuntimeResourceConfig, runtimeResourceConfig } from '../config
 import { logger } from '../utils/logger'
 import { activeWorkerSubprocessCount, cancelActiveWorkerSubprocesses } from './workerSubprocessRegistry'
 import { shutdownWorkerRuntime } from './workerShutdown'
+import { activeBundleAnalysisJobs, startBundleAnalysisWorker, stopBundleAnalysisWorker } from './bundleAnalysisWorker'
 
 /**
  * Media/export consumer process. This entrypoint must not open HTTP, Socket.IO,
@@ -35,11 +36,14 @@ const gracefulShutdown = async (signal: string, exitCode = 0) => {
     }
   }
 
-  const reportDrain = stopCompositeReportWorker(runtimeResourceConfig.workerShutdownTimeoutSeconds * 1000)
+  const reportDrain = Promise.all([
+    stopCompositeReportWorker(runtimeResourceConfig.workerShutdownTimeoutSeconds * 1000),
+    stopBundleAnalysisWorker(runtimeResourceConfig.workerShutdownTimeoutSeconds * 1000),
+  ])
 
   const result = await shutdownWorkerRuntime({
     pauseConsumers: pauseQueueConsumers,
-    activeCounts: async () => ({ ...await activeQueueJobCounts(), report: activeCompositeReportJobs() }),
+    activeCounts: async () => ({ ...await activeQueueJobCounts(), report: activeCompositeReportJobs(), bundleAnalysis: activeBundleAnalysisJobs() }),
     cancelSubprocesses: cancelActiveWorkerSubprocesses,
     activeSubprocessCount: activeWorkerSubprocessCount,
     closeQueues,
@@ -78,6 +82,7 @@ const startWorker = async (): Promise<void> => {
   if (assessmentReportConfig().enabled) await prepareCompositeReportRuntime()
   if (shutdownStarted) return
   startCompositeReportWorker()
+  startBundleAnalysisWorker()
   logger.info('Background worker process is consuming enabled queues', { heavyProcessingEnabled: resolveHeavyProcessingEnabled(), videoProcessingEnabled: resolveHeavyProcessingEnabled() && resolveVideoProcessingEnabled() })
 }
 

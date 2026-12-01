@@ -17,6 +17,7 @@ export const assessmentReportConfig = (env: NodeJS.ProcessEnv = process.env) => 
     courseIds: new Set((env.ASSESSMENT_REPORT_ASYNC_COURSE_IDS ?? '').split(',').map(value => value.trim()).filter(Boolean)),
     maxPending: integer('ASSESSMENT_REPORT_MAX_PENDING', 200),
     workerConcurrency: integer('ASSESSMENT_REPORT_WORKER_CONCURRENCY', 12),
+    bundleWorkerConcurrency: integer('BUNDLE_ANALYSIS_WORKER_CONCURRENCY', 4),
     pollMs: integer('ASSESSMENT_REPORT_POLL_MS', 500),
     leaseMs: integer('ASSESSMENT_REPORT_LEASE_MS', 30_000),
     maxAttempts: integer('ASSESSMENT_REPORT_MAX_ATTEMPTS', 8),
@@ -27,19 +28,25 @@ export const assessmentReportConfig = (env: NodeJS.ProcessEnv = process.env) => 
   }
 }
 
-export const acceptsAsyncCompositeReport = (parent: {
-  runtimeGeneration?: string | null
-  deliveryMode?: string
-  assignmentRef?: string | null
-  deliveryCourseId?: string | null
-  compositeAssessment?: { productKind?: string; reportPackageKey?: string | null; analysisProtocolKey?: string | null }
-}, env: NodeJS.ProcessEnv = process.env): boolean => {
+type AsyncReportIdentity = EducationWholeIdentity & { deliveryCourseId?: string | null }
+const acceptsAsyncAdmission = (parent: AsyncReportIdentity, config: ReturnType<typeof assessmentReportConfig>): boolean => (
+  config.enabled && parent.runtimeGeneration === 'UNIFIED_V1'
+  && parent.deliveryMode === 'FINAL_ONLY' && !parent.assignmentRef
+  && !parent.compositeAssessment?.reportPackageKey && !parent.compositeAssessment?.analysisProtocolKey
+  && (config.courseIds.size === 0 || Boolean(parent.deliveryCourseId && config.courseIds.has(parent.deliveryCourseId)))
+)
+
+export const acceptsAsyncCompositeReport = (parent: AsyncReportIdentity, env: NodeJS.ProcessEnv = process.env): boolean => {
   const config = assessmentReportConfig(env)
-  return config.enabled && parent.runtimeGeneration === 'UNIFIED_V1'
-    && parent.deliveryMode === 'FINAL_ONLY' && !parent.assignmentRef
-    && parent.compositeAssessment?.productKind === 'QUESTIONNAIRE'
-    && !parent.compositeAssessment.reportPackageKey && !parent.compositeAssessment.analysisProtocolKey
-    && (config.courseIds.size === 0 || Boolean(parent.deliveryCourseId && config.courseIds.has(parent.deliveryCourseId)))
+  return parent.compositeAssessment?.productKind === 'QUESTIONNAIRE' && acceptsAsyncAdmission(parent, config)
+}
+
+/** Whole delivery verifies that the actual frozen Bundle has only Scale and Form slots. */
+export const acceptsBundleWholeAdmission = (parent: AsyncReportIdentity,
+  env: NodeJS.ProcessEnv = process.env): boolean => {
+  const config = assessmentReportConfig(env)
+  return config.wholeSubmitEnabled && parent.compositeAssessment?.productKind === 'ASSESSMENT_BUNDLE'
+    && acceptsAsyncAdmission(parent, config)
 }
 
 type EducationWholeIdentity = {

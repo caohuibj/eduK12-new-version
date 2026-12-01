@@ -1,6 +1,7 @@
 import {catalogDiscoveryQueryFields} from '../scale/library/catalog-discovery'
 import {getPaginationParams} from '../../utils/pagination'
 import { Router, type Request, type Response, type NextFunction } from 'express'
+import { createHash } from 'node:crypto'
 import { z } from 'zod'
 import { authenticate, requireTeacher } from '../../middleware/auth'
 import { requireSystemAdmin } from '../admin-permissions/guards'
@@ -11,8 +12,19 @@ import * as analysis from './analysis'
 import * as authoring from './admin-authoring'
 import {trainingTrackingSelectionSchema} from '../composite/personal-tracking'
 const router = Router()
-const handle = (fn: (req: Request) => Promise<unknown>) => async (req: Request, res: Response, next: NextFunction) => {
-  try { return success(res, await fn(req)) } catch (e: any) {
+const handle = (fn: (req: Request) => Promise<unknown>, conditional = false) => async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const body = await fn(req)
+    if (conditional) {
+      // Authorization and audience projection both run before a conditional response.
+      const serialized = JSON.stringify({ code: 0, message: '操作成功', data: body })
+      const tag = createHash('sha256').update(serialized).digest('hex')
+      res.set({ 'Cache-Control': 'private, no-cache', ETag: `"${tag}"` })
+      if (req.fresh) return res.status(304).end()
+      return res.type('application/json').send(serialized)
+    }
+    return success(res, body)
+  } catch (e: any) {
     if (e instanceof z.ZodError) return error(res, e.issues.map(v => v.message).join('; '), -1, 400)
     if (e.statusCode >= 400 && e.statusCode < 500) return error(res, e.message, -1, e.statusCode)
     return next(e)
@@ -34,7 +46,7 @@ router.get('/attempts/:attemptId/report', handle(async req => {
   await analysis.authorizeStaff(req.user!, req.params.attemptId)
   const query = z.object({ analysisId: z.string().guid().optional() }).strict().parse(req.query)
   return analysis.readReport(req.params.attemptId, req.user!.role === 'ADMIN' ? 'admin' : 'teacher', query.analysisId)
-}))
+}, true))
 router.post('/attempts/:attemptId/reanalyze', refreshCatalog, handle(req => analysis.reanalyze(req.user!, req.params.attemptId, req.body,
   bundleDefinitionProvider, bundleProductService.eligible)))
 router.post('/attempts/:attemptId/retry', handle(async req => {

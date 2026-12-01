@@ -1,11 +1,14 @@
 import type { Prisma } from '@prisma/client'
 import { compileBundleRuntimeFromFrozenRead } from '../assessment-bundle/compile'
-import { readFrozenBundleProductionDefinition } from './definition-provider'
-import { decryptCognitivePayload } from '../cognitive/cognitive.security'
+import { readBundleDefinition } from './instance'
+const compiledHashes = new WeakMap<ReturnType<typeof readBundleDefinition>, string>()
 export function compiledHashFromInstance(row: { definitionEncrypted: string; definitionHash: string }) {
-  const frozen = readFrozenBundleProductionDefinition(decryptCognitivePayload(row.definitionEncrypted))
-  if (frozen.contentHash !== row.definitionHash) throw new Error('BUNDLE_DEFINITION_HASH_MISMATCH')
-  return compileBundleRuntimeFromFrozenRead({ family: 'ASSESSMENT_BUNDLE', snapshotVersion: 3, snapshot: frozen.bundleSnapshot }).compiledRuntimeHash
+  const frozen = readBundleDefinition(row)
+  const known = compiledHashes.get(frozen)
+  if (known) return known
+  const compiled = compileBundleRuntimeFromFrozenRead({ family: 'ASSESSMENT_BUNDLE', snapshotVersion: 3, snapshot: frozen.bundleSnapshot }).compiledRuntimeHash
+  compiledHashes.set(frozen, compiled)
+  return compiled
 }
 export async function compiledHashForInstance(db: Prisma.TransactionClient, compositeId: string) {
   const row = await db.bundleInstance.findUnique({ where: { compositeId } })

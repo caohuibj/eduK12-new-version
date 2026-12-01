@@ -14,7 +14,8 @@ export async function emptyOptionalReportRelations(attempt: any): Promise<Set<Op
   const empty = new Set<OptionalReportRelation>()
   const definition = attempt.compositeAssessment
   if (attempt.status !== 'COMPLETED' || attempt.runtimeGeneration !== 'UNIFIED_V1'
-    || attempt.deliveryMode !== 'FINAL_ONLY' || definition?.productKind !== 'QUESTIONNAIRE'
+    || attempt.deliveryMode !== 'FINAL_ONLY'
+    || !definition || !['QUESTIONNAIRE', 'ASSESSMENT_BUNDLE'].includes(definition.productKind)
     || attempt.assignmentRef != null || definition.reportPackageKey != null || definition.analysisProtocolKey != null
     || trainingVariantMarkerState(attempt) !== 'LEGACY'
     || !Array.isArray(definition.items) || !Array.isArray(definition.formSections)
