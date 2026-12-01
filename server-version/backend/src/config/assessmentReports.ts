@@ -36,9 +36,10 @@ const acceptsAsyncAdmission = (parent: AsyncReportIdentity, config: ReturnType<t
   && (config.courseIds.size === 0 || Boolean(parent.deliveryCourseId && config.courseIds.has(parent.deliveryCourseId)))
 )
 
-export const acceptsAsyncCompositeReport = (parent: AsyncReportIdentity, env: NodeJS.ProcessEnv = process.env): boolean => (
-  parent.compositeAssessment?.productKind === 'QUESTIONNAIRE' && acceptsAsyncAdmission(parent, assessmentReportConfig(env))
-)
+export const acceptsAsyncCompositeReport = (parent: AsyncReportIdentity, env: NodeJS.ProcessEnv = process.env): boolean => {
+  const config = assessmentReportConfig(env)
+  return parent.compositeAssessment?.productKind === 'QUESTIONNAIRE' && acceptsAsyncAdmission(parent, config)
+}
 
 /** Whole delivery verifies that the actual frozen Bundle has only Scale and Form slots. */
 export const acceptsBundleWholeAdmission = (parent: AsyncReportIdentity,
