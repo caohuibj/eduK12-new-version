@@ -5,6 +5,7 @@ import { projectDerivedBundleView, type DerivedBundleView } from '../assessment-
 import { projectProfileView,isAdultSelfBundleReport } from '../assessment-bundle/profile/report'
 import type { ProfileResult } from '../assessment-bundle/profile/match'
 import type { DisclosureCapabilitiesV1 } from '../scale/policy/types'
+import { loadFrozenScaleRuntimeSnapshot } from '../assessment-runtime/runtime-snapshot'
 import { preloadReportScaleRuntimes } from '../composite/composite-report-read-batch'
 import { BoundedArtifactCache } from '../assessment-runtime/bounded-artifact-cache'
 import { scaleProjectionPolicyFromCompiled, denyAllScaleProjectionPolicy } from '../scale/projection/policy-resolver'
@@ -183,7 +184,8 @@ export async function readReport(attemptId: string, audience: BundleReportAudien
     }) : []
     // Cognitive releases carry separate current disclosure checks. A mixed
     // Bundle never serves a cached audience view ahead of those checks.
-    const viewKey = bindings.slots.every(slot => slot.unitType === 'SCALE' || slot.unitType === 'FORM')
+    // Transaction-local or test DB clients never share the process-wide cache.
+    const viewKey = db === prisma && bindings.slots.every(slot => slot.unitType === 'SCALE' || slot.unitType === 'FORM')
       ? canonicalHash([factsKey, row.targetDefinitionHash, instance.bindingsHash, audience, scaleAdmissions,
         selection ? [...selection.availableEvidenceKeys].sort() : null]) : undefined
     const cached = viewKey && reportViews.get(viewKey)
@@ -194,6 +196,7 @@ export async function readReport(attemptId: string, audience: BundleReportAudien
     const admissionsByItem = new Map(scaleAdmissions.map(admission => [admission.compositeItemId, admission]))
     let restrictSummary = false
     let restrictQuality = false
+    let allScaleRuntimesLoaded = true
     const profilePolicies=new Map<string,DisclosureCapabilitiesV1|null>()
     for (const binding of scaleSlots) {
       let policy = binding.scaleDisclosure
@@ -202,8 +205,10 @@ export async function readReport(attemptId: string, audience: BundleReportAudien
       const admission = admissionsByItem.get(binding.itemId)
       // The policy frozen at actual admission takes precedence over creation-time compatibility.
       try {
-        const runtime = admission && runtimeFor(admission)
-        if (!runtime) policy = denyAllScaleProjectionPolicy()
+        const runtime = admission && (runtimeFor(admission) ?? (admission.runtimeSnapshotEncrypted
+          ? await loadFrozenScaleRuntimeSnapshot(admission.runtimeSnapshotEncrypted, db)
+          : undefined))
+        if (!runtime) { allScaleRuntimesLoaded = false; policy = denyAllScaleProjectionPolicy() }
         else {
           if (runtime.schemaVersion === 2) policy = scaleProjectionPolicyFromCompiled(runtime.compiledPolicy)
           frozenReportAudience=runtime.definition.report.audienceContract?.audience
@@ -212,7 +217,7 @@ export async function readReport(attemptId: string, audience: BundleReportAudien
             || isFrozenAdultSelfReport({pack:target.declarativePackage,slotKey:binding.slotKey,audience,contract,
               sourceRespondentType:runtime.definition.respondentType,relationship:admission!})
         }
-      } catch { policy = denyAllScaleProjectionPolicy() }
+      } catch { allScaleRuntimesLoaded = false; policy = denyAllScaleProjectionPolicy() }
       const capabilities = policy && policy.disposition !== 'UNKNOWN'
         ? resolveAudienceDisclosure(policy.disclosure, audience === 'student' ? 'subject' : audience === 'parent' ? 'respondent' : audience === 'admin' ? 'researcher' : 'teacher') : null
       if(target.declarativePackage && target.declarativePackage.schemaVersion>=2 && capabilities && frozenReportAudience &&
@@ -279,7 +284,7 @@ export async function readReport(attemptId: string, audience: BundleReportAudien
       conclusions: audienceView.quality.overall === 'unavailable' ? [] : allowed.filter(c => block.ruleIds.includes(c.ruleId)),
     }))
   }
-    if (viewKey && scaleAdmissions.every(admission => runtimeFor(admission))) {
+    if (viewKey && allScaleRuntimesLoaded) {
       const serialized = JSON.stringify(view)
       const immutableView = retainImmutableCanonicalValue(JSON.parse(serialized) as ReportView)
       reportViews.set(viewKey, { expiresAt: Date.now() + 15_000, view: immutableView },
