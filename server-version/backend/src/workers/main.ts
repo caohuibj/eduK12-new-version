@@ -36,8 +36,10 @@ const gracefulShutdown = async (signal: string, exitCode = 0) => {
     }
   }
 
-  const reportDrain = stopCompositeReportWorker(runtimeResourceConfig.workerShutdownTimeoutSeconds * 1000)
-  stopBundleAnalysisWorker()
+  const reportDrain = Promise.all([
+    stopCompositeReportWorker(runtimeResourceConfig.workerShutdownTimeoutSeconds * 1000),
+    stopBundleAnalysisWorker(runtimeResourceConfig.workerShutdownTimeoutSeconds * 1000),
+  ])
 
   const result = await shutdownWorkerRuntime({
     pauseConsumers: pauseQueueConsumers,

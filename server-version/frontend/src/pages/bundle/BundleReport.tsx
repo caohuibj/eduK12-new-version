@@ -154,11 +154,15 @@ export default function BundleReport({ report, attemptId, staff, recoveryToken, 
       </ReportCoreSummary>
 
       {error && <ProductStatus kind="error" title="报告操作失败">{error}</ProductStatus>}
-      {report.status === 'PENDING' && <ProductStatus kind="pending" title="正在生成综合报告">单项作答已保存。</ProductStatus>}
+      {report.status === 'PENDING' && (
+        <ProductStatus kind="pending" title={expiredPoll === pollKey ? '综合报告尚未生成' : '正在生成综合报告'}>
+          {expiredPoll === pollKey ? '单项作答已保存，后台生成耗时较长，可点击下方按钮重试。' : '单项作答已保存，系统正在后台汇总结果，页面会自动刷新。'}
+        </ProductStatus>
+      )}
       {report.status === 'FAILED' && <ProductStatus kind="error" title="综合报告生成遇到技术问题">已完成作答不受影响，可重试生成。</ProductStatus>}
       {report.status === 'UNAVAILABLE' && <ProductStatus kind="warning" title="当前无法形成综合结论">现有证据不足以形成可支持的综合结论，请阅读限制说明。</ProductStatus>}
       {(report.status === 'FAILED' || (report.status === 'PENDING' && (expiredPoll === pollKey || !attemptId))) && (
-        <div data-report-screen-only><ProductButton disabled={busy || report.retryCount >= 5} onClick={() => void retry()}>重试生成报告</ProductButton></div>
+        <div data-report-screen-only><ProductButton disabled={busy || report.retryCount >= 5} onClick={() => { setExpiredPoll(undefined); void retry() }}>重试生成报告</ProductButton></div>
       )}
 
       {view && (

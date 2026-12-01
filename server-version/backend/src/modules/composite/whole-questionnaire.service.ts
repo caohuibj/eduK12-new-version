@@ -909,6 +909,7 @@ export const getWholeQuestionnaireTemplate = async (
       : attemptRow.userId === null && Boolean(principal.recoveryTokenHash && attemptRow.recoveryTokenHash === principal.recoveryTokenHash)
     const wholeEligible = attemptRow.asyncReportEpoch === attemptRow.attemptEpoch
       || acceptsAsyncCompositeReport(attemptRow)
+      || acceptsBundleWholeAdmission(attemptRow)
       || acceptsEducationWholeMaterialization(attemptRow)
     if (
       owned

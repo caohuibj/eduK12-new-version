@@ -50,7 +50,7 @@ export function createBundleProductService(provider: BundleDefinitionProvider) {
     const entry = provider.exact(key, version)
     if (!entry) throw compositeNotFound('Bundle 精确版本不存在')
     if (entry.declarativePackage) {
-      try { await assertPackageAdmission(db, entry.declarativePackage) } catch { throw compositeConflict('Bundle 内容尚未发布、已停用或审批失效') }
+      try { await assertPackageAdmission(db, entry.declarativePackage, 'TRAINING') } catch { throw compositeConflict('Bundle 内容尚未发布、已停用或审批失效') }
     }
     const blockers = provider.publicationBlockers(key, version).filter(v => !(entry.declarativePackage && v === 'BUNDLE_NOT_PUBLISHED'))
     if (blockers.length) throw compositeConflict(blockers.join(', '))
