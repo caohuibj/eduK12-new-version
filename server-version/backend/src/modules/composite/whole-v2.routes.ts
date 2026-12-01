@@ -33,6 +33,7 @@ import { boundLearningMaterials, boundLearningPlan } from '../student-developmen
 import { LearningProtocolError } from '../student-development/learning/materials'
 import type { Request, Response, Router, RequestHandler } from 'express'
 import { Prisma } from '@prisma/client'
+import { currentRunPopulationAuthoritySql } from '../assessment-run/currentPopulationAuthority'
 import { traceAssessmentPhase, tracePrismaInteractiveTransaction, assessmentTimelineSpan, withQueryRawLabel } from '../../services/runtimeObservability'
 import { withCommittedPublicTemplates } from '../assessment-runtime/public-templates'
 import { z } from 'zod'
@@ -112,6 +113,7 @@ export interface AuthorizedWholeV2Attempt {
   educationRun?: CommitCompositeWholeFinalInput['educationRun']
   /** Server-derived from the same independently verified immutable composition origin. */
   verifiedCognitiveAbilityEntry?: 'SCHOOL' | 'TEACHER'
+  participantCognitiveAbilityMetrics?: () => ReadonlyMap<string, ReadonlySet<string>>
   activeSlotKeys?: ReadonlySet<string>
   timingEnabled?: boolean
   persistencePolicy?: WholeV2PersistencePolicyView
@@ -488,20 +490,33 @@ export function mountCompositeWholeV2Routes(router: Router, adapter: WholeV2Rout
         || ctx.attempt.userId !== actorId || ctx.attempt.subjectUserId !== actorId) {
         return instrumentError(res, 'REPORT_NOT_FOUND', '当前报告不可用', 404)
       }
-      const permittedSlotKeys = new Set(ctx.plan.slots.flatMap(slot => {
-        if (slot.unitType !== 'COGNITIVE' || (ctx.activeSlotKeys && !ctx.activeSlotKeys.has(slot.slotKey))) return []
-        const binding = slot.sessionSnapshot.cognitiveAbilityBinding
-        return binding?.entryType === adapter.cognitiveAbilityEntry ? [slot.slotKey] : []
-      }))
-      const report = await readCognitiveAbilityNativeFinalReport(prisma, {
-        plan: ctx.plan,
-        authorization: {
-          attemptId: ctx.attempt.id,
-          attemptEpoch: ctx.attempt.attemptEpoch,
-          organizationId: ctx.attempt.organizationId ?? null,
-          audience: 'participant',
-          permittedSlotKeys,
-        },
+      const { educationRun, verifyAuthorityInTx, participantCognitiveAbilityMetrics } = ctx
+      if (!educationRun || !verifyAuthorityInTx || !participantCognitiveAbilityMetrics)
+        return instrumentError(res, 'REPORT_NOT_FOUND', '当前报告不可用', 404)
+      const productScope = adapter.cognitiveAbilityEntry === 'TEACHER' ? 'HUITEACHER_ONLY' : 'CAMPUS_ONLY'
+      const report = await prisma.$transaction(async tx => {
+        await verifyAuthorityInTx(tx)
+        const [current] = await tx.$queryRaw<{ id: string }[]>`
+          SELECT e.id FROM assessment_run_executions e
+          WHERE e.id = ${educationRun.executionId} AND e.runtime_binding_kind = 'COMPOSITE'
+            AND e.runtime_binding_ref = ${ctx.attempt.id} AND e.status = 'COMPLETED'
+            AND ${currentRunPopulationAuthoritySql(Prisma.sql`e.id`, 'REPORT_READ', productScope)}
+        `
+        if (!current) throw new Error('REPORT_NOT_FOUND')
+        const permittedMetricsBySlot = new Map([...participantCognitiveAbilityMetrics()]
+          .filter(([slotKey]) => !ctx.activeSlotKeys || ctx.activeSlotKeys.has(slotKey)))
+        if (!permittedMetricsBySlot.size) throw new Error('REPORT_NOT_FOUND')
+        return readCognitiveAbilityNativeFinalReport(tx, {
+          plan: ctx.plan,
+          authorization: {
+            attemptId: ctx.attempt.id,
+            attemptEpoch: ctx.attempt.attemptEpoch,
+            organizationId: ctx.attempt.organizationId ?? null,
+            audience: 'participant',
+            permittedSlotKeys: new Set(permittedMetricsBySlot.keys()),
+            permittedMetricsBySlot,
+          },
+        })
       })
       return success(res, report)
     } catch (cause) {

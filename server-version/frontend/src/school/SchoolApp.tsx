@@ -669,7 +669,7 @@ function SchoolApplication(){
               load={()=>api<OwnToolLicenseView>('/organizations/'+schoolId+'/tool-licenses')}
               onOpenSources={canAuthorPrivateTools&&page!=='private-tools'?()=>navigateWorkspace('private-tools'):undefined}/>}
           {page==='private-tools'&&schoolId&&(canAuthorPrivateTools?<EducationPrivateToolStudio key={`SCHOOL:${user.id}:${schoolId}`} api={api} organizationId={schoolId} entry="SCHOOL" actorId={user.id} onDraftStateChange={setPrivateDraftState}/>:<section className="hs-panel"><h2>我的工具</h2><p>当前账号或学校暂无私有量表与表单编制权限。</p></section>)}
-          {page==='tasks'&&(user.role==='TEACHER'||user.role==='ADMIN')&&schoolId&&access?.personas.includes('TEACHER')&&<SchoolTeacherTasks compact={ordinaryTeacher} key={'SchoolTeacherTasks:'+user.id+':'+schoolId} api={api} organizationId={schoolId}/>}
+          {page==='tasks'&&(user.role==='TEACHER'||user.role==='ADMIN')&&schoolId&&access?.personas.includes('TEACHER')&&<SchoolTeacherTasks compact={ordinaryTeacher} developmentRehearsalEnabled={studentDevelopmentReportsEnabled} key={'SchoolTeacherTasks:'+user.id+':'+schoolId} api={api} organizationId={schoolId}/>}
           {page==='relationships'&&schoolAdmin&&schoolId&&<><section className="hs-management-related">{managementLinks('relationships')}<a href={workspaceHref('personnel')} onClick={e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateWorkspace('personnel')}}>按人员查看有效权限 →</a></section><SchoolRelationships compact={administratorWorkspace} key={'SchoolRelationships:'+schoolId} api={api} organizationId={schoolId} classes={units}/></>}
           {import.meta.env.VITE_REPORT_PRIVACY_PREFERENCES_V1_ENABLED==='true'
             &&page==='activities'&&schoolId
@@ -695,7 +695,8 @@ function SchoolApplication(){
           {page==='individual-trends'&&psychologyStaff&&schoolId&&access?.capabilities.includes('PSYCHOLOGY_STAFF')
             &&!access?.explicitDenies.some(x=>['*','PSYCHOLOGY_STAFF','REPORT_READ','ORG_INDIVIDUAL_REPORT_V1'].includes(x))
             &&<SchoolIndividualLongitudinalStudio compact={professionalWorkspace} key={'SchoolIndividualLongitudinalStudio:'+schoolId} api={api} organizationId={schoolId}/>}
-          {page==='professional-reports'&&psychologyStaff&&schoolId&&access?.capabilities.includes('PSYCHOLOGY_STAFF')
+          {page==='professional-reports'&&studentDevelopmentReportsEnabled&&psychologyStaff&&schoolId&&access?.capabilities.includes('PSYCHOLOGY_STAFF')
+            &&!access.explicitDenies.some(x=>['*','PSYCHOLOGY_STAFF','REPORT_READ','ORG_PROTECTED_FEEDBACK_V1'].includes(x))
             &&<SchoolSupportQueue key={'SchoolSupportQueue:'+schoolId+':'+user.id} api={api} organizationId={schoolId} reportEnabled={studentDevelopmentReportsEnabled}/>}
           {page==='professional-reports'&&psychologyStaff&&schoolId&&<SchoolProfessionalReports compact={professionalWorkspace} key={'SchoolProfessionalReports:'+schoolId} api={api} organizationId={schoolId}/>}
           {page==='report-review'&&campusParentReportEnabled&&psychologyStaff&&schoolId

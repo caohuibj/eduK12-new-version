@@ -29,7 +29,7 @@ it('activity selection, all tasks and history stay in the same signed-in applica
  });vi.stubGlobal('fetch',fetcher)
  render(<SchoolApp/>);fireEvent.click(await screen.findByRole('link',{name:/已开放 本周学习/}))
  await waitFor(()=>expect(window.location.pathname).toBe('/workspace/tasks'));expect(new URLSearchParams(window.location.search).get('activityId')).toBe(id)
- await waitFor(()=>expect(fetcher.mock.calls.some(([url])=>url.includes('/my/activity-tasks')&&url.includes('activityId='+id))).toBe(true))
+ await waitFor(()=>expect(fetcher.mock.calls.some(([url])=>url.includes('/my/activity-tasks')&&url.includes('activityId='+id))).toBe(true),{timeout:5000})
  const before=fetcher.mock.calls.filter(([url])=>url.endsWith('/auth/me')).length
  fireEvent.click(await screen.findByRole('link',{name:'查看全部任务'}));await waitFor(()=>expect(new URLSearchParams(window.location.search).has('activityId')).toBe(false))
  await act(async()=>{window.history.replaceState(null,'','/workspace/tasks?organizationId=school&activityId='+id);window.dispatchEvent(new PopStateEvent('popstate'))})

@@ -26,6 +26,16 @@ describe('Huischool teacher observation inbox',()=>{
     expect(await screen.findByRole('region',{name:'official campus runner'})).toHaveTextContent('exec-1')
     await waitFor(()=>expect(api).toHaveBeenCalledWith('/my/teacher-run-tasks?organizationId=school-a'))
   })
+  it('shows work reviews only when the server advertises the rehearsal', async () => {
+    const api = vi.fn(async () => ({list: [], truncated: false})) as unknown as SchoolApi
+    const tasks = render(<SchoolTeacherTasks api={api} organizationId="school-a"/>)
+    await screen.findByText(/目前没有可作答的教师观察任务/)
+    expect(screen.queryByText('学生发展作品盲评')).not.toBeInTheDocument()
+    tasks.rerender(<SchoolTeacherTasks api={api} organizationId="school-a" developmentRehearsalEnabled/>)
+    expect(screen.getByText('学生发展作品盲评')).toBeInTheDocument()
+    tasks.rerender(<SchoolTeacherTasks api={api} organizationId="school-a"/>)
+    expect(screen.queryByText('学生发展作品盲评')).not.toBeInTheDocument()
+  })
   it('does not invent work when no authorized tasks are returned',async()=>{
     const api=vi.fn(async()=>({list:[],truncated:false}))
     render(<SchoolTeacherTasks api={api as unknown as SchoolApi} organizationId="school-a"/>)

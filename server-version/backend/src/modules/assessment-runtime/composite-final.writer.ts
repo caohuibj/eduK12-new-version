@@ -4,8 +4,7 @@ import { controlledMatrixTranscriptSchema } from '../cognitive-ability/runtime/m
 import { controlledReasoningTranscriptSchema } from '../cognitive-ability/reasoning/checkpoint'
 import { resolveControlledMemorySpeedTask } from '../cognitive-ability/memory-speed/native-material'
 import { controlledMemorySpeedTranscriptSchema } from '../cognitive-ability/memory-speed/checkpoint'
-import { controlledChildAuditoryTranscriptSchema } from '../cognitive-ability/memory-speed/native-transcript'
-import { controlledAssociationTranscriptSchema } from '../cognitive-ability/memory-speed/association-checkpoint'
+import { associationFinalTranscriptSchema, controlledChildAuditoryTranscriptSchema } from '../cognitive-ability/memory-speed/native-transcript'
 import { resolveControlledReasoningTask } from '../cognitive-ability/reasoning/material'
 import { prisma } from '../../config/database'
 import { captureFinalAuthorityReads, DynamicFinalAuthorityRead } from './prepared-final-authority'
@@ -1000,7 +999,7 @@ async function computeCompositeWholeFinal(
     const transcriptSchema = resolveControlledMatrixTask(...identity) ? controlledMatrixTranscriptSchema
       : resolveControlledReasoningTask(...identity) ? controlledReasoningTranscriptSchema
       : memorySpeedTask === 'T12-T13' ? controlledChildAuditoryTranscriptSchema
-      : memorySpeedTask === 'T24' ? controlledAssociationTranscriptSchema
+      : memorySpeedTask === 'T24' ? associationFinalTranscriptSchema
       : memorySpeedTask ? controlledMemorySpeedTranscriptSchema : null
     if (transcriptSchema) {
       const trial = submitted.trials[0] as { payload?: unknown } | undefined

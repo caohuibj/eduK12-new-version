@@ -15,6 +15,10 @@ import {lockToolPolicyMutation,type StandardCombinationEntryProduct} from '../as
 import {saveCognitiveProfileArtifact} from './cognitive-profile-artifact'
 import {selectedConfigurationSchema} from './selected-configuration'
 const id=z.string().guid(),profile=z.enum(['experience','standard','research']),hash=z.string().regex(/^[a-f0-9]{64}$/)
+export function assertCognitiveProfileProductScope(testType:string,products:readonly StandardCombinationEntryProduct[]){
+ if(testType==='motorretention'&&products.some(product=>product!=='TRAINING'))throw new AdminPermissionError(400,'跨日序列仅支持登录学生的独立分配')
+ if(isExaminerTask(testType)&&products.some(product=>product!=='SCHOOL'))throw new AdminPermissionError(400,'主试观察任务只支持学校教师观察入口')
+}
 export const cognitiveProfileApprovalInput=z.object({requestId:id,expectedArtifactHash:hash,
  allowedProducts:z.array(z.enum(['TRAINING','SURVEY','SCHOOL','TEACHER'])).min(1).max(4),reason:z.string().trim().min(1).max(1000)}).strict()
 export const cognitiveProfileApprovalReceipt=z.object({schemaVersion:z.literal(1),requestIntentHash:hash,artifactHash:hash,
@@ -56,8 +60,7 @@ export async function approveCognitiveProfile(actorId:string,configId:string,raw
    return {requestId:input.requestId,artifactHash:metadata.artifactHash,allowedProducts:metadata.allowedProducts,replayed:true,changed:false}
   }
   const source=await preparePublishedCognitiveProfile(tx,configId,selected)
-  if(source.config.testType==='motorretention'&&products.some(p=>p!=='TRAINING'))throw new AdminPermissionError(400,'跨日序列仅支持登录学生的独立分配')
-  if(isExaminerTask(source.config.testType) && products.some(product=>product!=='SCHOOL'))throw new AdminPermissionError(400,'主试观察任务只支持学校教师观察入口')
+  assertCognitiveProfileProductScope(source.config.testType,products)
   if(source.artifactHash!==input.expectedArtifactHash)throw new AdminPermissionError(409,'审批预览已变化，请核对精确配置')
   const saved=await persistApprovedCognitiveProfile(tx,actorId,source,input.requestId,intentHash,products,input.reason)
 
@@ -79,16 +82,38 @@ async function persistApprovedCognitiveProfile(tx:Prisma.TransactionClient,actor
  return saved
 }
 type GitProfileReceipt={artifactHash:string;allowedProducts:StandardCombinationEntryProduct[];everSurvey:boolean}
+export async function readGitCognitiveProfileSyncReceipt(
+ tx:Prisma.TransactionClient,actorId:string,configId:string,selected:string,
+){
+ const receiptScope={actorId,resourceId:configId,action:'COGNITIVE_GIT_PROFILE_SYNCED'}
+ const orderBy=[{createdAt:'desc' as const},{id:'desc' as const}]
+ const current=await tx.assessmentManagementEvent.findFirst({
+  where:{...receiptScope,metadata:{path:['profile'],equals:selected}},orderBy,select:{metadata:true},
+ })
+ if(current)return current.metadata as GitProfileReceipt
+ // Legacy sync receipts omitted the profile. Resolve the immutable hash from
+ // the matching configuration approval before consulting those receipts.
+ const approval=await tx.assessmentManagementEvent.findFirst({
+  where:{actorId,resourceId:configId,action:'COGNITIVE_PROFILE_APPROVED',metadata:{path:['configuration','profile'],equals:selected}},
+  orderBy,select:{metadata:true},
+ })
+ const legacyHash=(approval?.metadata as {artifactHash?:string}|null|undefined)?.artifactHash
+ if(!legacyHash)return undefined
+ const legacy=await tx.assessmentManagementEvent.findFirst({
+  where:{...receiptScope,metadata:{path:['artifactHash'],equals:legacyHash}},orderBy,select:{metadata:true},
+ })
+ return legacy?.metadata as GitProfileReceipt|undefined
+}
+
 async function reconcileGitCognitiveProfile(tx:Prisma.TransactionClient,actorId:string,configId:string,selected:CognitiveProfile,
  products:StandardCombinationEntryProduct[],gitCommitSha:string){
  await assertGitScalePublisher(tx,actorId)
  if(!/^[0-9a-f]{40}$/.test(gitCommitSha))throw new Error('Invalid Cognitive release Git commit')
  const source=await preparePublishedCognitiveProfile(tx,configId,selected)
+ assertCognitiveProfileProductScope(source.config.testType,products)
  const identity=cognitiveProfilePolicyIdentity(configId,selected,source.artifactHash)
  await lockToolPolicyMutation(tx,[identity])
- const row=await tx.assessmentManagementEvent.findFirst({where:{actorId,resourceId:configId,action:'COGNITIVE_GIT_PROFILE_SYNCED'},
-    orderBy:[{createdAt:'desc'},{id:'desc'}]})
- const prior=row?.metadata as GitProfileReceipt|undefined
+ const prior=await readGitCognitiveProfileSyncReceipt(tx,actorId,configId,selected)
  if(prior&&prior.artifactHash!==source.artifactHash)throw new Error('Installed Cognitive profile no longer matches its immutable Git approval')
  const current=await tx.$queryRaw<Array<{product:StandardCombinationEntryProduct;decision:string;reviewed_by:string;paused:boolean}>>`
   SELECT product,decision,reviewed_by,paused FROM survey_tool_policies WHERE resource_key=${identity.resourceKey} AND fingerprint=${identity.fingerprint}`
@@ -109,7 +134,7 @@ async function reconcileGitCognitiveProfile(tx:Prisma.TransactionClient,actorId:
     AND decision='APPROVED'`
  }
  await tx.assessmentManagementEvent.create({data:{id:randomUUID(),actorId,resourceId:configId,action:'COGNITIVE_GIT_PROFILE_SYNCED',
-   metadata:{artifactHash:source.artifactHash,allowedProducts:products,everSurvey:hadSurvey||products.includes('SURVEY'),gitCommitSha}}})
+   metadata:{profile:selected,artifactHash:source.artifactHash,allowedProducts:products,everSurvey:hadSurvey||products.includes('SURVEY'),gitCommitSha}}})
  return {...outcome,action:products.length?(prior?.allowedProducts.length?'SCOPE_CHANGED':'ACTIVATED'):'WITHDRAWN'}
 }
 export function approveGitCognitiveProfile(tx:Prisma.TransactionClient,actorId:string,configId:string,selected:CognitiveProfile,

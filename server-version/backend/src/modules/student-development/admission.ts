@@ -50,32 +50,26 @@ export async function assertDevelopmentConsents(tx: Tx, scope: EpisodeScope & Co
   const organizationId = await assertDevelopmentEpisode(tx, scope)
   const purpose = scope.researchProjectId ? `student-development:research:${scope.researchProjectId}:${scope.episodeId}`
     : `student-development:${scope.purpose}:${scope.episodeId}`
+  if (!/^[a-f0-9]{64}$/.test(scope.disclosureHash)) throw new StudentDevelopmentError('CONSENT_MISSING')
   const rows = await tx.assessmentAttemptConsent.findMany({
     where: {
-      ...(scope.studentConsentId !== undefined ? { id: { in: [scope.studentConsentId, scope.guardianConsentId] } } : {}),
       subjectUserId: scope.subjectId, purpose, visibilityScope: `student-development:${organizationId}:${scope.disclosureHash}`,
       consentVersion: scope.consentVersion, acceptedAt: { lte: now }, revokedAt: null, supersedingConsent: null,
-      respondentType: { in: ['SELF', 'PARENT'] },
+      AND: [{ OR: [{ priorConsent: null }, { priorConsent: { revokedAt: null } }] }],
+      OR: [
+        { id: scope.studentConsentId, respondentType: 'SELF', respondentUserId: scope.subjectId },
+        { id: scope.guardianConsentId, respondentType: 'PARENT', respondentUserId: { not: scope.subjectId },
+          respondent: { role: 'PARENT', accountDomain: 'SCHOOL', isActive: true, isFrozen: false,
+            OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+            parentRelationshipsAsParent: { some: { studentUserId: scope.subjectId, status: 'ACTIVE',
+              approvedAt: { lte: now }, revokedAt: null } } } },
+      ],
     },
-    select: { id: true, respondentType: true, respondentUserId: true, priorConsent: { select: { revokedAt: true } } },
-    take: 3,
+    select: { respondentType: true },
   })
-  const student = rows.find(row => row.respondentType === 'SELF')
-  const parent = rows.find(row => row.respondentType === 'PARENT')
-  if (rows.length !== 2 || !student || !parent) throw new StudentDevelopmentError(missingPairCode)
-  if (!/^[a-f0-9]{64}$/.test(scope.disclosureHash) || rows.some(row => row.priorConsent?.revokedAt)
-    || (scope.studentConsentId !== undefined && (student.id !== scope.studentConsentId || parent.id !== scope.guardianConsentId))
-    || student.respondentUserId !== scope.subjectId || !parent.respondentUserId || parent.respondentUserId === scope.subjectId) {
-    throw new StudentDevelopmentError('CONSENT_MISSING')
+  if (!rows.some(row => row.respondentType === 'SELF') || !rows.some(row => row.respondentType === 'PARENT')) {
+    throw new StudentDevelopmentError(missingPairCode)
   }
-  const relationship = await tx.parentStudentRelationship.findFirst({
-    where: { parentUserId: parent.respondentUserId, studentUserId: scope.subjectId,
-      status: 'ACTIVE', approvedAt: { lte: now }, revokedAt: null,
-      parent: { role: 'PARENT', accountDomain: 'SCHOOL', isActive: true, isFrozen: false,
-        OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] } },
-    select: { id: true },
-  })
-  if (!relationship) throw new StudentDevelopmentError('CONSENT_MISSING')
 }
 
 /** Compare and claim in the caller's START transaction. The calendar must come from the approved school configuration. */

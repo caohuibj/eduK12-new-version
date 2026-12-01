@@ -144,6 +144,20 @@ suite('student development policy in PostgreSQL', () => {
   it('binds distinct accepted consent records to one school, purpose, episode and disclosure version', async () => {
     const check = (input = authorization) => db.$transaction(tx => assertDevelopmentConsents(tx, input))
     await expect(check()).resolves.toBeUndefined()
+    const rollback = new Error('roll back second synthetic guardian')
+    await expect(db.$transaction(async tx => {
+      const second = await tx.user.create({ data: {
+        username: 's0-second-guardian-' + randomUUID(), passwordHash: 'unused-synthetic', role: 'PARENT', accountDomain: 'SCHOOL',
+      } })
+      await tx.parentStudentRelationship.create({ data: { id: randomUUID(), parentUserId: second.id,
+        studentUserId: ids.subject, status: 'ACTIVE', approvedAt: new Date() } })
+      await tx.assessmentAttemptConsent.create({ data: { subjectUserId: ids.subject, respondentUserId: second.id,
+        respondentType: 'PARENT', consentVersion: guardian.consentVersion, consentHash: guardian.consentHash,
+        purpose: guardian.purpose, visibilityScope: guardian.visibilityScope, acceptedAt: new Date() } })
+      await expect(assertDevelopmentConsents(tx, policy)).resolves.toBeUndefined()
+      await expect(assertDevelopmentConsents(tx, authorization)).resolves.toBeUndefined()
+      throw rollback
+    })).rejects.toBe(rollback)
     await expect(check({ ...authorization, disclosureHash: 'c'.repeat(64) })).rejects.toThrow('CONSENT_MISSING')
     await expect(check({ ...authorization, guardianConsentId: student.consentId })).rejects.toThrow('CONSENT_MISSING')
     await expect(check({ ...authorization, episodeId: ids.episodeB })).rejects.toThrow('CONSENT_MISSING')

@@ -28,13 +28,13 @@ type Inbox={list:TeacherRunTask[];truncated:boolean;nextCursor?:string|null}
 /** Observers never receive student login names, responses or individual
  * psychological results. Execution rights remain with the canonical Run.
  */
-type Props={api:SchoolApi;organizationId:string;compact?:boolean}
+type Props={api:SchoolApi;organizationId:string;compact?:boolean;developmentRehearsalEnabled?:boolean}
 export function SchoolTeacherTasks(props:Props){
   const scope=useRef({...props,epoch:0})
   if(scope.current.api!==props.api||scope.current.organizationId!==props.organizationId)scope.current={...props,epoch:scope.current.epoch+1}
   return <TeacherTasksSession key={scope.current.epoch} {...props}/>
 }
-function TeacherTasksSession({api,organizationId,compact=false}:Props) {
+function TeacherTasksSession({api,organizationId,compact=false,developmentRehearsalEnabled=false}:Props) {
   const inboxPath='/my/teacher-run-tasks?organizationId='+encodeURIComponent(organizationId)
   const [inbox,setInbox]=useState<Inbox|null>(null)
   // Forward-only keyset: 下一批 appends the next 100 candidates to the loaded
@@ -113,7 +113,7 @@ function TeacherTasksSession({api,organizationId,compact=false}:Props) {
     </div>}
     {inbox?.truncated&&!hasMore&&<p>任务数量较多，仅展示最近的部分任务；请联系学校管理员核查分配。</p>}
     </details>
-    {!compact&&!active&&!feedback&&<SchoolWorkReviews api={api} organizationId={organizationId}/>}
+    {developmentRehearsalEnabled&&!compact&&!active&&!feedback&&<SchoolWorkReviews api={api} organizationId={organizationId}/>}
     {!compact&&!active&&!feedback&&<SchoolReasoningReviews api={api} organizationId={organizationId}/>}
     {feedback&&renderFeedback({executionId:feedback.executionId,title:feedback.runTitle,mode:'COMPOSITION',onClose:()=>setFeedback(null)})}
     {active&&<SchoolCompositeRunner key={active.execution.executionId} api={api} execution={active.execution} observer={compact||active.task.feedbackMode==='COMPOSITION'} observerRole="teacher"

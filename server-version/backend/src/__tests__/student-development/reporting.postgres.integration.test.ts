@@ -1,3 +1,7 @@
+import type { Request, Response } from 'express'
+import { generateToken } from '../../utils/jwt'
+import { SURVEY_AUTH_COOKIE_NAME } from '../../utils/authCookies'
+import { prepareDevelopmentResearch, downloadDevelopmentResearch } from '../../modules/student-development/reports/routes'
 import { acceptRunExecutionConsent } from '../../modules/assessment-run/consent'
 import { prepareRehearsalTrack } from '../../modules/student-development/rehearsal-prepare'
 import { specialtyConfigSchema } from '../../modules/student-development/specialty/identity'
@@ -357,8 +361,26 @@ suite('S6 three complete synthetic School assessment and reporting chains', () =
       grantId: await grantFixture(researcherId, 'SURVEY', projectId, motivation.publicationHash) }
     await expect(prisma.$transaction(tx => prepareDevelopmentExport(tx, researcherId, request))).rejects.toThrow('REPORT_RESTRICTED')
     await prisma.$transaction(tx => recordDevelopmentReportShare(tx, counselor, { ...researchShare, decision: 'APPROVE' }, true))
-    const exportRequest = await prisma.$transaction(tx => prepareDevelopmentExport(tx, researcherId, request))
-    const exported = await prisma.$transaction(tx => downloadDevelopmentExport(tx, researcherId, projectId, exportRequest.ticket))
+    const invoke = async (handler: typeof prepareDevelopmentResearch, body: unknown, age: number) => {
+      const token = generateToken({ userId: researcherId, username: 'synthetic-researcher', role: 'TEACHER',
+        tokenVersion: 0, accountDomain: 'SURVEY', mfaVerifiedAt: Math.floor(Date.now() / 1000) - age })
+      const req = { user: { userId: researcherId, tokenVersion: 0 }, params: { projectId }, body,
+        headers: { cookie: SURVEY_AUTH_COOKIE_NAME + '=' + token } } as unknown as Request
+      const res = { setHeader: vi.fn(), status: vi.fn().mockReturnThis(), json: vi.fn() }
+      const next = vi.fn()
+      await handler(req, res as unknown as Response, next)
+      expect(next).not.toHaveBeenCalled()
+      return res
+    }
+    const { projectId: _projectId, ...selection } = request
+    expect((await invoke(prepareDevelopmentResearch, selection, 301)).status).toHaveBeenCalledWith(403)
+    const prepared = await invoke(prepareDevelopmentResearch, selection, 0)
+    const exportRequest = prepared.json.mock.calls[0][0].data as { ticket: string }
+    expect(exportRequest.ticket).toBeTruthy()
+    const download = { ticket: exportRequest.ticket }
+    expect((await invoke(downloadDevelopmentResearch, download, 301)).status).toHaveBeenCalledWith(403)
+    const downloaded = await invoke(downloadDevelopmentResearch, download, 0)
+    const exported = downloaded.json.mock.calls[0][0].data as Awaited<ReturnType<typeof downloadDevelopmentExport>>
     expect(exported.csv).toContain('"participant_project_id"')
     expect(exported.csv).not.toContain(student.userId)
     expect(exported.csv).not.toContain(organizationId)

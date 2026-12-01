@@ -1,6 +1,7 @@
 import {scaleEntryClassificationTags,catalogTagFacets,catalogKeywordTerms,matchesCatalogDiscovery,type CatalogDiscoveryFilters} from '../scale/library/catalog-discovery'
 import {assertStandardSystem} from './standard-triplet.service'
-import {assertGovernedOnline} from './governed-tool.service'
+import {teachingEvaluationRole} from '../form/teaching-evaluation'
+import {assertGovernedOnline,governedRow} from './governed-tool.service'
 import type {StandardRelease} from './standard-triplet.service'
 import {randomUUID} from 'node:crypto'
 import {Prisma} from '@prisma/client'
@@ -94,11 +95,21 @@ export async function surveyLibrarySubmissions(actorId:string,page:number){
 export async function surveySubmissionDetail(actorId:string,id:string){
  return readSubmission(actorId,id,undefined,true)
 }
-export async function changeSurveyToolPolicy(actorId:string,input:PolicyIdentity&{expectedVersion:number;decision:'APPROVED'|'RETURNED'|'PENDING';paused:boolean;reason:string}){
+export async function changeSurveyToolPolicy(actorId:string,input:PolicyIdentity&{product?:'SURVEY'|'TEACHER';expectedVersion:number;decision:'APPROVED'|'RETURNED'|'PENDING';paused:boolean;reason:string}){
  return prisma.$transaction(async tx=>{
   await assertSurveyLibraryManager(tx,actorId)
+  const product=input.product??'SURVEY'
   let contentReady=false
-  if(input.resourceKey.startsWith('governed-release:')){
+  if(product==='TEACHER'){
+   await assertStandardSystem(tx,actorId)
+   if(!input.resourceKey.startsWith('governed-release:'))fail(400,'Teacher 暂停仅支持精确评教表单版本')
+   const row=await governedRow(tx,input.resourceKey.slice(17))
+   const role=(row.snapshot.reference.metadata.annotations as Record<string,unknown>|undefined)?.teachingEvaluationRole
+   if(row.state!=='ONLINE'||row.snapshot_hash!==input.fingerprint||row.family!=='FORM'
+     ||!row.snapshot.unit?.provenance.formRelease||!teachingEvaluationRole.safeParse(role).success)
+    fail(409,'当前评教表单版本未上线或已变化')
+   contentReady=true
+  }else if(input.resourceKey.startsWith('governed-release:')){
    await assertGovernedOnline(tx,input.resourceKey.slice(17),input.fingerprint);contentReady=true
   }else if(input.resourceKey.startsWith('standard-release:')){
    const [row]=await tx.$queryRaw<StandardRelease[]>`SELECT * FROM survey_standard_releases WHERE id=${input.resourceKey.slice(17)} FOR SHARE`
@@ -117,14 +128,16 @@ export async function changeSurveyToolPolicy(actorId:string,input:PolicyIdentity
    contentReady=Boolean(d?.items?.length&&d?.scoring?.scores?.length&&d?.report)
   }else fail(400,'不支持的工具范围')
   if(input.decision==='APPROVED'&&!contentReady)fail(409,'题目、计分和报告尚未完整，不能批准 Survey 使用范围')
-  const current=await readToolPolicy(tx,input,'POLICY_MUTATION')
+  const current=await readToolPolicy(tx,input,'POLICY_MUTATION',product)
+  if(product==='TEACHER'&&(current.decision!=='APPROVED'||input.decision!==current.decision))
+   fail(409,'只能暂停或恢复已批准的 Teacher 使用范围')
   if(input.decision!==current.decision)await assertStandardSystem(tx,actorId)
   if(current.version!==input.expectedVersion)fail(409,'审批状态已变化，请刷新后重试')
-  await tx.$executeRaw`INSERT INTO survey_tool_policies(resource_key,fingerprint,decision,paused,reason,reviewed_by)
-   VALUES(${input.resourceKey},${input.fingerprint},${input.decision},${input.paused},${input.reason},${actorId})
+  await tx.$executeRaw`INSERT INTO survey_tool_policies(product,resource_key,fingerprint,decision,paused,reason,reviewed_by)
+   VALUES(${product},${input.resourceKey},${input.fingerprint},${input.decision},${input.paused},${input.reason},${actorId})
    ON CONFLICT(product,resource_key,fingerprint) DO UPDATE SET decision=EXCLUDED.decision,paused=EXCLUDED.paused,
     reason=EXCLUDED.reason,reviewed_by=EXCLUDED.reviewed_by,version=survey_tool_policies.version+1,updated_at=clock_timestamp()`
-  await tx.surveyEvent.create({data:{id:randomUUID(),actorUserId:actorId,action:'SURVEY_TOOL_POLICY_CHANGED',metadata:{...input,scope:'SURVEY_ONLY',preserveSavedData:true,collectionEffect:input.paused||input.decision==='RETURNED'?'STOP_NEW_ADMISSION_ONLY':'ALLOW_NEW_ADMISSION_WITH_FROZEN_BINDING'}}})
-  return readToolPolicy(tx,input)
+  await tx.surveyEvent.create({data:{id:randomUUID(),actorUserId:actorId,action:'SURVEY_TOOL_POLICY_CHANGED',metadata:{...input,scope:product==='TEACHER'?'TEACHER_ONLY':'SURVEY_ONLY',preserveSavedData:true,collectionEffect:input.paused||input.decision==='RETURNED'?'STOP_NEW_ADMISSION_ONLY':'ALLOW_NEW_ADMISSION_WITH_FROZEN_BINDING'}}})
+  return readToolPolicy(tx,input,false,product)
  })
 }

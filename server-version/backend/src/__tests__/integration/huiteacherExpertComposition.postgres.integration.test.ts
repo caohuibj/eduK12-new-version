@@ -12,7 +12,7 @@ import {integrationDatabaseUrl,requireIsolatedReleaseDatabase} from './integrati
 import * as tools from '../../modules/education-tools/private-tool.service'
 import {compileResearchScale} from '../../modules/survey/builder.compiler'
 import {createHuiteacherTarget,createHuiteacherEvent,transitionHuiteacherEvent} from '../../modules/huiteacher/evaluation.service'
-import {inviteHuiteacherObserver,acceptHuiteacherObserver,revokeHuiteacherObserver,createHuiteacherObservation} from '../../modules/huiteacher/observer.service'
+import {inviteHuiteacherObserver,acceptHuiteacherObserver,revokeHuiteacherObserver,createHuiteacherObservation,myHuiteacherFieldAssignments} from '../../modules/huiteacher/observer.service'
 import {bindFieldComposition} from '../../modules/huiteacher/fieldComposition.service'
 import {releaseHuiteacherFieldFeedback,readOwnHuiteacherFieldFeedback} from '../../modules/huiteacher/fieldFeedback.service'
 import fieldRouter from '../../modules/huiteacher/fieldComposition.routes'
@@ -220,10 +220,13 @@ suite('Teacher explicit expert Scale/Form field questionnaire (real PostgreSQL)'
    await acceptHuiteacherObserver({userId:id,invitationId:grant.id})
    return '/field-assessments/invitations/'+grant.id+'/start'
   }
-  const peerPath=await invite(peer.id,'PEER'),expertPath=await invite(expert.id,'EXPERT'),externalPath=await invite(external.id,'PEER')
+  const peerPath=await invite(peer.id,'PEER'),expertPath=await invite(expert.id,'EXPERT')
+  await expect(invite(external.id,'PEER')).rejects.toMatchObject({code:'HUITEACHER_FIELD_OBSERVER_NOT_ASSIGNED',statusCode:403})
+  await expect(invite(f.participantUserId,'PEER')).rejects.toMatchObject({code:'HUITEACHER_FIELD_OBSERVER_NOT_ASSIGNED',statusCode:403})
   await transitionHuiteacherEvent({...scope,action:'OPEN',expectedVersion:event.version})
   expect((await request(expert.id,expertPath,{})).status).toBe(403)
-  expect((await request(external.id,externalPath,{})).status).toBe(403)
+  expect((await myHuiteacherFieldAssignments(peer.id)).list).toContainEqual(expect.objectContaining({eventId:event.id,peerQuestionnaire:true}))
+  expect((await myHuiteacherFieldAssignments(expert.id)).list).toContainEqual(expect.objectContaining({eventId:event.id,peerQuestionnaire:false}))
   const start=await request(peer.id,peerPath,{})
   expect(start.status,JSON.stringify(start.value)).toBe(200)
   const path='/field-assessments/assessment-composite-attempts/'+start.data.attemptId

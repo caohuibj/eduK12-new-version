@@ -132,6 +132,12 @@ it('enforces the requested safe offset without losing the raw zero-versus-null d
   expect(mock.tx.surveyEvent.create).toHaveBeenCalledTimes(1)
 })
 
+it('returns a client error past the last authorized row without recording a download', async () => {
+  setupRow()
+  await expect(readCognitiveAbilitySurveyResearchPage(req, { ...source, offset: 3 })).rejects.toMatchObject({ statusCode: 400 })
+  expect(mock.tx.surveyEvent.create).not.toHaveBeenCalled()
+})
+
 it.each(['missing grant', 'different tenant', 'withdrawn final'])('denies %s without accessing decrypted evidence', async (reason) => {
   if (reason !== 'missing grant') mock.tx.$queryRaw.mockResolvedValueOnce([{ revision: 3 }])
   mock.tx.$queryRaw.mockResolvedValueOnce([])

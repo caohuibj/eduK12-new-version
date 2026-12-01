@@ -1,6 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import { Prisma } from '@prisma/client'
 import { z } from 'zod'
+import { currentRunPopulationAuthoritySql } from '../../assessment-run/currentPopulationAuthority'
+import type { ReportingPrincipal } from '../../reporting/authorization'
+import { assertProtectedFeedbackManagerAccess } from '../../reporting/protectedFeedback'
+import { ReportingError } from '../../reporting/types'
+import { assertSupportRehearsal } from '../support/admission.service'
 import { canonicalHash } from '../../assessment-runtime/canonical'
 import { decryptCompactField, encryptCompactField } from '../../assessment-runtime/compact-field-codec'
 import { decodeCompositeFinalRaw, decodeCompositeUnitSeeds } from '../../assessment-runtime/composite-final.codec'
@@ -49,7 +54,8 @@ function reject(code: 'WORK_REVIEW_DENIED' | 'WORK_REVIEW_CONFLICT' | 'WORK_REVI
   throw Object.assign(new Error(message), { code, statusCode })
 }
 
-async function sourceRow(tx: Prisma.TransactionClient, organizationId: string, attemptId: string, includeRaw: boolean) {
+async function sourceRow(tx: Prisma.TransactionClient, organizationId: string, attemptId: string, includeRaw: boolean, requireReportPopulation = false) {
+  assertSupportRehearsal()
   const [row] = await tx.$queryRaw<SourceRow[]>`
     SELECT p.attempt_epoch AS epoch, p.publication_hash AS "publicationHash", p.unit_seeds_encrypted AS "seedEnvelope",
       p.composite_assessment_id AS "bundleId", f.raw_hash AS "rawHash", f.facts_hash AS "factsHash",
@@ -67,6 +73,7 @@ async function sourceRow(tx: Prisma.TransactionClient, organizationId: string, a
       AND c.subject_user_id = a.subject_user_id AND c.accepted_at <= statement_timestamp() AND c.revoked_at IS NULL
       AND NOT EXISTS (SELECT 1 FROM assessment_attempt_consents successor WHERE successor.prior_consent_id = c.id)
       AND p.publication_hash IS NOT NULL AND p.unit_seeds_encrypted IS NOT NULL
+      ${requireReportPopulation ? Prisma.sql`AND ${currentRunPopulationAuthoritySql(Prisma.sql`e.id`, 'REPORT_READ', 'CAMPUS_ONLY')}` : Prisma.empty}
   `
   if (!row) return reject('WORK_REVIEW_DENIED')
   // School keeps the issuance on the assignment and freezes the accepted consent on the attempt.
@@ -113,6 +120,7 @@ async function canRate(tx: Prisma.TransactionClient, organizationId: string, act
 }
 
 export async function assignWorkReview(tx: Prisma.TransactionClient, actorId: string, input: z.infer<typeof assignWorkReviewSchema>) {
+  assertSupportRehearsal()
   const scope = await resolveEducationProductMemberScope({ actorUserId: actorId, organizationId: input.organizationId, product: 'HUISCHOOL' }, tx)
   if (!scope?.productAdmin) return reject('WORK_REVIEW_DENIED')
   const source = await sourceRow(tx, input.organizationId, input.attemptId, true)
@@ -176,6 +184,7 @@ async function validatedReviewDetails(tx: Prisma.TransactionClient, review: Revi
 }
 
 async function reviewScope(tx: Prisma.TransactionClient, actorId: string, reviewId: string, lock: boolean) {
+  assertSupportRehearsal()
   const [review] = await tx.$queryRaw<ReviewRow[]>`
     SELECT id, attempt_id AS "attemptId", attempt_epoch AS epoch, organization_id AS "organizationId",
       slot_key AS "slotKey", item_id AS "itemId", raw_hash AS "rawHash", artifact_digest AS "artifactDigest",
@@ -202,6 +211,7 @@ async function reviewScope(tx: Prisma.TransactionClient, actorId: string, review
 }
 
 export async function listWorkReviews(tx: Prisma.TransactionClient, actorId: string, organizationId: string) {
+  assertSupportRehearsal()
   await canRate(tx, organizationId, actorId)
   const rows = await tx.$queryRaw<Array<{ id: string; attemptId: string; task: string; submitted: boolean }>>`
     SELECT r.id, r.attempt_id AS "attemptId", split_part(r.item_id, '-', 1) AS task,
@@ -263,12 +273,16 @@ export async function submitWorkRating(tx: Prisma.TransactionClient, actorId: st
 
 /** The work remains under the same immutable FINAL. Read only the completed
  * review facts and explicit unresolved state for later report projections. */
-export async function readWorkReviewOutcome(tx: Prisma.TransactionClient, actorId: string, scope: {
+export async function readWorkReviewOutcome(tx: Prisma.TransactionClient, principal: ReportingPrincipal, scope: {
   organizationId: string; attemptId: string; slotKey: string
 }) {
-  const membership = await resolveEducationProductMemberScope({ actorUserId: actorId, organizationId: scope.organizationId, product: 'HUISCHOOL' }, tx)
-  if (!membership?.productAdmin) return reject('WORK_REVIEW_DENIED')
-  const source = await sourceRow(tx, scope.organizationId, scope.attemptId, false)
+  const source = await sourceRow(tx, scope.organizationId, scope.attemptId, false, true)
+  try {
+    await assertProtectedFeedbackManagerAccess({ tx, principal, organizationId: scope.organizationId, subjectUserId: source.studentId })
+  } catch (cause) {
+    if (cause instanceof ReportingError) return reject('WORK_REVIEW_DENIED')
+    throw cause
+  }
   return workReviewOutcome(tx, scope, source, workRubricV1)
 }
 

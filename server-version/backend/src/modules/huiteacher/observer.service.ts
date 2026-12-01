@@ -96,6 +96,18 @@ export async function inviteHuiteacherObserver(input:{
     const event=await schoolEvent(tx,{organizationId:input.organizationId,
       eventId:input.eventId,allowDraft:true,allowClosed:true})
     await validEducationActor(tx,input.observerUserId)
+    if(input.role==='PEER'){
+      const [target]=await tx.$queryRaw<Array<{id:string}>>`
+        SELECT target.id FROM huiteacher_evaluation_events event
+        JOIN huiteacher_evaluation_targets target ON target.id=event.target_id AND target.organization_id=event.organization_id
+        WHERE event.id=${event.id} AND event.organization_id=${input.organizationId}
+          AND target.kind='PERSON' AND target.status='ACTIVE' AND target.subject_user_id<>${input.observerUserId}
+          AND huiteacher_current_peer_teacher(event.organization_id,${input.observerUserId})
+          AND ${fieldEventAccessAllowed(input.organizationId,input.observerUserId)}
+        FOR SHARE OF target
+      `
+      if(!target)denied('HUITEACHER_FIELD_OBSERVER_NOT_ASSIGNED',403)
+    }
     const where={organizationId_eventId_observerUserId:{
       organizationId:input.organizationId,eventId:input.eventId,
       observerUserId:input.observerUserId,
@@ -228,9 +240,11 @@ export async function myHuiteacherFieldAssignments(userId:string){
         event."title",event."kind",event."status" AS "eventStatus",grant_row."role",
         (grant_row.role='PEER' AND grant_row.status='ACCEPTED' AND event.status='OPEN'
          AND EXISTS(SELECT 1 FROM huiteacher_field_event_forms binding
+          JOIN huiteacher_evaluation_targets target ON target.id=event.target_id AND target.organization_id=event.organization_id
           WHERE binding.organization_id=event.organization_id AND binding.event_id=event.id
+           AND target.kind='PERSON' AND target.status='ACTIVE' AND target.subject_user_id<>grant_row.observer_user_id
            AND binding.assessment_ref->>'observerRole'='PEER')
-         AND huiteacher_current_peer_teacher(event.organization_id,grant_row.observer_user_id)) AS "peerQuestionnaire",
+         AND huiteacher_has_current_peer_teacher(event.organization_id,grant_row.observer_user_id)) AS "peerQuestionnaire",
         grant_row."expires_at" AS "expiresAt",
         grant_row."id" AS "invitationId",grant_row."status"
       FROM "huiteacher_observer_grants" grant_row

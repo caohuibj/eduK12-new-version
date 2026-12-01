@@ -54,6 +54,7 @@ function IdeaRows({ ideas }: { ideas: string[] }) {
 }
 
 export default function SchoolWorkReviews({ api, organizationId }: { api: SchoolApi; organizationId: string }) {
+  const [stepUpCode, setStepUpCode] = useState('')
   const [list, setList] = useState<ReviewSummary[] | null>(null)
   const [view, setView] = useState<Review | null>(null)
   const [busy, setBusy] = useState(false)
@@ -78,6 +79,10 @@ export default function SchoolWorkReviews({ api, organizationId }: { api: School
     setError('')
     try {
       const rating = ratingFor(view, data)
+      if (stepUpCode) {
+        await api('/auth/mfa/step-up', 'POST', { code: stepUpCode })
+        setStepUpCode('')
+      }
       await api(path(view.id), 'PUT', { rating, artifactDigest: view.artifactDigest, rubricVersion: view.rubricVersion })
       setView({ ...view, submitted: true })
       setList(list?.map(row => row.id === view.id ? { ...row, submitted: true } : row) ?? null)
@@ -99,7 +104,7 @@ export default function SchoolWorkReviews({ api, organizationId }: { api: School
       </li>)}</ul>}
     </>}
     {view && <div className="space-y-3">
-      <button type="button" disabled={busy} onClick={() => { setView(null); setMessage(''); setError('') }}>返回复核列表</button>
+      <button type="button" disabled={busy} onClick={() => { setView(null); setMessage(''); setError(''); setStepUpCode('') }}>返回复核列表</button>
       <h3 className="font-semibold">{view.stem}</h3>
       {view.disputed && <p>此次为分歧裁决。系统只将分歧项纳入裁决。</p>}
       {'text' in view.response && <p className="whitespace-pre-wrap break-words">{view.response.text}</p>}
@@ -114,6 +119,10 @@ export default function SchoolWorkReviews({ api, organizationId }: { api: School
             {view.stage !== 'FORMAL' && <option value="2">2</option>}
           </select>
         </label>)}
+        <label className="block">动态验证码（验证过期时填写）
+          <input value={stepUpCode} onChange={event => setStepUpCode(event.target.value)}
+            inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} />
+        </label>
         <button type="submit" disabled={busy}>确认并锁定评分</button>
       </form>}
     </div>}

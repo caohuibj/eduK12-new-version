@@ -23,10 +23,10 @@ export default function GovernedToolLibrary(){
  const invalidate=useCallback(()=>{epoch.current++},[])
  useEffect(()=>{void load();return invalidate},[load,invalidate])
  const apply=(next:CatalogFilters)=>{epoch.current++;setApplied({...next,keyword:next.keyword.trim()});setPage(1)}
- const change=async(row:GovernedItem,decision:'APPROVED'|'RETURNED',paused:boolean)=>{
+ const change=async(row:GovernedItem,decision:NonNullable<GovernedItem['policy']>['decision'],paused:boolean)=>{
   if(writing.current||!row.policy||!reason.trim())return
   writing.current=true;setBusy(true);setError('');setNotice('')
-  try{await surveyManagementRequest('survey-library','/policies',{...row.policyIdentity,expectedVersion:row.policy.version,decision,paused,reason});setNotice('仅更新 Survey 使用范围，未分配任何研究者授权。');await load()}
+  try{await surveyManagementRequest('survey-library','/policies',{...row.policyIdentity,expectedVersion:row.policy.version,decision,paused,reason,...(row.policyProduct==='TEACHER'?{product:'TEACHER'}:{})});setNotice(row.policyProduct==='TEACHER'?'Teacher 新使用状态已更新。':'仅更新 Survey 使用范围，未分配任何研究者授权。');await load()}
   catch(e){setError(e instanceof Error?e.message:'操作未取得成功确认，请刷新核对当前状态')}
   finally{writing.current=false;setBusy(false)}
  }
@@ -43,8 +43,10 @@ export default function GovernedToolLibrary(){
    <details className="slg-action-disclosure"><summary>状态、详情与操作<ChevronDown size={17}/></summary><div className="slg-disclosure-content">
     <ExactToolVersions versions={row.versions} hash={row.hash} kind={row.family}/>{row.components.length>0&&<PackageComponentVersions components={row.components}/>}
     {Object.entries(row.states??{}).map(([key,state])=><section key={key}><strong>{key==='content'?'内容就绪':key==='assignment'?'可授权':'可投放'}</strong><ul>{state.reasons.map((s,i)=><li key={i}>{s}</li>)}</ul></section>)}
-    <div className="sra-actions">{system&&<><button disabled={busy||loading||!reason.trim()||row.state!=='ONLINE'} onClick={()=>void change(row,'APPROVED',row.policy?.paused??false)}>批准 Survey 使用范围</button><button disabled={busy||loading||!reason.trim()||row.state!=='ONLINE'} onClick={()=>void change(row,'RETURNED',row.policy?.paused??false)}>退回 Survey 审批</button></>}<button disabled={busy||loading||!reason.trim()||row.state!=='ONLINE'} onClick={()=>void change(row,row.policy?.decision==='APPROVED'?'APPROVED':'RETURNED',!row.policy?.paused)}>{row.policy?.paused?'恢复 Survey 新使用':'暂停 Survey 新使用'}</button></div>
-    <p>此处只决定本入口范围；具体用户授权在研究者管理中分配。</p><p>{system?<>由独立 Survey 入口管理员分配人员及工具使用权。<Link to="/admin/permissions">管理入口管理员任命</Link></>:<Link to="/admin/survey-researchers">前往研究者与工具授权</Link>}</p>
+    <div className="sra-actions">{row.policyProduct==='TEACHER'?
+      (system&&<button disabled={busy||loading||!reason.trim()||row.state!=='ONLINE'||row.policy?.decision!=='APPROVED'} onClick={()=>void change(row,'APPROVED',!row.policy?.paused)}>{row.policy?.paused?'恢复 Teacher 新使用':'暂停 Teacher 新使用'}</button>):
+      <>{system&&<><button disabled={busy||loading||!reason.trim()||row.state!=='ONLINE'} onClick={()=>void change(row,'APPROVED',row.policy?.paused??false)}>批准 Survey 使用范围</button><button disabled={busy||loading||!reason.trim()||row.state!=='ONLINE'} onClick={()=>void change(row,'RETURNED',row.policy?.paused??false)}>退回 Survey 审批</button></>}<button disabled={busy||loading||!reason.trim()||row.state!=='ONLINE'} onClick={()=>void change(row,row.policy?.decision==='APPROVED'?'APPROVED':'RETURNED',!row.policy?.paused)}>{row.policy?.paused?'恢复 Survey 新使用':'暂停 Survey 新使用'}</button></>}</div>
+    <p>此处只决定本入口范围；具体用户授权需独立配置。</p>{row.policyProduct!=='TEACHER'&&<p>{system?<>由独立 Survey 入口管理员分配人员及工具使用权。<Link to="/admin/permissions">管理入口管理员任命</Link></>:<Link to="/admin/survey-researchers">前往研究者与工具授权</Link>}</p>}
    </div></details>
   </article>)}</div>
   {!loading&&!list.length&&!error&&<p>当前筛选没有匹配工具。可以调整筛选；未批准或未试运行的原来源不会自动开放。</p>}

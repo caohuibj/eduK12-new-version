@@ -1,3 +1,4 @@
+import { approveGitCognitiveProfile } from '../../modules/assessment-authorization/cognitive-profile-approval'
 import { rmSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { afterAll, describe, expect, it } from 'vitest'
@@ -38,6 +39,12 @@ describe.runIf(enabled)('Cognitive Git release lifecycle',()=>{
       const old=await db!.cognitiveTestConfig.findUniqueOrThrow({where:{testType_configVersion:{
         testType:'gonogo',configVersion:fixture.version('release1'),
       }}})
+      const addExperience=()=>db!.$transaction(tx=>approveGitCognitiveProfile(tx,actor,old.id,'experience',['TRAINING'],'a'.repeat(40)))
+      await expect(addExperience()).resolves.toMatchObject({action:'ACTIVATED'})
+      await expect(addExperience()).resolves.toMatchObject({action:'UNCHANGED'})
+      await expect(sync('a'.repeat(40))).resolves.toEqual([
+        expect.objectContaining({action:'UNCHANGED'}),expect.objectContaining({action:'ABSENT'}),
+      ])
       const bundle = scaffoldPackage('cognitive_git_dependency_fixture')
       const slot = bundle.manifest.definition.slots[0]
       bundle.manifest.definition.slots[0] = {
@@ -49,7 +56,7 @@ describe.runIf(enabled)('Cognitive Git release lifecycle',()=>{
       }]
       const verifyBundle = () => db!.$transaction(tx => assertGitBundleDependencies(tx, bundle))
       await expect(verifyBundle()).resolves.toBeUndefined()
-      const receipt=await db!.assessmentManagementEvent.findFirstOrThrow({where:{resourceId:old.id,action:'COGNITIVE_PROFILE_APPROVED'}})
+      const receipt=await db!.assessmentManagementEvent.findFirstOrThrow({where:{resourceId:old.id,action:'COGNITIVE_PROFILE_APPROVED',metadata:{path:['configuration','profile'],equals:'standard'}}})
       const hash=(receipt.metadata as {artifactHash:string}).artifactHash
       const source=await db!.$transaction(tx=>readApprovedCognitiveProfileArtifact(tx,old.id,'standard',hash,'TRAINING'))
       const report=buildCognitiveSingleTaskReport({testType:'gonogo',configVersion:old.configVersion,

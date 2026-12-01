@@ -1,3 +1,4 @@
+import { changeSurveyToolPolicy } from '../../modules/survey/library-admin.service'
 import { randomUUID } from 'node:crypto'
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -44,6 +45,19 @@ const templateRoot = resolve(__dirname, '../../modules/form/templates')
       {tokenVersion:0,adminVerifiedAt:Math.floor(Date.now()/1000),adminSessionId:'ctqi-synthetic-review'})
     await expect(approve('SURVEY')).rejects.toMatchObject({statusCode:400})
     expect(await approve('TEACHER')).toMatchObject({state:'ONLINE'})
+    const catalog = () => governedCatalog(system.id, {family:'FORM',page:1,query:unique})
+    const [online] = (await catalog()).list
+    expect(online).toMatchObject({policyProduct:'TEACHER',policy:{decision:'APPROVED',paused:false}})
+    const change = (paused:boolean, expectedVersion:number) => changeSurveyToolPolicy(system.id, {
+      ...online.policyIdentity, product:'TEACHER', decision:'APPROVED', paused, expectedVersion, reason:'Synthetic pause test',
+    })
+    const paused = await change(true, online.policy.version)
+    expect(paused).toMatchObject({decision:'APPROVED',paused:true})
+    await expect(requireLicenseTools(db,'TEACHER',[artifact.toolKey])).rejects.toMatchObject({statusCode:403})
+    expect((await catalog()).list[0]).toMatchObject({policy:{paused:true},states:{assignment:{ready:false}}})
+    await expect(change(false, online.policy.version)).rejects.toMatchObject({statusCode:409})
+    await expect(change(false, paused.version)).resolves.toMatchObject({paused:false})
+    await expect(requireLicenseTools(db,'TEACHER',[artifact.toolKey])).resolves.toHaveLength(1)
     expect(await register()).toMatchObject({id,state:'ONLINE',created:false})
     await expect(db.$transaction(tx => registerTeachingEvaluationCandidate(tx,{...artifact,title:'Different snapshot'}))).rejects.toMatchObject({statusCode:409})
     await expect(approvedComponent(db,{type:'GOVERNED',id,hash})).rejects.toMatchObject({statusCode:403})

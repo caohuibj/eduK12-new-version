@@ -81,6 +81,11 @@ describe('Explicit expert source and transaction-bound field identity',()=>{
   // this assertion also prevents silently deleting these product fences.
   const sql=query.mock.calls[0][0].sql as string
   expect(sql).toContain("grant_row.role=COALESCE(binding.assessment_ref->>'observerRole','EXPERT')");expect(sql).toContain("huiteacher_current_peer_teacher(org.id,actor.id)");expect(sql).toContain("'EDUCATION_ACCESS','HUITEACHER_ACCESS'");expect(sql).toContain('FOR SHARE OF grant_row,event,target,org,product')
+  query.mockResolvedValueOnce([row])
+  await currentFieldComposition(tx,{actorUserId:value.respondentUserId,attemptId:row.parentId})
+  const readSql=query.mock.lastCall![0].sql as string
+  expect(readSql).toContain('huiteacher_has_current_peer_teacher(org.id,actor.id)')
+  expect(readSql).not.toContain('FOR SHARE OF grant_row')
   for(const change of [{parentKey:'field-v2:old-generation'},{parentSubject:id(99)},{parentRespondent:id(99)},{parentAssignment:'fake-run'},
    {assessmentRef:{...value.assessmentRef,manifestHash:'f'.repeat(64)}}]){
    query.mockResolvedValueOnce([{...row,...change}]);await expect(currentFieldComposition(tx,{actorUserId:value.respondentUserId,attemptId:row.parentId})).rejects.toThrow()
