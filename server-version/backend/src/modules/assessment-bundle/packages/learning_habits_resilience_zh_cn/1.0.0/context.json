@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contextDefinitionKey": "learning_habits_resilience_zh_cn_context",
+  "contextDefinitionVersion": "1.0.0",
+  "fields": [
+    {
+      "contextKey": "current_role",
+      "required": true,
+      "valueType": "enum",
+      "enumValues": [
+        "student",
+        "adult"
+      ]
+    }
+  ]
+}

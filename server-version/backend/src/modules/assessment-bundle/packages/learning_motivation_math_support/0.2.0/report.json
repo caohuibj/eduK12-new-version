@@ -1,0 +1,160 @@
+{
+  "key": "learning_motivation_math_support_report",
+  "version": "0.2.0",
+  "locale": "zh-CN",
+  "blocks": [
+    {
+      "blockId": "core_theme",
+      "kind": "conclusions",
+      "title": "你的数学动力综合画像",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [
+        "steady_driver",
+        "high_cost_warning",
+        "relaxed_starter",
+        "stuck_overload",
+        "balanced_middle"
+      ],
+      "rowKeys": [
+        "efficacy_position",
+        "cost_position"
+      ]
+    },
+    {
+      "blockId": "four_dimensions",
+      "kind": "evidence",
+      "title": "四个独立维度一目了然",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [
+        "high_value_note",
+        "concept_boost_note"
+      ],
+      "rowKeys": [
+        "math_concept_mean",
+        "math_efficacy_mean",
+        "math_value_mean",
+        "math_cost_mean"
+      ]
+    },
+    {
+      "blockId": "scope_notes",
+      "kind": "limitations",
+      "title": "如何看懂这份科普报告",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [
+        "reading_boundaries"
+      ],
+      "rowKeys": []
+    }
+  ],
+  "states": {
+    "missing": "部分量表结果暂缺，因此暂不合成综合画像；已完成的单项结果仍可放心查看。",
+    "limited": "部分结果仅供有限参考，依赖它们的综合画像暂不生成。",
+    "unavailable": "当前年级范围、数据质量或开放授权不足以生成综合解释，这不代表数学能力高低。"
+  },
+  "narrativeContent": "BUNDLE_OWNED_SELF",
+  "rows": [
+    {
+      "rowKey": "efficacy_position",
+      "valueRef": {
+        "kind": "derived",
+        "key": "efficacy_position"
+      },
+      "label": "解题动手信心位置（相对量尺位置）",
+      "unit": "position",
+      "order": 0,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "itemCount": 5,
+      "timeframe": "近期数学学习感受；仅反映在本量尺中的相对位置，非排名"
+    },
+    {
+      "rowKey": "cost_position",
+      "valueRef": {
+        "kind": "derived",
+        "key": "cost_position"
+      },
+      "label": "学习时间与精力耗能位置（越高越累）",
+      "unit": "position",
+      "order": 1,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "itemCount": 4,
+      "timeframe": "近期数学学习投入与取舍感受；越高代表主观消耗越明显"
+    },
+    {
+      "rowKey": "math_concept_mean",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "math_concept"
+      },
+      "label": "数学自我底气（自我概念）",
+      "unit": "mean",
+      "order": 2,
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "itemCount": 4,
+      "timeframe": "对自身数学学习能力的整体自评（1–5 题均分）"
+    },
+    {
+      "rowKey": "math_efficacy_mean",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "math_efficacy"
+      },
+      "label": "解题动手信心（自我效能）",
+      "unit": "mean",
+      "order": 3,
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "itemCount": 5,
+      "timeframe": "面对具体数学任务与难题时的把握感（1–5 题均分）"
+    },
+    {
+      "rowKey": "math_value_mean",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "math_value"
+      },
+      "label": "数学有用感（重要与实用价值）",
+      "unit": "mean",
+      "order": 4,
+      "range": {
+        "min": 1,
+        "max": 6
+      },
+      "itemCount": 3,
+      "timeframe": "对数学重要性和未来用途的认同程度（1–6 题均分）"
+    },
+    {
+      "rowKey": "math_cost_mean",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "math_cost"
+      },
+      "label": "学习耗能感（时间与取舍代价）",
+      "unit": "mean",
+      "order": 5,
+      "range": {
+        "min": 1,
+        "max": 6
+      },
+      "itemCount": 4,
+      "timeframe": "学数学所带来的精力消耗与机会成本（1–6 题均分，越低越轻松）"
+    }
+  ]
+}

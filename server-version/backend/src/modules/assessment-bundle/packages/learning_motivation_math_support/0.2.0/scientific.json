@@ -1,0 +1,21 @@
+{
+  "maturity": "EXPERIMENTAL",
+  "scope": "面向 7–12 年级学生的数学学习动力科普综合包，基于期望—价值—代价（SEVT）框架把自我概念、自我效能、价值与代价并置呈现，仅作学习反思与沟通工具，非诊断、非常模、非排名。",
+  "references": [
+    {
+      "id": "evt_motivation_model",
+      "citation": "Eccles & Wigfield (2020), Situated Expectancy-Value Theory (SEVT); Flake et al. (2015) Cost dimension in expectancy-value motivation. 项目理论锚点仅用于科普化自我觉察，非临床截点或自然人群类别。",
+      "allowedClaims": [
+        "cross_source_condition",
+        "independent_summary"
+      ]
+    },
+    {
+      "id": "wave1_math_scales",
+      "citation": "复用平台第一波已上线科普化数学量表：academic_self_concept_mathematics_zh_cn@1.1.0、academic_self_efficacy_mathematics_zh_cn@1.1.0、value_cost_mathematics_zh_cn@1.1.0。",
+      "allowedClaims": [
+        "independent_summary"
+      ]
+    }
+  ]
+}

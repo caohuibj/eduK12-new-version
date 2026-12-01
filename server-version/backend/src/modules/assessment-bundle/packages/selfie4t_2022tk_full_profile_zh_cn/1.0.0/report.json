@@ -1,0 +1,653 @@
+{
+  "key": "selfie4t_2022tk_full_profile_zh_cn_report",
+  "version": "1.0.0",
+  "locale": "zh-CN",
+  "blocks": [
+    {
+      "blockId": "highlights",
+      "kind": "conclusions",
+      "title": "你的亮点提示与减负切入建议",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [
+        "teaching_resource_highlight",
+        "feedback_empower_highlight",
+        "gentle_start_suggestion"
+      ],
+      "rowKeys": []
+    },
+    {
+      "blockId": "area1_block",
+      "kind": "evidence",
+      "title": "领域一｜专业投入（9 项原始进阶定位，不算总分）",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [],
+      "rowKeys": [
+        "row_competence_1_1",
+        "row_competence_1_2",
+        "row_competence_1_3",
+        "row_competence_1_4",
+        "row_competence_1_5",
+        "row_competence_1_6",
+        "row_competence_1_7",
+        "row_competence_1_8",
+        "row_competence_1_9"
+      ]
+    },
+    {
+      "blockId": "area2_block",
+      "kind": "evidence",
+      "title": "领域二｜数字资源（5 项原始进阶定位，不算总分）",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [],
+      "rowKeys": [
+        "row_competence_2_1",
+        "row_competence_2_2",
+        "row_competence_2_3",
+        "row_competence_2_4",
+        "row_competence_2_5"
+      ]
+    },
+    {
+      "blockId": "area3_block",
+      "kind": "evidence",
+      "title": "领域三｜教与学（5 项原始进阶定位，不算总分）",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [
+        "emerging_tech_note"
+      ],
+      "rowKeys": [
+        "row_competence_3_1",
+        "row_competence_3_2",
+        "row_competence_3_3",
+        "row_competence_3_4",
+        "row_competence_3_5"
+      ]
+    },
+    {
+      "blockId": "area4_block",
+      "kind": "evidence",
+      "title": "领域四｜教学评价（3 项原始进阶定位，不算总分）",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [],
+      "rowKeys": [
+        "row_competence_4_1",
+        "row_competence_4_2",
+        "row_competence_4_3"
+      ]
+    },
+    {
+      "blockId": "area5_block",
+      "kind": "evidence",
+      "title": "领域五｜赋能学生（4 项原始进阶定位，不算总分）",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [],
+      "rowKeys": [
+        "row_competence_5_1",
+        "row_competence_5_2",
+        "row_competence_5_3",
+        "row_competence_5_4"
+      ]
+    },
+    {
+      "blockId": "area6_block",
+      "kind": "evidence",
+      "title": "领域六｜促进学生数字胜任力（6 项原始进阶定位，不算总分）",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [],
+      "rowKeys": [
+        "row_competence_6_1",
+        "row_competence_6_2",
+        "row_competence_6_3",
+        "row_competence_6_4",
+        "row_competence_6_5",
+        "row_competence_6_6"
+      ]
+    },
+    {
+      "blockId": "scope_notes",
+      "kind": "limitations",
+      "title": "欧盟 CC BY 4.0 署名与方法边界",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [
+        "reading_boundaries"
+      ],
+      "rowKeys": []
+    }
+  ],
+  "states": {
+    "missing": "部分领域模块暂缺，已完成的 32 项原始定位仍可逐项查看。",
+    "limited": "部分自评结果仅支持有限参考，已完成的其余定位保持完整呈现。",
+    "unavailable": "当前信息不足以形成全景自检提示，这不代表教学能力评价。"
+  },
+  "narrativeContent": "BUNDLE_OWNED_SELF",
+  "rows": [
+    {
+      "rowKey": "row_competence_1_1",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_1_1"
+      },
+      "label": "1.1 组织沟通",
+      "unit": "score",
+      "order": 0,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_1_2",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_1_2"
+      },
+      "label": "1.2 在线学习环境",
+      "unit": "score",
+      "order": 1,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_1_3",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_1_3"
+      },
+      "label": "1.3 专业协作",
+      "unit": "score",
+      "order": 2,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_1_4",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_1_4"
+      },
+      "label": "1.4 数字技术与学校基础设施",
+      "unit": "score",
+      "order": 3,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_1_5",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_1_5"
+      },
+      "label": "1.5 反思实践",
+      "unit": "score",
+      "order": 4,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_1_6",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_1_6"
+      },
+      "label": "1.6 数字生活",
+      "unit": "score",
+      "order": 5,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_1_7",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_1_7"
+      },
+      "label": "1.7 借助数字技术开展专业学习",
+      "unit": "score",
+      "order": 6,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_1_8",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_1_8"
+      },
+      "label": "1.8 学习如何使用数字技术",
+      "unit": "score",
+      "order": 7,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_1_9",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_1_9"
+      },
+      "label": "1.9 计算思维",
+      "unit": "score",
+      "order": 8,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_2_1",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_2_1"
+      },
+      "label": "2.1 查找和选择资源",
+      "unit": "score",
+      "order": 9,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_2_2",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_2_2"
+      },
+      "label": "2.2 制作资源",
+      "unit": "score",
+      "order": 10,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_2_3",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_2_3"
+      },
+      "label": "2.3 改编资源",
+      "unit": "score",
+      "order": 11,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_2_4",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_2_4"
+      },
+      "label": "2.4 管理和保护资源",
+      "unit": "score",
+      "order": 12,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_2_5",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_2_5"
+      },
+      "label": "2.5 共享资源",
+      "unit": "score",
+      "order": 13,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_3_1",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_3_1"
+      },
+      "label": "3.1 教学",
+      "unit": "score",
+      "order": 14,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_3_2",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_3_2"
+      },
+      "label": "3.2 指导",
+      "unit": "score",
+      "order": 15,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_3_3",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_3_3"
+      },
+      "label": "3.3 协作学习",
+      "unit": "score",
+      "order": 16,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_3_4",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_3_4"
+      },
+      "label": "3.4 自我调节学习",
+      "unit": "score",
+      "order": 17,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_3_5",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_3_5"
+      },
+      "label": "3.5 新兴技术",
+      "unit": "score",
+      "order": 18,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_4_1",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_4_1"
+      },
+      "label": "4.1 评价策略",
+      "unit": "score",
+      "order": 19,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_4_2",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_4_2"
+      },
+      "label": "4.2 分析学习证据",
+      "unit": "score",
+      "order": 20,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_4_3",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_4_3"
+      },
+      "label": "4.3 反馈和后续计划",
+      "unit": "score",
+      "order": 21,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_5_1",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_5_1"
+      },
+      "label": "5.1 无障碍与包容",
+      "unit": "score",
+      "order": 22,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_5_2",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_5_2"
+      },
+      "label": "5.2 差异化与个性化学习",
+      "unit": "score",
+      "order": 23,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_5_3",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_5_3"
+      },
+      "label": "5.3 促进学生主动参与",
+      "unit": "score",
+      "order": 24,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_5_4",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_5_4"
+      },
+      "label": "5.4 混合式学习",
+      "unit": "score",
+      "order": 25,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_6_1",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_6_1"
+      },
+      "label": "6.1 信息与数据素养",
+      "unit": "score",
+      "order": 26,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_6_2",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_6_2"
+      },
+      "label": "6.2 数字沟通与协作",
+      "unit": "score",
+      "order": 27,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_6_3",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_6_3"
+      },
+      "label": "6.3 数字内容创作",
+      "unit": "score",
+      "order": 28,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_6_4",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_6_4"
+      },
+      "label": "6.4 安全与身心福祉",
+      "unit": "score",
+      "order": 29,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_6_5",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_6_5"
+      },
+      "label": "6.5 负责任地使用数字技术",
+      "unit": "score",
+      "order": 30,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    },
+    {
+      "rowKey": "row_competence_6_6",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "competence_6_6"
+      },
+      "label": "6.6 解决问题",
+      "unit": "score",
+      "order": 31,
+      "range": {
+        "min": 0,
+        "max": 6
+      },
+      "itemCount": 1,
+      "timeframe": "SELFIEforTEACHERS 原始 0–6 阶自评定位（1=新手 A1 至 6=先锋 C2；0=未涉足，绝不加总）"
+    }
+  ]
+}

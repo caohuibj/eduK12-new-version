@@ -1,0 +1,45 @@
+{
+  "values": {
+    "current_role": {
+      "state": "present",
+      "value": "student"
+    },
+    "self_control": {
+      "state": "present",
+      "value": 4
+    },
+    "resilience": {
+      "state": "present",
+      "value": 7
+    },
+    "fixed_mindset": {
+      "state": "present",
+      "value": 2
+    },
+    "who5_raw": {
+      "state": "present",
+      "value": 11
+    },
+    "who5_percentage": {
+      "state": "present",
+      "value": 44
+    }
+  },
+  "expectedRuleIds": [
+    "overdrive_burnout",
+    "high_resilience_note",
+    "growth_mindset_note",
+    "reading_boundaries"
+  ],
+  "expectedKind": "COMPUTED",
+  "expectedDerived": {
+    "scalars": {
+      "control_position": 0.75,
+      "energy_position": 0.44
+    },
+    "theme": {
+      "state": "MATCHED",
+      "profileId": "overdrive_burnout"
+    }
+  }
+}

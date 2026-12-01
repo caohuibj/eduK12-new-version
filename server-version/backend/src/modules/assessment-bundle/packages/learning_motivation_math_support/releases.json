@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "learning_motivation_math_support",
+  "releases": [
+    {
+      "releaseKey": "0.2.0",
+      "state": "ONLINE",
+      "allowedEntries": [
+        "TRAINING",
+        "SCHOOL",
+        "SURVEY"
+      ],
+      "contentHash": "669c665890354c1e37b5352634b3c5acbc92b7ae6926212664e9c77bc34d1d0f",
+      "review": {
+        "contentHash": "669c665890354c1e37b5352634b3c5acbc92b7ae6926212664e9c77bc34d1d0f",
+        "claims": [
+          "independent_summary",
+          "cross_source_condition"
+        ],
+        "note": "第一波标杆科普 Bundle：数学学习动力与信念体检 0.2.0（绑定 1.1.0 已上线数学量表），开放 TRAINING/SCHOOL/SURVEY 三入口。"
+      }
+    }
+  ]
+}

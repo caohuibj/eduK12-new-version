@@ -1,0 +1,68 @@
+[
+  {
+    "evidenceKey": "self_control",
+    "slotKey": "bscs",
+    "selector": "self_control",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "habits.self_control",
+    "role": "PRIMARY",
+    "direction": "higher",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "resilience",
+    "slotKey": "cdrisc",
+    "selector": "resilience",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "habits.resilience",
+    "role": "SUPPORTING",
+    "direction": "higher",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "fixed_mindset",
+    "slotKey": "mindset",
+    "selector": "general_fixed_mindset",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "habits.general_fixed_mindset",
+    "role": "SUPPORTING",
+    "direction": "lower",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "who5_raw",
+    "slotKey": "who5",
+    "selector": "raw_total",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "wellbeing.who5_raw_total",
+    "role": "SUPPORTING",
+    "direction": "higher",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "who5_percentage",
+    "slotKey": "who5",
+    "selector": "percentage",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "wellbeing.who5_percentage",
+    "role": "PRIMARY",
+    "direction": "higher",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "current_role",
+    "slotKey": "context",
+    "selector": "current_role",
+    "valueType": "string",
+    "unit": "context",
+    "construct": "context.current_role",
+    "role": "CONTEXT",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  }
+]

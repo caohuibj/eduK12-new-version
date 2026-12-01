@@ -1,0 +1,324 @@
+{
+  "version": "1.0.0",
+  "applicability": {
+    "op": "any",
+    "conditions": [
+      {
+        "op": "eq",
+        "evidenceKey": "current_role",
+        "value": "student"
+      },
+      {
+        "op": "eq",
+        "evidenceKey": "current_role",
+        "value": "adult"
+      }
+    ]
+  },
+  "items": [
+    {
+      "ruleId": "full_battery_steady",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "gte",
+            "evidenceKey": "self_control",
+            "value": 3.6
+          },
+          {
+            "op": "gte",
+            "evidenceKey": "who5_percentage",
+            "value": 68
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "电量在线稳进型｜习惯稳、状态亮：你的日常“刹车系统”好用，近两周的情绪电量也挺充足。现在很适合把精力投向一件长期有复利的小目标，同时继续守住规律作息。",
+      "evidenceKeys": [
+        "self_control",
+        "who5_percentage"
+      ],
+      "supportRefs": [
+        "habits_wellbeing_synthesis"
+      ]
+    },
+    {
+      "ruleId": "overdrive_burnout",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "gte",
+            "evidenceKey": "self_control",
+            "value": 3.6
+          },
+          {
+            "op": "lte",
+            "evidenceKey": "who5_percentage",
+            "value": 50
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "靠意志硬扛型｜很自律，但电量偏低：你平时挺能管住自己，可近两周的精神电量已经偏低了。这时候最划算的动作不是再列一张更满的计划表，而是先减掉一项非紧急任务、好好睡一觉把电量充回来。",
+      "evidenceKeys": [
+        "self_control",
+        "who5_percentage"
+      ],
+      "supportRefs": [
+        "habits_wellbeing_synthesis"
+      ]
+    },
+    {
+      "ruleId": "relaxed_high_energy",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "lte",
+            "evidenceKey": "self_control",
+            "value": 2.6
+          },
+          {
+            "op": "gte",
+            "evidenceKey": "who5_percentage",
+            "value": 68
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "元气待定锚型｜状态轻松，缺个小抓手：你近两周心情和精力都不错，只是日常习惯容易随性飘走。借着现在的好状态，选 1 件每天固定时间只需 5 分钟的小事打卡，最容易顺滑养成习惯。",
+      "evidenceKeys": [
+        "self_control",
+        "who5_percentage"
+      ],
+      "supportRefs": [
+        "habits_wellbeing_synthesis"
+      ]
+    },
+    {
+      "ruleId": "low_battery_recharge",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "lte",
+            "evidenceKey": "self_control",
+            "value": 2.6
+          },
+          {
+            "op": "lte",
+            "evidenceKey": "who5_percentage",
+            "value": 50
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "低电休整优先型｜先回血，再谈自律：电量偏低时大脑的“刹车系统”本来就更费劲，千万别把疲惫误当成懒惰。先把重心放回睡眠、运动和喘息空间；若低落状态持续超过两周，建议主动和信赖的师友或专业支持聊聊。",
+      "evidenceKeys": [
+        "self_control",
+        "who5_percentage"
+      ],
+      "supportRefs": [
+        "habits_wellbeing_synthesis"
+      ]
+    },
+    {
+      "ruleId": "balanced_middle",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "present",
+            "evidenceKey": "self_control"
+          },
+          {
+            "op": "present",
+            "evidenceKey": "who5_percentage"
+          },
+          {
+            "op": "not",
+            "condition": {
+              "op": "any",
+              "conditions": [
+                {
+                  "op": "all",
+                  "conditions": [
+                    {
+                      "op": "gte",
+                      "evidenceKey": "self_control",
+                      "value": 3.6
+                    },
+                    {
+                      "op": "gte",
+                      "evidenceKey": "who5_percentage",
+                      "value": 68
+                    }
+                  ]
+                },
+                {
+                  "op": "all",
+                  "conditions": [
+                    {
+                      "op": "gte",
+                      "evidenceKey": "self_control",
+                      "value": 3.6
+                    },
+                    {
+                      "op": "lte",
+                      "evidenceKey": "who5_percentage",
+                      "value": 50
+                    }
+                  ]
+                },
+                {
+                  "op": "all",
+                  "conditions": [
+                    {
+                      "op": "lte",
+                      "evidenceKey": "self_control",
+                      "value": 2.6
+                    },
+                    {
+                      "op": "gte",
+                      "evidenceKey": "who5_percentage",
+                      "value": 68
+                    }
+                  ]
+                },
+                {
+                  "op": "all",
+                  "conditions": [
+                    {
+                      "op": "lte",
+                      "evidenceKey": "self_control",
+                      "value": 2.6
+                    },
+                    {
+                      "op": "lte",
+                      "evidenceKey": "who5_percentage",
+                      "value": 50
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "日常平衡区间｜习惯与电量总体平稳：你的自律习惯和近期精力处于中间平衡带，没有明显硬扛或透支信号。可以挑下方最在意的一项做个轻松微调。",
+      "evidenceKeys": [
+        "self_control",
+        "who5_percentage"
+      ],
+      "supportRefs": [
+        "habits_wellbeing_synthesis"
+      ]
+    },
+    {
+      "ruleId": "high_resilience_note",
+      "when": {
+        "op": "gte",
+        "evidenceKey": "resilience",
+        "value": 6
+      },
+      "kind": "independent_summary",
+      "text": "受挫回弹力在线：遇到计划被打乱或突发变化时，你通常能较快稳住心态、重新找落脚点。",
+      "evidenceKeys": [
+        "resilience"
+      ],
+      "supportRefs": [
+        "wave1_general_scales"
+      ]
+    },
+    {
+      "ruleId": "growth_mindset_note",
+      "when": {
+        "op": "lte",
+        "evidenceKey": "fixed_mindset",
+        "value": 2.5
+      },
+      "kind": "independent_summary",
+      "text": "成长升级信念：你更相信能力像肌肉一样能练出来，这会让你在碰壁时更愿意换方法而不是急着否定自己。",
+      "evidenceKeys": [
+        "fixed_mindset"
+      ],
+      "supportRefs": [
+        "wave1_general_scales"
+      ]
+    },
+    {
+      "ruleId": "fixed_mindset_note",
+      "when": {
+        "op": "gte",
+        "evidenceKey": "fixed_mindset",
+        "value": 4.5
+      },
+      "kind": "independent_summary",
+      "text": "留意“能力定型”小陷阱：最近你可能容易觉得某些短板“天生改不了”。下次卡住时不妨试着在心里多加两个字——“我只是【暂时】还没顺手”。",
+      "evidenceKeys": [
+        "fixed_mindset"
+      ],
+      "supportRefs": [
+        "wave1_general_scales"
+      ]
+    },
+    {
+      "ruleId": "reading_boundaries",
+      "when": {
+        "op": "any",
+        "conditions": [
+          {
+            "op": "present",
+            "evidenceKey": "self_control"
+          },
+          {
+            "op": "present",
+            "evidenceKey": "who5_percentage"
+          }
+        ]
+      },
+      "kind": "limitation",
+      "text": "阅读与版权说明：本报告中的 WHO-5 情绪电量沿用世界卫生组织（WHO）原始两周回顾框架与 CC BY-NC-SA 3.0 IGO 非商业许可。结果仅供个人状态觉察，不替代任何专业医疗或心理评估。",
+      "evidenceKeys": [
+        "self_control",
+        "who5_percentage"
+      ],
+      "supportRefs": [
+        "who5_license"
+      ]
+    }
+  ],
+  "derivations": [
+    {
+      "key": "control_position",
+      "op": "RANGE_POSITION",
+      "input": "self_control",
+      "min": 1,
+      "max": 5,
+      "orientation": "DIRECT"
+    },
+    {
+      "key": "energy_position",
+      "op": "RANGE_POSITION",
+      "input": "who5_percentage",
+      "min": 0,
+      "max": 100,
+      "orientation": "DIRECT"
+    }
+  ],
+  "theme": {
+    "axisKeys": [
+      "control_position",
+      "energy_position"
+    ],
+    "ruleIds": [
+      "full_battery_steady",
+      "overdrive_burnout",
+      "relaxed_high_energy",
+      "low_battery_recharge"
+    ]
+  }
+}

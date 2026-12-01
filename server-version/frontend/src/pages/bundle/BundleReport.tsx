@@ -205,8 +205,9 @@ export default function BundleReport({ report, attemptId, staff, recoveryToken, 
             )
             : <div role="alert" key={block.blockId}><ProductStatus kind="error" title="报告结构不受支持">请联系管理员。</ProductStatus></div>)}
 
-          <div data-report-screen-only>
-            <ProductButton onClick={() => void download()}>导出综合报告 JSON</ProductButton>
+          <div data-report-screen-only className="flex flex-wrap items-center gap-3">
+            <ProductButton onClick={() => window.print()}>打印 / 保存科普报告</ProductButton>
+            <ProductButton variant="secondary" onClick={() => void download()}>导出综合报告 JSON</ProductButton>
           </div>
         </>
       )}

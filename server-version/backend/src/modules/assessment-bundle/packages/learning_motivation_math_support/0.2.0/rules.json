@@ -1,0 +1,308 @@
+{
+  "version": "0.2.0",
+  "applicability": {
+    "op": "all",
+    "conditions": [
+      {
+        "op": "gte",
+        "evidenceKey": "grade_level",
+        "value": 7
+      },
+      {
+        "op": "lte",
+        "evidenceKey": "grade_level",
+        "value": 12
+      }
+    ]
+  },
+  "items": [
+    {
+      "ruleId": "steady_driver",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "gte",
+            "evidenceKey": "math_efficacy",
+            "value": 3.8
+          },
+          {
+            "op": "lte",
+            "evidenceKey": "math_cost",
+            "value": 2.5
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "稳健自驱型｜底气在线，消耗可控：你对搞定数学题有相当把握，而且学起来没有透支感。下一步可以挑 1 道稍微跨出舒适区的综合题练练“迁移手感”，同时把现在顺手的节奏留住。",
+      "evidenceKeys": [
+        "math_efficacy",
+        "math_cost"
+      ],
+      "supportRefs": [
+        "evt_motivation_model"
+      ]
+    },
+    {
+      "ruleId": "high_cost_warning",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "gte",
+            "evidenceKey": "math_efficacy",
+            "value": 3.8
+          },
+          {
+            "op": "gte",
+            "evidenceKey": "math_cost",
+            "value": 4.2
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "高耗能硬撑型｜能做出来，但真的很累：这往往不是“学不会”，而是单位精力消耗太高、排挤了太多休息或喜欢的活动。这周更值得做的不是再加题量，而是砍掉重复刷熟题的时间，把精力留给最关键的错题复盘。",
+      "evidenceKeys": [
+        "math_efficacy",
+        "math_cost"
+      ],
+      "supportRefs": [
+        "evt_motivation_model"
+      ]
+    },
+    {
+      "ruleId": "relaxed_starter",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "lte",
+            "evidenceKey": "math_efficacy",
+            "value": 2.4
+          },
+          {
+            "op": "lte",
+            "evidenceKey": "math_cost",
+            "value": 2.5
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "轻松观望型｜还没觉得太累，只是还没上手：你目前对数学没有太强压迫感，只是对解题步骤还不太有把握。不妨挑 1 个 10 分钟内能完整弄懂的小题型，先攒下一次实实在在的“我也能做对”的手感。",
+      "evidenceKeys": [
+        "math_efficacy",
+        "math_cost"
+      ],
+      "supportRefs": [
+        "evt_motivation_model"
+      ]
+    },
+    {
+      "ruleId": "stuck_overload",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "lte",
+            "evidenceKey": "math_efficacy",
+            "value": 2.4
+          },
+          {
+            "op": "gte",
+            "evidenceKey": "math_cost",
+            "value": 4.2
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "卡点承压型｜觉得难，也觉得特别耗神：卡住且很累说明眼前的步子跨得太大了，并不等于“没有数学头脑”。建议把今晚的作业切成极小一片——先只弄懂例题的第一步，并直接拿一道卡壳题找老师或同学要一个阶梯提示。",
+      "evidenceKeys": [
+        "math_efficacy",
+        "math_cost"
+      ],
+      "supportRefs": [
+        "evt_motivation_model"
+      ]
+    },
+    {
+      "ruleId": "balanced_middle",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "present",
+            "evidenceKey": "math_efficacy"
+          },
+          {
+            "op": "present",
+            "evidenceKey": "math_cost"
+          },
+          {
+            "op": "not",
+            "condition": {
+              "op": "any",
+              "conditions": [
+                {
+                  "op": "all",
+                  "conditions": [
+                    {
+                      "op": "gte",
+                      "evidenceKey": "math_efficacy",
+                      "value": 3.8
+                    },
+                    {
+                      "op": "lte",
+                      "evidenceKey": "math_cost",
+                      "value": 2.5
+                    }
+                  ]
+                },
+                {
+                  "op": "all",
+                  "conditions": [
+                    {
+                      "op": "gte",
+                      "evidenceKey": "math_efficacy",
+                      "value": 3.8
+                    },
+                    {
+                      "op": "gte",
+                      "evidenceKey": "math_cost",
+                      "value": 4.2
+                    }
+                  ]
+                },
+                {
+                  "op": "all",
+                  "conditions": [
+                    {
+                      "op": "lte",
+                      "evidenceKey": "math_efficacy",
+                      "value": 2.4
+                    },
+                    {
+                      "op": "lte",
+                      "evidenceKey": "math_cost",
+                      "value": 2.5
+                    }
+                  ]
+                },
+                {
+                  "op": "all",
+                  "conditions": [
+                    {
+                      "op": "lte",
+                      "evidenceKey": "math_efficacy",
+                      "value": 2.4
+                    },
+                    {
+                      "op": "gte",
+                      "evidenceKey": "math_cost",
+                      "value": 4.2
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "平稳过渡区间｜信心与耗能各有波动：你的体验落在中间带，说明既没有明显透支，也有继续提效的空间。可以直接对照下方四项独立指标，选最想改善的那一格做个一周小实验。",
+      "evidenceKeys": [
+        "math_efficacy",
+        "math_cost"
+      ],
+      "supportRefs": [
+        "evt_motivation_model"
+      ]
+    },
+    {
+      "ruleId": "high_value_note",
+      "when": {
+        "op": "gte",
+        "evidenceKey": "math_value",
+        "value": 4.5
+      },
+      "kind": "independent_summary",
+      "text": "心理发动机已就位：你心里其实认可数学的重要性和用途。哪怕偶尔觉得累，这份认同感也是帮你在关键节点稳住阵脚的重要燃料。",
+      "evidenceKeys": [
+        "math_value"
+      ],
+      "supportRefs": [
+        "wave1_math_scales"
+      ]
+    },
+    {
+      "ruleId": "concept_boost_note",
+      "when": {
+        "op": "gte",
+        "evidenceKey": "math_concept",
+        "value": 3.8
+      },
+      "kind": "independent_summary",
+      "text": "长期自我底气在线：你对自己在数学上的整体表现比较有信心，这种稳定的底气能帮你更从容地消化阶段性测验起伏。",
+      "evidenceKeys": [
+        "math_concept"
+      ],
+      "supportRefs": [
+        "wave1_math_scales"
+      ]
+    },
+    {
+      "ruleId": "reading_boundaries",
+      "when": {
+        "op": "any",
+        "conditions": [
+          {
+            "op": "present",
+            "evidenceKey": "math_efficacy"
+          },
+          {
+            "op": "present",
+            "evidenceKey": "math_cost"
+          }
+        ]
+      },
+      "kind": "limitation",
+      "text": "阅读提示：这里展示的是你近阶段学习数学的主观感受快照，不是智力测试或成绩预测。价值感与耗能感分开看、不抵消；小幅分差不代表优劣，可结合近期作业难度与休息情况灵活调整。",
+      "evidenceKeys": [
+        "math_efficacy",
+        "math_cost"
+      ],
+      "supportRefs": [
+        "evt_motivation_model"
+      ]
+    }
+  ],
+  "derivations": [
+    {
+      "key": "efficacy_position",
+      "op": "RANGE_POSITION",
+      "input": "math_efficacy",
+      "min": 1,
+      "max": 5,
+      "orientation": "DIRECT"
+    },
+    {
+      "key": "cost_position",
+      "op": "RANGE_POSITION",
+      "input": "math_cost",
+      "min": 1,
+      "max": 6,
+      "orientation": "DIRECT"
+    }
+  ],
+  "theme": {
+    "axisKeys": [
+      "efficacy_position",
+      "cost_position"
+    ],
+    "ruleIds": [
+      "steady_driver",
+      "high_cost_warning",
+      "relaxed_starter",
+      "stuck_overload"
+    ]
+  }
+}

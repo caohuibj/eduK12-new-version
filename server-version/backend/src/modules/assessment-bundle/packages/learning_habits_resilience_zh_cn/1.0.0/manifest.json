@@ -1,0 +1,126 @@
+{
+  "definition": {
+    "schemaVersion": 1,
+    "bundleKey": "learning_habits_resilience_zh_cn",
+    "bundleVersion": "1.0.0",
+    "status": "DRAFT",
+    "category": "scale_self",
+    "name": "日常自控、抗压韧性与情绪电量体检｜科普版",
+    "description": "把“刹车力（自控习惯）”“回弹力（韧性）”“近两周情绪电量（WHO-5）”与“成长升级信念”放在一起对照看，帮你区分“自律稳进”和“低电硬扛”。限非商业用途，非医学诊断。",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "initiationModes": [
+      "TEACHER_ASSIGNMENT",
+      "STUDENT_COURSE",
+      "ANONYMOUS_SELF"
+    ],
+    "population": {
+      "subjectPopulation": "unspecified"
+    },
+    "slots": [
+      {
+        "slotKey": "bscs",
+        "unitType": "SCALE",
+        "position": 0,
+        "required": true,
+        "instrumentKey": "bscs_zh_cn",
+        "instrumentVersion": "1.1.0",
+        "respondentType": "SELF",
+        "valueSelectors": [
+          "self_control"
+        ]
+      },
+      {
+        "slotKey": "cdrisc",
+        "unitType": "SCALE",
+        "position": 1,
+        "required": true,
+        "instrumentKey": "cdrisc2_zh_cn",
+        "instrumentVersion": "1.0.1",
+        "respondentType": "SELF",
+        "valueSelectors": [
+          "resilience"
+        ]
+      },
+      {
+        "slotKey": "mindset",
+        "unitType": "SCALE",
+        "position": 2,
+        "required": true,
+        "instrumentKey": "general_fixed_mindset_zh_cn",
+        "instrumentVersion": "1.1.0",
+        "respondentType": "SELF",
+        "valueSelectors": [
+          "general_fixed_mindset"
+        ]
+      },
+      {
+        "slotKey": "who5",
+        "unitType": "SCALE",
+        "position": 3,
+        "required": true,
+        "instrumentKey": "who5",
+        "instrumentVersion": "1.1.0",
+        "respondentType": "SELF",
+        "valueSelectors": [
+          "raw_total",
+          "percentage"
+        ]
+      },
+      {
+        "slotKey": "context",
+        "unitType": "FORM",
+        "position": 4,
+        "required": true,
+        "instrumentKey": "learning_habits_resilience_zh_cn_context",
+        "instrumentVersion": "1.0.0",
+        "respondentType": "SELF"
+      }
+    ],
+    "engine": {
+      "key": "declarative-evidence-v1",
+      "version": "1.2.0"
+    },
+    "contextDefinitionKey": "learning_habits_resilience_zh_cn_context",
+    "contextDefinitionVersion": "1.0.0",
+    "reportDefinitionKey": "learning_habits_resilience_zh_cn_report",
+    "reportDefinitionVersion": "1.0.0",
+    "publicationRequirements": {
+      "scientificGate": true,
+      "rightsGate": true,
+      "languageGate": true,
+      "reportGate": true,
+      "safetyGate": false,
+      "nonCommercialOnly": true
+    },
+    "rightsRequirements": {
+      "required": true,
+      "instrumentKeys": [
+        "bscs_zh_cn",
+        "cdrisc2_zh_cn",
+        "general_fixed_mindset_zh_cn",
+        "who5"
+      ]
+    },
+    "safetyCapability": {
+      "safetyCapable": false,
+      "productionTriggerEnabled": false
+    },
+    "limitations": [
+      "本综合包包含世界卫生组织 WHO-5 幸福感指数量表（World Health Organization, CC BY-NC-SA 3.0 IGO），仅限非商业教育与科研用途。",
+      "所有结果均反映近期主观自评状态，不构成抑郁/焦虑等医学筛查结论或人格定性；如持续感到精力低落，请及时向信赖的师长、亲友或专业心理支持机构寻求帮助。",
+      "自控习惯、韧性、心态信念与近两周情绪电量分别计分、绝不强行相加成综合总分。"
+    ]
+  },
+  "files": {
+    "evidence": "evidence-map.json",
+    "rules": "rules.json",
+    "report": "report.json",
+    "scientific": "scientific.json",
+    "publication": "publication.json",
+    "context": "context.json"
+  },
+  "cognitiveDependencies": [],
+  "packageSchemaVersion": 3
+}

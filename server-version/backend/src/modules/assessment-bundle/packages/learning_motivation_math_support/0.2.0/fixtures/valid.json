@@ -1,0 +1,41 @@
+{
+  "values": {
+    "grade_level": {
+      "state": "present",
+      "value": 9
+    },
+    "math_concept": {
+      "state": "present",
+      "value": 4
+    },
+    "math_efficacy": {
+      "state": "present",
+      "value": 4.2
+    },
+    "math_value": {
+      "state": "present",
+      "value": 5.2
+    },
+    "math_cost": {
+      "state": "present",
+      "value": 4.8
+    }
+  },
+  "expectedRuleIds": [
+    "high_cost_warning",
+    "high_value_note",
+    "concept_boost_note",
+    "reading_boundaries"
+  ],
+  "expectedKind": "COMPUTED",
+  "expectedDerived": {
+    "scalars": {
+      "efficacy_position": 0.8,
+      "cost_position": 0.76
+    },
+    "theme": {
+      "state": "MATCHED",
+      "profileId": "high_cost_warning"
+    }
+  }
+}

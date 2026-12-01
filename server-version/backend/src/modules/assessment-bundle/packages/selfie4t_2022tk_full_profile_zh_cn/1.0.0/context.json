@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "contextDefinitionKey": "selfie4t_2022tk_full_profile_zh_cn_context",
+  "contextDefinitionVersion": "1.0.0",
+  "fields": [
+    {
+      "contextKey": "teaching_stage",
+      "required": true,
+      "valueType": "enum",
+      "enumValues": [
+        "primary",
+        "middle",
+        "high",
+        "other"
+      ]
+    }
+  ]
+}

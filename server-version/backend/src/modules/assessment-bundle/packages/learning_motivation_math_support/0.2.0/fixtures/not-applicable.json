@@ -1,0 +1,26 @@
+{
+  "values": {
+    "grade_level": {
+      "state": "present",
+      "value": 5
+    },
+    "math_concept": {
+      "state": "present",
+      "value": 4
+    },
+    "math_efficacy": {
+      "state": "present",
+      "value": 4
+    },
+    "math_value": {
+      "state": "present",
+      "value": 4
+    },
+    "math_cost": {
+      "state": "present",
+      "value": 3
+    }
+  },
+  "expectedRuleIds": [],
+  "expectedKind": "UNAVAILABLE"
+}

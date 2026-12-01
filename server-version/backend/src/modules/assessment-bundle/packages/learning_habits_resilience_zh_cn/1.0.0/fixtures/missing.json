@@ -1,0 +1,37 @@
+{
+  "values": {
+    "current_role": {
+      "state": "present",
+      "value": "student"
+    },
+    "self_control": {
+      "state": "missing"
+    },
+    "resilience": {
+      "state": "present",
+      "value": 5
+    },
+    "fixed_mindset": {
+      "state": "present",
+      "value": 3
+    },
+    "who5_raw": {
+      "state": "present",
+      "value": 15
+    },
+    "who5_percentage": {
+      "state": "present",
+      "value": 60
+    }
+  },
+  "expectedRuleIds": [
+    "reading_boundaries"
+  ],
+  "expectedKind": "COMPUTED",
+  "expectedDerived": {
+    "theme": {
+      "state": "INSUFFICIENT",
+      "profileId": null
+    }
+  }
+}

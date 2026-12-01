@@ -1,0 +1,30 @@
+{
+  "values": {
+    "current_role": {
+      "state": "present",
+      "value": "other"
+    },
+    "self_control": {
+      "state": "present",
+      "value": 3.5
+    },
+    "resilience": {
+      "state": "present",
+      "value": 5
+    },
+    "fixed_mindset": {
+      "state": "present",
+      "value": 3
+    },
+    "who5_raw": {
+      "state": "present",
+      "value": 15
+    },
+    "who5_percentage": {
+      "state": "present",
+      "value": 60
+    }
+  },
+  "expectedRuleIds": [],
+  "expectedKind": "UNAVAILABLE"
+}

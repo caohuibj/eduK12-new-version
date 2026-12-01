@@ -1,0 +1,33 @@
+{
+  "values": {
+    "grade_level": {
+      "state": "present",
+      "value": 9
+    },
+    "math_concept": {
+      "state": "present",
+      "value": 3.5
+    },
+    "math_efficacy": {
+      "state": "missing"
+    },
+    "math_value": {
+      "state": "present",
+      "value": 4
+    },
+    "math_cost": {
+      "state": "present",
+      "value": 3
+    }
+  },
+  "expectedRuleIds": [
+    "reading_boundaries"
+  ],
+  "expectedKind": "COMPUTED",
+  "expectedDerived": {
+    "theme": {
+      "state": "INSUFFICIENT",
+      "profileId": null
+    }
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "evidenceKey": "math_concept",
+    "slotKey": "asc",
+    "selector": "academic_self_concept",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "math.academic_self_concept",
+    "role": "SUPPORTING",
+    "direction": "higher",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "math_efficacy",
+    "slotKey": "ase",
+    "selector": "academic_self_efficacy",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "math.academic_self_efficacy",
+    "role": "PRIMARY",
+    "direction": "higher",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "math_value",
+    "slotKey": "vc",
+    "selector": "value",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "math.value",
+    "role": "SUPPORTING",
+    "direction": "higher",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "math_cost",
+    "slotKey": "vc",
+    "selector": "cost",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "math.cost",
+    "role": "PRIMARY",
+    "direction": "higher",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "grade_level",
+    "slotKey": "context",
+    "selector": "grade_level",
+    "valueType": "number",
+    "unit": "context",
+    "construct": "context.grade_level",
+    "role": "CONTEXT",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  }
+]

@@ -42,6 +42,7 @@ describe('generic declarative report rendering',()=>{
     const click=vi.spyOn(HTMLAnchorElement.prototype,'click').mockImplementation(()=>{})
     try {
       render(<BundleReport report={structuredClone(base)} attemptId="" staff={false} reload={()=>{}} downloadReport={download} />)
+      expect(screen.getByRole('button',{name:'打印 / 保存科普报告'})).toBeInTheDocument()
       fireEvent.click(screen.getByRole('button',{name:'导出综合报告 JSON'}))
       await waitFor(()=>expect(download).toHaveBeenCalledTimes(1))
       expect((await import('../../../api/client')).default.get).not.toHaveBeenCalled()

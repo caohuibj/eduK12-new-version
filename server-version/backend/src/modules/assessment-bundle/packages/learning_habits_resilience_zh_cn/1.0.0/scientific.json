@@ -1,0 +1,28 @@
+{
+  "maturity": "EXPERIMENTAL",
+  "scope": "通用学生/成人科普自检包：将日常自控习惯（BSCS-13）、情绪活力（WHO-5）、心理韧性（CD-RISC-2）与固定思维（Dweck 3 题）并置呈现，帮助识别“自律但耗电”等组合状态。限非商业用途，非临床诊断。",
+  "references": [
+    {
+      "id": "habits_wellbeing_synthesis",
+      "citation": "项目科普化并置设计：结合 Tangney et al. (2004) BSCS、WHO-5 (2024 原始两周框架)、Vaishnavi et al. (2007) CD-RISC-2 与 Dweck 成长思维框架，仅用于个人反思讨论，非已验证临床分类。",
+      "allowedClaims": [
+        "cross_source_condition",
+        "independent_summary"
+      ]
+    },
+    {
+      "id": "wave1_general_scales",
+      "citation": "复用平台第一波已上线科普化量表：bscs_zh_cn@1.1.0、cdrisc2_zh_cn@1.0.1、general_fixed_mindset_zh_cn@1.1.0、who5@1.1.0。",
+      "allowedClaims": [
+        "independent_summary"
+      ]
+    },
+    {
+      "id": "who5_license",
+      "citation": "World Health Organization (WHO-5 Well-Being Index, Chinese PR), CC BY-NC-SA 3.0 IGO, non-commercial use only.",
+      "allowedClaims": [
+        "independent_summary"
+      ]
+    }
+  ]
+}

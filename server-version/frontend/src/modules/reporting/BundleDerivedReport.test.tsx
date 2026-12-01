@@ -11,6 +11,7 @@ it('renders eight named original means and a separate NFC sum using the shared r
  expect(screen.getAllByRole('heading',{level:4}).map(h=>h.textContent)).toEqual(view.rows.map(r=>r.label))
  expect(screen.getByText('时间范围：通常的自我感受')).toBeInTheDocument()
  expect(screen.getByText(/本次最高方向：组织与安排、艺术与创作/)).toBeInTheDocument()
+ expect(screen.getByText(/多维结果速览图/)).toBeInTheDocument()
 })
 it('uses the frozen maximum set without independently comparing or rounding numerical rows',()=>{
  const view=derivedViewFixture();view.rows[0].value=5
