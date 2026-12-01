@@ -26,7 +26,7 @@ export default function GovernedToolLibrary(){
  const change=async(row:GovernedItem,decision:NonNullable<GovernedItem['policy']>['decision'],paused:boolean)=>{
   if(writing.current||!row.policy||!reason.trim())return
   writing.current=true;setBusy(true);setError('');setNotice('')
-  try{await surveyManagementRequest('survey-library','/policies',{...row.policyIdentity,expectedVersion:row.policy.version,decision,paused,reason,...(row.policyProduct==='TEACHER'?{product:'TEACHER'}:{})});setNotice((row.policyProduct??'SURVEY')+' 新使用状态已更新。');await load()}
+  try{await surveyManagementRequest('survey-library','/policies',{...row.policyIdentity,expectedVersion:row.policy.version,decision,paused,reason,...(row.policyProduct==='TEACHER'?{product:'TEACHER'}:{})});setNotice(row.policyProduct==='TEACHER'?'Teacher 新使用状态已更新。':'仅更新 Survey 使用范围，未分配任何研究者授权。');await load()}
   catch(e){setError(e instanceof Error?e.message:'操作未取得成功确认，请刷新核对当前状态')}
   finally{writing.current=false;setBusy(false)}
  }
