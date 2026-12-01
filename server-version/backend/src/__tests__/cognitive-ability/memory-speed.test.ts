@@ -377,11 +377,14 @@ describe('controlled memory and speed administration', () => {
     const firstDone = advanceControlledMemorySpeedState(form, shown.state, exposed, 650)
     expect(firstDone.view).toMatchObject({ readyInMs: 450, step: { stage: 'wait' } })
     expect(() => advanceControlledMemorySpeedState(form, firstDone.state, { type: 'present' }, 1_050)).toThrow()
-    const next = advanceControlledMemorySpeedState(form, firstDone.state, { type: 'present' }, 1_100)
-    const nextDone = advanceControlledMemorySpeedState(form, next.state, exposed, 1_650)
-    const respond = advanceControlledMemorySpeedState(form, nextDone.state, { type: 'present' }, 1_650)
+    const late = advanceControlledMemorySpeedState(form, firstDone.state, { type: 'present' }, 1_601)
+    expect(late.view.practiceFeedback).toBe('incorrect')
+    const next = advanceControlledMemorySpeedState(form, firstDone.state, { type: 'present' }, 1_350)
+    expect(next.view.step).toMatchObject({ stage: 'present', media: 'audio' })
+    const nextDone = advanceControlledMemorySpeedState(form, next.state, exposed, 1_900)
+    const respond = advanceControlledMemorySpeedState(form, nextDone.state, { type: 'present' }, 1_900)
     expect(respond.view.step).toMatchObject({ stage: 'respond', responseLimit: 2 })
-    expect(advanceControlledMemorySpeedState(form, respond.state, earlyAnswer, 1_700).view.practiceFeedback).toBe('correct')
+    expect(advanceControlledMemorySpeedState(form, respond.state, earlyAnswer, 1_950).view.practiceFeedback).toBe('correct')
   })
 
   it('does not replay an already-exposed audio stimulus after a refresh', () => {

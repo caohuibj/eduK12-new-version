@@ -1,3 +1,14 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { prisma } from '../../config/database'
+import { saveCompositeCheckpoint } from '../../modules/assessment-runtime/composite-checkpoint.service'
+import { compileCognitiveRuntime } from '../../modules/assessment-runtime/compiler'
+import { getCognitiveV2TaskDefinition } from '../../modules/cognitive/v2/registry'
+import { createSessionConfigSnapshot } from '../../modules/cognitive/v2/session-snapshot'
+import { memorySpeedPayload } from '../../modules/cognitive/onboarding/synthetic-memory-speed-fixtures'
+import { loadControlledMemorySpeedMaterial } from '../../modules/cognitive-ability/memory-speed/native-material'
+import { cognitiveAbilityFormDigest, freezeCognitiveAbilityBinding } from '../../modules/cognitive-ability/contract/freeze'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import express from 'express'
 import { createHash, randomUUID } from 'node:crypto'
@@ -7,6 +18,12 @@ import {
   buildCompositePublicationPlan,
   generateCompositeUnitSeeds,
 } from '../../modules/assessment-runtime/composite-publication-plan'
+
+const readNativeReport = vi.hoisted(() => vi.fn())
+vi.mock('../../modules/cognitive-ability/report/native-final', () => ({
+  readCognitiveAbilityNativeFinalReport: readNativeReport,
+}))
+let reportPopulationCurrent = false
 
 const checkpoints = new Map<string, any>()
 const finals = new Map<string, any>()
@@ -50,6 +67,9 @@ vi.mock('../../config/database', () => {
       }
       if (text.includes('FROM assessment_public_templates')) {
         return values.map((h: string) => publicTemplateRows.get(h)).filter(Boolean)
+      }
+      if (text.includes('SELECT e.id FROM assessment_run_executions')) {
+        return reportPopulationCurrent ? [{ id: values[0] }] : []
       }
       if (text.includes('FROM composite_assessment_attempts')) {
         return [{ ...parentState }]
@@ -170,6 +190,117 @@ describe('whole-v2.routes HTTP contract', () => {
     finals.clear()
   })
   afterEach(() => vi.unstubAllEnvs())
+
+  it('scores and persists FINAL from the server-locked native T24 delivery transcript', async () => {
+    const attemptId = randomUUID(), itemId = randomUUID(), slotKey = 'cognitive:' + itemId
+    const version = '1.0.0', testType = 'ecab_symbolmeaninglink'
+    const definition = getCognitiveV2TaskDefinition(testType, version, version)!
+    const compiledRuntime = compileCognitiveRuntime({ definition, instrumentVersion: version })
+    const archive = memorySpeedPayload('T24')
+    const folder = mkdtempSync(join(tmpdir(), 'whole-v2-t24-'))
+    try {
+      writeFileSync(join(folder, archive.config.materialSha256 + '.json'), archive.bytes)
+      vi.stubEnv(archive.environmentKey, folder)
+      const material = loadControlledMemorySpeedMaterial('T24', archive.config)
+      const ref = { key: 'synthetic-t24', version, sha256: sha('synthetic-t24') }
+      const buildSnapshot = (binding?: ReturnType<typeof freezeCognitiveAbilityBinding>) => createSessionConfigSnapshot({
+        definition, config: archive.config, configVersion: version, cognitiveAbilityBinding: binding,
+        runtime: { runtimeGeneration: 'UNIFIED_V1', compiledRuntime },
+      })
+      const first = buildSnapshot()
+      const items = { bankVersion: { ...ref, sha256: material.bankSha256 }, optionsPermutation: [],
+        itemIds: material.form.items.map(item => item.itemId), practiceItemIds: material.form.practice.map(item => item.itemId),
+        permutation: material.form.items.map((_, index) => index) }
+      const binding = freezeCognitiveAbilityBinding({
+        ...items, productId: 'ECAB', taskId: 'T24', ageBand: 'A3', ageMonths: null, batteryVersion: version,
+        formVersion: { ...ref, sha256: cognitiveAbilityFormDigest(items) },
+        protocolVersion: { key: first.protocol.key, version: first.protocol.version, sha256: first.protocolSignature },
+        assignedConfigIdentity: { configId: 'synthetic', testType, configVersion: version, engineVersion: version,
+          scoringVersion: version, reportVersion: version, profile: 'research' },
+        entryType: 'SCHOOL', rightsVersion: ref, reportVersion: ref, rubricVersion: null, calibrationVersion: null,
+        normVersion: null, compositeVersion: null, deviceMode: 'DESKTOP', assessorMode: 'SELF',
+        locale: 'zh-CN', consentVersion: version, permissionHash: ref.sha256,
+      })
+      const snapshot = buildSnapshot(binding)
+      const plan = buildCompositePublicationPlan({ compositeId: randomUUID(), title: 'T24 synthetic FINAL', slots: [{
+        itemId, slotKey, testType, title: 'T24', unitType: 'COGNITIVE', required: true, position: 0,
+        sessionSnapshot: snapshot, compiledRuntime, profile: 'research',
+        definitionHash: snapshot.configHash, resolvedConfigHash: snapshot.configHash,
+      }] })
+      const seeds = generateCompositeUnitSeeds(plan, attemptId, 1)!
+      const startedAt = new Date()
+      Object.assign(parentState, { status: 'IN_PROGRESS', attemptEpoch: 1, publicationHash: plan.publicationHash,
+        compositeAssessmentId: plan.compositeId, receiptOnly: true, startedAt })
+      const payload = { ...archive.payload(true), bindingHash: binding.bindingHash }
+      const trials = [{ ...makeGonogoTrials(seeds.seeds[slotKey], 1)[0], payload }]
+      await saveCompositeCheckpoint(prisma, { attemptId, attemptEpoch: 1, publicationHash: plan.publicationHash,
+        expectedRevision: 0, drafts: {}, lockUnit: { slotKey, unit: { unitType: 'COGNITIVE', itemId,
+          randomSeed: seeds.seeds[slotKey], trials } } })
+      const router = express.Router()
+      mountCompositeWholeV2Routes(router, { middleware: [], authorizeAttempt: async () => ({
+        attempt: { id: attemptId, status: 'IN_PROGRESS', compositeAssessmentId: plan.compositeId,
+          attemptEpoch: 1, publicationHash: plan.publicationHash, unitSeedsEncrypted: seeds.encrypted,
+          receiptOnly: true, startedAt },
+        plan, audience: 'authenticated',
+      }) })
+      const srv = await startTestServer(router)
+      try {
+        const result = await fetch(srv.baseUrl + '/' + attemptId + '/v2/whole/submit', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ submissionId: 'whole-' + sha(attemptId), attemptEpoch: 1,
+            publicationHash: plan.publicationHash, slotSetHash: plan.slotSetHash, units: {} }),
+        })
+        const body = await result.json()
+        expect(result.status, JSON.stringify(body)).toBe(200)
+        expect(finals.has(attemptId + ':1')).toBe(true)
+        expect(checkpoints.has(attemptId)).toBe(false)
+      } finally { await srv.close() }
+    } finally { rmSync(folder, { recursive: true, force: true }) }
+  })
+
+  it('checks live participant authority and sends only frozen cognitive report metrics to the reader', async () => {
+    const fixture = buildFourFamilyTestSlots()
+    const plan = buildCompositePublicationPlan({ compositeId: randomUUID(), title: '认知结果披露', slots: fixture.slots })
+    const attemptId = randomUUID()
+    const actorId = randomUUID()
+    const verifyAuthorityInTx = vi.fn().mockResolvedValue(undefined)
+    const permitted = new Map([['allowed', new Set(['numerator', 'denominator'])], ['inactive', new Set(['valid'])]])
+    const router = express.Router()
+    readNativeReport.mockResolvedValue({ tasks: [] })
+    mountCompositeWholeV2Routes(router, {
+      cognitiveAbilityEntry: 'SCHOOL',
+      middleware: [(req, _res, next) => {
+        req.user = { userId: actorId, accountDomain: 'SCHOOL' } as NonNullable<typeof req.user>
+        next()
+      }],
+      authorizeAttempt: async () => ({
+        attempt: { id: attemptId, userId: actorId, subjectUserId: actorId, compositeAssessmentId: plan.compositeId,
+          attemptEpoch: 1, publicationHash: plan.publicationHash, unitSeedsEncrypted: null,
+          status: 'COMPLETED', receiptOnly: false, startedAt: new Date() },
+        plan, audience: 'authenticated', verifiedCognitiveAbilityEntry: 'SCHOOL',
+        educationRun: { executionId: 'run-execution', assignmentId: 'assignment' },
+        verifyAuthorityInTx, activeSlotKeys: new Set(['allowed']), participantCognitiveAbilityMetrics: () => permitted,
+      }),
+    })
+    const srv = await startTestServer(router)
+    try {
+      const url = srv.baseUrl + '/' + attemptId + '/v2/cognitive-ability/report'
+      reportPopulationCurrent = true
+      expect((await fetch(url)).status).toBe(200)
+      expect(verifyAuthorityInTx).toHaveBeenCalledTimes(1)
+      expect(readNativeReport).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({
+        authorization: expect.objectContaining({ permittedSlotKeys: new Set(['allowed']),
+          permittedMetricsBySlot: new Map([['allowed', new Set(['numerator', 'denominator'])]]) }),
+      }))
+      reportPopulationCurrent = false
+      expect((await fetch(url)).status).toBe(404)
+      expect(readNativeReport).toHaveBeenCalledTimes(1)
+    } finally {
+      reportPopulationCurrent = false
+      readNativeReport.mockReset()
+      await srv.close()
+    }
+  })
 
   it('serves /v2/whole, immutable /v2/whole/template/:hash, monotonic /v2/checkpoint, and fails closed on slot media', async () => {
     const fixture = buildFourFamilyTestSlots()

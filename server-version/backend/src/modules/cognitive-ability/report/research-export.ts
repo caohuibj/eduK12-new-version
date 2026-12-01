@@ -29,6 +29,10 @@ type ExportAudit = {
 /** A bounded page from the existing consent-aware research authority. Responses
  * are limited to permitted frozen ordinals. This never serializes source objects,
  * audio, free text, birth months, host metadata, stimuli or a correct key. */
+export class ResearchExportOffsetError extends Error {
+  constructor() { super('RESEARCH_EXPORT_PAGE_LIMIT') }
+}
+
 export async function exportCognitiveAbilityResearchPage(input: {
   access: ExportAccess
   projectSecret: Buffer
@@ -77,7 +81,7 @@ export async function exportCognitiveAbilityResearchPage(input: {
       }]
     })
   })
-  if (offset > rows.length) throw new Error('RESEARCH_EXPORT_PAGE_LIMIT')
+  if (offset > rows.length) throw new ResearchExportOffsetError()
   const selected: typeof rows = []
   let bytes = 0
   for (let index = offset; index < rows.length && selected.length < pageRows; index++) {

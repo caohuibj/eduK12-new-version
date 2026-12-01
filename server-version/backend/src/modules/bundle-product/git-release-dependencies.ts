@@ -1,6 +1,7 @@
 import type { Prisma } from '@prisma/client'
 import { GIT_RELEASE_ACTOR_ID } from '../../utils/gitReleaseIdentity'
 import { AdminPermissionError } from '../admin-permissions/service'
+import { readGitCognitiveProfileSyncReceipt } from '../assessment-authorization/cognitive-profile-approval'
 import { readApprovedCognitiveProfileArtifact } from '../assessment-authorization/cognitive-profile-approved-source'
 import { exactStandardCombinationEntryProducts } from '../assessment-governance/tool-entry-policy'
 import type { DeclarativePackage } from '../assessment-bundle/onboarding/contract'
@@ -22,11 +23,7 @@ async function hasGitCognitiveAdmission(tx: Prisma.TransactionClient, configId: 
 
   // Preserve native PUBLISHED status after Git withdrawal for attempts that
   // already started. New Bundles must have exact, currently approved admission.
-  const latest = await tx.assessmentManagementEvent.findFirst({
-    where: { ...events, action: 'COGNITIVE_GIT_PROFILE_SYNCED' },
-    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], select: { metadata: true },
-  })
-  const receipt = latest?.metadata as { artifactHash?: string; allowedProducts?: unknown[] } | null | undefined
+  const receipt = await readGitCognitiveProfileSyncReceipt(tx, GIT_RELEASE_ACTOR_ID, configId, profile)
   if (!receipt?.artifactHash || !receipt.allowedProducts?.length) return false
   for (const product of exactStandardCombinationEntryProducts(receipt.allowedProducts)) {
     try {

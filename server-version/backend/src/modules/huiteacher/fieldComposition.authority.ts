@@ -68,7 +68,8 @@ export async function currentFieldComposition(tx:Tx,input:CurrentInput&{allowUnc
    AND parent.delivery_mode='FINAL_ONLY' AND parent.runtime_generation='UNIFIED_V1'
   WHERE grant_row.observer_user_id=${input.actorUserId} AND grant_row.role=COALESCE(binding.assessment_ref->>'observerRole','EXPERT')
    AND (grant_row.role='EXPERT' OR (grant_row.role='PEER' AND target.kind='PERSON'
-     AND huiteacher_current_peer_teacher(org.id,actor.id)))
+     AND ${input.lock ? Prisma.sql`huiteacher_current_peer_teacher(org.id,actor.id)`
+      : Prisma.sql`huiteacher_has_current_peer_teacher(org.id,actor.id)`}))
    AND grant_row.status='ACCEPTED'
    AND grant_row.accepted_at IS NOT NULL AND grant_row.revoked_at IS NULL AND grant_row.expires_at>clock_timestamp()
    ${input.invitationId?Prisma.sql`AND grant_row.id=${input.invitationId}`:input.attemptId?Prisma.sql`AND parent.id=${input.attemptId}`:Prisma.sql`AND event.id=${input.eventId}`}

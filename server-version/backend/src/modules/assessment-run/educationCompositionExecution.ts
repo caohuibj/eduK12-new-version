@@ -1,3 +1,4 @@
+import { teachingEvaluationAdmission } from '../form/teaching-evaluation'
 import {readSealedCompositionContent} from '../education-tools/private-tool.composition-content'
 import {lockEducationNativeSourceIds} from '../education-tools/native-source.locks'
 import {educationNativeDescriptorSchema} from '../education-tools/native-source.contracts'
@@ -255,6 +256,21 @@ export async function assertCompositionCollection(tx:Tx,identity:Pick<FrozenComp
     WHERE m.id=ANY(${releases}::text[]) AND m.family='COGNITIVE' AND m.scope->>'product'=${identity.origin.entry} AND a.status<>'PUBLISHED')) AS unavailable`)
  if(row.anchorOk===false)privateToolFail('PRIVATE_COMPOSITION_EXECUTION_INVALID')
  if(row.stopped||purpose!=='BOUND_COLLECTION'&&row.unavailable)privateToolFail('PRIVATE_COMPOSITION_COLLECTION_UNAVAILABLE',403)
+ if(purpose==='PUBLISHED_SELF_START'&&c.entry==='TEACHER'){
+  // Self START normally reuses the published source. Teaching evaluation has
+  // a separate reversible entry policy that still gates fresh entrants.
+  const forms=identity.manifest.filter(block=>block.sourceProvider==='PUBLIC_FORM')
+  if(forms.length){
+   const policies=await tx.$queryRaw<Array<{admitted:boolean}>>(Prisma.sql`
+    SELECT (t.state='ONLINE' AND ${teachingEvaluationAdmission('TEACHER',lock)}) AS admitted
+    FROM survey_governed_tools t
+    WHERE (t.id,t.snapshot_hash) IN (${Prisma.join(forms.map(form=>Prisma.sql`(${form.versionId},${form.contentHash})`))})
+      AND COALESCE(t.reference->'metadata'->'annotations' ? 'teachingEvaluationRole',false)
+    ORDER BY t.id ${lock?Prisma.sql`FOR SHARE OF t`:Prisma.empty}
+   `)
+   if(policies.some(policy=>!policy.admitted))privateToolFail('PUBLIC_SOURCE_USE_REQUIRED',403)
+  }
+ }
  if(purpose==='NEW_START'){
   const libraries=identity.manifest.filter(block=>block.sourceProvider==='LIBRARY_SCALE')
   await assertEducationLibraryUses(tx,c,libraries.map(source=>source.versionId),{locked:libraryUses,requireLocked:lock})

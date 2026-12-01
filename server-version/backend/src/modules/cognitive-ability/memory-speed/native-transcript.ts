@@ -14,6 +14,10 @@ export const controlledChildAuditoryTranscriptSchema = z.object({
   state: childAuditoryCheckpointSchema,
 }).strict()
 
+export const associationFinalTranscriptSchema = z.discriminatedUnion('kind', [
+  controlledAssociationTranscriptSchema, nativeAssociationDeliveryTranscriptSchema,
+])
+
 export const nativeMemorySpeedTranscriptSchema = z.discriminatedUnion('kind', [
   controlledMemorySpeedTranscriptSchema, controlledChildAuditoryTranscriptSchema, controlledAssociationTranscriptSchema, nativeAssociationDeliveryTranscriptSchema,
 ])

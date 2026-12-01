@@ -14,7 +14,7 @@ import type { FrozenUnitResult, SurveyComputedFinal } from '../../survey/final.c
 import type { ResearchFrozenPublication, ResearchFrozenUnit } from '../../survey/publication.service'
 import { parseFrozenCognitiveAbilityBinding } from '../contract/freeze'
 import { readCognitiveAbilityTaskFacts } from './facts'
-import { exportCognitiveAbilityResearchPage, type CognitiveAbilityExportEvidence } from './research-export'
+import { exportCognitiveAbilityResearchPage, ResearchExportOffsetError, type CognitiveAbilityExportEvidence } from './research-export'
 
 type SurveyResearchInput = { projectId: string; waveId: string; finalId: string; offset?: number }
 type CandidateFinal = {
@@ -215,6 +215,9 @@ export async function readCognitiveAbilitySurveyResearchPage(req: Request, input
             sourceFinalHash: row.resultsHash, exportHash: event.exportHash, attemptCount: event.attemptCount, rowCount: event.rowCount },
         }})
       },
+    }).catch(cause => {
+      if (cause instanceof ResearchExportOffsetError) throw new SurveyAnalyticsError(400, '认知试次分页位置无效')
+      throw cause
     })
   })
 }

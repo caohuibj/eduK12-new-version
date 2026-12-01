@@ -1,3 +1,5 @@
+import { associationFinalTranscriptSchema } from '../../modules/cognitive-ability/memory-speed/native-transcript'
+import associationFixture from '../../modules/cognitive/tasks/ecab_symbolmeaninglink/fixtures/1.0.0-1.0.0.json'
 import { createHash, generateKeyPairSync, sign } from 'node:crypto'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -227,4 +229,15 @@ describe('native controlled memory-speed packages', () => {
     expect(result.metrics).not.toHaveProperty('numerator')
     expect(result.showProductIndex).toBe(false)
   })
+})
+
+it('accepts the locked native T24 record and the existing association record for FINAL', () => {
+  const native = associationFixture.cases[0].input.trials[0].payload
+  expect(associationFinalTranscriptSchema.parse(native)).toMatchObject({
+    kind: 'COGNITIVE_ABILITY_ASSOCIATION_DELIVERY_V1', bindingHash: native.bindingHash,
+  })
+  expect(associationFinalTranscriptSchema.parse({
+    kind: 'COGNITIVE_ABILITY_ASSOCIATION_V1', bindingHash: native.bindingHash, state: native.state.association,
+  })).toMatchObject({ kind: 'COGNITIVE_ABILITY_ASSOCIATION_V1', bindingHash: native.bindingHash })
+  expect(associationFinalTranscriptSchema.safeParse({ ...native, bindingHash: 'invalid' }).success).toBe(false)
 })

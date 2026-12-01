@@ -4,7 +4,7 @@ import type {CognitiveProfileArtifact} from '../assessment-authorization/cogniti
 import {cognitiveCatalog} from '../cognitive/generated/catalog'
 
 
-const nativeTestTypes = Object.keys(cognitiveCatalog).filter(key=>key!=='motorretention'&&!isExaminerTask(key)&&!/^(?:ecab|enmr)_/.test(key))
+const nativeTestTypes = Object.keys(cognitiveCatalog).filter(key=>key!=='motorretention'&&!isExaminerTask(key)&&!/^(?:ecab|enmr|stu)_/.test(key))
 const selectableTestTypes = [...nativeTestTypes,'enmr_choice']
 
 export function isSurveyControlledMatrixResearchArtifact(artifact:CognitiveProfileArtifact|undefined):boolean{

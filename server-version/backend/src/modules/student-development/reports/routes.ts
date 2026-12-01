@@ -8,6 +8,8 @@ import { requireRecentSchoolMfa } from '../../campus/mfa.middleware'
 import { ContentAuthorityError } from '../../measurement-content/content-authority'
 import { ParentPortalError } from '../../parent-portal/contracts'
 import { ReportingError } from '../../reporting/types'
+import { assertRecentSurveyMfa } from '../../survey/analytics.export.service'
+import { SurveyAnalyticsError } from '../../survey/analytics.read'
 import { StudentDevelopmentError } from '../plans'
 import { listDevelopmentGroups, readDevelopmentGroup } from './group'
 import { developmentExportSelection, downloadDevelopmentExport, prepareDevelopmentExport } from './research-export'
@@ -33,6 +35,7 @@ export function developmentReportHandler(handler: (req: Request) => Promise<unkn
     res.setHeader('Cache-Control', 'private, no-store')
     try { return success(res, await handler(req)) }
     catch (cause) {
+      if (cause instanceof SurveyAnalyticsError) return instrumentError(res, 'REPORT_RESTRICTED', cause.message, cause.statusCode)
       if (cause instanceof z.ZodError) return instrumentError(res, 'REPORT_RESTRICTED', '报告操作参数不正确。', 400)
       if (cause instanceof StudentDevelopmentError || cause instanceof ParentPortalError
         || cause instanceof ContentAuthorityError || cause instanceof ReportingError) {
@@ -89,10 +92,16 @@ schoolDevelopmentReports.get('/:organizationId/groups',
   developmentReportHandler(req => listDevelopmentGroups(req.user!, id.parse(req.params.organizationId))))
 
 // Mounted under Survey's existing consumer authentication and analysis gate.
-export const prepareDevelopmentResearch = developmentReportHandler(req => prisma.$transaction(tx => prepareDevelopmentExport(
-  tx, req.user!.userId, { ...developmentExportSelection.parse(req.body), projectId: id.parse(req.params.projectId) },
-), { timeout: 20_000 }))
-export const downloadDevelopmentResearch = developmentReportHandler(req => prisma.$transaction(tx => downloadDevelopmentExport(
-  tx, req.user!.userId, id.parse(req.params.projectId),
-  z.object({ ticket: z.string().min(1).max(22_000) }).strict().parse(req.body).ticket,
-), { timeout: 20_000 }))
+export const prepareDevelopmentResearch = developmentReportHandler(req => {
+  assertRecentSurveyMfa(req)
+  return prisma.$transaction(tx => prepareDevelopmentExport(
+    tx, req.user!.userId, { ...developmentExportSelection.parse(req.body), projectId: id.parse(req.params.projectId) },
+  ), { timeout: 20_000 })
+})
+export const downloadDevelopmentResearch = developmentReportHandler(req => {
+  assertRecentSurveyMfa(req)
+  return prisma.$transaction(tx => downloadDevelopmentExport(
+    tx, req.user!.userId, id.parse(req.params.projectId),
+    z.object({ ticket: z.string().min(1).max(22_000) }).strict().parse(req.body).ticket,
+  ), { timeout: 20_000 })
+})

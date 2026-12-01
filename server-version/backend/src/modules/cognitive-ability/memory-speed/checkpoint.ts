@@ -11,6 +11,10 @@ import { memorySpeedHashSchema, memorySpeedIdSchema } from './protocol'
 import { projectMemorySpeedStep } from './administration'
 import { scoreMemorySpeed } from './index'
 
+// The next present request travels through HTTP. Exposure duration and early requests
+// still use the independent timing checks below.
+const nextPresentationTransportGraceMs = 500
+
 const timestamp = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
 const index = z.number().int().min(0).max(500)
 const endReason = z.enum(['COMPLETED', 'WITHDRAWN', 'INSTRUCTION_NOT_MET', 'RESTART_REQUIRED'])
@@ -234,7 +238,7 @@ export function advanceControlledMemorySpeedState(
     else {
       if (!item || state.step !== 'waiting' || now < state.readyAt) throw deviation()
       if (state.phase === 'formal' && isTimed(form) && state.windowOpenedAt === null) state.windowOpenedAt = now
-      if (hasExposure(item) && state.exposureCompletedAt === null && state.presentationIndex > 0 && now > state.readyAt + 100) {
+      if (hasExposure(item) && state.exposureCompletedAt === null && state.presentationIndex > 0 && now > state.readyAt + nextPresentationTransportGraceMs) {
         advanceItem(item, missing(item, 'presentation-gap', 'INVALID_TECH'))
       } else if (hasExposure(item) && state.exposureCompletedAt === null) {
         state.presentationIssuedAt = now

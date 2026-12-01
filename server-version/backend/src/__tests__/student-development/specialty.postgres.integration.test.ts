@@ -339,11 +339,12 @@ suite('S4 linked School visitors and blind work reviews on isolated PostgreSQL',
     await expect(rate(raters[1], 0, 'a'.repeat(64))).rejects.toMatchObject({ code: 'WORK_REVIEW_CONFLICT' })
     expect(await rate(raters[1], 0)).toEqual({ accepted: true, replayed: false })
     expect(await inspect(raters[2])).toMatchObject({ disputed: ['point1'] })
-    const outcome = () => prisma.$transaction(tx => readWorkReviewOutcome(tx, adminId,
-      { organizationId: org, attemptId: current.id, slotKey: current.slot.slotKey }))
-    expect(await outcome()).toMatchObject({ items: [{ status: 'PENDING_REVIEW', resolved: null }] })
+    await expect(prisma.$transaction(tx => readWorkReviewOutcome(tx, { userId: adminId, platformRole: 'STANDARD' },
+      { organizationId: org, attemptId: current.id, slotKey: current.slot.slotKey }))).rejects.toMatchObject({ statusCode: 403 })
     const final = await readCompositeFinalFacts(prisma, { attemptId: current.id, attemptEpoch: 1 })
     const binding = { ...final!.meta, organizationId: org, slotKey: current.slot.slotKey, scoringVersion: current.slot.sessionSnapshot.scoringVersion }
+    const outcome = () => prisma.$transaction(tx => readFinalWorkReviewOutcome(tx, binding))
+    expect(await outcome()).toMatchObject({ items: [{ status: 'PENDING_REVIEW', resolved: null }] })
     const reportUnit = () => prisma.$transaction(async tx =>
       (await reviewedDevelopmentReport(tx, await readDevelopmentFinal(tx, binding), 'PROFESSIONAL')).units[0])
     expect(await reportUnit()).toMatchObject({ quality: 'PENDING_REVIEW', metrics: [] })

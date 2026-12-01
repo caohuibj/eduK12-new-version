@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { canonicalHash } from '../assessment-runtime/canonical'
 import { assertGitScalePublisher } from '../scale/onboarding/git-release-actor'
 import {
+  assertCognitiveProfileProductScope,
   approveGitCognitiveProfile,
   stopGitCognitiveProfileAdmission,
 } from '../assessment-authorization/cognitive-profile-approval'
@@ -119,6 +120,7 @@ function loadCognitiveGitTool(root: string, rawKey: string) {
   return manifest.releases.map(selection => {
     const {releaseKey} = selection
     const state = states.get(releaseKey)!
+    if (state === 'ONLINE') assertCognitiveProfileProductScope(key, selection.allowedEntries)
     const parameter = parameterSchema.parse(jsonUnder(root, key, 'parameters', selection.parameterVersion + '.json'))
     const report = reportSchema.parse(jsonUnder(root, key, 'reports', selection.reportVersion + '.json'))
     if (parameter.toolKey !== key || report.toolKey !== key

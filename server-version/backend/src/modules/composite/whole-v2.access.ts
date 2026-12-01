@@ -60,7 +60,7 @@ import {
   type FrozenCompositionIdentity,
 } from '../assessment-run/educationCompositionExecution'
 import type { RunResourcePolicy } from '../assessment-run/resourceAuthority'
-import type { ResultDisclosureContractV1 } from '../assessment-policy/result-disclosure'
+import { validateResultDisclosureContract, type ResultDisclosureContractV1 } from '../assessment-policy/result-disclosure'
 import { projectEducationDeclaredUnitReports } from '../reporting/education-assessment-report.projector'
 import {
   projectSingleNativeEducationScaleUnit,
@@ -1416,6 +1416,27 @@ export async function authorizeTrainingPublicWholeV2(req: Request): Promise<Auth
   }
 }
 
+function participantCognitiveAbilityMetrics(plan: CompositePublicationPlanV1, identity: FrozenCompositionIdentity, policy: RunResourcePolicy) {
+  const audience = validateResultDisclosureContract(policy.resultDisclosure).audiences.RESPONDENT
+  const permitted = new Map<string, ReadonlySet<string>>()
+  if (audience.mode !== 'INDIVIDUAL_SUMMARY' || identity.origin.variantKey !== 'STUDENT:SELF') return permitted
+  const parentKeys = new Set(audience.metricKeys)
+  for (const block of identity.manifest) {
+    if (block.kind !== 'COGNITIVE' || block.itemIds.length !== 1) continue
+    const slot = plan.slots.find(candidate => candidate.unitType === 'COGNITIVE' && candidate.itemId === block.itemIds[0])
+    const rule = identity.binding.unitReports.find(unit => unit.blockId === block.blockId
+      && unit.versionId === block.versionId && unit.contentHash === block.contentHash)
+    if (slot?.unitType !== 'COGNITIVE' || slot.sessionSnapshot.cognitiveAbilityBinding?.entryType !== 'SCHOOL'
+      || rule?.respondent.mode !== 'INDIVIDUAL_SUMMARY') continue
+    // Compositions without a parent metric namespace use the exact frozen leaf.
+    // An explicit parent list can only narrow that ceiling.
+    const keys = rule.respondent.metricKeys.filter(key => !parentKeys.size || parentKeys.has(`${slot.slotKey}:${key}`)
+      || (plan.slots.length === 1 && parentKeys.has(key)))
+    if (keys.length) permitted.set(slot.slotKey, new Set(keys))
+  }
+  return permitted
+}
+
 export async function authorizeEducationWholeV2(req: Request, res?: import('express').Response): Promise<AuthorizedWholeV2Attempt> {
   // Entry middleware (campusWholeAccess / wholeBound / requireScaleAttempt / requireAttempt)
   // has verified School / Teacher entry access; verifyAuthorityInTx re-checks live
@@ -1544,6 +1565,9 @@ export async function authorizeEducationWholeV2(req: Request, res?: import('expr
     ...(finalizeGovernanceInTx ? { finalizeGovernanceInTx } : {}),
     ...(buildFeedback ? { buildFeedback } : {}),
     ...(compositionIdentity ? { verifiedCognitiveAbilityEntry: compositionIdentity.origin.entry } : {}),
+    ...(compositionIdentity && runBinding?.trackPolicy
+      ? { participantCognitiveAbilityMetrics: () => participantCognitiveAbilityMetrics(plan, compositionIdentity, compositionIdentity.policy) }
+      : {}),
   }
 }
 

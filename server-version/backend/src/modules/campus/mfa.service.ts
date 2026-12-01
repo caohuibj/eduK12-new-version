@@ -1,3 +1,4 @@
+import { studentDevelopmentRehearsalAvailable } from '../student-development/rehearsal-scope'
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomUUID } from 'node:crypto'
 import type { Request, Response } from 'express'
 import { Prisma } from '@prisma/client'
@@ -90,6 +91,13 @@ export async function schoolAccountNeedsMfa(userId:string):Promise<boolean> {
           ON c."membership_id"=m."id" AND c."revoked_at" IS NULL
           AND c."capability" IN ('PSYCHOLOGY_STAFF','PARENT_REPORT_DISCLOSURE','REPORT_MEMBER_EXPORT','REPORT_EXPORT')
       )
+      ${studentDevelopmentRehearsalAvailable() ? Prisma.sql`OR EXISTS (
+        SELECT 1 FROM student_development_work_reviews review
+        JOIN active_memberships m ON m.organization_id=review.organization_id
+        WHERE u.id IN (review.first_rater_id, review.second_rater_id, review.adjudicator_id)
+          AND NOT EXISTS (SELECT 1 FROM student_development_work_ratings rating
+            WHERE rating.review_id=review.id AND rating.actor_id=u.id)
+      )` : Prisma.empty}
     ) AS "required"
     FROM "users" u WHERE u."id"=${userId} AND u."account_domain"='SCHOOL'
   `
