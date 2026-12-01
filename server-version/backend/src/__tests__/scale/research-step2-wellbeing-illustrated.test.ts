@@ -3,6 +3,7 @@ import { expect, test } from 'vitest'
 import { resolveScaleReference } from '../../modules/assessment-reference/reference'
 import { checkDeclaredScaleImport } from '../../modules/scale/declarative/check'
 import { loadDeclaredScaleAssets } from '../../modules/scale/declarative/load'
+import { activeScaleDeclarations } from '../../modules/scale/declarative/replacement'
 import { getScaleInstrumentSource } from '../../modules/scale/onboarding/instrument-registry'
 import { validateScaleInstrumentSource } from '../../modules/scale/onboarding/validate-instrument'
 import { hashScaleDefinition } from '../../modules/scale/scale-definition'
@@ -43,8 +44,14 @@ test.each(candidates)('$key runs Chinese content with the chosen parameters and 
   expect(combination.effectiveDisclosure?.audiences.respondent?.artwork).toBe(true)
 
   if (row.key === 'who5') {
-    const newRelease = releases.find(release => release.contentVersion === '1.1.0')
-    expect(newRelease).toBeUndefined()
+    const active = activeScaleDeclarations(releases)
+    expect(active.map(release => release.releaseKey)).toEqual(['who5-2026-12'])
+    expect(active[0]).toMatchObject({
+      replaces: 'who5-2026-11', contentVersion: row.c, parameterVersion: row.p, reportVersion: '1.3.0-popular',
+      allowedEntries: ['TRAINING', 'SURVEY', 'SCHOOL', 'TEACHER'],
+    })
+    expect(active[0].triplet.parts.PARAMETERS.hash).toBe(combination.parts.PARAMETERS.hash)
+    expect(source.usageRequirements?.allowedCommercialNatures).toEqual(['NON_COMMERCIAL'])
     const approved = releases.find(release => release.releaseKey === 'who5-2026-11')!
     expect(approved.contentVersion).toBe('1.0.0')
     expect(approved.contentHash).toBe('fb2b137e47c50d8a8139db5c4fed8b81363d66f7a268dea32cff4e8f33dc6664')
