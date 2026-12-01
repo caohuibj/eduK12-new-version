@@ -1,6 +1,10 @@
 import {it,expect,vi,beforeAll,afterAll} from 'vitest'
 const runtime=vi.hoisted(()=>vi.fn())
-vi.mock('../../modules/assessment-runtime/runtime-snapshot',async original=>({...await original<any>(),loadFrozenScaleRuntimeSnapshot:runtime}))
+vi.mock('../../modules/composite/composite-report-read-batch',async original=>({...await original<any>(),
+ preloadReportScaleRuntimes:async (records:unknown[],snapshotFor:(record:unknown)=>string)=>{
+  const snapshots=new Map(await Promise.all(records.map(async record=>[record,await runtime(snapshotFor(record))] as const)))
+  return (record:unknown)=>snapshots.get(record)
+ }}))
 import {derivedAdapterFixture} from './derived-adapter.fixture'
 import {readReport} from '../../modules/bundle-product/analysis'
 import {readEducationNativeBundleFeedback} from '../../modules/bundle-product/education-adapter'

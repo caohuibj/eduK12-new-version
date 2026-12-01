@@ -7,19 +7,24 @@ import {educationPackageKey} from '../../modules/education-tools/package-referen
 import {fixedEducationPackageSelection,preservesEducationPackageSelection} from '../../modules/education-tools/package-reference.selection'
 import type {TrainingContentSnapshot} from '../../modules/composite/training-content-binding'
 
-const m=vi.hoisted(()=>({use:vi.fn(),source:vi.fn(),author:vi.fn(),headers:vi.fn()}))
+const m=vi.hoisted(()=>({use:vi.fn(),source:vi.fn(),author:vi.fn(),headers:vi.fn(),release:vi.fn(),policy:vi.fn()}))
 vi.mock('../../modules/education-tools/public-source.catalog',()=>({readEducationPublicUse:m.use}))
 vi.mock('../../modules/education-tools/package-reference.source',()=>({readEducationWholePackageSource:m.source}))
 vi.mock('../../modules/education-tools/package-reference.headers',async original=>({...await original<typeof import('../../modules/education-tools/package-reference.headers')>(),readEducationPackageHeaders:m.headers}))
 vi.mock('../../modules/education-tools/private-tool.access',()=>({authorizePrivateTool:m.author}))
+vi.mock('../../modules/bundle-product/package-release',async original=>({...await original<typeof import('../../modules/bundle-product/package-release')>(),assertPackageEntryPolicy:m.policy}))
 const id=(n:number)=>`96000000-1111-4000-8000-${String(n).padStart(12,'0')}`
 const ref={provider:'NATIVE_RELEASE' as const,versionId:id(1),contentHash:'a'.repeat(64)}
-const scope={product:'TEACHER' as const,organizationId:id(2),actorId:id(3)},pinned={sourceRef:ref,grantId:id(4),grantVersion:1},tx={} as never
+const scope={product:'TEACHER' as const,organizationId:id(2),actorId:id(3)},pinned={sourceRef:ref,grantId:id(4),grantVersion:1}
+const release={id:ref.versionId,contentHash:ref.contentHash,review:{source:'SYSTEM_GIT_RELEASE',entries:['TEACHER']}}
+const tx={bundlePackageRelease:{findUnique:m.release}} as never
 beforeEach(()=>{vi.resetAllMocks();m.use.mockResolvedValue(new Map([[educationPackageKey(ref),{grantId:id(4),grantVersion:1}]]));m.headers.mockResolvedValue(new Map([[educationPackageKey(ref),{family:'NATIVE_BUNDLE',nativeRespondentTypes:['SELF'],nativeInitiationModes:['TEACHER_ASSIGNMENT'],population:{subjectPopulation:'unspecified'}}]]));m.source.mockResolvedValue({kind:'NATIVE_BUNDLE',entry:{definition:scaffoldPackage('synthetic_p6_connection').manifest.definition}})})
 describe('whole package connection boundaries',()=>{
  it('checks the original author and exact pinned U once without duplicating native START admission; a replacement grant does not repair revocation',async()=>{
+  m.release.mockResolvedValue(release)
   await assertEducationPackageUseCurrent(tx,scope,pinned)
   expect(m.author).toHaveBeenCalledTimes(1);expect(m.use).toHaveBeenCalledTimes(1);expect(m.headers).toHaveBeenCalledTimes(1);expect(m.source).not.toHaveBeenCalled()
+  expect(m.policy).toHaveBeenCalledExactlyOnceWith(tx,release,'TEACHER')
   m.use.mockResolvedValue(new Map([[educationPackageKey(ref),{grantId:id(5),grantVersion:1}]]))
   await expect(assertEducationPackageUseCurrent(tx,scope,pinned)).rejects.toMatchObject({code:'EDUCATION_PACKAGE_USE_REQUIRED',statusCode:403})
   expect(m.headers).toHaveBeenCalledTimes(1);expect(m.source).not.toHaveBeenCalled()

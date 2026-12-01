@@ -1,6 +1,10 @@
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest'
 const scaleRuntime=vi.hoisted(()=>vi.fn())
-vi.mock('../../modules/assessment-runtime/runtime-snapshot',async original=>({...await original<any>(),loadFrozenScaleRuntimeSnapshot:scaleRuntime}))
+vi.mock('../../modules/composite/composite-report-read-batch',async original=>({...await original<any>(),
+ preloadReportScaleRuntimes:async ()=>{
+  const snapshot=await scaleRuntime()
+  return ()=>snapshot
+ }}))
 import {readReport} from '../../modules/bundle-product/analysis'
 import {scaffoldPackage} from '../../modules/assessment-bundle/onboarding/template'
 import {parseDeclarativePackage,type DerivedPackage} from '../../modules/assessment-bundle/onboarding/contract'
