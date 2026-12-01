@@ -19,6 +19,12 @@ describe('completed report empty-relation read plan', () => {
   it('skips four empty relations only with valid frozen authority and exact zero counts', async () => {
     expect([...await emptyOptionalReportRelations(fixture())]).toEqual([...OPTIONAL_REPORT_RELATIONS])
   })
+  it('skips only the unused relations for a scale and form Bundle', async () => {
+    const row = fixture()
+    row.compositeAssessment.productKind = 'ASSESSMENT_BUNDLE'
+    row.compositeAssessment.formSections = [{id: 'context'}]
+    expect([...await emptyOptionalReportRelations(row)]).toEqual(['cognitiveSessions', 'situationalAttempts'])
+  })
   it.each(OPTIONAL_REPORT_RELATIONS)('loads unexpected existing %s rows despite a scale-only manifest', async relation => {
     const row = fixture(); row._count[relation] = 1
     expect((await emptyOptionalReportRelations(row)).has(relation)).toBe(false)

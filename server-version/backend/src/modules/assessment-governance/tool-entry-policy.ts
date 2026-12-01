@@ -151,6 +151,11 @@ export async function approveCognitiveProfileEntryPolicies(tx:Prisma.Transaction
   ||!/^[a-f0-9]{64}$/.test(identity.fingerprint))throw new AdminPermissionError(400,'认知入口批准必须指向精确配置和 profile')
  return writeEntryPolicies(tx,identity,exactStandardCombinationEntryProducts(rawProducts),actorId,reason,options.preservePause??false)
 }
+export async function approveBundleEntryPolicies(tx: Prisma.TransactionClient, identity: PolicyIdentity, rawProducts: unknown, actorId: string, reason: string) {
+ if(!/^bundle-release:[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(identity.resourceKey)
+  || !/^[a-f0-9]{64}$/.test(identity.fingerprint)) throw new AdminPermissionError(400,'Bundle 入口批准必须指向精确包版本')
+ return writeEntryPolicies(tx, identity, exactStandardCombinationEntryProducts(rawProducts), actorId, reason, true)
+}
 async function writeEntryPolicies<T extends StandardCombinationEntryProduct>(tx:Prisma.TransactionClient,identity:PolicyIdentity,products:T[],actorId:string,reason:string,preservePause=false){
  await lockToolPolicyMutation(tx,[identity])
  // A later explicit scope change stops new admission in removed entries.

@@ -21,7 +21,7 @@ import { createHash } from 'node:crypto'
 import { z } from 'zod'
 import { Prisma, type CompositeReportJob } from '@prisma/client'
 import { prisma } from '../../config/database'
-import { acceptsAsyncCompositeReport, acceptsEducationWholeMaterialization, isEducationWholeAttempt, assessmentReportConfig } from '../../config/assessmentReports'
+import { acceptsAsyncCompositeReport, acceptsBundleWholeAdmission, acceptsEducationWholeMaterialization, isEducationWholeAttempt, assessmentReportConfig } from '../../config/assessmentReports'
 import { finalScaleSubmitSchema } from '../../services/scale-final-submit.schema'
 import { InstrumentFinalSubmitError, assertCanonicalSubmissionPayloadSize, prepareCanonicalSubmission, stableSubmissionJson } from '../../services/instrumentFinalSubmit'
 import { withWholeSubmitAdmission } from '../../services/wholeSubmitAdmission'
@@ -293,12 +293,14 @@ const loadParent = async (attemptId: string, principal: Principal, preloaded?: W
   if (!accepted && !owned) throw failure('无权限操作此问卷', 403)
   if(parent.trainingFlowSnapshotHash!=null||parent.compositeAssessment.trainingFlowFrozen!=null)throw failure('条件流程必须按当前工具逐项提交')
   parent = await applyTrainingAttemptScope(parent) as typeof loaded
-  if (parent.asyncReportEpoch !== parent.attemptEpoch && !acceptsAsyncCompositeReport(parent) && !acceptsEducationWholeMaterialization(parent)) throw failure('此问卷尚未启用整份交卷')
+  if (parent.asyncReportEpoch !== parent.attemptEpoch && !acceptsAsyncCompositeReport(parent)
+    && !acceptsBundleWholeAdmission(parent) && !acceptsEducationWholeMaterialization(parent)) throw failure('此问卷尚未启用整份交卷')
   if (!parent.frozenActiveSlotSetEncrypted || !parent.frozenActiveSlotSetHash) throw failure('问卷冻结内容缺失')
   const frozen = await loadFrozenActiveSlotSet(parent.frozenActiveSlotSetEncrypted)
   if (frozen.snapshotHash !== parent.frozenActiveSlotSetHash || frozen.attemptEpoch !== parent.attemptEpoch) throw failure('问卷冻结版本已改变')
   // Cognitive and situational tasks retain their own timed delivery protocols.
-  if (frozen.slots.some(slot => slot.required && !['SCALE', 'FORM_SECTION'].includes(slot.unitType))) throw failure('整份交卷仅适用于量表问卷')
+  const bundle = parent.compositeAssessment.productKind === 'ASSESSMENT_BUNDLE'
+  if (frozen.slots.some(slot => (bundle || slot.required) && !['SCALE', 'FORM_SECTION'].includes(slot.unitType))) throw failure('整份交卷仅适用于量表和表单')
   const slots = frozen.slots.filter(slot => slot.required && slot.unitType === 'SCALE')
   const formSlots = frozen.slots.filter(slot => slot.required && slot.unitType === 'FORM_SECTION')
   if (slots.length > 32 || (slots.length === 0 && formSlots.length === 0)) throw failure('整份交卷的量表数量无效')
@@ -1127,7 +1129,7 @@ export async function submitWholeQuestionnaire(attemptId: string, submission: Wh
   if(timingSnapshot&&timingSnapshot.attemptEpoch!==parent.attemptEpoch)throw failure('计时冻结版本不匹配')
   const timingSnapshotHash=timingSnapshot?.snapshotHash
   const canonical = traceAssessmentPhaseSync('whole.payload_hash', () => prepareWholeSubmissionPayload(attemptId, input, timingSnapshotHash,
-    parent.userId === null && parent.compositeAssessment.productKind === 'QUESTIONNAIRE'))
+    parent.userId === null && ['QUESTIONNAIRE', 'ASSESSMENT_BUNDLE'].includes(parent.compositeAssessment.productKind)))
   assertCanonicalSubmissionPayloadSize(canonical, 1536 * 1024, '整份问卷')
   if (prior?.wholeSubmissionId) {
     // X-04A: the accepted receipt replays before the context comparison, because
@@ -1145,7 +1147,8 @@ export async function submitWholeQuestionnaire(attemptId: string, submission: Wh
   if (!settings.wholeSubmitEnabled || (!settings.enabled && parent.asyncReportEpoch !== parent.attemptEpoch)) {
     throw new InstrumentFinalSubmitError('INSTRUMENT_NOT_AVAILABLE', '整卷接收暂时暂停，本机封存答案已保留；稍后可用原交卷标识继续确认。', 503)
   }
-  if (parent.asyncReportEpoch !== parent.attemptEpoch && !acceptsAsyncCompositeReport(parent) && !acceptsEducationWholeMaterialization(parent)) throw failure('此问卷尚未启用整份交卷')
+  if (parent.asyncReportEpoch !== parent.attemptEpoch && !acceptsAsyncCompositeReport(parent)
+    && !acceptsBundleWholeAdmission(parent) && !acceptsEducationWholeMaterialization(parent)) throw failure('此问卷尚未启用整份交卷')
   if (parent.status !== 'IN_PROGRESS' || !prior?.wholeValidationEncrypted || !prior.wholeValidationHash) throw failure('问卷尚未完整交付或已结束')
   await traceAssessmentPhase('whole.storage_admission', admitWholeReceiptStorage)
   const manifest = await traceAssessmentPhase('whole.manifest_decrypt', () => loadSharedWholeValidation<WholeValidationManifest>(prior.wholeValidationEncrypted!))
@@ -1191,7 +1194,7 @@ export async function submitWholeQuestionnaire(attemptId: string, submission: Wh
   const queueDepth = detachedWholeReceiptsEnabled() && !receipt.replayed ? recordWholeReceiptStored() : receipt.queueDepth
   const feedback = parent.receiptOnly ? undefined : rememberWholeReportFeedbackHint(attemptId, input.submissionId, queueDepth)
   return receiptResponse(attemptId, input.submissionId, canonical.hash, receipt.acceptedAt, receipt.replayed, parent.receiptOnly, feedback?.profile)
-  }, anonymous && parent.compositeAssessment.productKind === 'QUESTIONNAIRE')
+  }, anonymous && ['QUESTIONNAIRE', 'ASSESSMENT_BUNDLE'].includes(parent.compositeAssessment.productKind))
   }, anonymous)
 }
 

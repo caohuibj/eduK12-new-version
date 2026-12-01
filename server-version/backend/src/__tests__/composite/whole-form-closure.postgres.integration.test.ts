@@ -62,13 +62,34 @@ afterAll(async () => {
 })
 
 suite('mixed Scale+Form whole submission closure (X-04A)', () => {
-  it('travels ACK → receipt → Form/Scale materialization → COMPLETED → READY and replays idempotently', async () => {
+  it.each(['QUESTIONNAIRE', 'ASSESSMENT_BUNDLE'] as const)('%s traverses receipt, Form/Scale materialization and report READY with idempotent replay', async product => {
     const { createReportOutboxFixture } = await import('../integration/report-outbox-fixture')
     const f = await createReportOutboxFixture(prisma as unknown as Parameters<typeof createReportOutboxFixture>[0], 2, 1)
     createdCompositeIds.push(f.composite.id); createdAttemptIds.push(f.parent.id)
     createdScaleIds.push(...f.scaleIds)
     expect(f.formSections).toHaveLength(1)
     const formSection = f.formSections[0]
+    if (product === 'ASSESSMENT_BUNDLE') {
+      const { createCodeBundleDefinitionProvider } = await import('../../modules/bundle-product/code-catalog')
+      const { freezeBundleProductionDefinition } = await import('../../modules/bundle-product/definition-provider')
+      const { compiledHashFromInstance } = await import('../../modules/bundle-product/runtime')
+      const { canonicalHash } = await import('../../modules/assessment-runtime/canonical')
+      const { encryptCognitivePayload } = await import('../../modules/cognitive/cognitive.security')
+      const entry = createCodeBundleDefinitionProvider().exact('wellbeing_who5_youth_self_zh_cn_v1', '1.0.0')!
+      const items = await prisma.compositeAssessmentItem.findMany({ where: { compositeAssessmentId: f.composite.id, type: 'SCALE' },
+        include: { scale: true }, orderBy: { position: 'asc' } })
+      entry.definition.slots = items.map((item, position) => ({ ...entry.definition.slots[0], position, slotKey: 'scale_' + position,
+        instrumentKey: item.scale!.code, instrumentVersion: item.scale!.instrumentVersion, valueSelectors: ['total'] }))
+      entry.definition.rightsRequirements = { required: false, instrumentKeys: [] }
+      const frozen = freezeBundleProductionDefinition(entry, { frozenAt: new Date().toISOString(), sourceReference: 'test-fixture' })
+      const bindings = { schemaVersion: 1, slots: items.map((item, position) => ({ slotKey: 'scale_' + position, itemId: item.id, unitType: 'SCALE' })), context: [] }
+      const instance = { definitionHash: frozen.contentHash, definitionEncrypted: encryptCognitivePayload(frozen),
+        bindingsHash: canonicalHash(bindings), bindingsEncrypted: encryptCognitivePayload(bindings),
+        bundleKey: entry.definition.bundleKey, bundleVersion: entry.definition.bundleVersion, compositeId: f.composite.id }
+      await prisma.compositeAssessment.update({ where: { id: f.composite.id }, data: { productKind: product, questionnaireType: null } })
+      await prisma.bundleInstance.create({ data: instance })
+      await prisma.compositeAssessmentAttempt.update({ where: { id: f.parent.id }, data: { compiledBundleRuntimeHash: compiledHashFromInstance(instance) } })
+    }
 
     // Delivery: the whole definition must expose the frozen Form section and
     // persist the validation manifest (the whole-submit precondition).
@@ -132,6 +153,18 @@ suite('mixed Scale+Form whole submission closure (X-04A)', () => {
 
     const parent = await prisma.compositeAssessmentAttempt.findUniqueOrThrow({ where: { id: f.parent.id } })
     expect(parent.status).toBe('COMPLETED')
+    if (product === 'ASSESSMENT_BUNDLE') {
+      const analysis = await prisma.bundleAnalysis.findFirstOrThrow({ where: { attemptId: parent.id } })
+      expect(analysis).toMatchObject({ status: 'PENDING', retryCount: 0 })
+      const { getReport } = await import('../../modules/composite/composite.service')
+      expect(await getReport(parent.id, { userId: f.participant.id })).toMatchObject({ productKind: 'ASSESSMENT_BUNDLE', bundleReport: { status: 'PENDING' } })
+      const { claimBundleAnalyses } = await import('../../modules/bundle-product/analysis-lease')
+      const claims = (await Promise.all([claimBundleAnalyses(1, analysis.id), claimBundleAnalyses(1, analysis.id)])).flat()
+      expect(claims).toHaveLength(1)
+      const { processClaimedBundleAnalysis } = await import('../../modules/bundle-product/analysis')
+      await processClaimedBundleAnalysis(claims[0], true)
+      expect(await getReport(parent.id, { userId: f.participant.id })).toMatchObject({ productKind: 'ASSESSMENT_BUNDLE', bundleReport: { status: 'READY' } })
+    }
 
     // Scale side unchanged: batch-collected, one completed snapshot per unit.
     expect(await prisma.assessment.count({ where: { compositeAttemptId: f.parent.id, status: 'COMPLETED' } })).toBe(2)

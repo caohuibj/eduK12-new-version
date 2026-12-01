@@ -122,7 +122,7 @@ import type { WholeQuestionnaireReportContext } from './whole-questionnaire.serv
 import { prepareReportReadyNotifications, beginReportReadyWait, reportReadyWaitAvailable, reportReadyNotificationSequence, REPORT_READY_MAX_WAIT_MS } from '../../services/reportReadyNotifications'
 import { readWholeReportFeedbackHint } from '../../services/reportFeedbackHints'
 import { assertNoAcceptedWholeQuestionnaire } from '../assessment-runtime/report-outbox.service'
-import { acceptsAsyncCompositeReport, acceptsEducationWholeMaterialization, assessmentReportConfig } from '../../config/assessmentReports'
+import { acceptsAsyncCompositeReport, acceptsBundleWholeAdmission, acceptsEducationWholeMaterialization, assessmentReportConfig } from '../../config/assessmentReports'
 import { assertReportJobIdentity, compositeReportJobState, readCompositeReportMaterialization, readCompositeReportJobHeader, retryCompositeReport, REPORT_PARENT_SELECT, type ReportJobIdentity } from '../assessment-runtime/report-outbox.service'
 import { attachCognitiveTeacherReport, encryptCompositeCollectionReport, decryptCompositeCollectionReport } from './composite-report-cache'
 import { assertCognitiveProductEligible, assertCognitiveNewAdmissionEnabled } from '../cognitive/product-eligibility'
@@ -3814,7 +3814,7 @@ const createAttempt = async (
       // The same publication lock protects this configured-policy projection.
       // Legacy/off admissions never load course relations or definition blobs.
       const configuredPolicySelect = {
-        id: true, status: true, productKind: true, questionnaireType: true,
+        id: true, status: true, productKind: true, questionnaireType: true, courseId: true,
         reportPackageKey: true, analysisProtocolKey: true, publishedAt: true, createdBy: true,
         trainingFlowDigest: true, trainingVariantDigest: true, expiresAt: true,
         trainingFeedbackPolicy: true, trainingFeedbackPolicyHash: true,
@@ -3825,10 +3825,12 @@ const createAttempt = async (
       if (!current) throw compositeForbidden('问卷已停止接收新作答')
       // deliveryMode belongs to the attempt/runtime context, not the publication.
       // An absent override keeps the existing default FINAL_ONLY admission.
-      if (current.productKind !== 'QUESTIONNAIRE' || current.questionnaireType !== 'COURSE' || composite.deliveryMode === 'LEGACY' || relationalIdentity || current.reportPackageKey || current.analysisProtocolKey || !current.publishedAt)
+      const courseBundle = current.productKind === 'ASSESSMENT_BUNDLE' && !feedbackConfigured
+      const courseQuestionnaire = current.productKind === 'QUESTIONNAIRE' && current.questionnaireType === 'COURSE'
+      if (!(courseBundle || courseQuestionnaire) || composite.deliveryMode === 'LEGACY' || relationalIdentity || current.reportPackageKey || current.analysisProtocolKey || !current.publishedAt)
         throw compositeBadRequest('此投放不支持 Training 冻结策略')
-      const courseIds = current.questionnaireCourses.map((entry: { courseId: string }) => entry.courseId)
-      const courseId = userId ? composite.deliveryCourseId : (courseIds.length === 1 ? courseIds[0] : null)
+      const courseIds = courseBundle ? (current.courseId ? [current.courseId] : []) : current.questionnaireCourses.map((entry: { courseId: string }) => entry.courseId)
+      const courseId = courseBundle ? current.courseId : userId ? composite.deliveryCourseId : (courseIds.length === 1 ? courseIds[0] : null)
       if (!courseId || !courseIds.includes(courseId) || (!userId && composite.deliveryCourseId && composite.deliveryCourseId !== courseId))
         throw compositeBadRequest('冻结策略缺少明确授权的 Training 投放课程')
       const facts = await withStartNestedQueryRawLabel('course_facts', () => (db as Prisma.TransactionClient).$queryRaw<Array<{ id: string; endedAt: Date | null }>>`SELECT c.id,c.ended_at AS "endedAt"
@@ -3869,9 +3871,10 @@ const createAttempt = async (
     : composite.productKind === 'ORGANIZATION_RESOURCE' && composite.creationKey?.startsWith('education-assessment:')
     ? await db.bundleInstance.findUnique({where:{compositeId:composite.id}}) : null
   if(nativeBundleInstance){
-    const {readInstance}=await import('../bundle-product/service')
+    const {readInstance}=await import('../bundle-product/instance')
     const frozen=readInstance(nativeBundleInstance).frozen
-    if(frozen.declarativePackage)await (await import('../bundle-product/package-release')).assertPackageAdmission(db,frozen.declarativePackage)
+    if(frozen.declarativePackage)await (await import('../bundle-product/package-release')).assertPackageAdmission(db,frozen.declarativePackage,
+      composite.productKind === 'ASSESSMENT_BUNDLE' ? 'TRAINING' : undefined)
   }
   const finalOnly = composite.deliveryMode !== 'LEGACY'
   let formSections = finalOnly ? (composite.formSections ?? []) : []
@@ -3890,7 +3893,7 @@ const createAttempt = async (
     || packageSnapshot.profile !== composite.reportPackageProfile
   )) throw compositeBadRequest('综合测评报告包实例与冻结快照不匹配')
   const bundleRuntimeHash = nativeBundleInstance
-    ? await (await import('../bundle-product/runtime')).compiledHashForInstance(db, composite.id)
+    ? (await import('../bundle-product/runtime')).compiledHashFromInstance(nativeBundleInstance)
     : null
   const flowEnabled = composite.trainingFlowFrozen!=null||composite.trainingFlowDraft!=null||composite.trainingFlowDigest!=null
   if(flowEnabled){
@@ -4363,6 +4366,7 @@ const createAttempt = async (
   await assertTrainingPrivateReferenceAdmissionCurrent(db as Prisma.TransactionClient)
   const children = (runtime as any)._freshScaleChildren
   const wholePreloadEligibleProduct = composite.productKind === 'QUESTIONNAIRE'
+    || acceptsBundleWholeAdmission({ ...attempt, compositeAssessment: composite })
     || (composite.productKind === 'ORGANIZATION_RESOURCE' && !composite.reportPackageKey && !composite.analysisProtocolKey)
   if (children && assessmentReportConfig().wholeSubmitEnabled && attempt.frozenActiveSlotSetHash
     && wholePreloadEligibleProduct && composite.trainingTimingPolicy == null
@@ -6123,7 +6127,8 @@ const getUnifiedCompositeAttemptState = async (
   })
   const executionMode = wholeLocalExecutionMode({
     shapeEligible: isEligible,
-    admissionOpen: assessmentReportConfig().wholeSubmitEnabled && (acceptsAsyncCompositeReport(attempt) || acceptsEducationWholeMaterialization(attempt)),
+    admissionOpen: assessmentReportConfig().wholeSubmitEnabled && (acceptsAsyncCompositeReport(attempt) || acceptsEducationWholeMaterialization(attempt)
+      || (acceptsBundleWholeAdmission(attempt) && frozenSlotSet.slots.every(slot => slot.unitType === 'SCALE' || slot.unitType === 'FORM_SECTION'))),
     units: units.map((unit: any) => ({ type: unit.type, completed: unitCompleted(unit) })),
   })
   return {
@@ -6579,7 +6584,7 @@ export const finalizeCompositeAttemptIfReady = async (attemptId: string, options
   } else {
     result = await finalizeCompositeAttemptFinalOnlyIfReady(attemptId)
   }
-  if (result?.status === 'COMPLETED' && ((route?.status !== 'COMPLETED' && route?.compositeAssessment?.productKind === 'ASSESSMENT_BUNDLE') || (route?.compositeAssessment?.productKind === 'ORGANIZATION_RESOURCE' && route.compiledBundleRuntimeHash!==null))) {
+  if (!assessmentReportConfig().enabled && result?.status === 'COMPLETED' && ((route?.status !== 'COMPLETED' && route?.compositeAssessment?.productKind === 'ASSESSMENT_BUNDLE') || (route?.compositeAssessment?.productKind === 'ORGANIZATION_RESOURCE' && route.compiledBundleRuntimeHash!==null))) {
     await (await import('../bundle-product/analysis')).processInitial(attemptId)
   }
   // The canonical runtime commits first. Reconcile outside its transaction to
@@ -7808,6 +7813,11 @@ const materializedReportForHeader = async (parent: any, audience: CompositeRepor
     ? await resolveTrainingAttemptScope(await loadAttemptWithChildren(parent.id)) : undefined)
   const report = await decryptCompactCompositeReport(job.reportEncrypted, reportBinding,{...batchReads,...(scope?{trainingVariantScope:scope}:{})}) ?? decryptCompositeCollectionReport(job.reportEncrypted, reportBinding)
   if(scope)assertTrainingVariantReportScope(report,scope)
+  if (parent.compositeAssessment?.productKind === 'ASSESSMENT_BUNDLE') {
+    const projected = projectCompositeCollectionReport({ ...report, backgroundValues: [] }, audience)
+    return { ...projected, productKind: 'ASSESSMENT_BUNDLE', bundleReport: await (await import('../bundle-product/analysis')).readReport(
+      parent.id, audience === 'researcher' ? 'admin' : audience === 'teacher' ? 'teacher' : 'student') }
+  }
   // HTTP projection is applied to the CURRENT audience on every read. No
   // participant/teacher projection or authorization decision is globally cached.
   return withTrainingContentReports(await withTrainingTimingReport(projectCompositeCollectionReport({...report,taskSatisfaction:parent.taskSatisfaction??null,taskSatisfied:isTaskSatisfied(parent)}, audience),parent,audience,batchReads?{attemptEpoch:parent.attemptEpoch,children:parent.scaleAssessments}:undefined),parent,audience,Boolean(batchReads))
@@ -7912,7 +7922,7 @@ export const materializeCompositeQuestionnaireReport = async (attemptId: string,
     ? await loadCollectionReportAttempt(attemptId) : await loadAttemptWithChildren(attemptId)
   assertReportJobIdentity(attempt, expected)
   if (attempt.status !== 'COMPLETED' || !attempt.aggregateInputHash
-    || attempt.assignmentRef || attempt.compositeAssessment.productKind !== 'QUESTIONNAIRE'
+    || attempt.assignmentRef || !['QUESTIONNAIRE', 'ASSESSMENT_BUNDLE'].includes(attempt.compositeAssessment.productKind)
     || attempt.compositeAssessment.reportPackageKey || attempt.compositeAssessment.analysisProtocolKey) {
     throw compositeConflict('异步报告不支持此冻结产品或当前状态')
   }
@@ -8305,7 +8315,8 @@ export const getReportForTeacher = async (
   const header = await loadReportReadHeader(attemptId)
   if (header.compositeAssessmentId !== compositeId) throw compositeNotFound('综合测评记录不存在')
   await assertRelationalTeacherAttemptReadAllowed(header, userId, role)
-  if (!partial && !header.receiptOnly && header.asyncReportEpoch === header.attemptEpoch) {
+  if (!partial && !header.receiptOnly && header.asyncReportEpoch === header.attemptEpoch
+    && !(snapshotId && header.compositeAssessment?.productKind === 'ASSESSMENT_BUNDLE')) {
     if (snapshotId) throw compositeNotFound('分析快照不存在')
     return materializedReportForHeader(header, role === UserRole.ADMIN ? 'researcher' : 'teacher')
   }

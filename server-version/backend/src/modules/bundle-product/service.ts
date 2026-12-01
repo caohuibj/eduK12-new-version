@@ -40,6 +40,7 @@ const createSchema = z.object({
   requestId: z.string().guid(), bundleKey: z.string().min(1), bundleVersion: z.string().regex(/^\d+\.\d+\.\d+$/),
   name: z.string().trim().min(1).max(200), courseId: z.string().min(1).nullable(),
   publicEnabled: z.boolean().default(false), expiresAt: z.string().datetime().nullable().default(null),
+  trainingPersistencePolicy: z.unknown().optional(),
   bindings: z.array(z.object({ slotKey: z.string().min(1), resourceId: z.string().min(1).optional() }).strict()).max(100),
 }).strict()
 
@@ -102,9 +103,12 @@ export function createBundleProductService(provider: BundleDefinitionProvider) {
       if (input.bindings.length !== measurementSlots.length || new Set(input.bindings.map(v => v.slotKey)).size !== measurementSlots.length ||
           input.bindings.some(v => !measurementSlots.some(slot => slot.slotKey === v.slotKey))) throw compositeBadRequest('必须精确绑定全部测评槽位')
       const frozen = freezeBundleProductionDefinition(entry, { frozenAt: new Date().toISOString(), sourceReference: 'code-catalog' })
+      const persistence = input.trainingPersistencePolicy == null ? {} : await (await import('../questionnaire-product/service'))
+        .validateTrainingPersistenceAuthoring(tx, { productKind: 'ASSESSMENT_BUNDLE', courseId: input.courseId,
+          publicEnabled: input.publicEnabled, createdBy: actor.userId }, input.trainingPersistencePolicy)
       const row = await tx.compositeAssessment.create({ data: { code: 'B-' + randomUUID(), productKind: 'ASSESSMENT_BUNDLE',
         name: input.name, courseId: input.courseId, publicEnabled: input.publicEnabled, expiresAt: input.expiresAt ? new Date(input.expiresAt) : null,
-        createdBy: actor.userId, creationKey: key, creationHash: hash } })
+        createdBy: actor.userId, creationKey: key, creationHash: hash, ...persistence } })
       const bindings: BundleBindings = { schemaVersion: 1, slots: [], context: [] }
       let position = 0
       for (const field of entry.contextDefinition?.fields ?? []) {

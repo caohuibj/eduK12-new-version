@@ -31,7 +31,7 @@ describe('Training persistence publication/admission source contracts (not HTTP 
   it('resolves policy/course under parent lock before optional flow and variant branches', () => {
     const lock = admission.indexOf('await lockCompositeAdmissionShare(db')
     const policyRead = admission.indexOf('readTrainingPersistencePolicy(current.trainingPersistencePolicy)')
-    const course = admission.indexOf('const courseId = userId ? composite.deliveryCourseId')
+    const course = admission.indexOf('const courseId = courseBundle ? current.courseId : userId ? composite.deliveryCourseId')
     expect(lock).toBeGreaterThan(0)
     expect(policyRead).toBeGreaterThan(lock)
     expect(course).toBeGreaterThan(policyRead)

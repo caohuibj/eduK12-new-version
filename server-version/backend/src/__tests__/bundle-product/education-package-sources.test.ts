@@ -73,7 +73,7 @@ describe('exact whole package source authority and metadata',()=>{
  it('does not materialize, publish or create an editable version during an exact native preview',async()=>{
   const tx=database();m.transaction.mockImplementation(work=>work(tx))
   const result=await previewEducationWholePackage(context,{sourceRef:source})
-  expect(m.nativeAdmission).toHaveBeenCalledExactlyOnceWith(tx,source.versionId,hash)
+  expect(m.nativeAdmission).toHaveBeenCalledExactlyOnceWith(tx,source.versionId,hash,'SCHOOL')
   expect(result).toMatchObject({sourceRef:source,readOnly:true,protocol:'NATIVE_BUNDLE_V3'})
   if(result.protocol!=='NATIVE_BUNDLE_V3')throw new Error('Expected native protocol')
   expect(result.members.map(member=>member.slotKey)).toEqual(pack.manifest.definition.slots.map(slot=>slot.slotKey))

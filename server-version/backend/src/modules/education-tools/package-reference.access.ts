@@ -6,6 +6,7 @@ import {readEducationPackageHeaders} from './package-reference.headers'
 import {readEducationWholePackageSource} from './package-reference.source'
 import {privateToolFail} from './private-tool.contracts'
 import {authorizePrivateTool} from './private-tool.access'
+import {assertPackageEntryPolicy} from '../bundle-product/package-release'
 
 type Scope={product:'SCHOOL'|'TEACHER';organizationId:string;actorId:string}
 /** Current use at preparation/publication/NEW_USE/NEW_START only. Continued
@@ -25,10 +26,15 @@ export async function assertEducationPackageUseCurrent(tx:Prisma.TransactionClie
  const header=(await readEducationPackageHeaders(tx,[pinned.sourceRef],true)).get(educationPackageKey(pinned.sourceRef))
  if(!header)privateToolFail('EDUCATION_PACKAGE_SOURCE_UNAVAILABLE',409)
  if(header.family!=='NATIVE_BUNDLE'||!packageHeaderSupportsEntry(header,c.product))privateToolFail('EDUCATION_PACKAGE_ADMINISTRATION_UNSUPPORTED',400)
+ if(pinned.sourceRef.provider==='NATIVE_RELEASE'){
+  const row=await tx.bundlePackageRelease.findUnique({where:{id:pinned.sourceRef.versionId},select:{id:true,contentHash:true,review:true}})
+  if(!row||row.contentHash!==pinned.sourceRef.contentHash)privateToolFail('EDUCATION_PACKAGE_SOURCE_UNAVAILABLE',409)
+  await assertPackageEntryPolicy(tx,row,c.product)
+ }
 }
 export async function readEducationPackageForUse(tx:Prisma.TransactionClient,sourceRef:EducationPackageReference,product:'SCHOOL'|'TEACHER'){
  try{
-  const source=await readEducationWholePackageSource(tx,sourceRef)
+  const source=await readEducationWholePackageSource(tx,sourceRef,product)
   if(source.kind!=='NATIVE_BUNDLE'||!nativePackageSupportsEntry(source.entry.definition,product))privateToolFail('EDUCATION_PACKAGE_ADMINISTRATION_UNSUPPORTED',400)
   return source
  }catch(error){

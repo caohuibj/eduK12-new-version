@@ -1,5 +1,5 @@
 import {BundleDerivedReport} from '../../modules/reporting/BundleDerivedReport'
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import api from '../../api/client'
 import BundleProfileSummary from './BundleProfileSummary'
 import BundleEvidencePanels from './BundleEvidencePanels'
@@ -25,7 +25,7 @@ export default function BundleReport({ report, attemptId, staff, recoveryToken, 
   attemptId: string
   staff: boolean
   recoveryToken?: string
-  reload: () => void
+  reload: (background?: boolean) => void | Promise<void>
   /** Alternate authorized projection for separately bound respondent attempts. */
   downloadReport?: () => Promise<BundleReportData>
 }) {
@@ -36,6 +36,28 @@ export default function BundleReport({ report, attemptId, staff, recoveryToken, 
   const [target, setTarget] = useState('')
   const [version, setVersion] = useState('')
   const [reason, setReason] = useState('')
+  const [expiredPoll, setExpiredPoll] = useState<string>()
+  const pollKey = `${attemptId}:${report.analysisId}:${report.retryCount}`
+  const reloadRef = useRef(reload)
+  useEffect(() => { reloadRef.current = reload }, [reload])
+  useEffect(() => {
+    if (!attemptId || report.status !== 'PENDING') return
+    let cancelled = false
+    let timer: ReturnType<typeof setTimeout>
+    const deadline = setTimeout(() => {
+      cancelled = true
+      clearTimeout(timer)
+      setExpiredPoll(pollKey)
+    }, 30_000)
+    const schedule = (delay: number) => {
+      timer = setTimeout(async () => {
+        try { await reloadRef.current(true) } catch { /* A transient read error can recover on the next poll. */ }
+        if (!cancelled) schedule(Math.min(5_000, delay * 2))
+      }, delay)
+    }
+    schedule(800)
+    return () => { cancelled = true; clearTimeout(timer); clearTimeout(deadline) }
+  }, [attemptId, pollKey, report.status])
 
   async function call(path: string, body?: unknown) {
     const res = body === undefined ? await api.get<any>(path) : await api.post<any>(path, body)
@@ -51,7 +73,7 @@ export default function BundleReport({ report, attemptId, staff, recoveryToken, 
         const response = await api.post('/public/composite-assessments/attempts/' + attemptId + '/bundle-retry', {}, { headers: { 'X-Recovery-Token': recoveryToken } })
         if (response.code !== 0) throw new Error(response.message)
       } else await call('/composite-assessments/attempts/' + attemptId + '/bundle-retry', {})
-      reload()
+      await reload()
     } catch (e: any) {
       setError(e.message)
     } finally {
@@ -132,10 +154,10 @@ export default function BundleReport({ report, attemptId, staff, recoveryToken, 
       </ReportCoreSummary>
 
       {error && <ProductStatus kind="error" title="报告操作失败">{error}</ProductStatus>}
-      {report.status === 'PENDING' && <ProductStatus kind="pending" title="综合报告尚未生成">单项作答已保存。</ProductStatus>}
+      {report.status === 'PENDING' && <ProductStatus kind="pending" title="正在生成综合报告">单项作答已保存。</ProductStatus>}
       {report.status === 'FAILED' && <ProductStatus kind="error" title="综合报告生成遇到技术问题">已完成作答不受影响，可重试生成。</ProductStatus>}
       {report.status === 'UNAVAILABLE' && <ProductStatus kind="warning" title="当前无法形成综合结论">现有证据不足以形成可支持的综合结论，请阅读限制说明。</ProductStatus>}
-      {['PENDING', 'FAILED'].includes(report.status) && (
+      {(report.status === 'FAILED' || (report.status === 'PENDING' && (expiredPoll === pollKey || !attemptId))) && (
         <div data-report-screen-only><ProductButton disabled={busy || report.retryCount >= 5} onClick={() => void retry()}>重试生成报告</ProductButton></div>
       )}
 
