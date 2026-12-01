@@ -1,5 +1,22 @@
 {
+  "schemaVersion": 1,
   "toolKey": "value_cost_chemistry_zh_cn",
-  "readiness": "NEEDS_LICENSE",
-  "releases": []
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "value-cost-chemistry-2026-12",
+      "contentVersion": "1.1.0",
+      "contentHash": "74f84c6a19627799760dd969753689b1ded0c4497988516007eca5992906ad8b",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波 S1 自编量表科普化审校上线：补全量尺锚点、去术语文案润色、全四入口开放（校园端教师仅看群体统计）。"
+    }
+  ]
 }

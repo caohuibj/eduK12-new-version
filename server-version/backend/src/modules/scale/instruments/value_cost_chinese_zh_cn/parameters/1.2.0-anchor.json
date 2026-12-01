@@ -1,0 +1,172 @@
+{
+  "toolKey": "value_cost_chinese_zh_cn",
+  "contentVersion": "1.1.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.2.0-anchor",
+  "referencePolicy": {
+    "type": "declared",
+    "selections": [
+      {
+        "scoreKey": "value",
+        "referenceVersion": "value_cost_chinese_zh_cn-anchor-v1",
+        "referenceKind": "theoretical_range"
+      },
+      {
+        "scoreKey": "cost",
+        "referenceVersion": "value_cost_chinese_zh_cn-anchor-v1",
+        "referenceKind": "theoretical_range"
+      }
+    ]
+  },
+  "references": [
+    {
+      "schemaVersion": 1,
+      "instrumentType": "scale",
+      "instrumentKey": "value_cost_chinese_zh_cn",
+      "referenceVersion": "value_cost_chinese_zh_cn-anchor-v1",
+      "status": "ACTIVE",
+      "entries": [
+        {
+          "scoreKey": "value",
+          "referenceKind": "theoretical_range",
+          "evidenceLevel": "theoretical",
+          "provenanceType": "theoretical_score_range",
+          "instrumentVersion": "1.1.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "语文｜面向题本适用的 7–12 年级学生。分档依据题目可取分值。"
+          },
+          "source": {
+            "citation": "平台第一波学生学习信念自编系列量尺锚点（2026 科普审校版）"
+          },
+          "statistics": {},
+          "limitations": [
+            "这是按题目选项分值范围切分的阅读参考区间，用来帮你直观读懂当前作答倾向，不代表全国或校际排名。"
+          ],
+          "disclaimer": "分数只记录你当下这一次的真实感受，不是能力鉴定，也不代表未来不会改变。",
+          "governance": {
+            "schemaVersion": 1,
+            "kind": "THEORETICAL_RANGE",
+            "subjectKey": "value_cost_chinese_zh_cn",
+            "schoolStage": "instrument_applicability",
+            "locale": "zh-CN",
+            "populationKey": "value_cost_chinese_zh_cn-instrument-applicability",
+            "effectiveFrom": "2026-12-01T00:00:00Z",
+            "scoreRange": {
+              "min": 1,
+              "max": 6
+            },
+            "bandSource": "THEORETICAL_SCORE_RANGE",
+            "bands": [
+              {
+                "key": "very_low",
+                "label": "低位锚点区间（1.0–2.0 分）",
+                "lower": 1,
+                "upper": 2
+              },
+              {
+                "key": "low",
+                "label": "偏低锚点区间（2.0–3.0 分）",
+                "lower": 2,
+                "upper": 3
+              },
+              {
+                "key": "middle",
+                "label": "中间锚点区间（3.0–4.0 分）",
+                "lower": 3,
+                "upper": 4
+              },
+              {
+                "key": "high",
+                "label": "偏高锚点区间（4.0–5.0 分）",
+                "lower": 4,
+                "upper": 5
+              },
+              {
+                "key": "very_high",
+                "label": "高位锚点区间（5.0–6.0 分）",
+                "lower": 5,
+                "upper": 6
+              }
+            ],
+            "sampleN": null,
+            "sourceDataset": "THEORETICAL_RANGE / 量尺选项锚点区间",
+            "sourceSnapshot": "value_cost_chinese_zh_cn@1.1.0/anchor-v1",
+            "crossStageReReferenceAllowed": false,
+            "measurementHash": "c824a75a5ba8da17a0fbaab66ca0e5561e5bd7d588e1ec1ddd36ad26e7b70e12"
+          }
+        },
+        {
+          "scoreKey": "cost",
+          "referenceKind": "theoretical_range",
+          "evidenceLevel": "theoretical",
+          "provenanceType": "theoretical_score_range",
+          "instrumentVersion": "1.1.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "语文｜面向题本适用的 7–12 年级学生。分档依据题目可取分值。"
+          },
+          "source": {
+            "citation": "平台第一波学生学习信念自编系列量尺锚点（2026 科普审校版）"
+          },
+          "statistics": {},
+          "limitations": [
+            "这是按题目选项分值范围切分的阅读参考区间，用来帮你直观读懂当前作答倾向，不代表全国或校际排名。"
+          ],
+          "disclaimer": "分数只记录你当下这一次的真实感受，不是能力鉴定，也不代表未来不会改变。",
+          "governance": {
+            "schemaVersion": 1,
+            "kind": "THEORETICAL_RANGE",
+            "subjectKey": "value_cost_chinese_zh_cn",
+            "schoolStage": "instrument_applicability",
+            "locale": "zh-CN",
+            "populationKey": "value_cost_chinese_zh_cn-instrument-applicability",
+            "effectiveFrom": "2026-12-01T00:00:00Z",
+            "scoreRange": {
+              "min": 1,
+              "max": 6
+            },
+            "bandSource": "THEORETICAL_SCORE_RANGE",
+            "bands": [
+              {
+                "key": "very_low",
+                "label": "低位锚点区间（1.0–2.0 分）",
+                "lower": 1,
+                "upper": 2
+              },
+              {
+                "key": "low",
+                "label": "偏低锚点区间（2.0–3.0 分）",
+                "lower": 2,
+                "upper": 3
+              },
+              {
+                "key": "middle",
+                "label": "中间锚点区间（3.0–4.0 分）",
+                "lower": 3,
+                "upper": 4
+              },
+              {
+                "key": "high",
+                "label": "偏高锚点区间（4.0–5.0 分）",
+                "lower": 4,
+                "upper": 5
+              },
+              {
+                "key": "very_high",
+                "label": "高位锚点区间（5.0–6.0 分）",
+                "lower": 5,
+                "upper": 6
+              }
+            ],
+            "sampleN": null,
+            "sourceDataset": "THEORETICAL_RANGE / 量尺选项锚点区间",
+            "sourceSnapshot": "value_cost_chinese_zh_cn@1.1.0/anchor-v1",
+            "crossStageReReferenceAllowed": false,
+            "measurementHash": "c824a75a5ba8da17a0fbaab66ca0e5561e5bd7d588e1ec1ddd36ad26e7b70e12"
+          }
+        }
+      ]
+    }
+  ]
+}

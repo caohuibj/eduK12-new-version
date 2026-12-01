@@ -1,5 +1,22 @@
 {
+  "schemaVersion": 1,
   "toolKey": "general_fixed_mindset_zh_cn",
-  "readiness": "NEEDS_LICENSE",
-  "releases": []
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "general-fixed-mindset-2026-12",
+      "contentVersion": "1.1.0",
+      "contentHash": "308bc8d506e528cd1ee511ce5e5dbfccf695b832e4b84ac1cadb9f60da407d55",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波科普审校上线，补全锚点阈值与去术语解读。"
+    }
+  ]
 }

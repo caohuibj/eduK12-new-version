@@ -1,0 +1,326 @@
+{
+  "toolKey": "tipi_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "1.2.0-anchor",
+  "version": "1.2.0-popular",
+  "title": "10道题速写你的大五性格能量图",
+  "report": {
+    "reportVersion": "1.2.0-popular",
+    "artworkKey": "tipi_zh_cn/1.1.0/1.0.0-research-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "第一波内容科普审校",
+        "reviewedAt": "2026-12-01T00:00:00Z",
+        "basis": "适用于 18 岁及以上成人自评，支持教师本人查看报告。用五组“风格无好坏之分”的科普解读呈现 10 题简版所能描述的宽泛特征。"
+      }
+    },
+    "primaryScoreKeys": [
+      "extraversion",
+      "agreeableness",
+      "conscientiousness",
+      "emotional_stability",
+      "openness_to_experience"
+    ],
+    "scoreOrder": [
+      "extraversion",
+      "agreeableness",
+      "conscientiousness",
+      "emotional_stability",
+      "openness_to_experience"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "extraversion",
+        "scoreLabel": "外向性（社交充电方式）",
+        "headline": "1. 社交充电池：在热络人群中满格，还是安静独处回血？",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "tipi_zh_cn-anchor-v1",
+          "referenceKind": "theoretical_range"
+        },
+        "summary": "这一维说的是你的能量开关。往高处走更偏爱主动破冰、说话热络；往低处走更习惯内敛观察，在安静独处时恢复电满——内向和外向各有发光位，完全不存在高分更优。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "深度安静充电派",
+            "summary": "热闹人多对你来说其实有点耗电，独自看书、做手工或只和一两位熟人深聊才最让你松弛自在。",
+            "guidance": []
+          },
+          {
+            "key": "low",
+            "label": "偏爱小圈慢热的观察者",
+            "summary": "在陌生大场面上你更习惯先在边缘打量一圈，把热情留给确实熟悉、合拍的人和事。",
+            "guidance": []
+          },
+          {
+            "key": "middle",
+            "label": "动静双栖的切换能手",
+            "summary": "能随场合切换频道：需要上场交流时不掉链子，回到独处时也能享受安静，两边都能吃得消。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "亲切热络的气氛催化剂",
+            "summary": "和人碰面互动通常会让你来劲，不少时候你也乐意做那个先开口暖场、带动话题的人。",
+            "guidance": []
+          },
+          {
+            "key": "very_high",
+            "label": "人群聚光灯般的满格活力派",
+            "summary": "高互动、高热度的场合像你的充电站，你很习惯大方直率地把想法和热情抛向外界。",
+            "guidance": []
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "人格没有高分奖杯也没有低分惩罚——真正好用的是知道自己习惯站在光谱哪一端，顺势借力。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "agreeableness",
+        "scoreLabel": "宜人性（人际温和度与立场）",
+        "headline": "2. 相处温度计：暖心共情粘合剂，还是原则分明的直言派？",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "tipi_zh_cn-anchor-v1",
+          "referenceKind": "theoretical_range"
+        },
+        "summary": "这一维刻画你在合作与分歧里的偏好。低分更看重直言事理、边界感强且不怕碰硬；高分天然温和体贴、看重关系和谐。两者在团队里都不可或缺。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "直接利落的真话护卫队",
+            "summary": "讨论事情你更看重事实逻辑对不对，宁愿当面直话直说，也不爱绕圈子客套凑和，底线非常清楚。",
+            "guidance": []
+          },
+          {
+            "key": "low",
+            "label": "先看是非再讲人情的冷静派",
+            "summary": "待人不至于冷冰冰，但真触及关键分歧时，你很少只为了维持表面和气而轻易妥协。",
+            "guidance": []
+          },
+          {
+            "key": "middle",
+            "label": "既讲规则也顾感受的平衡手",
+            "summary": "该体谅别人时有温度，该较真护住边界时也含糊不了，很能分场合拿捏人际分寸。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "贴心靠谱的团队暖风",
+            "summary": "你习惯留心别人有没有被冷落、说话顾及体面，大家和你合作普遍觉得舒服、少摩擦。",
+            "guidance": []
+          },
+          {
+            "key": "very_high",
+            "label": "温和共情的高阶共鸣器",
+            "summary": "同理心非常丰沛，别人哪怕一句话没说完你也能觉出三分情绪——记得保护好自己，善良也要留一扇边界门。",
+            "guidance": []
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "人格没有高分奖杯也没有低分惩罚——真正好用的是知道自己习惯站在光谱哪一端，顺势借力。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "conscientiousness",
+        "scoreLabel": "尽责性（秩序与节奏掌控）",
+        "headline": "3. 节奏掌控感：清单表格规划控，还是随机应变的随性派？",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "tipi_zh_cn-anchor-v1",
+          "referenceKind": "theoretical_range"
+        },
+        "summary": "这一维描述你打理日程和任务的方式。偏高喜欢拆清单、按部就班守承诺；偏低更随性灵活、跟着当下灵光走，缺点是偶尔容易拖出一点乱头绪。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "随遇而安的灵感漫游者",
+            "summary": "死板的进度表常让你喘不过气，你更习惯按心情和当下直觉动工——别忘了给大事装一两个“底线闹钟”。",
+            "guidance": []
+          },
+          {
+            "key": "low",
+            "label": "重灵活、讨厌琐碎规矩的弹性派",
+            "summary": "能快速迎合突发状况，只要不太紧绷着规定几点干嘛就顺得多，琐事不妨外包给手机提醒。",
+            "guidance": []
+          },
+          {
+            "key": "middle",
+            "label": "该稳能稳、闲时松弛的日常舵手",
+            "summary": "正经要交差的事心里有底数，日常琐事上也不至于每根弦都拉死，松紧切换蛮实用。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "说话算话的稳健清单派",
+            "summary": "你通常把日程、桌面和交代的任务码得清清楚楚，别人把重要一棒交给你，心里总能踏实一大半。",
+            "guidance": []
+          },
+          {
+            "key": "very_high",
+            "label": "秩序井然的精密发条手",
+            "summary": "高度自律、条理和靠谱几乎成了你的标配——不过提醒一句，偶尔允许一点计划外的凌乱，也能装进意外惊喜。",
+            "guidance": []
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "人格没有高分奖杯也没有低分惩罚——真正好用的是知道自己习惯站在光谱哪一端，顺势借力。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "emotional_stability",
+        "scoreLabel": "情绪稳定性（内心稳压器）",
+        "headline": "4. 内心稳压器：淡定不慌压舱石，还是高敏细腻感受器？",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "tipi_zh_cn-anchor-v1",
+          "referenceKind": "theoretical_range"
+        },
+        "summary": "这一维看的是面对波动时情绪起落的速度（分数越高越趋向淡定冷静，分数越低越代表心思敏锐、更容易提前捕捉到焦虑信号）。敏感从来不是坏毛病，只是雷达更灵敏！",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "高频敏锐的情绪感知雷达",
+            "summary": "风吹草动都会在心里荡出一圈涟漪，好面让你特别懂共情、感知细腻，只是耗神也翻倍。难受时优先给神经降噪，不必苛求秒淡定。",
+            "guidance": []
+          },
+          {
+            "key": "low",
+            "label": "真情实感的波动敏锐派",
+            "summary": "遇事容易先起一层急或紧张，但好在那些信号也常常催着你提早把隐患想全，做好准备就会迅速安稳不少。",
+            "guidance": []
+          },
+          {
+            "key": "middle",
+            "label": "有风也有晴的常温稳态",
+            "summary": "顺心时松快，遇到糟心突发也会烦上几十分钟，然后自己想开转回头来——非常贴近普通人的健康日常摆幅。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "少内耗的冷静稳压阀",
+            "summary": "大部分小插曲在你眼里都不至于翻起大浪，处理麻烦时往往能比周围人更先稳住手脚看清线索。",
+            "guidance": []
+          },
+          {
+            "key": "very_high",
+            "label": "临危不乱的深海压舱石",
+            "summary": "在大多数状况下你的内心都相当平稳沉着，极少陷入长时间焦虑自责——记得多体谅那些还在情绪浪尖上打转的身边人呀。",
+            "guidance": []
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "人格没有高分奖杯也没有低分惩罚——真正好用的是知道自己习惯站在光谱哪一端，顺势借力。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "openness_to_experience",
+        "scoreLabel": "经验开放性（好奇心与脑洞天线）",
+        "headline": "5. 好奇心天线：踏实务实守常派，还是脑洞尝鲜探索家？",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "tipi_zh_cn-anchor-v1",
+          "referenceKind": "theoretical_range"
+        },
+        "summary": "这一维看的是你对新鲜事物、怪念头与多元视角的偏好。偏低代表务实求真、最信摸得着的老办法；偏高代表脑洞大开、总想推开门看新风景。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "笃信实干的踏实落地派",
+            "summary": "花里胡哨的概念不如一句实在可操作的话，你最偏爱成熟稳妥、看得见摸得着的有效经验。",
+            "guidance": []
+          },
+          {
+            "key": "low",
+            "label": "看重实效的稳重常规派",
+            "summary": "相比漫天奇思妙想，你更喜欢先把眼前这一条靠谱路线跑稳、跑顺。",
+            "guidance": []
+          },
+          {
+            "key": "middle",
+            "label": "守得住常规也接得住新意",
+            "summary": "日常讲实用接地气，碰到真有趣的新视角也乐意花十分钟听完试试看，兼容性很强。",
+            "guidance": []
+          },
+          {
+            "key": "high",
+            "label": "爱尝鲜的思维多面手",
+            "summary": "你挺喜欢看不同学科和审美碰撞出火花，别人觉得冷门奇怪的小点子，在你这儿往往能激起兴致。",
+            "guidance": []
+          },
+          {
+            "key": "very_high",
+            "label": "满天找新大陆的脑洞探险家",
+            "summary": "好奇心几乎是你做选择的指南针，偏爱复杂创意、多元体验与没试过的新玩法——记得偶尔给灵感配一个落地的执行搭档。",
+            "guidance": []
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "人格没有高分奖杯也没有低分惩罚——真正好用的是知道自己习惯站在光谱哪一端，顺势借力。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "TIPI 全卷仅有 10 道题（每个大五维度仅用 1 正 1 反两道短句快速取样），非常适合作为日常轻松对话和科普入门，不用于精细心理诊断或招聘筛查；各档分界同样只依据 1–7 分题面位置切分，不代表同龄人对比排名。"
+    ],
+    "disclaimer": "人是多面且随着生活角色微微调整的，请带着好奇而不是标签看待这五条速写。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-popular",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

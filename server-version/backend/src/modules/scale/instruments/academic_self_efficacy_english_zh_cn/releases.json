@@ -1,5 +1,22 @@
 {
+  "schemaVersion": 1,
   "toolKey": "academic_self_efficacy_english_zh_cn",
-  "readiness": "NEEDS_LICENSE",
-  "releases": []
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "academic-self-efficacy-english-2026-12",
+      "contentVersion": "1.1.0",
+      "contentHash": "c85fbe0ab2feb2545a0db9c2513b0a8af71352ae855f6125539b0b38e7f8f638",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波 S1 自编量表科普化审校上线：补全量尺锚点、去术语文案润色、全四入口开放（校园端教师仅看群体统计）。"
+    }
+  ]
 }

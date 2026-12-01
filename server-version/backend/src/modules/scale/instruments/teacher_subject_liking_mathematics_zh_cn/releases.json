@@ -1,5 +1,22 @@
 {
+  "schemaVersion": 1,
   "toolKey": "teacher_subject_liking_mathematics_zh_cn",
-  "readiness": "NEEDS_LICENSE",
-  "releases": []
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "teacher-subject-liking-mathematics-2026-12",
+      "contentVersion": "1.1.0",
+      "contentHash": "a2b4a6c61948dbbaae1b4ee6d0da6807a91c3e767b464ee252f2fcd07b3769c4",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波 S1 自编量表科普化审校上线：补全量尺锚点、去术语文案润色、全四入口开放（校园端教师仅看群体统计）。"
+    }
+  ]
 }

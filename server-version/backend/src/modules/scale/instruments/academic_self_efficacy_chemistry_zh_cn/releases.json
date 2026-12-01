@@ -1,5 +1,22 @@
 {
+  "schemaVersion": 1,
   "toolKey": "academic_self_efficacy_chemistry_zh_cn",
-  "readiness": "NEEDS_LICENSE",
-  "releases": []
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "academic-self-efficacy-chemistry-2026-12",
+      "contentVersion": "1.1.0",
+      "contentHash": "f5558a8bc8d52833cf110e6bcba267d47228f2910ad9150fc309ad08916e4c7c",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波 S1 自编量表科普化审校上线：补全量尺锚点、去术语文案润色、全四入口开放（校园端教师仅看群体统计）。"
+    }
+  ]
 }

@@ -1,5 +1,22 @@
 {
+  "schemaVersion": 1,
   "toolKey": "bscs_zh_cn",
-  "readiness": "NEEDS_LICENSE",
-  "releases": []
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "bscs-2026-12",
+      "contentVersion": "1.1.0",
+      "contentHash": "e69c1b897ff6fe0cf4f037588b22d6983cba9a19879d25ee77e239a4c9d0055b",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波科普审校上线，重写去术语生活化文案并全四入口开放。"
+    }
+  ]
 }

@@ -1,0 +1,147 @@
+{
+  "toolKey": "cdrisc2_zh_cn",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "1.2.0-anchor",
+  "version": "1.2.0-popular",
+  "title": "两道题速看你的“心理回弹弹簧”",
+  "report": {
+    "reportVersion": "1.2.0-popular",
+    "artworkKey": "cdrisc2_zh_cn/1.0.1/1.0.1-guided",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "第一波内容科普审校",
+        "reviewedAt": "2026-12-01T00:00:00Z",
+        "basis": "使用 0-8 分整数准则区间避免上下文缺失；用“情绪回弹弹簧”隐喻重写两题快筛反馈，诚实保留简版局限性。"
+      }
+    },
+    "primaryScoreKeys": [
+      "resilience"
+    ],
+    "scoreOrder": [
+      "resilience"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "resilience",
+        "scoreLabel": "抗压回弹总分（满分 8）",
+        "headline": "心理韧性不是“永远不难过”，而是淋雨之后多久能抖干衣服重新出发",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "cdrisc2_zh_cn-anchor-v1",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "很多人误以为“心理强大”就是硬汉一般毫无波澜。其实恰恰相反，真正的心理学韧性（也有人叫复原力）允许你当下难受、允许你掉眼泪，关键是事后能多快把心神一点点拉回来。这短短 2 题像一只随手拍的状态快照，记录你眼下面对变化和难关时的回弹余量。",
+        "bands": [
+          {
+            "key": "band_0_1",
+            "label": "弹簧有点压疲惫了，先别逼自己硬绷着",
+            "summary": "你今天选出来的状态显得非常消耗——遇到突发变化或难关后，好像很难很快缓过来。请一定记住：弹簧压太久都会疲劳，此时最该做的不是“再狠狠鼓励自己加油”，而是先保证睡眠、减少无关刺激，找一个愿意安静听你说话的人。",
+            "guidance": [
+              {
+                "category": "support",
+                "text": "把最扛不住的那件烦心事挑出来跟信任的人说一遍，不用等别人给出完美方案，说出来就能卸一半压。"
+              }
+            ]
+          },
+          {
+            "key": "band_2_3",
+            "label": "正在慢慢蓄力，别用高标准苛责现在的自己",
+            "summary": "遇到变化或挫折时，最近似乎需要多花一些力气才能转过弯。别拿别人“怎么一下就好了”对比自己——先把可控的小日子顾好（按时吃饭、出门吹会风、完成一件小事），就是帮韧性充回电的实在动作。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "列出三件今天无论多烦都“肯定能控制好”的极小事，先做完它们换回一点秩序感。"
+              }
+            ]
+          },
+          {
+            "key": "band_4_5",
+            "label": "稳稳当当的缓冲带：允许波动，也回得来",
+            "summary": "你目前有不错的心理缓冲区——遇到计划被打乱或遇到挫折时会晃一下，但大多能在缓一缓之后重新接住生活节奏。这是一种很真实也够用的日常韧性。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "回想上次自己从低谷走出来的关键一步，当时是谁的话或哪件小事拉了你一把？记在备忘里。"
+              }
+            ]
+          },
+          {
+            "key": "band_6",
+            "label": "蛮抗变化！大部分波动都拦不住你太久",
+            "summary": "你的适应感与复原节奏都相当给力——变动来了能接招，受挫之后往往很快能调好频重新上路。记得把这种稳稳的调适感留一半给别人，但也允许自己在真的很难时偶尔喊一声累。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "留意自己平时靠哪几件小事快速回血（散步、运动、整理还是找人吐槽），继续保护好它们。"
+              }
+            ]
+          },
+          {
+            "key": "band_7_8",
+            "label": "高弹性回弹模式：风雨过后迅速整理再出发",
+            "summary": "从这两题来看，你当下觉得自己非常擅长接住生活变化，面对波折也很快能恢复元气。这是一份超赞的心态底气——不过提醒一句，韧性强不代表什么难事都要一个人扛到底，适时借外力一样高明。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "心情稳健时把余力分享一点给身边正在焦虑的伙伴，聊聊你是怎么把难题变小的。"
+              }
+            ]
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "只有两道题，更像一张“今天的天气速写”，别用一时高低给自己贴上固定标签。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本版仅有 2 题，用于低打扰快测“适应变化与受挫恢复”的近期感受，不包含完整 25 题的长期抗逆资源细节，也不代替心理健康筛查。"
+    ],
+    "disclaimer": "如果最近持续失眠、低落或提不起劲，哪怕分数看着“还行”，也请一定安心去和心理老师、亲友或专业医生聊一聊。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-popular",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

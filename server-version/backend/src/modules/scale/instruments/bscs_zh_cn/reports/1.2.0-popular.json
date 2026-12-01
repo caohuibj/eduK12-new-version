@@ -1,0 +1,149 @@
+{
+  "toolKey": "bscs_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "1.2.0-anchor",
+  "version": "1.2.0-popular",
+  "title": "你的“行动刹车片”与“抗诱惑雷达”够用吗？",
+  "report": {
+    "reportVersion": "1.2.0-popular",
+    "artworkKey": "bscs_zh_cn/1.1.0/1.1.0-step5-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "第一波内容科普审校",
+        "reviewedAt": "2026-12-01T00:00:00Z",
+        "basis": "去除“特质性自我控制指标/自陈倾向/高风险选拔”等术语，破除“自律全靠咬牙死扛”的科普误区。"
+      }
+    },
+    "primaryScoreKeys": [
+      "self_control"
+    ],
+    "scoreOrder": [
+      "self_control"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "self_control",
+        "scoreLabel": "日常自控力均分",
+        "headline": "真正自律的人，往往不是“更会忍”，而是“更会调环境”",
+        "source": {
+          "type": "shared_theoretical_range"
+        },
+        "summary": "总以为自己拖延、刷手机停不下来是因为“意志力太差”？心理学实验早就揭开了反常识真相：自控力高分选手平时靠“硬扛诱惑”的次数其实比低分选手更少！秘诀在于他们习惯先顺手整理桌面、把手机丢出视线，让好习惯像滑梯一样顺手开启。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "眼下大脑很像“先吃一口再说”的即时满足雷达",
+            "summary": "最近你可能觉得管住念头特别费劲——不是你缺自制力基因，很可能是疲惫、压力或周围诱惑太近，把“刹车片”磨热了。别再靠心里痛骂自己来换取行动，从“把手机放去另一个房间 25 分钟”这种物理隔断开始最快回血。",
+            "guidance": [
+              {
+                "category": "environment",
+                "text": "把最容易分心的 App 放进桌面最深文件夹，或用实体计时器隔离手机。"
+              },
+              {
+                "category": "strategy",
+                "text": "把今天最想拖延的事缩水成“只做 5 分钟的起手动作”，开了头后面自然好接上。"
+              }
+            ]
+          },
+          {
+            "key": "low",
+            "label": "有想法但容易被眼前热闹带跑偏",
+            "summary": "你心里其实希望自己更有规划，但真做起来，总被好玩的念头、临时消息或“太懒了明天再说”半路拦截。对付这种情况，最省钱的办法不是立大 flag，而是只砍掉一个“最常拖垮今天”的诱惑源。",
+            "guidance": [
+              {
+                "category": "environment",
+                "text": "开工前先把桌面上跟眼下无关的杂物收进抽屉，减少视觉分心点。"
+              }
+            ]
+          },
+          {
+            "key": "middle",
+            "label": "张弛有度的中场掌控者",
+            "summary": "重要任务和长远目标该扛住的时候你能收得回来，累了也会给自己放小假，不会把自己逼太死。想再稳一点，就挑一个最容易“一滑手机就没两小时”的固定时段加一道小闹钟。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "用“每天同一固定时段开工 20 分钟”把自控省成肌肉记忆。"
+              }
+            ]
+          },
+          {
+            "key": "high",
+            "label": "相当稳得住方向的行动派",
+            "summary": "从回答看，你习惯围绕长远目标稳步推进，很少被一时兴起打乱全盘计划，也有不少小办法绕开坏习惯。顺便检查一下：有没有偶尔对自己上弦太紧，忘了安排毫无负罪感的纯休息时间？",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "给每天留出一段明确“不干正事也能理直气壮”的关机放松时间，长跑才能更久。"
+              }
+            ]
+          },
+          {
+            "key": "very_high",
+            "label": "稳稳拉满方向盘的“高能守门员”",
+            "summary": "你的日常自控评分很高，极擅长抵御分心、忍住冲动并在噪音里保持专注。越到高分段越要注意别“自控过劳”——真正高明的自律，包括在需要停下来照顾身体和好奇心时，舍得给自己松开刹车。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "偶尔故意容许一次“计划外的悠闲漫步”，练习和随机变化和平共处。"
+              }
+            ]
+          }
+        ],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "记住这条科普金律：好习惯靠设计环境降低阻力，而不是全天绷着神经和自己拔河。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本分数反映你近期对自己日常专注、克制冲动和按计划推进状态的自评感受，受近期睡眠与忙闲起伏影响，没有绝对的好坏分数线。"
+    ],
+    "disclaimer": "帮你认识日常“刹车与启动节奏”的实用小工具，不做人格优劣定论，也不用于严肃评核选拔。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-popular",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

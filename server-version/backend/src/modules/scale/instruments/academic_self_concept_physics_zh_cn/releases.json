@@ -1,5 +1,22 @@
 {
+  "schemaVersion": 1,
   "toolKey": "academic_self_concept_physics_zh_cn",
-  "readiness": "NEEDS_LICENSE",
-  "releases": []
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "academic-self-concept-physics-2026-12",
+      "contentVersion": "1.1.0",
+      "contentHash": "9b8b9706c48947a5e5df8553aac944697cafc73e14321998dbfbe9fcca8dd8a6",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波 S1 自编量表科普化审校上线：补全量尺锚点、去术语文案润色、全四入口开放（校园端教师仅看群体统计）。"
+    }
+  ]
 }

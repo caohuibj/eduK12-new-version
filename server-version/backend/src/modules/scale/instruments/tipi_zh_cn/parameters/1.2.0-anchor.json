@@ -1,0 +1,397 @@
+{
+  "toolKey": "tipi_zh_cn",
+  "contentVersion": "1.1.0",
+  "scoringVersion": "1.0.0",
+  "version": "1.2.0-anchor",
+  "referencePolicy": {
+    "type": "declared",
+    "selections": [
+      {
+        "scoreKey": "extraversion",
+        "referenceVersion": "tipi_zh_cn-anchor-v1",
+        "referenceKind": "theoretical_range"
+      },
+      {
+        "scoreKey": "agreeableness",
+        "referenceVersion": "tipi_zh_cn-anchor-v1",
+        "referenceKind": "theoretical_range"
+      },
+      {
+        "scoreKey": "conscientiousness",
+        "referenceVersion": "tipi_zh_cn-anchor-v1",
+        "referenceKind": "theoretical_range"
+      },
+      {
+        "scoreKey": "emotional_stability",
+        "referenceVersion": "tipi_zh_cn-anchor-v1",
+        "referenceKind": "theoretical_range"
+      },
+      {
+        "scoreKey": "openness_to_experience",
+        "referenceVersion": "tipi_zh_cn-anchor-v1",
+        "referenceKind": "theoretical_range"
+      }
+    ]
+  },
+  "references": [
+    {
+      "schemaVersion": 1,
+      "instrumentType": "scale",
+      "instrumentKey": "tipi_zh_cn",
+      "referenceVersion": "tipi_zh_cn-anchor-v1",
+      "status": "ACTIVE",
+      "entries": [
+        {
+          "scoreKey": "extraversion",
+          "referenceKind": "theoretical_range",
+          "evidenceLevel": "theoretical",
+          "provenanceType": "theoretical_score_range",
+          "instrumentVersion": "1.1.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "大五人格速写｜面向 18 岁及以上成人自评。分档依据题目可取分值。"
+          },
+          "source": {
+            "citation": "十项人格量表（TIPI 中文 10 题，Gosling Lab 公开学术授权）量尺 1–7 分锚点区间"
+          },
+          "statistics": {},
+          "limitations": [
+            "这是按题目选项分值范围切分的阅读参考区间，用来帮你直观读懂当前作答倾向，不代表全国或校际排名。"
+          ],
+          "disclaimer": "分数只记录你当下这一次的真实感受，不是能力鉴定，也不代表未来不会改变。",
+          "governance": {
+            "schemaVersion": 1,
+            "kind": "THEORETICAL_RANGE",
+            "subjectKey": "tipi_zh_cn",
+            "schoolStage": "instrument_applicability",
+            "locale": "zh-CN",
+            "populationKey": "tipi_zh_cn-instrument-applicability",
+            "effectiveFrom": "2026-12-01T00:00:00Z",
+            "scoreRange": {
+              "min": 1,
+              "max": 7
+            },
+            "bandSource": "THEORETICAL_SCORE_RANGE",
+            "bands": [
+              {
+                "key": "very_low",
+                "label": "低位锚点区间（1.0–2.5 分）",
+                "lower": 1,
+                "upper": 2.5
+              },
+              {
+                "key": "low",
+                "label": "偏低锚点区间（2.5–3.5 分）",
+                "lower": 2.5,
+                "upper": 3.5
+              },
+              {
+                "key": "middle",
+                "label": "中间锚点区间（3.5–4.5 分）",
+                "lower": 3.5,
+                "upper": 4.5
+              },
+              {
+                "key": "high",
+                "label": "偏高锚点区间（4.5–5.5 分）",
+                "lower": 4.5,
+                "upper": 5.5
+              },
+              {
+                "key": "very_high",
+                "label": "高位锚点区间（5.5–7.0 分）",
+                "lower": 5.5,
+                "upper": 7
+              }
+            ],
+            "sampleN": null,
+            "sourceDataset": "THEORETICAL_RANGE / 量尺选项锚点区间",
+            "sourceSnapshot": "tipi_zh_cn@1.1.0/anchor-v1",
+            "crossStageReReferenceAllowed": false,
+            "measurementHash": "eeb9393eff69fb14010a55835b12ee2e0586f300a06e29c4fdde33f35f3cf0f9"
+          }
+        },
+        {
+          "scoreKey": "agreeableness",
+          "referenceKind": "theoretical_range",
+          "evidenceLevel": "theoretical",
+          "provenanceType": "theoretical_score_range",
+          "instrumentVersion": "1.1.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "大五人格速写｜面向 18 岁及以上成人自评。分档依据题目可取分值。"
+          },
+          "source": {
+            "citation": "十项人格量表（TIPI 中文 10 题，Gosling Lab 公开学术授权）量尺 1–7 分锚点区间"
+          },
+          "statistics": {},
+          "limitations": [
+            "这是按题目选项分值范围切分的阅读参考区间，用来帮你直观读懂当前作答倾向，不代表全国或校际排名。"
+          ],
+          "disclaimer": "分数只记录你当下这一次的真实感受，不是能力鉴定，也不代表未来不会改变。",
+          "governance": {
+            "schemaVersion": 1,
+            "kind": "THEORETICAL_RANGE",
+            "subjectKey": "tipi_zh_cn",
+            "schoolStage": "instrument_applicability",
+            "locale": "zh-CN",
+            "populationKey": "tipi_zh_cn-instrument-applicability",
+            "effectiveFrom": "2026-12-01T00:00:00Z",
+            "scoreRange": {
+              "min": 1,
+              "max": 7
+            },
+            "bandSource": "THEORETICAL_SCORE_RANGE",
+            "bands": [
+              {
+                "key": "very_low",
+                "label": "低位锚点区间（1.0–2.5 分）",
+                "lower": 1,
+                "upper": 2.5
+              },
+              {
+                "key": "low",
+                "label": "偏低锚点区间（2.5–3.5 分）",
+                "lower": 2.5,
+                "upper": 3.5
+              },
+              {
+                "key": "middle",
+                "label": "中间锚点区间（3.5–4.5 分）",
+                "lower": 3.5,
+                "upper": 4.5
+              },
+              {
+                "key": "high",
+                "label": "偏高锚点区间（4.5–5.5 分）",
+                "lower": 4.5,
+                "upper": 5.5
+              },
+              {
+                "key": "very_high",
+                "label": "高位锚点区间（5.5–7.0 分）",
+                "lower": 5.5,
+                "upper": 7
+              }
+            ],
+            "sampleN": null,
+            "sourceDataset": "THEORETICAL_RANGE / 量尺选项锚点区间",
+            "sourceSnapshot": "tipi_zh_cn@1.1.0/anchor-v1",
+            "crossStageReReferenceAllowed": false,
+            "measurementHash": "eeb9393eff69fb14010a55835b12ee2e0586f300a06e29c4fdde33f35f3cf0f9"
+          }
+        },
+        {
+          "scoreKey": "conscientiousness",
+          "referenceKind": "theoretical_range",
+          "evidenceLevel": "theoretical",
+          "provenanceType": "theoretical_score_range",
+          "instrumentVersion": "1.1.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "大五人格速写｜面向 18 岁及以上成人自评。分档依据题目可取分值。"
+          },
+          "source": {
+            "citation": "十项人格量表（TIPI 中文 10 题，Gosling Lab 公开学术授权）量尺 1–7 分锚点区间"
+          },
+          "statistics": {},
+          "limitations": [
+            "这是按题目选项分值范围切分的阅读参考区间，用来帮你直观读懂当前作答倾向，不代表全国或校际排名。"
+          ],
+          "disclaimer": "分数只记录你当下这一次的真实感受，不是能力鉴定，也不代表未来不会改变。",
+          "governance": {
+            "schemaVersion": 1,
+            "kind": "THEORETICAL_RANGE",
+            "subjectKey": "tipi_zh_cn",
+            "schoolStage": "instrument_applicability",
+            "locale": "zh-CN",
+            "populationKey": "tipi_zh_cn-instrument-applicability",
+            "effectiveFrom": "2026-12-01T00:00:00Z",
+            "scoreRange": {
+              "min": 1,
+              "max": 7
+            },
+            "bandSource": "THEORETICAL_SCORE_RANGE",
+            "bands": [
+              {
+                "key": "very_low",
+                "label": "低位锚点区间（1.0–2.5 分）",
+                "lower": 1,
+                "upper": 2.5
+              },
+              {
+                "key": "low",
+                "label": "偏低锚点区间（2.5–3.5 分）",
+                "lower": 2.5,
+                "upper": 3.5
+              },
+              {
+                "key": "middle",
+                "label": "中间锚点区间（3.5–4.5 分）",
+                "lower": 3.5,
+                "upper": 4.5
+              },
+              {
+                "key": "high",
+                "label": "偏高锚点区间（4.5–5.5 分）",
+                "lower": 4.5,
+                "upper": 5.5
+              },
+              {
+                "key": "very_high",
+                "label": "高位锚点区间（5.5–7.0 分）",
+                "lower": 5.5,
+                "upper": 7
+              }
+            ],
+            "sampleN": null,
+            "sourceDataset": "THEORETICAL_RANGE / 量尺选项锚点区间",
+            "sourceSnapshot": "tipi_zh_cn@1.1.0/anchor-v1",
+            "crossStageReReferenceAllowed": false,
+            "measurementHash": "eeb9393eff69fb14010a55835b12ee2e0586f300a06e29c4fdde33f35f3cf0f9"
+          }
+        },
+        {
+          "scoreKey": "emotional_stability",
+          "referenceKind": "theoretical_range",
+          "evidenceLevel": "theoretical",
+          "provenanceType": "theoretical_score_range",
+          "instrumentVersion": "1.1.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "大五人格速写｜面向 18 岁及以上成人自评。分档依据题目可取分值。"
+          },
+          "source": {
+            "citation": "十项人格量表（TIPI 中文 10 题，Gosling Lab 公开学术授权）量尺 1–7 分锚点区间"
+          },
+          "statistics": {},
+          "limitations": [
+            "这是按题目选项分值范围切分的阅读参考区间，用来帮你直观读懂当前作答倾向，不代表全国或校际排名。"
+          ],
+          "disclaimer": "分数只记录你当下这一次的真实感受，不是能力鉴定，也不代表未来不会改变。",
+          "governance": {
+            "schemaVersion": 1,
+            "kind": "THEORETICAL_RANGE",
+            "subjectKey": "tipi_zh_cn",
+            "schoolStage": "instrument_applicability",
+            "locale": "zh-CN",
+            "populationKey": "tipi_zh_cn-instrument-applicability",
+            "effectiveFrom": "2026-12-01T00:00:00Z",
+            "scoreRange": {
+              "min": 1,
+              "max": 7
+            },
+            "bandSource": "THEORETICAL_SCORE_RANGE",
+            "bands": [
+              {
+                "key": "very_low",
+                "label": "低位锚点区间（1.0–2.5 分）",
+                "lower": 1,
+                "upper": 2.5
+              },
+              {
+                "key": "low",
+                "label": "偏低锚点区间（2.5–3.5 分）",
+                "lower": 2.5,
+                "upper": 3.5
+              },
+              {
+                "key": "middle",
+                "label": "中间锚点区间（3.5–4.5 分）",
+                "lower": 3.5,
+                "upper": 4.5
+              },
+              {
+                "key": "high",
+                "label": "偏高锚点区间（4.5–5.5 分）",
+                "lower": 4.5,
+                "upper": 5.5
+              },
+              {
+                "key": "very_high",
+                "label": "高位锚点区间（5.5–7.0 分）",
+                "lower": 5.5,
+                "upper": 7
+              }
+            ],
+            "sampleN": null,
+            "sourceDataset": "THEORETICAL_RANGE / 量尺选项锚点区间",
+            "sourceSnapshot": "tipi_zh_cn@1.1.0/anchor-v1",
+            "crossStageReReferenceAllowed": false,
+            "measurementHash": "eeb9393eff69fb14010a55835b12ee2e0586f300a06e29c4fdde33f35f3cf0f9"
+          }
+        },
+        {
+          "scoreKey": "openness_to_experience",
+          "referenceKind": "theoretical_range",
+          "evidenceLevel": "theoretical",
+          "provenanceType": "theoretical_score_range",
+          "instrumentVersion": "1.1.0",
+          "scoringVersion": "1.0.0",
+          "population": {
+            "description": "大五人格速写｜面向 18 岁及以上成人自评。分档依据题目可取分值。"
+          },
+          "source": {
+            "citation": "十项人格量表（TIPI 中文 10 题，Gosling Lab 公开学术授权）量尺 1–7 分锚点区间"
+          },
+          "statistics": {},
+          "limitations": [
+            "这是按题目选项分值范围切分的阅读参考区间，用来帮你直观读懂当前作答倾向，不代表全国或校际排名。"
+          ],
+          "disclaimer": "分数只记录你当下这一次的真实感受，不是能力鉴定，也不代表未来不会改变。",
+          "governance": {
+            "schemaVersion": 1,
+            "kind": "THEORETICAL_RANGE",
+            "subjectKey": "tipi_zh_cn",
+            "schoolStage": "instrument_applicability",
+            "locale": "zh-CN",
+            "populationKey": "tipi_zh_cn-instrument-applicability",
+            "effectiveFrom": "2026-12-01T00:00:00Z",
+            "scoreRange": {
+              "min": 1,
+              "max": 7
+            },
+            "bandSource": "THEORETICAL_SCORE_RANGE",
+            "bands": [
+              {
+                "key": "very_low",
+                "label": "低位锚点区间（1.0–2.5 分）",
+                "lower": 1,
+                "upper": 2.5
+              },
+              {
+                "key": "low",
+                "label": "偏低锚点区间（2.5–3.5 分）",
+                "lower": 2.5,
+                "upper": 3.5
+              },
+              {
+                "key": "middle",
+                "label": "中间锚点区间（3.5–4.5 分）",
+                "lower": 3.5,
+                "upper": 4.5
+              },
+              {
+                "key": "high",
+                "label": "偏高锚点区间（4.5–5.5 分）",
+                "lower": 4.5,
+                "upper": 5.5
+              },
+              {
+                "key": "very_high",
+                "label": "高位锚点区间（5.5–7.0 分）",
+                "lower": 5.5,
+                "upper": 7
+              }
+            ],
+            "sampleN": null,
+            "sourceDataset": "THEORETICAL_RANGE / 量尺选项锚点区间",
+            "sourceSnapshot": "tipi_zh_cn@1.1.0/anchor-v1",
+            "crossStageReReferenceAllowed": false,
+            "measurementHash": "eeb9393eff69fb14010a55835b12ee2e0586f300a06e29c4fdde33f35f3cf0f9"
+          }
+        }
+      ]
+    }
+  ]
+}

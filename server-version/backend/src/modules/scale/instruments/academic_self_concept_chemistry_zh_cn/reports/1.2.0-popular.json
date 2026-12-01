@@ -1,0 +1,145 @@
+{
+  "toolKey": "academic_self_concept_chemistry_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "1.2.0-anchor",
+  "version": "1.2.0-popular",
+  "title": "你的化学学科自信镜",
+  "report": {
+    "reportVersion": "1.2.0-popular",
+    "artworkKey": "academic_self_concept_chemistry_zh_cn/1.1.0/1.0.0-research-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "第一波内容科普审校",
+        "reviewedAt": "2026-12-01T00:00:00Z",
+        "basis": "去除学术术语与开发占位词，采用量尺选项锚点五分档生成生活化、具行动启发的科普解读，严守非诊断与群体不泄露原则。"
+      }
+    },
+    "primaryScoreKeys": [
+      "academic_self_concept"
+    ],
+    "scoreOrder": [
+      "academic_self_concept"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "academic_self_concept",
+        "scoreLabel": "化学自信感均分",
+        "headline": "你在心里怎么评价自己的化学实力？",
+        "source": {
+          "type": "shared_theoretical_range"
+        },
+        "summary": "学化学的时候，你有没有过这种瞬间：遇到“方程式配平老少个数字、实验现象和微观离子反应总觉得像背密码，换个装置图就不会迁移”，心里就忍不住嘀咕一句“我可能真不是学化学的料”？\n\n其实，我们心里对“自己化学学得怎么样”的判断，就像一面实时更新的镜子——心理学上叫它“学科自我概念”。但它往往只记住了最近一两次做题卡壳时的沮丧，却容易自动忽略你早就悄悄跨过去的那些小门槛。把镜子擦亮一点，先别急着用一次卡壳给自己贴标签。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "先别急着把化学放进“我不行”的抽屉",
+            "summary": "你这次对自己的化学学习评价比较低，心里可能积累了不少挫败感。好消息是，对一门课的信心从来不是刻在石头上的——大脑只是习惯把难忘的扣分瞬间放大了。把最近学的一个反应当成“小故事”，只用一句话说清“谁和谁碰在一起、最后变出了什么新角色”，先赢回一格小手感比硬刷一整套卷子更有用。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "把最近学的一个反应当成“小故事”，只用一句话说清“谁和谁碰在一起、最后变出了什么新角色”，记录一次“原来这一步我能懂”。"
+              }
+            ]
+          },
+          {
+            "key": "low",
+            "label": "你的化学信心正在等一次精准的小突破",
+            "summary": "总体上看，你对这门课还有点发怯，觉得自己掌握得不够扎实。不用一口气追上所有内容，重点看看是哪类环节在拖慢节奏：有时候只要打通一两个卡点，整块知识就会顺起来。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "写下最近一次这样的小收获：不用死记硬背，靠化合价或反应规律自己推出了一条新方程式，提醒自己并非全无把握。"
+              }
+            ]
+          },
+          {
+            "key": "middle",
+            "label": "稳在中间区：不飘也不怯的真实位置",
+            "summary": "你对化学的感觉处在中间稳态——既知道自己有些模块完全拿得下，也能清醒看见还有几块硬骨头要啃。这其实是非常好发力的位置：既不需要盲目补齐所有边角，也不用自我否定。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "挑一个自己最拿手的小章节作为“信心锚点”，再顺手攻克紧邻它的一个小弱项。"
+              }
+            ]
+          },
+          {
+            "key": "high",
+            "label": "手上有感！这门化学课你越来越顺了",
+            "summary": "你对自己的化学学习相当有信心，说明近期的课堂节奏和练习反馈给了你不错的支持。继续保持这种把握感，如果遇到别人卡壳的地方试着用大白话讲给同学听，“讲得通”能把理解再锁牢一倍。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "试着当一次同学的“3分钟小老师”，把一个容易混的概念讲透。"
+              }
+            ]
+          },
+          {
+            "key": "very_high",
+            "label": "底气拉满的化学自信派",
+            "summary": "从作答来看，你对自己的化学能力非常有把握，甚至可能已经是同学们眼里的“稳健选手”。底气越足时，越适合偶尔挑一两道新鲜情境题试试水，让自信建立在实打实的好奇和思辨上。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "留意自己是否因为“做顺了”就跳步太快，关键时刻留出半分钟复盘审题最稳妥。"
+              }
+            ]
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "每周花 1 分钟回忆一件“不用死记硬背，靠化合价或反应规律自己推出了一条新方程式”，让大脑记住成功证据，而不只是错题红叉。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本报告按 1–5 分题目选项位置切分阅读区间，反映你此刻对自己化学学习的整体印象，不是考试成绩排名，也不代表同龄人的平均水平。"
+    ],
+    "disclaimer": "这是一份帮你观察化学学习自信心的科普小镜子，不用于贴能力标签、分班排位或做高风险学业结论。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-popular",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

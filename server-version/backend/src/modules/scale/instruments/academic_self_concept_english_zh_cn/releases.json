@@ -1,5 +1,22 @@
 {
+  "schemaVersion": 1,
   "toolKey": "academic_self_concept_english_zh_cn",
-  "readiness": "NEEDS_LICENSE",
-  "releases": []
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "academic-self-concept-english-2026-12",
+      "contentVersion": "1.1.0",
+      "contentHash": "b89d0e0e7ddc65f7b0f054905275bdf1cd488d92dea081031939d00a6abee567",
+      "parameterVersion": "1.2.0-anchor",
+      "reportVersion": "1.2.0-popular",
+      "allowedEntries": [
+        "TRAINING",
+        "SURVEY",
+        "SCHOOL",
+        "TEACHER"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第一波 S1 自编量表科普化审校上线：补全量尺锚点、去术语文案润色、全四入口开放（校园端教师仅看群体统计）。"
+    }
+  ]
 }

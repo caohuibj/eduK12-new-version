@@ -9,6 +9,7 @@ import type {AssessmentReferenceSetDefinition} from '../../modules/assessment-re
 import {computeDeclaredStandardTrial} from '../../modules/survey/standard-triplet.trial'
 import {sourceParts, type Part} from '../../modules/survey/standard-triplet.model'
 import type {ScaleDefinitionV2} from '../../modules/scale/scale-definition'
+import {buildScaleResult} from '../../modules/scale/scale-result'
 
 const toolKey = 'academic_self_concept_chinese_zh_cn'
 const contentVersion = '1.0.0'
@@ -40,6 +41,33 @@ const report = {
     }},
   },
 }
+
+describe('Published theoretical scale anchors', () => {
+  it('renders each declared band without demographics and retains teacher self-report disclosure', () => {
+    const root = resolve(__dirname, '../../modules/scale/instruments')
+    const releases = loadDeclaredScaleReleases(root, [toolKey, 'tipi_zh_cn'])
+      .filter(release => release.parameterVersion === '1.2.0-anchor')
+    expect(releases.map(release => release.toolKey)).toEqual([toolKey, 'tipi_zh_cn'])
+    for (const {triplet} of releases) {
+      const {definition, references, toolKey: instrumentKey, instrumentVersion} = triplet
+      if (instrumentKey === 'tipi_zh_cn') {
+        expect(definition.report.audienceContract).toMatchObject({respondent: 'ADULT_SELF', audience: 'teacher'})
+        expect(triplet.effectiveDisclosure?.audiences.respondent?.individualInterpretations).toBe(true)
+        expect(triplet.effectiveDisclosure?.audiences.teacher?.individualInterpretations).toBe(false)
+      }
+      for (const {answers} of computeDeclaredStandardTrial(triplet)) {
+        const result = buildScaleResult({scaleId: instrumentKey, instrumentKey, name: instrumentKey,
+          instrumentVersion, definition, answers, referenceSets: references})
+        expect(result.references).toHaveLength(definition.scoring.scores.length)
+        for (const reference of result.references) {
+          expect(reference).toMatchObject({status: 'available', referenceKind: 'theoretical_range',
+            percentile: null, bandProvenance: {schoolStage: 'instrument_applicability'}})
+          expect(reference.criterionBand?.key).toBeTruthy()
+        }
+      }
+    }
+  })
+})
 
 describe('Scale content directories', () => {
   let root: string

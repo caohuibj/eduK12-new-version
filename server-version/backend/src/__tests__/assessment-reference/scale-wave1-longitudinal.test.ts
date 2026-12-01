@@ -26,6 +26,29 @@ describe('longitudinal later-reference priority',()=>{
   changed[2].entries[0].scoringVersion='2.0.0'
   expect(()=>buildLongitudinalReferenceSnapshot({points,references:changed,generatedAt:'2026-10-01T00:00:00Z'})).toThrow('FROZEN_REFERENCE_INVALID')
  })
+
+ it('replays theoretical anchors without demographics and keeps older stage-specific references separate', () => {
+  const anchors = structuredClone(refs.slice(1, 3))
+  const anchorPoints = structuredClone(points.slice(1, 3))
+  anchors.forEach((set, index) => {
+   const entry = set.entries[0]
+   entry.population = {description: 'Instrument applicability'}
+   entry.governance!.schoolStage = 'instrument_applicability'
+   expect(validateReferenceSetDefinition(set).issues).toEqual([])
+   const id = anchorPoints[index].identity
+   id.schoolStage = 'instrument_applicability'
+   id.originalReferenceHash = referenceSetHash(set)
+   delete id.frozenContext
+  })
+  const input = {points: anchorPoints, references: anchors, generatedAt: '2026-10-01T00:00:00Z'}
+  const replay = buildLongitudinalReferenceSnapshot(input)
+  expect(replay.selectedReferenceVersions).toEqual(['v3'])
+  expect(replay.points.map(point => point.reference?.status)).toEqual(['available', 'available'])
+  const mixed = buildLongitudinalReferenceSnapshot({...input, points: [points[0], ...anchorPoints], references: [refs[0], ...anchors]})
+  expect(mixed.compatibilityDecision).toBe('FALLBACK_TIME_MATCHED')
+  expect(mixed.points.map(point => point.reference?.bandProvenance?.schoolStage))
+   .toEqual(['junior_secondary', 'instrument_applicability', 'instrument_applicability'])
+ })
 })
 
 describe('longitudinal provenance regression',()=>{

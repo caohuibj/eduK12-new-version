@@ -1,0 +1,145 @@
+{
+  "toolKey": "teacher_subject_liking_mathematics_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "1.2.0-anchor",
+  "version": "1.2.0-popular",
+  "title": "数学课堂“热爱信号”温度计",
+  "report": {
+    "reportVersion": "1.2.0-popular",
+    "artworkKey": "teacher_subject_liking_mathematics_zh_cn/1.1.0/1.1.0-education-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "第一波内容科普审校",
+        "reviewedAt": "2026-12-01T00:00:00Z",
+        "basis": "去除学术术语与开发占位词，采用量尺选项锚点五分档生成生活化、具行动启发的科普解读，严守非诊断与群体不泄露原则。"
+      }
+    },
+    "primaryScoreKeys": [
+      "teacher_subject_liking"
+    ],
+    "scoreOrder": [
+      "teacher_subject_liking"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "teacher_subject_liking",
+        "scoreLabel": "感知到的教师数学热爱均分",
+        "headline": "在数学课上，你感受到老师“自己也超爱这门课”了吗？",
+        "source": {
+          "type": "shared_theoretical_range"
+        },
+        "summary": "心理学家早就注意到一个有趣现象：情绪和好奇心在教室里是会“传染”的。当老师推演新公式时脱口而出“你看这一步多巧妙”的那份爽感时，原本枯燥的概念也会悄悄鲜活起来。注意哦，这里不是在“给老师打分评优”，而是在记录你有没有从这间教室里接到那份热爱信号。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "课堂里的“热爱信号”目前偏弱",
+            "summary": "从你的感受看，平时在数学课上不太容易感觉到老师本人对这门学科的兴致或兴奋感。这不一定是老师不负责，有时候只是教学节奏赶、备课压力大，让课上少了点“聊着玩”的亮色。别只等气氛带动，也可以主动挑自己好奇的小话题切入。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "找个课间或作业空白处，问老师一个课本之外你真正好奇的数学问题，看看会不会打开新对话。"
+              }
+            ]
+          },
+          {
+            "key": "low",
+            "label": "偶尔闪过几分兴致，多数时候偏向照本宣科",
+            "summary": "你觉得数学老师把该讲的都讲清了，但那种“讲到兴奋处停不下来”的时刻还不算多。其实很多老师私下很喜欢自己的专业领域，只是面对考试进度时把兴趣藏起来了。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "留意老师哪次讲到某个细节突然语速变快、多举了好几个例子——那往往就是他的学科兴趣点。"
+              }
+            ]
+          },
+          {
+            "key": "middle",
+            "label": "平实稳健的常规课堂节奏",
+            "summary": "在你眼里，老师对待数学处在“认真上课、按部就班”的中性状态，谈不上讨厌也说不上狂热。这样的课堂比较稳，如果你想学得更有滋味，往往需要自己主动加一点探索欲。",
+            "guidance": [
+              {
+                "category": "environment",
+                "text": "自己找一本科普小书、视频或生活里的好例子，替这门课加一点“课堂外调味料”。"
+              }
+            ]
+          },
+          {
+            "key": "high",
+            "label": "经常能看见老师眼里的学科微光",
+            "summary": "你很敏锐地捕捉到了课堂温度——老师不仅按要求讲课，很多时候还会推演新公式时脱口而出“你看这一步多巧妙”的那份爽感。科学研究发现，老师由衷喜欢一门课时，学生对这科产生好奇的概率会高出一大截。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "试着顺着老师课堂上抛出的一个小拓展点，多延伸看 5 分钟，往往收获比刷两道题还多。"
+              }
+            ]
+          },
+          {
+            "key": "very_high",
+            "label": "热爱直接照进教室的“课堂气氛组”",
+            "summary": "在你感受里，数学老师几乎把对这门学科的热爱端上了讲台，感染力拉满。被这样的热爱长期熏陶很难不心动——趁着课堂能量足，别把喜欢只留在听课那一刻，顺势多练两步手头功夫！",
+            "guidance": [
+              {
+                "category": "support",
+                "text": "有什么天马行空的数学想法直接课后去找老师碰一碰，真心热爱学科的老师最喜欢被问出“奇怪好问题”。"
+              }
+            ]
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "热爱既可以来自老师点燃，也能靠自己多问一句“为什么真有意思”来开启。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "按 1–6 分受试者主观感受区间切分，仅代表你个人对课堂氛围的体会，不能用作教师评价、绩效考核或横向对比。"
+    ],
+    "disclaimer": "记录学生眼中的课堂氛围信号，仅供教学反思与学习感受梳理，绝不用于教师排名。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-popular",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

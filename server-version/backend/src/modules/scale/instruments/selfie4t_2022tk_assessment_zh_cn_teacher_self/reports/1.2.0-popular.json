@@ -1,0 +1,261 @@
+{
+  "toolKey": "selfie4t_2022tk_assessment_zh_cn_teacher_self",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "1.2.0-anchor",
+  "version": "1.2.0-popular",
+  "title": "让评价“长出眼睛”：少批一点机械卷，多抓一分真学情",
+  "report": {
+    "reportVersion": "1.2.0-popular",
+    "artworkKey": "selfie4t_2022tk_assessment_zh_cn_teacher_self/1.0.0/1.1.0-teacher-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "TEACHER_REPORT",
+      "audience": "teacher",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "第一波内容科普审校",
+        "reviewedAt": "2026-12-01T00:00:00Z",
+        "basis": "严格遵循 EU SELFIEforTEACHERS 官方逐项不汇总规范，按 0..6（未听说至 C2）准则门槛出报告；保留完整 CC BY 4.0 法定署名与欧盟非背书声明，语气转为贴近中小学一线老师工作痛点的科普语言。"
+      }
+    },
+    "primaryScoreKeys": [
+      "competence_4_1",
+      "competence_4_2",
+      "competence_4_3"
+    ],
+    "scoreOrder": [
+      "competence_4_1",
+      "competence_4_2",
+      "competence_4_3"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "competence_4_1",
+        "scoreLabel": "4.1 评价策略（单选里程碑定位）",
+        "headline": "批完几十份作业累到眼花，却还是没时间一一告诉孩子“接下来究竟该改哪一步”？｜4.1 评价策略",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "selfie4t_2022tk_assessment_zh_cn_teacher_self-levels-v1",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "数字评价最值钱的地方，从来不是把纸卷子冷冰冰地扫码算个平均分，而是帮老师当堂看清卡壳共性、从作答数据里抓出真规律，再把省下的时间拿来写一句学生看得懂的下一步小建议。\n\n三项小能力各看各的里程碑，不相加算总分。\n\n本项聚焦「4.1 评价策略」在当前日常教学里的实际手感。",
+        "bands": [
+          {
+            "key": "level_unaware",
+            "label": "4.1 评价策略 · 未听说｜刚在视野里遇见的新方向",
+            "summary": "这一项「4.1 评价策略」你刚遇到还不算熟，先不必觉得焦虑——数字能力本就不是每格都要立刻拉满，挑个合适机会听一次教研组分享就行。",
+            "guidance": []
+          },
+          {
+            "key": "level_a1",
+            "label": "4.1 评价策略 · A1 初识探索｜知道概念，准备找机会留意一下",
+            "summary": "你在「4.1 评价策略」正处在了解和张望阶段：已经知道它能干嘛，下一步不妨花 10 分钟找一件日常刚好用得上的具体小场景亲自按一次试试看。",
+            "guidance": []
+          },
+          {
+            "key": "level_a2",
+            "label": "4.1 评价策略 · A2 尝试上手｜已经开始在局部课堂试试手感",
+            "summary": "「4.1 评价策略」已经迈出了亲自上手的第一步！目前可能还在磨合手感、偶有反复，固定用顺同一款极简工具跑完一两轮会立刻更稳。",
+            "guidance": []
+          },
+          {
+            "key": "level_b1",
+            "label": "4.1 评价策略 · B1 熟练运用｜日常流程跑得顺，能挑顺手工具用起来",
+            "summary": "对「4.1 评价策略」，你已经进入稳稳的熟练运用区，日常教学可以自然融入。想再进一步的话，试着留意“什么时候用了反而多此一举、换哪种更省事”。",
+            "guidance": []
+          },
+          {
+            "key": "level_b2",
+            "label": "4.1 评价策略 · B2 场景精选｜会按不同学情与环节精准搭配好工具",
+            "summary": "很赞！在「4.1 评价策略」上你不仅用得熟，还能因班制宜、因环节精选合适工具服务教学本质，这是非常有教学判断力的阶段。",
+            "guidance": []
+          },
+          {
+            "key": "level_c1",
+            "label": "4.1 评价策略 · C1 反思共建｜复盘优化并邀请学生或同事一起参与",
+            "summary": "你在「4.1 评价策略」已经具备很强的反思优化视野，既懂自己微调做法，也开始把学生或同伴拉进共创过程——多留些可复制的小模版会惠及更多人。",
+            "guidance": []
+          },
+          {
+            "key": "level_c2",
+            "label": "4.1 评价策略 · C2 示范推广｜不仅自己玩得通，还在校园里分享好做法",
+            "summary": "你在「4.1 评价策略」达到了引领示范级水平，能够把成熟策略在全校甚至更大教师群体里分享出去！分享时最宝贵的是坦诚聊聊当初踩过的坑，帮新人少走弯路。",
+            "guidance": []
+          }
+        ],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "别贪多求全，从下周教学里真的让你犯愁的一个小环节开始试一次就行。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "competence_4_2",
+        "scoreLabel": "4.2 分析学习证据（单选里程碑定位）",
+        "headline": "能力定位｜4.2 分析学习证据",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "selfie4t_2022tk_assessment_zh_cn_teacher_self-levels-v1",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "本项聚焦「4.2 分析学习证据」在当前教学中的日常位置（0 为未听说，1–6 对应 A1 至 C2）。",
+        "bands": [
+          {
+            "key": "level_unaware",
+            "label": "4.2 分析学习证据 · 未听说｜刚在视野里遇见的新方向",
+            "summary": "这一项「4.2 分析学习证据」你刚遇到还不算熟，先不必觉得焦虑——数字能力本就不是每格都要立刻拉满，挑个合适机会听一次教研组分享就行。",
+            "guidance": []
+          },
+          {
+            "key": "level_a1",
+            "label": "4.2 分析学习证据 · A1 初识探索｜知道概念，准备找机会留意一下",
+            "summary": "你在「4.2 分析学习证据」正处在了解和张望阶段：已经知道它能干嘛，下一步不妨花 10 分钟找一件日常刚好用得上的具体小场景亲自按一次试试看。",
+            "guidance": []
+          },
+          {
+            "key": "level_a2",
+            "label": "4.2 分析学习证据 · A2 尝试上手｜已经开始在局部课堂试试手感",
+            "summary": "「4.2 分析学习证据」已经迈出了亲自上手的第一步！目前可能还在磨合手感、偶有反复，固定用顺同一款极简工具跑完一两轮会立刻更稳。",
+            "guidance": []
+          },
+          {
+            "key": "level_b1",
+            "label": "4.2 分析学习证据 · B1 熟练运用｜日常流程跑得顺，能挑顺手工具用起来",
+            "summary": "对「4.2 分析学习证据」，你已经进入稳稳的熟练运用区，日常教学可以自然融入。想再进一步的话，试着留意“什么时候用了反而多此一举、换哪种更省事”。",
+            "guidance": []
+          },
+          {
+            "key": "level_b2",
+            "label": "4.2 分析学习证据 · B2 场景精选｜会按不同学情与环节精准搭配好工具",
+            "summary": "很赞！在「4.2 分析学习证据」上你不仅用得熟，还能因班制宜、因环节精选合适工具服务教学本质，这是非常有教学判断力的阶段。",
+            "guidance": []
+          },
+          {
+            "key": "level_c1",
+            "label": "4.2 分析学习证据 · C1 反思共建｜复盘优化并邀请学生或同事一起参与",
+            "summary": "你在「4.2 分析学习证据」已经具备很强的反思优化视野，既懂自己微调做法，也开始把学生或同伴拉进共创过程——多留些可复制的小模版会惠及更多人。",
+            "guidance": []
+          },
+          {
+            "key": "level_c2",
+            "label": "4.2 分析学习证据 · C2 示范推广｜不仅自己玩得通，还在校园里分享好做法",
+            "summary": "你在「4.2 分析学习证据」达到了引领示范级水平，能够把成熟策略在全校甚至更大教师群体里分享出去！分享时最宝贵的是坦诚聊聊当初踩过的坑，帮新人少走弯路。",
+            "guidance": []
+          }
+        ],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "别贪多求全，从下周教学里真的让你犯愁的一个小环节开始试一次就行。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "competence_4_3",
+        "scoreLabel": "4.3 反馈和后续计划（单选里程碑定位）",
+        "headline": "能力定位｜4.3 反馈和后续计划",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "selfie4t_2022tk_assessment_zh_cn_teacher_self-levels-v1",
+          "referenceKind": "criterion_threshold"
+        },
+        "summary": "本项聚焦「4.3 反馈和后续计划」在当前教学中的日常位置（0 为未听说，1–6 对应 A1 至 C2）。",
+        "bands": [
+          {
+            "key": "level_unaware",
+            "label": "4.3 反馈和后续计划 · 未听说｜刚在视野里遇见的新方向",
+            "summary": "这一项「4.3 反馈和后续计划」你刚遇到还不算熟，先不必觉得焦虑——数字能力本就不是每格都要立刻拉满，挑个合适机会听一次教研组分享就行。",
+            "guidance": []
+          },
+          {
+            "key": "level_a1",
+            "label": "4.3 反馈和后续计划 · A1 初识探索｜知道概念，准备找机会留意一下",
+            "summary": "你在「4.3 反馈和后续计划」正处在了解和张望阶段：已经知道它能干嘛，下一步不妨花 10 分钟找一件日常刚好用得上的具体小场景亲自按一次试试看。",
+            "guidance": []
+          },
+          {
+            "key": "level_a2",
+            "label": "4.3 反馈和后续计划 · A2 尝试上手｜已经开始在局部课堂试试手感",
+            "summary": "「4.3 反馈和后续计划」已经迈出了亲自上手的第一步！目前可能还在磨合手感、偶有反复，固定用顺同一款极简工具跑完一两轮会立刻更稳。",
+            "guidance": []
+          },
+          {
+            "key": "level_b1",
+            "label": "4.3 反馈和后续计划 · B1 熟练运用｜日常流程跑得顺，能挑顺手工具用起来",
+            "summary": "对「4.3 反馈和后续计划」，你已经进入稳稳的熟练运用区，日常教学可以自然融入。想再进一步的话，试着留意“什么时候用了反而多此一举、换哪种更省事”。",
+            "guidance": []
+          },
+          {
+            "key": "level_b2",
+            "label": "4.3 反馈和后续计划 · B2 场景精选｜会按不同学情与环节精准搭配好工具",
+            "summary": "很赞！在「4.3 反馈和后续计划」上你不仅用得熟，还能因班制宜、因环节精选合适工具服务教学本质，这是非常有教学判断力的阶段。",
+            "guidance": []
+          },
+          {
+            "key": "level_c1",
+            "label": "4.3 反馈和后续计划 · C1 反思共建｜复盘优化并邀请学生或同事一起参与",
+            "summary": "你在「4.3 反馈和后续计划」已经具备很强的反思优化视野，既懂自己微调做法，也开始把学生或同伴拉进共创过程——多留些可复制的小模版会惠及更多人。",
+            "guidance": []
+          },
+          {
+            "key": "level_c2",
+            "label": "4.3 反馈和后续计划 · C2 示范推广｜不仅自己玩得通，还在校园里分享好做法",
+            "summary": "你在「4.3 反馈和后续计划」达到了引领示范级水平，能够把成熟策略在全校甚至更大教师群体里分享出去！分享时最宝贵的是坦诚聊聊当初踩过的坑，帮新人少走弯路。",
+            "guidance": []
+          }
+        ],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "别贪多求全，从下周教学里真的让你犯愁的一个小环节开始试一次就行。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "学习评价重在服务教学与即时反馈，结果仅供教师自我反思参考。",
+      "© European Union 2022–2023。本材料基于欧盟拥有版权的 SELFIEforTEACHERS 原文按知识共享署名 4.0（CC BY 4.0）许可改编：包含简体中文翻译、拆分六领域独立施测及平台原创中文科普说明（不含欧盟标识、徽章及软件；欧盟未对本中文适配版背书）。"
+    ],
+    "disclaimer": "献给一线老师的减负向数字工具反思镜：绝不用于教师考核打分或绩效排位。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-popular",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "teacher": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

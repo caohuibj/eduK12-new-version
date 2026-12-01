@@ -1,0 +1,145 @@
+{
+  "toolKey": "tutoring_necessity_physics_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "1.2.0-anchor",
+  "version": "1.2.0-popular",
+  "title": "物理补习心理账本",
+  "report": {
+    "reportVersion": "1.2.0-popular",
+    "artworkKey": "tutoring_necessity_physics_zh_cn/1.1.0/1.0.0-research-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "第一波内容科普审校",
+        "reviewedAt": "2026-12-01T00:00:00Z",
+        "basis": "去除学术术语与开发占位词，采用量尺选项锚点五分档生成生活化、具行动启发的科普解读，严守非诊断与群体不泄露原则。"
+      }
+    },
+    "primaryScoreKeys": [
+      "tutoring_necessity"
+    ],
+    "scoreOrder": [
+      "tutoring_necessity"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "tutoring_necessity",
+        "scoreLabel": "物理补习必要性信念均分",
+        "headline": "没有校外补习，这门物理课还能顺顺利利学好吗？",
+        "source": {
+          "type": "shared_theoretical_range"
+        },
+        "summary": "不少同学和家长在“补还是不补”上纠结，最后买单的常常不是某道题的解法，而是一颗“怕别人都在跑我不跑就掉队”的不安心。这道小测把你心里的那句直觉摊开来看：一遇到综合大题就发怵，觉得没别人指点就搭不起模型时，你有多把希望寄托在校外补课上？看清账本，才好决定把时间押在哪儿。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "自给自足的“校内够吃派”",
+            "summary": "你对校外补课的依赖感很低，相信把学校课堂、笔记和自己的节奏捏合好，物理就已经够用甚至还有余力。能把有限时间花在真正需要打磨的地方，是非常清醒省力的节奏。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "守住现在校内消化的好习惯，偶尔用小测检验一下自己是不是每个环节都真通了。"
+              }
+            ]
+          },
+          {
+            "key": "low",
+            "label": "基本靠自己跑，真卡壳了才借点外力",
+            "summary": "你并不觉得“非补不可”，校内课堂能吃下八成以上，只是偶尔碰到特别别扭的专题时才想找个人点拨一下。这种“有针对性地找脚手架”比盲目全科加餐聪明得多。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "万一打算找人请教，先列出 3 个具体卡死的问题清单，比漫无目的地重新听整章省时十倍。"
+              }
+            ]
+          },
+          {
+            "key": "middle",
+            "label": "站在“自己学”与“补一补更安心”之间摇摆",
+            "summary": "对物理要不要补课，你心里可能有点拿不定主意：一方面觉得自己也能推着走，另一方面看着身边动作不断又怕哪天忽然掉队。建议用一次具体盘点代替感觉：到底是知识断链，还是气氛焦虑？",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "翻近两周的三次练习，把错因标成“粗心看漏 / 真没听懂概念 / 没练熟”，答案马上清楚很多。"
+              }
+            ]
+          },
+          {
+            "key": "high",
+            "label": "容易把“心里踏实感”交给校外补习",
+            "summary": "你目前比较相信“想把物理稳住甚至追上来，还是得靠额外补课加码”。一遇到综合大题就发怵，觉得没别人指点就搭不起模型时确实容易想抓一根外部救生绳，但要当心：有时候补了半天课，只是把“听别人再讲一遍”误当成了“我自己已经会了”。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "不管有没有额外辅导，留出独立不看讲义重新做一遍的时间——真正提分发生在这里，而不是坐在教室里点头的时候。"
+              }
+            ]
+          },
+          {
+            "key": "very_high",
+            "label": "“不补心里没底”的高依赖焦虑信号",
+            "summary": "这次作答显示你对物理校外补习有很强的必要性信念，甚至可能觉得光靠校内几乎学不稳。停下来深呼吸一次：补习最多是拐杖和手电筒，没法替你走路。过度把安全感寄托在外头，不仅挤占睡眠与自学消化时间，还容易让你忽略自己本来就有的解决力。",
+            "guidance": [
+              {
+                "category": "support",
+                "text": "和家长或物理任课老师对照具体试卷聊聊，先看准真正卡住的 1–2 个根源，再决定需要多大强度的支持。"
+              }
+            ]
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "记住一个判断小标准：听完一节辅导后，自己合上本子能讲出关键几步才算数，光听个热闹反倒更累。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "按 1–6 分答题量尺呈现你当下对物理补课必要性的主观信念，不是成绩诊断，也绝对不构成任何报班或停班指令。"
+    ],
+    "disclaimer": "本报告只帮你看清学习上的安心感从哪儿来，绝不推销课程或替代学业决策。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-popular",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

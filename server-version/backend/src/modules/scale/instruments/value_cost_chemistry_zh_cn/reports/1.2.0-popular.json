@@ -1,0 +1,223 @@
+{
+  "toolKey": "value_cost_chemistry_zh_cn",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "1.2.0-anchor",
+  "version": "1.2.0-popular",
+  "title": "化学心里的两笔算盘：值不值与累不累",
+  "report": {
+    "reportVersion": "1.2.0-popular",
+    "artworkKey": "value_cost_chemistry_zh_cn/1.1.0/1.0.0-research-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN",
+      "qcReview": {
+        "reviewer": "第一波内容科普审校",
+        "reviewedAt": "2026-12-01T00:00:00Z",
+        "basis": "保持学科价值(value)与心理代价(cost)严格双分独立解读，不进行合并计分；采用科普账本隐喻润色。"
+      }
+    },
+    "primaryScoreKeys": [
+      "value",
+      "cost"
+    ],
+    "scoreOrder": [
+      "value",
+      "cost"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "value",
+        "scoreLabel": "化学价值感（我觉得值不值）",
+        "headline": "第一本账：你觉得学化学“值不值”？",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "value_cost_chemistry_zh_cn-anchor-v1",
+          "referenceKind": "theoretical_range"
+        },
+        "summary": "心理学在研究学习动力时，把我们心里的小算盘分成了绝不能混在一起的两本账：\n一本叫「值不值」——我觉得化学有意思、实用，连着看懂物质变化密码——从电池、材料到做饭与生命健康的底层逻辑；\n另一本叫「累不累」——学这科让我付出多少琐碎反应条件、实验细节与流程推导叠加起来的记忆消耗、挤占多少睡觉和放松。\n「值」很高的人，如果「累」也爆表，照样会被磨光干劲！所以下面的两张分项结果一定要分开看。\n\n这组分数反映你在多大程度上认同化学有趣、重要且与自己的成长和未来目标相关。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "暂时还没看出这门课和自己有什么关系",
+            "summary": "目前你对化学的兴趣和“学它到底图啥”的感觉都比较淡，进教室更像是按课表打卡。别强迫自己马上“假装爱上它”——先找一个和现实生活、你的兴趣爱好擦点边的小应用，让大脑知道它不是纯纸面符号。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "试着用“我能用它看懂一个什么生活现象 / 解决什么实际麻烦”来重新认识下一章。"
+              }
+            ]
+          },
+          {
+            "key": "low",
+            "label": "隐约觉得有用，但还没擦出多少兴趣火花",
+            "summary": "理智上承认化学该学，心里却不太来电，主要还是为了应付作业和考分在推进。既然暂时没有天然热爱，不妨挑一两个“学通了马上用得上”的小技巧尝尝甜头。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "想想过去学过的内容里，哪怕只有一个词、一条逻辑让你觉得“哎有点意思”，记住它。"
+              }
+            ]
+          },
+          {
+            "key": "middle",
+            "label": "务实中立的“有用就行派”",
+            "summary": "你对化学的价值感处在稳稳的中间档：不至于狂热追捧，也不会彻底否定它的意义。保持这种务实挺好，如果在平时多塞进一两块“纯属好奇”的探索，学起来会轻松不少。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "写完正经作业后，顺手搜一个你好奇但考试不一定考的小延伸，保持一点新鲜感。"
+              }
+            ]
+          },
+          {
+            "key": "high",
+            "label": "越学越觉出门道的内驱加分项",
+            "summary": "你很清楚化学带来的不止是分数，而是实打实帮自己积累了看懂物质变化密码——从电池、材料到做饭与生命健康的底层逻辑。当一门课被你认为“值”，大脑会更愿意为它自动分配注意力，复习时也更不容易觉得枯燥。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "把看中的这门课当成工具箱，试着在平时读新闻、看视频或聊天时顺手用起来。"
+              }
+            ]
+          },
+          {
+            "key": "very_high",
+            "label": "眼中带光的“高度认同者”",
+            "summary": "在你的心里账本上，化学的价值几乎拉满——学它是真有意思、也真觉得跟自己的成长紧紧相连。这是最省内耗的学习引擎：有意义感在前面拽着走，遇到陡坡也更有劲跨上去。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "趁着兴趣高涨时搭一份自己的“学科发现夹”，把觉得妙的例子、观点或生活联系存起来。"
+              }
+            ]
+          }
+        ],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "试着用“我能从里头带走哪样真本事”，给自己的学习价值账本多添一笔。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "cost",
+        "scoreLabel": "化学心理代价（我觉得累不累）",
+        "headline": "第二本账：你觉得学化学“累不累”？",
+        "source": {
+          "type": "reference",
+          "referenceVersion": "value_cost_chemistry_zh_cn-anchor-v1",
+          "referenceKind": "theoretical_range"
+        },
+        "summary": "这组分数反映你为化学付出的时间挤压、压力消耗和机会成本感（分数越高表示越觉耗神）。",
+        "bands": [
+          {
+            "key": "very_low",
+            "label": "轻装上阵，暂时没觉得耗神",
+            "summary": "学化学对你目前的精力账本非常友好，几乎不会觉得它挤占生活或让你喘不过气。精力盈余充足是件大好事，正好可以留余力去深挖一两个更有挑战的话题，别因为觉得轻松就彻底划水呀。",
+            "guidance": [
+              {
+                "category": "reflection",
+                "text": "精力还富余的时候，顺手把小漏洞堵在日常，后面遇大考依然稳稳轻松。"
+              }
+            ]
+          },
+          {
+            "key": "low",
+            "label": "付出正常精力，账本收支平衡",
+            "summary": "你虽然花在化学上的时间不算少，但心态上不觉得太沉重、也在承受范围之内。维持这个节奏就好，重点保住“投入一点就能换来一点清晰度”的高性价比习惯。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "把最耗时间的机械重复砍掉两成，换成更有针对性的自测回忆。"
+              }
+            ]
+          },
+          {
+            "key": "middle",
+            "label": "耗电感开始抬头：有时会觉得有点拖累休息",
+            "summary": "对琐碎反应条件、实验细节与流程推导叠加起来的记忆消耗，你已经开始觉得有点磨人，偶尔会悄悄怀疑“花这么多力气值得吗”。当“值不值”的感受还没明显落后、但“累感”已经爬到半山腰时，优先优化方法和作息比硬加时长关键。",
+            "guidance": [
+              {
+                "category": "environment",
+                "text": "学习块超过 40 分钟就强制起身换气 5 分钟，别让低效疲劳感一直滚雪球。"
+              }
+            ]
+          },
+          {
+            "key": "high",
+            "label": "电量黄灯预警：这科让你觉得有点耗神过头了",
+            "summary": "现在每碰化学，你的情绪和休息时间都在支付相当高的“心理租金”。记住：感觉很累并不一定代表你偷懒或者不够聪明，往往只是说明眼下的练习强度或方法正在高耗能空转。",
+            "guidance": [
+              {
+                "category": "strategy",
+                "text": "先停掉无休止的“抄题海战”，选最薄弱的一小步做限时专注练习，换回一点喘息空间。"
+              }
+            ]
+          },
+          {
+            "key": "very_high",
+            "label": "高耗能警报区：不是你不努力，是精力账本透支了",
+            "summary": "在你的体感里，化学几乎成了一份沉重的体力+心力账单，占用了大量原本可以喘息或发展其他爱好的时间。心理学特别提醒：高“成本感”往往比低“价值感”更快让人产生放弃念头——此时硬逼自己再咬牙熬夜通常适得其反，最急需的是减法与外部支援。",
+            "guidance": [
+              {
+                "category": "support",
+                "text": "找任课老师或信任的大人帮你划一条“当前最核心的底线任务线”，先把无用功果断删掉一半。"
+              }
+            ]
+          }
+        ],
+        "guidance": [
+          {
+            "category": "environment",
+            "text": "累感爆表时别跟疲劳硬碰硬，优先把低效磨洋工换成分段小休。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "“价值”与“代价”两个分数各自按 1–6 分答题量尺独立呈递，刻意不相加、不做正负抵消，以免掩盖“既觉得重要又累到快撑不住”的真实处境。"
+    ],
+    "disclaimer": "帮助你看见动力账本的真实结构，不代替成绩评价或升学抉择。"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.2.0-popular",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": true,
+        "scoreDerivedLabels": true,
+        "individualInterpretations": true,
+        "educationalContent": true,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}
