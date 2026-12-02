@@ -1,4 +1,4 @@
-import type { Prisma } from '@prisma/client'
+import { Prisma } from '@prisma/client'
 import { z } from 'zod'
 import { canonicalHash } from '../../assessment-runtime/canonical'
 import { encryptCompactField } from '../../assessment-runtime/compact-field-codec'
@@ -137,22 +137,38 @@ export async function openProfessionalFollowup(tx: Tx, actorId: string, input: z
   return { status: 'OPEN' as const, revision: 1, replayed: false }
 }
 
+const reviewQueueLimit = 50
+type ReviewQueueCursor = { episodeId: string; openedAt: string }
+
+async function* reviewQueueCandidates(tx: Tx, actorId: string, organizationId: string, now: Date) {
+  let cursor: ReviewQueueCursor | undefined
+  for (;;) {
+    const candidates: ReviewQueueCursor[] = await tx.$queryRaw<ReviewQueueCursor[]>`
+      SELECT episode_id AS "episodeId", opened_at::text AS "openedAt"
+      FROM student_development_support_cases
+      WHERE organization_id = ${organizationId}
+        AND delivery_state IN ('OPEN','ACKNOWLEDGED','IN_PROGRESS')
+        AND (owner_id = ${actorId} OR (backup_id = ${actorId} AND (backup_due_at IS NOT NULL
+          OR (delivery_state = 'OPEN' AND ack_due_at <= ${now})
+          OR (delivery_state = 'ACKNOWLEDGED' AND contact_due_at <= ${now}))))
+        ${cursor ? Prisma.sql`AND (opened_at, episode_id) > (${cursor.openedAt}::timestamptz, ${cursor.episodeId})` : Prisma.empty}
+      ORDER BY opened_at, episode_id
+      LIMIT ${reviewQueueLimit}
+    `
+    for (const candidate of candidates) yield candidate.episodeId
+    if (candidates.length < reviewQueueLimit) return
+    cursor = candidates.at(-1)
+  }
+}
+
 export async function refreshReviewQueue(tx: Tx, actorId: string, organizationId: string, now = new Date()) {
   assertSupportRehearsal()
   await assertSupportOfficer(tx, organizationId, actorId)
-  const candidates = await tx.$queryRaw<{ episodeId: string }[]>`
-    SELECT episode_id AS "episodeId" FROM student_development_support_cases
-    WHERE organization_id = ${organizationId}
-      AND delivery_state IN ('OPEN','ACKNOWLEDGED','IN_PROGRESS')
-      AND (owner_id = ${actorId} OR (backup_id = ${actorId} AND (backup_due_at IS NOT NULL
-        OR (delivery_state = 'OPEN' AND ack_due_at <= ${now})
-        OR (delivery_state = 'ACKNOWLEDGED' AND contact_due_at <= ${now}))))
-    ORDER BY opened_at, episode_id
-    LIMIT 50
-  `
   const result = []
-  for (const candidate of candidates) {
-    const row = await readSupportCase(tx, candidate.episodeId, true)
+  // A case with withdrawn consent remains stored for audit. Count only the
+  // cases this officer can currently read toward the returned page.
+  for await (const episodeId of reviewQueueCandidates(tx, actorId, organizationId, now)) {
+    const row = await readSupportCase(tx, episodeId, true)
     if (!row.status || row.status === 'CLOSED' || row.status === 'TRANSFERRED') continue
     const deadline = row.status === 'OPEN' ? row.ackDueAt : row.status === 'ACKNOWLEDGED' ? row.contactDueAt : null
     const escalate = !row.backupDueAt && deadline && deadline <= now
@@ -173,6 +189,7 @@ export async function refreshReviewQueue(tx: Tx, actorId: string, organizationId
       ackDueAt: row.ackDueAt?.toISOString() ?? null, contactDueAt: row.contactDueAt?.toISOString() ?? null,
       backupNotified: Boolean(escalate || row.backupDueAt), professionalFollowup: row.planKey !== 'H_A',
       withdrawalRequested: row.withdrawalRequested })
+    if (result.length === reviewQueueLimit) break
   }
   return result
 }

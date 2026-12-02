@@ -23,9 +23,10 @@ import * as reportContent from '../../modules/student-development/reports/report
 import * as declarations from '../../modules/student-development/plans'
 import * as scaleMaterials from '../../modules/student-development/scale-materials'
 import { loadCompositePublicationPlan } from '../../modules/assessment-runtime/composite-publication-plan'
-import { developmentResearchDisclosureHash } from '../../modules/student-development/reports/authority'
+import { assureDevelopmentReportConsents, developmentResearchDisclosureHash, identifyDevelopmentExecution } from '../../modules/student-development/reports/authority'
 import { downloadDevelopmentExport, prepareDevelopmentExport } from '../../modules/student-development/reports/research-export'
 import { readSchoolDevelopmentReport, recordDevelopmentReportShare } from '../../modules/student-development/reports/service'
+import { developmentReportFromFinal, readDevelopmentFinal, readDevelopmentGroupSources } from '../../modules/student-development/reports/source'
 import { boundSpecialtyBank } from '../../modules/student-development/specialty/materials'
 import { advanceScienceCheckpoint } from '../../modules/student-development/specialty/science-checkpoint'
 import { prepareSupportCase, saveRehearsalPolicy } from '../../modules/student-development/support/admission.service'
@@ -294,6 +295,20 @@ suite('S6 three complete synthetic School assessment and reporting chains', () =
     const gifted = await complete('G_D_SCI')
     const motivation = await complete('M_A')
     const health = await complete('H_A')
+    await prisma.$transaction(async tx => {
+      const bindings = []
+      const singles = []
+      for (const scope of [motivation, health]) {
+        const binding = await identifyDevelopmentExecution(tx, scope)
+        await assureDevelopmentReportConsents(tx, binding)
+        bindings.push(binding)
+        const final = await readDevelopmentFinal(tx, binding)
+        singles.push({ view: await developmentReportFromFinal(tx, final), hash: final.meta.factsHash })
+      }
+      expect(await readDevelopmentGroupSources(tx, bindings)).toEqual(singles)
+      await expect(readDevelopmentGroupSources(tx, [{ ...bindings[0], organizationId: uid() }]))
+        .rejects.toThrow('REPORT_RESTRICTED')
+    })
     const read = (source: { organizationId: string; executionId: string }, principal = student, print = false) =>
       prisma.$transaction(tx => readSchoolDevelopmentReport(tx, principal, { ...source, format: print ? 'print' : 'screen' }))
     const g = await read(gifted)
