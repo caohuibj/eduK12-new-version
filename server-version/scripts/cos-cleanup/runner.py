@@ -75,11 +75,14 @@ def scan_cache_mount():
     return ['--mount', 'type=bind,src=' + str(cache) + ',dst=/scan-cache',
             '--env', 'EDUK12_COS_SCAN_CACHE=/scan-cache']
 
-def run(plan_only=False):
+def run(plan_only=False, repair=None):
     require(os.geteuid() == 0, 'ROOT_REQUIRED')
     c = json.loads(private(CONFIG))
     require(c.get('mode') in ['plan_only', 'execute'], 'CLEANUP_MODE_REFUSED')
-    if plan_only: c['mode'] = 'plan_only'
+    if repair and repair['apply']:
+        require(c['mode'] == 'plan_only', 'REPAIR_REQUIRES_PERSISTENT_PLAN_ONLY')
+    if plan_only or repair:
+        c['mode'] = 'plan_only'
     require(c.get('backupBucket') == 'eduk12-backups-1393949445' and c.get('sourceBucket') == 'ptool-videos-edu-1393949445' and c.get('region') == 'ap-beijing', 'BUCKET_BINDING_REFUSED')
     require(CODE.resolve().parent.parent == Path('/opt/eduk12-cos-cleanup/releases'), 'REVIEWED_CODE_REQUIRED')
     for directory in [STATE, Path('/var/lib/eduk12-backups'), Path('/var/lib/eduk12-attachments')]:
@@ -100,6 +103,8 @@ def run(plan_only=False):
         secret = env_values(private(KEY)).get('BACKUP_ENCRYPTION_KEY', '')
         require(len(secret) >= 32, 'BACKUP_KEY_REQUIRED')
         payload = {'config': c, 'credentials': credentials, 'secret': secret}
+        if repair:
+            payload['preparedRepair'] = repair
         if PROOF.exists(): private(PROOF)
         if c['mode'] == 'execute':
             for p in [Path('/opt/eduk12-backups/current/backup.py'), Path('/opt/eduk12-attachments/current/runner.py')]:
@@ -114,17 +119,22 @@ def run(plan_only=False):
             empty = STATE / 'empty-proof'; empty.mkdir(mode=0o700, exist_ok=True)
             require(not empty.is_symlink() and not list(empty.iterdir()), 'EMPTY_PROOF_DIRECTORY_REQUIRED')
             proof_mount = 'type=bind,src=' + str(empty) + ',dst=/proof,readonly'
+        restore_catalogs = bool(repair and repair['apply'])
+        readonly = c['mode'] == 'plan_only' and not restore_catalogs
         mounts = ['type=bind,src=' + str(CODE.resolve()) + ',dst=/ops,readonly',
                   'type=bind,src=' + str(CODE.resolve().parent / 'attachment-backup') + ',dst=/attachment-backup,readonly',
                   'type=bind,src=' + str(STATE) + ',dst=/state',
-                  'type=bind,src=/var/lib/eduk12-backups,dst=/host' + (',readonly' if c['mode'] == 'plan_only' else ''),
-                  'type=bind,src=/var/lib/eduk12-attachments/data,dst=/attachments' + (',readonly' if c['mode'] == 'plan_only' else ''), proof_mount]
+                  'type=bind,src=/var/lib/eduk12-backups,dst=/host' + (',readonly' if readonly else ''),
+                  'type=bind,src=/var/lib/eduk12-attachments/data,dst=/attachments' + (',readonly' if readonly else ''), proof_mount]
         # DAC_OVERRIDE is limited to the mounted catalogs owned by the UID 1000 writer.
         args = ['docker', 'run', '--rm', '-i', '--name', name, '--label', LABEL + '=' + ident,
                 '--user', '0:0', '--read-only', '--cap-drop', 'ALL', '--cap-add', 'DAC_OVERRIDE', '--security-opt', 'no-new-privileges',
-                '--cpus', '0.3', '--memory', '256m', '--pids-limit', '64', '--tmpfs', '/tmp:size=16m,noexec,nosuid']
+                '--cpus', '0.6', '--memory', '512m', '--pids-limit', '64', '--tmpfs', '/tmp:size=16m,noexec,nosuid']
+        if restore_catalogs:
+            args.extend(['--cap-add', 'CHOWN'])
         for m in mounts: args.extend(['--mount', m])
-        args.extend(scan_cache_mount())
+        if not repair:
+            args.extend(scan_cache_mount())
         args.extend(['--entrypoint', 'node', backend['Image'], '/ops/cli.mjs'])
         try:
             result = subprocess.run(args, input=json.dumps(payload).encode(), capture_output=True, timeout=2400)
@@ -144,13 +154,23 @@ def run(plan_only=False):
 def main():
     os.umask(0o077); signal.signal(signal.SIGTERM, interrupted); signal.signal(signal.SIGINT, interrupted)
     try:
-        require(sys.argv[1:] in [['run'], ['plan']], 'COMMAND_REFUSED')
-        result = run(plan_only=sys.argv[1] == 'plan')
-        record_status({'status': 'BLOCKED' if result.get('blocked') else 'SKIPPED' if result.get('skipped') else 'SUCCESS', **result})
+        args = sys.argv[1:]
+        if args == ['plan-repair-prepared']:
+            result = run(repair={'apply': False})
+        elif len(args) == 2 and args[0] == 'repair-prepared':
+            require(re.fullmatch(r'[a-f0-9]{64}', args[1]), 'REPAIR_JOURNAL_DIGEST_REQUIRED')
+            result = run(repair={'apply': True, 'journalSha': args[1]})
+        else:
+            require(args in [['run'], ['plan']], 'COMMAND_REFUSED')
+            result = run(plan_only=args[0] == 'plan')
+        if args != ['plan-repair-prepared']:
+            record_status({'status': 'BLOCKED' if result.get('blocked') else 'SKIPPED' if result.get('skipped') else 'SUCCESS', **result})
         print(json.dumps(result)); return 0
     except Exception as e:
         code = str(e) if re.fullmatch('[A-Z][A-Z0-9_]{2,80}', str(e)) else 'COS_CLEANUP_FAILED'
-        try: record_status({'status': 'FAILED', 'error': code})
+        try:
+            if sys.argv[1:] != ['plan-repair-prepared']:
+                record_status({'status': 'FAILED', 'error': code})
         except (OSError, ValueError, RuntimeError): pass
         print(json.dumps({'failed': True, 'error': code}), file=sys.stderr); return 1
 
