@@ -159,15 +159,19 @@ test('oversized detached output fails before the active journal or either catalo
   assert.deepEqual(await fs.readFile(paths.attachment),initial);
   assert.deepEqual(api.deleted,[]);
 });
-test('only the no-delete prepared repair accepts the signed historical host-point limit',async t=>{
+test('only the no-delete prepared repair accepts the complete signed historical policy',async t=>{
   const {repair,api,paths,j}=await preparedRepairFixture(t);
-  const larger={...c, maxHostPointDeleteBytes:4363124736};
-  j.configHash=hash({...larger,mode:'execute'});await repair.saveJournal(j);
-  assert.throws(()=>new Cleanup({...larger,mode:'plan_only'},api,secret,paths),/HOST_POINT_LIMIT_REFUSED/);
-  assert.throws(()=>new Cleanup({...larger,mode:'execute'},api,secret,paths,{preparedRepair:true}),/HOST_POINT_LIMIT_REFUSED/);
-  const task=new Cleanup({...larger,mode:'plan_only'},api,secret,paths,{preparedRepair:true});
+  const historical={...c,...{"schema":1,"mode":"plan_only","quarantineHours":48,"maxDeleteObjects":20,"maxDeleteBytes":536870912,"maxHostPointDeleteBytes":4363124736,"maxInventoryVersions":10000,"maxScanBytes":536870912,"retention":{"hourlyHours":24,"dailyDays":4,"weeklyWeeks":4,"monthlyMonths":3}}};
+  j.configHash=hash({...historical,mode:'execute'});await repair.saveJournal(j);
+  assert.throws(()=>new Cleanup(historical,api,secret,paths),/HOST_POINT_LIMIT_REFUSED/);
+  assert.throws(()=>new Cleanup({...historical,maxHostPointDeleteBytes:0},api,secret,paths),/RETENTION_TOO_SHORT/);
+  assert.throws(()=>new Cleanup({...historical,mode:'execute'},api,secret,paths,{preparedRepair:true}),/REPAIR_REQUIRES_PLAN_ONLY/);
+  assert.throws(()=>new Cleanup({...historical,maxInventoryVersions:20000},api,secret,paths,{preparedRepair:true}),/CLEANUP_LIMIT_REFUSED/);
+  const task=new Cleanup(historical,api,secret,paths,{preparedRepair:true});
   await assert.rejects(task.run(),/REPAIR_WORKER_CANNOT_RUN_CLEANUP/);
   assert.equal((await task.repairPrepared({apply:false})).action,'ELIGIBLE_TO_REPAIR');
+  const different=new Cleanup({...historical,quarantineHours:49},api,secret,paths,{preparedRepair:true});
+  await assert.rejects(different.repairPrepared({apply:false}),/JOURNAL_CONFIGURATION_CHANGED/);
   assert.deepEqual(api.deleted,[]);
 });
 test('prepared repair refuses any delete intent, changed catalog or changed remote inventory',async t=>{

@@ -4,12 +4,12 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { Cleanup } from './engine.mjs';
 import { CosApi } from './store.mjs';
-import { config, need } from './model.mjs';
+import { config, repairConfig, need } from './model.mjs';
 
 process.umask(0o077);
 let work;
 try {
-  const input=JSON.parse(fs.readFileSync(0,'utf8')),preparedRepair=Boolean(input.preparedRepair),c=config(input.config,{preparedRepair});
+  const input=JSON.parse(fs.readFileSync(0,'utf8')),preparedRepair=Boolean(input.preparedRepair),c=preparedRepair?repairConfig(input.config):config(input.config);
   need(typeof input.secret==='string'&&input.secret.length>=32,'BACKUP_KEY_REQUIRED');
   const require=createRequire(import.meta.url),COS=require('/app/node_modules/cos-nodejs-sdk-v5');
   const make=v=>new COS({SecretId:v.COS_SECRET_ID,SecretKey:v.COS_SECRET_KEY,...(v.COS_SECURITY_TOKEN?{SecurityToken:v.COS_SECURITY_TOKEN}:{}),Timeout:60000});

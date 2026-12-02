@@ -3,7 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { Readable } from 'node:stream';
 import { atomicJson as baseAtomicJson, seal, unseal, encryptStream, verifyEncrypted } from '../attachment-backup/core.mjs';
-import { config, need, hash, id, age, plan, detach, validRecord, withinDeletionBudget } from './model.mjs';
+import { config, repairConfig, need, hash, id, age, plan, detach, validRecord, withinDeletionBudget } from './model.mjs';
 import { scan, fingerprint, METADATA_CIPHER_LIMIT } from './store.mjs';
 
 async function atomicJson(file,value) {
@@ -66,7 +66,7 @@ async function restoreOriginalCatalog(file, original, beforeSha) {
 
 export class Cleanup {
   constructor(c,api,secret,paths,{clock=()=>Date.now(),scanner=scan,preparedRepair=false}={}) {
-    this.c=config(c,{preparedRepair});this.preparedRepair=preparedRepair;this.api=api;this.secret=secret;this.paths=paths;this.clock=clock;this.scanner=scanner;
+    this.c=preparedRepair?repairConfig(c):config(c);this.preparedRepair=preparedRepair;this.api=api;this.secret=secret;this.paths=paths;this.clock=clock;this.scanner=scanner;
     this.planFile=path.join(paths.state,'plan.json');this.journalFile=path.join(paths.state,'journal.json');
   }
   async read(file,optional=false) {

@@ -6,17 +6,27 @@ export const hash = value => crypto.createHash('sha256').update(typeof value ===
 export const id = r => JSON.stringify([r.key, r.versionId]);
 export const age = (at, now) => { const t = Date.parse(at); need(Number.isFinite(t) && t <= now, 'INVALID_OR_FUTURE_TIME'); return now - t; };
 const HOUR = 3600000;
-export function config(c, {preparedRepair = false} = {}) {
+function requireBucketBinding(c) {
   need(c?.schema === 1 && c.backupBucket === 'eduk12-backups-1393949445' && c.sourceBucket === 'ptool-videos-edu-1393949445' && c.region === 'ap-beijing', 'BUCKET_BINDING_REFUSED');
+}
+
+// This worker never plans or executes cleanup. Its original complete configuration
+// is still bound to the authenticated journal before restoring any local files.
+export function repairConfig(c) {
+  requireBucketBinding(c);
+  need(c.mode === 'plan_only', 'REPAIR_REQUIRES_PLAN_ONLY');
+  need(Number.isSafeInteger(c.maxInventoryVersions) && c.maxInventoryVersions >= 1
+    && c.maxInventoryVersions <= 10000, 'CLEANUP_LIMIT_REFUSED');
+  return c;
+}
+
+export function config(c) {
+  requireBucketBinding(c);
   need(['plan_only', 'execute'].includes(c.mode), 'CLEANUP_MODE_REFUSED');
   for (const [k, min, max] of [['quarantineHours',24,168],['maxDeleteObjects',1,100],['maxDeleteBytes',1,536870912],['maxInventoryVersions',1,10000],['maxScanBytes',1,536870912]])
     need(Number.isSafeInteger(c[k]) && c[k] >= min && c[k] <= max, 'CLEANUP_LIMIT_REFUSED');
-  const hostPointLimit = c.maxHostPointDeleteBytes ?? 0;
-  // The known production limit is accepted only to match an existing signed
-  // transaction during the no-delete repair path.
-  const repairPriorLimit = preparedRepair && c.mode === 'plan_only' && hostPointLimit === 4363124736;
-  need(Number.isSafeInteger(hostPointLimit) && hostPointLimit >= 0
-    && (hostPointLimit <= 2214592512 || repairPriorLimit), 'HOST_POINT_LIMIT_REFUSED');
+  need(Number.isSafeInteger(c.maxHostPointDeleteBytes ?? 0) && (c.maxHostPointDeleteBytes ?? 0) >= 0
+    && (c.maxHostPointDeleteBytes ?? 0) <= 2214592512, 'HOST_POINT_LIMIT_REFUSED');
   need(c.retention?.hourlyHours >= 48 && c.retention.dailyDays >= 30 && c.retention.weeklyWeeks >= 12 && c.retention.monthlyMonths >= 12, 'RETENTION_TOO_SHORT');
   return c;
 }
