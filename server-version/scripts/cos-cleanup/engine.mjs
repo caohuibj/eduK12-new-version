@@ -54,8 +54,9 @@ async function restoreOriginalCatalog(file, original, beforeSha) {
     need(await privateFileHash(temp) === beforeSha, 'REPAIR_ORIGINAL_CHANGED');
     const handle = await fsp.open(temp,'r+');
     try {
-      await handle.chown(base.uid,base.gid);
+      // Set mode before dropping ownership; the repair container intentionally lacks CAP_FOWNER.
       await handle.chmod(base.mode & 0o777);
+      await handle.chown(base.uid,base.gid);
       await handle.sync();
     } finally {await handle.close();}
     await fsp.rename(temp,file);
