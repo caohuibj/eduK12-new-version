@@ -1,0 +1,146 @@
+{
+  "values": {
+    "birth_year_month": {
+      "state": "present",
+      "value": "1998-08"
+    },
+    "teaches_k12": {
+      "state": "present",
+      "value": false
+    },
+    "teaching_stage": {
+      "state": "present",
+      "value": "初中"
+    },
+    "competence_1_1": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_1_2": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_1_3": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_1_4": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_1_5": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_1_6": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_1_7": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_1_8": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_1_9": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_2_1": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_2_2": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_2_3": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_2_4": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_2_5": {
+      "state": "present",
+      "value": 0
+    },
+    "competence_3_1": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_3_2": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_3_3": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_3_4": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_3_5": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_4_1": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_4_2": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_4_3": {
+      "state": "present",
+      "value": 0
+    },
+    "competence_5_1": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_5_2": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_5_3": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_5_4": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_6_1": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_6_2": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_6_3": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_6_4": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_6_5": {
+      "state": "present",
+      "value": 3
+    },
+    "competence_6_6": {
+      "state": "present",
+      "value": 3
+    }
+  },
+  "expectedRuleIds": [],
+  "expectedKind": "UNAVAILABLE"
+}

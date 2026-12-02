@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "applicability": {
+    "op": "eq",
+    "evidenceKey": "teaches_k12",
+    "value": true
+  },
+  "items": [
+    {
+      "ruleId": "try_shared_resource",
+      "when": {
+        "op": "eq",
+        "evidenceKey": "competence_2_5",
+        "value": 0
+      },
+      "kind": "independent_summary",
+      "text": "想先从共享资源试起，可以请一位同事推荐一个允许共享的素材，再一起确认署名和学生能否打开。",
+      "evidenceKeys": [
+        "competence_2_5"
+      ],
+      "supportRefs": [
+        "interpretation_scope"
+      ]
+    },
+    {
+      "ruleId": "try_feedback",
+      "when": {
+        "op": "eq",
+        "evidenceKey": "competence_4_3",
+        "value": 0
+      },
+      "kind": "independent_summary",
+      "text": "想试试数字反馈，可以在一次常规作业上选一个清楚的标准，只给一条学生能马上执行的建议。",
+      "evidenceKeys": [
+        "competence_4_3"
+      ],
+      "supportRefs": [
+        "interpretation_scope"
+      ]
+    }
+  ],
+  "derivations": []
+}

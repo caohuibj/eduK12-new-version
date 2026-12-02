@@ -1,0 +1,68 @@
+[
+  {
+    "evidenceKey": "birth_year_month",
+    "slotKey": "context",
+    "selector": "birth_year_month",
+    "valueType": "string",
+    "unit": "context",
+    "construct": "context.birth_year_month",
+    "role": "CONTEXT",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "grade_level",
+    "slotKey": "context",
+    "selector": "grade_level",
+    "valueType": "number",
+    "unit": "context",
+    "construct": "context.grade_level",
+    "role": "CONTEXT",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "self_control",
+    "slotKey": "control",
+    "selector": "self_control",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "bundle.self_control",
+    "role": "PRIMARY",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "resilience",
+    "slotKey": "resilience",
+    "selector": "resilience",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "bundle.resilience",
+    "role": "PRIMARY",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "general_fixed_mindset",
+    "slotKey": "mindset",
+    "selector": "general_fixed_mindset",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "bundle.general_fixed_mindset",
+    "role": "PRIMARY",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "raw_total",
+    "slotKey": "wellbeing",
+    "selector": "raw_total",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "bundle.raw_total",
+    "role": "PRIMARY",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  }
+]

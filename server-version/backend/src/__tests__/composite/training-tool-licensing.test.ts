@@ -98,6 +98,12 @@ describe('Training standard publication license adapter', () => {
     await authorizeTrainingStandardPublication(db(), publication)
     expect(mocks.authorize).toHaveBeenCalledWith(mocks.db, expect.objectContaining({ toolKeys: ['SCALE:who5'] }))
   })
+  it('supports the same sealed source in a DRAFT ASSESSMENT_BUNDLE', async () => {
+    await authorizeTrainingStandardPublication(db(), { ...publication, productKind: 'ASSESSMENT_BUNDLE' })
+    expect(mocks.authorize).toHaveBeenCalledWith(mocks.db, expect.objectContaining({
+      product: 'TRAINING', subjectId: ids.owner, publicationId: ids.composite, toolKeys: ['SCALE:who5'],
+    }))
+  })
   it('resolves expanded Training tools in one batched read of frozen measurement identities', async () => {
     mocks.expanded.mockReturnValue(true)
     const measurement = { releaseId: ids.measurement, contentHash: 'd'.repeat(64), measurementHash: 'e'.repeat(64) }
@@ -135,7 +141,7 @@ describe('Training standard publication license adapter', () => {
     ] }
     await authorizeTrainingStandardPublication(db(), task)
     await authorizeTrainingStandardPublication(db(), { ...publication, productKind: 'ORGANIZATION_RESOURCE' })
-    await authorizeTrainingStandardPublication(db(), { ...publication, productKind: 'ASSESSMENT_BUNDLE' })
+    await authorizeTrainingStandardPublication(db(), { ...publication, questionnaireType: 'FOLLOWUP' })
     await authorizeTrainingStandardPublication(db(), { ...publication, status: 'PUBLISHED' })
     await authorizeTrainingStandardPublication(db(), { ...publication, status: 'ARCHIVED' })
     expect(mocks.authorize).not.toHaveBeenCalled()

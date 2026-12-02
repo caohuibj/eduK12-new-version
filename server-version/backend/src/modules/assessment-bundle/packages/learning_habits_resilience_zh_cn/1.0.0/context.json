@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "contextDefinitionKey": "learning_habits_resilience_zh_cn_context",
+  "contextDefinitionVersion": "1.0.0",
+  "fields": [
+    {
+      "contextKey": "birth_year_month",
+      "label": "出生年月",
+      "valueType": "string",
+      "required": true
+    },
+    {
+      "contextKey": "grade_level",
+      "label": "你目前读几年级？",
+      "valueType": "number",
+      "required": true
+    }
+  ]
+}

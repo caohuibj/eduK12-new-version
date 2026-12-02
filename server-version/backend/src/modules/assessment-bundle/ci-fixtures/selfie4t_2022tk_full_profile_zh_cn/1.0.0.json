@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "randomSeed": "0123456789abcdef0123456789abcdef",
+  "context": {
+    "birth_year_month": "1998-08",
+    "teaches_k12": true,
+    "teaching_stage": "初中"
+  },
+  "slots": {
+    "professional_engagement": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "S4T_1_1",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_1_2",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_1_3",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_1_4",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_1_5",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_1_6",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_1_7",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_1_8",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_1_9",
+          "responseValue": "B1"
+        }
+      ]
+    },
+    "digital_resources": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "S4T_2_1",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_2_2",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_2_3",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_2_4",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_2_5",
+          "responseValue": "UNAWARE"
+        }
+      ]
+    },
+    "teaching_learning": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "S4T_3_1",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_3_2",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_3_3",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_3_4",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_3_5",
+          "responseValue": "B1"
+        }
+      ]
+    },
+    "assessment": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "S4T_4_1",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_4_2",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_4_3",
+          "responseValue": "UNAWARE"
+        }
+      ]
+    },
+    "empowering_learners": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "S4T_5_1",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_5_2",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_5_3",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_5_4",
+          "responseValue": "B1"
+        }
+      ]
+    },
+    "learners_digital_competence": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "S4T_6_1",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_6_2",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_6_3",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_6_4",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_6_5",
+          "responseValue": "B1"
+        },
+        {
+          "itemCode": "S4T_6_6",
+          "responseValue": "B1"
+        }
+      ]
+    }
+  },
+  "expectedKind": "COMPUTED",
+  "expectedRuleIds": [
+    "try_shared_resource",
+    "try_feedback"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "selfie4t_2022tk_full_profile_zh_cn",
+  "releases": [
+    {
+      "releaseKey": "1.0.0",
+      "contentHash": "e3137c528f1b8c1f9506c07e644046b9f975a470312d1abee02d3eaa89610ab6",
+      "state": "ONLINE",
+      "allowedEntries": [
+        "SCHOOL",
+        "TEACHER",
+        "SURVEY"
+      ],
+      "review": {
+        "contentHash": "e3137c528f1b8c1f9506c07e644046b9f975a470312d1abee02d3eaa89610ab6",
+        "claims": [
+          "independent_summary"
+        ],
+        "note": "逐项里程碑，无领域或总体总分。建议为平台原创，保留欧盟许可署名。"
+      }
+    }
+  ]
+}

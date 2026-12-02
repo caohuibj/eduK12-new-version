@@ -1,0 +1,30 @@
+{
+  "values": {
+    "grade_level": {
+      "state": "present",
+      "value": 6
+    },
+    "birth_year_month": {
+      "state": "present",
+      "value": "2012-08"
+    },
+    "self_control": {
+      "state": "present",
+      "value": 4
+    },
+    "raw_total": {
+      "state": "present",
+      "value": 8
+    },
+    "resilience": {
+      "state": "present",
+      "value": 4
+    },
+    "general_fixed_mindset": {
+      "state": "present",
+      "value": 3
+    }
+  },
+  "expectedRuleIds": [],
+  "expectedKind": "UNAVAILABLE"
+}

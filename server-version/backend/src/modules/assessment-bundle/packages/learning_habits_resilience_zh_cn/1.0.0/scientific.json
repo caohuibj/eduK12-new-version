@@ -1,0 +1,13 @@
+{
+  "maturity": "EXPERIMENTAL",
+  "scope": "与当前 WHO-5 中文题本适用范围相交的中学生使用。组合提示为未经验证的项目规则，涉及 WHO-5 的比较只表达量尺位置。",
+  "references": [
+    {
+      "id": "interpretation_scope",
+      "citation": "BSCS 中文版、CD-RISC2 中文版、一般固定心态项目自评和 WHO-5 中文版本。WHO-5 原作 © WHO 2024，CC BY-NC-SA 3.0 IGO。",
+      "allowedClaims": [
+        "cross_source_condition"
+      ]
+    }
+  ]
+}

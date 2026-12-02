@@ -1,0 +1,139 @@
+{
+  "key": "learning_motivation_math_support_report",
+  "version": "0.2.0",
+  "locale": "zh-CN",
+  "blocks": [
+    {
+      "blockId": "next_step",
+      "kind": "conclusions",
+      "title": "下一次可以试什么",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [
+        "time_pressure",
+        "small_start",
+        "steady_pace"
+      ],
+      "rowKeys": [
+        "academic_self_efficacy_position",
+        "cost_position"
+      ]
+    },
+    {
+      "blockId": "details",
+      "kind": "evidence",
+      "title": "四条线索分别怎么看",
+      "audience": [
+        "student"
+      ],
+      "ruleIds": [],
+      "rowKeys": [
+        "academic_self_concept",
+        "academic_self_efficacy",
+        "value",
+        "cost"
+      ]
+    }
+  ],
+  "states": {
+    "missing": "部分作答缺少结果，仍可查看其他可用的反馈。",
+    "limited": "请把结果当作本次作答的参考。",
+    "unavailable": "这次暂时无法给出相应提示。"
+  },
+  "narrativeContent": "BUNDLE_OWNED_SELF",
+  "notices": [
+    "仅用于 7–12 年级学生本人回顾数学学习。",
+    "组合提示来自项目的量尺分段，不用于排名、分班或预测成绩。学习价值和时间代价分别阅读。"
+  ],
+  "rows": [
+    {
+      "rowKey": "academic_self_concept",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "academic_self_concept"
+      },
+      "label": "我对数学的总体信心",
+      "unit": "score",
+      "order": 0,
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "itemCount": 4
+    },
+    {
+      "rowKey": "academic_self_efficacy",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "academic_self_efficacy"
+      },
+      "label": "我有把握解开具体题目",
+      "unit": "score",
+      "order": 1,
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "itemCount": 5
+    },
+    {
+      "rowKey": "value",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "value"
+      },
+      "label": "我觉得数学有用",
+      "unit": "score",
+      "order": 2,
+      "range": {
+        "min": 1,
+        "max": 6
+      },
+      "itemCount": 3
+    },
+    {
+      "rowKey": "cost",
+      "valueRef": {
+        "kind": "evidence",
+        "key": "cost"
+      },
+      "label": "学数学需要多少时间和取舍",
+      "unit": "score",
+      "order": 3,
+      "range": {
+        "min": 1,
+        "max": 6
+      },
+      "itemCount": 4
+    },
+    {
+      "rowKey": "academic_self_efficacy_position",
+      "valueRef": {
+        "kind": "derived",
+        "key": "academic_self_efficacy_position"
+      },
+      "label": "我有把握解开具体题目 · 在本量表上的位置",
+      "unit": "position",
+      "order": 4,
+      "range": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    {
+      "rowKey": "cost_position",
+      "valueRef": {
+        "kind": "derived",
+        "key": "cost_position"
+      },
+      "label": "学数学需要多少时间和取舍 · 在本量表上的位置",
+      "unit": "position",
+      "order": 5,
+      "range": {
+        "min": 0,
+        "max": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "version": "0.2.0",
+  "applicability": {
+    "op": "all",
+    "conditions": [
+      {
+        "op": "gte",
+        "evidenceKey": "grade_level",
+        "value": 7
+      },
+      {
+        "op": "lte",
+        "evidenceKey": "grade_level",
+        "value": 12
+      }
+    ]
+  },
+  "items": [
+    {
+      "ruleId": "time_pressure",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "gte",
+            "evidenceKey": "academic_self_efficacy",
+            "value": 3.5
+          },
+          {
+            "op": "gte",
+            "evidenceKey": "value",
+            "value": 4.75
+          },
+          {
+            "op": "gte",
+            "evidenceKey": "cost",
+            "value": 4.75
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "你有把握，也看重数学，眼下感觉时间和取舍的负担偏重。下一次只给一道典型题留出十分钟，记下最值得保留的一步。",
+      "evidenceKeys": [
+        "academic_self_efficacy",
+        "value",
+        "cost"
+      ],
+      "supportRefs": [
+        "interpretation_scope"
+      ]
+    },
+    {
+      "ruleId": "small_start",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "lte",
+            "evidenceKey": "academic_self_efficacy",
+            "value": 2.5
+          },
+          {
+            "op": "lte",
+            "evidenceKey": "academic_self_concept",
+            "value": 2.5
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "有些题让你不知道从哪里下手。挑一道有例题的题，只练写出第一步，做完再决定下一步。",
+      "evidenceKeys": [
+        "academic_self_efficacy",
+        "academic_self_concept"
+      ],
+      "supportRefs": [
+        "interpretation_scope"
+      ]
+    },
+    {
+      "ruleId": "steady_pace",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "gte",
+            "evidenceKey": "academic_self_efficacy",
+            "value": 3.5
+          },
+          {
+            "op": "gte",
+            "evidenceKey": "value",
+            "value": 4.75
+          },
+          {
+            "op": "lte",
+            "evidenceKey": "cost",
+            "value": 2.25
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "你目前对解题较有把握，时间安排也比较适应。试着把最近奏效的一种做法写下来，留给下一次复习。",
+      "evidenceKeys": [
+        "academic_self_efficacy",
+        "value",
+        "cost"
+      ],
+      "supportRefs": [
+        "interpretation_scope"
+      ]
+    }
+  ],
+  "derivations": [
+    {
+      "key": "academic_self_efficacy_position",
+      "op": "RANGE_POSITION",
+      "input": "academic_self_efficacy",
+      "min": 1,
+      "max": 5,
+      "orientation": "DIRECT"
+    },
+    {
+      "key": "cost_position",
+      "op": "RANGE_POSITION",
+      "input": "cost",
+      "min": 1,
+      "max": 6,
+      "orientation": "DIRECT"
+    }
+  ],
+  "theme": {
+    "axisKeys": [
+      "academic_self_efficacy_position",
+      "cost_position"
+    ],
+    "ruleIds": [
+      "time_pressure",
+      "small_start",
+      "steady_pace"
+    ]
+  }
+}

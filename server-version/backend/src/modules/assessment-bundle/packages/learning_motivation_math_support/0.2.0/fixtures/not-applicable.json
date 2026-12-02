@@ -1,0 +1,26 @@
+{
+  "values": {
+    "grade_level": {
+      "state": "present",
+      "value": 6
+    },
+    "academic_self_concept": {
+      "state": "present",
+      "value": 4
+    },
+    "academic_self_efficacy": {
+      "state": "present",
+      "value": 4
+    },
+    "value": {
+      "state": "present",
+      "value": 5
+    },
+    "cost": {
+      "state": "present",
+      "value": 5
+    }
+  },
+  "expectedRuleIds": [],
+  "expectedKind": "UNAVAILABLE"
+}

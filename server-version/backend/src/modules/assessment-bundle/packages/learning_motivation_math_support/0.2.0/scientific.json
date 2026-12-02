@@ -1,0 +1,13 @@
+{
+  "maturity": "EXPERIMENTAL",
+  "scope": "7–12 年级数学学习本人自评。三个量表版本均通过独立来源审校；组合规则是理论叙事，无本地组合分类验证。",
+  "references": [
+    {
+      "id": "interpretation_scope",
+      "citation": "平台学习动机量表第一波中文版本。数学自我概念、自我效能和价值代价均为 C1.1.0。组合阈值为项目理论位置。",
+      "allowedClaims": [
+        "cross_source_condition"
+      ]
+    }
+  ]
+}

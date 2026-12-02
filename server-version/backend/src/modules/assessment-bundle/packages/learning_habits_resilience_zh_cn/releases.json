@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "learning_habits_resilience_zh_cn",
+  "releases": [
+    {
+      "releaseKey": "1.0.0",
+      "contentHash": "e2cf8ad7d64d7cef41a1f93201b1e01cc7cbc9ecc3924f481f189164cbfd31ea",
+      "state": "ONLINE",
+      "allowedEntries": [
+        "TRAINING",
+        "SCHOOL",
+        "SURVEY"
+      ],
+      "review": {
+        "contentHash": "e2cf8ad7d64d7cef41a1f93201b1e01cc7cbc9ecc3924f481f189164cbfd31ea",
+        "claims": [
+          "cross_source_condition"
+        ],
+        "note": "组合限定学生自评及非商业用途。保持来源署名和原计分，不提供临床分类。"
+      }
+    }
+  ]
+}

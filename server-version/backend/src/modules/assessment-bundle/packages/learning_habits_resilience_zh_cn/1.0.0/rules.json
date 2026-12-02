@@ -1,0 +1,102 @@
+{
+  "version": "1.0.0",
+  "applicability": {
+    "op": "all",
+    "conditions": [
+      {
+        "op": "gte",
+        "evidenceKey": "grade_level",
+        "value": 7
+      },
+      {
+        "op": "lte",
+        "evidenceKey": "grade_level",
+        "value": 12
+      }
+    ]
+  },
+  "items": [
+    {
+      "ruleId": "make_room",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "gte",
+            "evidenceKey": "self_control",
+            "value": 3.5
+          },
+          {
+            "op": "lte",
+            "evidenceKey": "raw_total",
+            "value": 10
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "你平时能坚持计划，过去两周的精神和休息感受却偏低。可以先把今晚的一项任务缩短，留一小段休息；困扰持续时，可以和信任的大人谈谈。",
+      "evidenceKeys": [
+        "self_control",
+        "raw_total"
+      ],
+      "supportRefs": [
+        "interpretation_scope"
+      ]
+    },
+    {
+      "ruleId": "restart_gently",
+      "when": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "lte",
+            "evidenceKey": "self_control",
+            "value": 2.5
+          },
+          {
+            "op": "gte",
+            "evidenceKey": "resilience",
+            "value": 6
+          }
+        ]
+      },
+      "kind": "cross_source_condition",
+      "text": "遇到变化时，你往往还能重新调整。遇上难坚持的计划，可以从一个两分钟能完成的动作重新开始。",
+      "evidenceKeys": [
+        "self_control",
+        "resilience"
+      ],
+      "supportRefs": [
+        "interpretation_scope"
+      ]
+    }
+  ],
+  "derivations": [
+    {
+      "key": "self_control_position",
+      "op": "RANGE_POSITION",
+      "input": "self_control",
+      "min": 1,
+      "max": 5,
+      "orientation": "DIRECT"
+    },
+    {
+      "key": "raw_total_position",
+      "op": "RANGE_POSITION",
+      "input": "raw_total",
+      "min": 0,
+      "max": 25,
+      "orientation": "DIRECT"
+    }
+  ],
+  "theme": {
+    "axisKeys": [
+      "self_control_position",
+      "raw_total_position"
+    ],
+    "ruleIds": [
+      "make_room",
+      "restart_gently"
+    ]
+  }
+}

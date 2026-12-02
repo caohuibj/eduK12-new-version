@@ -1,0 +1,57 @@
+[
+  {
+    "evidenceKey": "grade_level",
+    "slotKey": "context",
+    "selector": "grade_level",
+    "valueType": "number",
+    "unit": "context",
+    "construct": "context.grade_level",
+    "role": "CONTEXT",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "academic_self_concept",
+    "slotKey": "confidence",
+    "selector": "academic_self_concept",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "bundle.academic_self_concept",
+    "role": "PRIMARY",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "academic_self_efficacy",
+    "slotKey": "efficacy",
+    "selector": "academic_self_efficacy",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "bundle.academic_self_efficacy",
+    "role": "PRIMARY",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "value",
+    "slotKey": "value_cost",
+    "selector": "value",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "bundle.value",
+    "role": "PRIMARY",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  },
+  {
+    "evidenceKey": "cost",
+    "slotKey": "value_cost",
+    "selector": "cost",
+    "valueType": "number",
+    "unit": "points",
+    "construct": "bundle.cost",
+    "role": "PRIMARY",
+    "direction": "neutral",
+    "qualityPolicy": "interpretable_only"
+  }
+]

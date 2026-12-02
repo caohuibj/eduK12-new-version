@@ -19,6 +19,8 @@ const expectedPackageIdentities = [
   ...additions,
   'example_descriptive_v1@1.0.0',
   'learning_motivation_math_support@0.1.1', 'learning_motivation_math_support@0.1.2',
+  'learning_motivation_math_support@0.2.0', 'learning_habits_resilience_zh_cn@1.0.0',
+  'selfie4t_2022tk_full_profile_zh_cn@1.0.0',
   'teacher_jdr_workplace_zh_cn@0.1.0',
   'adult_bedtime_sleep_zh_cn@0.1.0',
   'adult_interests_exploration_zh_cn@0.1.0', 'adult_interests_exploration_zh_cn@0.2.0',

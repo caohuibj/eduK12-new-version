@@ -44,10 +44,11 @@ export async function checkOnlineGitScaleRelease(
   key: string,
   version: string,
   entries?: readonly StandardCombinationEntryProduct[],
+  combinationHash?: string,
 ): Promise<{ online: boolean; missingEntries: StandardCombinationEntryProduct[] }> {
   assertAssessmentOperationallyActive({ family: 'SCALE', key, version })
   const source = getScaleInstrumentSource(key, version)
-  if (!source?.executable) {
+  if (!source?.executable || source.executable.releaseStatus === 'RETIRED') {
     return { online: false, missingEntries: [...(entries ?? [])] }
   }
   const contentHash = canonicalHash(scaleSourceAxisPayloads(source).content)
@@ -56,6 +57,7 @@ export async function checkOnlineGitScaleRelease(
     FROM survey_standard_releases WHERE tool_key = ${key} AND state = 'ONLINE'
       AND snapshot->>'instrumentVersion' = ${version}
       AND snapshot #>> '{parts,CONTENT,hash}' = ${contentHash}
+      AND (${combinationHash ?? null}::text IS NULL OR combination_hash = ${combinationHash ?? null})
     ORDER BY id FOR SHARE
   `
   let online = false
@@ -84,7 +86,7 @@ export async function assertGitBundleDependencies(tx: Prisma.TransactionClient, 
   for (const slot of slots) {
     const { instrumentKey: key, instrumentVersion: version } = slot
     if (slot.unitType === 'SCALE') {
-      const checked = await checkOnlineGitScaleRelease(tx, key, version, entries)
+      const checked = await checkOnlineGitScaleRelease(tx, key, version, entries, slot.standardCombinationHash)
       if (!checked.online) throw new Error('BUNDLE_GIT_SCALE_NOT_ONLINE:' + slot.slotKey)
       if (checked.missingEntries.length) throw new Error('BUNDLE_GIT_SCALE_ENTRY_NOT_APPROVED:' + slot.slotKey + ':' + checked.missingEntries.join(','))
     }

@@ -1,0 +1,272 @@
+{
+  "definition": {
+    "schemaVersion": 1,
+    "bundleKey": "selfie4t_2022tk_full_profile_zh_cn",
+    "bundleVersion": "1.0.0",
+    "status": "DRAFT",
+    "category": "scale_self",
+    "name": "教师数字教学实践全景",
+    "description": "在六个领域逐项回顾自己的数字教学做法，选一两件下学期可以尝试的事。",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "initiationModes": [
+      "TEACHER_ASSIGNMENT"
+    ],
+    "population": {
+      "subjectPopulation": "adult",
+      "subjectMinAgeYears": 18
+    },
+    "slots": [
+      {
+        "slotKey": "context",
+        "unitType": "FORM",
+        "position": 0,
+        "required": true,
+        "instrumentKey": "selfie4t_2022tk_full_profile_zh_cn_context",
+        "instrumentVersion": "1.0.0",
+        "respondentType": "SELF"
+      },
+      {
+        "slotKey": "professional_engagement",
+        "unitType": "SCALE",
+        "position": 1,
+        "required": true,
+        "instrumentKey": "selfie4t_2022tk_professional_engagement_zh_cn_teacher_self",
+        "instrumentVersion": "1.0.0",
+        "respondentType": "SELF",
+        "standardCombinationHash": "80c495900f3dc98a15f2da277c4d499adea5ac6d3523ef43ca743924c34d05b2",
+        "valueSelectors": [
+          "competence_1_1",
+          "competence_1_2",
+          "competence_1_3",
+          "competence_1_4",
+          "competence_1_5",
+          "competence_1_6",
+          "competence_1_7",
+          "competence_1_8",
+          "competence_1_9"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_ADULT_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "teaches_k12",
+              "allowedValues": [
+                true
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
+      },
+      {
+        "slotKey": "digital_resources",
+        "unitType": "SCALE",
+        "position": 2,
+        "required": true,
+        "instrumentKey": "selfie4t_2022tk_digital_resources_zh_cn_teacher_self",
+        "instrumentVersion": "1.0.0",
+        "respondentType": "SELF",
+        "standardCombinationHash": "421d5228bd91fc85ba027b1b6ff35c8e3330e755e1af51f60183413bdfa41a4d",
+        "valueSelectors": [
+          "competence_2_1",
+          "competence_2_2",
+          "competence_2_3",
+          "competence_2_4",
+          "competence_2_5"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_ADULT_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "teaches_k12",
+              "allowedValues": [
+                true
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
+      },
+      {
+        "slotKey": "teaching_learning",
+        "unitType": "SCALE",
+        "position": 3,
+        "required": true,
+        "instrumentKey": "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self",
+        "instrumentVersion": "1.0.0",
+        "respondentType": "SELF",
+        "standardCombinationHash": "5c4ce40e8883d5eb704789946192c7d0b67fd6625773f42ee4a31da6787a9d23",
+        "valueSelectors": [
+          "competence_3_1",
+          "competence_3_2",
+          "competence_3_3",
+          "competence_3_4",
+          "competence_3_5"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_ADULT_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "teaches_k12",
+              "allowedValues": [
+                true
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
+      },
+      {
+        "slotKey": "assessment",
+        "unitType": "SCALE",
+        "position": 4,
+        "required": true,
+        "instrumentKey": "selfie4t_2022tk_assessment_zh_cn_teacher_self",
+        "instrumentVersion": "1.0.0",
+        "respondentType": "SELF",
+        "standardCombinationHash": "d099908b3d514835243e3755614fcc3a49413b4c09055f5a6362f002b049c32c",
+        "valueSelectors": [
+          "competence_4_1",
+          "competence_4_2",
+          "competence_4_3"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_ADULT_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "teaches_k12",
+              "allowedValues": [
+                true
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
+      },
+      {
+        "slotKey": "empowering_learners",
+        "unitType": "SCALE",
+        "position": 5,
+        "required": true,
+        "instrumentKey": "selfie4t_2022tk_empowering_learners_zh_cn_teacher_self",
+        "instrumentVersion": "1.0.0",
+        "respondentType": "SELF",
+        "standardCombinationHash": "9e58e1cb1653c979997c4666b87aeaeb6e03271da494ab905c2bbc9e41e6e1b9",
+        "valueSelectors": [
+          "competence_5_1",
+          "competence_5_2",
+          "competence_5_3",
+          "competence_5_4"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_ADULT_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "teaches_k12",
+              "allowedValues": [
+                true
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
+      },
+      {
+        "slotKey": "learners_digital_competence",
+        "unitType": "SCALE",
+        "position": 6,
+        "required": true,
+        "instrumentKey": "selfie4t_2022tk_learners_digital_competence_zh_cn_teacher_self",
+        "instrumentVersion": "1.0.0",
+        "respondentType": "SELF",
+        "standardCombinationHash": "4637b7d3d7fef735db5b21fc4b2019e46dbe09d9714e1dd3b1b5e6ec75a18b72",
+        "valueSelectors": [
+          "competence_6_1",
+          "competence_6_2",
+          "competence_6_3",
+          "competence_6_4",
+          "competence_6_5",
+          "competence_6_6"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_ADULT_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "teaches_k12",
+              "allowedValues": [
+                true
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
+      }
+    ],
+    "engine": {
+      "key": "declarative-evidence-v1",
+      "version": "1.2.0"
+    },
+    "contextDefinitionKey": "selfie4t_2022tk_full_profile_zh_cn_context",
+    "contextDefinitionVersion": "1.0.0",
+    "reportDefinitionKey": "selfie4t_2022tk_full_profile_zh_cn_report",
+    "reportDefinitionVersion": "1.0.0",
+    "publicationRequirements": {
+      "scientificGate": true,
+      "rightsGate": true,
+      "languageGate": true,
+      "reportGate": true,
+      "safetyGate": false,
+      "nonCommercialOnly": true
+    },
+    "rightsRequirements": {
+      "required": true,
+      "instrumentKeys": [
+        "selfie4t_2022tk_professional_engagement_zh_cn_teacher_self",
+        "selfie4t_2022tk_digital_resources_zh_cn_teacher_self",
+        "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self",
+        "selfie4t_2022tk_assessment_zh_cn_teacher_self",
+        "selfie4t_2022tk_empowering_learners_zh_cn_teacher_self",
+        "selfie4t_2022tk_learners_digital_competence_zh_cn_teacher_self"
+      ]
+    },
+    "safetyCapability": {
+      "safetyCapable": false,
+      "productionTriggerEnabled": false
+    },
+    "limitations": [
+      "仅限成年中小学教师非商业本人自评。里程碑是每一项的自述进度，无领域均分及总体分数。",
+      "逐项里程碑依次为 0 未听说、1 A1、2 A2、3 B1、4 B2、5 C1、6 C2。",
+      "© European Union 2022–2023。本材料基于欧盟拥有版权的 SELFIEforTEACHERS 原文按知识共享署名 4.0（CC BY 4.0）许可改编。含简体中文翻译、六领域独立施测及自编中文建议；不含欧盟标识、徽章及软件，欧盟未对本中文适配版背书。"
+    ]
+  },
+  "files": {
+    "evidence": "evidence-map.json",
+    "rules": "rules.json",
+    "report": "report.json",
+    "scientific": "scientific.json",
+    "publication": "publication.json",
+    "context": "context.json"
+  },
+  "cognitiveDependencies": [],
+  "packageSchemaVersion": 3
+}

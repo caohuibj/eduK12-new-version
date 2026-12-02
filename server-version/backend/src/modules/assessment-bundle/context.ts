@@ -28,6 +28,7 @@ export type BundleContextValueTypeV1 = 'string' | 'number' | 'boolean' | 'enum'
 
 export interface BundleContextFieldDefinitionV1 {
   contextKey: string
+  label?: string
   required: boolean
   valueType: BundleContextValueTypeV1
   /** Required when valueType === 'enum'. */
@@ -67,6 +68,7 @@ const CONTEXT_KEY = /^[a-z][a-z0-9_]*$/
 
 const fieldSchema = z.object({
   contextKey: z.string().regex(CONTEXT_KEY),
+  label: z.string().trim().min(1).max(160).optional(),
   required: z.boolean(),
   valueType: z.enum(['string', 'number', 'boolean', 'enum']),
   enumValues: z.array(z.string().min(1)).optional(),

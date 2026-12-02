@@ -13591,6 +13591,703 @@
     }
   },
   {
+    "schemaVersion": 3,
+    "manifest": {
+      "definition": {
+        "schemaVersion": 1,
+        "bundleKey": "learning_habits_resilience_zh_cn",
+        "bundleVersion": "1.0.0",
+        "status": "DRAFT",
+        "category": "scale_self",
+        "name": "学习习惯与恢复状态",
+        "description": "看看平常怎样坚持和调整，也想一想最近两周的休息与精神状态。",
+        "respondentTypes": [
+          "SELF"
+        ],
+        "initiationModes": [
+          "TEACHER_ASSIGNMENT",
+          "STUDENT_COURSE"
+        ],
+        "population": {
+          "subjectPopulation": "youth",
+          "subjectMinAgeYears": 12,
+          "subjectMaxAgeYears": 18
+        },
+        "slots": [
+          {
+            "slotKey": "context",
+            "unitType": "FORM",
+            "position": 0,
+            "required": true,
+            "instrumentKey": "learning_habits_resilience_zh_cn_context",
+            "instrumentVersion": "1.0.0",
+            "respondentType": "SELF"
+          },
+          {
+            "slotKey": "control",
+            "unitType": "SCALE",
+            "position": 1,
+            "required": true,
+            "instrumentKey": "bscs_zh_cn",
+            "instrumentVersion": "1.1.0",
+            "respondentType": "SELF",
+            "standardCombinationHash": "4dcc7aaf56c6abbf893a63e3c2b1eee1bfe8e824f14ec8bc7b1fe5642e64dafc",
+            "valueSelectors": [
+              "self_control"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
+          },
+          {
+            "slotKey": "resilience",
+            "unitType": "SCALE",
+            "position": 2,
+            "required": true,
+            "instrumentKey": "cdrisc2_zh_cn",
+            "instrumentVersion": "1.0.1",
+            "respondentType": "SELF",
+            "standardCombinationHash": "4659fc12a3c871431a950caf712613a666615ee3f9a8c6ce1df182e3edfc64fc",
+            "valueSelectors": [
+              "resilience"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
+          },
+          {
+            "slotKey": "mindset",
+            "unitType": "SCALE",
+            "position": 3,
+            "required": true,
+            "instrumentKey": "general_fixed_mindset_zh_cn",
+            "instrumentVersion": "1.1.0",
+            "respondentType": "SELF",
+            "standardCombinationHash": "e670942795e05d54b3fff7e2d768dfea956223120f42a1b8ad9847947fab368e",
+            "valueSelectors": [
+              "general_fixed_mindset"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
+          },
+          {
+            "slotKey": "wellbeing",
+            "unitType": "SCALE",
+            "position": 4,
+            "required": true,
+            "instrumentKey": "who5",
+            "instrumentVersion": "1.1.0",
+            "respondentType": "SELF",
+            "standardCombinationHash": "f4c5a2875822465d2d40ea760e82b90b854220d0627f4dea9c2b869d77bcc0e3",
+            "valueSelectors": [
+              "raw_total"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
+          }
+        ],
+        "engine": {
+          "key": "declarative-evidence-v1",
+          "version": "1.2.0"
+        },
+        "contextDefinitionKey": "learning_habits_resilience_zh_cn_context",
+        "contextDefinitionVersion": "1.0.0",
+        "reportDefinitionKey": "learning_habits_resilience_zh_cn_report",
+        "reportDefinitionVersion": "1.0.0",
+        "publicationRequirements": {
+          "scientificGate": true,
+          "rightsGate": true,
+          "languageGate": true,
+          "reportGate": true,
+          "safetyGate": false,
+          "nonCommercialOnly": true
+        },
+        "rightsRequirements": {
+          "required": true,
+          "instrumentKeys": [
+            "bscs_zh_cn",
+            "cdrisc2_zh_cn",
+            "general_fixed_mindset_zh_cn",
+            "who5"
+          ]
+        },
+        "safetyCapability": {
+          "safetyCapable": false,
+          "productionTriggerEnabled": false
+        },
+        "limitations": [
+          "仅限 12–18 岁且 7–12 年级学生本人非商业作答。",
+          "每项工具的时间范围不同。组合提示仅用于本人反思，不用于心理诊断，也不保证某项做法有效。",
+          "WHO-5 原作 © WHO 2024，CC BY-NC-SA 3.0 IGO。中文版使用 WHO 收录的 Chinese PR 译本。组合报告的提示为平台原创。"
+        ]
+      },
+      "files": {
+        "evidence": "evidence-map.json",
+        "rules": "rules.json",
+        "report": "report.json",
+        "scientific": "scientific.json",
+        "publication": "publication.json",
+        "context": "context.json"
+      },
+      "cognitiveDependencies": [],
+      "packageSchemaVersion": 3
+    },
+    "evidence": [
+      {
+        "evidenceKey": "birth_year_month",
+        "slotKey": "context",
+        "selector": "birth_year_month",
+        "valueType": "string",
+        "unit": "context",
+        "construct": "context.birth_year_month",
+        "role": "CONTEXT",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "grade_level",
+        "slotKey": "context",
+        "selector": "grade_level",
+        "valueType": "number",
+        "unit": "context",
+        "construct": "context.grade_level",
+        "role": "CONTEXT",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "self_control",
+        "slotKey": "control",
+        "selector": "self_control",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.self_control",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "resilience",
+        "slotKey": "resilience",
+        "selector": "resilience",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.resilience",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "general_fixed_mindset",
+        "slotKey": "mindset",
+        "selector": "general_fixed_mindset",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.general_fixed_mindset",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "raw_total",
+        "slotKey": "wellbeing",
+        "selector": "raw_total",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.raw_total",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      }
+    ],
+    "rules": {
+      "version": "1.0.0",
+      "applicability": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "gte",
+            "evidenceKey": "grade_level",
+            "value": 7
+          },
+          {
+            "op": "lte",
+            "evidenceKey": "grade_level",
+            "value": 12
+          }
+        ]
+      },
+      "items": [
+        {
+          "ruleId": "make_room",
+          "when": {
+            "op": "all",
+            "conditions": [
+              {
+                "op": "gte",
+                "evidenceKey": "self_control",
+                "value": 3.5
+              },
+              {
+                "op": "lte",
+                "evidenceKey": "raw_total",
+                "value": 10
+              }
+            ]
+          },
+          "kind": "cross_source_condition",
+          "text": "你平时能坚持计划，过去两周的精神和休息感受却偏低。可以先把今晚的一项任务缩短，留一小段休息；困扰持续时，可以和信任的大人谈谈。",
+          "evidenceKeys": [
+            "self_control",
+            "raw_total"
+          ],
+          "supportRefs": [
+            "interpretation_scope"
+          ]
+        },
+        {
+          "ruleId": "restart_gently",
+          "when": {
+            "op": "all",
+            "conditions": [
+              {
+                "op": "lte",
+                "evidenceKey": "self_control",
+                "value": 2.5
+              },
+              {
+                "op": "gte",
+                "evidenceKey": "resilience",
+                "value": 6
+              }
+            ]
+          },
+          "kind": "cross_source_condition",
+          "text": "遇到变化时，你往往还能重新调整。遇上难坚持的计划，可以从一个两分钟能完成的动作重新开始。",
+          "evidenceKeys": [
+            "self_control",
+            "resilience"
+          ],
+          "supportRefs": [
+            "interpretation_scope"
+          ]
+        }
+      ],
+      "derivations": [
+        {
+          "key": "self_control_position",
+          "op": "RANGE_POSITION",
+          "input": "self_control",
+          "min": 1,
+          "max": 5,
+          "orientation": "DIRECT"
+        },
+        {
+          "key": "raw_total_position",
+          "op": "RANGE_POSITION",
+          "input": "raw_total",
+          "min": 0,
+          "max": 25,
+          "orientation": "DIRECT"
+        }
+      ],
+      "theme": {
+        "axisKeys": [
+          "self_control_position",
+          "raw_total_position"
+        ],
+        "ruleIds": [
+          "make_room",
+          "restart_gently"
+        ]
+      }
+    },
+    "report": {
+      "key": "learning_habits_resilience_zh_cn_report",
+      "version": "1.0.0",
+      "locale": "zh-CN",
+      "blocks": [
+        {
+          "blockId": "next_step",
+          "kind": "conclusions",
+          "title": "给这周留一个小调整",
+          "audience": [
+            "student"
+          ],
+          "ruleIds": [
+            "make_room",
+            "restart_gently"
+          ],
+          "rowKeys": [
+            "self_control_position",
+            "raw_total_position"
+          ]
+        },
+        {
+          "blockId": "details",
+          "kind": "evidence",
+          "title": "分开看看四项回答",
+          "audience": [
+            "student"
+          ],
+          "ruleIds": [],
+          "rowKeys": [
+            "self_control",
+            "resilience",
+            "general_fixed_mindset",
+            "raw_total"
+          ]
+        }
+      ],
+      "states": {
+        "missing": "部分作答缺少结果，仍可查看其他可用的反馈。",
+        "limited": "请把结果当作本次作答的参考。",
+        "unavailable": "这次暂时无法给出相应提示。"
+      },
+      "narrativeContent": "BUNDLE_OWNED_SELF",
+      "notices": [
+        "仅限 12–18 岁且 7–12 年级学生本人非商业作答。",
+        "每项工具的时间范围不同。组合提示仅用于本人反思，不用于心理诊断，也不保证某项做法有效。",
+        "WHO-5 原作 © WHO 2024，CC BY-NC-SA 3.0 IGO。中文版使用 WHO 收录的 Chinese PR 译本。组合报告的提示为平台原创。"
+      ],
+      "rows": [
+        {
+          "rowKey": "self_control",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "self_control"
+          },
+          "label": "保持计划的习惯",
+          "unit": "score",
+          "order": 0,
+          "range": {
+            "min": 1,
+            "max": 5
+          },
+          "itemCount": 13
+        },
+        {
+          "rowKey": "resilience",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "resilience"
+          },
+          "label": "遇到变化时重新调整",
+          "unit": "score",
+          "order": 1,
+          "range": {
+            "min": 0,
+            "max": 8
+          },
+          "itemCount": 2
+        },
+        {
+          "rowKey": "general_fixed_mindset",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "general_fixed_mindset"
+          },
+          "label": "怎么看待能力的变化",
+          "unit": "score",
+          "order": 2,
+          "range": {
+            "min": 1,
+            "max": 6
+          },
+          "itemCount": 3
+        },
+        {
+          "rowKey": "raw_total",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "raw_total"
+          },
+          "label": "过去两周的身心状态",
+          "unit": "score",
+          "order": 3,
+          "range": {
+            "min": 0,
+            "max": 25
+          },
+          "itemCount": 5
+        },
+        {
+          "rowKey": "self_control_position",
+          "valueRef": {
+            "kind": "derived",
+            "key": "self_control_position"
+          },
+          "label": "保持计划的习惯 · 在本量表上的位置",
+          "unit": "position",
+          "order": 4,
+          "range": {
+            "min": 0,
+            "max": 1
+          }
+        },
+        {
+          "rowKey": "raw_total_position",
+          "valueRef": {
+            "kind": "derived",
+            "key": "raw_total_position"
+          },
+          "label": "过去两周的身心状态 · 在本量表上的位置",
+          "unit": "position",
+          "order": 5,
+          "range": {
+            "min": 0,
+            "max": 1
+          }
+        }
+      ]
+    },
+    "scientific": {
+      "maturity": "EXPERIMENTAL",
+      "scope": "与当前 WHO-5 中文题本适用范围相交的中学生使用。组合提示为未经验证的项目规则，涉及 WHO-5 的比较只表达量尺位置。",
+      "references": [
+        {
+          "id": "interpretation_scope",
+          "citation": "BSCS 中文版、CD-RISC2 中文版、一般固定心态项目自评和 WHO-5 中文版本。WHO-5 原作 © WHO 2024，CC BY-NC-SA 3.0 IGO。",
+          "allowedClaims": [
+            "cross_source_condition"
+          ]
+        }
+      ]
+    },
+    "fixtures": {
+      "valid": {
+        "values": {
+          "grade_level": {
+            "state": "present",
+            "value": 8
+          },
+          "birth_year_month": {
+            "state": "present",
+            "value": "2012-08"
+          },
+          "self_control": {
+            "state": "present",
+            "value": 4
+          },
+          "raw_total": {
+            "state": "present",
+            "value": 8
+          },
+          "resilience": {
+            "state": "present",
+            "value": 4
+          },
+          "general_fixed_mindset": {
+            "state": "present",
+            "value": 3
+          }
+        },
+        "expectedRuleIds": [
+          "make_room"
+        ],
+        "expectedKind": "COMPUTED",
+        "expectedDerived": {
+          "theme": {
+            "state": "MATCHED",
+            "profileId": "make_room"
+          }
+        }
+      },
+      "missing": {
+        "values": {
+          "grade_level": {
+            "state": "present",
+            "value": 8
+          },
+          "birth_year_month": {
+            "state": "present",
+            "value": "2012-08"
+          },
+          "self_control": {
+            "state": "present",
+            "value": 4
+          },
+          "raw_total": {
+            "state": "missing"
+          },
+          "resilience": {
+            "state": "present",
+            "value": 4
+          },
+          "general_fixed_mindset": {
+            "state": "present",
+            "value": 3
+          }
+        },
+        "expectedRuleIds": [],
+        "expectedKind": "COMPUTED",
+        "expectedDerived": {
+          "theme": {
+            "state": "INSUFFICIENT",
+            "profileId": null
+          }
+        }
+      },
+      "invalid": {
+        "values": {
+          "grade_level": {
+            "state": "present",
+            "value": 8
+          },
+          "birth_year_month": {
+            "state": "present",
+            "value": "2012-08"
+          },
+          "self_control": {
+            "state": "present",
+            "value": 4
+          },
+          "raw_total": {
+            "state": "invalid"
+          },
+          "resilience": {
+            "state": "present",
+            "value": 4
+          },
+          "general_fixed_mindset": {
+            "state": "present",
+            "value": 3
+          }
+        },
+        "expectedRuleIds": [],
+        "expectedKind": "COMPUTED",
+        "expectedDerived": {
+          "theme": {
+            "state": "INVALID",
+            "profileId": null
+          }
+        }
+      },
+      "not-applicable": {
+        "values": {
+          "grade_level": {
+            "state": "present",
+            "value": 6
+          },
+          "birth_year_month": {
+            "state": "present",
+            "value": "2012-08"
+          },
+          "self_control": {
+            "state": "present",
+            "value": 4
+          },
+          "raw_total": {
+            "state": "present",
+            "value": 8
+          },
+          "resilience": {
+            "state": "present",
+            "value": 4
+          },
+          "general_fixed_mindset": {
+            "state": "present",
+            "value": 3
+          }
+        },
+        "expectedRuleIds": [],
+        "expectedKind": "UNAVAILABLE"
+      }
+    },
+    "publication": {
+      "requestedStatus": "DRAFT"
+    },
+    "context": {
+      "schemaVersion": 1,
+      "contextDefinitionKey": "learning_habits_resilience_zh_cn_context",
+      "contextDefinitionVersion": "1.0.0",
+      "fields": [
+        {
+          "contextKey": "birth_year_month",
+          "label": "出生年月",
+          "valueType": "string",
+          "required": true
+        },
+        {
+          "contextKey": "grade_level",
+          "label": "你目前读几年级？",
+          "valueType": "number",
+          "required": true
+        }
+      ]
+    }
+  },
+  {
     "schemaVersion": 2,
     "manifest": {
       "definition": {
@@ -15193,6 +15890,662 @@
         "INVALID": "输入版本或质量不满足解释前提",
         "NOT_APPLICABLE": "不在本版本适用范围"
       }
+    }
+  },
+  {
+    "schemaVersion": 3,
+    "manifest": {
+      "definition": {
+        "schemaVersion": 1,
+        "bundleKey": "learning_motivation_math_support",
+        "bundleVersion": "0.2.0",
+        "status": "DRAFT",
+        "category": "scale_self",
+        "name": "我的数学学习动力",
+        "description": "从信心、解题把握、学习价值和时间负担四个角度回顾数学学习，选一个下一步可以试的小动作。",
+        "respondentTypes": [
+          "SELF"
+        ],
+        "initiationModes": [
+          "TEACHER_ASSIGNMENT",
+          "STUDENT_COURSE"
+        ],
+        "population": {
+          "subjectPopulation": "youth"
+        },
+        "slots": [
+          {
+            "slotKey": "context",
+            "unitType": "FORM",
+            "position": 0,
+            "required": true,
+            "instrumentKey": "learning_motivation_math_support_context",
+            "instrumentVersion": "0.2.0",
+            "respondentType": "SELF"
+          },
+          {
+            "slotKey": "confidence",
+            "unitType": "SCALE",
+            "position": 1,
+            "required": true,
+            "instrumentKey": "academic_self_concept_mathematics_zh_cn",
+            "instrumentVersion": "1.1.0",
+            "respondentType": "SELF",
+            "standardCombinationHash": "42e42fb49a2d81456b3f8ddc4537c56cf3eb8cfb24ad782782d22c6e211e77d7",
+            "valueSelectors": [
+              "academic_self_concept"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "slotKey": "efficacy",
+            "unitType": "SCALE",
+            "position": 2,
+            "required": true,
+            "instrumentKey": "academic_self_efficacy_mathematics_zh_cn",
+            "instrumentVersion": "1.1.0",
+            "respondentType": "SELF",
+            "standardCombinationHash": "c48bf903d65cbaa99e5a3418ca94b80caf2c0d3efc8d55e778580307afa128dc",
+            "valueSelectors": [
+              "academic_self_efficacy"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "slotKey": "value_cost",
+            "unitType": "SCALE",
+            "position": 3,
+            "required": true,
+            "instrumentKey": "value_cost_mathematics_zh_cn",
+            "instrumentVersion": "1.1.0",
+            "respondentType": "SELF",
+            "standardCombinationHash": "57a490af0e0ce7fe427cf0ac2b5ad1e5b08c3ba7ebe0ad1650b0f2ef4ee02545",
+            "valueSelectors": [
+              "value",
+              "cost"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_YOUTH_SELF",
+              "requirements": [
+                {
+                  "contextKey": "grade_level",
+                  "allowedValues": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "engine": {
+          "key": "declarative-evidence-v1",
+          "version": "1.2.0"
+        },
+        "contextDefinitionKey": "learning_motivation_math_support_context",
+        "contextDefinitionVersion": "0.2.0",
+        "reportDefinitionKey": "learning_motivation_math_support_report",
+        "reportDefinitionVersion": "0.2.0",
+        "publicationRequirements": {
+          "scientificGate": true,
+          "rightsGate": true,
+          "languageGate": true,
+          "reportGate": true,
+          "safetyGate": false,
+          "nonCommercialOnly": false
+        },
+        "rightsRequirements": {
+          "required": true,
+          "instrumentKeys": [
+            "academic_self_concept_mathematics_zh_cn",
+            "academic_self_efficacy_mathematics_zh_cn",
+            "value_cost_mathematics_zh_cn"
+          ]
+        },
+        "safetyCapability": {
+          "safetyCapable": false,
+          "productionTriggerEnabled": false
+        },
+        "limitations": [
+          "仅用于 7–12 年级学生本人回顾数学学习。",
+          "组合提示来自项目的量尺分段，不用于排名、分班或预测成绩。学习价值和时间代价分别阅读。"
+        ]
+      },
+      "files": {
+        "evidence": "evidence-map.json",
+        "rules": "rules.json",
+        "report": "report.json",
+        "scientific": "scientific.json",
+        "publication": "publication.json",
+        "context": "context.json"
+      },
+      "cognitiveDependencies": [],
+      "packageSchemaVersion": 3
+    },
+    "evidence": [
+      {
+        "evidenceKey": "grade_level",
+        "slotKey": "context",
+        "selector": "grade_level",
+        "valueType": "number",
+        "unit": "context",
+        "construct": "context.grade_level",
+        "role": "CONTEXT",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "academic_self_concept",
+        "slotKey": "confidence",
+        "selector": "academic_self_concept",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.academic_self_concept",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "academic_self_efficacy",
+        "slotKey": "efficacy",
+        "selector": "academic_self_efficacy",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.academic_self_efficacy",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "value",
+        "slotKey": "value_cost",
+        "selector": "value",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.value",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "cost",
+        "slotKey": "value_cost",
+        "selector": "cost",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.cost",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      }
+    ],
+    "rules": {
+      "version": "0.2.0",
+      "applicability": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "gte",
+            "evidenceKey": "grade_level",
+            "value": 7
+          },
+          {
+            "op": "lte",
+            "evidenceKey": "grade_level",
+            "value": 12
+          }
+        ]
+      },
+      "items": [
+        {
+          "ruleId": "time_pressure",
+          "when": {
+            "op": "all",
+            "conditions": [
+              {
+                "op": "gte",
+                "evidenceKey": "academic_self_efficacy",
+                "value": 3.5
+              },
+              {
+                "op": "gte",
+                "evidenceKey": "value",
+                "value": 4.75
+              },
+              {
+                "op": "gte",
+                "evidenceKey": "cost",
+                "value": 4.75
+              }
+            ]
+          },
+          "kind": "cross_source_condition",
+          "text": "你有把握，也看重数学，眼下感觉时间和取舍的负担偏重。下一次只给一道典型题留出十分钟，记下最值得保留的一步。",
+          "evidenceKeys": [
+            "academic_self_efficacy",
+            "value",
+            "cost"
+          ],
+          "supportRefs": [
+            "interpretation_scope"
+          ]
+        },
+        {
+          "ruleId": "small_start",
+          "when": {
+            "op": "all",
+            "conditions": [
+              {
+                "op": "lte",
+                "evidenceKey": "academic_self_efficacy",
+                "value": 2.5
+              },
+              {
+                "op": "lte",
+                "evidenceKey": "academic_self_concept",
+                "value": 2.5
+              }
+            ]
+          },
+          "kind": "cross_source_condition",
+          "text": "有些题让你不知道从哪里下手。挑一道有例题的题，只练写出第一步，做完再决定下一步。",
+          "evidenceKeys": [
+            "academic_self_efficacy",
+            "academic_self_concept"
+          ],
+          "supportRefs": [
+            "interpretation_scope"
+          ]
+        },
+        {
+          "ruleId": "steady_pace",
+          "when": {
+            "op": "all",
+            "conditions": [
+              {
+                "op": "gte",
+                "evidenceKey": "academic_self_efficacy",
+                "value": 3.5
+              },
+              {
+                "op": "gte",
+                "evidenceKey": "value",
+                "value": 4.75
+              },
+              {
+                "op": "lte",
+                "evidenceKey": "cost",
+                "value": 2.25
+              }
+            ]
+          },
+          "kind": "cross_source_condition",
+          "text": "你目前对解题较有把握，时间安排也比较适应。试着把最近奏效的一种做法写下来，留给下一次复习。",
+          "evidenceKeys": [
+            "academic_self_efficacy",
+            "value",
+            "cost"
+          ],
+          "supportRefs": [
+            "interpretation_scope"
+          ]
+        }
+      ],
+      "derivations": [
+        {
+          "key": "academic_self_efficacy_position",
+          "op": "RANGE_POSITION",
+          "input": "academic_self_efficacy",
+          "min": 1,
+          "max": 5,
+          "orientation": "DIRECT"
+        },
+        {
+          "key": "cost_position",
+          "op": "RANGE_POSITION",
+          "input": "cost",
+          "min": 1,
+          "max": 6,
+          "orientation": "DIRECT"
+        }
+      ],
+      "theme": {
+        "axisKeys": [
+          "academic_self_efficacy_position",
+          "cost_position"
+        ],
+        "ruleIds": [
+          "time_pressure",
+          "small_start",
+          "steady_pace"
+        ]
+      }
+    },
+    "report": {
+      "key": "learning_motivation_math_support_report",
+      "version": "0.2.0",
+      "locale": "zh-CN",
+      "blocks": [
+        {
+          "blockId": "next_step",
+          "kind": "conclusions",
+          "title": "下一次可以试什么",
+          "audience": [
+            "student"
+          ],
+          "ruleIds": [
+            "time_pressure",
+            "small_start",
+            "steady_pace"
+          ],
+          "rowKeys": [
+            "academic_self_efficacy_position",
+            "cost_position"
+          ]
+        },
+        {
+          "blockId": "details",
+          "kind": "evidence",
+          "title": "四条线索分别怎么看",
+          "audience": [
+            "student"
+          ],
+          "ruleIds": [],
+          "rowKeys": [
+            "academic_self_concept",
+            "academic_self_efficacy",
+            "value",
+            "cost"
+          ]
+        }
+      ],
+      "states": {
+        "missing": "部分作答缺少结果，仍可查看其他可用的反馈。",
+        "limited": "请把结果当作本次作答的参考。",
+        "unavailable": "这次暂时无法给出相应提示。"
+      },
+      "narrativeContent": "BUNDLE_OWNED_SELF",
+      "notices": [
+        "仅用于 7–12 年级学生本人回顾数学学习。",
+        "组合提示来自项目的量尺分段，不用于排名、分班或预测成绩。学习价值和时间代价分别阅读。"
+      ],
+      "rows": [
+        {
+          "rowKey": "academic_self_concept",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "academic_self_concept"
+          },
+          "label": "我对数学的总体信心",
+          "unit": "score",
+          "order": 0,
+          "range": {
+            "min": 1,
+            "max": 5
+          },
+          "itemCount": 4
+        },
+        {
+          "rowKey": "academic_self_efficacy",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "academic_self_efficacy"
+          },
+          "label": "我有把握解开具体题目",
+          "unit": "score",
+          "order": 1,
+          "range": {
+            "min": 1,
+            "max": 5
+          },
+          "itemCount": 5
+        },
+        {
+          "rowKey": "value",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "value"
+          },
+          "label": "我觉得数学有用",
+          "unit": "score",
+          "order": 2,
+          "range": {
+            "min": 1,
+            "max": 6
+          },
+          "itemCount": 3
+        },
+        {
+          "rowKey": "cost",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "cost"
+          },
+          "label": "学数学需要多少时间和取舍",
+          "unit": "score",
+          "order": 3,
+          "range": {
+            "min": 1,
+            "max": 6
+          },
+          "itemCount": 4
+        },
+        {
+          "rowKey": "academic_self_efficacy_position",
+          "valueRef": {
+            "kind": "derived",
+            "key": "academic_self_efficacy_position"
+          },
+          "label": "我有把握解开具体题目 · 在本量表上的位置",
+          "unit": "position",
+          "order": 4,
+          "range": {
+            "min": 0,
+            "max": 1
+          }
+        },
+        {
+          "rowKey": "cost_position",
+          "valueRef": {
+            "kind": "derived",
+            "key": "cost_position"
+          },
+          "label": "学数学需要多少时间和取舍 · 在本量表上的位置",
+          "unit": "position",
+          "order": 5,
+          "range": {
+            "min": 0,
+            "max": 1
+          }
+        }
+      ]
+    },
+    "scientific": {
+      "maturity": "EXPERIMENTAL",
+      "scope": "7–12 年级数学学习本人自评。三个量表版本均通过独立来源审校；组合规则是理论叙事，无本地组合分类验证。",
+      "references": [
+        {
+          "id": "interpretation_scope",
+          "citation": "平台学习动机量表第一波中文版本。数学自我概念、自我效能和价值代价均为 C1.1.0。组合阈值为项目理论位置。",
+          "allowedClaims": [
+            "cross_source_condition"
+          ]
+        }
+      ]
+    },
+    "fixtures": {
+      "valid": {
+        "values": {
+          "grade_level": {
+            "state": "present",
+            "value": 8
+          },
+          "academic_self_concept": {
+            "state": "present",
+            "value": 4
+          },
+          "academic_self_efficacy": {
+            "state": "present",
+            "value": 4
+          },
+          "value": {
+            "state": "present",
+            "value": 5
+          },
+          "cost": {
+            "state": "present",
+            "value": 5
+          }
+        },
+        "expectedRuleIds": [
+          "time_pressure"
+        ],
+        "expectedKind": "COMPUTED",
+        "expectedDerived": {
+          "theme": {
+            "state": "MATCHED",
+            "profileId": "time_pressure"
+          }
+        }
+      },
+      "missing": {
+        "values": {
+          "grade_level": {
+            "state": "present",
+            "value": 8
+          },
+          "academic_self_concept": {
+            "state": "present",
+            "value": 4
+          },
+          "academic_self_efficacy": {
+            "state": "missing"
+          },
+          "value": {
+            "state": "present",
+            "value": 5
+          },
+          "cost": {
+            "state": "present",
+            "value": 5
+          }
+        },
+        "expectedRuleIds": [],
+        "expectedKind": "COMPUTED",
+        "expectedDerived": {
+          "theme": {
+            "state": "INSUFFICIENT",
+            "profileId": null
+          }
+        }
+      },
+      "invalid": {
+        "values": {
+          "grade_level": {
+            "state": "present",
+            "value": 8
+          },
+          "academic_self_concept": {
+            "state": "present",
+            "value": 4
+          },
+          "academic_self_efficacy": {
+            "state": "invalid"
+          },
+          "value": {
+            "state": "present",
+            "value": 5
+          },
+          "cost": {
+            "state": "present",
+            "value": 5
+          }
+        },
+        "expectedRuleIds": [],
+        "expectedKind": "COMPUTED",
+        "expectedDerived": {
+          "theme": {
+            "state": "INVALID",
+            "profileId": null
+          }
+        }
+      },
+      "not-applicable": {
+        "values": {
+          "grade_level": {
+            "state": "present",
+            "value": 6
+          },
+          "academic_self_concept": {
+            "state": "present",
+            "value": 4
+          },
+          "academic_self_efficacy": {
+            "state": "present",
+            "value": 4
+          },
+          "value": {
+            "state": "present",
+            "value": 5
+          },
+          "cost": {
+            "state": "present",
+            "value": 5
+          }
+        },
+        "expectedRuleIds": [],
+        "expectedKind": "UNAVAILABLE"
+      }
+    },
+    "publication": {
+      "requestedStatus": "DRAFT"
+    },
+    "context": {
+      "schemaVersion": 1,
+      "contextDefinitionKey": "learning_motivation_math_support_context",
+      "contextDefinitionVersion": "0.2.0",
+      "fields": [
+        {
+          "contextKey": "grade_level",
+          "label": "你目前读几年级？",
+          "valueType": "number",
+          "required": true
+        }
+      ]
     }
   },
   {
@@ -19473,6 +20826,1959 @@
           "contextKey": "birth_year_month",
           "required": true,
           "valueType": "string"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 3,
+    "manifest": {
+      "definition": {
+        "schemaVersion": 1,
+        "bundleKey": "selfie4t_2022tk_full_profile_zh_cn",
+        "bundleVersion": "1.0.0",
+        "status": "DRAFT",
+        "category": "scale_self",
+        "name": "教师数字教学实践全景",
+        "description": "在六个领域逐项回顾自己的数字教学做法，选一两件下学期可以尝试的事。",
+        "respondentTypes": [
+          "SELF"
+        ],
+        "initiationModes": [
+          "TEACHER_ASSIGNMENT"
+        ],
+        "population": {
+          "subjectPopulation": "adult",
+          "subjectMinAgeYears": 18
+        },
+        "slots": [
+          {
+            "slotKey": "context",
+            "unitType": "FORM",
+            "position": 0,
+            "required": true,
+            "instrumentKey": "selfie4t_2022tk_full_profile_zh_cn_context",
+            "instrumentVersion": "1.0.0",
+            "respondentType": "SELF"
+          },
+          {
+            "slotKey": "professional_engagement",
+            "unitType": "SCALE",
+            "position": 1,
+            "required": true,
+            "instrumentKey": "selfie4t_2022tk_professional_engagement_zh_cn_teacher_self",
+            "instrumentVersion": "1.0.0",
+            "respondentType": "SELF",
+            "standardCombinationHash": "80c495900f3dc98a15f2da277c4d499adea5ac6d3523ef43ca743924c34d05b2",
+            "valueSelectors": [
+              "competence_1_1",
+              "competence_1_2",
+              "competence_1_3",
+              "competence_1_4",
+              "competence_1_5",
+              "competence_1_6",
+              "competence_1_7",
+              "competence_1_8",
+              "competence_1_9"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_ADULT_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "teaches_k12",
+                  "allowedValues": [
+                    true
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
+          },
+          {
+            "slotKey": "digital_resources",
+            "unitType": "SCALE",
+            "position": 2,
+            "required": true,
+            "instrumentKey": "selfie4t_2022tk_digital_resources_zh_cn_teacher_self",
+            "instrumentVersion": "1.0.0",
+            "respondentType": "SELF",
+            "standardCombinationHash": "421d5228bd91fc85ba027b1b6ff35c8e3330e755e1af51f60183413bdfa41a4d",
+            "valueSelectors": [
+              "competence_2_1",
+              "competence_2_2",
+              "competence_2_3",
+              "competence_2_4",
+              "competence_2_5"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_ADULT_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "teaches_k12",
+                  "allowedValues": [
+                    true
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
+          },
+          {
+            "slotKey": "teaching_learning",
+            "unitType": "SCALE",
+            "position": 3,
+            "required": true,
+            "instrumentKey": "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self",
+            "instrumentVersion": "1.0.0",
+            "respondentType": "SELF",
+            "standardCombinationHash": "5c4ce40e8883d5eb704789946192c7d0b67fd6625773f42ee4a31da6787a9d23",
+            "valueSelectors": [
+              "competence_3_1",
+              "competence_3_2",
+              "competence_3_3",
+              "competence_3_4",
+              "competence_3_5"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_ADULT_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "teaches_k12",
+                  "allowedValues": [
+                    true
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
+          },
+          {
+            "slotKey": "assessment",
+            "unitType": "SCALE",
+            "position": 4,
+            "required": true,
+            "instrumentKey": "selfie4t_2022tk_assessment_zh_cn_teacher_self",
+            "instrumentVersion": "1.0.0",
+            "respondentType": "SELF",
+            "standardCombinationHash": "d099908b3d514835243e3755614fcc3a49413b4c09055f5a6362f002b049c32c",
+            "valueSelectors": [
+              "competence_4_1",
+              "competence_4_2",
+              "competence_4_3"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_ADULT_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "teaches_k12",
+                  "allowedValues": [
+                    true
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
+          },
+          {
+            "slotKey": "empowering_learners",
+            "unitType": "SCALE",
+            "position": 5,
+            "required": true,
+            "instrumentKey": "selfie4t_2022tk_empowering_learners_zh_cn_teacher_self",
+            "instrumentVersion": "1.0.0",
+            "respondentType": "SELF",
+            "standardCombinationHash": "9e58e1cb1653c979997c4666b87aeaeb6e03271da494ab905c2bbc9e41e6e1b9",
+            "valueSelectors": [
+              "competence_5_1",
+              "competence_5_2",
+              "competence_5_3",
+              "competence_5_4"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_ADULT_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "teaches_k12",
+                  "allowedValues": [
+                    true
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
+          },
+          {
+            "slotKey": "learners_digital_competence",
+            "unitType": "SCALE",
+            "position": 6,
+            "required": true,
+            "instrumentKey": "selfie4t_2022tk_learners_digital_competence_zh_cn_teacher_self",
+            "instrumentVersion": "1.0.0",
+            "respondentType": "SELF",
+            "standardCombinationHash": "4637b7d3d7fef735db5b21fc4b2019e46dbe09d9714e1dd3b1b5e6ec75a18b72",
+            "valueSelectors": [
+              "competence_6_1",
+              "competence_6_2",
+              "competence_6_3",
+              "competence_6_4",
+              "competence_6_5",
+              "competence_6_6"
+            ],
+            "admissionContext": {
+              "assessmentContext": "BUNDLE_ADULT_SELF",
+              "requirements": [
+                {
+                  "contextKey": "birth_year_month"
+                },
+                {
+                  "contextKey": "teaches_k12",
+                  "allowedValues": [
+                    true
+                  ]
+                }
+              ],
+              "birthYearMonthContextKey": "birth_year_month"
+            }
+          }
+        ],
+        "engine": {
+          "key": "declarative-evidence-v1",
+          "version": "1.2.0"
+        },
+        "contextDefinitionKey": "selfie4t_2022tk_full_profile_zh_cn_context",
+        "contextDefinitionVersion": "1.0.0",
+        "reportDefinitionKey": "selfie4t_2022tk_full_profile_zh_cn_report",
+        "reportDefinitionVersion": "1.0.0",
+        "publicationRequirements": {
+          "scientificGate": true,
+          "rightsGate": true,
+          "languageGate": true,
+          "reportGate": true,
+          "safetyGate": false,
+          "nonCommercialOnly": true
+        },
+        "rightsRequirements": {
+          "required": true,
+          "instrumentKeys": [
+            "selfie4t_2022tk_professional_engagement_zh_cn_teacher_self",
+            "selfie4t_2022tk_digital_resources_zh_cn_teacher_self",
+            "selfie4t_2022tk_teaching_learning_zh_cn_teacher_self",
+            "selfie4t_2022tk_assessment_zh_cn_teacher_self",
+            "selfie4t_2022tk_empowering_learners_zh_cn_teacher_self",
+            "selfie4t_2022tk_learners_digital_competence_zh_cn_teacher_self"
+          ]
+        },
+        "safetyCapability": {
+          "safetyCapable": false,
+          "productionTriggerEnabled": false
+        },
+        "limitations": [
+          "仅限成年中小学教师非商业本人自评。里程碑是每一项的自述进度，无领域均分及总体分数。",
+          "逐项里程碑依次为 0 未听说、1 A1、2 A2、3 B1、4 B2、5 C1、6 C2。",
+          "© European Union 2022–2023。本材料基于欧盟拥有版权的 SELFIEforTEACHERS 原文按知识共享署名 4.0（CC BY 4.0）许可改编。含简体中文翻译、六领域独立施测及自编中文建议；不含欧盟标识、徽章及软件，欧盟未对本中文适配版背书。"
+        ]
+      },
+      "files": {
+        "evidence": "evidence-map.json",
+        "rules": "rules.json",
+        "report": "report.json",
+        "scientific": "scientific.json",
+        "publication": "publication.json",
+        "context": "context.json"
+      },
+      "cognitiveDependencies": [],
+      "packageSchemaVersion": 3
+    },
+    "evidence": [
+      {
+        "evidenceKey": "birth_year_month",
+        "slotKey": "context",
+        "selector": "birth_year_month",
+        "valueType": "string",
+        "unit": "context",
+        "construct": "context.birth_year_month",
+        "role": "CONTEXT",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "teaches_k12",
+        "slotKey": "context",
+        "selector": "teaches_k12",
+        "valueType": "boolean",
+        "unit": "context",
+        "construct": "context.teaches_k12",
+        "role": "CONTEXT",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "teaching_stage",
+        "slotKey": "context",
+        "selector": "teaching_stage",
+        "valueType": "string",
+        "unit": "context",
+        "construct": "context.teaching_stage",
+        "role": "CONTEXT",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_1_1",
+        "slotKey": "professional_engagement",
+        "selector": "competence_1_1",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_1_1",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_1_2",
+        "slotKey": "professional_engagement",
+        "selector": "competence_1_2",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_1_2",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_1_3",
+        "slotKey": "professional_engagement",
+        "selector": "competence_1_3",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_1_3",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_1_4",
+        "slotKey": "professional_engagement",
+        "selector": "competence_1_4",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_1_4",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_1_5",
+        "slotKey": "professional_engagement",
+        "selector": "competence_1_5",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_1_5",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_1_6",
+        "slotKey": "professional_engagement",
+        "selector": "competence_1_6",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_1_6",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_1_7",
+        "slotKey": "professional_engagement",
+        "selector": "competence_1_7",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_1_7",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_1_8",
+        "slotKey": "professional_engagement",
+        "selector": "competence_1_8",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_1_8",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_1_9",
+        "slotKey": "professional_engagement",
+        "selector": "competence_1_9",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_1_9",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_2_1",
+        "slotKey": "digital_resources",
+        "selector": "competence_2_1",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_2_1",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_2_2",
+        "slotKey": "digital_resources",
+        "selector": "competence_2_2",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_2_2",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_2_3",
+        "slotKey": "digital_resources",
+        "selector": "competence_2_3",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_2_3",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_2_4",
+        "slotKey": "digital_resources",
+        "selector": "competence_2_4",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_2_4",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_2_5",
+        "slotKey": "digital_resources",
+        "selector": "competence_2_5",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_2_5",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_3_1",
+        "slotKey": "teaching_learning",
+        "selector": "competence_3_1",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_3_1",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_3_2",
+        "slotKey": "teaching_learning",
+        "selector": "competence_3_2",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_3_2",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_3_3",
+        "slotKey": "teaching_learning",
+        "selector": "competence_3_3",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_3_3",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_3_4",
+        "slotKey": "teaching_learning",
+        "selector": "competence_3_4",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_3_4",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_3_5",
+        "slotKey": "teaching_learning",
+        "selector": "competence_3_5",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_3_5",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_4_1",
+        "slotKey": "assessment",
+        "selector": "competence_4_1",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_4_1",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_4_2",
+        "slotKey": "assessment",
+        "selector": "competence_4_2",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_4_2",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_4_3",
+        "slotKey": "assessment",
+        "selector": "competence_4_3",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_4_3",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_5_1",
+        "slotKey": "empowering_learners",
+        "selector": "competence_5_1",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_5_1",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_5_2",
+        "slotKey": "empowering_learners",
+        "selector": "competence_5_2",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_5_2",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_5_3",
+        "slotKey": "empowering_learners",
+        "selector": "competence_5_3",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_5_3",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_5_4",
+        "slotKey": "empowering_learners",
+        "selector": "competence_5_4",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_5_4",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_6_1",
+        "slotKey": "learners_digital_competence",
+        "selector": "competence_6_1",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_6_1",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_6_2",
+        "slotKey": "learners_digital_competence",
+        "selector": "competence_6_2",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_6_2",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_6_3",
+        "slotKey": "learners_digital_competence",
+        "selector": "competence_6_3",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_6_3",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_6_4",
+        "slotKey": "learners_digital_competence",
+        "selector": "competence_6_4",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_6_4",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_6_5",
+        "slotKey": "learners_digital_competence",
+        "selector": "competence_6_5",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_6_5",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      },
+      {
+        "evidenceKey": "competence_6_6",
+        "slotKey": "learners_digital_competence",
+        "selector": "competence_6_6",
+        "valueType": "number",
+        "unit": "points",
+        "construct": "bundle.competence_6_6",
+        "role": "PRIMARY",
+        "direction": "neutral",
+        "qualityPolicy": "interpretable_only"
+      }
+    ],
+    "rules": {
+      "version": "1.0.0",
+      "applicability": {
+        "op": "eq",
+        "evidenceKey": "teaches_k12",
+        "value": true
+      },
+      "items": [
+        {
+          "ruleId": "try_shared_resource",
+          "when": {
+            "op": "eq",
+            "evidenceKey": "competence_2_5",
+            "value": 0
+          },
+          "kind": "independent_summary",
+          "text": "想先从共享资源试起，可以请一位同事推荐一个允许共享的素材，再一起确认署名和学生能否打开。",
+          "evidenceKeys": [
+            "competence_2_5"
+          ],
+          "supportRefs": [
+            "interpretation_scope"
+          ]
+        },
+        {
+          "ruleId": "try_feedback",
+          "when": {
+            "op": "eq",
+            "evidenceKey": "competence_4_3",
+            "value": 0
+          },
+          "kind": "independent_summary",
+          "text": "想试试数字反馈，可以在一次常规作业上选一个清楚的标准，只给一条学生能马上执行的建议。",
+          "evidenceKeys": [
+            "competence_4_3"
+          ],
+          "supportRefs": [
+            "interpretation_scope"
+          ]
+        }
+      ],
+      "derivations": []
+    },
+    "report": {
+      "key": "selfie4t_2022tk_full_profile_zh_cn_report",
+      "version": "1.0.0",
+      "locale": "zh-CN",
+      "blocks": [
+        {
+          "blockId": "next_step",
+          "kind": "conclusions",
+          "title": "下学期可以从哪里开始",
+          "audience": [
+            "student"
+          ],
+          "ruleIds": [
+            "try_shared_resource",
+            "try_feedback"
+          ],
+          "rowKeys": []
+        },
+        {
+          "blockId": "professional_engagement",
+          "kind": "evidence",
+          "title": "专业参与",
+          "audience": [
+            "student"
+          ],
+          "ruleIds": [],
+          "rowKeys": [
+            "competence_1_1",
+            "competence_1_2",
+            "competence_1_3",
+            "competence_1_4",
+            "competence_1_5",
+            "competence_1_6",
+            "competence_1_7",
+            "competence_1_8",
+            "competence_1_9"
+          ]
+        },
+        {
+          "blockId": "digital_resources",
+          "kind": "evidence",
+          "title": "数字资源",
+          "audience": [
+            "student"
+          ],
+          "ruleIds": [],
+          "rowKeys": [
+            "competence_2_1",
+            "competence_2_2",
+            "competence_2_3",
+            "competence_2_4",
+            "competence_2_5"
+          ]
+        },
+        {
+          "blockId": "teaching_learning",
+          "kind": "evidence",
+          "title": "教与学",
+          "audience": [
+            "student"
+          ],
+          "ruleIds": [],
+          "rowKeys": [
+            "competence_3_1",
+            "competence_3_2",
+            "competence_3_3",
+            "competence_3_4",
+            "competence_3_5"
+          ]
+        },
+        {
+          "blockId": "assessment",
+          "kind": "evidence",
+          "title": "评价",
+          "audience": [
+            "student"
+          ],
+          "ruleIds": [],
+          "rowKeys": [
+            "competence_4_1",
+            "competence_4_2",
+            "competence_4_3"
+          ]
+        },
+        {
+          "blockId": "empowering_learners",
+          "kind": "evidence",
+          "title": "支持每位学生",
+          "audience": [
+            "student"
+          ],
+          "ruleIds": [],
+          "rowKeys": [
+            "competence_5_1",
+            "competence_5_2",
+            "competence_5_3",
+            "competence_5_4"
+          ]
+        },
+        {
+          "blockId": "learners_digital_competence",
+          "kind": "evidence",
+          "title": "帮助学生发展数字能力",
+          "audience": [
+            "student"
+          ],
+          "ruleIds": [],
+          "rowKeys": [
+            "competence_6_1",
+            "competence_6_2",
+            "competence_6_3",
+            "competence_6_4",
+            "competence_6_5",
+            "competence_6_6"
+          ]
+        }
+      ],
+      "states": {
+        "missing": "部分作答缺少结果，仍可查看其他可用的反馈。",
+        "limited": "请把结果当作本次作答的参考。",
+        "unavailable": "这次暂时无法给出相应提示。"
+      },
+      "narrativeContent": "BUNDLE_OWNED_SELF",
+      "notices": [
+        "仅限成年中小学教师非商业本人自评。里程碑是每一项的自述进度，无领域均分及总体分数。",
+        "逐项里程碑依次为 0 未听说、1 A1、2 A2、3 B1、4 B2、5 C1、6 C2。",
+        "© European Union 2022–2023。本材料基于欧盟拥有版权的 SELFIEforTEACHERS 原文按知识共享署名 4.0（CC BY 4.0）许可改编。含简体中文翻译、六领域独立施测及自编中文建议；不含欧盟标识、徽章及软件，欧盟未对本中文适配版背书。"
+      ],
+      "rows": [
+        {
+          "rowKey": "competence_1_1",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_1_1"
+          },
+          "label": "组织沟通",
+          "unit": "score",
+          "order": 0,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_1_2",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_1_2"
+          },
+          "label": "在线学习环境",
+          "unit": "score",
+          "order": 1,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_1_3",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_1_3"
+          },
+          "label": "专业协作",
+          "unit": "score",
+          "order": 2,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_1_4",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_1_4"
+          },
+          "label": "数字技术与学校基础设施",
+          "unit": "score",
+          "order": 3,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_1_5",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_1_5"
+          },
+          "label": "反思实践",
+          "unit": "score",
+          "order": 4,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_1_6",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_1_6"
+          },
+          "label": "数字生活",
+          "unit": "score",
+          "order": 5,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_1_7",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_1_7"
+          },
+          "label": "借助数字技术开展专业学习",
+          "unit": "score",
+          "order": 6,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_1_8",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_1_8"
+          },
+          "label": "学习如何使用数字技术",
+          "unit": "score",
+          "order": 7,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_1_9",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_1_9"
+          },
+          "label": "计算思维",
+          "unit": "score",
+          "order": 8,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_2_1",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_2_1"
+          },
+          "label": "查找和选择资源",
+          "unit": "score",
+          "order": 9,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_2_2",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_2_2"
+          },
+          "label": "制作资源",
+          "unit": "score",
+          "order": 10,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_2_3",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_2_3"
+          },
+          "label": "改编资源",
+          "unit": "score",
+          "order": 11,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_2_4",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_2_4"
+          },
+          "label": "管理和保护资源",
+          "unit": "score",
+          "order": 12,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_2_5",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_2_5"
+          },
+          "label": "共享资源",
+          "unit": "score",
+          "order": 13,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_3_1",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_3_1"
+          },
+          "label": "教学",
+          "unit": "score",
+          "order": 14,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_3_2",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_3_2"
+          },
+          "label": "指导",
+          "unit": "score",
+          "order": 15,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_3_3",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_3_3"
+          },
+          "label": "协作学习",
+          "unit": "score",
+          "order": 16,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_3_4",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_3_4"
+          },
+          "label": "自我调节学习",
+          "unit": "score",
+          "order": 17,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_3_5",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_3_5"
+          },
+          "label": "新兴技术",
+          "unit": "score",
+          "order": 18,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_4_1",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_4_1"
+          },
+          "label": "评价策略",
+          "unit": "score",
+          "order": 19,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_4_2",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_4_2"
+          },
+          "label": "分析学习证据",
+          "unit": "score",
+          "order": 20,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_4_3",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_4_3"
+          },
+          "label": "反馈和后续计划",
+          "unit": "score",
+          "order": 21,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_5_1",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_5_1"
+          },
+          "label": "无障碍与包容",
+          "unit": "score",
+          "order": 22,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_5_2",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_5_2"
+          },
+          "label": "差异化与个性化学习",
+          "unit": "score",
+          "order": 23,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_5_3",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_5_3"
+          },
+          "label": "促进学生主动参与",
+          "unit": "score",
+          "order": 24,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_5_4",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_5_4"
+          },
+          "label": "混合式学习",
+          "unit": "score",
+          "order": 25,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_6_1",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_6_1"
+          },
+          "label": "信息与数据素养",
+          "unit": "score",
+          "order": 26,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_6_2",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_6_2"
+          },
+          "label": "数字沟通与协作",
+          "unit": "score",
+          "order": 27,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_6_3",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_6_3"
+          },
+          "label": "数字内容创作",
+          "unit": "score",
+          "order": 28,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_6_4",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_6_4"
+          },
+          "label": "安全与身心福祉",
+          "unit": "score",
+          "order": 29,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_6_5",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_6_5"
+          },
+          "label": "负责任地使用数字技术",
+          "unit": "score",
+          "order": 30,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        },
+        {
+          "rowKey": "competence_6_6",
+          "valueRef": {
+            "kind": "evidence",
+            "key": "competence_6_6"
+          },
+          "label": "解决问题",
+          "unit": "score",
+          "order": 31,
+          "range": {
+            "min": 0,
+            "max": 6
+          },
+          "itemCount": 1
+        }
+      ]
+    },
+    "scientific": {
+      "maturity": "EXPERIMENTAL",
+      "scope": "冻结六份简体中文试用模块，以原始的逐项里程碑供成年教师本人反思，不转化为考核分数。",
+      "references": [
+        {
+          "id": "interpretation_scope",
+          "citation": "European Union, SELFIEforTEACHERS toolkit, 2022–2023. CC BY 4.0. 平台中文适配和建议无欧盟背书。",
+          "allowedClaims": [
+            "independent_summary"
+          ]
+        }
+      ]
+    },
+    "fixtures": {
+      "valid": {
+        "values": {
+          "birth_year_month": {
+            "state": "present",
+            "value": "1998-08"
+          },
+          "teaches_k12": {
+            "state": "present",
+            "value": true
+          },
+          "teaching_stage": {
+            "state": "present",
+            "value": "初中"
+          },
+          "competence_1_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_5": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_6": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_7": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_8": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_9": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_5": {
+            "state": "present",
+            "value": 0
+          },
+          "competence_3_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_5": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_4_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_4_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_4_3": {
+            "state": "present",
+            "value": 0
+          },
+          "competence_5_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_5_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_5_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_5_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_5": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_6": {
+            "state": "present",
+            "value": 3
+          }
+        },
+        "expectedRuleIds": [
+          "try_shared_resource",
+          "try_feedback"
+        ],
+        "expectedKind": "COMPUTED"
+      },
+      "missing": {
+        "values": {
+          "birth_year_month": {
+            "state": "present",
+            "value": "1998-08"
+          },
+          "teaches_k12": {
+            "state": "present",
+            "value": true
+          },
+          "teaching_stage": {
+            "state": "present",
+            "value": "初中"
+          },
+          "competence_1_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_5": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_6": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_7": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_8": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_9": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_5": {
+            "state": "missing"
+          },
+          "competence_3_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_5": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_4_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_4_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_4_3": {
+            "state": "present",
+            "value": 0
+          },
+          "competence_5_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_5_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_5_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_5_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_5": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_6": {
+            "state": "present",
+            "value": 3
+          }
+        },
+        "expectedRuleIds": [
+          "try_feedback"
+        ],
+        "expectedKind": "COMPUTED"
+      },
+      "invalid": {
+        "values": {
+          "birth_year_month": {
+            "state": "present",
+            "value": "1998-08"
+          },
+          "teaches_k12": {
+            "state": "present",
+            "value": true
+          },
+          "teaching_stage": {
+            "state": "present",
+            "value": "初中"
+          },
+          "competence_1_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_5": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_6": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_7": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_8": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_9": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_5": {
+            "state": "present",
+            "value": 0
+          },
+          "competence_3_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_5": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_4_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_4_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_4_3": {
+            "state": "invalid"
+          },
+          "competence_5_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_5_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_5_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_5_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_5": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_6": {
+            "state": "present",
+            "value": 3
+          }
+        },
+        "expectedRuleIds": [
+          "try_shared_resource"
+        ],
+        "expectedKind": "COMPUTED"
+      },
+      "not-applicable": {
+        "values": {
+          "birth_year_month": {
+            "state": "present",
+            "value": "1998-08"
+          },
+          "teaches_k12": {
+            "state": "present",
+            "value": false
+          },
+          "teaching_stage": {
+            "state": "present",
+            "value": "初中"
+          },
+          "competence_1_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_5": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_6": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_7": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_8": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_1_9": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_2_5": {
+            "state": "present",
+            "value": 0
+          },
+          "competence_3_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_3_5": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_4_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_4_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_4_3": {
+            "state": "present",
+            "value": 0
+          },
+          "competence_5_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_5_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_5_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_5_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_1": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_2": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_3": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_4": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_5": {
+            "state": "present",
+            "value": 3
+          },
+          "competence_6_6": {
+            "state": "present",
+            "value": 3
+          }
+        },
+        "expectedRuleIds": [],
+        "expectedKind": "UNAVAILABLE"
+      }
+    },
+    "publication": {
+      "requestedStatus": "DRAFT"
+    },
+    "context": {
+      "schemaVersion": 1,
+      "contextDefinitionKey": "selfie4t_2022tk_full_profile_zh_cn_context",
+      "contextDefinitionVersion": "1.0.0",
+      "fields": [
+        {
+          "contextKey": "birth_year_month",
+          "label": "出生年月",
+          "valueType": "string",
+          "required": true
+        },
+        {
+          "contextKey": "teaches_k12",
+          "label": "你目前是否在中小学有实际教学职责？",
+          "valueType": "boolean",
+          "required": true
+        },
+        {
+          "contextKey": "teaching_stage",
+          "label": "你目前主要任教的学段",
+          "valueType": "enum",
+          "required": true,
+          "enumValues": [
+            "小学",
+            "初中",
+            "高中"
+          ]
         }
       ]
     }

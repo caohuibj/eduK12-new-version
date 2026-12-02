@@ -1,0 +1,162 @@
+{
+  "definition": {
+    "schemaVersion": 1,
+    "bundleKey": "learning_motivation_math_support",
+    "bundleVersion": "0.2.0",
+    "status": "DRAFT",
+    "category": "scale_self",
+    "name": "我的数学学习动力",
+    "description": "从信心、解题把握、学习价值和时间负担四个角度回顾数学学习，选一个下一步可以试的小动作。",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "initiationModes": [
+      "TEACHER_ASSIGNMENT",
+      "STUDENT_COURSE"
+    ],
+    "population": {
+      "subjectPopulation": "youth"
+    },
+    "slots": [
+      {
+        "slotKey": "context",
+        "unitType": "FORM",
+        "position": 0,
+        "required": true,
+        "instrumentKey": "learning_motivation_math_support_context",
+        "instrumentVersion": "0.2.0",
+        "respondentType": "SELF"
+      },
+      {
+        "slotKey": "confidence",
+        "unitType": "SCALE",
+        "position": 1,
+        "required": true,
+        "instrumentKey": "academic_self_concept_mathematics_zh_cn",
+        "instrumentVersion": "1.1.0",
+        "respondentType": "SELF",
+        "standardCombinationHash": "42e42fb49a2d81456b3f8ddc4537c56cf3eb8cfb24ad782782d22c6e211e77d7",
+        "valueSelectors": [
+          "academic_self_concept"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "slotKey": "efficacy",
+        "unitType": "SCALE",
+        "position": 2,
+        "required": true,
+        "instrumentKey": "academic_self_efficacy_mathematics_zh_cn",
+        "instrumentVersion": "1.1.0",
+        "respondentType": "SELF",
+        "standardCombinationHash": "c48bf903d65cbaa99e5a3418ca94b80caf2c0d3efc8d55e778580307afa128dc",
+        "valueSelectors": [
+          "academic_self_efficacy"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "slotKey": "value_cost",
+        "unitType": "SCALE",
+        "position": 3,
+        "required": true,
+        "instrumentKey": "value_cost_mathematics_zh_cn",
+        "instrumentVersion": "1.1.0",
+        "respondentType": "SELF",
+        "standardCombinationHash": "57a490af0e0ce7fe427cf0ac2b5ad1e5b08c3ba7ebe0ad1650b0f2ef4ee02545",
+        "valueSelectors": [
+          "value",
+          "cost"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "engine": {
+      "key": "declarative-evidence-v1",
+      "version": "1.2.0"
+    },
+    "contextDefinitionKey": "learning_motivation_math_support_context",
+    "contextDefinitionVersion": "0.2.0",
+    "reportDefinitionKey": "learning_motivation_math_support_report",
+    "reportDefinitionVersion": "0.2.0",
+    "publicationRequirements": {
+      "scientificGate": true,
+      "rightsGate": true,
+      "languageGate": true,
+      "reportGate": true,
+      "safetyGate": false,
+      "nonCommercialOnly": false
+    },
+    "rightsRequirements": {
+      "required": true,
+      "instrumentKeys": [
+        "academic_self_concept_mathematics_zh_cn",
+        "academic_self_efficacy_mathematics_zh_cn",
+        "value_cost_mathematics_zh_cn"
+      ]
+    },
+    "safetyCapability": {
+      "safetyCapable": false,
+      "productionTriggerEnabled": false
+    },
+    "limitations": [
+      "仅用于 7–12 年级学生本人回顾数学学习。",
+      "组合提示来自项目的量尺分段，不用于排名、分班或预测成绩。学习价值和时间代价分别阅读。"
+    ]
+  },
+  "files": {
+    "evidence": "evidence-map.json",
+    "rules": "rules.json",
+    "report": "report.json",
+    "scientific": "scientific.json",
+    "publication": "publication.json",
+    "context": "context.json"
+  },
+  "cognitiveDependencies": [],
+  "packageSchemaVersion": 3
+}

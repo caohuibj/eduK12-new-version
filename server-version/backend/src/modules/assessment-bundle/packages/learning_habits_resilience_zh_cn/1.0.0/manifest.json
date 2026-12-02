@@ -1,0 +1,210 @@
+{
+  "definition": {
+    "schemaVersion": 1,
+    "bundleKey": "learning_habits_resilience_zh_cn",
+    "bundleVersion": "1.0.0",
+    "status": "DRAFT",
+    "category": "scale_self",
+    "name": "学习习惯与恢复状态",
+    "description": "看看平常怎样坚持和调整，也想一想最近两周的休息与精神状态。",
+    "respondentTypes": [
+      "SELF"
+    ],
+    "initiationModes": [
+      "TEACHER_ASSIGNMENT",
+      "STUDENT_COURSE"
+    ],
+    "population": {
+      "subjectPopulation": "youth",
+      "subjectMinAgeYears": 12,
+      "subjectMaxAgeYears": 18
+    },
+    "slots": [
+      {
+        "slotKey": "context",
+        "unitType": "FORM",
+        "position": 0,
+        "required": true,
+        "instrumentKey": "learning_habits_resilience_zh_cn_context",
+        "instrumentVersion": "1.0.0",
+        "respondentType": "SELF"
+      },
+      {
+        "slotKey": "control",
+        "unitType": "SCALE",
+        "position": 1,
+        "required": true,
+        "instrumentKey": "bscs_zh_cn",
+        "instrumentVersion": "1.1.0",
+        "respondentType": "SELF",
+        "standardCombinationHash": "4dcc7aaf56c6abbf893a63e3c2b1eee1bfe8e824f14ec8bc7b1fe5642e64dafc",
+        "valueSelectors": [
+          "self_control"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
+      },
+      {
+        "slotKey": "resilience",
+        "unitType": "SCALE",
+        "position": 2,
+        "required": true,
+        "instrumentKey": "cdrisc2_zh_cn",
+        "instrumentVersion": "1.0.1",
+        "respondentType": "SELF",
+        "standardCombinationHash": "4659fc12a3c871431a950caf712613a666615ee3f9a8c6ce1df182e3edfc64fc",
+        "valueSelectors": [
+          "resilience"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
+      },
+      {
+        "slotKey": "mindset",
+        "unitType": "SCALE",
+        "position": 3,
+        "required": true,
+        "instrumentKey": "general_fixed_mindset_zh_cn",
+        "instrumentVersion": "1.1.0",
+        "respondentType": "SELF",
+        "standardCombinationHash": "e670942795e05d54b3fff7e2d768dfea956223120f42a1b8ad9847947fab368e",
+        "valueSelectors": [
+          "general_fixed_mindset"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
+      },
+      {
+        "slotKey": "wellbeing",
+        "unitType": "SCALE",
+        "position": 4,
+        "required": true,
+        "instrumentKey": "who5",
+        "instrumentVersion": "1.1.0",
+        "respondentType": "SELF",
+        "standardCombinationHash": "f4c5a2875822465d2d40ea760e82b90b854220d0627f4dea9c2b869d77bcc0e3",
+        "valueSelectors": [
+          "raw_total"
+        ],
+        "admissionContext": {
+          "assessmentContext": "BUNDLE_YOUTH_SELF",
+          "requirements": [
+            {
+              "contextKey": "birth_year_month"
+            },
+            {
+              "contextKey": "grade_level",
+              "allowedValues": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ],
+          "birthYearMonthContextKey": "birth_year_month"
+        }
+      }
+    ],
+    "engine": {
+      "key": "declarative-evidence-v1",
+      "version": "1.2.0"
+    },
+    "contextDefinitionKey": "learning_habits_resilience_zh_cn_context",
+    "contextDefinitionVersion": "1.0.0",
+    "reportDefinitionKey": "learning_habits_resilience_zh_cn_report",
+    "reportDefinitionVersion": "1.0.0",
+    "publicationRequirements": {
+      "scientificGate": true,
+      "rightsGate": true,
+      "languageGate": true,
+      "reportGate": true,
+      "safetyGate": false,
+      "nonCommercialOnly": true
+    },
+    "rightsRequirements": {
+      "required": true,
+      "instrumentKeys": [
+        "bscs_zh_cn",
+        "cdrisc2_zh_cn",
+        "general_fixed_mindset_zh_cn",
+        "who5"
+      ]
+    },
+    "safetyCapability": {
+      "safetyCapable": false,
+      "productionTriggerEnabled": false
+    },
+    "limitations": [
+      "仅限 12–18 岁且 7–12 年级学生本人非商业作答。",
+      "每项工具的时间范围不同。组合提示仅用于本人反思，不用于心理诊断，也不保证某项做法有效。",
+      "WHO-5 原作 © WHO 2024，CC BY-NC-SA 3.0 IGO。中文版使用 WHO 收录的 Chinese PR 译本。组合报告的提示为平台原创。"
+    ]
+  },
+  "files": {
+    "evidence": "evidence-map.json",
+    "rules": "rules.json",
+    "report": "report.json",
+    "scientific": "scientific.json",
+    "publication": "publication.json",
+    "context": "context.json"
+  },
+  "cognitiveDependencies": [],
+  "packageSchemaVersion": 3
+}

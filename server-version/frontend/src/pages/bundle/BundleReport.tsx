@@ -1,5 +1,6 @@
 import {BundleDerivedReport} from '../../modules/reporting/BundleDerivedReport'
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
+import {usePendingBundleReport} from '../../modules/reporting/usePendingBundleReport'
 import api from '../../api/client'
 import BundleProfileSummary from './BundleProfileSummary'
 import BundleEvidencePanels from './BundleEvidencePanels'
@@ -36,28 +37,8 @@ export default function BundleReport({ report, attemptId, staff, recoveryToken, 
   const [target, setTarget] = useState('')
   const [version, setVersion] = useState('')
   const [reason, setReason] = useState('')
-  const [expiredPoll, setExpiredPoll] = useState<string>()
-  const pollKey = `${attemptId}:${report.analysisId}:${report.retryCount}`
-  const reloadRef = useRef(reload)
-  useEffect(() => { reloadRef.current = reload }, [reload])
-  useEffect(() => {
-    if (!attemptId || report.status !== 'PENDING') return
-    let cancelled = false
-    let timer: ReturnType<typeof setTimeout>
-    const deadline = setTimeout(() => {
-      cancelled = true
-      clearTimeout(timer)
-      setExpiredPoll(pollKey)
-    }, 30_000)
-    const schedule = (delay: number) => {
-      timer = setTimeout(async () => {
-        try { await reloadRef.current(true) } catch { /* A transient read error can recover on the next poll. */ }
-        if (!cancelled) schedule(Math.min(5_000, delay * 2))
-      }, delay)
-    }
-    schedule(800)
-    return () => { cancelled = true; clearTimeout(timer); clearTimeout(deadline) }
-  }, [attemptId, pollKey, report.status])
+  const { expired: pollExpired, restart: restartPolling } = usePendingBundleReport(report.status==='PENDING'&&attemptId
+    ? `${attemptId}:${report.analysisId}:${report.retryCount}` : undefined, () => reload(true))
 
   async function call(path: string, body?: unknown) {
     const res = body === undefined ? await api.get<any>(path) : await api.post<any>(path, body)
@@ -122,6 +103,7 @@ export default function BundleReport({ report, attemptId, staff, recoveryToken, 
   }
 
   const view = report.view
+  const limitations: string[] = (view?.limitations ?? []).filter((value: string) => !view.derivedView?.notices?.includes(value))
   const crossMethod = hasCrossMethodEvidence(view?.evidence ?? [])
   const qualityLabels: Record<string, string> = {
     interpretable: '可解释',
@@ -154,15 +136,16 @@ export default function BundleReport({ report, attemptId, staff, recoveryToken, 
       </ReportCoreSummary>
 
       {error && <ProductStatus kind="error" title="报告操作失败">{error}</ProductStatus>}
-      {report.status === 'PENDING' && (
-        <ProductStatus kind="pending" title={expiredPoll === pollKey ? '综合报告尚未生成' : '正在生成综合报告'}>
-          {expiredPoll === pollKey ? '单项作答已保存，后台生成耗时较长，可点击下方按钮重试。' : '单项作答已保存，系统正在后台汇总结果，页面会自动刷新。'}
-        </ProductStatus>
-      )}
+      {report.status === 'PENDING' && <ProductStatus kind="pending" title={pollExpired ? '综合报告尚未生成' : '正在生成综合报告'}>
+        {pollExpired ? '单项作答已保存，后台生成耗时较长，可重新读取报告。' : '单项作答已保存，系统正在后台汇总，页面会自动刷新。'}
+      </ProductStatus>}
       {report.status === 'FAILED' && <ProductStatus kind="error" title="综合报告生成遇到技术问题">已完成作答不受影响，可重试生成。</ProductStatus>}
       {report.status === 'UNAVAILABLE' && <ProductStatus kind="warning" title="当前无法形成综合结论">现有证据不足以形成可支持的综合结论，请阅读限制说明。</ProductStatus>}
-      {(report.status === 'FAILED' || (report.status === 'PENDING' && (expiredPoll === pollKey || !attemptId))) && (
-        <div data-report-screen-only><ProductButton disabled={busy || report.retryCount >= 5} onClick={() => { setExpiredPoll(undefined); void retry() }}>重试生成报告</ProductButton></div>
+      {(report.status === 'FAILED' || (report.status === 'PENDING' && (pollExpired || !attemptId))) && (
+        <div data-report-screen-only><ProductButton disabled={busy || report.retryCount >= 5} onClick={() => {
+          restartPolling()
+          void retry()
+        }}>重试生成报告</ProductButton></div>
       )}
 
       {view && (
@@ -185,10 +168,10 @@ export default function BundleReport({ report, attemptId, staff, recoveryToken, 
             ? <ReportDetails title="原始指标与质量">{evidenceList}</ReportDetails>
             : <ReportSection title={report.reportDefinition.sections.evidence || '证据'} eyebrow="冻结结果">{evidenceList}</ReportSection>)}
 
-          {view.limitations?.length > 0 && (
+          {limitations.length > 0 && (
             <ReportSection title={report.reportDefinition.sections.limitations || '限制'} eyebrow="阅读限制">
               <ul className="list-disc space-y-1 pl-5 text-sm text-amber-700">
-                {view.limitations.map((value: string) => <li key={value}>{value}</li>)}
+                {limitations.map(value => <li key={value}>{value}</li>)}
               </ul>
             </ReportSection>
           )}
@@ -205,9 +188,14 @@ export default function BundleReport({ report, attemptId, staff, recoveryToken, 
             )
             : <div role="alert" key={block.blockId}><ProductStatus kind="error" title="报告结构不受支持">请联系管理员。</ProductStatus></div>)}
 
-          <div data-report-screen-only>
+          {(staff || !view.derivedView || downloadReport) && <div data-report-screen-only className="flex flex-wrap items-center gap-3">
+            {!view.derivedView && <ProductButton onClick={() => window.print()}>打印 / 保存科普报告</ProductButton>}
+            {view.derivedView && staff ? <ReportDetails title="专业报告数据">
+              <ProductButton onClick={() => void download()}>导出综合报告 JSON</ProductButton>
+            </ReportDetails> :
             <ProductButton onClick={() => void download()}>导出综合报告 JSON</ProductButton>
-          </div>
+            }
+          </div>}
         </>
       )}
 

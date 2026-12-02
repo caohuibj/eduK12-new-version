@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "randomSeed": "0123456789abcdef0123456789abcdef",
+  "context": {
+    "grade_level": 8
+  },
+  "slots": {
+    "confidence": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "LM-01",
+          "responseValue": "4"
+        },
+        {
+          "itemCode": "LM-02",
+          "responseValue": "4"
+        },
+        {
+          "itemCode": "LM-03",
+          "responseValue": "4"
+        },
+        {
+          "itemCode": "LM-04",
+          "responseValue": "4"
+        }
+      ]
+    },
+    "efficacy": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "LM-01",
+          "responseValue": "4"
+        },
+        {
+          "itemCode": "LM-02",
+          "responseValue": "4"
+        },
+        {
+          "itemCode": "LM-03",
+          "responseValue": "4"
+        },
+        {
+          "itemCode": "LM-04",
+          "responseValue": "4"
+        },
+        {
+          "itemCode": "LM-05",
+          "responseValue": "4"
+        }
+      ]
+    },
+    "value_cost": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "LM-01",
+          "responseValue": "5"
+        },
+        {
+          "itemCode": "LM-02",
+          "responseValue": "5"
+        },
+        {
+          "itemCode": "LM-03",
+          "responseValue": "5"
+        },
+        {
+          "itemCode": "LM-04",
+          "responseValue": "5"
+        },
+        {
+          "itemCode": "LM-05",
+          "responseValue": "5"
+        },
+        {
+          "itemCode": "LM-06",
+          "responseValue": "5"
+        },
+        {
+          "itemCode": "LM-07",
+          "responseValue": "5"
+        }
+      ]
+    }
+  },
+  "expectedKind": "COMPUTED",
+  "expectedRuleIds": [
+    "time_pressure"
+  ]
+}

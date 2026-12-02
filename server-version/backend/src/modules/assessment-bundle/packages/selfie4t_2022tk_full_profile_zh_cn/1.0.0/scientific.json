@@ -1,0 +1,13 @@
+{
+  "maturity": "EXPERIMENTAL",
+  "scope": "冻结六份简体中文试用模块，以原始的逐项里程碑供成年教师本人反思，不转化为考核分数。",
+  "references": [
+    {
+      "id": "interpretation_scope",
+      "citation": "European Union, SELFIEforTEACHERS toolkit, 2022–2023. CC BY 4.0. 平台中文适配和建议无欧盟背书。",
+      "allowedClaims": [
+        "independent_summary"
+      ]
+    }
+  ]
+}

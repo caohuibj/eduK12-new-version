@@ -7,6 +7,7 @@ import {canonicalHash} from '../assessment-runtime/canonical'
 import {getCatalogSourceSnapshot} from '../survey/catalog.sources'
 import type {GovernedArtifact} from '../survey/governed-tool.model'
 import {CatalogSourceError} from '../survey/catalog.sources'
+import {readOnlineStandardSnapshot} from '../survey/standard-triplet.catalog'
 import {assertSurveyDraft,type FormDraft} from '../survey/builder.definition'
 import {readInstance} from './instance'
 import {getSituationPackage} from '../situational/situation-package.registry'
@@ -47,7 +48,10 @@ export async function freezeSurveyNativeSource(tx:Prisma.TransactionClient,actor
    continue
   }
   if(!item?.scaleId||!binding.scaleDisclosure)fail('SURVEY_NATIVE_SCALE_BINDING_REQUIRED')
-  const original=await getCatalogSourceSnapshot({actorUserId:actor,ref:{kind:'SCALE',sourceId:item!.scaleId!,sourceVersion:slot.instrumentVersion}},tx)
+  const standardHash=pack.manifest.definition.slots.find(value=>value.slotKey===binding.slotKey)?.standardCombinationHash
+  if(standardHash&&(component.source.type!=='STANDARD'||component.source.hash!==standardHash))fail('SURVEY_NATIVE_SCALE_DEFINITION_CHANGED')
+  const original=standardHash?await readOnlineStandardSnapshot(tx,'survey-standard:'+component.source.id,standardHash):
+   await getCatalogSourceSnapshot({actorUserId:actor,ref:{kind:'SCALE',sourceId:item!.scaleId!,sourceVersion:slot.instrumentVersion}},tx)
   if(canonicalHash(original.compiledDefinition)!==canonicalHash(component.unit.compiledDefinition))fail('SURVEY_NATIVE_SCALE_DEFINITION_CHANGED')
   native.policies[binding.slotKey]=binding.scaleDisclosure!
   native.reportAudiences[binding.slotKey]=surveyNativeSourceReportAudience({pack,slotKey:binding.slotKey,definition:original.compiledDefinition as ScaleDefinitionV2,

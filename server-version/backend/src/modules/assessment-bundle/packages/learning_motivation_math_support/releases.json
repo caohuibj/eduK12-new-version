@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "learning_motivation_math_support",
+  "releases": [
+    {
+      "releaseKey": "0.2.0",
+      "contentHash": "4a57fe5a17d157f195d3719dbf8c4e743473f6a4c515cb71a09290c4509aeb05",
+      "state": "ONLINE",
+      "allowedEntries": [
+        "TRAINING",
+        "SCHOOL",
+        "SURVEY"
+      ],
+      "review": {
+        "contentHash": "4a57fe5a17d157f195d3719dbf8c4e743473f6a4c515cb71a09290c4509aeb05",
+        "claims": [
+          "cross_source_condition"
+        ],
+        "note": "项目理论讨论，限定本人反馈及现有入口准入。组合无总分，不用于选拔。"
+      }
+    }
+  ]
+}
