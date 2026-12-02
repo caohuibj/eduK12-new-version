@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "hse_managerial_support_zh_cn",
+  "releases": [
+    {
+      "releaseKey": "hse_managerial_support_zh_cn-2026-12",
+      "contentVersion": "1.0.0",
+      "contentHash": "8fdd163d9418ad18b093ff4be98409f52f62d16b034422a9d88b20b6f6589418",
+      "parameterVersion": "default",
+      "reportVersion": "1.3.2-adult-illustrated",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第二波首批，经使用方确认仅用于非商业研究。批准入口为 SURVEY。适用范围沿用现有题本与报告，题本和计分保持原版本，报告补充来源署名及适用许可。 https://www.hse.gov.uk/help/copyright.htm"
+    }
+  ],
+  "readiness": "READY"
+}

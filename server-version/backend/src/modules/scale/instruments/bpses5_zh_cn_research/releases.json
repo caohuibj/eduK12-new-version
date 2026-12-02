@@ -1,5 +1,18 @@
 {
   "toolKey": "bpses5_zh_cn_research",
-  "readiness": "NEEDS_LICENSE",
-  "releases": []
+  "readiness": "READY",
+  "releases": [
+    {
+      "releaseKey": "bpses5_zh_cn_research-2026-12",
+      "contentVersion": "1.0.0",
+      "contentHash": "7b3bf47cb1e9d46f39233041456c64558df239dd14765a73bcb248cbf1fe8ca7",
+      "parameterVersion": "none-v1",
+      "reportVersion": "1.3.1-illustrated",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第二波首批，经使用方确认仅用于非商业研究。批准入口为 SURVEY。适用范围沿用现有题本与报告，题本和计分保持原版本，报告补充来源署名及适用许可。 https://doi.org/10.1007/s10578-023-01583-0"
+    }
+  ]
 }

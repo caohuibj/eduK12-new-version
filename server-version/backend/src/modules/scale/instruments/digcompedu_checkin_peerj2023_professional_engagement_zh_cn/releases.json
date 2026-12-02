@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "digcompedu_checkin_peerj2023_professional_engagement_zh_cn",
+  "releases": [
+    {
+      "releaseKey": "digcompedu_professional_engagement_zh_cn-2026-12",
+      "contentVersion": "1.0.0",
+      "contentHash": "3aaf3754495d087003fe63520c793b5c839927dba90e2ceaa35930c26eeee5a8",
+      "parameterVersion": "default",
+      "reportVersion": "1.0.1-zh-cn-pilot-illustrated",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "state": "ONLINE",
+      "reviewNote": "第二波首批，经使用方确认仅用于非商业研究。批准入口为 SURVEY。适用范围沿用现有题本与报告，题本和计分保持原版本，报告补充来源署名及适用许可。 https://doi.org/10.7717/peerj.18456/supp-1"
+    }
+  ],
+  "readiness": "READY"
+}
