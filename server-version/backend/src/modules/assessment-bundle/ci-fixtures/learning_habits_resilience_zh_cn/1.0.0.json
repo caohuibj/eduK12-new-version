@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "randomSeed": "0123456789abcdef0123456789abcdef",
+  "context": {
+    "birth_year_month": "2012-08",
+    "grade_level": 8
+  },
+  "slots": {
+    "control": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "BSCS-01",
+          "responseValue": "4"
+        },
+        {
+          "itemCode": "BSCS-02",
+          "responseValue": "2"
+        },
+        {
+          "itemCode": "BSCS-03",
+          "responseValue": "2"
+        },
+        {
+          "itemCode": "BSCS-04",
+          "responseValue": "2"
+        },
+        {
+          "itemCode": "BSCS-05",
+          "responseValue": "2"
+        },
+        {
+          "itemCode": "BSCS-06",
+          "responseValue": "4"
+        },
+        {
+          "itemCode": "BSCS-07",
+          "responseValue": "2"
+        },
+        {
+          "itemCode": "BSCS-08",
+          "responseValue": "4"
+        },
+        {
+          "itemCode": "BSCS-09",
+          "responseValue": "2"
+        },
+        {
+          "itemCode": "BSCS-10",
+          "responseValue": "2"
+        },
+        {
+          "itemCode": "BSCS-11",
+          "responseValue": "4"
+        },
+        {
+          "itemCode": "BSCS-12",
+          "responseValue": "2"
+        },
+        {
+          "itemCode": "BSCS-13",
+          "responseValue": "2"
+        }
+      ]
+    },
+    "resilience": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "CDRISC2-01",
+          "responseValue": "2"
+        },
+        {
+          "itemCode": "CDRISC2-02",
+          "responseValue": "2"
+        }
+      ]
+    },
+    "mindset": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "GFM-01",
+          "responseValue": "3"
+        },
+        {
+          "itemCode": "GFM-02",
+          "responseValue": "3"
+        },
+        {
+          "itemCode": "GFM-03",
+          "responseValue": "3"
+        }
+      ]
+    },
+    "wellbeing": {
+      "type": "SCALE",
+      "answers": [
+        {
+          "itemCode": "WHO5-01",
+          "responseValue": "less_than_half"
+        },
+        {
+          "itemCode": "WHO5-02",
+          "responseValue": "less_than_half"
+        },
+        {
+          "itemCode": "WHO5-03",
+          "responseValue": "less_than_half"
+        },
+        {
+          "itemCode": "WHO5-04",
+          "responseValue": "some_of_the_time"
+        },
+        {
+          "itemCode": "WHO5-05",
+          "responseValue": "some_of_the_time"
+        }
+      ]
+    }
+  },
+  "expectedKind": "COMPUTED",
+  "expectedRuleIds": [
+    "make_room"
+  ]
+}
