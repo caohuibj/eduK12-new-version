@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {inspectResourceContract} from './prelaunch-resource-preflight.mjs'
+import {inspectResourceContract, inspectUnchangedProductionRelease} from './prelaunch-resource-preflight.mjs'
 const fixture=()=>{
  const env={CORS_ORIGIN:'https://app.test',COOKIE_SECURE:'true',TRUST_PROXY_HOPS:'1',ASSET_MIGRATION_COMPLETE:'true',DATABASE_URL:'postgresql://u:secret@db/app',PRISMA_CONNECTION_POOL_SIZE:'10',PRISMA_POOL_TIMEOUT:'30',EXPORT_CONCURRENCY:'1',NODE_OPTIONS:'--max-old-space-size=640',BACKGROUND_WORKERS_ENABLED:'false',UNIT_SUBMIT_ADMISSION_LIMIT:'7',AGGREGATE_FINALIZATION_ADMISSION_LIMIT:'3',QUESTIONNAIRE_COMPLETION_ADMISSION_LIMIT:'8'}
  return {services:{postgres:{cpus:1,mem_limit:1073741824,command:['postgres','-c','shared_buffers=256MB','-c','max_connections=80']},redis:{cpus:.25,mem_limit:268435456,command:['redis-server','--maxmemory','128mb','--maxmemory-policy','noeviction']},backend:{cpus:1.75,mem_limit:1073741824,environment:env},worker:{cpus:.75,mem_limit:805306368,stop_grace_period:'45s',environment:{...env,NODE_OPTIONS:'--max-old-space-size=192',PRISMA_CONNECTION_POOL_SIZE:'4',BACKGROUND_WORKERS_ENABLED:'true',WORKER_SHUTDOWN_TIMEOUT_SECONDS:'30'}},frontend:{cpus:.25,mem_limit:134217728,ports:[{host_ip:'127.0.0.1'}]}}}
@@ -162,4 +162,78 @@ test('rejects DATABASE_URL vs Prisma env pool mismatches and trickle maxConcurre
  const replicaReport=inspectResourceContract(replicaBlackHole)
  assert.equal(replicaReport.services['backend-2'].prismaPool,10)
  assert.equal(replicaReport.maximumConfiguredAppConnections,28)
+})
+
+test('report-only worker with heavy consumers explicitly disabled budgets one process',()=>{
+ const reportOnly=fixture()
+ reportOnly.services.worker.mem_limit=536870912 // 512 MiB
+ reportOnly.services.worker.environment.NODE_OPTIONS='--max-old-space-size=192 --max-semi-space-size=16'
+ reportOnly.services.worker.environment.EXPORT_CONCURRENCY='1'
+ // Default (heavy consumers not explicitly disabled) still budgets parent + export child (384 > 332.8 MiB) and fails.
+ assert.throws(()=>inspectResourceContract(reportOnly),/worker heaps leave insufficient native\/subprocess headroom/)
+ // Explicitly disabling heavy consumers via either startup gate budgets 1 copy (192 <= 332.8 MiB) and passes.
+ for(const flag of ['HEAVY_PROCESSING_ENABLED','HEAVY_MAINTENANCE_IDLE_CONFIRMED']){
+  const f=structuredClone(reportOnly)
+  f.services.worker.environment[flag]='false'
+  const report=inspectResourceContract(f)
+  assert.equal(report.services.worker.heapProcessesBudgeted,1)
+  assert.equal(report.maximumConfiguredAppConnections,14)
+ }
+ // Even a report-only worker still enforces single-process 65% heap headroom.
+ const tooSmall=structuredClone(reportOnly)
+ tooSmall.services.worker.environment.HEAVY_PROCESSING_ENABLED='false'
+ tooSmall.services.worker.mem_limit=268435456 // 256 MiB -> 192 > 166.4 MiB
+ assert.throws(()=>inspectResourceContract(tooSmall),/worker heaps leave insufficient native\/subprocess headroom/)
+})
+
+test('inspectUnchangedProductionRelease verifies zero-drift dual-API production cutover and fails closed on drift',()=>{
+ const oldRev='a'.repeat(40), newRev='b'.repeat(40)
+ const oldFe='sha256:'+'1'.repeat(64), oldBe='sha256:'+'2'.repeat(64)
+ const newFe='sha256:'+'3'.repeat(64), newBe='sha256:'+'4'.repeat(64)
+ const labels=(rev,run)=>({'org.opencontainers.image.revision':rev,'io.eduk12.release.source':rev,'io.eduk12.release.producer.run':run})
+ const baseEnv={CORS_ORIGIN:'https://eduk12.top',COOKIE_SECURE:'true',TRUST_PROXY_HOPS:'2',ASSET_MIGRATION_COMPLETE:'true',DATABASE_URL:'postgresql://u:secret@postgres:5432/eduk12_prod',PRISMA_CONNECTION_POOL_SIZE:'12',PRISMA_POOL_TIMEOUT:'30',EXPORT_CONCURRENCY:'1',NODE_OPTIONS:'--max-old-space-size=384 --max-semi-space-size=16',BACKGROUND_WORKERS_ENABLED:'false',UNIT_SUBMIT_ADMISSION_LIMIT:'7',AGGREGATE_FINALIZATION_ADMISSION_LIMIT:'3',QUESTIONNAIRE_COMPLETION_ADMISSION_LIMIT:'8'}
+ const baseline={
+  services:{
+   postgres:{cpus:2.5,mem_limit:1610612736,command:['postgres','-c','shared_buffers=256MB','-c','max_connections=60']},
+   redis:{cpus:0.5,mem_limit:201326592,command:['redis-server','--maxmemory','96mb','--maxmemory-policy','noeviction']},
+   backend:{cpus:2.25,mem_limit:805306368,image:oldBe,labels:labels(oldRev,'100'),environment:baseEnv},
+   'backend-2':{cpus:2.25,mem_limit:805306368,image:oldBe,labels:labels(oldRev,'100'),ports:[{host_ip:'127.0.0.1',published:'18081',target:3000}],environment:baseEnv},
+   worker:{cpus:0.75,mem_limit:536870912,image:oldBe,labels:labels(oldRev,'100'),stop_grace_period:'45s',environment:{...baseEnv,NODE_OPTIONS:'--max-old-space-size=192 --max-semi-space-size=16',PRISMA_CONNECTION_POOL_SIZE:'3',BACKGROUND_WORKERS_ENABLED:'true',HEAVY_PROCESSING_ENABLED:'false',HEAVY_MAINTENANCE_IDLE_CONFIRMED:'false',WORKER_SHUTDOWN_TIMEOUT_SECONDS:'30'}},
+   frontend:{cpus:0.5,mem_limit:134217728,image:oldFe,labels:labels(oldRev,'100'),ports:[{host_ip:'127.0.0.1',published:'18080',target:80}]},
+  },
+ }
+ const candidate=structuredClone(baseline)
+ for(const svc of ['backend','backend-2','worker']){candidate.services[svc].image=newBe;candidate.services[svc].labels=labels(newRev,'200')}
+ candidate.services.frontend.image=newFe;candidate.services.frontend.labels=labels(newRev,'200')
+ const proof={frontend:{runtimeImageId:newFe},backend:{runtimeImageId:newBe}}
+ const report=inspectUnchangedProductionRelease(candidate,baseline,{images:proof,revision:newRev,producerRun:'200'})
+ assert.equal(report.baselinePreserved,true)
+ assert.equal(report.totalCpu,8.75)
+ assert.equal(report.totalMemoryMiB,3904)
+ assert.equal(report.maximumConfiguredAppConnections,27)
+
+ // Reused unchanged frontend passes when explicitly declared.
+ const reused=structuredClone(candidate)
+ reused.services.frontend=structuredClone(baseline.services.frontend)
+ const reusedReport=inspectUnchangedProductionRelease(reused,baseline,{images:{frontend:{reuseUnchanged:true,reusedFrom:oldRev,runtimeImageId:oldFe},backend:{runtimeImageId:newBe}},revision:newRev,producerRun:'200'})
+ assert.equal(reusedReport.baselinePreserved,true)
+
+ // Any unauthorized configuration drift fails closed.
+ const drifted=structuredClone(candidate)
+ drifted.services.backend.cpus=2.5
+ assert.throws(()=>inspectUnchangedProductionRelease(drifted,baseline,{images:proof,revision:newRev,producerRun:'200'}),/Production configuration changed beyond qualified images and release labels/)
+
+ // Unqualified image or mismatched label fails closed.
+ const badImage=structuredClone(candidate)
+ badImage.services.worker.image=oldBe
+ assert.throws(()=>inspectUnchangedProductionRelease(badImage,baseline,{images:proof,revision:newRev,producerRun:'200'}),/Unqualified worker image/)
+
+ const badLabel=structuredClone(candidate)
+ badLabel.services.backend.labels['io.eduk12.release.producer.run']='999'
+ assert.throws(()=>inspectUnchangedProductionRelease(badLabel,baseline,{images:proof,revision:newRev,producerRun:'200'}),/Incorrect backend release identity/)
+
+ // Non-1536 MiB PG topology is refused.
+ const wrongPg=structuredClone(baseline)
+ wrongPg.services.postgres.mem_limit=1073741824
+ assert.throws(()=>inspectUnchangedProductionRelease(candidate,wrongPg,{images:proof,revision:newRev,producerRun:'200'}),/established one-worker \/ 1536 MiB PostgreSQL topology/)
 })

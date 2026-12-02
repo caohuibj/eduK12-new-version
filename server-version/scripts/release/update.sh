@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Small dispatcher over the operator's existing Compose entry. Default: plan only.
 set -euo pipefail
-apply=false; entry=; live=; next=; rollback=; ops=; roles=; grace=60; data_action=preflight; git_sync=; git_main=
+apply=false; entry=; live=; next=; rollback=; ops=; roles=; grace=60; data_action=preflight; git_sync=; git_main=; baseline=; image_proof=; revision=; producer_run=
 usage() {
   cat <<'EOF'
 update.sh [--apply] frontend|service|content|full --entry COMPOSE_ENTRY
   [--live-profile JSON --next-profile JSON --rollback-profile UNUSED_PATH]
   [--ops-overlay FILE] [--role-sync EXECUTABLE] [--stop-timeout SECONDS]
   [--data-action reuse|preflight|backfill] # full only; default: preflight
+  [--baseline-profile JSON --release-images JSON --release-revision SHA --release-run RUN] # unchanged full release
   [--content-main-sha COMMIT | --scale-main-sha COMMIT] # content mode or post-cutover service/full step
   -- [application service names | existing npm script and its arguments]
 Default is a non-mutating command plan. Images must already be qualified/preloaded.
@@ -23,11 +24,12 @@ while (($#)); do
   case "$1" in
     frontend|service|content|full) [[ -z "$mode" ]] || die 'One mode required'; mode=$1; shift ;;
     --apply) apply=true; shift ;;
-    --entry|--live-profile|--next-profile|--rollback-profile|--ops-overlay|--role-sync|--stop-timeout|--data-action|--content-main-sha|--scale-main-sha)
+    --entry|--live-profile|--next-profile|--rollback-profile|--ops-overlay|--role-sync|--stop-timeout|--data-action|--content-main-sha|--scale-main-sha|--baseline-profile|--release-images|--release-revision|--release-run)
       (($# >= 2)) || die "Missing value for $1"
       case "$1" in
         --entry) entry=$2;; --live-profile) live=$2;; --next-profile) next=$2;;
         --rollback-profile) rollback=$2;; --ops-overlay) ops=$2;; --role-sync) roles=$2;; --stop-timeout) grace=$2;; --data-action) data_action=$2;;
+        --baseline-profile) baseline=$2;; --release-images) image_proof=$2;; --release-revision) revision=$2;; --release-run) producer_run=$2;;
         --content-main-sha|--scale-main-sha)
           [[ -z "$git_sync" ]] || die 'Specify one Git release input flag'
           git_sync=${1#--}; git_sync=${git_sync%-main-sha}; git_main=$2;;
@@ -190,10 +192,17 @@ if [[ "$mode" = full ]]; then
   # mounted read-only into the migrate container alongside the next
   # profile. Like the index check, a failure aborts before the stop.
   preflight_script="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/prelaunch-resource-preflight.mjs"
+  preflight_mounts=(-v "$preflight_script:/tmp/prelaunch-resource-preflight.mjs:ro" -v "$next:/tmp/next-profile.json:ro")
+  preflight_args=(--compose-json /tmp/next-profile.json)
+  if [[ -n "$baseline$image_proof$revision$producer_run" ]]; then
+    [[ -n "$baseline" && -n "$image_proof" && "$baseline" = /* && "$image_proof" = /* ]] || die 'Unchanged full release requires absolute --baseline-profile and --release-images paths'
+    [[ "$revision" =~ ^[a-f0-9]{40}$ && "$producer_run" =~ ^[1-9][0-9]*$ ]] || die 'Unchanged full release requires 40-hex --release-revision and numeric --release-run'
+    preflight_mounts+=(-v "$baseline:/tmp/baseline-profile.json:ro" -v "$image_proof:/tmp/release-images.json:ro")
+    preflight_args+=(--baseline-json /tmp/baseline-profile.json --images-json /tmp/release-images.json --release-revision "$revision" --release-run "$producer_run")
+  fi
   run "$entry" -f "$ops" --profile ops run --rm --no-deps \
-    -v "$preflight_script:/tmp/prelaunch-resource-preflight.mjs:ro" \
-    -v "$next:/tmp/next-profile.json:ro" \
-    migrate node /tmp/prelaunch-resource-preflight.mjs --compose-json /tmp/next-profile.json
+    "${preflight_mounts[@]}" \
+    migrate node /tmp/prelaunch-resource-preflight.mjs "${preflight_args[@]}"
 fi
 if [[ "$mode" != frontend ]]; then run "$entry" stop -t "$grace" "${services[@]}"; fi
 if [[ "$mode" = full ]]; then
