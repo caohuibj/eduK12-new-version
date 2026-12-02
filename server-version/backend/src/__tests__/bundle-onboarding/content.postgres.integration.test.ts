@@ -1,5 +1,10 @@
 import {publishTrainingSourcesFixture,publishStaticMeasurementFixture} from '../fixtures/published-measurement'
 import { beforeAll, afterAll, describe, it, expect, vi } from 'vitest'
+const isolated = await vi.hoisted(async () => {
+  vi.resetModules()
+  const { isolatedTestDatabase } = await import('../fixtures/isolated-test-database')
+  return isolatedTestDatabase(['BUNDLE_PRODUCT_TEST_DATABASE_URL'], 'bundle_content')
+})
 import { PrismaClient, UserRole } from '@prisma/client'
 import crypto, { createHmac, randomUUID, randomBytes } from 'node:crypto'
 import path from 'node:path'
@@ -19,6 +24,7 @@ import { compositeItemSlotKey } from '../../modules/assessment-runtime/slot-set'
 import { installPackage, publishPackage, changePackageStatus } from '../../modules/bundle-product/package-release'
 import { BundleDefinitionProvider } from '../../modules/bundle-product/definition-provider'
 import { getExecutableScalePackage } from '../../modules/scale/onboarding/executable-registry'
+import { scoreScale } from '../../modules/scale/scale-scoring'
 import { hashScaleDefinition } from '../../modules/scale/scale-definition'
 import { getScaleInstrumentRuntimePolicy, getScaleInstrumentSource } from '../../modules/scale/onboarding/instrument-registry'
 import { getLegacyScaleCompatibilityProfile } from '../../modules/scale/policy/legacy-profile'
@@ -27,7 +33,6 @@ import { cognitiveSeeds } from '../../modules/cognitive/generated/seeds'
 import { requireCognitiveRegistryEntry } from '../../modules/cognitive/cognitive.registry'
 import { freezeAssignmentProfile, freezeDataForWrite } from '../../modules/cognitive/profile-freeze'
 import { decryptCognitivePayload } from '../../modules/cognitive/cognitive.security'
-import { integrationDatabaseUrl, requireIsolatedReleaseDatabase } from '../integration/integration-env'
 import { hashRecoveryToken } from '../../services/anonymousAccess'
 
 vi.mock('node:crypto', async importOriginal => {
@@ -88,8 +93,15 @@ const blockedDraftIdentities = new Set([
   'online_learning_regulation_procrastination_zh_cn@0.1.0',
   'online_learning_regulation_procrastination_zh_cn@0.2.0',
 ])
-const cases = [...runnable.map(({ name, pack }) => ({name: blockedDraftIdentities.has(name) ? 'blocked DRAFT candidate: ' + name : name,pack,fixture:readSmoke(pack.manifest.definition.bundleKey,pack.manifest.definition.bundleVersion)})), mixedDriverCase()]
-const url = integrationDatabaseUrl('BUNDLE_PRODUCT_TEST_DATABASE_URL')
+const hasStandardCombination = (pack: (typeof packages)[number]) =>
+  pack.manifest.definition.slots.some(slot => slot.unitType === 'SCALE' && Boolean(slot.standardCombinationHash))
+const cases = [...runnable.filter(p => !hasStandardCombination(p.pack)).map(({ name, pack }) => ({name: blockedDraftIdentities.has(name) ? 'blocked DRAFT candidate: ' + name : name,pack,fixture:readSmoke(pack.manifest.definition.bundleKey,pack.manifest.definition.bundleVersion)})), mixedDriverCase()]
+const wave1Cases = runnable.filter(p => hasStandardCombination(p.pack)).map(({ name, pack }) => ({
+  name,
+  pack,
+  fixture: readSmoke(pack.manifest.definition.bundleKey, pack.manifest.definition.bundleVersion),
+}))
+const url = isolated.url
 const suite = url ? describe : describe.skip
 suite('actual content packages: install, FINAL, canonical report and audiences', () => {
   const suffix = randomUUID(), actor = { userId: 'c4-admin-' + suffix, role: UserRole.ADMIN }
@@ -100,7 +112,6 @@ suite('actual content packages: install, FINAL, canonical report and audiences',
   const cognitiveStatuses = new Map<string, any>()
   beforeAll(async () => {
     process.env.DATABASE_URL = url!; process.env.BUNDLE_PRODUCTS_ENABLED = 'true'; process.env.BUNDLE_REVIEW_SIGNING_KEY = secret
-    requireIsolatedReleaseDatabase(url!)
     db = new PrismaClient({ datasources: { db: { url } } })
     for (const [id, role] of [[actor.userId, 'ADMIN'], [reviewer, 'ADMIN'], [student, 'STUDENT']] as const) {
       await db.user.create({ data: { id, username: id, passwordHash: 'synthetic-only', role, ...(role === 'ADMIN' ? { platformRole: 'SYSTEM_ADMIN' as const } : {}) } })
@@ -131,6 +142,7 @@ suite('actual content packages: install, FINAL, canonical report and audiences',
       await db.user.deleteMany({ where: { id: { in: [actor.userId, reviewer, student] } } })
       await db.$disconnect()
     }
+    await isolated.restore()
     if (oldKey === undefined) delete process.env.BUNDLE_REVIEW_SIGNING_KEY; else process.env.BUNDLE_REVIEW_SIGNING_KEY = oldKey
   }, 60000)
   it('has at least one runnable package; no empty-green lifecycle suite', () => expect(runnable.some(p => !blockedDraftIdentities.has(p.name))).toBe(true))
@@ -297,6 +309,167 @@ suite('actual content packages: install, FINAL, canonical report and audiences',
       }
     }
     await changePackageStatus(db, actor.userId, d.bundleKey, d.bundleVersion, 'RETIRED')
+    expect((await analysis.readReport(attemptId, 'admin')).factsHash).toBe(report.factsHash)
+  }, 90000)
+})
+
+suite('Wave-1 Git-released content packages: install, FINAL, canonical report and audiences', () => {
+  const suffix = randomUUID(), actor = { userId: randomUUID(), role: UserRole.ADMIN }
+  const reviewer = randomUUID(), student = randomUUID()
+  const oldKey = process.env.BUNDLE_REVIEW_SIGNING_KEY
+  let db: PrismaClient, courseId: string
+  let isolatedWave1: Awaited<ReturnType<(typeof import('../fixtures/isolated-test-database'))['isolatedTestDatabase']>>
+  let createBundleProductService: typeof import('../../modules/bundle-product/service').createBundleProductService
+  let readInstance: typeof import('../../modules/bundle-product/service').readInstance
+  let runtime: typeof import('../../modules/composite/composite.service')
+  let analysis: typeof import('../../modules/bundle-product/analysis')
+  let submitCompositeFormSectionFinal: typeof import('../../modules/composite/final-submit.service').submitCompositeFormSectionFinal
+  let submitScaleAssessmentFinal: typeof import('../../modules/scale/scale-final-submit.service').submitScaleAssessmentFinal
+  let grantTrainingStandardCombinationUse: typeof import('../../modules/measurement-content/standard-combination-use').grantTrainingStandardCombinationUse
+  let changeWave1Status: typeof import('../../modules/bundle-product/package-release').changePackageStatus
+
+  beforeAll(async () => {
+    vi.resetModules()
+    const { isolatedTestDatabase } = await import('../fixtures/isolated-test-database')
+    isolatedWave1 = await isolatedTestDatabase(['BUNDLE_PRODUCT_TEST_DATABASE_URL'], 'bundle_wave_one')
+    process.env.DATABASE_URL = isolatedWave1.url!
+    process.env.BUNDLE_PRODUCTS_ENABLED = 'true'
+    db = new PrismaClient({ datasources: { db: { url: isolatedWave1.url } } })
+    await db.user.create({ data: { id: actor.userId, username: 'c4-w1-admin-' + suffix, passwordHash: 'synthetic-only',
+      role: 'TEACHER', platformRole: 'STANDARD', accountDomain: 'TRAINING', teacherApproved: true } })
+    await db.user.create({ data: { id: reviewer, username: 'c4-w1-reviewer-' + suffix, passwordHash: 'synthetic-only',
+      role: 'ADMIN', platformRole: 'SYSTEM_ADMIN', accountDomain: 'TRAINING' } })
+    await db.user.create({ data: { id: student, username: 'c4-w1-student-' + suffix, passwordHash: 'synthetic-only', role: 'STUDENT' } })
+    await db.adminEntryGrant.create({ data: { id: randomUUID(), userId: actor.userId, entry: 'TRAINING', grantedBy: reviewer } })
+    courseId = (await db.course.create({ data: { creatorId: actor.userId, title: 'C4 Wave-1 synthetic smoke',
+      courseCode: 'C4W1-' + suffix, courseType: 'TRAINING_COURSE', status: 'PUBLISHED' } })).id
+    await db.courseStudent.create({ data: { courseId, studentId: student, status: 'ACTIVE' } })
+
+    const { ensureGitScalePublisher } = await import('../../modules/scale/onboarding/git-release-actor')
+    const { loadDeclaredScaleReleases } = await import('../../modules/scale/declarative/load')
+    const { applyGitScaleReleases, lockGitReleaseSnapshot, prepareGitScaleReleases } = await import('../../modules/scale/onboarding/git-release-publication')
+    const { applyBundleGitReleases, prepareBundleGitReleases } = await import('../../modules/bundle-product/git-release')
+    const gitActor = await ensureGitScalePublisher(db)
+    const commit = 'a'.repeat(40)
+    const scaleKeys = [...new Set(wave1Cases.flatMap(({ pack }) => pack.manifest.definition.slots
+      .filter(slot => slot.unitType === 'SCALE').map(slot => slot.instrumentKey)))].sort()
+    const scalePlan = prepareGitScaleReleases(loadDeclaredScaleReleases(path.resolve(__dirname, '../../modules/scale/instruments'), scaleKeys))
+    const bundleKeys = new Set(wave1Cases.map(({ pack }) => pack.manifest.definition.bundleKey))
+    const bundlePlan = (await prepareBundleGitReleases(path.resolve(__dirname, '../../modules/assessment-bundle/packages')))
+      .filter(tool => bundleKeys.has(tool.key))
+    await db.$transaction(async tx => {
+      await lockGitReleaseSnapshot(tx, gitActor)
+      await applyGitScaleReleases(scalePlan, tx, gitActor, commit)
+      await applyBundleGitReleases(bundlePlan, tx, gitActor, commit)
+    }, { timeout: 90_000 })
+
+    ;({ createBundleProductService, readInstance } = await import('../../modules/bundle-product/service'))
+    runtime = await import('../../modules/composite/composite.service')
+    analysis = await import('../../modules/bundle-product/analysis')
+    ;({ submitCompositeFormSectionFinal } = await import('../../modules/composite/final-submit.service'))
+    ;({ submitScaleAssessmentFinal } = await import('../../modules/scale/scale-final-submit.service'))
+    ;({ grantTrainingStandardCombinationUse } = await import('../../modules/measurement-content/standard-combination-use'))
+    ;({ changePackageStatus: changeWave1Status } = await import('../../modules/bundle-product/package-release'))
+  }, 90_000)
+
+  afterAll(async () => {
+    if (db) await db.$disconnect()
+    await isolatedWave1?.restore()
+    if (oldKey === undefined) delete process.env.BUNDLE_REVIEW_SIGNING_KEY; else process.env.BUNDLE_REVIEW_SIGNING_KEY = oldKey
+  }, 60_000)
+
+  it.each(wave1Cases.map(c => [c.name, c] as const))('%s', async (_name, { pack, fixture }) => {
+    const d = pack.manifest.definition
+    const slots = d.slots.filter(s => s.unitType === 'SCALE')
+    const provider = new BundleDefinitionProvider([packageEntry(pack)])
+    const product = createBundleProductService(provider)
+    const createInput = { requestId: randomUUID(), bundleKey: d.bundleKey, bundleVersion: d.bundleVersion,
+      name: d.name, courseId, bindings: slots.map(({ slotKey }) => ({ slotKey })) }
+
+    if (d.bundleKey === 'selfie4t_2022tk_full_profile_zh_cn') {
+      await expect(product.create(actor, createInput)).rejects.toMatchObject({
+        statusCode: 409, message: 'Bundle 内容尚未发布、已停用或审批失效',
+      })
+      const values: Record<string, any> = Object.fromEntries(
+        Object.entries(fixture.context).map(([k, v]) => [k, { state: 'present', value: v }]),
+      )
+      for (const slot of slots) {
+        const sample = fixture.slots[slot.slotKey]
+        if (sample.type !== 'SCALE') throw new Error('Expected SCALE fixture')
+        const scored = scoreScale(getExecutableScalePackage(slot.instrumentKey, slot.instrumentVersion)!.definition, sample.answers as any)
+        expect(scored.quality.status).toBe('interpretable')
+        const metrics = Object.fromEntries(scored.scores.map(score => [score.key, score.value]))
+        for (const ev of pack.evidence.filter(e => e.slotKey === slot.slotKey)) {
+          values[ev.evidenceKey] = { state: 'present', value: metrics[ev.selector] }
+        }
+      }
+      const cloned = structuredClone(pack)
+      cloned.fixtures.valid = { ...cloned.fixtures.valid, values }
+      expect(() => verifyPackageFixtures(cloned)).not.toThrow()
+      await changeWave1Status(db, reviewer, d.bundleKey, d.bundleVersion, 'RETIRED')
+      return
+    }
+
+    for (const slot of slots) {
+      const [releaseRow] = await db.$queryRaw<Array<{ id: string }>>`
+        SELECT id FROM survey_standard_releases WHERE combination_hash = ${slot.standardCombinationHash} AND state = 'ONLINE'
+      `
+      await grantTrainingStandardCombinationUse(actor.userId, releaseRow.id, {
+        requestId: randomUUID(), userId: actor.userId, combinationHash: slot.standardCombinationHash!,
+      }, {
+        tokenVersion: 0, adminSessionId: randomUUID(),
+        adminVerifiedAt: Math.floor(Date.now() / 1000), adminAuthenticationMethod: 'TOTP',
+      })
+    }
+
+    let row = await product.create(actor, createInput)
+    row = await product.publish(actor, row.id, row.revision)
+    const started = await runtime.startUserAttempt(student, row.id)
+    const attemptId = started.attempt.id
+    const principal = { userId: student }
+    const instance = await db.bundleInstance.findUniqueOrThrow({ where: { compositeId: row.id } })
+    const frozen = readInstance(instance)
+    if (frozen.bindings.context.length) {
+      const section = await db.compositeFormSection.findFirstOrThrow({ where: { compositeAssessmentId: row.id }, include: { items: true } })
+      await submitCompositeFormSectionFinal({
+        attemptId, sectionId: section.id, ...principal, submissionId: randomUUID(), attemptEpoch: 1,
+        definitionHash: (started.attempt.currentItem as any).definitionHash,
+        answers: section.items.map(i => {
+          const key = frozen.bindings.context.find(c => c.itemId === i.id)!.contextKey
+          return { formItemId: i.id, value: fixture.context[key] == null ? null : String(fixture.context[key]) }
+        }),
+      })
+    }
+    const contextSnapshotHash = (await runtime.getAttemptState(attemptId, principal)).contextSnapshotHash
+    for (const slot of slots) {
+      const sample = fixture.slots[slot.slotKey], itemId = frozen.bindings.slots.find(b => b.slotKey === slot.slotKey)!.itemId
+      if (sample.type !== 'SCALE') throw new Error('Expected SCALE fixture')
+      const child = await db.assessment.findFirstOrThrow({ where: { compositeAttemptId: attemptId, compositeItemId: itemId } })
+      await submitScaleAssessmentFinal({
+        assessmentId: child.id, ...principal, submissionId: randomUUID(), attemptEpoch: 1,
+        definitionHash: hashScaleDefinition(getExecutableScalePackage(slot.instrumentKey, slot.instrumentVersion)!.definition),
+        contextSnapshotHash, answers: sample.answers as any,
+      })
+    }
+    await runtime.finalizeCompositeAttemptIfReady(attemptId)
+    expect((await db.compositeAssessmentAttempt.findUniqueOrThrow({ where: { id: attemptId } })).status).toBe('COMPLETED')
+    const report = await analysis.readReport(attemptId, 'admin')
+    expect(['READY', 'UNAVAILABLE']).toContain(report.status)
+    const stored = await db.bundleAnalysis.findUniqueOrThrow({ where: { id: report.analysisId } })
+    const facts = decryptCognitivePayload<any>(stored.payloadEncrypted!)
+    expect(canonicalHash(facts)).toBe(report.factsHash)
+    expect(facts.enginePayload.kind).toBe(fixture.expectedKind)
+    expect((facts.enginePayload.payload?.conclusions ?? []).map((c: any) => c.ruleId).sort()).toEqual([...fixture.expectedRuleIds].sort())
+    for (const audience of ['student', 'parent', 'teacher', 'admin'] as const) {
+      const view = (await analysis.readReport(attemptId, audience)).view as any
+      expect(view).toBeTruthy()
+      for (const e of view.evidence.filter((e: any) => e.sourceKind === 'CONTEXT_FACT')) expect(e.value).toEqual({ state: 'redacted' })
+      for (const block of view.blocks ?? []) {
+        expect(pack.report.blocks.find(b => b.blockId === block.blockId)?.audience).toContain(audience)
+        expect(block.evidence.every((e: any) => e.sourceKind !== 'CONTEXT_FACT')).toBe(true)
+      }
+    }
+    await changeWave1Status(db, reviewer, d.bundleKey, d.bundleVersion, 'RETIRED')
     expect((await analysis.readReport(attemptId, 'admin')).factsHash).toBe(report.factsHash)
   }, 90000)
 })
