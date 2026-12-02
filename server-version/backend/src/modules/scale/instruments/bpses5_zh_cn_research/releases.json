@@ -1,18 +1,18 @@
 {
   "toolKey": "bpses5_zh_cn_research",
-  "readiness": "NEEDS_LICENSE",
+  "readiness": "READY",
   "releases": [
     {
       "releaseKey": "bpses5_zh_cn_research-2026-12",
       "contentVersion": "1.0.0",
       "contentHash": "7b3bf47cb1e9d46f39233041456c64558df239dd14765a73bcb248cbf1fe8ca7",
       "parameterVersion": "none-v1",
-      "reportVersion": "1.3.0-illustrated",
+      "reportVersion": "1.3.1-illustrated",
       "allowedEntries": [
         "SURVEY"
       ],
-      "state": "HOLD",
-      "reviewNote": "第二波 S2。Woolgar 等原论文表 1 的最终五题适用 CC BY 4.0。独立简中工作译稿，用于 18 岁以上父母及照顾者本人自评。最终译审、署名呈现和入口审核待确认。 https://doi.org/10.1007/s10578-023-01583-0"
+      "state": "ONLINE",
+      "reviewNote": "第二波首批，经使用方确认仅用于非商业研究。批准入口为 SURVEY。适用范围沿用现有题本与报告，题本和计分保持原版本，报告补充来源署名及适用许可。 https://doi.org/10.1007/s10578-023-01583-0"
     }
   ]
 }

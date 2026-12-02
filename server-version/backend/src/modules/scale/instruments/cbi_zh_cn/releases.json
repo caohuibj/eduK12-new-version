@@ -1,18 +1,18 @@
 {
   "toolKey": "cbi_zh_cn",
-  "readiness": "NEEDS_LICENSE",
+  "readiness": "READY",
   "releases": [
     {
       "releaseKey": "cbi_zh_cn-2026-12",
       "contentVersion": "1.0.1",
       "contentHash": "27563d1da6084b6d90cdfdc52707e5d7681701479322c4878eb58c11c471c783",
       "parameterVersion": "default",
-      "reportVersion": "1.1.0-education-illustrated",
+      "reportVersion": "1.1.1-education-illustrated",
       "allowedEntries": [
         "SURVEY"
       ],
-      "state": "HOLD",
-      "reviewNote": "第二波 S2。丹麦 NFA 允许署名后商用与非商用。本组合为成年人自评简中工作译稿，最终译审、署名呈现和入口审核待确认。 https://nfa.dk/vaerktoejer/spoergeskemaer/spoergeskema-til-maaling-af-udbraendthed-cbi/copenhagen-burnout-inventory-cbi"
+      "state": "ONLINE",
+      "reviewNote": "第二波首批，经使用方确认仅用于非商业研究。批准入口为 SURVEY。适用范围沿用现有题本与报告，题本和计分保持原版本，报告补充来源署名及适用许可。 https://nfa.dk/vaerktoejer/spoergeskemaer/spoergeskema-til-maaling-af-udbraendthed-cbi/copenhagen-burnout-inventory-cbi"
     }
   ]
 }

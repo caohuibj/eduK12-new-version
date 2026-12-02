@@ -7,12 +7,13 @@
       "contentVersion": "1.0.0",
       "contentHash": "ae9297f2460ecf8961f38a5c279b70ed336634f3e767f12eee100caf15baf407",
       "parameterVersion": "default",
-      "reportVersion": "1.0.0-zh-cn-pilot-illustrated",
+      "reportVersion": "1.0.1-zh-cn-pilot-illustrated",
       "allowedEntries": [
         "SURVEY"
       ],
-      "state": "HOLD",
-      "reviewNote": "第二波 S4。PeerJ 高校问卷附件标注 CC BY 4.0，当前题本用途限非商业。仅审阅高校教师自评的非商研究用途。最终译审、署名呈现和用途约束待确认。 https://doi.org/10.7717/peerj.18456/supp-1"
+      "state": "ONLINE",
+      "reviewNote": "第二波首批，经使用方确认仅用于非商业研究。批准入口为 SURVEY。适用范围沿用现有题本与报告，题本和计分保持原版本，报告补充来源署名及适用许可。 https://doi.org/10.7717/peerj.18456/supp-1"
     }
-  ]
+  ],
+  "readiness": "READY"
 }
