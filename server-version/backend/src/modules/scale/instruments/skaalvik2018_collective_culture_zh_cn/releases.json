@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "skaalvik2018_collective_culture_zh_cn",
+  "releases": [
+    {
+      "releaseKey": "skaalvik2018_collective_culture_zh_cn-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.0.1-wave3-illustrated",
+      "contentHash": "335989ab65d89ae35143f5797488e986efe2e523e77a8c185569c2c085ef8c74",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://doi.org/10.1007/s11218-018-9464-8"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "sswq16_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "sswq16_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.1",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-wave3-illustrated",
+      "contentHash": "651b20917021d8cbb0ad46bcd15d943671b4fb338ddeb4fcc4f0ed4c6e7107c0",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://bradfordatrpartnership.co.uk/Resources/3%20Resilience/Student%20and%20Teacher%20Well-being%20Scales/Student%20Wellbeing%20Questionnaire.pdf"
+    }
+  ]
+}

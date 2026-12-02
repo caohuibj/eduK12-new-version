@@ -1,0 +1,93 @@
+{
+  "toolKey": "cesd10_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "depressive_symptoms"
+    ],
+    "scoreOrder": [
+      "depressive_symptoms"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "depressive_symptoms",
+        "headline": "先把这一周怎样难受说清楚，不必急着给自己下结论",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份记录只回看过去一周。十题按原计分方向整理后相加，总分范围0–30；数字越大，整体表示相关困扰报告得更多，不等于每一种体验都出现得同样频繁。希望和快乐两题已经按原规则转换，不是把它们本身当成问题。\n\n例如，有些日子睡得不安稳，平常的小事也变得费力；也可能某些事情仍有乐趣，同时觉得孤独。同一个总分可以来自不同经历，所以更值得一起看的，是当时发生了什么、哪些事情受到影响、有没有稍微轻松的时刻。分数不评价你这一周过得好不好，也不要求你靠更努力把感受改变。\n\n如果已有某个人、某种安排能提供支持，可以继续使用；如果仍很吃力，也可以把困难讲具体，请人一起考虑现实帮助。求助不需要先达到某条分数线，少一些相关回答也不否定真实的难受。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "挑一两件这一周的具体经历，简单记下当时的心情、睡眠或精力，以及对日常事情的影响；若有相对轻松的时刻，也可以记下差别。"
+          },
+          {
+            "category": "support",
+            "text": "愿意时向可信任的人说明一项具体需要，例如陪伴、协助处理事务或一起寻找专业支持；若困扰持续、加重或影响生活，可把记录带给合格专业人员讨论。"
+          },
+          {
+            "category": "support",
+            "text": "如有迫切的人身安全顾虑，优先寻求现实中的即时帮助；不依据问卷分数决定是否安全，也不等结果“够高”再行动。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本中文工作译稿尚未验证，当前不作个人分级，不能诊断或判断自伤风险；较少报告也不证明安全或无需支持。漏答不当0分。",
+      "仅供经审批的成人研究。结果须结合答题情境与支持流程解读。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "题本来源：Center for Epidemiological Studies Depression Scale Short Form — CMU PMBC10。https://www.cmu.edu/common-cold-project/measures-by-study/psychological-and-social-constructs/other-psychological-measures/pmbc_ces-d.pdf"
+    ],
+    "disclaimer": "仅供成人研究与自我了解，不用于心理诊断。本中文为独立工作译稿，尚未验证；公开版权不代表原作者认可此翻译或自填适配。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "cesd10_zh_cn_research/1.0.0/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

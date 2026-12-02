@@ -1,0 +1,110 @@
+{
+  "toolKey": "ccfq18_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "cognitive_control_over_emotion",
+      "appraisal_and_coping_flexibility"
+    ],
+    "scoreOrder": [
+      "cognitive_control_over_emotion",
+      "appraisal_and_coping_flexibility"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "cognitive_control_over_emotion",
+        "headline": "压力来了，给注意力和行动留一点余地",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一组九题按原方向整理后的均分在1–7之间。数字越大，表示你更认同自己在通常压力情境中能把注意从困扰的想法、情绪带回来，较有调节空间；它不是客观注意能力或实际成功率。\n\n例如，事情出错后，脑中一直重播刚才的画面，眼前别人在说什么也难听进去；另一些时候，虽然仍不好受，却能暂时把注意带回交流。如果某种条件已帮助你做到这一点，可以保留；如果当下很难，也可以先看疲劳、任务负担和支持是否合适，而不是要求自己立刻控制一切。情绪仍在与继续处理一件事，并不一定互相排斥。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次压力让你分心的经历，分开记下当时的想法、眼前要处理的事，以及有没有某种环境或支持让你容易回来。"
+          },
+          {
+            "category": "strategy",
+            "text": "下次愿意尝试时，先承认“我现在被这件事牵住了”，再选一个眼前可辨认的关注点，例如听清对方的问题；若负担过重，也可以暂停或协调支持，不靠强压情绪完成。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "appraisal_and_coping_flexibility",
+        "headline": "不同解释与不同办法，都需要放回实际条件",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一组九题均分在1–7之间。数字越大，表示你更认同自己通常会换角度理解压力事件、权衡不止一种应对办法；不表示每个决定都正确，也没有跨两个方面的总分。\n\n例如，收到一条简短回复时，“对方不想理我”和“对方正在忙”是不同解释，等一等或找合适的时机问清则是不同做法。若你愿意，可以多留一个可能，同时用事实核对。灵活不是永远想得更多，更不是替不合理的对待找积极借口；有些情境需要直接处理，资源有限时也不必逼自己列满选项。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一个不太棘手的压力事件，分别写出“已知事实、最先想到的解释、另一个可能”，不把猜测直接当事实。"
+          },
+          {
+            "category": "strategy",
+            "text": "为它找两种可行回应，比较时间、资源、安全和自己的意愿，再选一项；想不到时可以请可信任的人一起梳理，不要求每种解释都积极。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这是用于18岁以上成人自我观察的中文工作译稿，尚未验证，无高低分界或诊断结论；只呈现两个自述均分，漏答不当最低分。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "题本来源：Gabrys et al. (2018) final 18-item English, Table 1 administration ordering。https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.02219/full"
+    ],
+    "disclaimer": "仅用于成人研究候选与自我观察；中文工作译稿未经验证，不用于心理诊断或治疗效果判定。两个分量表是自述体验，不是完整ACT心理灵活性。报告解释和建议由平台原创，不是原作者临床方案。© 2018 Gabrys, Tabri, Anisman and Matheson. Gabrys, R. L., Tabri, N., Anisman, H., & Matheson, K. (2018). Cognitive Control and Flexibility in the Context of Stress and Depressive Symptoms: The Cognitive Control and Flexibility Questionnaire. Frontiers in Psychology, 9, 2219. https://doi.org/10.3389/fpsyg.2018.02219 原英文最终18题及指导语依据Table 1与正文；CC BY 4.0：https://creativecommons.org/licenses/by/4.0/ 本平台于2026-10-25制作中文工作译稿、数字呈现及原创通俗反馈，均非原作者审定或背书；中文译稿未经验证。改动为英文转中文、只翻译已知两端选项、增加平台报告，不改变原18题顺序和计分。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "ccfq18_zh_cn/1.0.0/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

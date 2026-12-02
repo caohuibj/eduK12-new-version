@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "skaalvik2016_time_pressure_zh_cn",
+  "releases": [
+    {
+      "releaseKey": "skaalvik2016_time_pressure_zh_cn-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.0.1-wave3-illustrated",
+      "contentHash": "d02ecea074576686aeb82d415506281693577fa4e11f56cac2e6c9fe84888ada",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://doi.org/10.4236/ce.2016.713182"
+    }
+  ]
+}

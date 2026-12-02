@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "wibps7_adolescent_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "wibps7_adolescent_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-wave3-illustrated",
+      "contentHash": "61a55d5952d229115182ee341527a0972d4f8a384b2e333b3d9ee85f07a81d6c",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://www.mdpi.com/1660-4601/17/16/5892"
+    }
+  ]
+}

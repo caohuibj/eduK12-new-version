@@ -1,0 +1,93 @@
+{
+  "toolKey": "brcs4_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "resilient_coping"
+    ],
+    "scoreOrder": [
+      "resilient_coping"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "resilient_coping",
+        "headline": "面对困难时，找到自己用得上的应对办法",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四题整理的是你通常面对困难时的做法：尝试不同办法、调节自己的反应、看待可能的成长，以及在损失后寻找可以弥补的部分。总分范围4–20，数值越大，表示这次整体更认可题目所描述的应对做法；它不测你承受了多少压力，也不表示恢复得更快。\n\n例如，一个原定安排突然取消，你也许会先查清还能改变什么、寻找替代方案；也可能需要先休息，或找人一起承担。能调节的是自己接下来怎样回应，不等于必须控制住所有情绪，更不等于能控制事情的结果。经历损失后暂时找不到好处，也不意味着应对失败。\n\n如果你已有一个能帮助自己缓过来、重新着手的做法，可以保留；如果眼前的事太重，不妨把“我应该更坚强”换成“我现在缺哪一种支持”。这些例子供你对照，不是系统已从总分判断出你具体做了什么。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "拆开局面：选一件最近的小困难，分别写下“能稍作改变的”“需要他人或资源的”“暂时不能改变的”，不要把所有部分都列成自己的责任。"
+          },
+          {
+            "category": "strategy",
+            "text": "选一个承受得起的动作：例如问清一个截止时间、收集一条信息，或试一种替代做法。先确定下一步，不要求一次解决整件事。"
+          },
+          {
+            "category": "support",
+            "text": "给休息和求助留位置：可以向可靠的人具体说“我需要你陪我商量这一步”或“这件事能否一起分担”。有损失时，不必急着把它解释成成长。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "中文为尚未完成译审和本地验证的研究工作稿，没有可用的中文分档或人群排名。四题需完整作答，漏答保留缺失，不补成0或最低分。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "题本来源：BRCS family (Sinclair & Wallston 2004); independent Chinese research adaptation from open 2016 wording with five-point format。https://link.springer.com/article/10.1186/s12955-016-0534-3"
+    ],
+    "disclaimer": "供成年人回顾面对困难时的应对做法，不用于诊断、选拔或排名。中文为独立研究工作稿。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "brcs4_zh_cn_research/1.0.0/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

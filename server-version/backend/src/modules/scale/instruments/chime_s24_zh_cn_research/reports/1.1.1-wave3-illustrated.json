@@ -1,0 +1,221 @@
+{
+  "toolKey": "chime_s24_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "external_awareness",
+      "internal_awareness",
+      "acting_awareness",
+      "thoughts_relativity",
+      "insightful_understanding",
+      "nonjudgmental_acceptance",
+      "nonreactive_decentering",
+      "openness",
+      "total"
+    ],
+    "scoreOrder": [
+      "external_awareness",
+      "internal_awareness",
+      "acting_awareness",
+      "thoughts_relativity",
+      "insightful_understanding",
+      "nonjudgmental_acceptance",
+      "nonreactive_decentering",
+      "openness",
+      "total"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "external_awareness",
+        "headline": "周围的体验：留意一点，不必时时扫描",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份报告带走一句话：从一个适合自己的日常片段开始，不把正念变成新考核。\n\n八个侧面各三题均分，整体是二十四题均分，均为1–6；统一方向后，较大表示更常报告相应觉察和回应方式。没有固定的过去一周或一月窗口。例子只是回顾提示，不是系统已查明你的生活。\n\n这一项越大，表示更常留意环境细节、声音及风或阳光等感受。例如，坐在窗边时注意到光线变化，不必同时分析所有细节。已有自然的留意方式可以保留，也不要求一直警觉或为了分数寻找特别体验。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "在安全、不赶时间且愿意的时候，只留意一个自然出现的颜色、声音或触感，然后继续原来的事。觉得不舒服或不合适就停止，不需要维持更久来证明专注。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "internal_awareness",
+        "headline": "内心的体验：可以先知道一个大概",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一项三题均分1–6，越大表示更常自述注意到心情变化和正在经历的感受，不代表每次都能准确说出情绪，也不是内心没有矛盾。\n\n例如，谈话结束后才发现自己有些紧绷，也是一条可以回顾的线索。忙碌、疲惫和情境会影响能留意多少，问卷不能判定原因。\n\n如果你已有辨认感受的方式，可以保留；暂时说不清时，也不用继续追问自己直到找到正确答案。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次愿意想起的谈话，用一个大致的词描述当时感受，再问有没有一个现实需要。可以说“不清楚”，不必反复检查内心，也不要求告诉别人。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "acting_awareness",
+        "headline": "专注行动：较少自动分心，不是分心更多",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题统一方向后的均分1–6。统一计分方向后，越大表示这次更常自述注意正在做的事、较少被回忆或其他念头带走，不是走神更频繁，也不是客观注意力成绩。\n\n例如，读完一段才发现思绪已到别处，可以回到需要的地方。这个例子不代表系统知道你的阅读表现。\n\n已有让任务清楚的小安排可以保留；走神不等于不认真，疲劳、环境和任务要求也值得考虑。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一件普通的小事，先说清当前一步要做什么。发现分心后，找到能接续的位置再回来；若任务或资源不合适，可先调整条件，不要求自己从不走神。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "thoughts_relativity",
+        "headline": "想法的可变性：给新信息留位置",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一项三题均分1–6，越大表示更常意识到自己的想法未必都是事实，连坚信的看法也可能变化；不是要求怀疑所有判断或否认已经明确的事实。\n\n例如，对方没回复消息时，“对方不重视我”是一种解释，原因仍可能需要确认。这是例子，不是问卷已发现你的具体想法。\n\n如果你已能在有新信息时调整看法，可以保留；涉及真实风险或不公时，也不需要为了换角度把问题说成没关系。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "把一个愿意回顾的判断分成“观察到什么”和“我怎样解释”，再留一个尚待确认的问题。只核对重要的一项，不必为每个念头寻找反面答案。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "insightful_understanding",
+        "headline": "放宽小事的看法：轻松不是强迫发笑",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一项三题均分1–6，越大表示更常自述发现自己把小事看重、无端为难自己时，能有一点轻松或幽默的距离。它不是实际洞察力测验，也不要求觉得所有困难都好笑。\n\n例如，一处不影响使用的排版反复改了很久，后来发现可以先交付再调整。这里只是小事情的例子，真实损失、伤害和压力不需要被淡化。\n\n已有能让小事松一点的办法可以保留；现在笑不出来，也不表示做得不够好。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一件确实属于小事的烦恼，问“最低限度需要处理什么？”先做那一步即可。若事情并不小，就认真处理或找支持，不用拿幽默劝自己忍下去。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "nonjudgmental_acceptance",
+        "headline": "善意看待自己：理解和负责可以同时存在",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "三题均分1–6，越大表示更常报告面对错误和困难时仍善待自己、少作整体否定。这不是是否值得关爱的评分，也不要求把错误说成正确。\n\n例如，发现遗漏后，可以承认影响、补上步骤，而不加一句“我这个人就是糟糕”。例子不是系统已看到你的错误。\n\n如果已有公允的自我回应，可以继续；如果暂时做不到，也不必因为“不会善待自己”再责备一轮。现实支持同样重要。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "把一次总的自责改成具体事实、影响和一个可行的下一步。可以用平实语气，不必说积极口号；需要别人协助或承担相应责任时也一起说清。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "nonreactive_decentering",
+        "headline": "与念头保持距离：看见它，再选回应",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一项三题均分1–6，越大表示更常自述能觉察念头和感受、稍微退后一点，不马上被卷走；不是没有情绪，也不是把现实问题置之不理。\n\n例如，担心被批评时想立刻发一条辩解消息，可以先留意自己正在担心，再判断信息和时机。这个例子并非个人行为推断。\n\n已有合适的停顿可以保留；停不下来时也可以先休息或求助，不要求自己独自处理强烈感受。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "在安全且不耽误必要行动时，试着说“我注意到自己有这个想法”，再确认眼前真正需要的一个动作。无需赶走念头，也不要以停顿为由忽略紧急现实需要。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "openness",
+        "headline": "面对不舒服：较少急着避开，不是更能忍痛",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这三题都反向整理，均分1–6。越大表示这次较少自述急于分散注意、赶走不愉快情绪或避开疼痛，不表示不适更多，更不是忍痛能力。\n\n例如，轻微烦躁时先知道自己不舒服，再决定暂停或找人商量，是一个可能的选择。暂时转移注意也可能适合当时需要，问卷不判断每种应对的对错。\n\n开放不要求停用必要照护、留在有害情境或接触让自己承受不了的内容；安全、休息和求助应保留。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "support",
+            "text": "只在轻微、愿意且安全的情况下辨认感受，再选休息、转移注意、求助或继续。若不舒服加重，可以停止；疼痛或其他健康问题应获得合适照护，不用靠忍耐证明开放。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "total",
+        "headline": "整体体验：总览不能替代八个侧面",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "总均分由二十四题统一方向后平均，范围1–6，较大表示这次整体更常报告这些觉察与回应方式。它不是正念资格或练习疗效分，也没有中文等级。\n\n例如，容易注意环境，却很难善待出错的自己，和其他组合可能得到相近总数；这只是解释总览的例子，不能从均分确定你的具体组合。\n\n已有适合的做法可以保留，也可以从一个想了解的侧面选一小步。短侧面只作谨慎回顾，不需要把八项都练到更大。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "从真实生活选一个最值得关注的片段，只挑一个侧面和一个可选动作。之后看看是否更贴近需要，而不是只看数字有没有变化；不适合就调整或跳过。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "各侧面仅3题，本独立中文稿尚未验证；不作强弱排名、诊断或练习疗效判断。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "题本来源：CHIME-S24 English Supplementary Table S1 (Karl et al., 2024); independent Chinese working translation。https://link.springer.com/article/10.1007/s12671-024-02302-z"
+    ],
+    "disclaimer": "用于成人回顾日常正念体验，不是考试或诊断。中文为平台独立工作译稿。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "chime_s24_zh_cn_research/1.0.1/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

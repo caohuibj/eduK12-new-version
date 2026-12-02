@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "ipip_negative_expressivity10_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "ipip_negative_expressivity10_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.1",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-wave3-illustrated",
+      "contentHash": "db881941217057cefaa71b9b19f9e137689997752b96224ecd2eb7d4aecfbaa7",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://ipip.ori.org/newEmotionalIntelligenceKey.htm"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "erss19_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "erss19_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-wave3-illustrated",
+      "contentHash": "d200e5e58c8c831c28abe034ee14064ba2982bce7813f79cbbda7200f1074186",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.01486/full"
+    }
+  ]
+}

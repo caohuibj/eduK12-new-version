@@ -1,0 +1,91 @@
+{
+  "toolKey": "skaalvik2018_supportive_colleagues_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.0.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "supportive_colleagues"
+    ],
+    "scoreOrder": [
+      "supportive_colleagues"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "supportive_colleagues",
+        "headline": "同事支持：从工作条件看本次感受",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这部分关注遇到教育教学问题时，同事能否提供帮助，以及日常关系是否友好、彼此关心。它反映你感受到的支持条件，不评价你合不合群。比如，遇到一节难推进的课时，有人愿意一起讨论教学安排；这只是例子，不表示问卷确认了你的经历。分数越高，表示你对同事互助、友好与关心的认同越强；分数较低不能据此认定同事不愿合作。\n\n本次采用明确标为项目改造的六级作答和完整作答题均分1–6；不是原作者正式个体计分或官方中文版，也不能与其他教师作常模排名。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次需要教学帮助的情境：你找了谁、得到什么帮助，还有哪一步没有着落？"
+          },
+          {
+            "category": "environment",
+            "text": "安全可行时，与年级或教研组约定一个具体互助渠道，明确求助主题、回应方式与可共享材料；敏感问题仍保留私下沟通方式。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "来源：Skaalvik与Skaalvik 2018年研究发表的英文题文；当前简体中文题项为项目工作译稿，六点响应的中间类别仅数字及完整作答均分均为项目改造，未获原作者或中国教师样本的测量验证。",
+      "仅反映一位教师的个人工作条件感受；不能从这份结果判断学校、领导、学生或教师个人的实际能力和责任。",
+      "没有已确认的中国教师常模、阈值、百分位或高/中/低等级；不用于医学诊断、绩效问责、招聘选拔或学校排名。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "来源署名：Einar M. Skaalvik 和 Sidsel Skaalvik，原论文按 CC BY 4.0 授权。https://doi.org/10.1007/s11218-018-9464-8 。许可文本 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "disclaimer": "仅供教师工作条件自我反思；项目均分要求全部题目作答，任何漏答不补0、不形成完整解释。各工具单独反馈，不合成七工具JD-R总分。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "skaalvik2018_supportive_colleagues_zh_cn/1.0.0/1.0.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

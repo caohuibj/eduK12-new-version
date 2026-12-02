@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "ipip_neo_c1_self_efficacy10_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "ipip_neo_c1_self_efficacy10_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.0.2-wave3-illustrated",
+      "contentHash": "99c88b01aa596875b10b95a65aa43dc10c4c3ad73bdffdf0546e21d327b7ff2c",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://ipip.ori.org/newNEOKey.htm"
+    }
+  ]
+}

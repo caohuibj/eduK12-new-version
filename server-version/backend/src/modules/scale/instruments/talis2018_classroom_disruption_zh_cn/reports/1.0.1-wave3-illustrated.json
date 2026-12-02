@@ -1,0 +1,90 @@
+{
+  "toolKey": "talis2018_classroom_disruption_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.0.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "classroom_disruption"
+    ],
+    "scoreOrder": [
+      "classroom_disruption"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "classroom_disruption",
+        "headline": "课堂气氛：从一个具体班级看教学条件",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这部分帮助你回顾目标班级的开课安静、教学被打断、噪声及学习氛围。方向统一后的1–4均分越大，表示这次自述的课堂扰乱越多，不代表你的课堂管理能力越差，也不意味着学生被定性为“难管理”。例如，开课后需要多久才能开始教学、哪种打断最容易反复出现，都比一个笼统标签更便于讨论。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "想一节最近的目标班级课，记录一次最常见的打断及其发生环节，区分任务说明、课堂转换、学生需要与环境条件。"
+          },
+          {
+            "category": "environment",
+            "text": "与同年级教师或支持人员商量一个小调整，例如统一过渡环节的提示、明确求助方式或协调对特定需要的支持；先观察是否减少同一类打断，而不是要求自己独自解决所有问题。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "只描述按原规则选定的一个班级，不能代表所有任教班级或整所学校。41B须反向；均分不能与OECD因子分或国外常模直接比较。 若目标班级完全或主要针对有特殊教育需要的学生，原问卷跳过该题组，本选用工具也不适用。",
+      "本独立选用工具只给项目等权原始均分，不是OECD因子分；未建立独立施测效度、中国教师常模、百分位或分级线。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "来源署名：经济合作与发展组织（OECD），TALIS 2018 中国上海教师问卷，对应题组见原件。https://webfs.oecd.org/talis/CSH_Shanghai_China_TALIS_2018_questionnaires.zip"
+    ],
+    "disclaimer": "仅用于本次工作条件回顾；不诊断、考核或排名。所有题目均有有效回答才生成项目均分，缺失不补0、不插补；四工具分别解释，不计算JD-R合计。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "talis2018_classroom_disruption_zh_cn/1.0.0/1.0.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

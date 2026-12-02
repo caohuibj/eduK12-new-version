@@ -1,0 +1,93 @@
+{
+  "toolKey": "mslq_critical_thinking5_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "course_critical_thinking_strategy"
+    ],
+    "scoreOrder": [
+      "course_critical_thinking_strategy"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "course_critical_thinking_strategy",
+        "headline": "在这门课里，怎样从结论再往下问一步",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "先确认说的是同一门课\n\n这五题应围绕作答前选定的同一门课程理解。平均分范围1–7，越大表示你这次更认可自己会在这门课中检查依据、比较解释，并形成自己的想法。它不是答对了多少题，也不是智商、一般推理能力或辩论本领。若作答时混用了几门课，就不适合把这个结果当作某门课的策略记录。\n\n把“批判性思考”放回一段材料\n\n例如，材料说“这个办法有效”，你可以接着问：依据是什么？在什么条件下观察到的？还有没有别的解释？这不等于必须反驳老师，也不表示凡事都不可信；在证据足够时接受结论，同样可以是认真思考后的选择。这里是学习情境的例子，不是系统已看到你怎样完成作业。\n\n如果你已有核对理由、提出问题的习惯，可以保留具体有效的做法；如果在这门课中很少有机会这样做，也不必把它认作“我不会思考”。课程安排、背景知识、材料难度、时间和讨论机会，都可能影响你采用什么做法。一个均分不能分清原因，也不能告诉你五种做法中哪一种最强。\n\n下面的尝试只围绕这门课，不要求你对每一句话都查个究竟。选一个重要、值得弄清的问题，做一次有边界的核对就可以。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选这门课的一段材料，用自己的话写出一个结论，再标出它依靠的证据或理由。分清“我看到了依据”和“我因为来源可信而暂时接受”，不必把暂时无法核实当成错误。"
+          },
+          {
+            "category": "strategy",
+            "text": "为同一个结论试写一种可能的其他解释，再问：需要什么信息，才能比较两者？若背景知识不够，可以先查一个关键概念、看一个例子，或请老师说明；不要求为了“独立思考”而独自解决所有问题。"
+          },
+          {
+            "category": "support",
+            "text": "把仍不清楚的地方整理成一个具体问题，带到适合的提问或讨论机会中。之后看自己是否更清楚依据和适用条件，而不只追求问卷分数上升；没有安全、合适的公开发言机会时，也可先采用书面或私下询问。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "独立中文成人课程研究稿尚未验证，无跨课程等级；仅描述同一门课的自述策略，不测智商或固定能力。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "题本来源：MSLQ Critical Thinking subscale (five items)。https://files.eric.ed.gov/fulltext/ED338122.pdf"
+    ],
+    "disclaimer": "依据 Pintrich、Smith、Garcia、McKeachie（1991）MSLQ手册的完整五题模块。独立中文工作译稿，非作者背书；仅供成人大学课程研究与反思，不用于学生筛选、排名或诊断。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "mslq_critical_thinking5_zh_cn_research/1.0.1/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

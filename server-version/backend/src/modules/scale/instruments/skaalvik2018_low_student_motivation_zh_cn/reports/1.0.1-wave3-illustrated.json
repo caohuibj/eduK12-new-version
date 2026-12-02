@@ -1,0 +1,91 @@
+{
+  "toolKey": "skaalvik2018_low_student_motivation_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.0.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "low_student_motivation"
+    ],
+    "scoreOrder": [
+      "low_student_motivation"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "low_student_motivation",
+        "headline": "学生低学习动机：从工作条件看本次感受",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这部分关注你对学生学习兴趣、遇到挑战后的坚持、认真程度和努力投入的感受。它是教师感受到的教学工作要求，不是直接测量每位学生的内在动机。比如，某项任务开始后学生很快停止尝试，也可能与任务难度、理解情况和支持条件有关。分数越高表示你更认同学生低兴趣或难以持续投入的情境较多，不能由此推断学生懒惰或教师缺乏感染力。\n\n本次采用明确标为项目改造的六级作答和完整作答题均分1–6；不是原作者正式个体计分或官方中文版，也不能与其他教师作常模排名。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一项学生参与不理想的任务，观察困难发生在启动、理解要求、持续尝试还是反馈之后。"
+          },
+          {
+            "category": "environment",
+            "text": "与同事或学生讨论任务的难度、意义和支持方式，尝试一个更明确的起步步骤，再观察是否有所变化。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "来源：Skaalvik与Skaalvik 2018年研究发表的英文题文；当前简体中文题项为项目工作译稿，六点响应的中间类别仅数字及完整作答均分均为项目改造，未获原作者或中国教师样本的测量验证。",
+      "仅反映一位教师的个人工作条件感受；不能从这份结果判断学校、领导、学生或教师个人的实际能力和责任。",
+      "没有已确认的中国教师常模、阈值、百分位或高/中/低等级；不用于医学诊断、绩效问责、招聘选拔或学校排名。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "来源署名：Einar M. Skaalvik 和 Sidsel Skaalvik，原论文按 CC BY 4.0 授权。https://doi.org/10.1007/s11218-018-9464-8 。许可文本 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "disclaimer": "仅供教师工作条件自我反思；项目均分要求全部题目作答，任何漏答不补0、不形成完整解释。各工具单独反馈，不合成七工具JD-R总分。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "skaalvik2018_low_student_motivation_zh_cn/1.0.0/1.0.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "toolKey": "skaalvik2016_time_pressure_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.0.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "time_pressure"
+    ],
+    "scoreOrder": [
+      "time_pressure"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "time_pressure",
+        "headline": "时间压力：从工作条件看本次感受",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这部分关注工作量、备课时间被挤占，以及学校日常安排中是否有休息和恢复的空间。它描述时间与工作任务之间的关系，不评价你够不够能吃苦。比如，会议和材料整理集中时，备课可能被迫移到下班以后；这仅是说明，不表示已确认你的加班情况。分数越高表示你更认同工作繁重、时间紧张和恢复不足，不能据此判断个人效率或抗压能力。\n\n本次采用明确标为项目改造的六级作答和完整作答题均分1–6；不是原作者正式个体计分或官方中文版，也不能与其他教师作常模排名。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选择最近一项挤占备课或休息的任务，区分必须完成、时间可协商和需要管理者决定的部分。"
+          },
+          {
+            "category": "environment",
+            "text": "安全可行时，将同一时段的工作要求与适当负责人讨论，尝试减量、合并、延后或增加支持，而非只要求自己加快速度。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "来源：Skaalvik与Skaalvik 2016年研究发表的英文题文；当前简体中文题项为项目工作译稿，六点响应的中间类别仅数字及完整作答均分均为项目改造，未获原作者或中国教师样本的测量验证。",
+      "仅反映一位教师的个人工作条件感受；不能从这份结果判断学校、领导、学生或教师个人的实际能力和责任。",
+      "没有已确认的中国教师常模、阈值、百分位或高/中/低等级；不用于医学诊断、绩效问责、招聘选拔或学校排名。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "来源署名：Einar M. Skaalvik 和 Sidsel Skaalvik，原论文按 CC BY 4.0 授权。https://doi.org/10.4236/ce.2016.713182 。许可文本 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "disclaimer": "仅供教师工作条件自我反思；项目均分要求全部题目作答，任何漏答不补0、不形成完整解释。各工具单独反馈，不合成七工具JD-R总分。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "skaalvik2016_time_pressure_zh_cn/1.0.0/1.0.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

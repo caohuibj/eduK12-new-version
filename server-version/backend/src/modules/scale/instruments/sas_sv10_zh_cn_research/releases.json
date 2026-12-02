@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "sas_sv10_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "sas_sv10_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-wave3-illustrated",
+      "contentHash": "a2002ffcd10631cad94b10023cf8c0aa50aed5759617576f5d243e8f58cf5522",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0083558"
+    }
+  ]
+}

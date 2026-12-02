@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "chime_s24_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "chime_s24_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.1",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-wave3-illustrated",
+      "contentHash": "dc57b509707b96d5c3af31d3a367f959112af060ad8ff624daefe0a1b3fc8eb2",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://link.springer.com/article/10.1007/s12671-024-02302-z"
+    }
+  ]
+}

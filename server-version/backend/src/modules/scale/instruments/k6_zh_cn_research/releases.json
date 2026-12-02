@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "k6_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "k6_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.1.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-wave3-illustrated",
+      "contentHash": "ad8d86057b99b45f12e4cc470d87fe888632110522934c113faa0dbb0055880b",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://rckessler.scholars.harvard.edu/sites/g/files/omnuum8166/files/2026-03/Chinese_Mandarin_K6.pdf"
+    }
+  ]
+}

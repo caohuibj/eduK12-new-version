@@ -1,0 +1,93 @@
+{
+  "toolKey": "ipip_empathic_concern10_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.1-adult-illustrated",
+  "title": "关心他人时，怎样给对方留出空间",
+  "report": {
+    "reportVersion": "1.1.1-adult-illustrated",
+    "primaryScoreKeys": [
+      "ipip_empathic_concern10"
+    ],
+    "scoreOrder": [
+      "ipip_empathic_concern10"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "ipip_empathic_concern10",
+        "headline": "让关心贴近对方，也给自己留出空间",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这十题关注你对他人困难处境表达的同情与关切，也有对一些社会处境的态度。统一计分方向后，总分范围10–50；数值越大，表示这次在这些题目中整体表达了更多关切。它不等于你准确读懂了别人的感受，也不能说明已经做过多少助人行动。\n\n例如，朋友谈起失业后的压力，你可能先想安慰、给建议，或帮着查一条信息。但对方此刻也许只希望有人听。可以先问对方需要什么，再决定自己愿意和能够提供哪一部分；不必跟着感到同样强烈的难受，才算在关心。\n\n如果你已经会倾听、确认需要，同时保留自己的边界，可以继续使用这些做法；若当时没有余力，也可以坦诚说明。题目中的社会观点可能受经历、价值观和措辞理解影响，不能从总分判断一个人是否善良。下面的行动是选项，不是对你实际关怀方式的推断。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "先确认需要：在愿意参与的情况下问一句“你想让我听你说，还是一起找办法？”给对方纠正你理解的机会，不急着替对方定义问题。"
+          },
+          {
+            "category": "strategy",
+            "text": "选择一件能兑现的小支持：例如认真听一段、帮查一条信息或陪着整理一个问题。先说明自己能做到什么，不因想帮忙就答应超出能力的事。"
+          },
+          {
+            "category": "support",
+            "text": "把关心与承担全部责任分开：需要时可以说“我现在只能陪你聊一会儿”或“这件事也许需要再找其他支持”。保留时间、精力和安全边界，不等于不在乎。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这份中文版本还在研究完善，没有可用的人群分档或排名；题目里的社会观点不是善良与否的标准答案。十题需答完整才计算，漏答不是0分。",
+      "适用于年满 18 岁的成人本人，使用范围为非商业研究。",
+      "来源为国际人格题库 IPIP 公有领域题项。此版为独立简体中文工作译稿。https://ipip.ori.org/newPermission.htm"
+    ],
+    "disclaimer": "仅供成人研究和描述性自我了解，不用于心理诊断、能力鉴定或高风险决策。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "ipip_empathic_concern10_zh_cn_research/1.0.1/1.1.1-adult-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-adult-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

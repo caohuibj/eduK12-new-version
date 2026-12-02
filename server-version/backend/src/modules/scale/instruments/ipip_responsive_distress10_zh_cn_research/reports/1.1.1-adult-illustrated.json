@@ -1,0 +1,93 @@
+{
+  "toolKey": "ipip_responsive_distress10_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.1-adult-illustrated",
+  "title": "听到别人的难处，怎样照顾自己的感受",
+  "report": {
+    "reportVersion": "1.1.1-adult-illustrated",
+    "primaryScoreKeys": [
+      "ipip_responsive_distress10"
+    ],
+    "scoreOrder": [
+      "ipip_responsive_distress10"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "ipip_responsive_distress10",
+        "headline": "关心他人的难处，也看见自己的承受范围",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "先读懂这份结果\n\n十题在统一计分方向后相加，范围10–50。数值越大，表示这次更认可自己面对他人的不幸、受伤动物或紧张情境时，情绪容易受到触动。这是对目前通常情况的符合程度回答，不是哭泣次数、悲伤时长或对方痛苦的程度；没有可用的中文高低分界。\n\n受到触动，与能提供什么帮助是两件事\n\n例如，朋友讲一件难过的事，你也跟着沉下心情；也可能你比较平静，却仍认真听、提供实际协助。两种反应都不能单独证明是否关心别人。问卷不测整体同理心、道德或危机处理能力，也不能从一个总分知道你具体怎样回应。\n\n如果你已有既能倾听、又能保留余力的方式，可以继续用。若容易被难过的内容带走，可以看看怎样保留边界；若不太受影响，也不必逼自己表现出同样强烈的情绪。适合的支持，要结合对方需要、自己的意愿与实际能力，而不是以自己多难受作为标准。\n\n下面是可选的回顾和行动，不是让你变得更敏感或更平静的任务。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回顾一次愿意想起的倾听经历，分开看看：对方在说什么需要，我自己有什么感受，我实际能提供什么？不需要猜测对方，也不把自己的反应强弱当成关心程度。"
+          },
+          {
+            "category": "strategy",
+            "text": "在合适的时候先问一句：“你希望我听一听，还是一起想办法？”再说明自己此刻能做的范围。若暂时没有余力，可以约另一个时间或帮助寻找合适支持，不必勉强承接所有事。"
+          },
+          {
+            "category": "support",
+            "text": "如果持续接触难过的内容让你很吃力，可以减少非必要接触、安排恢复时间，或与可信任的人和适当专业支持商量。需要暂停不等于放弃关心；真实的紧急情况仍应寻求对应的现实帮助，而不是靠情绪反应判断自己是否胜任。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "原英文这组题的回答一致程度有限，本中文尚未验证；仅供成人谨慎回顾，不分等级或排名。",
+      "适用于年满 18 岁的成人本人，使用范围为非商业研究。",
+      "来源为国际人格题库 IPIP 公有领域题项。此版为独立简体中文工作译稿。https://ipip.ori.org/newPermission.htm"
+    ],
+    "disclaimer": "仅供成人研究和描述性自我了解，不用于心理诊断、能力鉴定或高风险决策。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "ipip_responsive_distress10_zh_cn_research/1.0.1/1.1.1-adult-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-adult-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

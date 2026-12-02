@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "cesd10_zh_cn_research/1.0.0/1.1.1-wave3-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "alt": "一位成年人坐在有日光的房间里，身旁放着一杯水。",
+    "width": 1050,
+    "height": 591
+  },
+  "bands": []
+}

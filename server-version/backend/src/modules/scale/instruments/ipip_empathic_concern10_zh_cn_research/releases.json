@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "ipip_empathic_concern10_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "ipip_empathic_concern10_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.1",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-adult-illustrated",
+      "contentHash": "0b7ba86044f94297cf876b23a841a06cbdcc923ce4f2c3b94d45e208965d176f",
+      "reviewNote": "IPIP 公有领域题项，独立简中工作译稿。拟供成年人本人非商业研究，待确认研究准入和配图部署后再启用。https://ipip.ori.org/newPermission.htm"
+    }
+  ]
+}

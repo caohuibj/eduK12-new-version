@@ -1,0 +1,93 @@
+{
+  "toolKey": "wibps7_adolescent_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "while_in_bed_procrastination"
+    ],
+    "scoreOrder": [
+      "while_in_bed_procrastination"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "while_in_bed_procrastination",
+        "headline": "上床后的活动，哪些是你愿意保留或调整的",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份报告带走一句话：活动频率不等于推迟睡眠多久，先看自己是否有想调整的具体环节。\n\n先读懂这个总分\n\n七项按1–5原值相加，范围7–35。数值越大，表示这次整体更常报告上床后、入睡前进行所列的视频、电视、影视、音乐、沟通、游戏或吃点心等活动。它不是每晚活动分钟数，也不能单独证明你在拖延、每项活动都妨碍睡眠，或已经出现失眠和网络使用问题。问卷回顾平时习惯，没有固定最近7天或30天窗口。\n\n同样一种活动，也可能有不同的体验\n\n例如，听一段音乐可能让人觉得放松，也可能一段接一段、超过原来想结束的时间。这是帮助你观察的例子，不是总分已判断音乐对你有害；问卷也不能仅凭活动频率分清你为什么做、是否因此晚睡。\n\n如果已有轻松、不会挤占自己需要的休息的方式，可以保留。若某一环常常很难结束，可以选它试着调整，而不是一次禁止全部活动。功课、家里安排、居住环境和与他人联系的需要也值得考虑，不能把责任全推成不自律。\n\n下面的行动可以选一个，也可以先只观察，不以把分数降到最低为目标。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "只回顾一个平常的晚上：上床后做了什么、原来想什么时候结束、后来有没有比自己愿意的更久。分清活动本身、实际延长和现实需要，不把总分当作这晚的记录。"
+          },
+          {
+            "category": "strategy",
+            "text": "若有一项确实想调整，试着给它一个可继续的位置：保存视频、记下游戏下次从哪里接上，或与聊天对象说明稍后再回复。先试一个双方和现实条件都接受的收尾方式，不保证因此就能马上睡着。"
+          },
+          {
+            "category": "support",
+            "text": "如果晚间时间主要被功课、照护、家庭安排或其他要求挤占，可以与信任的人商量更可行的分工和节奏。需要睡眠方面帮助时，也不只用这份活动总分解释问题；不要为减少活动而忽略真实的饥饿、照护或安全需要。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "仅用于现有15–20岁范围，独立中文尚未验证；活动频率不能判断失眠、自律或造成的睡眠损害。",
+      "限题本登记的 15–20 岁本人研究。涉及未成年人时按项目要求完成相应同意。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "题本来源：While-in-Bed Procrastination Scale (7-item 2020 adolescent version); independently prepared Chinese working version。https://www.mdpi.com/1660-4601/17/16/5892"
+    ],
+    "disclaimer": "供青少年回顾上床后、入睡前的活动；不是睡眠疾病检查，也不是自律考试。中文为平台工作译稿。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "wibps7_adolescent_zh_cn_research/1.0.0/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "ccfq18_zh_cn",
+  "releases": [
+    {
+      "releaseKey": "ccfq18_zh_cn-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-wave3-illustrated",
+      "contentHash": "1046ac8e8d2bd8e679cf212c403c7520e3485b6030f97b0de19f8a6a85f6412d",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.02219/full"
+    }
+  ]
+}

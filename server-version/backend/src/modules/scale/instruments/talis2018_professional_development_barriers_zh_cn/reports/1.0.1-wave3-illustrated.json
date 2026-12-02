@@ -1,0 +1,90 @@
+{
+  "toolKey": "talis2018_professional_development_barriers_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.0.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "development_barriers"
+    ],
+    "scoreOrder": [
+      "development_barriers"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "development_barriers",
+        "headline": "专业学习：哪些条件正在挡住参与",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这部分回顾参加专业发展时的资格、费用、单位支持、家庭时间及活动机会障碍。1–4描述性均分越大，表示你更认同这些障碍存在，不表示缺乏学习意愿或专业追求。比如，想参加的培训与岗位需要相关，却因费用或家庭安排难以参与，反映的是需要协调的条件，不是个人不够努力。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "从这些方面挑一个最影响你的具体条件，写下最近一次希望参加却未参加的活动，看看真正卡住的是资格、费用、支持、时间还是单位提供相关活动的机会。"
+          },
+          {
+            "category": "environment",
+            "text": "与负责专业发展的同事或管理者讨论一项可协商支持，如费用安排、相关活动机会或获取适配的学习机会。家庭责任不要求个人隐瞒或独自克服；只分享你愿意分享的信息。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "最终官方五题删除了原Q28的工作时间冲突与激励两项，不能用本结果证明这些问题不存在；也不能当作所有发展障碍的完整清单。单项严重困难可能被平均值掩盖。",
+      "本独立选用工具只给项目等权原始均分，不是OECD因子分；未建立独立施测效度、中国教师常模、百分位或分级线。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "来源署名：经济合作与发展组织（OECD），TALIS 2018 中国上海教师问卷，对应题组见原件。https://webfs.oecd.org/talis/CSH_Shanghai_China_TALIS_2018_questionnaires.zip"
+    ],
+    "disclaimer": "仅用于本次工作条件回顾；不诊断、考核或排名。所有题目均有有效回答才生成项目均分，缺失不补0、不插补；四工具分别解释，不计算JD-R合计。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "talis2018_professional_development_barriers_zh_cn/1.0.0/1.0.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}
