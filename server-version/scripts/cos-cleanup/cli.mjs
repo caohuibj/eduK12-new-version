@@ -9,7 +9,7 @@ import { config, need } from './model.mjs';
 process.umask(0o077);
 let work;
 try {
-  const input=JSON.parse(fs.readFileSync(0,'utf8')),c=config(input.config);
+  const input=JSON.parse(fs.readFileSync(0,'utf8')),preparedRepair=Boolean(input.preparedRepair),c=config(input.config,{preparedRepair});
   need(typeof input.secret==='string'&&input.secret.length>=32,'BACKUP_KEY_REQUIRED');
   const require=createRequire(import.meta.url),COS=require('/app/node_modules/cos-nodejs-sdk-v5');
   const make=v=>new COS({SecretId:v.COS_SECRET_ID,SecretKey:v.COS_SECRET_KEY,...(v.COS_SECURITY_TOKEN?{SecurityToken:v.COS_SECURITY_TOKEN}:{}),Timeout:60000});
@@ -24,7 +24,7 @@ try {
   if (!input.preparedRepair) work=await fsp.mkdtemp('/state/.work-'+input.runId+'-');
   const paths={state:'/state',work,host:'/host/catalog.json',hostStatus:'/host/status.json',attachment:'/attachments/catalog.json',
     proof:'/proof/recovery-proof.json',launcherFailure:'/attachments/launcher-failure.json'};
-  const task=new Cleanup(c,new CosApi(c,make(input.credentials),deleter),input.secret,paths);
+  const task=new Cleanup(c,new CosApi(c,make(input.credentials),deleter),input.secret,paths,{preparedRepair});
   console.log(JSON.stringify(await (input.preparedRepair
     ? task.repairPrepared(input.preparedRepair)
     : task.run())));

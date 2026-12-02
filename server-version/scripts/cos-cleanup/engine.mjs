@@ -65,8 +65,8 @@ async function restoreOriginalCatalog(file, original, beforeSha) {
 }
 
 export class Cleanup {
-  constructor(c,api,secret,paths,{clock=()=>Date.now(),scanner=scan}={}) {
-    this.c=config(c);this.api=api;this.secret=secret;this.paths=paths;this.clock=clock;this.scanner=scanner;
+  constructor(c,api,secret,paths,{clock=()=>Date.now(),scanner=scan,preparedRepair=false}={}) {
+    this.c=config(c,{preparedRepair});this.preparedRepair=preparedRepair;this.api=api;this.secret=secret;this.paths=paths;this.clock=clock;this.scanner=scanner;
     this.planFile=path.join(paths.state,'plan.json');this.journalFile=path.join(paths.state,'journal.json');
   }
   async read(file,optional=false) {
@@ -154,6 +154,7 @@ export class Cleanup {
       journalSha:sha, catalogsToRestore:restorations.length, deletedVersions:0, executed:false};
   }
   async run() {
+    need(!this.preparedRepair,'REPAIR_WORKER_CANNOT_RUN_CLEANUP');
     let j=await this.pending();
     if(j) {
       need(this.c.mode==='execute','PENDING_TRANSACTION_EXECUTION_PAUSED');

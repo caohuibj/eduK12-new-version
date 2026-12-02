@@ -159,6 +159,17 @@ test('oversized detached output fails before the active journal or either catalo
   assert.deepEqual(await fs.readFile(paths.attachment),initial);
   assert.deepEqual(api.deleted,[]);
 });
+test('only the no-delete prepared repair accepts the signed historical host-point limit',async t=>{
+  const {repair,api,paths,j}=await preparedRepairFixture(t);
+  const larger={...c, maxHostPointDeleteBytes:4363124736};
+  j.configHash=hash({...larger,mode:'execute'});await repair.saveJournal(j);
+  assert.throws(()=>new Cleanup({...larger,mode:'plan_only'},api,secret,paths),/HOST_POINT_LIMIT_REFUSED/);
+  assert.throws(()=>new Cleanup({...larger,mode:'execute'},api,secret,paths,{preparedRepair:true}),/HOST_POINT_LIMIT_REFUSED/);
+  const task=new Cleanup({...larger,mode:'plan_only'},api,secret,paths,{preparedRepair:true});
+  await assert.rejects(task.run(),/REPAIR_WORKER_CANNOT_RUN_CLEANUP/);
+  assert.equal((await task.repairPrepared({apply:false})).action,'ELIGIBLE_TO_REPAIR');
+  assert.deepEqual(api.deleted,[]);
+});
 test('prepared repair refuses any delete intent, changed catalog or changed remote inventory',async t=>{
   const {repair,api,paths,j}=await preparedRepairFixture(t);
   j.deleteIntent=j.plan.actions[0];await repair.saveJournal(j);
