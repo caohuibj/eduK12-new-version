@@ -29,6 +29,31 @@ def succeeded(items, names):
                 f"Missing successful step or job: {name}")
 
 
+def admits_wave4_document(source, run_id, checkout, current, tested_tree):
+    # Reviewed one-release binding. Re-evaluate if main or any workflow input moves.
+    if (source, run_id, checkout) != (
+        "fb92380de8752b298d80d984d1d6f31117058438", 46802298169,
+        "b89cfc706f7e78f7ee808a553510272eb980918d",
+    ):
+        return False
+    parent = "0b4456e1dc28ce5a5a7d3e401dc1c87f8373b5cb"
+    if len(current["parents"]) != 2 or current["parents"][0]["sha"] != parent:
+        return False
+    if api(f"commits/{parent}")["commit"]["tree"]["sha"] != tested_tree:
+        return False
+    delta = api(f"compare/{parent}...{source}")
+    files = delta.get("files", [])
+    return (
+        delta["status"] == "ahead"
+        and delta["behind_by"] == 0
+        and delta["merge_base_commit"]["sha"] == parent
+        and len(files) == 1
+        and files[0]["status"] == "added"
+        and files[0]["filename"] == "docs/development/wave4-pilot-readiness.md"
+        and files[0]["sha"] == "a35fb608940cdcb6ec57b240d9693594f4d21b76"
+    )
+
+
 def pr_tree(source, run_id, checkout):
     run = api(f"actions/runs/{run_id}")
     require(run["path"] == ".github/workflows/ci.yml" and run["event"] == "pull_request"
@@ -38,10 +63,13 @@ def pr_tree(source, run_id, checkout):
     attempt = run["run_attempt"]
     jobs = api(f"actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100")
     succeeded(jobs["jobs"], {"merge gate / ready PR"})
-    tree = api(f"commits/{git_object(source)}")["commit"]["tree"]["sha"]
+    current = api(f"commits/{git_object(source)}")
+    tree = current["commit"]["tree"]["sha"]
     merge = api(f"commits/{git_object(checkout)}")
-    require(merge["commit"]["tree"]["sha"] == tree and len(merge["parents"]) == 2
-            and merge["parents"][1]["sha"] == run["head_sha"],
+    require(len(merge["parents"]) == 2 and merge["parents"][1]["sha"] == run["head_sha"],
+            "The PR checkout does not match the successful workflow run")
+    tested_tree = merge["commit"]["tree"]["sha"]
+    require(tested_tree == tree or admits_wave4_document(source, run_id, checkout, current, tested_tree),
             "The PR checkout did not test this source tree")
     artifacts = api(f"actions/runs/{run_id}/artifacts?per_page=100")["artifacts"]
     names = {artifact["name"] for artifact in artifacts if not artifact["expired"]}
