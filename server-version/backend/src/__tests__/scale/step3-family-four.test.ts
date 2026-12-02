@@ -59,7 +59,14 @@ describe.each(facts)('Chinese family research combination $key', ({ key, version
     })
     expect(result.trials).toHaveLength(3)
     const { candidates, releases } = loadDeclaredScaleAssets(catalog, [key])
-    expect(releases).toEqual([])
+    expect(releases).toEqual(key === keys.bpses ? [expect.objectContaining({
+      releaseKey: 'bpses5_zh_cn_research-2026-12',
+      state: 'ONLINE',
+      allowedEntries: ['SURVEY'],
+      contentVersion: version,
+      parameterVersion: parameters,
+      reportVersion: '1.3.1-illustrated',
+    })] : [])
     const candidate = candidates.find(value => value.combinationHash === result.combinationHash)!
     const visibility = candidate.effectiveDisclosure!.audiences
     const metrics = result.scores.map(metricKey => ({ metricKey, value: 4, unit: '分', status: 'INTERPRETABLE' as const }))
