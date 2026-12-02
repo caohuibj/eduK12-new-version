@@ -90,6 +90,88 @@ async function diskFixture(t,mode='execute') {
   const first=await task.makePlan();for(const o of Object.values(first.p.observations)){o.firstSeen=at(25*hour);o.lastSeen=at(hour);}
   await fs.writeFile(task.planFile,JSON.stringify(seal(first.p,secret)));return {task,api,f,paths};
 }
+async function preparedRepairFixture(t) {
+  const {task,api,paths}=await diskFixture(t);
+  task.executionGuards=async()=>{throw Error('SYNTHETIC_BEFORE_MUTATION');};
+  await assert.rejects(task.run(),/SYNTHETIC_BEFORE_MUTATION/);
+  const j=await task.read(task.journalFile);
+  assert.equal(j.status,'PREPARED');
+  for (const p of [paths.host,paths.attachment]) await fs.chmod(p,0o600);
+  api.deleteClient=null;
+  const repair=new Cleanup({...c,mode:'plan_only'},api,secret,paths);
+  return {repair,api,paths,j};
+}
+test('untouched prepared journal is archived using hashes for a large catalog, without writes to producer indexes or COS',async t=>{
+  const {repair,api,paths,j}=await preparedRepairFixture(t);
+  const handle=await fs.open(paths.attachment,'r+');
+  try {await handle.truncate(50*1024**2);} finally {await handle.close();}
+  j.sourceHashes[paths.attachment]=hash(await fs.readFile(paths.attachment));
+  await repair.saveJournal(j);
+  const journal=await fs.readFile(repair.journalFile), inventory=await api.versions();
+  const plan=await repair.repairPrepared({apply:false});
+  assert.equal(plan.action,'ELIGIBLE_TO_REPAIR');
+  assert.deepEqual(await fs.readFile(repair.journalFile),journal);
+  await assert.rejects(repair.repairPrepared({apply:true,journalSha:'0'.repeat(64)}),/REPAIR_JOURNAL_DIGEST_CHANGED/);
+  const archived=path.join(paths.state,'abandoned-'+j.id+'.json');
+  // Simulate an interruption after archiving and before releasing the guard.
+  await fs.link(repair.journalFile,archived);
+  const result=await repair.repairPrepared({apply:true,journalSha:plan.journalSha});
+  assert.equal(result.action,'REPAIRED_PREPARED');
+  assert.deepEqual(await fs.readFile(archived),journal);
+  await assert.rejects(fs.lstat(repair.journalFile),{code:'ENOENT'});
+  assert.equal(hash(await fs.readFile(paths.attachment)),j.sourceHashes[paths.attachment]);
+  assert.deepEqual(await api.versions(),inventory);
+  assert.deepEqual(api.deleted,[]);
+});
+test('prepared repair restores both already rewritten catalogs and preserves a large authenticated journal',async t=>{
+  const {repair,api,paths,j}=await preparedRepairFixture(t);
+  const host=await fs.readFile(paths.host), attachment=await fs.readFile(paths.attachment);
+  j.desired.attachment.largeSyntheticCatalog='a'.repeat(49*1024**2);
+  for (const name of ['host','attachment']) {
+    await fs.writeFile(paths[name],JSON.stringify(seal(j.desired[name],secret))+'\n');
+  }
+  await repair.saveJournal(j);
+  const journal=await fs.readFile(repair.journalFile), sha=hash(journal);
+  assert.ok(journal.length > 16*1024**2);
+  await assert.rejects(repair.repairPrepared({apply:false}),/REPAIR_ORIGINAL_CATALOG_REQUIRED/);
+  const staged=path.join(paths.state,'repair-input-'+sha);
+  await fs.mkdir(staged,{mode:0o700});
+  await fs.writeFile(path.join(staged,'host.json'),host,{mode:0o600});
+  await fs.writeFile(path.join(staged,'attachment.json'),attachment,{mode:0o600});
+  const before=await api.versions();
+  const plan=await repair.repairPrepared({apply:false});
+  assert.equal(plan.catalogsToRestore,2);
+  assert.deepEqual(await fs.readFile(repair.journalFile),journal);
+  await repair.repairPrepared({apply:true,journalSha:plan.journalSha});
+  assert.deepEqual(await fs.readFile(paths.host),host);
+  assert.deepEqual(await fs.readFile(paths.attachment),attachment);
+  assert.deepEqual(await fs.readFile(path.join(paths.state,'abandoned-'+j.id+'.json')),journal);
+  assert.deepEqual(await api.versions(),before);
+  assert.deepEqual(api.deleted,[]);
+});
+test('oversized detached output fails before the active journal or either catalog is rewritten',async t=>{
+  const {task,api,paths}=await diskFixture(t);
+  const initial=await fs.readFile(paths.attachment);
+  task.scanner=async(_,__,local)=>({...fixture(),...local,attachment:{...local.attachment,largeSyntheticCatalog:'x'.repeat(17*1024**2)}});
+  await assert.rejects(task.run(),/CLEANUP_JOURNAL_TOO_LARGE|CLEANUP_ATTACHMENT_CHECKPOINT_TOO_LARGE/);
+  await assert.rejects(fs.lstat(task.journalFile),{code:'ENOENT'});
+  assert.deepEqual(await fs.readFile(paths.attachment),initial);
+  assert.deepEqual(api.deleted,[]);
+});
+test('prepared repair refuses any delete intent, changed catalog or changed remote inventory',async t=>{
+  const {repair,api,paths,j}=await preparedRepairFixture(t);
+  j.deleteIntent=j.plan.actions[0];await repair.saveJournal(j);
+  await assert.rejects(repair.repairPrepared({apply:false}),/REPAIR_REQUIRES_UNTOUCHED_PREPARED_JOURNAL/);
+  j.deleteIntent=null;await repair.saveJournal(j);
+  const original=await fs.readFile(paths.host);
+  await fs.appendFile(paths.host,'\n');
+  await assert.rejects(repair.repairPrepared({apply:false}),/REPAIR_LOCAL_CATALOG_CHANGED/);
+  await fs.writeFile(paths.host,original);
+  const row=[...api.rows.values()][0];row.latest=!row.latest;
+  await assert.rejects(repair.repairPrepared({apply:false}),/REPAIR_COS_INVENTORY_CHANGED/);
+  assert.equal((await repair.read(repair.journalFile)).status,'PREPARED');
+  assert.deepEqual(api.deleted,[]);
+});
 test('plan-only leaves producer catalogs and COS versions unchanged',async t=>{
   const {task,api,paths}=await diskFixture(t,'plan_only'),before=await fs.readFile(paths.host),ids=await api.versions();
   const r=await task.run();assert.equal(r.executed,false);assert.equal(api.deleted.length,0);assert.deepEqual(await fs.readFile(paths.host),before);assert.deepEqual(await api.versions(),ids);

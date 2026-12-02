@@ -21,11 +21,13 @@ try {
     deleter=make(input.deleteCredentials);
   }
   need(/^[a-f0-9]{32}$/.test(input.runId||''),'RUN_ID_REQUIRED');
-  work=await fsp.mkdtemp('/state/.work-'+input.runId+'-');
+  if (!input.preparedRepair) work=await fsp.mkdtemp('/state/.work-'+input.runId+'-');
   const paths={state:'/state',work,host:'/host/catalog.json',hostStatus:'/host/status.json',attachment:'/attachments/catalog.json',
     proof:'/proof/recovery-proof.json',launcherFailure:'/attachments/launcher-failure.json'};
   const task=new Cleanup(c,new CosApi(c,make(input.credentials),deleter),input.secret,paths);
-  console.log(JSON.stringify(await task.run()));
+  console.log(JSON.stringify(await (input.preparedRepair
+    ? task.repairPrepared(input.preparedRepair)
+    : task.run())));
 } catch(e) {
   console.error(JSON.stringify({failed:true,error:/^[A-Z][A-Z0-9_]{2,80}$/.test(e?.message||'')?e.message:'CLEANUP_FAILED'}));process.exitCode=1;
 } finally {if(work)await fsp.rm(work,{recursive:true,force:true});}

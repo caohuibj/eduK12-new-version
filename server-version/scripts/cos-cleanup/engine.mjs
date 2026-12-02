@@ -1,4 +1,4 @@
-import { promises as fsp } from 'node:fs';
+import { constants, promises as fsp } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { Readable } from 'node:stream';
@@ -12,13 +12,65 @@ async function atomicJson(file,value) {
   try {await directory.sync();}finally{await directory.close();}
 }
 
+// Hash catalog bytes without parsing or holding the live catalog in memory.
+async function privateFileHash(file) {
+  const handle = await fsp.open(file, constants.O_RDONLY | constants.O_NOFOLLOW);
+  try {
+    const before = await handle.stat();
+    need(before.isFile() && !(before.mode & 0o077), 'REPAIR_PRIVATE_FILE_REQUIRED');
+    const digest = crypto.createHash('sha256');
+    for await (const chunk of handle.createReadStream({autoClose:false})) digest.update(chunk);
+    const after = await handle.stat();
+    need(after.size === before.size && after.mtimeMs === before.mtimeMs
+      && after.ctimeMs === before.ctimeMs, 'REPAIR_FILE_CHANGED');
+    return digest.digest('hex');
+  } finally {await handle.close();}
+}
+
+const CATALOG_LIMIT = 16 * 1024 ** 2;
+const REPAIR_JOURNAL_LIMIT = 64 * 1024 ** 2;
+
+async function readRepairJournal(file, secret) {
+  const handle = await fsp.open(file, constants.O_RDONLY | constants.O_NOFOLLOW);
+  try {
+    const s = await handle.stat();
+    need(s.isFile() && !(s.mode & 0o077) && s.size <= REPAIR_JOURNAL_LIMIT,
+      'REPAIR_PRIVATE_JOURNAL_REQUIRED');
+    const bytes = await handle.readFile();
+    need(bytes.length === s.size, 'REPAIR_FILE_CHANGED');
+    return {journal:unseal(JSON.parse(bytes),secret), sha:hash(bytes)};
+  } finally {await handle.close();}
+}
+
+async function restoreOriginalCatalog(file, original, beforeSha) {
+  const base = await fsp.lstat(file);
+  need(base.isFile() && !base.isSymbolicLink() && !(base.mode & 0o077),
+    'REPAIR_PRIVATE_FILE_REQUIRED');
+  const directory = path.dirname(file);
+  const staging = await fsp.mkdtemp(path.join(directory, '.repair-'));
+  const temp = path.join(staging, 'catalog.json');
+  try {
+    await fsp.copyFile(original,temp,constants.COPYFILE_EXCL);
+    need(await privateFileHash(temp) === beforeSha, 'REPAIR_ORIGINAL_CHANGED');
+    const handle = await fsp.open(temp,'r+');
+    try {
+      await handle.chown(base.uid,base.gid);
+      await handle.chmod(base.mode & 0o777);
+      await handle.sync();
+    } finally {await handle.close();}
+    await fsp.rename(temp,file);
+    const dir = await fsp.open(directory,'r');
+    try {await dir.sync();} finally {await dir.close();}
+  } finally {await fsp.rm(staging,{recursive:true,force:true});}
+}
+
 export class Cleanup {
   constructor(c,api,secret,paths,{clock=()=>Date.now(),scanner=scan}={}) {
     this.c=config(c);this.api=api;this.secret=secret;this.paths=paths;this.clock=clock;this.scanner=scanner;
     this.planFile=path.join(paths.state,'plan.json');this.journalFile=path.join(paths.state,'journal.json');
   }
   async read(file,optional=false) {
-    try {const s=await fsp.lstat(file);need(s.isFile()&&!s.isSymbolicLink()&&s.size<=16*1024**2,'PRIVATE_CATALOG_FILE_REQUIRED');return unseal(JSON.parse(await fsp.readFile(file)),this.secret);}
+    try {const s=await fsp.lstat(file);need(s.isFile()&&!s.isSymbolicLink()&&s.size<=CATALOG_LIMIT,'PRIVATE_CATALOG_FILE_REQUIRED');return unseal(JSON.parse(await fsp.readFile(file)),this.secret);}
     catch(e){if(optional&&e.code==='ENOENT')return null;throw e;}
   }
   async local() {
@@ -41,6 +93,66 @@ export class Cleanup {
     await atomicJson(this.planFile,seal(p,this.secret));return {input,p};
   }
   async pending() {const j=await this.read(this.journalFile,true);return j&&j.status!=='COMPLETE'?j:null;}
+  async repairPrepared({apply, journalSha}) {
+    need(this.c.mode === 'plan_only' && !this.api.deleteClient, 'REPAIR_REQUIRES_PLAN_ONLY');
+    const {journal:j,sha} = await readRepairJournal(this.journalFile,this.secret);
+    need(j.schema === 1 && j.status === 'PREPARED' && /^[a-f0-9-]{36}$/.test(j.id)
+      && [j.owned, j.checkpoints, j.deleted].every(x => Array.isArray(x) && x.length === 0)
+      && j.deleteIntent === null, 'REPAIR_REQUIRES_UNTOUCHED_PREPARED_JOURNAL');
+    need(j.configHash === hash({...this.c, mode:'execute'}), 'JOURNAL_CONFIGURATION_CHANGED');
+    if (apply) need(journalSha === sha, 'REPAIR_JOURNAL_DIGEST_CHANGED');
+
+    const restorations = [];
+    for (const name of ['host','attachment']) {
+      const file = this.paths[name];
+      const before = j.sourceHashes[file];
+      const actual = await privateFileHash(file);
+      if (actual === before) continue;
+      const desired = hash(JSON.stringify(seal(j.desired[name],this.secret))+'\n');
+      need(actual === desired, 'REPAIR_LOCAL_CATALOG_CHANGED');
+      const input = path.join(this.paths.state,'repair-input-'+sha);
+      const original = path.join(input,name+'.json');
+      try {
+        const dir = await fsp.lstat(input);
+        need(dir.isDirectory() && !dir.isSymbolicLink() && !(dir.mode & 0o077),
+          'REPAIR_PRIVATE_INPUT_REQUIRED');
+        need(await privateFileHash(original) === before, 'REPAIR_ORIGINAL_CATALOG_REQUIRED');
+      } catch (e) {
+        if (e.code === 'ENOENT') throw Error('REPAIR_ORIGINAL_CATALOG_REQUIRED');
+        throw e;
+      }
+      restorations.push({file,original,before});
+    }
+    await this.api.privateVersioned();
+    const current = await this.api.versions();
+    const latest = rows => rows.filter(r => r.latest).map(id).sort();
+    need(fingerprint(j.inventory) === j.plan.inventoryHash
+      && fingerprint(current) === j.plan.inventoryHash
+      && hash(latest(current)) === hash(latest(j.inventory)), 'REPAIR_COS_INVENTORY_CHANGED');
+
+    if (apply) {
+      need(await privateFileHash(this.journalFile) === sha, 'REPAIR_JOURNAL_DIGEST_CHANGED');
+      for (const {file,original,before} of restorations) {
+        await restoreOriginalCatalog(file,original,before);
+      }
+      for (const file of [this.paths.host,this.paths.attachment]) {
+        need(await privateFileHash(file) === j.sourceHashes[file], 'REPAIR_CATALOG_RESTORE_MISMATCH');
+      }
+      // Keep the original authenticated bytes before releasing the active writer guard.
+      const archive = path.join(this.paths.state, 'abandoned-' + j.id + '.json');
+      try {await fsp.link(this.journalFile, archive);}
+      catch (e) {if (e.code !== 'EEXIST') throw e;}
+      need(await privateFileHash(archive) === sha, 'REPAIR_ARCHIVE_MISMATCH');
+      const directory = await fsp.open(this.paths.state, 'r');
+      try {
+        await directory.sync();
+        await fsp.unlink(this.journalFile);
+        await directory.sync();
+      } finally {await directory.close();}
+    }
+    return {mode:'plan_only', action:apply?'REPAIRED_PREPARED':'ELIGIBLE_TO_REPAIR',
+      journalSha:sha, catalogsToRestore:restorations.length, deletedVersions:0, executed:false};
+  }
   async run() {
     let j=await this.pending();
     if(j) {
@@ -57,6 +169,9 @@ export class Cleanup {
     j={schema:1,status:'PREPARED',at:p.at,id:crypto.randomUUID(),configHash:hash(this.c),plan:p,
       desired,sourceHashes:p.sourceHashes,inventory:input.inventory,owned:[],checkpoints:[],deleted:[],deleteIntent:null,
       protectedRecords:[...input.records.values()].filter(r=>p.protectedVersionIds.includes(id(r))),proofHash:p.sourceHashes[this.paths.proof]};
+    this.requireCheckpointCapacity(j);
+    need(Buffer.byteLength(JSON.stringify(seal(j,this.secret))+'\n') <= CATALOG_LIMIT,
+      'CLEANUP_JOURNAL_TOO_LARGE');
     await this.saveJournal(j);return this.execute(j);
   }
   summary(p,executed,deleted=0) {return {mode:this.c.mode,executed,blocked:p.blocked,candidates:p.candidateCount,eligible:p.eligibleCount,selected:p.actions.length,selectedBytes:p.bytes,deletedVersions:deleted};}
@@ -80,9 +195,13 @@ export class Cleanup {
     }
     return actual;
   }
+  requireCheckpointCapacity(j) {
+    need(Buffer.byteLength(JSON.stringify(seal(j.desired.attachment,this.secret))) <= CATALOG_LIMIT,
+      'CLEANUP_ATTACHMENT_CHECKPOINT_TOO_LARGE');
+  }
   async prepareCheckpoint(j) {
     const name=crypto.randomUUID(),file=path.join(this.paths.state,'checkpoint-'+name+'.gcm');
-    const receipt=await encryptStream(Readable.from([Buffer.from(JSON.stringify(seal(j.desired.attachment,this.secret)))]),file,this.secret,j.desired.attachment.identity.keyId,16*1024**2);
+    const receipt=await encryptStream(Readable.from([Buffer.from(JSON.stringify(seal(j.desired.attachment,this.secret)))]),file,this.secret,j.desired.attachment.identity.keyId,CATALOG_LIMIT);
     const staging=await fsp.open(file,'r');try{await staging.sync();}finally{await staging.close();}
     const cp={key:'attachments/v1/catalogs/'+name+'.gcm',file,crypto:receipt,sha256:receipt.encryptedSha256,bytes:receipt.encryptedBytes};
     j.checkpoints.push(cp);await this.saveJournal(j);return cp;
@@ -161,6 +280,7 @@ export class Cleanup {
     if(this.completedActions(j)){await this.verifyCompletion(j);return this.finish(j);}
     await this.executionGuards(j);await this.sync(j);
     if(j.status==='PREPARED') {
+      this.requireCheckpointCapacity(j);
       await atomicJson(this.paths.host,seal(j.desired.host,this.secret));
       await atomicJson(this.paths.attachment,seal(j.desired.attachment,this.secret));
       // Two independently read/decrypted checkpoints replace older recovery lookups.
