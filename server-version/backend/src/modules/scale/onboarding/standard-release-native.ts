@@ -11,6 +11,19 @@ import { hashScaleDefinition, scaleDefinitionSchema } from '../scale-definition'
 import { getScaleInstrumentSource } from './instrument-registry'
 import { scaleSourceAxisPayloads } from './source-snapshot'
 
+const SEMVER_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
+
+function compareStrictSemver(left: string, right: string): number | null {
+  const a = SEMVER_PATTERN.exec(left)
+  const b = SEMVER_PATTERN.exec(right)
+  if (!a || !b) return null
+  for (let i = 1; i <= 3; i += 1) {
+    const diff = Number(a[i]) - Number(b[i])
+    if (diff !== 0) return diff
+  }
+  return 0
+}
+
 /** Materialize the already selected C without replacing any installed P/R or
  * enabling a legacy entry. Only the exact combination gains new entry scope. */
 export async function ensureStandardNativeScale(tx: Prisma.TransactionClient, actor: string, triplet: Triplet, needsNativeRuntime: boolean) {
@@ -32,37 +45,81 @@ export async function ensureStandardNativeScale(tx: Prisma.TransactionClient, ac
   await tx.$queryRaw`SELECT id FROM scales WHERE code=${toolKey} FOR UPDATE`
   const prior = await tx.scale.findUnique({where:{code:toolKey}})
   if (prior && (prior.instrumentClass !== 'STANDARD' || prior.standardSourceKind !== 'CODE_PACKAGE'
-    || prior.instrumentVersion !== instrumentVersion || prior.libraryEntryId || !['DRAFT','PUBLISHED'].includes(prior.status))) {
+    || prior.libraryEntryId || !['DRAFT','PUBLISHED'].includes(prior.status))) {
     throw new Error('STANDARD_NATIVE_CONFLICT:' + toolKey)
+  }
+  const upgradedVersion = Boolean(prior && prior.instrumentVersion !== instrumentVersion)
+  const priorSource = upgradedVersion ? getScaleInstrumentSource(toolKey, prior!.instrumentVersion) : source
+  if (upgradedVersion) {
+    const diff = compareStrictSemver(instrumentVersion, prior!.instrumentVersion)
+    if (!priorSource?.executable || diff === null || diff <= 0) {
+      throw new Error('STANDARD_NATIVE_CONFLICT:' + toolKey)
+    }
   }
   if (prior?.definition) {
     const stored = scaleDefinitionSchema.parse(prior.definition)
     const {report: _report, referencePolicy: _parameters, source: _source, license: _license, ...content} = stored
-    const contentWithCeiling = source.dataCeiling ? { ...content, dataCeiling: source.dataCeiling } : content
-    if (canonicalHash(contentWithCeiling) !== triplet.parts.CONTENT.hash || hashScaleDefinition(stored) !== prior.definitionHash) {
+    const expectedSource = priorSource!
+    const expectedContentHash = upgradedVersion
+      ? canonicalHash(scaleSourceAxisPayloads(expectedSource).content)
+      : triplet.parts.CONTENT.hash
+    const contentWithCeiling = expectedSource.dataCeiling ? { ...content, dataCeiling: expectedSource.dataCeiling } : content
+    if (canonicalHash(contentWithCeiling) !== expectedContentHash || hashScaleDefinition(stored) !== prior.definitionHash) {
       throw new Error('STANDARD_NATIVE_CONTENT_CHANGED:' + toolKey)
     }
   }
   if (prior?.status === 'PUBLISHED' && !prior.definition) throw new Error('STANDARD_NATIVE_CONTENT_MISSING:' + toolKey)
+  if (upgradedVersion) {
+    const [refCheck] = await tx.$queryRaw<Array<{ referenced: boolean }>>`
+      SELECT (
+        EXISTS (SELECT 1 FROM scales WHERE source_scale_id = ${prior!.id})
+        OR EXISTS (SELECT 1 FROM assessments WHERE scale_id = ${prior!.id})
+        OR EXISTS (SELECT 1 FROM course_scales WHERE scale_id = ${prior!.id})
+        OR EXISTS (SELECT 1 FROM questionnaire_scales WHERE scale_id = ${prior!.id})
+        OR EXISTS (SELECT 1 FROM composite_assessment_items WHERE scale_id = ${prior!.id})
+        OR EXISTS (SELECT 1 FROM registered_assessment_resources WHERE scale_id = ${prior!.id})
+      ) AS referenced
+    `
+    if (refCheck?.referenced) throw new Error('STANDARD_NATIVE_CONFLICT:' + toolKey)
+  }
   const scale = prior
-    ? prior.status === 'PUBLISHED' ? prior : await tx.scale.update({where:{id:prior.id},data:{...(!prior.definition ? install : {}),status:'PUBLISHED',visibility:'HIDDEN'}})
+    ? upgradedVersion
+      ? await tx.scale.update({where:{id:prior.id},data:{...install,instrumentVersion,
+        name:source.catalog.identity.canonicalName,description:source.catalog.construct.constructDefinition,
+        status:'PUBLISHED',visibility:'HIDDEN',tags:[source.catalog.construct.primaryDomain]}})
+      : prior.status === 'PUBLISHED' ? prior : await tx.scale.update({where:{id:prior.id},data:{...(!prior.definition ? install : {}),status:'PUBLISHED',visibility:'HIDDEN'}})
     : await tx.scale.create({data:{...install,code:toolKey,name:source.catalog.identity.canonicalName,
       description:source.catalog.construct.constructDefinition,creatorId:actor,instrumentClass:'STANDARD',instrumentVersion,
       status:'PUBLISHED',visibility:'HIDDEN',tags:[source.catalog.construct.primaryDomain]}})
-  if (!needsNativeRuntime) return
-  const policy = compileScalePolicy(source)
+  if (!needsNativeRuntime && !upgradedVersion) return
   const active = await readActiveScaleDeployment(tx, scale.id)
+  if (!needsNativeRuntime && !active) return
+  const policy = compileScalePolicy(source)
   if (active) {
-    if (active.policy.locale!==policy.contentLocale
-      || (source.localization||active.policy.localizationVersion)&&active.policy.localizationVersion!==source.localization?.localizationVersion
-      || !evaluateScaleDeployment({policy:active.policy,requestedMode:'COMPOSITE',instrumentKey:toolKey,
-      instrumentVersion,compiledRuntimePolicyHash:policy.runtimePolicyHash,usageRequirements:policy.usageRequirements}).allowNewStarts) {
-      throw new Error('STANDARD_NATIVE_DEPLOYMENT_CONFLICT:' + toolKey)
+    const activeCompatible = active.policy.locale === policy.contentLocale
+      && !((source.localization || active.policy.localizationVersion) && active.policy.localizationVersion !== source.localization?.localizationVersion)
+      && evaluateScaleDeployment({policy:active.policy,requestedMode:'COMPOSITE',instrumentKey:toolKey,
+        instrumentVersion,compiledRuntimePolicyHash:policy.runtimePolicyHash,usageRequirements:policy.usageRequirements}).allowNewStarts
+    if (activeCompatible) return
+    if (!upgradedVersion) throw new Error('STANDARD_NATIVE_DEPLOYMENT_CONFLICT:' + toolKey)
+    const allowedModes = policy.usageRequirements?.allowedDeploymentModes
+    if (allowedModes?.length && !allowedModes.includes('COMPOSITE')) {
+      throw new Error('STANDARD_NATIVE_MODE_UNAVAILABLE:' + toolKey)
     }
+    const nextRevision = active.revision + 1
+    if (await readScaleDeploymentRevision(tx, scale.id, nextRevision)) {
+      throw new Error('STANDARD_NATIVE_DEPLOYMENT_RETIRED:' + toolKey)
+    }
+    const preservedModes = active.policy.deploymentModes.filter(mode => !allowedModes?.length || allowedModes.includes(mode))
+    const deploymentModes = [...new Set(['COMPOSITE' as const, ...preservedModes])]
+    await activateScaleDeploymentRevision({db:tx,id:randomUUID(),scaleId:scale.id,createdByUserId:actor,
+      policy:{schemaVersion:2,revision:nextRevision,locale:policy.contentLocale,territory:'ZZ',deploymentModes,
+        runtimePolicyHash:policy.runtimePolicyHash,inFlightCompletion:'FROZEN_DEADLINE',
+        ...(source.localization ? {localizationVersion:source.localization.localizationVersion} : {})}})
     return
   }
   if (await readScaleDeploymentRevision(tx, scale.id, 1)) throw new Error('STANDARD_NATIVE_DEPLOYMENT_RETIRED:' + toolKey)
-  const legacy = prior?.status === 'PUBLISHED' && getLegacyScaleCompatibilityProfile(toolKey, instrumentVersion)
+  const legacy = !upgradedVersion && prior?.status === 'PUBLISHED' && getLegacyScaleCompatibilityProfile(toolKey, instrumentVersion)
   if (legacy && !triplet.effectiveDisclosure) return
   if (policy.usageRequirements?.allowedDeploymentModes?.length && !policy.usageRequirements.allowedDeploymentModes.includes('COMPOSITE')) {
     throw new Error('STANDARD_NATIVE_MODE_UNAVAILABLE:' + toolKey)
