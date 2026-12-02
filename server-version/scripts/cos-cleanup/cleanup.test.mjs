@@ -126,7 +126,8 @@ test('untouched prepared journal is archived using hashes for a large catalog, w
 test('prepared repair restores both already rewritten catalogs and preserves a large authenticated journal',async t=>{
   const {repair,api,paths,j}=await preparedRepairFixture(t);
   const host=await fs.readFile(paths.host), attachment=await fs.readFile(paths.attachment);
-  j.desired.attachment.largeSyntheticCatalog='a'.repeat(49*1024**2);
+  // Both the detached catalog and journal share the isolated 64 MiB scratch mount.
+  j.desired.attachment.largeSyntheticCatalog='a'.repeat(17*1024**2);
   for (const name of ['host','attachment']) {
     await fs.writeFile(paths[name],JSON.stringify(seal(j.desired[name],secret))+'\n');
   }
