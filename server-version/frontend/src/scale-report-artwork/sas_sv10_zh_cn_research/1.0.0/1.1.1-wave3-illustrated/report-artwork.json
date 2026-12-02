@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "sas_sv10_zh_cn_research/1.0.0/1.1.1-wave3-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "alt": "一位学习者在窗边整理笔记，准备接下来的学习任务。",
+    "width": 1050,
+    "height": 591
+  },
+  "bands": []
+}

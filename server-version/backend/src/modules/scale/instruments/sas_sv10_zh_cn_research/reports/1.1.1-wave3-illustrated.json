@@ -1,0 +1,93 @@
+{
+  "toolKey": "sas_sv10_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "phone_use_difficulties"
+    ],
+    "scoreOrder": [
+      "phone_use_difficulties"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "phone_use_difficulties",
+        "headline": "先看手机影响了哪件事，不急着给自己贴标签",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这十题按同意程度1–6作答，总分范围10–60。数字越大，表示你更认同题目里的手机使用相关困扰，不是使用了多少小时，也不能判断是否“成瘾”。原题没有固定的一周或一个月回顾窗。\n\n例如，本来拿手机查一个词，后来顺着消息看了很久，写作业或休息的安排被挤开。如果这与你的经历相似，可以看看最初想做什么、是什么让自己留下来，以及你希望保护哪一段时间。学习、与家人联系和朋友交流，也都可能是手机的真实用途，不能把所有使用都当成浪费。\n\n如果已有合适安排可以保留；若想调整，目标是让生活更贴近自己的需要，不是强迫完全不用手机。必要联系、学校任务和你愿意保留的用途，可以一起考虑，不靠责备证明自律。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "挑一次“比原先打算更久”的片段，简单记下最初目的、让你继续看的线索和被影响的事；不需要向别人展示私人聊天内容。"
+          },
+          {
+            "category": "strategy",
+            "text": "选一段自己想更专心的时间，试着只调整不紧急通知、设置自己愿意的结束提醒或改变手机放置位置；保留必要联系和学习用途，把它当可调整的小尝试。"
+          },
+          {
+            "category": "support",
+            "text": "若使用持续影响学习、休息、关系或让你很难受，可以和信任的家人、老师或专业人员一起讨论具体支持；目标是改善生活，不是责备或简单要求完全停用。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本中文工作稿尚未验证，当前限八年级研究；不是诊断、纪律处分或擅自通知家长的依据，漏答不当最低分。题目中的社交平台例子未必贴合每个人，不能因此推断没有困扰。",
+      "限题本登记的八年级情境。正式施测需核实适用对象、同意与报告接收范围。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "题本来源：Smartphone Addiction Scale – Short Version — 2013 Appendix S1。https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0083558"
+    ],
+    "disclaimer": "这份中文内容是研究工作稿，用来帮助你观察手机与生活的关系，不是诊断，也不能凭一次回答判断你是否“成瘾”。 ©2013 Kwon et al. Kwon M, Kim D-J, Cho H, Yang S (2013). The Smartphone Addiction Scale: Development and Validation of a Short Version for Adolescents. PLoS ONE 8(12): e83558. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0083558；CC Attribution（当前链接 https://creativecommons.org/licenses/by/4.0/）。本中文翻译与数字排版/反馈为独立改编，无原作者背书；不声称2013原文印有4.0版本号。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "STUDENT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "sas_sv10_zh_cn_research/1.0.0/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

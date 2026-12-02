@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "gad7_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "gad7_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.1.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-wave3-illustrated",
+      "contentHash": "718ce6c721aea9384185149d8d63c6561e963ff0fcf6cd74b48f36fc11688c8f",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/GetPdf.cgi?id=phd007940.1"
+    }
+  ]
+}

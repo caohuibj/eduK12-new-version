@@ -1,0 +1,93 @@
+{
+  "toolKey": "ipip_positive_expressivity9_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "ipip_positive_expressivity9"
+    ],
+    "scoreOrder": [
+      "ipip_positive_expressivity9"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "ipip_positive_expressivity9",
+        "headline": "用合适的方式，让开心和在乎被接收到",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "可以带走的一点：表达有很多种方式，不必用热闹证明在乎。\n\n这九题关注开心和亲近感受怎样被表现出来，例如笑声、表情和亲近动作。统一方向后的总分范围9–45；数值越大，表示这次整体更认可这些外在表达的描述。它不衡量你有多快乐、关系有多好，安静也不等于没有感情。\n\n例如，看见有趣的内容，有人会笑出声，有人会微笑，之后发给熟悉的人；感谢别人时，也可以说清哪件事让自己感到温暖。表达是否合适，要看自己是否舒服、对方是否愿意，不需要因为题目提到拥抱就增加身体接触。\n\n如果已有双方都能接受的表达方式，可以继续保留；若想让关心更清楚，可以选一个自己愿意的小尝试。下面的例子不是系统已从分数判断你的社交表现，也不要求你变得更外向。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回看一个真实开心时刻：你怎样表现，是否希望别人知道？也可以安静享受，不必把每次好心情都分享出来。"
+          },
+          {
+            "category": "strategy",
+            "text": "把感谢说得具体：如“你刚才认真听我说，我觉得很被支持”。用自己自然的表达，不追求声音大、表情丰富或像谁一样热情。"
+          },
+          {
+            "category": "support",
+            "text": "选择双方愿意的方式：话语、文字或分享一件小事都可以。若想拥抱或触碰，先确认对方愿意并接受拒绝；不想接触也不必解释成不在乎。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这份中文版本还在研究完善，没有可用的人群分档或排名。九题需答完整才计算，漏答不是0分；表达多少也不代表快乐或关系质量。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "来源为国际人格题库 IPIP 公有领域题项。https://ipip.ori.org/newPermission.htm"
+    ],
+    "disclaimer": "仅供成人研究和描述性自我了解，不用于心理诊断、能力鉴定或高风险决策。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "ipip_positive_expressivity9_zh_cn_research/1.0.1/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

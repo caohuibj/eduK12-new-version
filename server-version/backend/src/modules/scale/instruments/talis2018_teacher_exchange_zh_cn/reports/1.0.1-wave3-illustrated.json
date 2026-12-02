@@ -1,0 +1,90 @@
+{
+  "toolKey": "talis2018_teacher_exchange_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.0.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "teacher_exchange"
+    ],
+    "scoreOrder": [
+      "teacher_exchange"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "teacher_exchange",
+        "headline": "同事协作：日常交流与协调怎样发生",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这部分关注交换教学资料、讨论学生发展、协调评价标准和参加团队会议的频率。1–6描述性均分越大，表示这些交流与协调更频繁；编码是有序类别，均分不是每周或每年的实际次数，也不表示协作质量一定更高。比如，经常开会但没有解决教学难题，与少而有用的交流可能给人很不一样的体验，不能只凭频率判断好坏。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "回想一次真正帮到教学的同事交流：它解决了什么问题，哪些安排让它有用？再想一项耗时却帮助不大的交流。"
+          },
+          {
+            "category": "environment",
+            "text": "与一位可信同事围绕具体教学问题尝试一次短交流，明确希望带走的一份资料、一种评估标准或一个学生支持安排；利用已有协作时间，避免为了提高频率额外增加会议负担。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "此处是交流与协调，不是T3COLES课堂专业合作量尺，也不测同事关系好坏。不能用均分比较教师积极性或证明越多会议越好。",
+      "本独立选用工具只给项目等权原始均分，不是OECD因子分；未建立独立施测效度、中国教师常模、百分位或分级线。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "来源署名：经济合作与发展组织（OECD），TALIS 2018 中国上海教师问卷，对应题组见原件。https://webfs.oecd.org/talis/CSH_Shanghai_China_TALIS_2018_questionnaires.zip"
+    ],
+    "disclaimer": "仅用于本次工作条件回顾；不诊断、考核或排名。所有题目均有有效回答才生成项目均分，缺失不补0、不插补；四工具分别解释，不计算JD-R合计。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "talis2018_teacher_exchange_zh_cn/1.0.0/1.0.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

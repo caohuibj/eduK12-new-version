@@ -1,0 +1,149 @@
+{
+  "toolKey": "ars30_2016_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "total"
+    ],
+    "scoreOrder": [
+      "total",
+      "perseverance",
+      "reflection_help_seeking",
+      "adaptive_emotional_response"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "total",
+        "headline": "从一段受挫设想，找出可以回看的反应",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "可以带走的一点：反馈可以用于改进作业，不必变成对整个人的判决。\n\n你回答的是同一段假设：作业不及格、近期成绩不理想，又收到严厉反馈。30题总分30–150，数值越大，表示按原计分方向，这段设想中整体更偏向继续尝试、调整与求助、较少慌乱等反应。它不表示你已经恢复、实际考试表现更好或下次一定进步。\n\n例如，在类似情境中，一个人可能先失望，随后才愿意看清可修改的要求。难受、寻求支持与继续尝试可以前后出现，不必选一种“正确性格”。下方三组帮助分开看这些设想，分数不能替你决定现实中应该坚持什么。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "如果现实中有类似经历，可先分开“反馈提到了什么”和“我由此怎样评价自己”，不要把一次作业直接写成整个人的结论。"
+          },
+          {
+            "category": "support",
+            "text": "先判断眼下更需要信息、缓冲还是有人陪着梳理；不必在最难受时立刻独自处理全部反馈。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "perseverance",
+        "headline": "继续尝试，也可以调整走法",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一组14题范围14–70。数值越大，表示在同一作业情境中整体更认可继续尝试、利用反馈和保持目标等设想反应，不是实际坚持能力。\n\n例如，继续努力可以是改用另一种论证方法，而非把旧稿一遍遍重写。若现实中需要重新考虑方向，也不能只因问卷如何计分就认定改变目标是失败。可以保留值得保留的目标，同时给方法留调整余地。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "区分仍在意的目标和原先的方法：你想保留什么，哪种做法不必原样保留？"
+          },
+          {
+            "category": "strategy",
+            "text": "从一条具体反馈选择一种可尝试的修订，例如补证据或换结构；不是只增加用力程度。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "reflection_help_seeking",
+        "headline": "把反馈转成一个可以问清的问题",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一组9题范围9–45。数值越大，表示在这段设想中整体更认可回顾学习方法、设目标、鼓励自己或求助等反应。它不能说明现实里有没有可求助的人。\n\n例如，“表达欠佳”很笼统，可以问清是结构、证据还是措辞需要调整。若已有可靠支持可以使用；暂时缺支持不是能力不足。题目中的自我奖惩只是测量内容，并不是本报告建议惩罚自己。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "把一条不清楚的意见改成具体问题，如“这一段最需要补哪种依据？”再找合适的人确认。"
+          },
+          {
+            "category": "support",
+            "text": "也可以向家人或朋友说明需要的是倾听、鼓励还是讨论办法，不必让每个人都承担专业指导。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "adaptive_emotional_response",
+        "headline": "给情境里的难受留一点缓冲",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一组7题范围7–35。经过方向换算后，数值越大表示设想中较少预期慌乱、失控或一切无望等反应，不能读成“负面情绪更多”。它仍不是实际情绪健康的测量。\n\n若现实遇到相似挫折，可以先承认失望或生气，再决定何时回看反馈。缓冲不等于放弃，也不要求自己马上平静；这段假设回答不能证明你实际承受过多少难受。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "若愿意，先用一个大概的词描述当下感受，分清最难受的是分数、批评、目标受影响还是别的部分。"
+          },
+          {
+            "category": "support",
+            "text": "给自己适合的休息和支持，再决定何时处理可修改的内容；不把“必须立刻没情绪”当作要求。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这是大学作业假设情境中的自我描述，不提供中文等级或排名，也不是实际表现或成绩预测。30题答完整才提供整份解释，漏答不补0。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "题本来源：The Academic Resilience Scale (ARS-30): A New Multidimensional Construct Measure — 2016 article Methods personal vignette and Table2。https://doi.org/10.3389/fpsyg.2016.01787"
+    ],
+    "disclaimer": "用于大学生回顾自己在作业受挫情境中的设想反应，不作诊断、能力评价、人格标签或成绩预测。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "ars30_2016_zh_cn_research/1.0.0/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

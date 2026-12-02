@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "ars30_2016_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "ars30_2016_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-wave3-illustrated",
+      "contentHash": "f2bc8219660b295793179828d0830c8dbcbf27e107228d9a66c546ee6f5cd3e3",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://doi.org/10.3389/fpsyg.2016.01787"
+    }
+  ]
+}

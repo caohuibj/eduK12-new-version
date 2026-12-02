@@ -1,0 +1,131 @@
+{
+  "toolKey": "csacs9_zh_cn",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "centering",
+      "transcending",
+      "self_as_context_total"
+    ],
+    "scoreOrder": [
+      "centering",
+      "transcending",
+      "self_as_context_total"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "centering",
+        "headline": "起伏里留一点站稳的位置，不要求立刻平静",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这四题和分范围4–28，数字越大，表示你更认同自己能在情绪和想法起伏时找到一点平静、允许变化而不被完全卷入的描述，不是要求每次都冷静。\n\n例如，收到一条不顺心的反馈，既感到失落，也能注意到“我现在正在失落”。如果类似经验对你有帮助，可以看看当时是什么留住了一点空间；如果暂时没有，也不说明你做得不好。这里的重点不是把感受压下去，而是当感受出现时，仍有一点觉察自己和选择回应的余地。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "选一件负担较小的烦心事，回想感受出现时，你有没有注意到自己正在经历它，以及什么条件曾带来一点缓冲。"
+          },
+          {
+            "category": "strategy",
+            "text": "若愿意，可以先用一句“我注意到自己现在有……的感受”描述当下，再决定需要休息、继续处理还是请人支持；不强迫自己保持平静。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "transcending",
+        "headline": "经历可以变化，观察自己的视角不必只剩一个标签",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这五题和分范围5–35，数字越大，表示你更认同在生活变化中仍能保留观察自己经历的视角，不是在测量有没有更高境界。\n\n例如，回看一段紧张和一段轻松的经历，可能注意到：感受不同，但自己都曾觉察到它们。如果这个说法对你有帮助，可以把一刻的想法看作经历的一部分，而不是自己的全部。它不是要你相信性格永远不变，也不是让你变得疏离、假装没有感受；一时不理解这些句子，也不必逼自己得出哲学答案。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "若愿意，选两个普通、负担不大的生活片段，看看当时的想法和感受怎样不同；不需要回忆让自己难以承受的经历。"
+          },
+          {
+            "category": "strategy",
+            "text": "遇到一句“我就是这样的人”时，可以具体说成“在这件事里，我出现了这样的想法或感受”，给其余经历留位置；不适合时可以停止。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "self_as_context_total",
+        "headline": "不只看有没有烦恼，也看能否为自己留一点观察空间",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "九题总分范围9–63，数字越大，整体表示更认同稳住自己、观察经历的相关描述。它汇总前面两组，不是第三项独立能力，也不表示生活中烦恼更少。\n\n例如，一次不顺利可以让人出现“我什么都做不好”的念头；如果能看见这是此刻的一种自我描述，也许就能继续了解具体发生了什么，而不是立即把整个人定型。这个例子只供回想，不说明你这次已经做到或没有做到。可以保留已有帮助的支持，也可以承认有些处境需要更多信息、休息或陪伴。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "挑一个与你生活贴近的场景，分开写“发生的事、出现的念头、我还在意什么”，不把一个念头当成全部事实或身份。"
+          },
+          {
+            "category": "support",
+            "text": "只选一种自己愿意的观察方式；若向内关注让你更不舒服，可以停止，回到身边的实际活动或寻求合适支持，不以练习感受证明成败。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "目前只用于18–25岁大学生研究与自我了解，无个人高低或诊断分界；两组题数不同，不用原始和分比强弱，漏答不当最低分。",
+      "限题本登记的 18–25 岁年龄范围，按成人本人研究解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "题本来源：C-SACS final nine-item Chinese form (Fang et al.,2022)。https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.1051661/full"
+    ],
+    "disclaimer": "供18–25岁大学生研究与非诊断自我了解。采用已发表中文题文，但本次数字呈现和平台反馈仍待审核；不用于治疗决策、能力排名或判断心理健康。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "csacs9_zh_cn/1.0.1/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

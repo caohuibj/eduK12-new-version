@@ -1,0 +1,96 @@
+{
+  "toolKey": "bps9_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.0.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "bedtime_procrastination"
+    ],
+    "scoreOrder": [
+      "bedtime_procrastination"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "bedtime_procrastination",
+        "headline": "上床前的收尾习惯",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这份回答关注的是从“还想再做一会儿”到“准备上床”之间的那段时间。有时我们已经想休息，却被一件小事接着另一件小事拖住。它不是在给自律打分，也不能说明睡不着的原因。工作、照护责任和生活安排都可能影响上床时间。可以回想一个常见的晚上，找出最容易让自己停不下来的环节，再选一个负担很小的收尾动作。一次回答不必变成对自己的评价。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "最近一次比打算更晚上床，拖住你的是必须完成的事，还是可以留到明天的事？"
+          },
+          {
+            "category": "strategy",
+            "text": "今晚试着设一个收尾信号：把还想做的事记下来，再开始原本打算的睡前准备。"
+          },
+          {
+            "category": "environment",
+            "text": "让收尾动作尽量省事，例如提前准备好明早要用的物品；是否有帮助，过后再看。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这份结果整理的是你对平时习惯的描述，不能代替对实际生活安排的了解。",
+      "不能仅凭回答判断失眠、身体健康、自律程度或一个人的价值。",
+      "中文题目为平台工作译稿，目前不适合用来给人与人之间排高低。",
+      "没有回答的题目不会算成最低分；题目不完整时，本次结果不作解释。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "题本来源：Bedtime Procrastination Scale (original adult 9-item version); independently prepared Chinese working version。https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2014.00611/full"
+    ],
+    "disclaimer": "供成年人回顾上床习惯；不是睡眠疾病检查，也不是自律考试。中文为平台工作译稿。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "bps9_zh_cn_research/1.0.0/1.0.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

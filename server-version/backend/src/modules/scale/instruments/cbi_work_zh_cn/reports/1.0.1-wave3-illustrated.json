@@ -1,0 +1,89 @@
+{
+  "toolKey": "cbi_work_zh_cn",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.0.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.0.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "work_related_burnout"
+    ],
+    "scoreOrder": [
+      "work_related_burnout"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "work_related_burnout",
+        "headline": "工作相关疲惫：把工作要求也放进来",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "本次分数反映你把疲惫、消耗或挫败与工作联系起来的程度。七题统一方向后，对可计分的已答题取0–100均值；越大表示自述消耗更多，不是教师能力或努力程度评分。\n\n例如，连续授课、备课与行政任务挤占下班后的恢复空间时，可以把工作量和支持一起看。问卷不能证明工作是唯一原因。带走一句话：恢复不只是个人效率问题，也需要合适的工作条件。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "environment",
+            "text": "选择一项最耗力的备课、授课或行政任务，记录需要调整的是数量、时限还是优先级，在安全可行时请有协调权限的人明确取舍。"
+          },
+          {
+            "category": "support",
+            "text": "为下一周约定一个可执行的工作边界，如集中回复非紧急事务的时段，并请同事共同保护；不便直接提出时先找可信支持者讨论。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "本独立中文工作稿尚未验证，无中国常模或诊断界值；至少回答4题才可计分，漏答不算零；有漏答时仅依据已答题，解释需谨慎。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "来源署名：Borritz M 等。Burnout among employees in human service work: design and baseline findings of the PUMA study. Scandinavian Journal of Public Health. 2006;34:49–58。https://doi.org/10.1080/14034940510032275"
+    ],
+    "disclaimer": "这是一份待人工审校的中文工作稿，不是临床诊断，不评价教师能力，不用于绩效问责、录用或学校排名。结果反映这次自述体验；中文分数不能自动与国外样本比较。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "teacher",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "cbi_work_zh_cn/1.0.0/1.0.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.0.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

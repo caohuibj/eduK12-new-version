@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "ipip50_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "ipip50_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.1.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.3-adult-illustrated",
+      "contentHash": "14b1bbfb3d5df508e2cc08ff71f93941a88e95e83c50ee801261400198677277",
+      "reviewNote": "IPIP 公有领域题项，独立简中工作译稿。拟供成年人本人非商业研究，待确认研究准入和配图部署后再启用。https://ipip.ori.org/newPermission.htm"
+    }
+  ]
+}

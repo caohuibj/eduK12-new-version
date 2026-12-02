@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "mslq_critical_thinking5_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "mslq_critical_thinking5_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.1",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-wave3-illustrated",
+      "contentHash": "8c7e926b6627d8d9b7be715b88e1af526c3eb50ed8f0730b7d74a125a508dc2a",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://files.eric.ed.gov/fulltext/ED338122.pdf"
+    }
+  ]
+}

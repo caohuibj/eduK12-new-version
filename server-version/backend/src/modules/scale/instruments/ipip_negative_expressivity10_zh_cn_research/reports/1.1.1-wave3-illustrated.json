@@ -1,0 +1,93 @@
+{
+  "toolKey": "ipip_negative_expressivity10_zh_cn_research",
+  "contentVersion": "1.0.1",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "ipip_negative_expressivity10"
+    ],
+    "scoreOrder": [
+      "ipip_negative_expressivity10"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "ipip_negative_expressivity10",
+        "headline": "看见表达方式，不把它当成全部的难受",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "可以带走的一点：别人看得到多少，不等于你心里经历了多少。\n\n这十题关注难过、害怕或生气时，感受通常如何外露或被藏住。统一计分方向后的总分范围10–50；数值越大，表示整体更认可消极情绪容易向外表达的描述。它不是情绪严重程度，也不表示表达多就好、表达少就更平静。\n\n例如，同样听到一条不好的消息，有人会哭出来，有人暂时沉默。旁人能看到的样子，未必完整反映当事人的感受。若你希望被理解，可以考虑哪些表达能传递意思；若当时不愿公开或关系不安全，也可以先保留空间。\n\n如果某种表达方式已经让你和对方更清楚彼此需要，可以继续用；若常出现“我想说的”和“别人听到的”不同，可以选择一次具体经历回看。这里的例子和行动不代表系统已从分数判断你的情绪控制情况。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "先想希望传递什么：选一次愿意回看的经历，分清心里的感受、希望对方理解的内容，以及实际表达出来的样子，不给自己贴“情绪化”标签。"
+          },
+          {
+            "category": "strategy",
+            "text": "尝试把意思说得更具体：如“刚才这件事让我有些生气，我希望先把安排说清楚”。可用语言、文字或其他安全方式，不要求靠吼叫或压住全部感受来证明自己。"
+          },
+          {
+            "category": "support",
+            "text": "把表达与安全一起考虑：情绪很强时可以先暂停，等合适时机再决定说多少；不威胁或伤害别人，也不为了练习表达强迫自己向不安全的人披露。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这份中文版本还在研究完善，没有可用的人群分档或排名。十题需答完整才计算；漏答不是0分，外露多少也不是痛苦或控制能力的等级。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "来源为国际人格题库 IPIP 公有领域题项。https://ipip.ori.org/newPermission.htm"
+    ],
+    "disclaimer": "仅供成人研究和描述性自我了解，不用于心理诊断、能力鉴定或高风险决策。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "ipip_negative_expressivity10_zh_cn_research/1.0.1/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

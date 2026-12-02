@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artworkKey": "ipip50_zh_cn_research/1.1.0/1.1.3-adult-illustrated",
+  "hero": {
+    "file": "hero.webp",
+    "alt": "公园里的几条小路通向不同的日常活动，有人在长椅上阅读，也有人与朋友交谈。",
+    "width": 1200,
+    "height": 675
+  },
+  "bands": []
+}

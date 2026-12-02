@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "talis2018_teacher_exchange_zh_cn",
+  "releases": [
+    {
+      "releaseKey": "talis2018_teacher_exchange_zh_cn-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.0.1-wave3-illustrated",
+      "contentHash": "e35452a216797eb29ce80465f0b7ec1c536d71e51a8c4ef3c01eefa2e918ea17",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://webfs.oecd.org/talis/CSH_Shanghai_China_TALIS_2018_questionnaires.zip"
+    }
+  ]
+}

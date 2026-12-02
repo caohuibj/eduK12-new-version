@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "cbi_work_zh_cn",
+  "releases": [
+    {
+      "releaseKey": "cbi_work_zh_cn-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.0.1-wave3-illustrated",
+      "contentHash": "d2c951879b267e383c53b4275cf0ecc3639b892bc01dd4993f6b6a9ae71c45d4",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://nfa.dk/media/a4wheblj/cbi-scales.pdf"
+    }
+  ]
+}

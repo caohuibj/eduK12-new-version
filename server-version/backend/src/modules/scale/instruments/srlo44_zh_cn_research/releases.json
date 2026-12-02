@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "srlo44_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "srlo44_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.0.1-wave3-illustrated",
+      "contentHash": "f1609634ec802728c8c87dc573d30a4e8b77021ad5d2dadc039b01a29b055388",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://link.springer.com/article/10.1007/s11409-022-09319-6"
+    }
+  ]
+}

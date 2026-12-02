@@ -1,0 +1,153 @@
+{
+  "toolKey": "ipip50_zh_cn_research",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "default",
+  "version": "1.1.3-adult-illustrated",
+  "title": "日常相处与做事的五种倾向",
+  "report": {
+    "reportVersion": "1.1.3-adult-illustrated",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "primaryScoreKeys": [
+      "extraversion",
+      "agreeableness",
+      "conscientiousness",
+      "emotional_stability",
+      "intellect_imagination"
+    ],
+    "scoreOrder": [
+      "extraversion",
+      "agreeableness",
+      "conscientiousness",
+      "emotional_stability",
+      "intellect_imagination"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "extraversion",
+        "headline": "外向性：选择适合自己的相处节奏",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "先把整份结果看作五个角度\n\n五项分别描述通常的社交、关怀、做事、情绪和想法倾向，不合成人格总分，也不把你分成某种注定不变的类型。各项都是十题统一方向后的总和10–50，没有可用的中文等级或排名；分数不能决定岗位、专业、关系或未来。\n\n外向性越大，表示这次更认可主动交谈、社交活跃或不介意受到关注等描述。它不是沟通能力、受欢迎程度或一定要外向的标准。\n\n例如，在熟悉的人身边愿意多说，在陌生聚会中较安静，可以出现在同一个人身上。这个例子不是总分已查明你的社交模式。已有自在的联系方式可以保留；需要安静或希望多参与一点时，也可以结合场合调整，不必为了某个数字改变整个人。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一段重要的关系或一次需要参与的交流，使用自己能接受的方式：先准备一句话、发消息，或约一次简短谈话。留意是否更容易表达需要和听见对方，不以说得多、成为焦点为目标。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "agreeableness",
+        "headline": "宜人性：关心他人，也保留自己的边界",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一项十题总和10–50；越大表示这次更认可关心、体谅、愿意为别人留时间等描述，统一方向后也包含较少认可伤人或忽视他人的说法。它不是善良程度或服从要求的评分。\n\n例如，朋友请你帮忙，而你也有急事，可以表达理解，同时说清能帮哪一部分、何时再联系。这个例子不是系统认定你一定会答应或拒绝。\n\n如果你已有尊重彼此需要的方式，可以继续用；若经常答应到超出余力，边界也值得照顾。有不同意见时仍可以尊重表达，不需要为了“更宜人”放弃必要的拒绝。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "遇到一个请求，先问清对方需要，再核对自己的时间与意愿。可以说“我能做的是……，暂时不能的是……”，不靠全部答应证明关心，也不必用伤人的话守住边界。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "conscientiousness",
+        "headline": "尽责性：让准备和落实更容易发生",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一项也是十题总和10–50。越大表示这次更认可准备、细节、整理、按安排行动和完成职责等习惯，不是工作绩效、勤奋品格或可靠程度的认证。\n\n例如，一个人把熟悉任务安排得很清楚，面对临时增加、要求模糊的任务却仍可能忙乱。这个例子提醒你把习惯和条件一起看，不是问卷已找到你卡住的原因。\n\n已有省力的安排可以保留；若事情经常没接上，可以先看要求是否清楚、资源是否够，而不只责备自己。条理不需要变成事事完美，也不能替代合理的任务范围。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "挑一件眼前的事，写清下一小步、完成到什么程度、需要什么材料或帮助。先调整一个最费来回的环节；任务超出资源时，可协商范围或时间，不用继续加清单来证明自己够认真。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "emotional_stability",
+        "headline": "情绪稳定性：较平稳的描述，不是更高的神经质",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这十题统一方向后合计10–50。数值越大表示这次更认可通常较放松、较少担心、烦躁或情绪扰动的描述；不是“神经质越高”。它也不证明没有心理困扰，更不是必须一直平静。\n\n例如，持续赶工、休息不足时更容易烦躁，和在资源充足时的感受可能不同。这里是可能的生活情境，不能据此确定你的起伏原因。\n\n如果已有让自己缓过来的安排，可以保留；如果正在难受，也可以认真对待实际压力，不把有情绪视为失败。总分不代替对具体经历、持续时间和生活影响的了解。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "support",
+            "text": "回顾一个愿意想起的起伏场景，看看当时有哪些可改变的压力或支持条件，选一个小调整，如休息、减少一项负担或与可信任的人商量。困扰持续影响生活时可寻求适当专业支持，不由这个分数确认或排除疾病。"
+          }
+        ]
+      },
+      {
+        "scoreKey": "intellect_imagination",
+        "headline": "智性/想象力：对想法的自述，不是智商测验",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这一项十题总和10–50；越大表示这次更认可与词语、抽象理解、想象、想法和反思有关的自我描述。这里既有兴趣也有对自身的看法，不是现场推理考试，更不等于IQ、创造力实测或专业职业适配度。\n\n例如，对熟悉主题愿意反复琢磨，对陌生概念需要一个具体例子，都可能与经验和接触机会有关。分数不能判断你的知识哪里薄弱，或你应该走哪条道路。\n\n可以保留真正好奇的事情，也可以选择实际操作、例子或阅读等适合自己的入口；不需要用艰深词语或某种爱好证明聪明。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "strategy",
+            "text": "选一个自己确实想弄明白的小问题，找一条可靠说明或一个实例，再用自己的明白话写一句目前的理解和一个仍待确认的问题。暂时不感兴趣也可以跳过，不把它变成能力训练或岗位选择依据。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "独立中文成人工作稿尚未验证，无等级或百分位；五项不合成总分，不作类型、能力或岗位预测。",
+      "适用于年满 18 岁的成人本人，使用范围为非商业研究。",
+      "来源为国际人格题库 IPIP 公有领域题项。此版为独立简体中文工作译稿。https://ipip.ori.org/newPermission.htm"
+    ],
+    "disclaimer": "仅供成人研究与自我反思。IPIP原题为公共领域，本中文及报告为独立改编；不推断敏感身份，不用于高风险筛选。",
+    "artworkKey": "ipip50_zh_cn_research/1.1.0/1.1.3-adult-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.3-adult-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

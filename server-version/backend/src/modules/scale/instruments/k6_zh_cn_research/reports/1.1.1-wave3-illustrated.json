@@ -1,0 +1,89 @@
+{
+  "toolKey": "k6_zh_cn_research",
+  "contentVersion": "1.1.0",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "k6_total"
+    ],
+    "scoreOrder": [
+      "k6_total"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "k6_total",
+        "headline": "回看30天的困扰，不把感受变成对自己的评价",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这六题回看过去30天，按原选项分值汇总后的总分范围0–24。数字越大，表示这六类困扰的自报频率合计更多，不是日常任务完成得差，也不能直接判断患有哪种疾病。\n\n例如，一件平常的小事近来变得很费力，或心情低落时连喜欢的事也难以让人愉快。如果这些描述与你相似，可以把当时的处境、持续情况和实际影响一起说清。总分无法分别还原每一种经历，也不能替你说明全部原因。题目中的“无价值”是一种可能出现的感受，不是对你这个人的事实判断。\n\n若已有某种帮助能减轻负担，可以继续使用；如果困扰仍在，也可以向可信任的人或合格专业人员说明最需要支持的部分，不必等数字达到某个界限。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "从过去30天选一件特别费力或受影响的日常事情，记下具体变化、当时处境，以及有没有稍微轻松的条件；不必每天都一样。"
+          },
+          {
+            "category": "support",
+            "text": "把一个明确需要说给可信任的人；若困扰持续或妨碍生活，可与合格专业人员讨论，必要时向当地医疗机构询问合适的支持。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "当前未为这一数字版本启用个人分级，不能据总分判断是否患病或证明安全；漏答不当0分，精确版本与目标人群的适用证据仍待核。",
+      "仅供经审批的成人研究。结果须结合答题情境与支持流程解读。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "题本来源：凯斯勒心理困扰量表（K6，作者官网普通话版）。https://rckessler.scholars.harvard.edu/sites/g/files/omnuum8166/files/2026-03/Chinese_Mandarin_K6.pdf"
+    ],
+    "disclaimer": "本工具不评估自杀风险。若你此刻可能伤害自己或无法保证安全，请联系当地紧急服务并找可信赖的人陪伴。本页不提供实时监测或自动救援。 仅供成人研究，不用于心理诊断。 © Ronald C. Kessler, PhD. 2006. All rights reserved. Based on the Composite International Diagnostic Interview © 2001 Ronald C. Kessler, PhD. All rights reserved. Kessler RC et al. Screening for serious mental illness in the general population. Archives of General Psychiatry.2003;60(2):184–189. https://rckessler.scholars.harvard.edu/k10-and-k6-scales",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "k6_zh_cn_research/1.1.0/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "csacs9_zh_cn",
+  "releases": [
+    {
+      "releaseKey": "csacs9_zh_cn-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.1",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-wave3-illustrated",
+      "contentHash": "dda712f00fcfc13128a024671e897349764821ed604a8f2b6e337a8cb67d619c",
+      "reviewNote": "非商业研究审阅稿。题本、计分和适用范围沿用登记版本；须核对来源权利、精确施测对象和现场使用授权。https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.1051661/full"
+    }
+  ]
+}

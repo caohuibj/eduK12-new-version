@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "toolKey": "ipip_responsive_joy10_zh_cn_research",
+  "releases": [
+    {
+      "releaseKey": "ipip_responsive_joy10_zh_cn_research-2026-12",
+      "state": "HOLD",
+      "allowedEntries": [
+        "SURVEY"
+      ],
+      "contentVersion": "1.0.0",
+      "parameterVersion": "default",
+      "reportVersion": "1.1.1-adult-illustrated",
+      "contentHash": "43f89eedfe82ca1cf7627cf739a95b499239f11830f87842b0b510b6199ab42b",
+      "reviewNote": "IPIP 公有领域题项，独立简中工作译稿。拟供成年人本人非商业研究，待确认研究准入和配图部署后再启用。https://ipip.ori.org/newPermission.htm"
+    }
+  ]
+}

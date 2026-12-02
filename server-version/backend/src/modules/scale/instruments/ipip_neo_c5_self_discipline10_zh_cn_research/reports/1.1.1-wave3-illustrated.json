@@ -1,0 +1,93 @@
+{
+  "toolKey": "ipip_neo_c5_self_discipline10_zh_cn_research",
+  "contentVersion": "1.0.0",
+  "parameterVersion": "default",
+  "version": "1.1.1-wave3-illustrated",
+  "report": {
+    "reportVersion": "1.1.1-wave3-illustrated",
+    "primaryScoreKeys": [
+      "task_self_discipline"
+    ],
+    "scoreOrder": [
+      "task_self_discipline"
+    ],
+    "interpretations": [
+      {
+        "scoreKey": "task_self_discipline",
+        "headline": "从想做，到找到一个能开始的入口",
+        "source": {
+          "type": "score_only"
+        },
+        "summary": "这十题回顾你通常怎样准备、开始任务和落实计划，也涉及推迟行动或决定的体验。统一计分方向后，总分范围10–50；数值越大，表示这次整体更认可及时着手、做好准备和执行计划的描述。它记录的是你的自我感受，不是对实际效率的一次测验。\n\n例如，同样是整理报销材料，“把票据放到一起”可能容易着手，而“把所有事情都处理好”就让人不知道先做什么。开始卡住时，也可能碰上材料缺失、精力不足、不断被打断或任务要求不清。问卷不能从一个总分分清原因，更不能把困难归成懒惰或意志不够。\n\n如果你已有容易进入状态的安排，可以保留；若某件事总拖着，不妨先检查第一步与现实条件，而不是先责备自己。下面是供你核对的生活例子与行动选项，并非系统已经判断你需要哪一种办法。",
+        "bands": [],
+        "guidance": [
+          {
+            "category": "reflection",
+            "text": "比较两个开头：想一件容易开始和一件卡住的事，看看第一步、材料、时间和体力有什么不同。先描述差异，不把它们换算成“我够不够自律”。"
+          },
+          {
+            "category": "strategy",
+            "text": "把第一步写成看得见的动作：例如把“整理材料”改成“把三张票据放进同一文件夹”，再把要用的东西放到手边。先试能否进入，不要求一下做完整件事。"
+          },
+          {
+            "category": "support",
+            "text": "按实际条件调整安排：若缺信息就问清要求，若负担超出精力就缩小范围、重新商量时间或寻求协助。完成一点后看看哪种安排管用，不把休息或求助当成失败。"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "这份中文版本还在研究完善，没有可用的人群分档或排名。十题需答完整才计算，漏答不是0分，也不按最低分代填。",
+      "按题本登记的成人本人及适用情境解释。",
+      "本图文版本拟用于非商业研究。结果沿用题本既有的原始分解释。",
+      "来源为国际人格题库 IPIP 公有领域题项。https://ipip.ori.org/newPermission.htm"
+    ],
+    "disclaimer": "仅供成人研究与描述性自我了解，不用于心理诊断、道德评价或高风险选择。本工具是独立IPIP-NEO C5公共领域表征，不是专有NEO-PI-R或完整人格评估。",
+    "audienceContract": {
+      "schemaVersion": 1,
+      "respondent": "ADULT_SELF",
+      "audience": "student",
+      "locale": "zh-CN"
+    },
+    "artworkKey": "ipip_neo_c5_self_discipline10_zh_cn_research/1.0.0/1.1.1-wave3-illustrated"
+  },
+  "reportVisibility": {
+    "schemaVersion": 1,
+    "policyVersion": "1.1.1-wave3-illustrated",
+    "unknownAudience": "DENY",
+    "audiences": {
+      "respondent": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "subject": {
+        "numericScores": true,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": true,
+        "educationalContent": false,
+        "artwork": true
+      },
+      "teacher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      },
+      "researcher": {
+        "numericScores": false,
+        "references": false,
+        "scoreDerivedLabels": false,
+        "individualInterpretations": false,
+        "educationalContent": false,
+        "artwork": false
+      }
+    }
+  }
+}
