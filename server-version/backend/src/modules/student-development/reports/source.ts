@@ -1,7 +1,9 @@
 import type { Prisma } from '@prisma/client'
-import { loadCompositePublicationPlan, type CompositePublicationCognitiveSlot, type CompositePublicationScaleSlot, type CompositePublicationSlotV1 } from '../../assessment-runtime/composite-publication-plan'
+import { loadCompositePublicationPlan, type CompositePublicationCognitiveSlot, type CompositePublicationPlanV1,
+  type CompositePublicationScaleSlot, type CompositePublicationSlotV1 } from '../../assessment-runtime/composite-publication-plan'
 import { compositeFinalKeyString, type CompositeCognitiveUnitFactV1, type HydratedScaleUnitResult } from '../../assessment-runtime/composite-final.contract'
-import { hydrateCompositeScaleUnitsBatch, readCompositeFinalFacts, type LoadedCompositeFinalFacts } from '../../assessment-runtime/composite-final.reader'
+import { hydrateCompositeScaleUnitsBatch, readCompositeFinalFacts, readCompositeFinalFactsBatch,
+  type LoadedCompositeFinalFacts } from '../../assessment-runtime/composite-final.reader'
 import { publicTemplatesForDatabase } from '../../assessment-runtime/public-templates'
 import { StudentDevelopmentError } from '../plans'
 import { developmentReportSelection, historicalScaleContext } from './history'
@@ -134,14 +136,13 @@ function instrumentVersion(slot: CompositePublicationSlotV1) {
     : slot.definitionHash
 }
 
-export async function developmentReportFromFinal(tx: Tx, entry: LoadedCompositeFinalFacts) {
+function projectDevelopmentReport(entry: LoadedCompositeFinalFacts, plan: CompositePublicationPlanV1,
+  scaleResults: Map<string, HydratedScaleUnitResult> | undefined) {
   const { meta, facts } = entry
-  const plan = await loadCompositePublicationPlan(meta.publicationHash, publicTemplatesForDatabase(tx))
   const { scope, slots, report } = developmentReportSelection(plan)
   const { text } = report
-  if (plan.compositeId !== meta.compositeId || plan.slotSetHash !== meta.slotSetHash
+  if (plan.publicationHash !== meta.publicationHash || plan.compositeId !== meta.compositeId || plan.slotSetHash !== meta.slotSetHash
     || facts.executedSlotKeys.some(key => !plan.slots.some(slot => slot.slotKey === key))) return missing()
-  const scaleResults = (await hydrateCompositeScaleUnitsBatch([entry], { db: tx })).get(compositeFinalKeyString(meta))
   const units = slots.map((slot, index): DevelopmentReportUnit => {
     const frozen = plan.slots[index]
     if (!frozen || frozen.unitType !== slot.family || frozen.slotKey !== slot.slotKey) return missing()
@@ -179,10 +180,34 @@ export async function developmentReportFromFinal(tx: Tx, entry: LoadedCompositeF
   return { scope, report, title: plan.title, date: facts.completedAt, units } satisfies DevelopmentReportSource
 }
 
-export async function readDevelopmentFinal(tx: Tx, binding: {
+export async function developmentReportFromFinal(tx: Tx, entry: LoadedCompositeFinalFacts) {
+  const templates = publicTemplatesForDatabase(tx)
+  const plan = await loadCompositePublicationPlan(entry.meta.publicationHash, templates)
+  const scaleResults = await hydrateCompositeScaleUnitsBatch([entry], { templates })
+  return projectDevelopmentReport(entry, plan, scaleResults.get(compositeFinalKeyString(entry.meta)))
+}
+
+type DevelopmentFinalBinding = {
   attemptId: string; attemptEpoch: number; publicationHash: string; organizationId: string;
-}) {
-  const entry = await readCompositeFinalFacts(tx, binding)
+}
+
+function boundDevelopmentFinal(entry: LoadedCompositeFinalFacts | null | undefined, binding: DevelopmentFinalBinding) {
   if (!entry || entry.meta.publicationHash !== binding.publicationHash || entry.meta.organizationId !== binding.organizationId) return missing()
   return entry
+}
+
+export async function readDevelopmentFinal(tx: Tx, binding: DevelopmentFinalBinding) {
+  return boundDevelopmentFinal(await readCompositeFinalFacts(tx, binding), binding)
+}
+
+/** The group caller has already verified current execution and consent authority for every binding. */
+export async function readDevelopmentGroupSources(tx: Tx,
+  bindings: readonly (DevelopmentFinalBinding & { publication: CompositePublicationPlanV1 })[]) {
+  const finals = await readCompositeFinalFactsBatch(tx, bindings)
+  const entries = bindings.map(binding => boundDevelopmentFinal(finals.get(compositeFinalKeyString(binding)), binding))
+  const scaleResults = await hydrateCompositeScaleUnitsBatch(entries, { db: tx })
+  return entries.map((entry, index) => ({
+    view: projectDevelopmentReport(entry, bindings[index].publication, scaleResults.get(compositeFinalKeyString(entry.meta))),
+    hash: entry.meta.factsHash,
+  }))
 }

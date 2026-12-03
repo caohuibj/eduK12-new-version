@@ -11,7 +11,7 @@ import { assureDevelopmentReportConsents, identifyDevelopmentExecution, reportUn
 import { developmentGroupMinimum, developmentReportDomain, projectDevelopmentDistribution } from './projection'
 import { developmentReportSelection } from './history'
 import { StudentDevelopmentError } from '../plans'
-import { developmentReportFromFinal, readDevelopmentFinal } from './source'
+import { readDevelopmentGroupSources } from './source'
 
 const releasedAction = 'STUDENT_DEVELOPMENT_GROUP_RELEASED'
 const healthEnvironment = new Set(['adult_support', 'peer_support', 'load', 'rest'])
@@ -56,16 +56,16 @@ export async function readDevelopmentGroup(actor: AuthenticatedPrincipal, input:
     const cohort = await freezeRunTrackCohort({ ...input, generatedByUserId: actor.userId })
     if (cohort.eligibleN !== n || new Set(cohort.members.map(member => member.userId)).size !== n) return withheld()
     const group = await prisma.$transaction(async tx => {
-      const sources = []
+      const bindings = []
       for (const member of cohort.members) {
         const source = await identifyDevelopmentExecution(tx, { organizationId: input.organizationId,
           executionId: member.executionId, subjectUserId: member.userId })
         if (source.runId !== input.runId || source.trackId !== input.trackId || source.scope.role !== 'student') return reportUnavailable()
         if (source.scope.planKey !== 'H_A' && !['M_A', 'M_B'].includes(source.scope.planKey)) return reportUnavailable()
         await assureDevelopmentReportConsents(tx, source)
-        const final = await readDevelopmentFinal(tx, source)
-        sources.push({ view: await developmentReportFromFinal(tx, final), hash: final.meta.factsHash })
+        bindings.push(source)
       }
+      const sources = await readDevelopmentGroupSources(tx, bindings)
       const first = sources[0]?.view
       if (!first || sources.some(source => canonicalHash(source.view.scope) !== canonicalHash(first.scope)
         || source.view.report.identity.digest !== first.report.identity.digest)) return reportUnavailable()
