@@ -42,7 +42,7 @@ export const surveyAdmissionGate = (): BoundedAdmissionGate => {
     const maxWaitMs = resolveBound(
       'SURVEY_ADMISSION_MAX_WAIT_MS',
       'TRAINING_START_MAX_WAIT_MS',
-      15000,
+      25000,
       false,
     )
 

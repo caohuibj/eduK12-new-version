@@ -65,7 +65,14 @@ export async function queryTeacherAssessmentRows(db:TeacherRuntimeDb,actorUserId
  const publishedSelf = !student && ordinarySelfWholeEnabled()
   ? Prisma.sql`(x.subject_actor_snapshot_id=x.respondent_actor_snapshot_id AND ${publishedSelfScaleTrackSql(Prisma.sql`t`, 'TEACHER')})`
   : Prisma.sql`FALSE`
+ const pointLookup = Boolean(input.attemptId || input.executionId)
  return withBoundedPlannerRead(db, client => client.$queryRaw<Row[]>(Prisma.sql`
+ ${pointLookup ? Prisma.sql`WITH target_exec AS MATERIALIZED (
+  SELECT x.*
+  FROM assessment_run_executions x
+  WHERE ${input.executionId ? Prisma.sql`x.id=${input.executionId}` : Prisma.sql`x.runtime_binding_kind='COMPOSITE' AND x.runtime_binding_ref=${input.attemptId}`}
+  LIMIT 2
+ )` : Prisma.empty}
  SELECT x.id AS "executionId",x.organization_id AS "organizationId",x.run_id AS "runId",event.id AS "eventId",
   event.title AS "eventTitle",${student?Prisma.sql`student_target.name`:Prisma.sql`NULL::text`} AS "teacherName",t.resource_family AS family,x.status,r.status AS "runStatus",x.runtime_binding_ref AS "runtimeBindingRef",
   ${input.executionId?Prisma.sql`CASE WHEN t.frozen_resource_policy #>> '{runtimeLaunchTarget,kind}' = 'COMPOSITE'
@@ -79,10 +86,9 @@ export async function queryTeacherAssessmentRows(db:TeacherRuntimeDb,actorUserId
   parent.attempt_epoch AS "attemptEpoch",${input.includeSlots?Prisma.sql`parent.frozen_active_slot_set_encrypted`:Prisma.sql`NULL::text`} AS "frozenSlotSet",parent.frozen_active_slot_set_hash AS "frozenSlotSetHash",
   (a.consent_id IS NOT NULL) AS "consentRequired",consent.purpose AS "consentPurpose",consent.visibility_scope AS "consentVisibility",
   to_char(x.created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "cursorCreatedAt"
- FROM users actual_teacher
- ${input.attemptId || input.executionId ? Prisma.sql`
- JOIN assessment_run_executions x ON ${input.executionId?Prisma.sql`x.id=${input.executionId}`:Prisma.sql`x.runtime_binding_kind='COMPOSITE' AND x.runtime_binding_ref=${input.attemptId}`}
- JOIN relational_assessment_assignments a ON a.id=x.relational_assignment_id AND a.respondent_user_id=actual_teacher.id AND a.policy_domain='ORGANIZATION_RUN'` : Prisma.sql`
+ FROM ${pointLookup ? Prisma.sql`target_exec x
+ JOIN users actual_teacher ON actual_teacher.id=${actorUserId}
+ JOIN relational_assessment_assignments a ON a.id=x.relational_assignment_id AND a.respondent_user_id=actual_teacher.id AND a.policy_domain='ORGANIZATION_RUN'` : Prisma.sql`users actual_teacher
  JOIN relational_assessment_assignments a ON a.respondent_user_id=actual_teacher.id AND a.policy_domain='ORGANIZATION_RUN'
  JOIN assessment_run_executions x ON x.relational_assignment_id=a.id`}
  JOIN organizations org ON org.id=x.organization_id AND org.product_domain='SCHOOL' AND org.status='ACTIVE'

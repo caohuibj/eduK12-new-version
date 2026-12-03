@@ -115,7 +115,7 @@ export const runStartGate = (): BoundedAdmissionGate => {
     const maxWaitMs = resolveBound(
       'RUN_START_MAX_WAIT_MS',
       'TRAINING_START_MAX_WAIT_MS',
-      15000,
+      25000,
       false,
     )
 
@@ -403,7 +403,12 @@ const executeTransactionalCompositeInTx = async (tx: Tx, input: {
       knownInTx,
     })
   }
-  const educationSource=admission.assignment.resourceKey.startsWith('education-assessment:')?await assertEducationAssessmentExecutionSource(tx,{executionId:input.executionId,compositeId:input.launch.runtimeTargetRef,purpose:'NEW_START'}):undefined
+  const inlineEducationSource = inline ? input.inlineContext?.scientificDetails?.educationAssessmentSource : undefined
+  const educationSource = admission.assignment.resourceKey.startsWith('education-assessment:')
+    ? (inlineEducationSource && inlineEducationSource.runtime.id === input.launch.runtimeTargetRef
+        ? inlineEducationSource
+        : await assertEducationAssessmentExecutionSource(tx, { executionId: input.executionId, compositeId: input.launch.runtimeTargetRef, purpose: 'NEW_START' }))
+    : undefined
   const knownSelfSource = publishedSelfWhole && envelope?.trackReceiptOnly !== undefined && (productScope === 'CAMPUS_ONLY' || productScope === 'HUITEACHER_ONLY')
     ? {
         product: productScope === 'CAMPUS_ONLY' ? 'SCHOOL' as const : 'TEACHER' as const,

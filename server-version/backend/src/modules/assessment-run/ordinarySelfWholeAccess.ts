@@ -351,7 +351,11 @@ export function ordinarySelfWholeAccessQuery(product: OrdinarySelfWholeProduct, 
           'runtimeBindingKind',NULL,'runtimeBindingRef',NULL,'respondentUserId',a.respondent_user_id,
           'organizationId',e.organization_id,'runId',e.run_id,
           'hasCampusActivity',${school},'hasHuiteacherLink',${!school},
-          'publishedSelfScale',${ordinarySelfWholeEnabled()} AND ${publishedSelfScaleTrackSql(Prisma.sql`t`,product)},
+          'publishedSelfScale',${ordinarySelfWholeEnabled()} AND NOT EXISTS (
+            SELECT 1 FROM composite_assessment_items item
+            WHERE item.composite_assessment_id=t.frozen_resource_policy#>>'{runtimeLaunchTarget,ref}'
+              AND (item.type<>'SCALE' OR NOT item.required)
+          ),
           'compositionStartCompositeId',t.frozen_resource_policy#>>'{runtimeLaunchTarget,ref}',
           'compositionStartTrack',jsonb_build_object('policy',t.frozen_resource_policy,'policyHash',t.resource_policy_hash,
             'organizationId',t.organization_id,'key',t.resource_key,'version',t.resource_version)) ELSE NULL END` : Prisma.sql`NULL::jsonb`} AS preflight

@@ -89,6 +89,7 @@ export type FrozenRunScientificDetails = {
     frozenResourcePolicy: unknown | null
   }
   educationScaleSource?: EducationScaleExecutionSource
+  educationAssessmentSource?: Awaited<ReturnType<typeof assertEducationAssessmentExecutionSource>>
   compositionIdentity?: CheckedCompositionIdentity
 }
 
@@ -202,6 +203,7 @@ export const freezeRunExecutionScientificProvenanceWithDetailsInTransaction = as
     throw new RunScientificProvenanceError('RUN_RESOURCE_POLICY_NOT_FROZEN', 'Run resource policy must be frozen before START', 409)
   }
   let educationScaleSource: EducationScaleExecutionSource | undefined
+  let educationAssessmentSource: Awaited<ReturnType<typeof assertEducationAssessmentExecutionSource>> | undefined
   // Private resources intentionally cannot enter the generic registry. Derive
   // their baseline only from the exact immutable version bound to this real
   // product execution, not author roles or a caller-supplied trusted flag.
@@ -228,6 +230,7 @@ export const freezeRunExecutionScientificProvenanceWithDetailsInTransaction = as
     const frozen=row.frozenResourcePolicy as RunResourcePolicy
     if(frozen.runtimeLaunchTarget?.kind!=='COMPOSITE')throw new RunScientificProvenanceError('RUN_RESOURCE_RUNTIME_UNAVAILABLE','Missing frozen runtime')
     const source=await assertEducationAssessmentExecutionSource(tx,{executionId,compositeId:frozen.runtimeLaunchTarget.ref,purpose:'NEW_START'})
+    educationAssessmentSource = source
     return relationalEntryToRunPolicy(source.entry)
   })() : row.resourceKey.startsWith('student-development-rehearsal:') ? await (async () => {
     const { readRehearsalResource } = await import('../student-development/rehearsal-resource')
@@ -255,7 +258,7 @@ export const freezeRunExecutionScientificProvenanceWithDetailsInTransaction = as
   if (knownContext?.deferWrite) return {
     record: { scientificMaturity: maturity as RunScientificMaturity, scientificProvenance: provenance,
       scientificProvenanceHash: hash, scientificFrozenAt: frozenAt },
-    pendingWrite: true, track: trackSummary, compositionIdentity, educationScaleSource,
+    pendingWrite: true, track: trackSummary, compositionIdentity, educationScaleSource, educationAssessmentSource,
   }
   const payload = JSON.stringify(provenance)
   const updated = await tx.$queryRaw<FrozenRunScientificRecord[]>`
@@ -274,7 +277,7 @@ export const freezeRunExecutionScientificProvenanceWithDetailsInTransaction = as
   if (!updated[0]) {
     throw new RunScientificProvenanceError('RUN_SCIENCE_FREEZE_CONFLICT', 'scientific provenance changed concurrently', 409)
   }
-  return { record: updated[0], track: trackSummary, educationScaleSource, compositionIdentity }
+  return { record: updated[0], track: trackSummary, educationScaleSource, educationAssessmentSource, compositionIdentity }
 }
 
 export const freezeRunExecutionScientificProvenanceInTransaction = async (

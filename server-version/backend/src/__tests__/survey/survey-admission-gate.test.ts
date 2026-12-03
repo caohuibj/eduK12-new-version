@@ -33,6 +33,11 @@ describe('surveyAdmissionGate and transient error resilience (X-14)', () => {
   })
 
   describe('surveyAdmissionGate configuration and bounds', () => {
+    it('defaults maxWaitMs to 25000 aligned with trainingStartGate when no wait env is set', () => {
+      const gate = surveyAdmissionGate()
+      expect(gate.getStats().options.maxWaitMs).toBe(25000)
+    })
+
     it('initializes with default options and inherits TRAINING_START bounds when SURVEY_ADMISSION not set', () => {
       process.env.TRAINING_START_MAX_CONCURRENT = '24'
       process.env.TRAINING_START_MAX_QUEUE = '300'
