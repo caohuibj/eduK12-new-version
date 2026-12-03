@@ -232,26 +232,34 @@ export const lockExecutionEnvelope = async (
     `
   }
   // Teacher event/policy suspension must serialize with an admitted START
-  // under the same Organization/Run/Execution lock order.
+  // under the same Organization/Run/Execution lock order. Coalesce the two
+  // Teacher SHARE fences into one lock-ordered statement: locked_events
+  // acquires FOR SHARE on huiteacher_evaluation_events first, and only then
+  // does LEFT JOIN LATERAL acquire FOR SHARE on education_product_entitlements.
   if (hasHuiteacherLink !== false) {
     await tx.$queryRaw`
-      SELECT event."id" FROM "huiteacher_evaluation_run_links" link
-      JOIN "huiteacher_evaluation_events" event
-        ON event."organization_id"=link."organization_id"
-        AND event."id"=link."event_id"
-      WHERE link."organization_id"=${identity.organizationId}
-        AND link."run_id"=${identity.runId}
-      FOR SHARE OF event
-    `
-    await tx.$queryRaw`
-      SELECT entitlement."organization_id"
-      FROM "huiteacher_evaluation_run_links" link
-      JOIN "education_product_entitlements" entitlement
-        ON entitlement."organization_id"=link."organization_id"
-        AND entitlement."product"='HUITEACHER'
-      WHERE link."organization_id"=${identity.organizationId}
-        AND link."run_id"=${identity.runId}
-      FOR SHARE OF entitlement
+      WITH locked_events AS MATERIALIZED (
+        SELECT link."organization_id" AS "organizationId", event."id" AS "eventId"
+        FROM "huiteacher_evaluation_run_links" link
+        JOIN "huiteacher_evaluation_events" event
+          ON event."organization_id"=link."organization_id"
+          AND event."id"=link."event_id"
+        WHERE link."organization_id"=${identity.organizationId}
+          AND link."run_id"=${identity.runId}
+        FOR SHARE OF event
+      ),
+      locked_orgs AS MATERIALIZED (
+        SELECT DISTINCT "organizationId" FROM locked_events
+      )
+      SELECT org."organizationId", ent."organization_id" AS "entitlementOrgId"
+      FROM locked_orgs org
+      LEFT JOIN LATERAL (
+        SELECT entitlement."organization_id"
+        FROM "education_product_entitlements" entitlement
+        WHERE entitlement."organization_id"=org."organizationId"
+          AND entitlement."product"='HUITEACHER'
+        FOR SHARE OF entitlement
+      ) ent ON TRUE
     `
   }
   const rows = await tx.$queryRaw<ExecutionLockRow[]>`

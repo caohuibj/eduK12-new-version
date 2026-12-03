@@ -25,6 +25,11 @@ describe('runStartGate admission and busy mapping', () => {
     resetRunStartGateForTests()
   })
 
+  it('defaults maxWaitMs to 25000 aligned with trainingStartGate when no wait env is set', () => {
+    const gate = runStartGate()
+    expect(gate.getStats().options.maxWaitMs).toBe(25000)
+  })
+
   it('initializes with default options and inherits TRAINING_START bounds when RUN_START not set', () => {
     process.env.TRAINING_START_MAX_CONCURRENT = '24'
     process.env.TRAINING_START_MAX_QUEUE = '300'

@@ -15,7 +15,6 @@ const shareThenLock = (tx: { $queryRaw: ReturnType<typeof vi.fn> }, row = locked
     .mockResolvedValueOnce([])
     .mockResolvedValueOnce([])
     .mockResolvedValueOnce([])
-    .mockResolvedValueOnce([])
     .mockResolvedValueOnce([row])
 }
 
@@ -24,10 +23,12 @@ describe('lockExecutionEnvelope known identity', () => {
     const tx = { $queryRaw: vi.fn() } as any
     shareThenLock(tx)
     const row = await lockExecutionEnvelope(tx, 'exec-1', { organizationId: 'org-1', runId: 'run-1' })
-    expect(tx.$queryRaw).toHaveBeenCalledTimes(5)
+    expect(tx.$queryRaw).toHaveBeenCalledTimes(4)
     const fenceSql = tx.$queryRaw.mock.calls[0][0].join('?')
     expect(fenceSql).toMatch(/WITH locked_org AS MATERIALIZED[\s\S]*FOR SHARE[\s\S]*CROSS JOIN LATERAL[\s\S]*o\."id"[\s\S]*FOR SHARE OF r/)
-    const lockSql = tx.$queryRaw.mock.calls[4][0].join('?')
+    const teacherFenceSql = tx.$queryRaw.mock.calls[2][0].join('?')
+    expect(teacherFenceSql).toMatch(/WITH locked_events AS MATERIALIZED[\s\S]*FOR SHARE OF event[\s\S]*LEFT JOIN LATERAL[\s\S]*FOR SHARE OF entitlement/)
+    const lockSql = tx.$queryRaw.mock.calls[3][0].join('?')
     expect(lockSql).toMatch(/WITH target_exec AS MATERIALIZED \([\s\S]*WHERE e\."id" = \?[\s\S]*FOR UPDATE OF e[\s\S]*\)\s+SELECT/)
     expect(row.scientificFrozenAt).toEqual(lockedRow.scientificFrozenAt)
   })
@@ -37,7 +38,7 @@ describe('lockExecutionEnvelope known identity', () => {
     tx.$queryRaw.mockResolvedValueOnce([{ organizationId: 'org-1', runId: 'run-1' }])
     shareThenLock(tx)
     await lockExecutionEnvelope(tx, 'exec-1')
-    expect(tx.$queryRaw).toHaveBeenCalledTimes(6)
+    expect(tx.$queryRaw).toHaveBeenCalledTimes(5)
   })
 
   it('fails closed when the locked execution identity diverges from the caller-held one', async () => {
@@ -62,11 +63,10 @@ describe('lockExecutionEnvelope known identity', () => {
     teacherTx.$queryRaw
       .mockResolvedValueOnce([{ organizationId: 'org-1', runId: 'run-1', hasCampusActivity: false, hasHuiteacherLink: true }])
       .mockResolvedValueOnce([]) // ordered org + Run FOR SHARE
-      .mockResolvedValueOnce([]) // huiteacher_evaluation_events FOR SHARE
-      .mockResolvedValueOnce([]) // education_product_entitlements FOR SHARE
+      .mockResolvedValueOnce([]) // ordered huiteacher_evaluation_events + education_product_entitlements FOR SHARE
       .mockResolvedValueOnce([lockedRow]) // execution FOR UPDATE
     const teacherRow = await lockExecutionEnvelope(teacherTx, 'exec-teacher')
-    expect(teacherTx.$queryRaw).toHaveBeenCalledTimes(5)
+    expect(teacherTx.$queryRaw).toHaveBeenCalledTimes(4)
     expect(teacherRow).toMatchObject({ hasCampusActivity: false, hasHuiteacherLink: true })
   })
 

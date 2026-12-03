@@ -19,12 +19,22 @@ export async function lockRelationalAdmission(
   compositeId: string,
   participantKey: string,
 ): Promise<RelationalPublicationHeader | undefined> {
-  const [publication] = await tx.$queryRaw<RelationalPublicationHeader[]>`
-    SELECT status, training_content_snapshot_hash AS "trainingContentSnapshotHash", updated_at AS "updatedAt"
-    FROM composite_assessments WHERE id=${compositeId} FOR SHARE`
-  // A hash collision only causes conservative extra serialization. Prefix and
-  // tuple encoding keep this lock namespace separate from other advisory uses.
+  // Coalesce the composite FOR SHARE row lock and participant-scoped advisory
+  // lock into one lock-ordered roundtrip: locked_publication materializes and
+  // holds FOR SHARE on composite_assessments before CROSS JOIN LATERAL acquires
+  // pg_advisory_xact_lock. A hash collision only causes conservative extra
+  // serialization; prefix and tuple encoding keep this namespace separate.
   const identity = JSON.stringify(['relational-admission-v1', compositeId, participantKey])
-  await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtextextended(${identity}, 0))`
+  const [publication] = await tx.$queryRaw<RelationalPublicationHeader[]>`
+    WITH locked_publication AS MATERIALIZED (
+      SELECT status, training_content_snapshot_hash AS "trainingContentSnapshotHash", updated_at AS "updatedAt"
+      FROM composite_assessments WHERE id=${compositeId} FOR SHARE
+    )
+    SELECT p.*
+    FROM locked_publication p
+    CROSS JOIN LATERAL (
+      SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtextextended(${identity}, 0))
+    ) advisory_lock
+  `
   return publication
 }
