@@ -70,13 +70,42 @@ describe('report scheduler capacity and drain', () => {
     await vi.advanceTimersByTimeAsync(2000); expect(h.claim).toHaveBeenCalledTimes(1)
   })
 
-  it('backs off empty polling and leaves no timer after shutdown', async () => {
+  it('backs off empty polling exponentially up to idleMaxPollMs and resets immediately on work', async () => {
     worker!.startCompositeReportWorker(); await flush()
     expect(h.claim).toHaveBeenCalledTimes(1)
+    // 1st empty poll -> 100ms
     await vi.advanceTimersByTimeAsync(99); expect(h.claim).toHaveBeenCalledTimes(1)
-    await vi.advanceTimersByTimeAsync(1); expect(h.claim).toHaveBeenCalledTimes(2)
+    await vi.advanceTimersByTimeAsync(1); await flush(); expect(h.claim).toHaveBeenCalledTimes(2)
+    // 2nd empty poll -> 200ms
+    await vi.advanceTimersByTimeAsync(199); expect(h.claim).toHaveBeenCalledTimes(2)
+    await vi.advanceTimersByTimeAsync(1); await flush(); expect(h.claim).toHaveBeenCalledTimes(3)
+    // 3rd empty poll -> 400ms
+    await vi.advanceTimersByTimeAsync(399); expect(h.claim).toHaveBeenCalledTimes(3)
+    await vi.advanceTimersByTimeAsync(1); await flush(); expect(h.claim).toHaveBeenCalledTimes(4)
+    // 4th empty poll -> 800ms
+    await vi.advanceTimersByTimeAsync(799); expect(h.claim).toHaveBeenCalledTimes(4)
+    await vi.advanceTimersByTimeAsync(1); await flush(); expect(h.claim).toHaveBeenCalledTimes(5)
+    // 5th+ empty poll -> capped at 1500ms
+    await vi.advanceTimersByTimeAsync(1499); expect(h.claim).toHaveBeenCalledTimes(5)
+    await vi.advanceTimersByTimeAsync(1); await flush(); expect(h.claim).toHaveBeenCalledTimes(6)
+    await vi.advanceTimersByTimeAsync(1500); await flush(); expect(h.claim).toHaveBeenCalledTimes(7)
+
+    // Receiving a job resets backoff immediately
+    h.claim.mockResolvedValueOnce(job(42)).mockResolvedValue(null)
+    await vi.advanceTimersByTimeAsync(1500); await flush()
+    expect(finishes).toHaveLength(1)
+    // Pump called claim for slot 1 (got job 42) and slot 2 (got null, exhausted -> 1st idle poll = 100ms, or 50ms since claimedAny=true)
+    const callsAfterClaim = h.claim.mock.calls.length
+    finishes[0](); await flush(); await vi.advanceTimersByTimeAsync(1); await flush()
+    expect(h.claim.mock.calls.length).toBeGreaterThan(callsAfterClaim)
+    // Next empty poll after reset waits 100ms (not 1500ms)
+    const callsAfterRefill = h.claim.mock.calls.length
+    await vi.advanceTimersByTimeAsync(100); await flush()
+    expect(h.claim.mock.calls.length).toBe(callsAfterRefill + 1)
+
     await worker!.stopCompositeReportWorker(1000)
-    await vi.advanceTimersByTimeAsync(5000); expect(h.claim).toHaveBeenCalledTimes(2)
+    const callsAtStop = h.claim.mock.calls.length
+    await vi.advanceTimersByTimeAsync(5000); expect(h.claim).toHaveBeenCalledTimes(callsAtStop)
   })
   it('defers new claims during a burst while in-flight jobs complete, then resumes at the minimum limit', async () => {
     const jobs = [job(1), job(2), job(3), job(4)]

@@ -19,6 +19,8 @@ export const assessmentReportConfig = (env: NodeJS.ProcessEnv = process.env) => 
     workerConcurrency: integer('ASSESSMENT_REPORT_WORKER_CONCURRENCY', 12),
     bundleWorkerConcurrency: integer('BUNDLE_ANALYSIS_WORKER_CONCURRENCY', 4),
     pollMs: integer('ASSESSMENT_REPORT_POLL_MS', 500),
+    idleMaxPollMs: integer('ASSESSMENT_REPORT_IDLE_MAX_POLL_MS', 1500),
+    bundleIdleMaxPollMs: integer('BUNDLE_ANALYSIS_IDLE_MAX_POLL_MS', 4000),
     leaseMs: integer('ASSESSMENT_REPORT_LEASE_MS', 30_000),
     maxAttempts: integer('ASSESSMENT_REPORT_MAX_ATTEMPTS', 8),
     maxReportBytes: integer('ASSESSMENT_REPORT_MAX_BYTES', 2 * 1024 * 1024),

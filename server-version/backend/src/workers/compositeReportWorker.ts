@@ -166,6 +166,7 @@ export const prepareCompositeReportRuntime = async (): Promise<void> => {
 let pumping: Promise<void> | null = null
 let wakeRequested = false
 let pollTickCount = 0
+let consecutiveEmptyPolls = 0
 const scheduleTick = (delayMs: number): void => {
   if (stopped) return
   if (pumping) { if (delayMs === 0) wakeRequested = true; return }
@@ -176,6 +177,7 @@ const scheduleTick = (delayMs: number): void => {
 const pump = async (): Promise<void> => {
   const settings = assessmentReportConfig()
   let exhausted = false
+  let claimedAny = false
   let priorityDelay = 0
   try {
     while (!stopped && active.size < settings.workerConcurrency) {
@@ -217,12 +219,15 @@ const pump = async (): Promise<void> => {
         void sampleReportQueuePending(active.size, settings.workerConcurrency)
       }
       if (!job) { exhausted = true; break }
+      claimedAny = true
+      consecutiveEmptyPolls = 0
       if (stopped) { await returnUnstartedCompositeReportJob(job); break }
       reportPriorityClaimed()
       const running = processCompositeReportJob(job)
         .catch(error => logger.error('Report worker operation failed; lease recovery remains enabled', { jobId: job.id, error: String(error) }))
         .finally(() => {
           active.delete(running)
+          consecutiveEmptyPolls = 0
           if (reportQueueObsEnabled()) recordReportQueueEvent({ kind: 'slot_available', slotsBusy: active.size, concurrency: assessmentReportConfig().workerConcurrency })
           scheduleTick(0)
         })
@@ -238,7 +243,23 @@ const pump = async (): Promise<void> => {
     }
   } finally {
     // tick() clears the single-flight owner before scheduling the next pass.
-    nextDelay = priorityDelay || (exhausted ? Math.max(100, settings.pollMs) : settings.pollMs)
+    // Back off consecutive empty polls exponentially (100 -> 200 -> 400 -> 800 -> idleMaxPollMs)
+    // so an idle worker avoids tens of millions of empty DB queries and native allocator growth,
+    // while resetting immediately on any claimed or completed job.
+    if (priorityDelay > 0) {
+      consecutiveEmptyPolls = 0
+      nextDelay = priorityDelay
+    } else if (claimedAny) {
+      consecutiveEmptyPolls = 0
+      nextDelay = settings.pollMs
+    } else if (exhausted) {
+      consecutiveEmptyPolls = Math.min(consecutiveEmptyPolls + 1, 10)
+      const baseIdleMs = Math.max(100, settings.pollMs)
+      const maxIdleMs = Math.max(baseIdleMs, settings.idleMaxPollMs ?? 1500)
+      nextDelay = Math.min(maxIdleMs, baseIdleMs * (2 ** (consecutiveEmptyPolls - 1)))
+    } else {
+      nextDelay = settings.pollMs
+    }
     if (reportQueueObsEnabled() && !exhausted && !priorityDelay && active.size >= settings.workerConcurrency) {
       recordReportQueueEvent({ kind: 'poll_tick', tick: pollTickCount, slotsBusy: active.size, concurrency: settings.workerConcurrency,
         rows: 0, empty: false, delayMs: 0, reason: 'full' })
@@ -263,12 +284,14 @@ const tick = (): Promise<void> => {
 export const startCompositeReportWorker = (): void => {
   if (!stopped) return
   stopped = false
+  consecutiveEmptyPolls = 0
   startReportClaimPriority()
   void tick()
 }
 
 export const stopCompositeReportWorker = async (timeoutMs: number): Promise<void> => {
   stopped = true
+  consecutiveEmptyPolls = 0
   stopReportClaimPriority()
   if (timer) clearTimeout(timer)
   timer = null
