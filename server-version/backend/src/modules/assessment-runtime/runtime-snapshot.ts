@@ -15,6 +15,7 @@ import {
   parseFrozenScaleRuntimeSnapshotV2,
   type FrozenScaleRuntimeSnapshotV2,
 } from './runtime-snapshot-v2'
+import { frozenScaleInstructionSchema, type FrozenScaleInstruction } from './frozen-scale-instruction'
 import { z } from 'zod'
 import { bindScaleCombinationPolicy, compileScalePolicy } from '../scale/policy/compile'
 import type { AudienceDisclosurePolicyV1 } from '../scale/policy/types'
