@@ -181,9 +181,48 @@ suite('S5 School support delivery on isolated PostgreSQL', () => {
     ])
     await prisma.assessmentAttemptConsent.update({ where: { id: permission.get(episodeC)!.guardianConsentId }, data: { revokedAt: now } })
     expect(await tx(db => refreshReviewQueue(db, primary, organizationId, now))).toEqual([])
+
+    // A full page of older cases must remain in the audit trail without
+    // hiding newer requests that still have both exact consents.
+    const older = new Date(now.getTime() - 1_000)
+    const stale = Array.from({ length: 50 }, () => ({
+      episodeId: randomUUID(), studentConsentId: randomUUID(), guardianConsentId: randomUUID(),
+    }))
+    await tx(async db => {
+      await db.assessmentEpisode.createMany({ data: stale.map(({ episodeId }) => ({
+        id: episodeId, courseId: course, subjectUserId: subjectId, initiationMode: 'TEACHER_CAMPAIGN',
+      })) })
+      await db.assessmentAttemptConsent.createMany({ data: stale.flatMap(entry => {
+        const consent = {
+          subjectUserId: subjectId, acceptedAt: new Date(now.getTime() - 60_000),
+          consentVersion: policy.consentVersion, consentHash: hash,
+          purpose: 'student-development:INDIVIDUAL_SUPPORT:' + entry.episodeId,
+          visibilityScope: 'student-development:' + organizationId + ':' + policy.disclosureHash,
+        }
+        return [
+          { ...consent, id: entry.studentConsentId, respondentType: 'SELF' as const, respondentUserId: subjectId },
+          { ...consent, id: entry.guardianConsentId, respondentType: 'PARENT' as const, respondentUserId: parent },
+        ]
+      }) })
+      for (const entry of stale) {
+        await prepareSupportCase(db, primary, {
+          ...entry, organizationId, subjectId, schoolYearId: policy.schoolYearId,
+          publicationHash: individual.publicationHash, professionalReason: '合成撤回同意演练。',
+        }, older)
+        await openProfessionalFollowup(db, primary, {
+          organizationId, episodeId: entry.episodeId, requestId: 'synthetic-backlog',
+        }, older)
+      }
+      await db.assessmentAttemptConsent.updateMany({
+        where: { id: { in: stale.map(entry => entry.guardianConsentId) } }, data: { revokedAt: now },
+      })
+    }, { timeout: 15_000 })
     const secondFollowup = { organizationId, episodeId: episodeD }
     await tx(db => prepareSupportCase(db, primary, { ...prepared(episodeD, individual), professionalReason: '合成交接演练。' }, now))
     await tx(db => openProfessionalFollowup(db, primary, { ...secondFollowup, requestId: 'professional-handoff' }, now))
+    expect(await tx(db => refreshReviewQueue(db, primary, organizationId, now))).toMatchObject([
+      { episodeId: episodeD, status: 'OPEN', professionalFollowup: true },
+    ])
     await tx(db => transitionSupportCase(db, primary, secondFollowup, ack, now))
     await tx(db => transitionSupportCase(db, primary, secondFollowup, { requestId: 'begin', expectedRevision: 2, status: 'IN_PROGRESS' }, now))
     expect(await tx(db => transitionSupportCase(db, primary, secondFollowup, { requestId: 'handoff', expectedRevision: 3,
