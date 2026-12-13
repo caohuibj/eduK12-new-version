@@ -74,7 +74,7 @@ export function compileNewTeacherLearning(bank: unknown, module: { moduleId: str
     if (!Number.isSafeInteger(attempt.attemptEpoch) || attempt.attemptEpoch < 1 || attempt.attemptEpoch !== raw.attemptEpoch) throw new Error('Learning attempt epoch mismatch')
     const definitionHash = compiled.runtime.sourceDefinitionHash
     const capture = validateSituationalResearchCapture({ definition: compiled.definition, definitionHash,
-      assignment: deriveSituationalAssignment(compiled.definition, attempt.id, definitionHash), responses: raw.responses, capture: raw.researchCapture })
+      assignment: deriveSituationalAssignment(compiled.definition, attempt.id, definitionHash), responses: raw.responses, capture: raw.researchCapture }, 'TEACHER')
     if (!capture) throw new Error('Missing learning capture')
     const pair = (scene: string, channel: string) => scene + ':' + channel
     const responses = new Map(raw.responses.map(r => [pair(r.sceneKey, r.channelKey), r.responseValue]))

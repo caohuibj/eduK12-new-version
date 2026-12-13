@@ -111,5 +111,9 @@ export function compilePractice(scenario: TeacherScenario, sharedFile: unknown, 
     if (currentPage(kind, ctx, confirmed, completed) !== null) throw new Error('Practice is incomplete')
     return receipt(ctx, catalog.get(kind)!)
   }
-  return { contentHash, nextPractice, currentPage, confirmCompletion }
+  function completedInteractions(context:Session,completed:readonly string[]) {
+    const ctx=session.parse(context)
+    return [...catalog.keys()].filter(kind=>completed.includes(receipt(ctx,catalog.get(kind)!)))
+  }
+  return { contentHash, nextPractice, currentPage, confirmCompletion, completedInteractions }
 }

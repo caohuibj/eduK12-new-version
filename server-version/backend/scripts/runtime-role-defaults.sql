@@ -63,6 +63,9 @@ BEGIN
       OR (category='OPERATOR_ONLY' AND has_table_privilege(runtime_name,object_row.oid,'SELECT')))
     THEN RAISE EXCEPTION 'INHERITED_RUNTIME_PRIVILEGE_FORBIDDEN'; END IF;
   END LOOP;
+  IF to_regclass('public.teacher_project_scopes') IS NOT NULL THEN
+    EXECUTE format('GRANT EXECUTE ON FUNCTION public.teacher_lock_authority_row(regclass,tid,xid) TO %I',runtime_name);
+  END IF;
   FOR object_row IN SELECT c.oid,c.relname,owning.relname AS owner_table
     FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
     LEFT JOIN pg_depend d ON d.classid='pg_class'::regclass AND d.refclassid='pg_class'::regclass AND d.objid=c.oid AND d.deptype IN ('a','i')

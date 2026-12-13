@@ -43,12 +43,12 @@ export function compileDynamicModule(module: { moduleId: string; title: string }
     if (!Number.isSafeInteger(attempt.attemptEpoch) || attempt.attemptEpoch < 1 || raw.attemptEpoch !== attempt.attemptEpoch) throw new Error('Dynamic attempt epoch mismatch')
     const definitionHash = compiled.runtime.sourceDefinitionHash
     validateSituationalResearchCapture({ definition: compiled.definition, definitionHash,
-      assignment: deriveSituationalAssignment(compiled.definition, attempt.id, definitionHash), responses: raw.responses, capture: raw.researchCapture })
+      assignment: deriveSituationalAssignment(compiled.definition, attempt.id, definitionHash), responses: raw.responses, capture: raw.researchCapture }, 'TEACHER')
     const decisions = new Map(raw.responses.filter(r => r.channelKey === 'action').map(r => [r.sceneKey, r.responseValue]))
     return cases.map(item => {
       const rounds = item.stimulus.rounds.map(r => {
         const value = decisions.get(r.nodeId), chosen = r.actions.find(a => a.optionId === value)
-        const status = chosen ? 'ANSWERED' : value === 'SKIPPED' || value === 'DONT_KNOW' ? value : 'NOT_REACHED'
+        const status = chosen ? 'ANSWERED' : value === 'SKIPPED' || value === 'DONT_KNOW' || value === 'STOPPED' ? value : 'NOT_REACHED'
         return { nodeId: r.nodeId, status, optionId: chosen?.optionId ?? null, score: chosen?.score ?? null }
       })
       const stoppedAt = item.stimulus.rounds.find(r => decisions.get(r.nodeId) === 'STOPPED')?.nodeId ?? null

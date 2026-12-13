@@ -1,5 +1,14 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { randomBytes, randomUUID } from 'node:crypto'
+import { revisableChoiceFormFinal } from '../../modules/teacher-assessment/revisable-choice-final'
+import { lockedChoiceFormFinal } from '../../modules/teacher-assessment/fixed-form-final'
+import { deriveSituationalFinalFacts, prepareSituationalFinalSubmission } from '../../modules/situational/situational-final-submit.service'
+import { situationalLegacyFinalSubmitSchema } from '../../modules/situational/situational-final-submit.schema'
+import { teacherSituationalRawSubmissionPayloadSchema } from '../../modules/situational/situational-raw-submission'
+import { decryptUnifiedRuntimePayload } from '../../modules/assessment-runtime/security'
 import { compileFixedChoiceModule, projectChoiceItem } from '../../modules/teacher-assessment/bank.compiler'
+import { advanceFixedDraft, assertRevisableDraftCapacity, fixedFormalItem } from '../../modules/teacher-assessment/native-fixed-draft'
+import { nativeDraftSchema, type TeacherNativeDraft } from '../../modules/teacher-assessment/native-host'
 import { parseChoiceItem } from '../../modules/teacher-assessment/bank.schema'
 import { aggregateGroup, deriveChoiceFacts } from '../../modules/teacher-assessment/derived-scoring'
 import { factsFromNativeChoices } from '../../modules/teacher-assessment/native-choice-facts'
@@ -28,6 +37,124 @@ const native = (responses: typeof entry[]) => factsFromNativeChoices(module, { s
   researchCapture: { captureVersion: 'situational-capture-v1', definitionHash: '0'.repeat(64), assignmentIdentity: '0'.repeat(64), events: [] } })
 
 describe('teacher fixed choices', () => {
+  it('restores previous B choices and clears confidence on edits until module submission',()=>{
+    const at='2026-01-01T00:00:00.000Z', nodeKey=item.itemId, revision=1
+    const draft:TeacherNativeDraft={version:1,childId:'00000000-0000-4000-8000-000000000001',moduleId:module.moduleId,
+      definitionHash:'0'.repeat(64),epoch:1,acknowledgedAt:at,entryResponse:'ACKNOWLEDGED',index:0,history:[],items:{}}
+    const fixed={...module,scenario:'B' as const}
+    const save=(input:Parameters<typeof advanceFixedDraft>[2])=>advanceFixedDraft(fixed,draft,input,at)
+    save({action:'PRESENTED',revision,nodeKey})
+    save({action:'SELECT',revision,nodeKey,optionId:'a'})
+    save({action:'CONFIDENCE',revision,nodeKey,value:75})
+    save({action:'CONTINUE',revision,nodeKey})
+    save({action:'BACK',revision,nodeKey:fixedFormalItem(fixed,draft).itemId})
+    expect(draft.items[nodeKey].confidence).toBe(75)
+    save({action:'SELECT',revision,nodeKey,optionId:'DONT_KNOW'})
+    expect(draft.items[nodeKey].confidence).toBeNull()
+    expect(fixedFormalItem(fixed,draft).confidenceOptions).toEqual([25,50,75,95])
+  })
+
+  it('reserves B journal capacity for completing every remaining question, including legacy full drafts', () => {
+    const at = '2026-01-01T00:00:00.000Z', nodeKey = item.itemId
+    const fixed = { ...module, scenario: 'B' as const, moduleId: 'B-EVID' }
+    const draft: TeacherNativeDraft = { version: 1, childId: randomUUID(), moduleId: fixed.moduleId, definitionHash: '0'.repeat(64),
+      epoch: 1, acknowledgedAt: at, entryResponse: 'ACKNOWLEDGED', index: 0, items: {}, history: [] }
+    const presented = { action: 'PRESENTED' as const, nodeKey, at }
+    advanceFixedDraft(fixed, draft, { action: 'PRESENTED', revision: 1, nodeKey }, at)
+    draft.history = Array(4096).fill(presented)
+    expect(() => assertRevisableDraftCapacity(fixed, draft, 'PRESENTED')).toThrow()
+    expect(() => assertRevisableDraftCapacity(fixed, draft, 'BACK')).toThrow()
+    for (const action of [{ action: 'SELECT', optionId: 'a' }, { action: 'CONFIDENCE', value: 75 }, { action: 'CONTINUE' }] as const) {
+      assertRevisableDraftCapacity(fixed, draft, action.action)
+      advanceFixedDraft(fixed, draft, { ...action, nodeKey, revision: 1 }, at)
+      draft.history.push({ ...action, at, nodeKey })
+    }
+    expect(draft.index).toBe(1)
+    expect(nativeDraftSchema.parse(draft).history).toHaveLength(4099)
+    expect(nativeDraftSchema.safeParse({ ...draft, moduleId: 'A-REASONING' }).success).toBe(false)
+  })
+
+  it('locks a confirmed A judgment and counts explicit uncertainty separately from substantive choices',()=>{
+    const at='2026-01-01T00:00:00.000Z',nodeKey=item.itemId,revision=1
+    const fixed={...module,items:[{...module.items[0],binary:false,confidencePrompt:undefined}]}
+    const draft:TeacherNativeDraft={version:1,childId:'00000000-0000-4000-8000-000000000002',moduleId:module.moduleId,
+      definitionHash:'0'.repeat(64),epoch:1,acknowledgedAt:at,entryResponse:'ACKNOWLEDGED',index:0,history:[],items:{}}
+    const save=(input:Parameters<typeof advanceFixedDraft>[2])=>advanceFixedDraft(fixed,draft,input,at)
+    save({action:'PRESENTED',revision,nodeKey})
+    expect(()=>save({action:'SELECT',revision,nodeKey,optionId:'DONT_KNOW'})).toThrow()
+    save({action:'SELECT',revision,nodeKey,optionId:'UNABLE_TO_JUDGE'})
+    save({action:'CONTINUE',revision,nodeKey})
+    expect(fixedFormalItem(fixed,draft).stem).toBe('本模块有0题形成选择记录，1题未形成选择记录。')
+    expect(()=>save({action:'BACK',revision,nodeKey:fixedFormalItem(fixed,draft).itemId})).toThrow()
+  })
+
+  it('prepares a long revisable B journal while other hosts keep their canonical byte limit', () => {
+    const fixed = { ...module, moduleId: 'B-EVID', scenario: 'B' as const, items: [{...item, moduleId: 'B-EVID'}] }
+    const { definition } = compileFixedChoiceModule(fixed), start = new Date()
+    const snapshot = freezeSituationalRuntimeAtAttemptStart({ instrumentKey: fixed.moduleId, instrumentVersion: fixed.contentVersion, definition, frozenAt: start })
+    const id = randomUUID(), nodeKey = item.itemId
+    const draft: TeacherNativeDraft = { version: 1, childId: id, moduleId: fixed.moduleId, definitionHash: snapshot.definitionHash,
+      epoch: 1, acknowledgedAt: start.toISOString(), entryResponse: 'ACKNOWLEDGED', index: 0, history: [], items: {} }
+    const save = (action: Parameters<typeof advanceFixedDraft>[2]) => {
+      const at = new Date(start.getTime() + draft.history.length + 1).toISOString()
+      assertRevisableDraftCapacity(fixed, draft, action.action)
+      advanceFixedDraft(fixed, draft, action, at)
+      const { revision, ...event } = action
+      draft.history.push({ ...event, at })
+    }
+    const revision = 1
+    save({ action: 'PRESENTED', revision, nodeKey })
+    for (let visit = 0; visit <= 900; visit++) {
+      if (visit) save({ action: 'BACK', revision, nodeKey: 'B-EVID-END' })
+      save({ action: 'SELECT', revision, nodeKey, optionId: visit % 2 ? 'DONT_KNOW' : 'a' })
+      save({ action: 'CONFIDENCE', revision, nodeKey, value: 75 })
+      save({ action: 'CONTINUE', revision, nodeKey })
+    }
+    const responses = [{ ...entry, sceneKey: 'B-EVID-ENTRY' }, { ...answer }, { sceneKey: nodeKey, channelKey: 'confidence', responseValue: 'c75' }]
+    const native = revisableChoiceFormFinal(fixed, draft, snapshot, { submissionId: randomUUID(), attemptEpoch: 1, definitionHash: snapshot.definitionHash, responses })
+    expect(Buffer.byteLength(JSON.stringify(native.researchCapture))).toBeGreaterThan(512 * 1024)
+    const row = { id, teacherAttemptId: randomUUID(), teacherModuleId: fixed.moduleId, status: 'IN_PROGRESS', deliveryMode: 'FINAL_ONLY', attemptEpoch: 1,
+      startedAt: start, definitionHash: snapshot.definitionHash, compiledRuntimeHash: snapshot.compiledRuntimeHash, scoringVersion: snapshot.scoringVersion, instrumentVersion: snapshot.instrumentVersion }
+    const runtime = { row, snapshot } as Parameters<typeof prepareSituationalFinalSubmission>[1]
+    const prepared = prepareSituationalFinalSubmission({ ...native, attemptId: id }, runtime)
+    expect(prepared.responses.find(r => r.channelKey === 'confidence')?.responseRevision).toBe(901)
+
+    // A valid large standard capture uses repeat exposures, which need no teacher revision semantics.
+    const events = native.researchCapture.events.slice(0, 5)
+    events.push(...Array(4096 - events.length).fill(events[2]).map(e => ({ ...e, relativeTimeMs: events.at(-1)!.relativeTimeMs })))
+    const original = { ...native, researchCapture: { ...native.researchCapture, events }, responses: native.responses.map(r => ({ ...r, responseRevision: 1 })) }
+    for (const binding of [{ teacherAttemptId: null, teacherModuleId: null }, { teacherAttemptId: randomUUID(), teacherModuleId: 'B-GPK' }]) {
+      expect(() => prepareSituationalFinalSubmission({ ...original, attemptId: id }, { ...runtime, row: { ...runtime.row, ...binding } }))
+        .toThrow(expect.objectContaining({ code: 'SUBMISSION_PAYLOAD_TOO_LARGE' }))
+    }
+  })
+
+  it('preserves a 35-day pause through teacher native validation, scoring and encrypted raw storage',()=>{
+    vi.stubEnv('DATA_ENCRYPTION_KEY',randomBytes(32).toString('hex'))
+    try {
+      const fixed={...module,scenario:'C' as const}
+      const {definition}=compileFixedChoiceModule(fixed)
+      const gap=35*86400000, now=new Date(),start=new Date(now.getTime()-gap)
+      const snapshot=freezeSituationalRuntimeAtAttemptStart({instrumentKey:fixed.moduleId,instrumentVersion:fixed.contentVersion,definition,frozenAt:start})
+      const id=randomUUID(),ackAt=start.toISOString(),at=now.toISOString()
+      const draft:TeacherNativeDraft={version:1,childId:id,moduleId:fixed.moduleId,definitionHash:snapshot.definitionHash,epoch:1,
+        acknowledgedAt:ackAt,entryResponse:'ACKNOWLEDGED',index:1,history:[],items:{[item.itemId]:{presentedAt:at,updatedAt:at,
+          answerConfirmedAt:at,optionId:null,confidence:null,skipped:true}}}
+      const native=lockedChoiceFormFinal(fixed,draft,snapshot,{submissionId:randomUUID(),attemptEpoch:1,definitionHash:snapshot.definitionHash,
+        responses:[{sceneKey:fixed.moduleId+'-ENTRY',channelKey:'instruction_confirm',responseValue:'ACKNOWLEDGED'}]})
+      expect(situationalLegacyFinalSubmitSchema.safeParse(native).success).toBe(false)
+      const row={id,teacherAttemptId:randomUUID(),status:'IN_PROGRESS',deliveryMode:'FINAL_ONLY',attemptEpoch:1,startedAt:start,
+        definitionHash:snapshot.definitionHash,compiledRuntimeHash:snapshot.compiledRuntimeHash,scoringVersion:snapshot.scoringVersion,instrumentVersion:snapshot.instrumentVersion}
+      const runtime={row,snapshot} as Parameters<typeof prepareSituationalFinalSubmission>[1]
+      const prepared=prepareSituationalFinalSubmission({...native,attemptId:id},runtime)
+      const derived=deriveSituationalFinalFacts(prepared,'SITUATIONAL_ATTEMPT')
+      const raw=teacherSituationalRawSubmissionPayloadSchema.parse(decryptUnifiedRuntimePayload(derived.encryptedRawPayload))
+      expect(raw.researchCapture?.events.at(-1)?.relativeTimeMs).toBe(gap)
+      expect(derived.totalTime).toBeNull()
+      expect(derived.completedAt.getTime()-row.startedAt.getTime()).toBeGreaterThanOrEqual(gap)
+    } finally {vi.unstubAllEnvs()}
+  })
+
   it('rejects inconsistent server keys and never projects author fields', () => {
     expect(() => parseChoiceItem({ ...source, key: 'b' })).toThrow()
     expect(() => parseChoiceItem({ ...source, options: [...source.options.slice(0, 3), source.options[0]] })).toThrow()

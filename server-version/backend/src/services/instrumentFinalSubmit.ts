@@ -21,6 +21,8 @@ export const FINAL_SUBMISSION_MAX_BYTES = {
   scale: 512 * 1024,
   cognitive: 1536 * 1024,
   situational: 512 * 1024,
+  // Server-reconstructed revisions of the three frozen B v1 choice forms (up to 4096 short events).
+  teacherBFixed: 1536 * 1024,
 } as const
 
 export class InstrumentFinalSubmitError extends Error {

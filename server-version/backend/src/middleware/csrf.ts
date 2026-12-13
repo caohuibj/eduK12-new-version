@@ -20,7 +20,7 @@ export const csrfProtection = (req: Request, res: Response, next: NextFunction) 
     return next()
   }
 
-  if (!csrfTokensMatch(req.path.startsWith('/campus/') ? getSchoolCsrfCookie(req) : req.path.startsWith('/huiteacher/') ? getHuiteacherCsrfCookie(req) : req.path.startsWith('/survey/') ? getSurveyCsrfCookie(req) : getCsrfCookie(req), getCsrfHeader(req))) {
+  if (!csrfTokensMatch(req.path.startsWith('/campus/') ? getSchoolCsrfCookie(req) : req.path.startsWith('/huiteacher/') ? getHuiteacherCsrfCookie(req) : (req.path.startsWith('/survey/') || /^\/teacher-assessments\/v1(?:\/|$)/i.test(req.path)) ? getSurveyCsrfCookie(req) : getCsrfCookie(req), getCsrfHeader(req))) {
     return forbidden(res, 'CSRF 校验失败')
   }
 

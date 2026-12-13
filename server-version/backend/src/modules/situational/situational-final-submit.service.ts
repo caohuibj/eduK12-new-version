@@ -2,7 +2,7 @@ import {assertCurrentStudyPrincipal} from '../anonymous-study/admission-principa
 import { lockTrainingFlowFinalAdmission, requiresTrainingFlowFinalLock } from '../composite/training-variant-child-scope'
 import { onlineSituationalTaskSatisfied, SJT_ONLINE_PROTOCOL_FLAG, SJT_ONLINE_UNSATISFIED_FLAG } from './situational-task-satisfaction'
 import { normalizeSjtOnlineResponses } from './authoring/online'
-import { situationalLegacyFinalSubmitSchema, situationalOnlineFinalSubmitSchema } from './situational-final-submit.schema'
+import { situationalLegacyFinalSubmitSchema, situationalOnlineFinalSubmitSchema, teacherSituationalFinalSubmitSchema } from './situational-final-submit.schema'
 import { buildSjtNarrative } from './authoring/narrative'
 import { deriveSituationalAssignment, assignedSituationalDefinition } from './situation-assignment'
 import { situationalResponseHistoryIdentities, validateSituationalResearchCapture } from './situation-research-capture'
@@ -250,7 +250,8 @@ export function prepareSituationalFinalSubmission(input: SituationalFinalSubmitS
   const assignedDefinition = assignedSituationalDefinition(snapshot.definition, assignment)
   // Protocol authority belongs to the frozen release, never the request.
   const onlineInput = snapshot.online ? situationalOnlineFinalSubmitSchema.safeParse(inputForValidation(input)) : undefined
-  const legacyInput = !snapshot.online ? situationalLegacyFinalSubmitSchema.safeParse(inputForValidation(input)) : undefined
+  const legacySchema=row.teacherAttemptId!=null?teacherSituationalFinalSubmitSchema:situationalLegacyFinalSubmitSchema
+  const legacyInput = !snapshot.online ? legacySchema.safeParse(inputForValidation(input)) : undefined
   if (onlineInput && !onlineInput.success || legacyInput && !legacyInput.success) {
     throw new InstrumentFinalSubmitError('SUBMISSION_PAYLOAD_CONFLICT', '提交协议与冻结运行时不一致', 400)
   }
@@ -262,11 +263,15 @@ export function prepareSituationalFinalSubmission(input: SituationalFinalSubmitS
   }
   const normalized = normalizeSituationalSubmission(assignedDefinition, onlineNormalized?.responses ?? (legacyInput?.success ? legacyInput.data.responses : []), { requiredValidated: Boolean(onlineNormalized) })
   let researchCapture: typeof input.researchCapture
-  try { researchCapture = validateSituationalResearchCapture({ definition: assignedDefinition, definitionHash: snapshot.definitionHash, assignment, responses: normalized.responses, capture: input.researchCapture }) }
+  const frozenTeacherKey = row.teacherAttemptId != null && snapshot.instrumentVersion === '1.0.0' && row.teacherModuleId === snapshot.instrumentKey ? snapshot.instrumentKey : null
+  const captureHost = row.teacherAttemptId == null ? 'STANDARD' : frozenTeacherKey === 'A-REASONING' ? 'TEACHER_A_REASONING_V1' :
+    frozenTeacherKey && ['B-EVID', 'B-GPK', 'B-SJT'].includes(frozenTeacherKey) ? 'TEACHER_B_FIXED_V1' : 'TEACHER'
+  try { researchCapture = validateSituationalResearchCapture({ definition: assignedDefinition, definitionHash: snapshot.definitionHash, assignment, responses: normalized.responses, capture: input.researchCapture },captureHost) }
   catch (error) { throw new InstrumentFinalSubmitError('SUBMISSION_PAYLOAD_CONFLICT', String(error), 400) }
   const responses = normalized.responses
   const canonical = prepareCanonicalSubmission({ responses, ...(onlineNormalized ? { responseProtocol: 'sjt-online-response-v1', rawResponses: onlineNormalized.rawResponses } : {}), ...(researchCapture ? { researchCapture } : {}) })
-  assertCanonicalSubmissionPayloadSize(canonical, FINAL_SUBMISSION_MAX_BYTES.situational, '情境化测评提交数据')
+  const maxBytes = captureHost === 'TEACHER_B_FIXED_V1' ? FINAL_SUBMISSION_MAX_BYTES.teacherBFixed : FINAL_SUBMISSION_MAX_BYTES.situational
+  assertCanonicalSubmissionPayloadSize(canonical, maxBytes, '情境化测评提交数据')
   const payloadHash = canonical.hash
 
   return { submissionId, row, snapshot, assignedDefinition, normalized, onlineNormalized, researchCapture, responses, payloadHash }
@@ -314,11 +319,13 @@ export function deriveSituationalFinalFacts(prepared: PreparedSituationalFinal, 
     attemptEpoch: row.attemptEpoch,
     responses,
     ...(researchCapture ? { researchCapture } : {}),
-  })
+  },row.teacherAttemptId!=null?'TEACHER':'STANDARD')
   const encryptedRawPayload = encryptUnifiedRuntimePayload(rawPayload)
   const encryptedResult = encryptUnifiedRuntimePayload(result)
   const encryptedCanonicalResult = encryptUnifiedRuntimePayload(canonicalResult)
-  const totalTime = Math.max(0, completedAt.getTime() - row.startedAt.getTime())
+  const elapsedMs=Math.max(0,completedAt.getTime()-row.startedAt.getTime())
+  // Teacher visits may span a long pause. The timestamps retain the exact interval when the legacy Int column cannot.
+  const totalTime=row.teacherAttemptId!=null && elapsedMs>2_147_483_647 ? null : elapsedMs
 
   return { result, canonicalResult, rawPayload, encryptedRawPayload, encryptedResult, encryptedCanonicalResult, completedAt, totalTime }
 }
@@ -326,9 +333,9 @@ type DerivedSituationalFinal = ReturnType<typeof deriveSituationalFinalFacts>
 
 /** Internal authority adapter. Construct only AFTER acquiring parent/flow locks
  * in this transaction. No method may acquire an ancestor lock after child lock.
- * Survey is deliberately not an accepted kind until its real adapter exists. */
+ * Each native host provides its own scoped authority and durable projection. */
 export type LockedSituationalFinalHost = {
-  kind: 'TRAINING' | 'SURVEY'
+  kind: 'TRAINING' | 'SURVEY' | 'TEACHER'
   assertLockedAuthority: (row: SituationalAttemptCommitRow) => void | Promise<void>
   assertReplayAdmission: (replayed: boolean) => void
   persistProjection: (tx: Prisma.TransactionClient, row: SituationalAttemptCommitRow, facts: DerivedSituationalFinal) => Promise<void>
@@ -343,8 +350,11 @@ export async function commitPreparedSituationalFinal(tx: Prisma.TransactionClien
   await lockSituationalAttempt(tx, input.attemptId)
   const current = await transactionRow(tx, input.attemptId)
   if (!current) throw new InstrumentFinalSubmitError('STALE_ATTEMPT', '情境化测评记录不存在', 404)
-  if (host.kind === 'TRAINING' ? current.surveyAttemptId != null
-    : host.kind !== 'SURVEY' || current.surveyAttemptId == null || current.userId != null || current.compositeAttemptId != null) {
+  const scopedChild=current.userId==null && current.compositeAttemptId==null
+  const matchesHost=host.kind==='TEACHER'
+    ? scopedChild && current.teacherAttemptId!=null && current.surveyAttemptId==null
+    : current.teacherAttemptId==null && (host.kind==='TRAINING' ? current.surveyAttemptId==null : host.kind==='SURVEY' && scopedChild && current.surveyAttemptId!=null)
+  if (!matchesHost) {
     throw new InstrumentFinalSubmitError('STALE_ATTEMPT', '情境化测评宿主不匹配', 403)
   }
   await host.assertLockedAuthority(current)
